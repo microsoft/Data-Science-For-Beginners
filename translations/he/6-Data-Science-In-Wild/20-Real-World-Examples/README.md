@@ -1,147 +1,180 @@
-# מדע הנתונים בעולם האמיתי
+# מדעי הנתונים בעולם האמיתי
 
-| ![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/20-DataScience-RealWorld.976976229ee11342.webp) |
+| ![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
-|               מדע הנתונים בעולם האמיתי - _סקיצה מאת [@nitya](https://twitter.com/nitya)_               |
+|               מדעי הנתונים בעולם האמיתי - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_               |
 
 אנחנו כמעט בסוף מסע הלמידה הזה!
 
-התחלנו עם הגדרות של מדע הנתונים ואתיקה, חקרנו כלים וטכניקות שונות לניתוח ויזואליזציה של נתונים, סקרנו את מחזור החיים של מדע הנתונים, ובחנו כיצד ניתן להרחיב ולייעל תהליכי עבודה של מדע הנתונים באמצעות שירותי מחשוב ענן. אז אתם בטח שואלים: _"איך בדיוק אני ממפה את כל הלמידות הללו להקשרים בעולם האמיתי?"_
+התחלנו בהגדרות של מדעי הנתונים ואתיקה, בחנו כלים וטכניקות שונים לניתוח נתונים ולהמחשתם, סקרנו את מחזור החיים של מדעי הנתונים, ובדקנו כיצד להרחיב ולהפוך לאוטומטיים תהליכי עבודה של מדעי הנתונים באמצעות שירותי מחשוב ענן. אז אתם ודאי תוהים: _"איך בדיוק אפשר ליישם את כל מה שלמדתי בהקשרים של העולם האמיתי?"_
 
-בשיעור הזה, נחקור יישומים של מדע הנתונים בתעשייה ונצלול לדוגמאות ספציפיות במחקר, מדעי הרוח הדיגיטליים וקיימות. נבחן הזדמנויות לפרויקטים לסטודנטים ונסיים עם משאבים שימושיים שיעזרו לכם להמשיך את מסע הלמידה שלכם!
+בשיעור הזה נבחן יישומים של מדעי הנתונים בעולם האמיתי בתעשייה ונעמיק בדוגמאות ספציפיות בתחומי המחקר, מדעי הרוח הדיגיטליים והקיימות. נבחן הזדמנויות לפרויקטים של סטודנטים ונסיים במשאבים מועילים שיעזרו לכם להמשיך במסע הלמידה!
 
-## שאלון לפני השיעור
+## בוחן לפני ההרצאה
 
-## [שאלון לפני השיעור](https://ff-quizzes.netlify.app/en/ds/quiz/38)
+## [בוחן לפני ההרצאה](https://ff-quizzes.netlify.app/en/ds/quiz/38)
 
-## מדע הנתונים + תעשייה
+## מדעי הנתונים + תעשייה
 
-הודות לדמוקרטיזציה של AI, מפתחים מוצאים כיום קל יותר לעצב ולשלב תובנות מונעות AI והחלטות מבוססות נתונים בחוויות משתמש ובתהליכי פיתוח. הנה כמה דוגמאות כיצד מדע הנתונים "מיושם" ביישומים בעולם האמיתי בתעשייה:
+הודות להנגשת הבינה המלאכותית, למפתחים קל יותר כיום לתכנן ולשלב קבלת החלטות מבוססת בינה מלאכותית ותובנות מבוססות נתונים בחוויות משתמש ובתהליכי עבודה של פיתוח. הנה כמה דוגמאות לאופן שבו מדעי הנתונים "מיושמים" ביישומים בעולם האמיתי ברחבי התעשייה:
 
- * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) השתמש במדע הנתונים כדי לקשר בין מונחי חיפוש למגמות שפעת. למרות שהגישה הייתה פגומה, היא העלתה מודעות לאפשרויות (ולאתגרים) של תחזיות בריאות מבוססות נתונים.
+ * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) השתמשה במדעי הנתונים כדי לקשר בין מונחי חיפוש למגמות שפעת. לגישה היו חסרונות, אך היא העלתה את המודעות לאפשרויות (ולאתגרים) של תחזיות בתחום הבריאות המבוססות על נתונים.
 
- * [UPS Routing Predictions](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - מסביר כיצד UPS משתמשת במדע הנתונים ובלמידת מכונה כדי לחזות מסלולים אופטימליים למשלוח, תוך התחשבות בתנאי מזג אוויר, דפוסי תנועה, מועדי מסירה ועוד.
+ * [תחזיות מסלולים של UPS](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - מסביר כיצד UPS משתמשת במדעי הנתונים ובלמידת מכונה כדי לחזות את המסלולים האופטימליים למשלוחים, תוך התחשבות בתנאי מזג האוויר, בדפוסי התנועה, במועדי המסירה ועוד.
 
- * [NYC Taxicab Route Visualization](http://chriswhong.github.io/nyctaxi/) - נתונים שנאספו באמצעות [חוקי חופש המידע](https://chriswhong.com/open-data/foil_nyc_taxi/) עזרו להמחיש יום בחיי המוניות בניו יורק, ועזרו לנו להבין כיצד הן מנווטות בעיר העמוסה, הכסף שהן מרוויחות, ומשך הנסיעות בכל תקופה של 24 שעות.
+ * [המחשת מסלולי מוניות בניו יורק](http://chriswhong.github.io/nyctaxi/) - נתונים שנאספו באמצעות [חוקי חופש המידע](https://chriswhong.com/open-data/foil_nyc_taxi/) סייעו להמחיש יום בחייהן של מוניות ניו יורק, ולעזור לנו להבין כיצד הן מתנהלות בעיר הסואנת, כמה הן מרוויחות וכמה זמן נמשכות נסיעות בכל פרק זמן של 24 שעות.
 
- * [Uber Data Science Workbench](https://eng.uber.com/dsw/) - משתמש בנתונים (על מיקומי איסוף והורדה, משך נסיעה, מסלולים מועדפים וכו') שנאספו ממיליוני נסיעות יומיות באובר כדי לבנות כלי אנליטיקה נתונים המסייע בתמחור, בטיחות, זיהוי הונאות והחלטות ניווט.
+ * [סביבת העבודה של Uber למדעי הנתונים](https://eng.uber.com/dsw/) - משתמשת בנתונים (על נקודות איסוף והורדה, משך הנסיעה, מסלולים מועדפים ועוד) שנאספו ממיליוני נסיעות של Uber *מדי יום* כדי לבנות כלי לניתוח נתונים שמסייע בהחלטות לגבי תמחור, בטיחות, זיהוי הונאות וניווט.
 
- * [Sports Analytics](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - מתמקד ב_אנליטיקה חזויה_ (ניתוח קבוצות ושחקנים - כמו [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - וניהול אוהדים) וב_ויזואליזציה של נתונים_ (לוחות מחוונים של קבוצות ואוהדים, משחקים וכו') עם יישומים כמו סקאוטינג כישרונות, הימורים ספורטיביים וניהול מלאי/מקומות.
+ * [אנליטיקה בספורט](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - מתמקדת ב _אנליטיקה חזויה_ (ניתוח קבוצות ושחקנים - חשבו על [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - וניהול אוהדים) ו _המחשת נתונים_ (לוחות מחוונים של קבוצות ואוהדים, משחקים וכו׳) עם יישומים כגון איתור כישרונות, הימורים בספורט וניהול מלאי/וניהול מתקנים.
 
- * [מדע הנתונים בבנקאות](https://data-flair.training/blogs/data-science-in-banking/) - מדגיש את הערך של מדע הנתונים בתעשיית הפיננסים עם יישומים החל ממידול סיכונים וזיהוי הונאות, ועד פילוח לקוחות, תחזיות בזמן אמת ומערכות המלצה. אנליטיקה חזויה גם מניעה מדדים קריטיים כמו [ציוני אשראי](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
+ * [מדעי הנתונים בבנקאות](https://data-flair.training/blogs/data-science-in-banking/) - מדגיש את הערך של מדעי הנתונים בענף הפיננסים, עם יישומים החל ממודלים של סיכונים וזיהוי הונאות ועד לפילוח לקוחות, חיזוי בזמן אמת ומערכות המלצה. אנליטיקה חזויה מניעה גם מדדים חיוניים כגון [דירוגי אשראי](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
 
- * [מדע הנתונים בבריאות](https://data-flair.training/blogs/data-science-in-healthcare/) - מדגיש יישומים כמו הדמיה רפואית (למשל, MRI, רנטגן, CT-Scan), גנומיקה (ריצוף DNA), פיתוח תרופות (הערכת סיכונים, תחזית הצלחה), אנליטיקה חזויה (טיפול בחולים ולוגיסטיקה של אספקה), מעקב ומניעת מחלות וכו'.
+ * [מדעי הנתונים בתחום הבריאות](https://data-flair.training/blogs/data-science-in-healthcare/) - מדגיש יישומים כגון הדמיה רפואית (למשל, MRI, צילום רנטגן, סריקת CT), גנומיקה (ריצוף DNA), פיתוח תרופות (הערכת סיכונים, חיזוי הצלחה), אנליטיקה חזויה (טיפול בחולים ולוגיסטיקת אספקה), מעקב אחר מחלות ומניעתן ועוד.
 
-![יישומי מדע הנתונים בעולם האמיתי](../../../../translated_images/he/data-science-applications.4e5019cd8790ebac.webp) קרדיט תמונה: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
+![יישומי מדעי הנתונים בעולם האמיתי](../../../../translated_images/he/data-science-applications.4e5019cd8790ebac.webp) קרדיט לתמונה: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
 
-התרשים מציג תחומים ודוגמאות נוספים ליישום טכניקות מדע הנתונים. רוצים לחקור יישומים נוספים? בדקו את [סקירה ולימוד עצמי](../../../../6-Data-Science-In-Wild/20-Real-World-Examples) למטה.
+האיור מציג תחומים ודוגמאות נוספים ליישום טכניקות של מדעי הנתונים. רוצים להכיר יישומים נוספים? עיינו בסעיף [סקירה ולימוד עצמי](?id=review-amp-self-study) שבהמשך.
 
-## מדע הנתונים + מחקר
+## מדעי הנתונים + מחקר
 
-| ![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/20-DataScience-Research.da434814c51b4ef8.webp) |
+| ![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              מדע הנתונים ומחקר - _סקיצה מאת [@nitya](https://twitter.com/nitya)_              |
+|              מדעי הנתונים ומחקר - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_              |
 
-בעוד שיישומים בעולם האמיתי מתמקדים לעיתים קרובות במקרי שימוש בתעשייה בקנה מידה גדול, יישומי _מחקר_ ופרויקטים יכולים להיות שימושיים משתי פרספקטיבות:
+בעוד שיישומים בעולם האמיתי מתמקדים לעיתים קרובות במקרי שימוש תעשייתיים בהיקף נרחב, _יישומי_ מחקר ופרויקטים יכולים להיות מועילים משתי נקודות מבט:
 
-* _הזדמנויות חדשנות_ - חקר אב טיפוס מהיר של רעיונות מתקדמים ובדיקת חוויות משתמש ליישומים מהדור הבא.
-* _אתגרי פריסה_ - חקר נזקים פוטנציאליים או השלכות בלתי צפויות של טכנולוגיות מדע הנתונים בהקשרים בעולם האמיתי.
+* _הזדמנויות לחדשנות_ - בחינת יצירה מהירה של אבטיפוסים למושגים מתקדמים ובדיקת חוויות משתמש עבור יישומים מהדור הבא.
+* _אתגרי פריסה_ - בחינת נזקים אפשריים או השלכות בלתי מכוונות של טכנולוגיות מדעי הנתונים בהקשרים של העולם האמיתי.
 
-עבור סטודנטים, פרויקטי מחקר יכולים לספק הזדמנויות למידה ושיתוף פעולה שיכולות לשפר את ההבנה שלכם בנושא, ולהרחיב את המודעות והמעורבות שלכם עם אנשים או צוותים רלוונטיים שעובדים בתחומי עניין. אז איך נראים פרויקטי מחקר וכיצד הם יכולים להשפיע?
+עבור סטודנטים, פרויקטים מחקריים אלה יכולים לספק הזדמנויות ללמידה ולשיתוף פעולה, לשפר את הבנת הנושא ולהרחיב את המודעות והמעורבות עם אנשים או צוותים רלוונטיים שעובדים בתחומי עניין. אז איך נראים פרויקטים מחקריים וכיצד הם יכולים להשפיע?
 
-בואו נבחן דוגמה אחת - [MIT Gender Shades Study](http://gendershades.org/overview.html) של ג'וי בואולמוויני (MIT Media Labs) עם [מאמר מחקר מוביל](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) שנכתב בשיתוף עם טימניט גברו (אז ב-Microsoft Research) שהתמקד ב:
+נבחן דוגמה אחת - את [מחקר Gender Shades של MIT](http://gendershades.org/overview.html) מאת ג'וי בואולמוויני (מעבדות המדיה של MIT) עם [מאמר מחקר מרכזי](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) שנכתב בשיתוף עם טימניט גברו (שאז עבדה ב-Microsoft Research) ושהתמקד ב 
 
- * **מה:** מטרת פרויקט המחקר הייתה _להעריך הטיה קיימת באלגוריתמים ובמאגרי נתונים של ניתוח פנים אוטומטי_ בהתבסס על מגדר וסוג עור.
- * **למה:** ניתוח פנים משמש בתחומים כמו אכיפת חוק, אבטחת שדות תעופה, מערכות גיוס ועוד - הקשרים שבהם סיווגים שגויים (למשל, עקב הטיה) יכולים לגרום לנזקים כלכליים וחברתיים פוטנציאליים לאנשים או קבוצות מושפעות. הבנת הטיות (והסרתן או צמצומן) היא מפתח להוגנות בשימוש.
- * **איך:** החוקרים זיהו שמדדי הביצועים הקיימים השתמשו בעיקר בנבדקים בעלי עור בהיר יותר, ואספו מאגר נתונים חדש (1000+ תמונות) שהיה _מאוזן יותר_ לפי מגדר וסוג עור. מאגר הנתונים שימש להערכת דיוק של שלושה מוצרים לסיווג מגדר (מ-Microsoft, IBM ו-Face++).
+ * **מה:** מטרת פרויקט המחקר הייתה _להעריך את ההטיה הקיימת באלגוריתמים ובמערכי נתונים לניתוח פנים אוטומטי_ על סמך מגדר וגוון עור. 
+ * **למה:** ניתוח פנים משמש בתחומים כמו אכיפת חוק, אבטחה בשדות תעופה ומערכות גיוס עובדים - הקשרים שבהם סיווגים שגויים (למשל, עקב הטיה) עלולים לגרום נזק כלכלי וחברתי לאנשים או לקבוצות שנפגעו. הבנה של (ההטיות וביטולן או צמצומן) חיוניים להבטחת הוגנות השימוש.
+ * **איך:** החוקרים זיהו שאמות המידה הקיימות התבססו בעיקר על נבדקים בעלי עור בהיר, ויצרו מערך נתונים חדש (של יותר מ-1,000 תמונות) שהיה _מאוזן יותר_ מבחינת מגדר וגוון עור. מערך הנתונים שימש להערכת הדיוק של שלושה מוצרים לסיווג מגדר (של Microsoft,‏ IBM ו-Face++). 
 
-התוצאות הראו שלמרות שהדיוק הכולל בסיווג היה טוב, הייתה הבחנה ניכרת בשיעורי השגיאות בין תתי קבוצות שונות - עם **סיווג שגוי** גבוה יותר לנשים או אנשים בעלי עור כהה יותר, מה שמעיד על הטיה.
+התוצאות הראו שאף שדיוק הסיווג הכולל היה טוב, ניכר הבדל בשיעורי השגיאות בין תת-קבוצות שונות - כאשר **שיוך מגדר שגוי** היה נפוץ יותר אצל נשים או אנשים בעלי גוון עור כהה יותר, דבר שהעיד על הטיה.
 
-**תוצאות מרכזיות:** העלאת מודעות לכך שמדע הנתונים זקוק ליותר _מאגרי נתונים מייצגים_ (תתי קבוצות מאוזנות) ויותר _צוותים מגוונים_ (רקע מגוון) כדי לזהות ולהסיר או לצמצם הטיות כאלה מוקדם יותר בפתרונות AI. מאמצי מחקר כמו זה גם תורמים להגדרת עקרונות ופרקטיקות ל_בינה מלאכותית אחראית_ בארגונים רבים, לשיפור ההוגנות במוצרים ותהליכים מבוססי AI.
+**תוצאות מרכזיות:** העלאת המודעות לכך שמדעי הנתונים זקוקים למערכי נתונים _מייצגים יותר_ (ולתת-קבוצות מאוזנות) וכן ליותר _צוותים מכילים_ (מרקעים מגוונים) כדי לזהות הטיות כאלה ולבטלן או לצמצמן בשלב מוקדם יותר בפתרונות בינה מלאכותית. מאמצי מחקר כאלה גם מסייעים לארגונים רבים להגדיר עקרונות ונהלים בתחום _הבינה המלאכותית האחראית_ כדי לשפר את ההוגנות במוצרים ובתהליכים שלהם המבוססים על בינה מלאכותית.
 
-**רוצים ללמוד על מאמצי מחקר רלוונטיים במיקרוסופט?**
 
-* בדקו את [פרויקטי המחקר של מיקרוסופט](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) בתחום הבינה המלאכותית.
-* חקרו פרויקטים לסטודנטים מ[בית הספר לקיץ במדע הנתונים של Microsoft Research](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
-* בדקו את פרויקט [Fairlearn](https://fairlearn.org/) ואת יוזמות [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6).
+**רוצים ללמוד על מאמצי מחקר רלוונטיים ב-Microsoft?** 
 
-## מדע הנתונים + מדעי הרוח
+* עיינו ב [פרויקטי המחקר של Microsoft](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) בתחום הבינה המלאכותית.
+* עיינו בפרויקטים לסטודנטים של [בית הספר הקיץ למדעי הנתונים של Microsoft Research](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
+* עיינו ב [Fairlearn](https://fairlearn.org/) ובמיזמי [הבינה המלאכותית האחראית](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) .
 
-| ![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
+
+
+## מדעי הנתונים + מדעי הרוח
+
+| ![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              מדע הנתונים ומדעי הרוח הדיגיטליים - _סקיצה מאת [@nitya](https://twitter.com/nitya)_              |
+|              מדעי הנתונים ומדעי הרוח הדיגיטליים - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_              |
 
-מדעי הרוח הדיגיטליים [הוגדרו](https://digitalhumanities.stanford.edu/about-dh-stanford) כ"אוסף של פרקטיקות וגישות המשלבות שיטות חישוביות עם חקירה הומניסטית". [פרויקטים של סטנפורד](https://digitalhumanities.stanford.edu/projects) כמו _"היסטוריה מחדש"_ ו_"חשיבה פואטית"_ מדגימים את הקשר בין [מדעי הרוח הדיגיטליים ומדע הנתונים](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) - תוך הדגשת טכניקות כמו ניתוח רשתות, ויזואליזציה של מידע, ניתוח מרחבי וטקסטואלי שיכולים לעזור לנו לבחון מחדש מאגרי נתונים היסטוריים וספרותיים כדי להפיק תובנות ופרספקטיבות חדשות.
 
-*רוצים לחקור ולהרחיב פרויקט בתחום הזה?*
+מדעי הרוח הדיגיטליים [הוגדרו](https://digitalhumanities.stanford.edu/about-dh-stanford) כ״אוסף של פרקטיקות וגישות המשלבות שיטות חישוביות עם חקר מדעי הרוח״. [פרויקטים של סטנפורד](https://digitalhumanities.stanford.edu/projects) כמו _"אתחול מחדש של ההיסטוריה"_ ו _"חשיבה פיוטית"_ ממחישים את הקשר בין [מדעי הרוח הדיגיטליים ומדעי הנתונים](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) - ומדגישים טכניקות כגון ניתוח רשתות, המחשת מידע, ניתוח מרחבי וניתוח טקסט, שיכולות לעזור לנו לבחון מחדש מערכי נתונים היסטוריים וספרותיים ולהפיק מהם תובנות ונקודות מבט חדשות.
 
-בדקו את ["אמילי דיקנסון ומטר המצב רוח"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - דוגמה נהדרת מ[ג'ן לופר](https://twitter.com/jenlooper) ששואלת כיצד נוכל להשתמש במדע הנתונים כדי לבחון מחדש שירה מוכרת ולהעריך מחדש את משמעותה ואת תרומתה של המחברת בהקשרים חדשים. לדוגמה, _האם נוכל לחזות את העונה שבה נכתבה שירה על ידי ניתוח הטון או הרגש שלה_ - ומה זה אומר על מצב הרוח של המחברת בתקופה הרלוונטית?
+*רוצים להכיר פרויקט בתחום הזה ולהרחיב אותו?*
 
-כדי לענות על השאלה הזו, אנו עוקבים אחר שלבי מחזור החיים של מדע הנתונים:
- * [`רכישת נתונים`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - כדי לאסוף מאגר נתונים רלוונטי לניתוח. אפשרויות כוללות שימוש ב-API (למשל, [Poetry DB API](https://poetrydb.org/index.html)) או גרידת דפי אינטרנט (למשל, [פרויקט גוטנברג](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) באמצעות כלים כמו [Scrapy](https://scrapy.org/).
- * [`ניקוי נתונים`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - מסביר כיצד ניתן לעצב, לטהר ולפשט טקסט באמצעות כלים בסיסיים כמו Visual Studio Code ו-Microsoft Excel.
- * [`ניתוח נתונים`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - מסביר כיצד ניתן לייבא את מאגר הנתונים ל"מחברות" לניתוח באמצעות חבילות Python (כמו pandas, numpy ו-matplotlib) כדי לארגן ולחזות את הנתונים.
- * [`ניתוח רגשות`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - מסביר כיצד ניתן לשלב שירותי ענן כמו Text Analytics, באמצעות כלים עם קוד נמוך כמו [Power Automate](https://flow.microsoft.com/en-us/) לתהליכי עבודה אוטומטיים לעיבוד נתונים.
+עיינו ב [״אמילי דיקינסון ומשקל מצב הרוח״](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), סיור היסטורי מאת [ג'ן לופר](https://twitter.com/jenlooper). הוא בוחן כיצד ניתוח טקסט יכול לעזור לנו לשאול שאלות חדשות על שירה מוכרת, למשל אם ציוני הסנטימנט משתנים בין שירים הקשורים לעונות שונות. ציון סנטימנט מתאר את פרשנות המודל לטקסט: הוא אינו קובע את מצבו הנפשי של המחבר ואינו מראה שעונה כלשהי גרמה לשינוי בטון.
 
-באמצעות תהליך זה, נוכל לחקור את ההשפעות העונתיות על הרגש של השירים, ולעזור לנו לעצב פרספקטיבות משלנו על המחברת. נסו זאת בעצמכם - ואז הרחיבו את המחברת כדי לשאול שאלות נוספות או להציג את הנתונים בדרכים חדשות!
+השתמשו בסיור כדי לדון בשלבים האלה במחזור החיים, במקום להתייחס להגדרות השירות הישנות שבו כהוראות פריסה עדכניות:
 
-> תוכלו להשתמש בכמה מהכלים ב[ערכת הכלים של מדעי הרוח הדיגיטליים](https://github.com/Digital-Humanities-Toolkit) כדי להמשיך לחקור תחומים אלו.
+ * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - לאיסוף מערך נתונים מתאים לניתוח. האפשרויות כוללות שימוש ב-API ( למשל, [Poetry DB API](https://poetrydb.org/index.html)) או איסוף נתונים מדפי אינטרנט  (למשל, [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) באמצעות כלים כגון [Scrapy](https://scrapy.org/).
+ * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - מסביר כיצד אפשר לעצב טקסט, לנקות אותו ולפשטו באמצעות כלים בסיסיים כגון Visual Studio Code ו-Microsoft Excel.
+ * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - מסביר כיצד אפשר לייבא כיום את מערך הנתונים ל״מחברות״ לצורך ניתוח באמצעות חבילות Python (כמו pandas,‏ numpy ו-matplotlib) כדי לארגן את הנתונים ולהמחישם.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - ממחיש שילוב היסטורי של Text Analytics. השוו את התוצאות לקריאה אנושית של השירים ושקלו כיצד שפה ציורית, הקשר היסטורי והטיית בחירה משפיעים על הפרשנות.
 
-## מדע הנתונים + קיימות
+ניתוח סנטימנט וכריית דעות של Azure Language מתוכננים [להפסקת פעילות ב-31 במרץ 2029](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). הנחיות השירות מפנות פרויקטים חדשים אל Microsoft Foundry. למבוא אופציונלי לנושא הנפרד הזה, ראו [בינה מלאכותית יוצרת למתחילים](https://github.com/microsoft/generative-ai-for-beginners); שיעורי הענן בקורס הזה ממשיכים להשתמש ב-Azure Machine Learning הקלאסי.
 
-| ![ סקיצה מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/20-DataScience-Sustainability.d4097bc684431da6.webp) |
+השתמשו בטכניקות הניתוח וההמחשה המקומיות מהשיעורים הקודמים כדי להשוות דפוסי טקסט, לתעד אי-ודאות ולהציע שאלה נוספת. אין צורך בפריסה בענן לצורך הדיון הזה.
+
+> אפשר להשתמש בכמה מהכלים שב [ערכת הכלים למדעי הרוח הדיגיטליים](https://github.com/Digital-Humanities-Toolkit) כדי לחקור כיווני חקירה אלה
+
+
+## מדעי הנתונים + קיימות
+
+בפעילות הזאת, היעזרו בשיעורים על מחזור החיים והמחשת הנתונים כדי להעריך
+דוגמה גאוגרפית ציבורית. תתעדו שאילתה מוגבלת, תפרשו
+המחשה ותסבירו את מגבלותיה. די בדפדפן; המטלה
+כוללת גם אפשרות לביקורת לא מקוונת אם אי אפשר להשתמש בשירות הציבורי.
+
+| ![ סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              מדע הנתונים וקיימות - _סקיצה מאת [@nitya](https://twitter.com/nitya)_              |
+|              מדעי הנתונים וקיימות - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_              |
 
-[אג'נדה 2030 לפיתוח בר קיימא](https://sdgs.un.org/2030agenda) - שאומצה על ידי כל חברי האומות המאוחדות בשנת 2015 - מזהה 17 יעדים כולל כאלה שמתמקדים ב**הגנה על כדור הארץ** מפני התדרדרות והשפעת שינויי האקלים. יוזמת [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) תומכת ביעדים אלו על ידי חקר דרכים שבהן פתרונות טכנולוגיים יכולים לתמוך ולבנות עתיד בר קיימא יותר עם [מיקוד ב-4 יעדים](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - להיות שליליים בפחמן, חיוביים במים, אפס פסולת, וביודיוורסיים עד 2030.
+ה [אג'נדה 2030 לפיתוח בר-קיימא](https://sdgs.un.org/2030agenda) - שאומצה על ידי כל חברות האו״ם ב-2015 - מגדירה 17 יעדים, ובהם יעדים המתמקדים ב **הגנה על כדור הארץ** מפני הידרדרות והשפעות שינויי האקלים. יוזמת [הקיימות של Microsoft](https://www.microsoft.com/en-us/sustainability) תומכת ביעדים אלה באמצעות בחינת הדרכים שבהן פתרונות טכנולוגיים יכולים לתמוך בעתיד בר-קיימא יותר ולעצב אותו, תוך [התמקדות בארבעה יעדים](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - להיות שליליים מבחינת פליטות פחמן, חיוביים מבחינת מים, נטולי פסולת ועשירים במגוון ביולוגי עד 2030.
 
-התמודדות עם אתגרים אלו בצורה רחבת היקף ובזמן דורשת חשיבה בקנה מידה ענני - ונתונים רחבי היקף. יוזמת [Planetary Computer](https://planetarycomputer.microsoft.com/) מספקת 4 רכיבים שיעזרו למדעני נתונים ולמפתחים במאמץ זה:
+התמודדות עם האתגרים האלה מחייבת בחירות זהירות בנוגע להיקף ולראיות.
+התחילו בקטלוג הציבורי של [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+וב [Explorer](https://planetarycomputer.microsoft.com/explore), ולא בסביבת מחשוב בתשלום
+. ה [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+מאפשר לחפש מטא-נתונים לפי מיקום ותאריך. STAC הוא ראשי תיבות של SpatioTemporal Asset
+Catalog: דרך תקנית לתאר היכן ומתי קיימות תצפיות גאוגרפיות.
 
- * [קטלוג נתונים](https://planetarycomputer.microsoft.com/catalog) - עם פטה-בייטים של נתוני מערכות כדור הארץ (חינם ומאוחסן ב-Azure).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - כדי לעזור למשתמשים לחפש נתונים רלוונטיים במרחב ובזמן.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - סביבה מנוהלת למדענים לעיבוד מאגרי נתונים גיאו-מרחביים עצומים.
- * [יישומים](https://planetarycomputer.microsoft.com/applications) - מציגים מקרי שימוש וכלים לתובנות קיימות.
-**פרויקט המחשב הפלנטרי נמצא כרגע בתצוגה מקדימה (נכון לספטמבר 2021)** - הנה איך תוכלו להתחיל לתרום לפתרונות קיימות באמצעות מדעי הנתונים.
+לדוגמה מוגבלת, בדקו את
+[Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+בחרו אזור קטן בסביבת סיאטל וטווח תאריכים ביולי 2023, והציגו סצנה אחת.
+תעדו את אוסף הנתונים, מזהה הפריט/, האזור, התאריכים, הערוצים ואפשרויות העיבוד לתצוגה.
+כיסוי עננים, רזולוציית החיישן, העונה וסולם הצבעים שנבחר יכולים כולם להשפיע על
+המסקנות שאפשר להסיק. תמונה יחידה אינה מוכיחה מגמת אקלים.
 
-* [בקשו גישה](https://planetarycomputer.microsoft.com/account/request) כדי להתחיל לחקור ולהתחבר לעמיתים.
-* [חקור את התיעוד](https://planetarycomputer.microsoft.com/docs/overview/about) כדי להבין את מערכי הנתונים וה-APIs הנתמכים.
-* חקור יישומים כמו [מעקב אחר מערכות אקולוגיות](https://analytics-lab.org/ecosystemmonitoring/) לקבלת השראה לרעיונות ליישומים.
+ה [מטלה](assignment.md) כוללת שאילתת מטא-נתונים ציבורית לפריט יחיד וגם אפשרות חלופית להמחשה
+מקומית. אף אחת מהן אינה דורשת מנוי Azure או חשבון Hub.
+קראו את רישיון כל אוסף ואת פרטי הייחוס לספק לפני העתקת
+נכסים; גישה ציבורית אינה אומרת שלכל מערך נתונים יש אותם תנאי שימוש מחדש.
+הורדה, עיבוד והעברת נתוני רסטר גדולים עדיין עלולים לעלות כסף.
 
-חשבו כיצד תוכלו להשתמש בהדמיית נתונים כדי לחשוף או להעצים תובנות רלוונטיות בתחומים כמו שינויי אקלים וכריתת יערות. או חשבו כיצד ניתן להשתמש בתובנות כדי ליצור חוויות משתמש חדשות שמניעות שינויים התנהגותיים לחיים ברי קיימא יותר.
+ב-11 בדצמבר 2026 ה-API של הקטלוג הציבורי החזיר את המטא-נתונים של הדוגמה המוגבלת,
+וגם קובץ ה `rendered_preview` PNG אוחזר ונבדק חזותית.
+הדבר מאשר את מסלול התצוגה המקדימה של ה-API הציבורי עבור סצנה אחת,/אך לא עבור כל אוסף או
+ממשק Explorer האינטראקטיבי. דפי Explorer של הקטלוג החזירו את מעטפת/יישום ה-JavaScript שלהם; אין בכך כשלעצמו כדי
+לאמת את האינטראקציה בדפדפן. ה **לא** מאמת את האינטראקציה בדפדפן. ה
+[שירות Planetary Computer Hub הופסק ב-6 ביוני 2024](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+; הודעת ההפסקה מבחינה בין שירות המחשוב המתארח הזה לבין הנתונים
+וממשקי ה-API הציבוריים. הוראות היסטוריות של Hub אינן תנאי מקדים לשיעור הזה.
+  
+חשבו כיצד תוכלו להשתמש בהמחשת נתונים כדי לחשוף או להבליט תובנות רלוונטיות בנושאים כמו שינויי אקלים וכריתת יערות. לחלופין, חשבו כיצד אפשר להשתמש בתובנות כדי ליצור חוויות משתמש חדשות שמעודדות שינויים התנהגותיים לטובת חיים בני קיימא יותר. 
 
 ## מדעי הנתונים + סטודנטים
 
-דיברנו על יישומים בעולם האמיתי בתעשייה ובמחקר, וחקרנו דוגמאות ליישומי מדעי הנתונים במדעי הרוח הדיגיטליים ובקיימות. אז איך תוכלו לבנות את הכישורים שלכם ולשתף את המומחיות שלכם כמתחילים במדעי הנתונים?
+דיברנו על יישומים מהעולם האמיתי בתעשייה ובמחקר, ובחנו דוגמאות ליישומי מדעי הנתונים במדעי הרוח הדיגיטליים ובקיימות. אז איך תוכלו לפתח את הכישורים שלכם ולחלוק את המומחיות שלכם כמתחילים בתחום מדעי הנתונים?
 
-הנה כמה דוגמאות לפרויקטים של סטודנטים במדעי הנתונים להשראה.
+הנה כמה דוגמאות לפרויקטים של סטודנטים בתחום מדעי הנתונים, שיוכלו לתת לכם השראה.
 
-* [בית הספר לקיץ במדעי הנתונים של MSR](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) עם [פרויקטים](https://github.com/msr-ds3) ב-GitHub שחוקרים נושאים כמו:
-   - [הטיה גזעית בשימוש בכוח על ידי המשטרה](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
-   - [אמינות מערכת הרכבת התחתית של ניו יורק](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
-* [דיגיטציה של תרבות חומרית: חקר התפלגויות חברתיות-כלכליות בסירקאפ](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc) - מאת [אורנלה אלטוניאן](https://twitter.com/ornelladotcom) והצוות בקלרמונט, באמצעות [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
+ * [בית הספר לקיץ למדעי הנתונים של MSR](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) עם GitHub [פרויקטים](https://github.com/msr-ds3) בנושאים כמו:
+    - [הטיה גזעית בשימוש המשטרה בכוח](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [GitHub](https://github.com/msr-ds3/stop-question-frisk)
+    - [אמינות מערכת הרכבת התחתית של ניו יורק](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [GitHub](https://github.com/msr-ds3/nyctransit)
+ * [דיגיטציה של תרבות חומרית: בחינת התפלגויות חברתיות-כלכליות בסירקאפ](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc)— מאת [Ornella Altunyan](https://twitter.com/ornelladotcom) והצוות ב-Claremont, תוך שימוש ב- [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
 
 ## 🚀 אתגר
 
-חפשו מאמרים שממליצים על פרויקטים במדעי הנתונים שמתאימים למתחילים - כמו [50 תחומי נושא אלו](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) או [21 רעיונות לפרויקטים אלו](https://www.intellspot.com/data-science-project-ideas) או [16 פרויקטים עם קוד מקור](https://data-flair.training/blogs/data-science-project-ideas/) שתוכלו לפרק ולהרכיב מחדש. ואל תשכחו לכתוב בלוג על מסעות הלמידה שלכם ולשתף את התובנות שלכם עם כולנו.
+חפשו מאמרים שממליצים על פרויקטים במדעי הנתונים המתאימים למתחילים, כמו [50 תחומי הנושאים האלה](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) או [21 רעיונות הפרויקטים האלה](https://www.intellspot.com/data-science-project-ideas) או [16 הפרויקטים האלה עם קוד המקור](https://data-flair.training/blogs/data-science-project-ideas/) שאפשר לפרק ולהרכיב מחדש. ואל תשכחו לכתוב בבלוג על מסע הלמידה שלכם ולשתף את כולנו בתובנות שלכם.
 
-## חידון לאחר ההרצאה
+## בחן לאחר ההרצאה
 
-## [חידון לאחר ההרצאה](https://ff-quizzes.netlify.app/en/ds/quiz/39)
+## [בחן לאחר ההרצאה](https://ff-quizzes.netlify.app/en/ds/quiz/39)
 
-## סקירה ולימוד עצמי
+## חזרה ולימוד עצמי
 
-רוצים לחקור עוד מקרי שימוש? הנה כמה מאמרים רלוונטיים:
-* [17 יישומים ודוגמאות במדעי הנתונים](https://builtin.com/data-science/data-science-applications-examples) - יולי 2021
-* [11 יישומים מדהימים במדעי הנתונים בעולם האמיתי](https://myblindbird.com/data-science-applications-real-world/) - מאי 2021
-* [מדעי הנתונים בעולם האמיתי](https://towardsdatascience.com/data-science-in-the-real-world/home) - אוסף מאמרים
-* [12 יישומים בעולם האמיתי במדעי הנתונים עם דוגמאות](https://www.scaler.com/blog/data-science-applications/) - מאי 2024
-* מדעי הנתונים ב: [חינוך](https://data-flair.training/blogs/data-science-in-education/), [חקלאות](https://data-flair.training/blogs/data-science-in-agriculture/), [פיננסים](https://data-flair.training/blogs/data-science-in-finance/), [סרטים](https://data-flair.training/blogs/data-science-at-movies/), [בריאות](https://onlinedegrees.sandiego.edu/data-science-health-care/) ועוד.
+רוצים לבחון מקרי שימוש נוספים? הנה כמה מאמרים רלוונטיים:
 
-## משימה
+ * [17 יישומים ודוגמאות של מדעי הנתונים](https://builtin.com/data-science/data-science-applications-examples) — יולי 2021
+ * [11 יישומים עוצרי נשימה של מדעי הנתונים בעולם האמיתי](https://myblindbird.com/data-science-applications-real-world/) — מאי 2021
+ * [מדעי הנתונים בעולם האמיתי](https://towardsdatascience.com/data-science-in-the-real-world/home) — אוסף מאמרים
+ * [12 יישומים של מדעי הנתונים בעולם האמיתי, עם דוגמאות](https://www.scaler.com/blog/data-science-applications/) — מאי 2024
+ * מדעי הנתונים ב: [חינוך](https://data-flair.training/blogs/data-science-in-education/), [חקלאות](https://data-flair.training/blogs/data-science-in-agriculture/), [פיננסים](https://data-flair.training/blogs/data-science-in-finance/), [סרטים](https://data-flair.training/blogs/data-science-at-movies/), [בריאות](https://onlinedegrees.sandiego.edu/data-science-health-care/) ועוד.
 
-[חקור מערך נתונים של מחשב פלנטרי](assignment.md)
+## מטלה
+
+[חקרו מערך נתונים של מחשב פלנטרי](assignment.md)
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי-דיוקים. המסמך המקורי בשפתו המקורית נחשב למקור הסמכותי. למידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי בני אדם. איננו נושאים באחריות לכל אי-הבנה או פרשנות שגויה הנובעת משימוש בתרגום זה.  
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,92 +1,98 @@
 # Bidra til Data Science for Beginners
 
-Takk for din interesse for å bidra til Data Science for Beginners-kurset! Vi ønsker bidrag fra fellesskapet velkommen.
+Takk for at du er interessert i å bidra til læreplanen for Data Science for Beginners! Vi ønsker bidrag fra fellesskapet velkommen.
 
 ## Innholdsfortegnelse
 
-- [Regler for oppførsel](../..)
-- [Hvordan kan jeg bidra?](../..)
-- [Kom i gang](../..)
-- [Retningslinjer for bidrag](../..)
-- [Prosess for pull requests](../..)
-- [Stilretningslinjer](../..)
-- [Bidragsyterlisensavtale](../..)
+- [Retningslinjer for god oppførsel](#code-of-conduct)
+- [Hvordan kan jeg bidra?](#how-can-i-contribute)
+- [Kom i gang](#getting-started)
+- [Retningslinjer for bidrag](#contribution-guidelines)
+- [Prosessen for pull-forespørsler](#pull-request-process)
+- [Retningslinjer for stil](#style-guidelines)
+- [Bidragsyterlisensavtale](#contributor-license-agreement)
 
-## Regler for oppførsel
+## Retningslinjer for god oppførsel
 
-Dette prosjektet har vedtatt [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).  
-For mer informasjon, se [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)  
-eller kontakt [opencode@microsoft.com](mailto:opencode@microsoft.com) med eventuelle spørsmål eller kommentarer.
+Dette prosjektet har tatt i bruk [Microsofts retningslinjer for god oppførsel for åpen kildekode](https://opensource.microsoft.com/codeofconduct/).
+Hvis du vil ha mer informasjon, kan du se [Vanlige spørsmål om retningslinjene for god oppførsel](https://opensource.microsoft.com/codeofconduct/faq/)
+eller kontakte [opencode@microsoft.com](mailto:opencode@microsoft.com) hvis du har flere spørsmål eller kommentarer.
 
 ## Hvordan kan jeg bidra?
 
 ### Rapportere feil
 
-Før du oppretter feilrapporter, sjekk eksisterende saker for å unngå duplikater. Når du lager en feilrapport, inkluder så mange detaljer som mulig:
+Hvis du har spørsmål om kurset eller oppsettet, kan du spørre i
+[den dedikerte Discord-kanalen](https://aka.ms/foundry/discord).
+Hvis du har funnet en reproduserbar feil i en leksjon eller et eksempel, bør du sjekke eksisterende
+[saker](https://github.com/microsoft/Data-Science-For-Beginners/issues) for å unngå duplikater.
+Hvis du er usikker på om problemet er en feil, kan du spørre på Discord og fortelle hva du har prøvd.
+Når du oppretter en feilrapport, bør du ta med så mange detaljer som mulig:
 
-- **Bruk en klar og beskrivende tittel**
+- **Bruk en tydelig og beskrivende tittel**
 - **Beskriv de nøyaktige trinnene for å gjenskape problemet**
-- **Gi spesifikke eksempler** (kodebiter, skjermbilder)
-- **Beskriv oppførselen du observerte og hva du forventet**
-- **Inkluder detaljer om miljøet ditt** (OS, Python-versjon, nettleser)
+- **Gi konkrete eksempler** (kodebiter, skjermbilder)
+- **Beskriv atferden du observerte, og hva du forventet**
+- **Ta med informasjon om miljøet ditt** (operativsystem, Python-versjon, nettleser)
+
+Ikke ta med påloggingsinformasjon eller private data i rapporter eller skjermbilder. Rapporter mistenkte
+sikkerhetssårbarheter privat, slik det er beskrevet i [SECURITY.md](SECURITY.md).
 
 ### Foreslå forbedringer
 
 Forslag til forbedringer er velkomne! Når du foreslår forbedringer:
 
-- **Bruk en klar og beskrivende tittel**
+- **Bruk en tydelig og beskrivende tittel**
 - **Gi en detaljert beskrivelse av den foreslåtte forbedringen**
 - **Forklar hvorfor denne forbedringen vil være nyttig**
-- **List opp lignende funksjoner i andre prosjekter, hvis aktuelt**
+- **Nevn eventuelle lignende funksjoner i andre prosjekter**
 
-### Bidra til dokumentasjon
+### Bidra til dokumentasjonen
 
-Forbedringer av dokumentasjonen er alltid verdsatt:
+Forbedringer av dokumentasjonen settes alltid pris på:
 
-- **Rett opp skrivefeil og grammatiske feil**
-- **Forbedre klarheten i forklaringer**
+- **Rett skrivefeil og grammatiske feil**
+- **Gjør forklaringene tydeligere**
 - **Legg til manglende dokumentasjon**
 - **Oppdater utdatert informasjon**
 - **Legg til eksempler eller brukstilfeller**
 
 ### Bidra med kode
 
-Vi ønsker kodebidrag velkommen, inkludert:
+Vi ønsker kodebidrag velkommen, blant annet:
 
 - **Nye leksjoner eller øvelser**
 - **Feilrettinger**
 - **Forbedringer av eksisterende notatbøker**
 - **Nye datasett eller eksempler**
-- **Forbedringer av quiz-applikasjonen**
+- **Forbedringer av quizprogrammet**
 
 ## Kom i gang
 
 ### Forutsetninger
 
-Før du bidrar, sørg for at du har:
+Før du bidrar, må du sørge for at du har:
 
 1. En GitHub-konto
 2. Git installert på systemet ditt
-3. Python 3.7+ og Jupyter installert
-4. Node.js og npm (for bidrag til quiz-appen)
-5. Kjennskap til kursstrukturen
+3. Python 3.12 eller 3.13 og rotens `requirements.txt` miljø for lokale Python-leksjoner
+4. Node.js og npm (for bidrag til quizprogrammet)
+5. Kjennskap til læreplanens struktur
 
-Se [INSTALLATION.md](INSTALLATION.md) for detaljerte installasjonsinstruksjoner.
+Se [INSTALLATION.md](INSTALLATION.md) for detaljerte instruksjoner om oppsett.
 
-### Fork og klon
+### Opprett en fork og klon den
 
-1. **Fork repository** på GitHub  
-2. **Klon din fork** lokalt:  
+1. **Opprett en fork av repositoriet** på GitHub
+2. **Klon forken din** lokalt:
    ```bash
    git clone https://github.com/YOUR-USERNAME/Data-Science-For-Beginners.git
    cd Data-Science-For-Beginners
    ```
-  
-3. **Legg til upstream remote**:  
+3. **Legg til et eksternt oppstrømslager**:
    ```bash
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
-  
 
 ### Opprett en gren
 
@@ -97,48 +103,49 @@ git checkout -b feature/your-feature-name
 # or
 git checkout -b fix/your-bug-fix
 ```
-  
-Navnekonvensjoner for grener:  
-- `feature/` - Nye funksjoner eller leksjoner  
-- `fix/` - Feilrettinger  
-- `docs/` - Dokumentasjonsendringer  
-- `refactor/` - Omstrukturering av kode  
+
+Navnekonvensjoner for grener:
+
+- `feature/` - Nye funksjoner eller leksjoner
+- `fix/` - Feilrettinger
+- `docs/` - Dokumentasjonsendringer
+- `refactor/` - Refaktorering av kode
 
 ## Retningslinjer for bidrag
 
 ### For leksjonsinnhold
 
-Når du bidrar med leksjoner eller endrer eksisterende:
+Når du bidrar med leksjoner eller endrer eksisterende leksjoner:
 
-1. **Følg den eksisterende strukturen**:  
-   - README.md med leksjonsinnhold  
-   - Jupyter-notatbok med øvelser  
-   - Oppgave (hvis aktuelt)  
-   - Lenke til quiz før og etter leksjonen  
+1. **Følg den eksisterende strukturen**:
+   - README.md med leksjonsinnhold
+   - Jupyter-notatbok med øvelser
+   - Oppgave (hvis aktuelt)
+   - Lenke til forkunnskaps- og etterfølgende quizer
 
-2. **Inkluder disse elementene**:  
-   - Klare læringsmål  
-   - Trinnvise forklaringer  
-   - Kodeeksempler med kommentarer  
-   - Øvelser for praksis  
-   - Lenker til ekstra ressurser  
+2. **Ta med følgende elementer**:
+   - Tydelige læringsmål
+   - Trinnvise forklaringer
+   - Kodeeksempler med kommentarer
+   - Øvelser til egenøving
+   - Lenker til flere ressurser
 
-3. **Sørg for tilgjengelighet**:  
-   - Bruk klart, enkelt språk  
-   - Gi alt-tekst for bilder  
-   - Inkluder kodekommentarer  
-   - Ta hensyn til ulike læringsstiler  
+3. **Sørg for tilgjengelighet**:
+   - Bruk et tydelig og enkelt språk
+   - Legg til alternativ tekst for bilder
+   - Ta med kodekommentarer
+   - Ta hensyn til ulike læringsstiler
 
 ### For Jupyter-notatbøker
 
-1. **Tøm alle utdata** før du committer:  
+1. **Fjern alle utdata** før du utfører en commit:
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
-  
-2. **Inkluder markdown-celler** med forklaringer  
 
-3. **Bruk konsekvent formatering**:  
+2. **Ta med Markdown-celler** med forklaringer
+
+3. **Bruk konsekvent formatering**:
    ```python
    # Import libraries at the top
    import pandas as pd
@@ -149,12 +156,12 @@ Når du bidrar med leksjoner eller endrer eksisterende:
    # Add comments for complex operations
    # Follow PEP 8 style guidelines
    ```
-  
-4. **Test notatboken** fullstendig før innsending  
+
+4. **Test notatboken** grundig før innsending
 
 ### For Python-kode
 
-Følg [PEP 8](https://www.python.org/dev/peps/pep-0008/) stilretningslinjer:
+Følg [PEP 8](https://www.python.org/dev/peps/pep-0008/) retningslinjene for stil:
 
 ```python
 # Good practices
@@ -171,196 +178,195 @@ def calculate_mean(data):
     """
     return sum(data) / len(data)
 ```
-  
 
-### For bidrag til quiz-appen
+### For bidrag til quizprogrammet
 
-Når du endrer quiz-applikasjonen:
+Når du endrer quizprogrammet:
 
-1. **Test lokalt**:  
+1. **Test lokalt**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
-  
-2. **Kjør linter**:  
+
+2. **Kjør linting**:
    ```bash
    npm run lint
    ```
-  
-3. **Bygg vellykket**:  
+
+3. **Sørg for at byggingen fullføres**:
    ```bash
    npm run build
    ```
-  
-4. **Følg Vue.js stilguide** og eksisterende mønstre  
+
+4. **Følg stilveiledningen for Vue.js** og eksisterende mønstre
 
 ### For oversettelser
 
 Når du legger til eller oppdaterer oversettelser:
 
-1. Følg strukturen i `translations/`-mappen  
-2. Bruk språkkoden som mappenavn (f.eks. `fr` for fransk)  
-3. Oppretthold samme filstruktur som den engelske versjonen  
-4. Oppdater quiz-lenker for å inkludere språkparameter: `?loc=fr`  
-5. Test alle lenker og formatering  
+1. Følg strukturen i `translations/` mappen
+2. Bruk språkkoden som mappenavn (f.eks. `fr` for fransk)
+3. Behold samme filstruktur som den engelske versjonen
+4. Oppdater quizlenkene slik at de inkluderer språkparameteren: `?loc=fr`
+5. Test alle lenker og all formatering
 
-## Prosess for pull requests
+## Prosessen for pull-forespørsler
 
 ### Før innsending
 
-1. **Oppdater grenen din** med de nyeste endringene:  
+1. **Oppdater grenen din** med de nyeste endringene:
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
-  
-2. **Test endringene dine**:  
-   - Kjør alle endrede notatbøker  
-   - Test quiz-appen hvis den er endret  
-   - Verifiser at alle lenker fungerer  
-   - Sjekk for skrivefeil og grammatiske feil  
 
-3. **Commit endringene dine**:  
+2. **Test endringene dine**:
+   - Kjør alle endrede notatbøker
+   - Test quizprogrammet hvis det er endret
+   - Kontroller at alle lenker fungerer
+   - Se etter stave- og grammatikkfeil
+
+3. **Utfør commit av endringene dine**:
    ```bash
    git add .
    git commit -m "Brief description of changes"
    ```
-  
-   Skriv klare commit-meldinger:  
-   - Bruk nåtid ("Legg til funksjon" ikke "La til funksjon")  
-   - Bruk imperativ form ("Flytt markøren til..." ikke "Flytter markøren til...")  
-   - Begrens første linje til 72 tegn  
-   - Referer til saker og pull requests når relevant  
+   
+   Skriv tydelige commit-meldinger:
+   - Bruk presens («Add feature», ikke «Added feature»)
+   - Bruk imperativ («Move cursor to...», ikke «Moves cursor to...»)
+   - Begrens den første linjen til 72 tegn
+   - Henvis til saker og pull-forespørsler når det er relevant
 
-4. **Push til din fork**:  
+4. **Push til forken din**:
    ```bash
    git push origin feature/your-feature-name
    ```
-  
 
-### Opprette pull request
+### Opprett pull-forespørselen
 
-1. Gå til [repository](https://github.com/microsoft/Data-Science-For-Beginners)  
-2. Klikk "Pull requests" → "New pull request"  
-3. Klikk "compare across forks"  
-4. Velg din fork og gren  
-5. Klikk "Create pull request"  
+1. Gå til [repositoriet](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Klikk på «Pull requests» → «New pull request»
+3. Klikk på «compare across forks»
+4. Velg forken og grenen din
+5. Klikk på «Create pull request»
 
 ### Format for PR-tittel
 
-Bruk klare, beskrivende titler med følgende format:
+Bruk tydelige og beskrivende titler i dette formatet:
 
-```
+```text
 [Component] Brief description
 ```
-  
-Eksempler:  
-- `[Lesson 7] Rett Python-notatbok importfeil`  
-- `[Quiz App] Legg til tysk oversettelse`  
-- `[Docs] Oppdater README med nye forutsetninger`  
-- `[Fix] Korriger datapath i visualiseringsleksjon`  
+
+Eksempler:
+
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
 ### PR-beskrivelse
 
-Inkluder i PR-beskrivelsen:
+Ta med følgende i PR-beskrivelsen:
 
-- **Hva**: Hvilke endringer har du gjort?  
-- **Hvorfor**: Hvorfor er disse endringene nødvendige?  
-- **Hvordan**: Hvordan implementerte du endringene?  
-- **Testing**: Hvordan testet du endringene?  
-- **Skjermbilder**: Inkluder skjermbilder for visuelle endringer  
-- **Relaterte saker**: Lenke til relaterte saker (f.eks. "Fixes #123")  
+- **Hva**: Hvilke endringer har du gjort?
+- **Hvorfor**: Hvorfor er disse endringene nødvendige?
+- **Hvordan**: Hvordan implementerte du endringene?
+- **Testing**: Hvordan testet du endringene?
+- **Skjermbilder**: Ta med skjermbilder av visuelle endringer
+- **Relaterte saker**: Lenke til relaterte saker (f.eks. «Fixes #123")
 
-### Gjennomgangsprosess
+### Gjennomgangsprosessen
 
-1. **Automatiske sjekker** vil kjøre på din PR  
-2. **Vedlikeholdere vil gjennomgå** bidraget ditt  
-3. **Svar på tilbakemeldinger** ved å gjøre ytterligere commits  
-4. Når godkjent, vil en **vedlikeholder merge** din PR  
+1. **Automatiske kontroller** kjøres på PR-en din
+2. **Vedlikeholderne vil gjennomgå** bidraget ditt
+3. **Følg opp tilbakemeldinger** ved å gjøre flere commits
+4. Når den er godkjent, vil en **vedlikeholder slå sammen** PR-en din
 
-### Etter at PR-en din er merget
+### Etter at PR-en er slått sammen
 
-1. Slett grenen din:  
+1. Slett grenen din:
    ```bash
    git branch -d feature/your-feature-name
    git push origin --delete feature/your-feature-name
    ```
-  
-2. Oppdater din fork:  
+
+2. Oppdater forken din:
    ```bash
    git checkout main
    git pull upstream main
    git push origin main
    ```
-  
 
-## Stilretningslinjer
+## Retningslinjer for stil
 
 ### Markdown
 
-- Bruk konsekvente overskriftsnivåer  
-- Inkluder tomme linjer mellom seksjoner  
-- Bruk kodeblokker med språkspesifikasjoner:  
+- Bruk konsekvente overskriftsnivåer
+- Ha tomme linjer mellom avsnittene
+- Bruk kodeblokker med språkangivelse:
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-  
-- Legg til alt-tekst til bilder: `![Alt-tekst](../../translated_images/no/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`  
-- Hold linjelengder rimelige (rundt 80-100 tegn)  
+- Legg til alternativ tekst for bilder: `![Alt text](image.png)`
+- Hold linjelengdene på et rimelig nivå (omtrent 80–100 tegn)
 
 ### Python
 
-- Følg PEP 8 stilguide  
-- Bruk meningsfulle variabelnavn  
-- Legg til docstrings til funksjoner  
-- Inkluder type hints der det er passende:  
+- Følg stilveiledningen i PEP 8
+- Bruk beskrivende variabelnavn
+- Legg til docstrings i funksjoner
+- Ta med typehint der det passer:
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
       return df
   ```
-  
 
 ### JavaScript/Vue.js
 
-- Følg Vue.js 2 stilguide  
-- Bruk den medfølgende ESLint-konfigurasjonen  
-- Skriv modulære, gjenbrukbare komponenter  
-- Legg til kommentarer for kompleks logikk  
+- Følg de eksisterende mønstrene for Vue.js 3-komponenter
+- Bruk den medfølgende ESLint-konfigurasjonen
+- Skriv modulære komponenter som kan gjenbrukes
+- Legg til kommentarer for kompleks logikk
 
 ### Filorganisering
 
-- Hold relaterte filer samlet  
-- Bruk beskrivende filnavn  
-- Følg eksisterende katalogstruktur  
-- Ikke commit unødvendige filer (.DS_Store, .pyc, node_modules, etc.)  
+- Hold relaterte filer samlet
+- Bruk beskrivende filnavn
+- Følg den eksisterende katalogstrukturen
+- Ikke inkluder unødvendige filer i commits (.DS_Store, .pyc, node_modules, osv.)
 
 ## Bidragsyterlisensavtale
 
-Dette prosjektet ønsker bidrag og forslag velkommen. De fleste bidrag krever at du  
-godtar en Bidragsyterlisensavtale (CLA) som erklærer at du har rett til,  
-og faktisk gir oss rettighetene til å bruke ditt bidrag. For detaljer, besøk  
+Dette prosjektet ønsker bidrag og forslag velkommen. De fleste bidrag krever at du
+godtar en bidragsyterlisensavtale (CLA) der du erklærer at du har rett til å
+og faktisk gir oss rettighetene til å bruke bidraget ditt. Du finner mer informasjon på
 https://cla.microsoft.com.
 
-Når du sender inn en pull request, vil en CLA-bot automatisk avgjøre om du trenger  
-å gi en CLA og dekorere PR-en deretter (f.eks. etikett, kommentar). Følg bare  
-instruksjonene gitt av boten. Du trenger bare å gjøre dette én gang på tvers av alle repositories som bruker vår CLA.
+Når du sender inn en pull-forespørsel, avgjør en CLA-bot automatisk om du må
+levere en CLA, og merker PR-en på riktig måte (f.eks. med en etikett eller kommentar). Følg ganske enkelt
+instruksjonene fra boten. Du trenger bare å gjøre dette én gang for alle repositorier som bruker CLA-en vår.
 
 ## Spørsmål?
 
-- Sjekk vår [Discord-kanal #data-science-for-beginners](https://aka.ms/ds4beginners/discord)  
-- Bli med i vårt [Discord-fellesskap](https://aka.ms/ds4beginners/discord)  
-- Gå gjennom eksisterende [saker](https://github.com/microsoft/Data-Science-For-Beginners/issues) og [pull requests](https://github.com/microsoft/Data-Science-For-Beginners/pulls)  
+Hvis du trenger hjelp med kurset eller oppsettet, kan du spørre i
+[den dedikerte Discord-kanalen](https://aka.ms/foundry/discord).
+Se [SUPPORT.md](SUPPORT.md) for veiledninger om oppsett og
+instruksjoner for rapportering av reproduserbare feil eller forespørsler om funksjoner.
 
 ## Takk!
 
-Dine bidrag gjør dette kurset bedre for alle. Takk for at du tar deg tid til å bidra!
+Bidragene dine gjør denne læreplanen bedre for alle. Takk for at du tar deg tid til å bidra!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

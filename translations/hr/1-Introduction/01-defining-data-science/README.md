@@ -11,6 +11,7 @@
 ## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Što su podaci?
+
 U svakodnevnom životu stalno smo okruženi podacima. Tekst koji sada čitate podatak je. Popis telefonskih brojeva vaših prijatelja u pametnom telefonu također je podatak, kao i trenutačno vrijeme prikazano na vašem satu. Kao ljudi prirodno radimo s podacima kada brojimo novac koji imamo ili pišemo pisma prijateljima.
 
 Međutim, podaci su postali mnogo važniji pojavom računala. Glavna je uloga računala obavljati izračune, ali za to su im potrebni podaci. Stoga moramo razumjeti kako računala pohranjuju i obrađuju podatke.
@@ -33,6 +34,7 @@ Ova definicija ističe sljedeće važne aspekte znanosti o podacima:
 > Još jedan važan aspekt znanosti o podacima jest proučavanje načina prikupljanja, pohrane i obrade podataka pomoću računala. Dok nam statistika daje matematičke temelje, znanost o podacima primjenjuje matematičke koncepte kako bi iz podataka doista izvukla uvide.
 
 Jedan od načina (koji se pripisuje [Jimu Grayu](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) promatranja znanosti o podacima jest da je smatramo zasebnom paradigmom znanosti:
+
 * **Empirijska**, u kojoj se uglavnom oslanjamo na opažanja i rezultate eksperimenata
 * **Teorijska**, u kojoj novi koncepti nastaju iz postojećeg znanstvenog znanja
 * **Računalna**, u kojoj otkrivamo nova načela na temelju računalnih eksperimenata
@@ -45,35 +47,35 @@ Budući da su podaci sveprisutni, i sama znanost o podacima široko je područje
 <dl>
 <dt>Baze podataka</dt>
 <dd>
-Ključno je pitanje <b>kako pohraniti</b> podatke, odnosno kako ih strukturirati tako da se mogu brže obrađivati. Postoje različite vrste baza podataka koje pohranjuju strukturirane i nestrukturirane podatke, a koje <a href="../../2-Working-With-Data/README.md">ćemo razmotriti u našem tečaju</a>.
+Ključno je razmotriti <b>kako pohraniti</b> podatke, odnosno kako ih strukturirati tako da se mogu brže obrađivati. Postoje različite vrste baza podataka koje pohranjuju strukturirane i nestrukturirane podatke, a koje ćemo <a href="../../2-Working-With-Data/README.md">obraditi na našem kolegiju</a>.
 </dd>
 <dt>Veliki podaci</dt>
 <dd>
-Često trebamo pohraniti i obraditi vrlo velike količine podataka relativno jednostavne strukture. Postoje posebni pristupi i alati za distribuiranu pohranu tih podataka na računalnom klasteru i njihovu učinkovitu obradu.
+Često je potrebno pohraniti i obraditi vrlo velike količine podataka relativno jednostavne strukture. Postoje posebni pristupi i alati za pohranu tih podataka na distribuiran način u računalnom klasteru i njihovu učinkovitu obradu.
 </dd>
 <dt>Strojno učenje</dt>
 <dd>
-Jedan je način razumijevanja podataka <b>izgraditi model</b> koji će moći predvidjeti željeni ishod. Razvoj modela na temelju podataka naziva se <b>strojno učenje</b>. Ako želite saznati više, pogledajte naš <a href="https://aka.ms/ml-beginners">program Strojno učenje za početnike</a> koji se bavi tom temom.
+Jedan od načina za razumijevanje podataka jest <b>izgraditi model</b> koji će moći predvidjeti željeni ishod. Razvoj modela na temelju podataka naziva se <b>strojnim učenjem</b>. Možete pogledati naš <a href="https://aka.ms/ml-beginners">Nastavni plan za strojno učenje za početnike</a> kako biste saznali više o tome.
 </dd>
 <dt>Umjetna inteligencija</dt>
 <dd>
-Umjetna inteligencija (AI) također se oslanja na podatke i uključuje izgradnju vrlo složenih modela koji oponašaju ljudske misaone procese. Strojno učenje jedno je od područja umjetne inteligencije. Metode umjetne inteligencije često nam omogućuju pretvaranje nestrukturiranih podataka (primjerice prirodnog jezika) u strukturirane uvide.
+Umjetna inteligencija (UI) razvija sustave koji izvršavaju zadatke poput zaključivanja, percepcije i obrade jezika. Neki pristupi koriste modele naučene iz podataka, a drugi izričita pravila. Strojno učenje jedno je od područja umjetne inteligencije. Ti sustavi mogu pomoći u izdvajanju strukturiranih informacija iz teksta ili slika, no njihova predviđanja ne pokazuju razumijevanje nalik ljudskom.
 </dd>
 <dt>Vizualizacija</dt>
 <dd>
-Ogromne količine podataka čovjeku su nerazumljive, ali kada pomoću njih izradimo korisne vizualizacije, možemo ih bolje razumjeti i donijeti neke zaključke. Stoga je važno poznavati mnogo načina vizualizacije informacija, što ćemo obraditi u <a href="../../3-Data-Visualization/README.md">odjeljku 3</a> našeg tečaja. Srodna područja također uključuju <b>infografiku</b>i <b>interakciju čovjeka i računala</b> općenito. 
+Ogromne količine podataka čovjeku su neshvatljive, no kada na temelju tih podataka izradimo korisne vizualizacije, možemo ih bolje razumjeti i izvući neke zaključke. Stoga je važno poznavati mnoge načine vizualizacije informacija – nešto što ćemo obraditi u <a href="../../3-Data-Visualization/README.md">3. poglavlju</a> našeg kolegija. Povezana područja uključuju <b>Infografiku</b>, kao i <b>interakciju čovjeka i računala</b> općenito. 
 </dd>
 </dl>
 
 ## Vrste podataka
 
-Kao što smo već spomenuli, podaci su posvuda. Samo ih trebamo prikupiti na odgovarajući način!  Korisno je razlikovati **strukturirane** i **nestrukturirane** podatke. Prvi su obično prikazani u dobro strukturiranom obliku, često kao jedna tablica ili više njih, dok su drugi samo zbirka datoteka. Ponekad možemo govoriti i o **polustrukturiranim** podacima, koji imaju neku vrstu strukture, ali ona može znatno varirati.
+Kao što smo već spomenuli, podaci su posvuda. Korisno je razlikovati između **strukturiranih** i **nestrukturiranih** prikaza. Strukturirani podaci slijede definiranu shemu, često u obliku tablice ili zbirke tablica. Nestrukturirani sadržaj, poput proze ili slike, ne slijedi izravno tabličnu shemu. **Polustrukturirani** podaci koriste značajke kao što su imenovana polja ili oznake, a da pritom ne moraju dijeliti jedan fiksni raspored tablice. Datoteka može sadržavati bilo koji od ovih prikaza.
 
 | Strukturirani                                                                   | Polustrukturirani                                                                                | Nestrukturirani                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Popis ljudi i njihovih telefonskih brojeva                                      | Stranice Wikipedije s poveznicama                                                                     | Tekst enciklopedije Britannica        |
-| Temperatura u svim prostorijama zgrade za svaku minutu u posljednjih 20 godina | Zbirka znanstvenih radova u formatu JSON s autorima, datumom objave i sažetkom | Dijeljeni prostor za datoteke s poslovnim dokumentima     |
-| Podaci o dobi i spolu svih ljudi koji ulaze u zgradu                  | Internetske stranice                                                                                 | Izvorni videosignal nadzorne kamere |
+| Popis osoba s njihovim telefonskim brojevima                                      | Stranice Wikipedije s poveznicama                                                                     | Tekst Encyclopedije Britannice        |
+| Temperatura u svim prostorijama zgrade svake minute tijekom posljednjih 20 godina | Zbirka znanstvenih radova u JSON formatu s autorima, datumom objave i sažetkom | Dijeljena mapa s korporativnim dokumentima     |
+| Broj posjetitelja koji ulaze u zgradu po satu                              | Internetske stranice                                                                                 | Slike koje se upotrebljavaju uz dopuštenje             |
 
 ## Gdje pronaći podatke
 
@@ -81,15 +83,14 @@ Postoji mnogo mogućih izvora podataka i nemoguće ih je sve navesti! Ipak, spom
 
 * **Strukturirani**
   - **Internet stvari** (IoT), uključujući podatke s različitih senzora, kao što su senzori temperature ili tlaka, pruža mnogo korisnih podataka. Primjerice, ako je poslovna zgrada opremljena IoT senzorima, možemo automatski upravljati grijanjem i rasvjetom kako bismo smanjili troškove. 
-  - **Ankete** koje tražimo od korisnika da ispune nakon kupnje ili posjeta mrežnoj stranici.
-  - **Analiza ponašanja** može nam, primjerice, pomoći razumjeti koliko duboko korisnik istražuje mrežnu stranicu i koji je uobičajeni razlog njezina napuštanja.
+  - **Ankete** koje tražimo od korisnika da ispune nakon kupnje ili nakon posjeta web-mjestu.
+  - **Analiza ponašanja** može nam, primjerice, pomoći da razumijemo koliko duboko korisnik istražuje web-mjesto i koji je tipičan razlog njegova napuštanja.
 * **Nestrukturirani**
-  - **Tekstovi** mogu biti bogat izvor uvida, poput ukupne **ocjene sentimenta**, ili izdvojenih ključnih riječi i semantičkog značenja.
-  - **Slike** ili **videozapisi**. Videozapis nadzorne kamere može se upotrijebiti za procjenu prometa na cesti i obavještavanje ljudi o mogućim prometnim gužvama.
-  - Web poslužitelja **dnevnici** mogu se koristiti za utvrđivanje stranica našeg web-mjesta koje se najčešće posjećuju i trajanja tih posjeta.
-* Polustrukturirani
-  - **Društvenih mreža** grafovi mogu biti izvrstan izvor podataka o osobnosti korisnika i potencijalnoj učinkovitosti širenja informacija.
-  - Kada imamo mnogo fotografija sa zabave, možemo pokušati izdvojiti podatke o **grupnoj dinamici** izradom grafa ljudi koji se međusobno fotografiraju.
+  - **Tekstovi** mogu biti bogat izvor uvida, kao što je ukupna **ocjena sentimenta**, ili izdvajanje ključnih riječi i semantičkog značenja.
+  - **Slike** ili **videozapisi**. Videozapis s nadzorne kamere može se koristiti za procjenu prometa na cesti i obavještavanje ljudi o mogućim prometnim gužvama.
+* **Polustrukturirani**
+  - Web-poslužiteljski **zapisnici**, kao što su JSON zapisi, mogu pomoći u brojanju zahtjeva za različite stranice. Sama vremenska oznaka zahtjeva ne govori nam koliko je dugo netko čitao stranicu.
+  - **Zapisi s društvenih mreža** mogu opisivati veze i interakcije. Oni ne utvrđuju nečiju osobnost ni namjere. Osobne podatke prikupljajte i analizirajte samo uz odgovarajuću svrhu i dopuštenje.
 
 Poznavanjem različitih mogućih izvora podataka možete razmišljati o različitim scenarijima u kojima se tehnike znanosti o podacima mogu primijeniti za bolje razumijevanje situacije i poboljšanje poslovnih procesa. 
 
@@ -100,28 +101,28 @@ U znanosti o podacima usredotočujemo se na sljedeće korake u životnom ciklusu
 <dl>
 <dt>1) Prikupljanje podataka</dt>
 <dd>
-Prvi je korak prikupiti podatke. Iako to u mnogim slučajevima može biti jednostavan postupak, primjerice kada podaci iz web-aplikacije pristižu u bazu podataka, ponekad moramo upotrijebiti posebne tehnike. Na primjer, količina podataka s IoT senzora može biti prevelika pa je dobra praksa koristiti završne točke s međuspremnikom, kao što je IoT Hub, za prikupljanje svih podataka prije daljnje obrade.
+Prvi je korak prikupiti podatke. Iako je to u mnogim slučajevima jednostavan postupak, primjerice kada podaci iz web-aplikacije pristižu u bazu podataka, ponekad moramo primijeniti posebne tehnike. Primjerice, podataka s IoT senzora može biti previše, pa je dobro upotrijebiti međuspremničke krajnje točke kao što je IoT Hub kako bi se prikupili svi podaci prije daljnje obrade.
 </dd>
 <dt>2) Pohrana podataka</dt>
 <dd>
-Pohrana podataka može biti izazovna, osobito kada je riječ o velikim podacima. Pri odlučivanju o načinu pohrane podataka ima smisla predvidjeti kako ćete ih u budućnosti željeti pretraživati. Podaci se mogu pohraniti na nekoliko načina:
+Pohrana podataka može biti zahtjevna, osobito kada je riječ o velikim podacima. Pri odlučivanju o načinu pohrane podataka ima smisla unaprijed razmotriti kako ćete ih ubuduće htjeti dohvaćati. Podatke je moguće pohraniti na nekoliko načina:
 <ul>
-<li>Relacijska baza podataka pohranjuje skup tablica i za njihovo pretraživanje koristi poseban jezik SQL. Tablice su obično organizirane u različite skupine koje se nazivaju sheme. U mnogim slučajevima podatke moramo pretvoriti iz izvornog oblika kako bi odgovarali shemi.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> baza podataka, kao što je <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, ne nameće sheme podacima i omogućuje pohranu složenijih podataka, primjerice hijerarhijskih JSON dokumenata ili grafova. Međutim, NoSQL baze podataka nemaju bogate mogućnosti postavljanja upita koje nudi SQL i ne mogu osigurati referencijalni integritet, odnosno pravila o strukturi podataka u tablicama i odnosima među tablicama.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Podatkovno jezero</a> služi za pohranu velikih zbirki podataka u izvornom, nestrukturiranom obliku. Podatkovna jezera često se koriste za velike podatke kada svi podaci ne mogu stati na jedno računalo pa ih mora pohraniti i obraditi klaster poslužitelja. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> format je podataka koji se često koristi za velike podatke.</li> 
+<li>Relacijska baza podataka pohranjuje skup tablica i za njihovo dohvaćanje upotrebljava poseban jezik nazvan SQL. Tablice su obično organizirane u različite grupe koje se nazivaju shemama. U mnogim slučajevima podatke moramo pretvoriti iz izvornog oblika kako bi odgovarali shemi.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> sustavi mogu pohranjivati dokumente, parove ključ-vrijednost, grafove ili druge modele. Primjerice, Azure Cosmos DB for NoSQL pohranjuje JSON dokumente i podržava upite nalik SQL-u. Provjera valjanosti sheme, spajanja i ograničenja veza razlikuju se ovisno o proizvodu; fleksibilna shema ne uklanja potrebu za provjerom valjanosti podataka.</li>
+<li>Jedno <a href="https://en.wikipedia.org/wiki/Data_lake">jezero podataka</a> može sadržavati strukturirane, polustrukturirane i nestrukturirane podatke u izvornom ili obrađenom obliku. Za velike zbirke možda će biti potrebna distribuirana obrada. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, primjerice, format je usmjeren na stupce za strukturirane tablične podatke koji se često pohranjuju u jezeru podataka.</li>
 </ul>
 </dd>
 <dt>3) Obrada podataka</dt>
 <dd>
-Ovo je najuzbudljiviji dio životnog ciklusa podataka, koji uključuje pretvaranje podataka iz izvornog oblika u oblik koji se može koristiti za vizualizaciju/treniranje modela. Pri radu s nestrukturiranim podacima, kao što su tekst ili slike, možda ćemo morati primijeniti neke tehnike umjetne inteligencije kako bismo izdvojili <b>značajke</b> iz podataka i tako ih pretvorili u strukturirani oblik.
+Ovo je najuzbudljiviji dio putovanja podataka, koji obuhvaća pretvaranje podataka iz izvornog oblika u oblik koji se može upotrijebiti za vizualizaciju/treniranje modela. Pri radu s nestrukturiranim podacima kao što su tekst ili slike možda ćemo morati primijeniti neke tehnike umjetne inteligencije kako bismo izdvojili <b>značajke</b> iz podataka i tako ih pretvorili u strukturirani oblik.
 </dd>
 <dt>4) Vizualizacija / Ljudski uvidi</dt>
 <dd>
-Da bismo razumjeli podatke, često ih moramo vizualizirati. Kada imamo na raspolaganju mnogo različitih tehnika vizualizacije, možemo pronaći odgovarajući prikaz koji će nam pružiti uvid. Stručnjak za podatke često se mora „igrati podacima”, više ih puta vizualizirati i tražiti odnose među njima. Također možemo primijeniti statističke tehnike za provjeru hipoteze ili dokazivanje korelacije između različitih podataka.   
+Često moramo vizualizirati podatke kako bismo ih razumjeli. Različiti prikazi mogu otkriti obrasce, nedostatke ili neočekivane vrijednosti. Statističke tehnike pomažu u procjeni hipoteza i kvantificiranju povezanosti, no uočena korelacija ne dokazuje uzročnost.
 </dd>
 <dt>5) Treniranje prediktivnog modela</dt>
 <dd>
-Budući da je krajnji cilj znanosti o podacima omogućiti donošenje odluka na temelju podataka, možemo upotrijebiti tehnike <a href="http://github.com/microsoft/ml-for-beginners">strojnog učenja</a> za izgradnju prediktivnog modela. Zatim ga možemo koristiti za predviđanja na temelju novih skupova podataka slične strukture.
+Budući da je krajnji cilj znanosti o podacima omogućiti donošenje odluka na temelju podataka, možda ćemo htjeti primijeniti tehnike <a href="http://github.com/microsoft/ml-for-beginners">strojnog učenja</a> za izradu prediktivnog modela. Zatim ga možemo upotrijebiti za predviđanja na temelju novih skupova podataka slične strukture.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Možemo početi pitanjem „Što se može digitalizirati?” Najjednostavnije bi
 
 Kada počnemo analizirati rezultate testova s višestrukim izborom, možemo pokušati utvrditi koje pojmove učenici teško razumiju i upotrijebiti te informacije za poboljšanje sadržaja. Da bismo to učinili, testove trebamo osmisliti tako da se svako pitanje odnosi na određeni pojam ili skup znanja.
 
-Ako želimo ići korak dalje, možemo prikazati vrijeme potrebno za svaki modul u odnosu na dobnu kategoriju učenika. Mogli bismo otkriti da je nekim dobnim kategorijama potrebno neprikladno mnogo vremena za dovršetak modula ili da učenici odustaju prije nego što ga dovrše. To nam može pomoći da damo preporuke o dobi za modul i smanjimo nezadovoljstvo ljudi zbog pogrešnih očekivanja.
+Mogli bismo usporediti i obrasce dovršavanja u različitim uvjetima učenja, primjerice ovisno o vrsti uređaja ili dostupnosti mirnog prostora za učenje, kada se ti podaci mogu prikupiti na odgovarajući način. Samo vrijeme dovršavanja ne mjeri sposobnost: na njega mogu utjecati prethodno iskustvo, pristupačnost, prekidi i kvaliteta internetske veze. Prije izmjena tečaja kombinirajte ta mjerenja s povratnim informacijama polaznika koje daju dobrovoljno, umjesto da isključujete polaznike na temelju dobi ili neke druge demografske kategorije.
+
+## Ciljevi učenja i preduvjeti
+
+Opisat ćete proces znanosti o podacima, razlikovati opažanje od opravdanog zaključka i pratiti tekstualni primjer od prikupljanja do vizualizacije. Nije potrebno prethodno znanje statistike; osnovno poznavanje Pythona korisno je za rad s izbornom bilježnicom. Upotrijebite glavni [vodič za instalaciju](../../INSTALLATION.md).
+
+Prije prikupljanja podataka odredite svrhu, dozvole i razdoblje čuvanja. Korisna analiza može završiti jasnom vizualizacijom ili odlukom; treniranje prediktivnog modela nije uvijek nužno.
 
 ## 🚀 Izazov
+
+### Postavljanje i očekivani rezultat
+
+Slijedite korijenski [vodič za instalaciju](../../INSTALLATION.md) i instalirajte njegove preduvjete prije odabira jezgre bilježnice. Pokrenite svaku bilježnicu iz njezina vlastitog direktorija. Pristup Wikipediji uživo potreban je prema zadanim postavkama; u bilježnici je objašnjeno kako navesti spremljeni HTML članak pomoću `WIKIPEDIA_HTML` kada ste izvan mreže. Nedostupan članak predstavlja blokirani korak dohvaćanja, a ne uspješnu analizu s praznim rezultatom.
+
+Bilježnica generira neprazan tekst članka, ocjene ključnih riječi, stupčasti grafikon i oblak riječi u `outputs` (ili `COURSE_OUTPUT_DIR`). Nikad ne prepisuje praćenu ilustraciju. Bilježnica [s referentnim primjerom](solution/notebook.ipynb) analizira strojno učenje; poredak ovisi o dohvaćenom članku. Usporedite barem tri fraze i objasnite zašto ocjena ključne riječi nije znanstveni zaključak.
 
 U ovom ćemo izazovu pokušati pronaći pojmove povezane s područjem podatkovne znanosti analizom tekstova. Preuzet ćemo članak s Wikipedije o podatkovnoj znanosti, preuzeti i obraditi tekst, a zatim izraditi oblak riječi poput ovoga:
 

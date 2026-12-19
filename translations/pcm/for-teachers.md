@@ -2,19 +2,29 @@
 
 You wan use dis curriculum for your classroom? Abeg feel free!
 
-In fact, you fit use am inside GitHub sef by using GitHub Classroom.
+You fit share lesson links through your course website and use GitHub repositories
+to share starter code and collect students' work. Keep the full curriculum
+together or prepare one smaller template for one lesson; a separate repository for
+every lesson no be compulsory.
 
-To do am, fork dis repo. You go need create repo for each lesson, so you go need to separate each folder into different repo. Like dat, [GitHub Classroom](https://classroom.github.com/classrooms) fit pick each lesson one by one.
-
-Dis [full instructions](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) go show you how you fit set up your classroom.
+GitHub Classroom stop dey available on August 28, 2026. Repositories and organizations wey don dey before
+no dey affected, but new courses no suppose depend on im assignment service. Check
+[GitHub notice say dem don retire am and di alternatives wey dem support](https://docs.github.com/education/manage-coursework-with-github-classroom)
+before you choose tool to manage assignments.
 
 ## Using the repo as e dey
 
-If you wan use dis repo as e dey now, without GitHub Classroom, e still dey possible. You go need tell your students which lesson dem go work on together.
+To use dis repository directly, tell students which lesson dem go open and which
+assignment dem go do. Dem fit read the lesson online or work with local copy.
 
-For online format (Zoom, Teams, or any other), you fit create breakout rooms for the quizzes, and mentor students to help dem prepare to learn. Then you fit invite students to do the quizzes and submit their answers as 'issues' for one particular time. You fit do the same thing for assignments, if you wan make students work together openly.
+For online teaching, use breakout rooms make una discuss quiz questions and ask students
+make dem explain their reasoning. You fit use issues for group discussion, but
+avoid posting grades or private student information for public repository.
 
-If you prefer private format, tell your students to fork the curriculum, lesson by lesson, to their own GitHub repos as private repos, and give you access. Then dem fit complete quizzes and assignments privately and submit am to you through issues for your classroom repo.
+If you prefer make am private, ask students to create private repositories wey contain their own work and the
+required course material, while dem keep im license. A fork of a public repository
+no fit just become private. Invite the required collaborators make students fit
+share assignments without publishing their work.
 
 Plenty ways dey to make dis thing work for online classroom format. Abeg let us know which one work best for you!
 
@@ -24,9 +34,15 @@ Plenty ways dey to make dis thing work for online classroom format. Abeg let us 
 
 All sketchnotes, including one big poster, dey inside [this folder](../../sketchnotes).
 
-You fit also run dis curriculum as standalone, offline-friendly website by using [Docsify](https://docsify.js.org/#/). [Install Docsify](https://docsify.js.org/#/quickstart) for your local machine, then for the root folder of your local copy of dis repo, type `docsify serve`. The website go dey served for port 3000 for your localhost: `localhost:3000`.
+You fit also serve di written lessons locally using [Docsify](https://docsify.js.org/#/).
+[Install Docsify](https://docsify.js.org/#/quickstart), come run `docsify serve`
+from di repository root.
 
-Offline-friendly version of the curriculum go open as standalone web page: https://localhost:3000
+Open the curriculum wey dem host locally at http://localhost:3000. CDN assets, videos, and cloud activities still need network connection; local server by itself no dey make the site fully offline.
+
+Before class, follow di [installation](INSTALLATION.md) and [validation](VALIDATION.md) guides in one clean environment. Check di sample or assignment wey you plan to use, including im working directory and expected output. Keep student TODOs separate from instructor reference solutions. Grade open-ended analyses based on evidence, assumptions, limitations, and communication, instead of requiring identical charts or conclusions.
+
+If you wan study further, [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners) e dey teach classical modeling and evaluation, while [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) e dey support learners wey wan extend the interactive visualization project. Dem na optional extensions, no be replacements for this course im Azure Machine Learning track.
 
 Lessons dey grouped into 6 parts:
 
@@ -59,11 +75,13 @@ Lessons dey grouped into 6 parts:
 
 ## Abeg give us your thoughts!
 
-We wan make dis curriculum work well for you and your students. Abeg give us feedback for the discussion boards! Feel free to create classroom area for the discussion boards for your students.
+We wan make dis curriculum work for you and your students. Abeg share
+feedback about di course for di [special Discord channel](https://aka.ms/foundry/discord).
+Keep students' private work and grades inside your classroom's private space.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say automatic translation fit get mistake or no dey accurate well. Di original docu for di language wey dem first write am na di main correct one. For important information, e good make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

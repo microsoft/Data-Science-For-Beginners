@@ -11,21 +11,29 @@ In this assignment, we will work with a small dataset of diabetes patients taken
 
 ## Instructions
 
-* Open the [assignment notebook](../../../../1-Introduction/04-stats-and-probability/assignment.ipynb) in a Jupyter notebook environment
+* Open the [assignment notebook](assignment.ipynb) in a jupyter notebook environment
 * Complete all tasks listed in the notebook, namely:
-   * [ ] Calculate the mean values and variance for all variables
-   * [ ] Create boxplots for BMI, BP, and Y based on gender
-   * [ ] Analyze the distribution of Age, Sex, BMI, and Y variables
-   * [ ] Examine the correlation between different variables and disease progression (Y)
-   * [ ] Test the hypothesis that the progression of diabetes differs between men and women
+   * [ ] Compute mean values and variance for all values
+   * [ ] Plot boxplots for BMI, BP and Y by the recorded SEX category; do not infer gender identity from this code
+   * [ ] What is the the distribution of Age, Sex, BMI and Y variables?
+   * [ ] Test the correlation between different variables and disease progression (Y)
+   * [ ] Use a two-sided Welch test to compare mean Y across the two recorded SEX categories; report the statistic, p-value and limitations
+
+Run from this lesson directory using the root Python environment. The bundled dataset has **442 rows and 11 columns**. Y is a quantitative disease-progression measure after one year. SEX is categorical despite its numeric coding, so its arithmetic mean is not a meaningful physical quantity. S5 is log serum triglycerides and S6 is blood sugar.
+
+## Reference outcome
+
+The [solution notebook](solution/assignment.ipynb) runs from its `solution` directory. BMI and S5 have the largest positive correlations with Y among the features. The Welch test returns approximately `p = 0.3674`: at a preselected 0.05 threshold this is insufficient evidence of different mean Y, not proof of equal means or evidence about causation. Histograms alone do not prove a distribution family. This historical observational exercise is not clinical advice.
    
 ## Rubric
 
 Exemplary | Adequate | Needs Improvement
 --- | --- | -- |
-All required tasks are completed, visually represented, and explained | Most tasks are completed, but explanations or insights from graphs and/or calculated values are missing | Only basic tasks like calculating mean/variance and creating simple plots are completed, with no conclusions drawn from the data
+All required tasks are complete, graphically illustrated and explained | Most of the tasks are complete, explanations or takeaways from graphs and/or obtained values are missing | Only basic tasks such as computation of mean/variance and basic plots are complete, no conclusions are made from the data
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

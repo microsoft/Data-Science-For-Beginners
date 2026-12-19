@@ -1,168 +1,183 @@
-# Visualiseren van distributies
+# Visualiseren van verdelingen
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Schetsnotitie met een samenvatting van verdelingen en histogrammen](../../../../../translated_images/nl/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Visualiseren van distributies - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
+| Verdelingen visualiseren - _Schetsnotitie van [@nitya](https://twitter.com/nitya)_ |
 
-In de vorige les heb je enkele interessante feiten geleerd over een dataset over de vogels van Minnesota. Je hebt foutieve gegevens gevonden door uitschieters te visualiseren en keek naar de verschillen tussen vogelcategorieën op basis van hun maximale lengte.
+In de vorige les onderzocht je verdachte waarden voor de spanwijdte en vergeleek je vogelcategorieën op lengte. Hier bekijk je hoe metingen zijn verdeeld over de genoemde soorten. Een verdachte waarde verdient nader onderzoek; een uitschieter is niet automatisch een fout.
 
-## [Quiz voorafgaand aan de les](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
-## Verken de vogeldataset
+## [Quiz vóór de les](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Een andere manier om gegevens te onderzoeken is door te kijken naar de distributie, of hoe de gegevens langs een as zijn georganiseerd. Misschien wil je bijvoorbeeld meer weten over de algemene distributie, voor deze dataset, van de maximale vleugelspanwijdte of maximale lichaamsmassa van de vogels van Minnesota.
+## Verken de dataset met vogels
 
-Laten we enkele feiten ontdekken over de distributies van gegevens in deze dataset. Importeer in je R-console `ggplot2` en de database. Verwijder de uitschieters uit de database, net zoals in het vorige onderwerp.
+Een andere manier om gegevens te onderzoeken is te kijken naar de verdeling ervan, oftewel hoe de gegevens langs een as zijn gerangschikt. Misschien wil je bijvoorbeeld de algemene verdeling bekijken van de maximale spanwijdte of de maximale lichaamsmassa van de vogels in Minnesota in deze dataset. 
+
+Start R in de map van deze les met `ggplot2` al geïnstalleerd (zie de [handleiding voor het instellen en valideren van R](../README.md)). Gebruik alle vogels voor histogrammen van lichaamsmassa: het filter op alleen spanwijdte uit les 09 is niet van toepassing op lichaamsmassa.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Naam                         | WetenschappelijkeNaam  | Categorie             | Orde         | Familie  | Geslacht    | Beschermingsstatus  | MinLengte | MaxLengte | MinLichaamsmassa | MaxLichaamsmassa | MinVleugelspan | MaxVleugelspan |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | --------------: | --------------: | -------------: | -------------: |
-|    0 | Zwartbuikfluiteend           | Dendrocygna autumnalis | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |             652 |            1020 |             76 |             94 |
-|    1 | Rosse fluiteend              | Dendrocygna bicolor    | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |             712 |            1050 |             85 |             93 |
-|    2 | Sneeuwgans                   | Anser caerulescens     | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |            2050 |            4050 |            135 |            165 |
-|    3 | Ross' gans                   | Anser rossii           | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |            1066 |            1567 |            113 |            116 |
-|    4 | Grote rietgans               | Anser albifrons        | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |            1930 |            3310 |            130 |            165 |
 
-Over het algemeen kun je snel kijken naar hoe gegevens zijn verdeeld door een spreidingsdiagram te gebruiken, zoals we in de vorige les deden:
+|      | Naam                         | Wetenschappelijke naam         | Categorie              | Orde        | Familie   | Geslacht       | Beschermingsstatus | Min. lengte | Max. lengte | Min. lichaamsmassa | Max. lichaamsmassa | Min. spanwijdte | Max. spanwijdte |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Zwartbuikfluiteend | Dendrocygna autumnalis | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Rossige fluiteend       | Dendrocygna bicolor    | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Sneeuwgans                   | Anser caerulescens     | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross' gans                 | Anser rossii           | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Kolgans  | Anser albifrons        | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Over het algemeen kun je snel bekijken hoe gegevens zijn verdeeld met een spreidingsdiagram, zoals we in de vorige les deden:
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
-![max lengte per orde](../../../../../translated_images/nl/max-length-per-order.e5b283d952c78c12.webp)
 
-Dit geeft een overzicht van de algemene verdeling van lichaamslengte per vogelorde, maar het is niet de optimale manier om echte distributies weer te geven. Die taak wordt meestal uitgevoerd door een histogram te maken.
+![maximale lengte per orde](../../../../../translated_images/nl/max-length-per-order.e5b283d952c78c12.webp)
+
+Elk punt geeft de maximale lengte in centimeters van één soort weer, gegroepeerd per biologische orde. Gebruik een histogram om te zien hoeveel soorten binnen elk meetbereik vallen.
+
 ## Werken met histogrammen
 
-`ggplot2` biedt zeer goede manieren om gegevensdistributie te visualiseren met behulp van histogrammen. Dit type diagram lijkt op een staafdiagram waarbij de distributie kan worden gezien via een stijging en daling van de staven. Om een histogram te maken, heb je numerieke gegevens nodig. Om een histogram te maken, kun je een diagram plotten waarbij je het type definieert als 'hist' voor histogram. Dit diagram toont de distributie van MaxBodyMass voor het volledige bereik van numerieke gegevens in de dataset. Door de reeks gegevens op te splitsen in kleinere bins, kan het de distributie van de waarden van de gegevens weergeven:
+Een **histogram** verdeelt numerieke waarden in intervallen die **bins**, heten, en telt vervolgens de waarnemingen in elk interval. In tegenstelling tot een staafdiagram met benoemde categorieën volgt de horizontale as een numerieke schaal. In ggplot2 `geom_histogram()` tekent dit deze balken. Elke rij telt hier één soort, niet één individuele vogel.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
-![distributie over de hele dataset](../../../../../translated_images/nl/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-Zoals je kunt zien, valt het merendeel van de 400+ vogels in deze dataset in het bereik van minder dan 2000 voor hun maximale lichaamsmassa. Krijg meer inzicht in de gegevens door de parameter `bins` te wijzigen naar een hoger aantal, bijvoorbeeld 30:
+![verdeling over de volledige dataset](../../../../../translated_images/nl/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
+
+De maximale lichaamsmassa van de meeste genoemde soorten is lager dan 2.000 g. Probeer 30 bins in plaats van 10 voor meer detail. De keuze van de bins verandert de weergave, niet de onderliggende waarnemingen:
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![distributie-30bins](../../../../../translated_images/nl/distribution-30bins.6a3921ea7a421bf7.webp)
+![verdeling-30bins](../../../../../translated_images/nl/distribution-30bins.6a3921ea7a421bf7.webp)
 
-Dit diagram toont de distributie op een iets meer gedetailleerde manier. Een diagram dat minder naar links is scheefgetrokken, kan worden gemaakt door ervoor te zorgen dat je alleen gegevens selecteert binnen een bepaald bereik:
+De volledige verdeling is **rechts-scheef**: de meeste waarnemingen liggen aan de lage kant, met een lange staart naar grotere massa's. Selecteer een subset om kleinere soorten te bestuderen, maar beschrijf het filter duidelijk, want de nieuwe grafiek geeft niet langer alle soorten weer.
 
-Filter je gegevens om alleen die vogels te krijgen waarvan de lichaamsmassa onder de 60 ligt, en toon 30 `bins`:
+Filter je gegevens zodat alleen de vogels overblijven waarvan de maximale lichaamsmassa groter is dan 1 en kleiner dan 60 gram, en toon 40 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
 ![gefilterd histogram](../../../../../translated_images/nl/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Probeer enkele andere filters en gegevenspunten. Om de volledige distributie van de gegevens te zien, verwijder je de `['MaxBodyMass']` filter om gelabelde distributies weer te geven.
+✅ Gebruik om terug te keren naar alle 443 soorten `data=birds` in plaats van `data=birds_filtered_1`. Gebruik `aes(x=MaxBodyMass)` om dezelfde meting te selecteren.
 
-Het histogram biedt ook enkele leuke kleur- en labelverbeteringen om te proberen:
+Het histogram biedt ook enkele mooie mogelijkheden om de kleuren en labels aan te passen:
 
-Maak een 2D-histogram om de relatie tussen twee distributies te vergelijken. Laten we `MaxBodyMass` vergelijken met `MaxLength`. `ggplot2` biedt een ingebouwde manier om convergentie te tonen met behulp van helderdere kleuren:
+Een **2D-histogram** verdeelt twee numerieke assen in rechthoekige bins. De kleur van elke rechthoek geeft aan hoeveel waarnemingen binnen dat paar bereiken vallen. Vergelijk de maximale lichaamsmassa in gram met de maximale lengte in centimeters:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Er lijkt een verwachte correlatie te zijn tussen deze twee elementen langs een verwachte as, met één bijzonder sterk convergentiepunt:
 
-![2d plot](../../../../../translated_images/nl/2d-plot.c504786f439bd7eb.webp)
+De kleurschaal geeft aantallen soorten weer, niet de sterkte van een correlatie. Bekijk waar de waarnemingen zich concentreren en controleer vervolgens of een schijnbaar verband blijft bestaan bij verschillende keuzes van bins.
 
-Histogrammen werken standaard goed voor numerieke gegevens. Wat als je distributies wilt zien op basis van tekstgegevens? 
-## Verken de dataset voor distributies met behulp van tekstgegevens 
+![2D-grafiek](../../../../../translated_images/nl/2d-plot.c504786f439bd7eb.webp)
 
-Deze dataset bevat ook goede informatie over de vogelcategorie en zijn geslacht, soort en familie, evenals zijn beschermingsstatus. Laten we deze beschermingsinformatie onderzoeken. Wat is de distributie van de vogels volgens hun beschermingsstatus?
+Histogrammen werken standaard goed voor numerieke gegevens. Wat als je verdelingen op basis van tekstgegevens wilt bekijken? 
 
-> ✅ In de dataset worden verschillende acroniemen gebruikt om de beschermingsstatus te beschrijven. Deze acroniemen komen van de [IUCN Red List Categories](https://www.iucnredlist.org/), een organisatie die de status van soorten catalogiseert.
+## Verken verdelingen in de dataset met tekstgegevens 
+
+Deze dataset bevat ook goede informatie over de categorie en het geslacht, de soort en de familie van de vogels, evenals hun beschermingsstatus. Laten we deze informatie over bescherming nader bekijken. Hoe zijn de vogels verdeeld volgens hun beschermingsstatus?
+
+> ✅ In de dataset worden verschillende afkortingen gebruikt om de beschermingsstatus aan te geven. Deze afkortingen zijn afkomstig van de [IUCN-categorieën van de Rode Lijst](https://www.iucnredlist.org/), een organisatie die de status van soorten registreert.
 > 
-> - CR: Kritiek Bedreigd
+> - CR: Kritiek bedreigd
 > - EN: Bedreigd
 > - EX: Uitgestorven
-> - LC: Minste Zorg
-> - NT: Bijna Bedreigd
+> - LC: Niet bedreigd
+> - NT: Bijna bedreigd
 > - VU: Kwetsbaar
 
-Dit zijn tekstgebaseerde waarden, dus je moet een transformatie uitvoeren om een histogram te maken. Gebruik de filteredBirds dataframe om de beschermingsstatus weer te geven naast de minimale vleugelspanwijdte. Wat zie je?
+Groepeer de minimale spanwijdtes op basis van de beschermingsstatus en gebruik daarbij dezelfde binranden. Een gestapeld histogram telt de aantallen verticaal bij elkaar op; bij een overlay worden transparante balken over elkaar heen getekend, zonder de hoogtes op te tellen. Behoud de oorspronkelijke statuscodes en koppel de labels op naam, niet op basis van hun toevallige volgorde.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
-![vleugelspan en beschermingsstatus](../../../../../translated_images/nl/wingspan-conservation-collation.4024e9aa6910866a.webp)
+![spanwijdte en bescherming samenbrengen](../../../../../translated_images/nl/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Er lijkt geen goede correlatie te zijn tussen minimale vleugelspanwijdte en beschermingsstatus. Test andere elementen van de dataset met deze methode. Je kunt ook verschillende filters proberen. Vind je enige correlatie?
+De subset van 193 soorten bevat LC=179, NT=10, VU=3 en EN=1. De ruwe aantallen weerspiegelen vooral de LC-groep; ze bewijzen niet dat spanwijdte de beschermingsstatus voorspelt. Historische afbeeldingen tonen eerdere versies; gebruik de labels en totalen voor gedeelde bins in de huidige code.
 
 ## Dichtheidsdiagrammen
 
-Je hebt misschien gemerkt dat de histogrammen die we tot nu toe hebben bekeken 'getrapt' zijn en niet soepel in een boog verlopen. Om een vloeiender dichtheidsdiagram te tonen, kun je een dichtheidsplot proberen.
+Een **kernel-dichtheidsschatting (KDE)** tekent een vloeiende schatting van een numerieke verdeling. De verticale as geeft de kansdichtheid weer, geen aantal: de oppervlakte onder een genormaliseerde curve is 1. Dit staat los van de populatiedichtheid van vogels, waarvoor aantallen individuele vogels per oppervlakte-eenheid nodig zijn.
 
-Laten we nu werken met dichtheidsdiagrammen!
+Gebruik `geom_density()` om de verdeling van de minimale spanwijdte te schatten:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
+
 ![dichtheidsdiagram](../../../../../translated_images/nl/density-plot.675ccf865b76c690.webp)
 
-Je kunt zien hoe het diagram het vorige voor minimale vleugelspanwijdte gegevens weerspiegelt; het is gewoon iets vloeiender. Als je die hoekige MaxBodyMass-lijn in het tweede diagram dat je hebt gemaakt opnieuw wilt bekijken, kun je deze heel goed gladstrijken door deze opnieuw te maken met deze methode:
+De curve vat dezelfde waarnemingen van de minimale spanwijdte samen als het histogram, maar de hoogte ervan is niet rechtstreeks te vergelijken met een balk die een aantal aangeeft. Door afvlakking kan structuur verborgen raken of kan de curve buiten de geldige meetgrenzen doorlopen. Schat nu de verdeling van de maximale lichaamsmassa op basis van de waarnemingen:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
-![lichaamsmassa dichtheid](../../../../../translated_images/nl/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Als je een gladde, maar niet te gladde lijn wilt, bewerk dan de parameter `adjust`: 
+![dichtheid lichaamsmassa](../../../../../translated_images/nl/bodymass-smooth.d31ce526d82b0a1f.webp)
+
+De **bandbreedte** bepaalt de mate van afvlakking. Een kleinere `adjust` toont meer lokale variatie; een grotere waarde vlakt sterker af. Geen van beide instellingen is automatisch nauwkeuriger:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![minder gladde lichaamsmassa](../../../../../translated_images/nl/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-✅ Lees over de beschikbare parameters voor dit type diagram en experimenteer!
+![minder gladde lichaamsmassaverdeling](../../../../../translated_images/nl/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-Dit type diagram biedt prachtig verklarende visualisaties. Met een paar regels code kun je bijvoorbeeld de maximale lichaamsmassa dichtheid per vogelorde tonen:
+✅ Lees meer over de beschikbare parameters voor dit type diagram en experimenteer ermee!
+
+Vergelijk de verdelingen van de lichaamsmassa per biologische orde. De curve van elke groep heeft een oppervlakte van 1, zodat je de vormen vergelijkt en niet de groepsgroottes. Zet naast de grafiek een tabel met aantallen om te laten zien op hoeveel gegevens elke curve is gebaseerd:
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
+
+Alleen groepen met minstens vijf variërende waarnemingen krijgen een dichtheidscurve. Deze didactische voorzorg voorkomt dat een vloeiende curve op basis van één waarneming wordt geschat; het is geen statistische garantie. Bekijk kleine groepen liever met punten.
 ![lichaamsmassa per orde](../../../../../translated_images/nl/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Uitdaging
 
-Histogrammen zijn een meer geavanceerd type diagram dan eenvoudige spreidingsdiagrammen, staafdiagrammen of lijndiagrammen. Ga op zoek op het internet naar goede voorbeelden van het gebruik van histogrammen. Hoe worden ze gebruikt, wat tonen ze aan, en in welke velden of gebieden van onderzoek worden ze vaak gebruikt?
+Zoek voorbeelden van histogrammen die in een ander vakgebied worden gebruikt. Welke meting wordt weergegeven, wat telt elke bin en hoe beïnvloedt de breedte van de bins het verhaal? Een complexere grafiek is niet automatisch nuttiger.
 
-## [Quiz na de les](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Herziening & Zelfstudie
+## Herhaling en zelfstudie
 
-In deze les heb je `ggplot2` gebruikt en ben je begonnen met het maken van meer geavanceerde diagrammen. Doe wat onderzoek naar `geom_density_2d()` een "continue waarschijnlijkheidsdichtheidscurve in één of meer dimensies". Lees de [documentatie](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) om te begrijpen hoe het werkt.
+Je hebt `ggplot2` gebruikt om numerieke verdelingen te vergelijken. Verken voor extra oefening `geom_density_2d()`, waarmee contourlijnen van de geschatte dichtheid voor twee numerieke variabelen worden getekend. Lees [de documentatie](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) en vergelijk de contouren met een spreidingsdiagram van dezelfde waarnemingen.
 
 ## Opdracht
 
@@ -170,5 +185,7 @@ In deze les heb je `ggplot2` gebruikt en ben je begonnen met het maken van meer 
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

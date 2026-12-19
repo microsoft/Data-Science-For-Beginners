@@ -1,50 +1,63 @@
-# Data Science -elinkaari: Analysointi
+# Datatieteen elinkaari: analysointi
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/15-Analyzing.b501f3dbdc958f6f.webp)|
+|![ Luonnosmuistiinpanon tekijä [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/15-Analyzing.b501f3dbdc958f6f.webp)|
 |:---:|
-| Data Science -elinkaari: Analysointi - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Datatieteen elinkaari: analysointi – _Luonnosmuistiinpanon tekijä [@nitya](https://twitter.com/nitya)_ |
 
 ## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ds/quiz/28)
 
-Analysointi datan elinkaaren vaiheessa varmistaa, että data pystyy vastaamaan esitettyihin kysymyksiin tai ratkaisemaan tietyn ongelman. Tämä vaihe keskittyy myös mallin oikeellisuuden varmistamiseen näiden kysymysten ja ongelmien osalta. Tämä oppitunti keskittyy eksploratiiviseen data-analyysiin (EDA), joka sisältää tekniikoita datan ominaisuuksien ja suhteiden määrittämiseen sekä datan valmisteluun mallinnusta varten.
+## Oppimistavoitteet ja esitiedot
 
-Käytämme esimerkkidataa [Kagglesta](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) havainnollistaaksemme, miten tätä voidaan soveltaa Pythonin ja Pandas-kirjaston avulla. Tämä datasetti sisältää yleisten sähköpostisanojen lukumäärän, ja sähköpostien lähteet ovat anonyymejä. Käytä tämän hakemiston [notebookia](notebook.ipynb) seurataksesi mukana.
+Käytä kurssin Python-ympäristöä ja käynnistä tämän oppitunnin muistikirja
+hakemistosta. Aiempiin oppitunteihin 7 ja 14 pohjautuen teet yhteenvedon datasta, otat siitä otoksia ja
+teet kyselyitä; tunnistat epäjohdonmukaisuuksia ja selität, miksi kuviot eivät yksinään osoita syy-yhteyttä tai
+edustavuutta.
+
+Datan elinkaaren analysointivaiheessa selvitetään, voiko käytettävissä oleva data auttaa vastaamaan kysymykseen. Se voi paljastaa, että tarvitaan lisää tai erilaista näyttöä. Tässä vaiheessa voidaan myös arvioida, vastaako malli sille tarkoitettua ongelmaa. Tämä oppitunti keskittyy eksploratiiviseen data-analyysiin (EDA): tekniikoihin, joilla selvitetään ominaisuuksia, yhteyksiä ja rajoituksia ennen mallintamista.
+
+ Käytämme esimerkkiaineistoa lähteestä [Kaggle](https://www.kaggle.com/balaka18/email-spam-classification-dataset-csv/version/1) havainnollistamaan, miten tätä voidaan soveltaa Pythonilla ja Pandas-kirjastolla. Aineisto sisältää lukumäärän joistakin sähköposteissa yleisesti esiintyvistä sanoista; sähköpostien lähteet ovat anonyymejä. Seuraa mukana tämän hakemiston [muistikirjan](notebook.ipynb) avulla.
 
 ## Eksploratiivinen data-analyysi
 
-Elinkaaren keräysvaiheessa data hankitaan sekä määritellään ongelmat ja kysymykset, mutta miten voimme varmistaa, että data tukee lopputulosta?  
-Muista, että data-analyytikko saattaa kysyä seuraavia kysymyksiä datan hankinnan yhteydessä:
--   Onko minulla tarpeeksi dataa tämän ongelman ratkaisemiseksi?
--   Onko data riittävän laadukasta tähän ongelmaan?
--   Jos löydän lisätietoa datan kautta, pitäisikö meidän harkita tavoitteiden muuttamista tai uudelleenmäärittelyä?
+Elinkaaren keräysvaiheessa data hankitaan ja määritellään käsillä olevat ongelmat ja kysymykset, mutta mistä tiedämme, voiko data auttaa saavuttamaan lopputuloksen? 
+Palauta mieleen, mitä kysymyksiä datatieteilijä voi esittää hankkiessaan dataa:
 
-Eksploratiivinen data-analyysi on prosessi, jossa tutustutaan dataan ja vastataan näihin kysymyksiin sekä tunnistetaan datasetin käsittelyn haasteet. Keskitytään joihinkin tekniikoihin, joita käytetään tämän saavuttamiseksi.
+-   Onko minulla riittävästi dataa tämän ongelman ratkaisemiseen?
+-   Onko data riittävän laadukasta tämän ongelman ratkaisemiseen?
+-   Jos löydän tämän datan avulla lisätietoa, pitäisikö meidän harkita tavoitteiden muuttamista tai uudelleenmäärittelyä?
+Eksploratiivinen data-analyysi on prosessi, jossa aineistoon tutustutaan. Sen avulla voidaan vastata näihin kysymyksiin sekä tunnistaa aineiston käsittelyyn liittyviä haasteita. Tarkastellaan joitakin tähän käytettäviä tekniikoita.
 
-## Datan profilointi, kuvaileva tilastotiede ja Pandas
-Miten arvioimme, onko meillä tarpeeksi dataa ongelman ratkaisemiseksi? Datan profilointi voi tiivistää ja kerätä yleistä tietoa datasetistä kuvailevan tilastotieteen tekniikoiden avulla. Datan profilointi auttaa ymmärtämään, mitä meillä on käytettävissä, ja kuvaileva tilastotiede auttaa ymmärtämään, kuinka paljon meillä on käytettävissä.
+## Datan profilointi, kuvailevat tunnusluvut ja Pandas
 
-Joissakin aiemmissa oppitunneissa olemme käyttäneet Pandasia tarjoamaan kuvailevaa tilastotietoa [`describe()`-funktion](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) avulla. Se tarjoaa lukumäärän, maksimi- ja minimiarvot, keskiarvon, keskihajonnan ja kvantiilit numeerisesta datasta. Kuvailevan tilastotieteen, kuten `describe()`-funktion, käyttö voi auttaa arvioimaan, kuinka paljon dataa on ja tarvitsemmeko lisää.
+Miten arvioimme, onko meillä riittävästi dataa tämän ongelman ratkaisemiseen? Datan profilointi voi tiivistää aineistoa ja kerätä siitä yleisiä tietoja kuvailevien tilastollisten menetelmien avulla. Datan profilointi auttaa ymmärtämään, mitä on käytettävissä, ja kuvailevat tunnusluvut auttavat hahmottamaan käytettävissä olevien tietojen määrää. 
 
-## Otanta ja kyselyt
-Kaiken tutkiminen suuressa datasetissä voi olla erittäin aikaa vievää ja yleensä jätetään tietokoneen tehtäväksi. Otanta on kuitenkin hyödyllinen työkalu datan ymmärtämisessä ja antaa paremman käsityksen siitä, mitä datasetissä on ja mitä se edustaa. Otannan avulla voit soveltaa todennäköisyyttä ja tilastotiedettä tehdäksesi yleisiä johtopäätöksiä datasta. Vaikka ei ole olemassa tarkkaa sääntöä siitä, kuinka paljon dataa tulisi ottaa otantaan, on tärkeää huomata, että mitä enemmän dataa otat, sitä tarkempia yleistyksiä voit tehdä datasta.  
-Pandas-kirjastossa on [`sample()`-funktio](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html), jossa voit määrittää argumentin, kuinka monta satunnaista otosta haluat saada ja käyttää.
+Aiemmilla oppitunneilla käytimme pandas-kirjaston [`describe()` menetelmää](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.describe.html) numeeristen sarakkeiden yhteenvetoon. Se ilmoittaa ei-puuttuvien arvojen määrän, minimi- ja maksimiarvot, keskiarvot, keskihajonnat ja kvantiilit. Näiden yhteenvetojen avulla voit tarkastella kattavuutta ja poikkeavia arvoja, mutta ne eivät yksinään osoita, että data olisi riittävää tai edustavaa.
 
-Yleiset kyselyt datasta voivat auttaa vastaamaan joihinkin yleisiin kysymyksiin ja teorioihin, joita sinulla saattaa olla. Toisin kuin otanta, kyselyt antavat sinulle mahdollisuuden hallita ja keskittyä tiettyihin osiin datasta, joista haluat vastauksia.  
-Pandas-kirjaston [`query()`-funktio](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) mahdollistaa sarakkeiden valinnan ja yksinkertaisten vastausten saamisen datasta haettujen rivien kautta.
+## Otantaan perustuva tarkastelu ja kyselyt
 
-## Visualisointien käyttö tutkimisessa
-Sinun ei tarvitse odottaa, että data on täysin puhdistettu ja analysoitu ennen visualisointien luomista. Itse asiassa visuaalinen esitys tutkimisen aikana voi auttaa tunnistamaan kuvioita, suhteita ja ongelmia datassa. Lisäksi visualisoinnit tarjoavat viestintäkeinon niille, jotka eivät ole mukana datan hallinnassa, ja voivat olla tilaisuus jakaa ja selventää lisäkysymyksiä, joita ei käsitelty keräysvaiheessa. Katso [Visualisointien osio](../../../../../../../../../3-Data-Visualization) oppiaksesi lisää suosituista tavoista tutkia visuaalisesti.
+Suuren aineiston tutkiminen kokonaisuudessaan voi viedä paljon aikaa. Otos on pienempi valikoima, jonka avulla aineistoa voidaan tarkastella. Suurempi, hyvin suunniteltu otos voi vähentää satunnaista epävarmuutta, mutta pelkkä otoksen koko ei korjaa valikoitumisharhaa. Perusjoukkoa koskevien yleistysten tekeminen edellyttää sen ymmärtämistä, miten havainnot valittiin. Muistikirjassa käytetään `random_state=42` jotta kymmenen rivin tarkastelu voidaan toistaa; tämä ei tee alkuperäisestä sähköpostilähteestä edustavaa.
+Pandas sisältää kirjastossaan [`sample()` funktion](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.sample.html) jolle voit antaa argumenttina haluamasi satunnaisotosten määrän ja käyttää niitä. 
 
-## Epäjohdonmukaisuuksien tunnistaminen tutkimalla
-Kaikki tämän oppitunnin aiheet voivat auttaa tunnistamaan puuttuvia tai epäjohdonmukaisia arvoja, mutta Pandas tarjoaa funktioita joiden avulla näitä voi tarkistaa. [isna() tai isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) voi tarkistaa puuttuvia arvoja. Yksi tärkeä osa näiden arvojen tutkimista datassa on selvittää, miksi ne päätyivät siihen tilaan alun perin. Tämä voi auttaa päättämään, mitä [toimenpiteitä niiden ratkaisemiseksi tulisi tehdä](/2-Working-With-Data/08-data-preparation/notebook.ipynb).
+Datan yleinen kysely voi auttaa vastaamaan yleisiin kysymyksiin ja testaamaan teorioita, joita sinulla saattaa olla. Toisin kuin otanta, kyselyt antavat mahdollisuuden rajata tarkastelua datan tiettyihin osiin, joista sinulla on kysymyksiä. 
+Menetelmä [`query()` menetelmä](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.query.html) suodattaa **rivejä** ehdon perusteella. Muistikirjassa `email_df.query("the < to")` valitsee sähköpostit, joissa sanaa ”to” esiintyy useammin kuin sanaa ”the”. Sarakkeiden valitseminen on erillinen toiminto, kuten `email_df[["the", "to"]]`.
 
-## [Jälkikysely](https://ff-quizzes.netlify.app/en/ds/quiz/29)
+## Visualisointien avulla tutkiminen
+
+Sinun ei tarvitse odottaa, että data on täysin puhdistettu ja analysoitu, ennen kuin alat luoda visualisointeja. Itse asiassa visuaalinen esitys voi auttaa tunnistamaan datan kuvioita, yhteyksiä ja ongelmia jo tarkasteluvaiheessa. Lisäksi visualisoinnit mahdollistavat viestinnän niiden kanssa, jotka eivät osallistu datan hallintaan, ja niiden avulla voidaan tuoda esiin ja selventää lisäkysymyksiä, joita keräysvaiheessa ei käsitelty. Katso [visualisointeja käsittelevästä osiosta](../../3-Data-Visualization/README.md) lisää suosituista tavoista tarkastella dataa visuaalisesti.
+
+## Epäjohdonmukaisuuksien tunnistaminen tarkastelemalla
+
+Kaikki tämän oppitunnin aiheet voivat auttaa tunnistamaan puuttuvia tai epäjohdonmukaisia arvoja, mutta pandas tarjoaa funktioita joidenkin niistä tarkistamiseen. [isna() tai isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) voi tarkistaa puuttuvat arvot. Tärkeää näiden arvojen tarkastelussa on selvittää, miksi ne ovat alun perin päätyneet tällaisiksi. Tämä voi auttaa päättämään, mitä [toimia niiden ratkaisemiseksi](../../2-Working-With-Data/08-data-preparation/notebook.ipynb).
+
+## [Loppukysely](https://ff-quizzes.netlify.app/en/ds/quiz/29)
 
 ## Tehtävä
 
-[Tutkiminen vastauksia varten](assignment.md)
+[Vastausten etsiminen tutkimalla](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

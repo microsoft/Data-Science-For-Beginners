@@ -2,64 +2,68 @@
 
 |![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Vizualizácia množstiev - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+| Vizualizácia množstiev – _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
-V tejto lekcii preskúmate, ako používať jednu z mnohých dostupných knižníc Pythonu na vytváranie zaujímavých vizualizácií založených na koncepte množstva. Pomocou vyčisteného datasetu o vtákoch z Minnesoty sa môžete dozvedieť veľa zaujímavých faktov o miestnej faune.  
-## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ds/quiz/16)
+V tejto lekcii pomocou Pythonu porovnáte merania a spočítate kategórie v súbore údajov o druhoch vtákov v Minnesote. Každý zo 443 riadkov opisuje druh, nie jednotlivého vtáka ani populačný prieskum. Preskúmate aj podozrivé merania, namiesto toho, aby ste predpokladali, že pripravený súbor údajov je bez chýb.
+
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
 ## Pozorovanie rozpätia krídel pomocou Matplotlib
 
-Vynikajúcou knižnicou na vytváranie jednoduchých aj sofistikovaných grafov a diagramov rôznych typov je [Matplotlib](https://matplotlib.org/stable/index.html). Vo všeobecnosti proces vykresľovania údajov pomocou týchto knižníc zahŕňa identifikáciu častí vášho dataframe, ktoré chcete zacieliť, vykonanie potrebných transformácií na týchto údajoch, priradenie hodnôt osi x a y, rozhodnutie o type grafu, ktorý chcete zobraziť, a následné zobrazenie grafu. Matplotlib ponúka širokú škálu vizualizácií, ale v tejto lekcii sa zameriame na tie najvhodnejšie na vizualizáciu množstva: čiarové grafy, bodové grafy a stĺpcové grafy.
+Výborná knižnica na tvorbu jednoduchých aj zložitých grafov a diagramov rôznych typov je [Matplotlib](https://matplotlib.org/stable/index.html). Vo všeobecnosti proces vykresľovania údajov pomocou týchto knižníc zahŕňa určenie častí dátového rámca, na ktoré sa chcete zamerať, vykonanie potrebných transformácií údajov, priradenie hodnôt k osi x a osi y, rozhodnutie o type grafu a následné zobrazenie grafu. Matplotlib ponúka širokú škálu vizualizácií, no v tejto lekcii sa zameriame na tie najvhodnejšie na vizualizáciu množstva: čiarové grafy, bodové grafy a stĺpcové grafy.
 
-> ✅ Použite najlepší typ grafu, ktorý vyhovuje štruktúre vašich údajov a príbehu, ktorý chcete rozprávať.  
-> - Na analýzu trendov v čase: čiarový graf  
-> - Na porovnanie hodnôt: stĺpcový, koláčový, bodový graf  
-> - Na zobrazenie, ako časti súvisia s celkom: koláčový graf  
-> - Na zobrazenie distribúcie údajov: bodový graf, stĺpcový graf  
-> - Na zobrazenie trendov: čiarový, stĺpcový graf  
-> - Na zobrazenie vzťahov medzi hodnotami: čiarový graf, bodový graf, bublinový graf  
+> ✅ Vyberte graf, ktorý najlepšie zodpovedá štruktúre vašich údajov a príbehu, ktorý chcete vyrozprávať. 
+>
+> - Na analýzu trendov v čase: čiarový graf
+> - Na porovnávanie hodnôt kategórií: stĺpcový graf
+> - Na znázornenie vzťahu častí k celku: koláčový graf
+> - Na znázornenie číselného rozdelenia: histogram alebo krabicový graf
+> - Na znázornenie vzťahov medzi dvoma meraniami: bodový graf
 
-Ak máte dataset a potrebujete zistiť, koľko konkrétnej položky je zahrnuté, jednou z prvých úloh bude preskúmanie jej hodnôt.  
+Ak máte súbor údajov a potrebujete zistiť, aké množstvo určitej položky obsahuje, jednou z prvých úloh bude preskúmať jeho hodnoty. 
 
-✅ Veľmi dobré 'cheat sheets' pre Matplotlib nájdete [tu](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
+✅ Pre Matplotlib sú k dispozícii veľmi dobré „ťaháky“ [tu](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-## Vytvorenie čiarového grafu o hodnotách rozpätia krídel vtákov
+## Vytvorenie čiarového grafu hodnôt rozpätia krídel vtákov
 
-Otvorte súbor `notebook.ipynb` v koreňovom adresári tejto lekcie a pridajte bunku.
+Otvorte `notebook.ipynb` súbor v koreňovom priečinku tohto priečinka lekcie a pridajte bunku.
 
-> Poznámka: údaje sú uložené v koreňovom adresári tohto repozitára v priečinku `/data`.
+> Poznámka: údaje sú uložené v koreňovom priečinku tohto repozitára, v priečinku `/data` .
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
-```  
-Tieto údaje sú kombináciou textu a čísel:
+```
 
-|      | Názov                        | Vedecký názov          | Kategória             | Rad          | Čeľaď    | Rod         | Stav ochrany         | MinDĺžka | MaxDĺžka | MinHmotnosť | MaxHmotnosť | MinRozpätie | MaxRozpätie |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :------------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Čiernobruchá pískajúca kačica | Dendrocygna autumnalis | Kačice/Husi/Vodné vtáky | Anseriformes | Anatidae | Dendrocygna | LC                   |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Hnedá pískajúca kačica        | Dendrocygna bicolor    | Kačice/Husi/Vodné vtáky | Anseriformes | Anatidae | Dendrocygna | LC                   |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snežná hus                   | Anser caerulescens     | Kačice/Husi/Vodné vtáky | Anseriformes | Anatidae | Anser       | LC                   |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Rossova hus                  | Anser rossii           | Kačice/Husi/Vodné vtáky | Anseriformes | Anatidae | Anser       | LC                   |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Veľká bieločelá hus          | Anser albifrons        | Kačice/Husi/Vodné vtáky | Anseriformes | Anatidae | Anser       | LC                   |        64 |        81 |        1930 |        3310 |         130 |         165 |
+Tieto údaje sú zmesou textu a čísel:
 
-Začnime vykreslením niektorých číselných údajov pomocou základného čiarového grafu. Predpokladajme, že chcete zobraziť maximálne rozpätie krídel týchto zaujímavých vtákov.
+
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Vykreslime hodnoty maximálneho rozpätia krídel. Táto prvá čiara spája riadky v poradí, v akom sú uvedené v súbore údajov, nie podľa času: spojovacie úseky slúžia na ukážku vykresľovania a nepredstavujú dôkaz trendu. Dĺžky a rozpätia krídel sú uvedené v centimetroch (cm), hmotnosť tela v gramoch (g); podozrivé hodnoty preskúmame nižšie.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
-```  
-![Max Rozpätie](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png)
-
-Čo si všimnete okamžite? Zdá sa, že existuje aspoň jeden extrémny údaj - to je poriadne rozpätie krídel! Rozpätie krídel 2300 centimetrov je 23 metrov - potulujú sa po Minnesote pterodaktyly? Poďme to preskúmať.
-
-Aj keď by ste mohli rýchlo zoradiť údaje v Exceli, aby ste našli tieto extrémne hodnoty, ktoré sú pravdepodobne preklepy, pokračujte vo vizualizačnom procese priamo z grafu.
-
-Pridajte popisky na os x, aby ste ukázali, o aké vtáky ide:
-
 ```
+
+![Maximálne rozpätie krídel](../../../../translated_images/sk/max-wingspan-02.e79fd847b2640b89.webp)
+
+Čo ste si všimli ako prvé? Zdá sa, že tu je aspoň jedna odľahlá hodnota – také rozpätie krídel je naozaj veľké! Rozpätie krídel 2 300 centimetrov zodpovedá 23 metrom – potulujú sa po Minnesote pterodaktyly? Preskúmajme to.
+
+Tieto nezvyčajné hodnoty môžete nájsť zoradením meraní v Exceli. Tu pokračujte v ich skúmaní priamo v grafe; neopravujte ich bez toho, aby ste overili zdroj a jednotky.
+
+Pridajte na os x popisy, ktoré ukážu, o aké vtáky ide:
+
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -70,10 +74,11 @@ y = birds['MaxWingspan']
 plt.plot(x, y)
 
 plt.show()
-```  
-![rozpätie s popiskami](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png)
+```
 
-Aj keď sú popisky otočené o 45 stupňov, je ich príliš veľa na čítanie. Skúsme inú stratégiu: označme iba tie extrémne hodnoty a nastavme popisky priamo v grafe. Môžete použiť bodový graf, aby ste získali viac miesta na označovanie:
+![rozpätie krídel s popismi](../../../../translated_images/sk/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Aj keď sú popisy otočené o 45 stupňov, je ich priveľa na to, aby sa dali prečítať. Skúsme inú stratégiu: označme iba odľahlé hodnoty a umiestnime popisy do grafu. Bodový graf poskytne viac miesta na popisy:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -88,15 +93,17 @@ for i in range(len(birds)):
         plt.text(x, y * (1 - 0.05), birds['Name'][i], fontsize=12)
     
 plt.show()
-```  
-Čo sa tu deje? Použili ste `tick_params` na skrytie spodných popiskov a potom ste vytvorili slučku nad datasetom vtákov. Vykreslením grafu s malými modrými bodkami pomocou `bo` ste skontrolovali, či má nejaký vták maximálne rozpätie krídel nad 500, a ak áno, zobrazili ste jeho popis vedľa bodky. Popisky ste trochu posunuli na osi y (`y * (1 - 0.05)`) a použili názov vtáka ako popis.
+```
 
-Čo ste objavili?
+Čo sa tu deje? Použili ste `tick_params` na skrytie popisov naspodku a potom ste vytvorili cyklus cez súbor údajov o vtákoch. Pri vykresľovaní grafu pomocou malých modrých bodiek ste použili `bo`, skontrolovali ste, či niektorý vták nemá maximálne rozpätie krídel väčšie než 500, a ak áno, zobrazili ste vedľa bodky jeho popis. Popisy ste na osi y mierne posunuli (`y * (1 - 0.05)`) a ako popis ste použili názov vtáka.
 
-![extrémne hodnoty](../../../../3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png)  
+Čo ste zistili?
+
+![odľahlé hodnoty](../../../../translated_images/sk/labeled-wingspan-02.6110e2d2401cd523.webp)
+
 ## Filtrovanie údajov
 
-Orol skalný a sokol prériový, aj keď sú pravdepodobne veľmi veľké vtáky, sa zdajú byť nesprávne označené, s pridanou `0` v ich maximálnom rozpätí krídel. Je nepravdepodobné, že by ste stretli orla skalného s rozpätím krídel 25 metrov, ale ak áno, dajte nám vedieť! Vytvorme nový dataframe bez týchto dvoch extrémnych hodnôt:
+Orliak bielohlavý a sokol prériový majú nezvyčajne veľké zaznamenané rozpätia krídel. Odľahlá **hodnota** je hodnota, ktorá sa výrazne líši od väčšiny ostatných; môže ísť o nesúlad jednotiek, chybu v zázname alebo skutočné pozorovanie. Samotný graf nám nepovie, o čo ide. Na porovnanie vykreslite graf, v ktorom sa tieto dva druhy dočasne vynechajú:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -109,101 +116,107 @@ for i in range(len(birds)):
     if birds['Name'][i] not in ['Bald eagle', 'Prairie falcon']:
         plt.plot(x, y, 'bo')
 plt.show()
-```  
+```
 
-Odstránením extrémnych hodnôt sú vaše údaje teraz súdržnejšie a zrozumiteľnejšie.
+Tento graf dočasne vynecháva dve podozrivé hodnoty rozpätia krídel; nemení `birds`. Pred opravou meraní overte jednotky v zdroji. Pri počítaní a porovnávaní dĺžok, ktoré od týchto rozpätí nezávisia, ponechajte všetky vtáky.
 
-![bodový graf rozpätí krídel](../../../../3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png)
+![bodový graf rozpätí krídel](../../../../translated_images/sk/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Teraz, keď máme čistejší dataset aspoň z hľadiska rozpätia krídel, poďme objaviť viac o týchto vtákoch.
+Keď sa zostávajúce rozpätia krídel dajú ľahšie porovnať, vráťte sa ku kompletnému súboru údajov a preskúmajte ďalšie otázky.
 
-Aj keď čiarové a bodové grafy môžu zobrazovať informácie o hodnotách údajov a ich distribúciách, chceme premýšľať o hodnotách inherentných v tomto datasete. Mohli by ste vytvoriť vizualizácie na zodpovedanie nasledujúcich otázok o množstve:
+Čiarové a bodové grafy síce dokážu zobraziť informácie o hodnotách údajov a ich rozdelení, no zaujímajú nás aj hodnoty obsiahnuté v tomto súbore údajov. Pomocou vizualizácií môžete odpovedať na nasledujúce otázky o množstvách:
 
-> Koľko kategórií vtákov existuje a aké sú ich počty?  
-> Koľko vtákov je vyhynutých, ohrozených, vzácnych alebo bežných?  
-> Koľko je rôznych rodov a radov podľa Linnaeusovej terminológie?  
+> - Koľko uvedených druhov patrí do každej kategórie vtákov?
+> - Koľko uvedených druhov má jednotlivé zaznamenané stupne ochrany?
+> - Koľko uvedených druhov patrí do každého rodu alebo radu (skupiny biologickej klasifikácie)?
+
 ## Preskúmanie stĺpcových grafov
 
-Stĺpcové grafy sú praktické, keď potrebujete zobraziť skupiny údajov. Preskúmajme kategórie vtákov, ktoré existujú v tomto datasete, aby sme zistili, ktorá je najbežnejšia podľa počtu.
+Stĺpcové grafy sa hodia na znázornenie skupín údajov. Pozrime sa na kategórie vtákov v tomto súbore údajov a zistime, ktorá z nich je podľa počtu najpočetnejšia.
 
 V súbore notebooku vytvorte základný stĺpcový graf.
 
-✅ Poznámka: Môžete buď filtrovať dva extrémne vtáky, ktoré sme identifikovali v predchádzajúcej časti, upraviť preklep v ich rozpätí krídel, alebo ich ponechať pre tieto cvičenia, ktoré nezávisia od hodnôt rozpätia krídel.
+✅ Na počítanie kategórií použite záznamy všetkých 443 druhov. Podozrivé rozpätie krídel nespochybňuje kategóriu daného druhu.
 
-Ak chcete vytvoriť stĺpcový graf, môžete vybrať údaje, na ktoré sa chcete zamerať. Stĺpcové grafy môžu byť vytvorené z nespracovaných údajov:
-
-```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
-
-```  
-![nespracované údaje ako stĺpcový graf](../../../../3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png)
-
-Tento stĺpcový graf je však nečitateľný, pretože je tu príliš veľa nespracovaných údajov. Musíte vybrať iba údaje, ktoré chcete vykresliť, takže sa pozrime na dĺžku vtákov podľa ich kategórie.
-
-Filtrovanie údajov na zahrnutie iba kategórie vtákov.
-
-✅ Všimnite si, že používate Pandas na správu údajov a potom necháte Matplotlib vykresliť graf.
-
-Keďže existuje veľa kategórií, môžete tento graf zobraziť vertikálne a upraviť jeho výšku, aby ste zohľadnili všetky údaje:
+Vyberte množstvo s jednou jednoznačnou jednotkou. Spočítajte druhy v každej kategórii namiesto skladania dĺžok a hmotností, ktoré sa nedajú zmysluplne sčítať:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
+
+```
+
+Na vodorovnej osi je priveľa názvov kategórií. Otočte stĺpce vodorovne, aby sa popisy dali ľahšie čítať bez zmeny počtov.
+
+✅ Všimnite si, že na správu údajov používate Pandas a tvorbu grafu prenechávate Matplotlib.
+
+Keďže kategórií je veľa, umiestnite ich popisy na zvislú os a použite vodorovné stĺpce:
+
+```python
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
-```  
-![kategória a dĺžka](../../../../3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png)
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
+```
 
-Tento stĺpcový graf poskytuje dobrý pohľad na počet vtákov v každej kategórii. Na prvý pohľad vidíte, že najväčší počet vtákov v tomto regióne patrí do kategórie Kačice/Husi/Vodné vtáky. Minnesota je 'krajina 10 000 jazier', takže to nie je prekvapujúce!
+![kategória a dĺžka](../../../../translated_images/sk/category-counts-02.0b9a0a4de42275ae.webp)
 
-✅ Skúste niektoré ďalšie počty v tomto datasete. Prekvapilo vás niečo?
+kategória Ducks/Geese/Waterfowl má najviac uvedených druhov: 45. Neznamená to, že v Minnesote žije najviac jedincov práve v tejto kategórii; súbor údajov nemeria početnosť populácií. Vedľa grafu uveďte počty kategórií aj v tabuľke, aby si čitatelia mohli zistiť presné hodnoty bez spoliehania sa na obrázok.
+
+✅ Vyskúšajte v tomto súbore údajov aj iné počty. Prekvapí vás niečo?
 
 ## Porovnávanie údajov
 
-Môžete skúsiť rôzne porovnania skupinových údajov vytvorením nových osí. Skúste porovnanie MaxDĺžky vtáka podľa jeho kategórie:
+Môžete skúsiť rôzne porovnania zoskupených údajov vytvorením nových osí. Skúste porovnať MaxLength vtákov podľa ich kategórie:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
-```  
-![porovnávanie údajov](../../../../3-Data-Visualization/09-visualization-quantities/images/category-length-02.png)
+```
 
-Tu nie je nič prekvapujúce: kolibríky majú najmenšiu MaxDĺžku v porovnaní s pelikánmi alebo husami. Je dobré, keď údaje dávajú logický zmysel!
+![porovnávanie údajov](../../../../translated_images/sk/category-length-02.7304bf519375c980.webp)
 
-Môžete vytvoriť zaujímavejšie vizualizácie stĺpcových grafov prekrytím údajov. Prekryme Minimálnu a Maximálnu Dĺžku na danej kategórii vtákov:
+Porovnajte hodnoty s tým, čo o týchto vtákoch očakávate, ale pred prijatím výsledku si skontrolujte tabuľku. Graf, ktorý vyzerá vierohodne, nedokazuje, že podkladové merania sú správne.
+
+Zaujímavejšie stĺpcové grafy môžete vytvoriť aj prekrytím údajov. Prekryme minimálnu a maximálnu dĺžku v danej kategórii vtákov:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
-```  
-V tomto grafe vidíte rozsah pre kategóriu vtákov Minimálnej Dĺžky a Maximálnej Dĺžky. Môžete bezpečne povedať, že podľa týchto údajov, čím väčší vták, tým väčší rozsah jeho dĺžky. Fascinujúce!
+```
 
-![prekryté hodnoty](../../../../3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png)
+Každá kategória má jeden stĺpec pre najväčšiu maximálnu hodnotu a druhý pre najmenšiu minimálnu hodnotu. Tieto krajné hodnoty môžu pochádzať z rôznych druhov, takže rozdiel medzi nimi nepredstavuje rozsah rastu jedného vtáka. Historické obrázky zobrazujú staršie verzie; v aktuálnom kóde použite explicitnú agregáciu a legendu.
+
+![prekryté hodnoty](../../../../translated_images/sk/superimposed-02.f03058536baeb2ed.webp)
 
 ## 🚀 Výzva
 
-Tento dataset vtákov ponúka množstvo informácií o rôznych typoch vtákov v konkrétnom ekosystéme. Vyhľadajte na internete ďalšie dataset-y zamerané na vtáky. Precvičte si vytváranie grafov a diagramov o týchto vtákoch, aby ste objavili fakty, ktoré ste si neuvedomovali.
+Tento súbor údajov o vtákoch obsahuje množstvo informácií o rôznych druhoch vtákov v konkrétnom ekosystéme. Skúste na internete nájsť ďalšie súbory údajov zamerané na vtáky. Precvičte si tvorbu grafov a diagramov z týchto údajov a objavte skutočnosti, ktoré ste dosiaľ nepoznali.
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ds/quiz/17)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samostatné štúdium
 
-Táto prvá lekcia vám poskytla informácie o tom, ako používať Matplotlib na vizualizáciu množstiev. Urobte si výskum o iných spôsoboch práce s datasetmi na vizualizáciu. [Plotly](https://github.com/plotly/plotly.py) je jedna z možností, ktorú v týchto lekciách nebudeme pokrývať, takže sa pozrite, čo môže ponúknuť.  
+V tejto prvej lekcii ste sa dozvedeli, ako používať Matplotlib na vizualizáciu množstiev. Preskúmajte ďalšie spôsoby práce so súbormi údajov pri vizualizácii. [Plotly](https://github.com/plotly/plotly.py) je knižnica, ktorej sa v týchto lekciách nebudeme venovať, preto sa pozrite, čo ponúka.
+
 ## Zadanie
 
-[Čiary, Bodky a Stĺpce](assignment.md)
+[Čiary, bodové a stĺpcové grafy](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

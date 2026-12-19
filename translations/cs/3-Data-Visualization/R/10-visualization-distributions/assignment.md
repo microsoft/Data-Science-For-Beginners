@@ -2,15 +2,19 @@
 
 ## Pokyny
 
-Doposud jste pracovali s datasetem ptáků z Minnesoty, abyste objevili informace o množství ptáků a hustotě jejich populace. Procvičte si aplikaci těchto technik na jiném datasetu, ideálně získaném například z [Kaggle](https://www.kaggle.com/). Vytvořte R skript, který vypráví příběh o tomto datasetu, a nezapomeňte použít histogramy při jeho analýze.
+Dosud jste pracovali s datovou sadou o ptácích v Minnesotě, abyste prozkoumali počty evidovaných druhů a rozložení naměřených hodnot, jako je tělesná hmotnost a rozpětí křídel. Tyto záznamy neměří hustotu ptačí populace: k tomu by bylo nutné počítat jednotlivé ptáky na jednotku plochy. Procvičte si tyto techniky na jiné datové sadě, například získané z [Kaggle](https://www.kaggle.com/). Vytvořte skript v R, který vypráví příběh o datové sadě, a pomocí histogramů vysvětlete rozložení jejích číselných měření.
 
-## Hodnocení
+Každou vodorovnou osu označte názvem měření a jeho jednotkami a každou svislou osu jako počet nebo hustotu pravděpodobnosti. Zaznamenejte volby šířky intervalů. Při porovnávání skupin použijte společné hranice intervalů a vysvětlete, zda rozdílné velikosti vzorků ovlivňují porovnání. Vašich pět histogramů může zkoumat různá měření nebo ukázat, jak volba intervalů mění stejné rozložení.
 
-Vynikající | Přiměřené | Potřebuje zlepšení
+## Hodnoticí kritéria
+
+Vynikající | Dostačující | Vyžaduje zlepšení
 --- | --- | -- |
-Skript je prezentován s poznámkami o tomto datasetu, včetně jeho zdroje, a obsahuje alespoň 5 histogramů k objevování faktů o datech. | Skript je prezentován s neúplnými poznámkami nebo obsahuje chyby. | Skript je prezentován bez poznámek a obsahuje chyby.
+Je předložen skript s poznámkami o této datové sadě včetně jejího zdroje, který používá alespoň 5 histogramů k odhalení skutečností o datech. | Je předložen skript s neúplnými poznámkami nebo chybami. | Je předložen skript bez poznámek, který obsahuje chyby.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

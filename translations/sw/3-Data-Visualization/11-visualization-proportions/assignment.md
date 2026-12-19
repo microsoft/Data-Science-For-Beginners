@@ -1,16 +1,22 @@
-# Jaribu katika Excel
+# Ijaribu katika Excel
 
 ## Maelekezo
 
-Je, unajua unaweza kuunda chati za donut, pie, na waffle katika Excel? Kwa kutumia seti ya data unayoipenda, unda chati hizi tatu moja kwa moja kwenye spreadsheet ya Excel.
+Tumia seti ya data unayochagua kulinganisha njia tatu za kuonyesha sehemu za jumla katika Excel: chati ya donati, chati ya pai na chati ya waffle. Chagua kategoria zisizoingiliana ambazo idadi zake zikijumlishwa zinatoa jumla iliyoelezwa wazi, kisha uonyeshe idadi na asilimia katika jedwali chanzo.
 
-## Rubric
+Excel ina chati za pai na donati zilizojengewa ndani. Chati ya waffle si aina ya chati iliyojengewa ndani: tengeneza gridi ya seli za mraba na utumie rangi za kujaza au umbizo la masharti kuonyesha uwiano. Kwa mfano, kila seli katika gridi ya 10 × 10 huwakilisha nukta moja ya asilimia. Eleza uviringishaji wowote unaohitajika ili kujaza seli zote 100.
 
-| Bora Zaidi                                             | Inayotosheleza                                  | Inayohitaji Uboreshaji                              |
+Ongeza kichwa, ufafanuzi au lebo za moja kwa moja, na ulinganisho mfupi wa chati ambayo ni rahisi zaidi kusoma. Liache jedwali chanzo lionekane ili wasomaji wasilazimike kutegemea rangi au ukubwa wa vipande pekee.
+
+## Vigezo vya Tathmini
+
+| Bora zaidi                                               | Inatosha                                          | Inahitaji kuboreshwa                                      |
 | ------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------ |
-| Spreadsheet ya Excel imewasilishwa ikiwa na chati zote tatu | Spreadsheet ya Excel imewasilishwa ikiwa na chati mbili | Spreadsheet ya Excel imewasilishwa ikiwa na chati moja tu |
+| Limewasilishwa lahajedwali la Excel lenye chati zote tatu | Limewasilishwa lahajedwali la Excel lenye chati mbili | Limewasilishwa lahajedwali la Excel lenye chati moja pekee |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutokuelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

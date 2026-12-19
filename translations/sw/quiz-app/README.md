@@ -1,13 +1,14 @@
 # Maswali ya jaribio
 
 Maswali haya ya jaribio ni yale ya kabla na baada ya mihadhara kwa mtaala wa sayansi ya data katika https://aka.ms/datascience-beginners
+
 ## Kuongeza seti ya maswali ya jaribio yaliyotafsiriwa
 
-Ongeza tafsiri ya maswali ya jaribio kwa kuunda miundo inayolingana ya maswali ya jaribio katika folda za `assets/translations`. Maswali asilia ya jaribio yako katika `assets/translations/en`. Maswali ya jaribio yamegawanywa katika vikundi kadhaa. Hakikisha nambari zinaendana na sehemu sahihi ya maswali ya jaribio. Kuna maswali 40 ya jaribio katika jumla ya mtaala huu, na hesabu inaanza kutoka 0.
+Ongeza tafsiri ya jaribio kwa kuunda miundo ya jaribio inayolingana katika `src/assets/translations` folda. Majaribio asili yako katika `src/assets/translations/en`. Majaribio yamegawanywa katika makundi kadhaa. Hakikisha nambari zinalingana na sehemu sahihi ya jaribio. Kuna majaribio 40 kwa jumla katika mtaala huu, na hesabu inaanza 0.
 
 Baada ya kuhariri tafsiri, hariri faili ya index.js katika folda ya tafsiri ili kuingiza faili zote kwa kufuata kanuni katika `en`.
 
-Hariri faili ya `index.js` katika `assets/translations` ili kuingiza faili mpya zilizotafsiriwa.
+Hariri faili `index.js` katika `src/assets/translations` ili kuleta faili mpya zilizotafsiriwa.
 
 Kisha, hariri menyu kunjuzi katika `App.vue` ya programu hii ili kuongeza lugha yako. Linganisha kifupisho kilichojanibishwa na jina la folda ya lugha yako.
 
@@ -17,7 +18,8 @@ Mwishowe, hariri viungo vyote vya maswali ya jaribio katika masomo yaliyotafsiri
 
 ## Usanidi wa mradi
 
-Tumia Node.js 22.13.0+ (22.x), 24+ (24.x), au 26+ na npm.
+Tumia Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), au 26+ na npm.
+Ukaguzi wa pamoja wa uwasilishaji ulitekelezwa kwa kutumia Node.js 22.24.0.
 Tekeleza amri hizi kutoka `quiz-app`:
 
 ```sh
@@ -26,13 +28,15 @@ npm ci
 
 ### Hukompile na kupakia upya moja kwa moja kwa ajili ya uundaji
 
-```
+```sh
 npm run serve
 ```
 
+Fungua anwani iliyoonyeshwa na Vite, kwa kawaida `http://localhost:5173`.
+
 ### Hukompile na kupunguza ukubwa kwa ajili ya uzalishaji
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Majaribio huchunguza uelekezaji wa maswali ya jaribio, uteuzi wa eneo-lugha, mrejesho wa majibu, na ukamilishaji.
+Majaribio huthibitisha ID zote 40 za maswali ya Kiingereza na funguo za majibu, pamoja na tabia ya kila swali kuhusu
+jibu lisilo sahihi/kujaribu tena/tabia ya kukamilika, urejeshaji baada ya ID batili, uteuzi wa lugha,
+Maswali husonga mbele kulingana na data ya kila jaribio,
+si idadi ya maswali iliyowekwa mapema kwenye msimbo. Kukamilika huficha vitufe vya majibu.
 
 ### Geuza usanidi upendavyo
 
@@ -60,99 +67,56 @@ Programu hutumia Vue 3, Vue Router 4, vue-i18n 11, na Vite. Angalia
 hazihitajiki tena. Data ya maswali ya jaribio bado iko katika `src/assets/translations`; huwasilishwa
 kama maandishi ya kawaida, haikompiliwi kama violezo vya ujumbe vya vue-i18n.
 
-Msingi wa umma chaguo-msingi ni `/`. Kwa uwekaji kwenye njia ndogo, endesha
+Msingi chaguomsingi wa umma ni `/`.
 `npm run build -- --base=/quizzes/` (au `npm run serve -- --base=/quizzes/`
-kwa ajili ya uundaji wa ndani). Historia ya kipanga njia na URL za vipengee hutumia msingi huo huo.
-Sanidi seva pangishi ili itoe `index.html` kwa njia za historia kama vile `/quiz/0`;
-kwa uwekaji kwenye njia ndogo, weka mbadala huo kwenye upeo wa njia ndogo pia.
-`public/routes.json` iliyopo na favicon zinanakiliwa bila mabadiliko hadi `dist`.
-Weka `dist`, si folda ya chanzo. Faili za `dist` zinazofuatiliwa hutengenezwa upya
-kwa `npm run build`; jenga upya baada ya mabadiliko ya vitegemezi au chanzo.
+kwa ajili ya uundaji wa ndani). Historia ya Router na URL za vipengee hutumia msingi huo huo.
+Sanidi seva pangishi itoe `index.html` kwa njia za historia kama vile `/quiz/0`;
+kwa uwekaji chini ya njia ndogo, weka wigo wa urejeshaji huo kwa njia ndogo pia.
+`public/staticwebapp.config.json` hutoa usanidi wa uwekaji wa mzizi wa Azure Static
+urejeshaji wa historia ya Web Apps; vipengee havijumuishwi ili faili zisizopatikana zirudishe 404.
+Kwa uwekaji chini ya njia ndogo, badilisha urejeshaji wa seva pangishi uwe `/quizzes/index.html`.
+Iliyopitwa na wakati `routes.json` usanidi hautumiki.
+Weka `dist`, si folda ya chanzo. Faili zinazofuatiliwa `dist` huzalishwa upya
+kwa kutumia `npm run build`; jenga upya baada ya mabadiliko ya vitegemezi au chanzo.
 
-`?loc=en`, `?loc=es`, na tafsiri iliyopo ya sehemu ya `?loc=fr` zinaendelea
-kutumika. Vigezo vya eneo-lugha visivyojulikana au vinavyojirudia hurejelea Kiingereza.
-Viungo vya ukurasa wa mwanzo na maswali ya jaribio huhifadhi eneo-lugha lililochaguliwa.
+`?loc=en`, `?loc=es`, na tafsiri ya sehemu iliyopo `?loc=fr` hubaki
+zinaungwa mkono. Vigezo vya lugha visivyojulikana au vinavyojirudia hurejelea Kiingereza.
+Viungo vya Mwanzo na vya jaribio huhifadhi lugha iliyochaguliwa.
+Vitambulisho batili vya jaribio huonyesha kiungo cha kurejea badala ya kadi tupu ya jaribio.
+
+Kutoka kwenye mzizi wa hazina, `npm run test:browser` huunda matoleo ya uzalishaji yaliyotengwa
+nakala za `/` na `/quizzes/`, hujaribu upakiaji wa moja kwa moja na upakiaji upya katika Chromium, kisha
+hukagua upau wa pembeni wa Docsify na picha za ndani. Huondoa nakala zake za ujenzi na
+husimamisha seva yake ya ndani hata hitilafu ikitokea; haibadilishi kamwe zilizo chini ya udhibiti wa matoleo `dist` faili.
+Sehemu ya Docsify inahitaji ufikiaji wa vipengee vya CDN vilivyowekwa toleo maalum katika `index.html`.
 
 Shukrani: Asante kwa toleo asilia la programu hii ya maswali ya jaribio: https://github.com/arpan45/simple-quiz-vue
 
 ## Kuweka kwenye Azure
 
-Huu hapa mwongozo wa hatua kwa hatua wa kukusaidia kuanza:
+Uwekaji wa Azure ni wa hiari; mtaala na majaribio ya ndani hayahitaji
+rasilimali ya wingu inayolipiwa. Kagua mpango uliochaguliwa, ruhusa na gharama kwanza.
 
-1. Nakili hazina ya GitHub
-Hakikisha msimbo wa programu yako tuli ya wavuti uko kwenye hazina yako ya GitHub. Nakili hazina hii.
+Fuata toleo la sasa la [mwongozo wa haraka wa Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+ili kuunganisha hazina unayoidhibiti. Tumia mipangilio hii ya ujenzi kwa programu hii:
 
-2. Unda Azure Static Web App
-- Unda [akaunti ya Azure](http://azure.microsoft.com)
-- Nenda kwenye [Azure portal](https://portal.azure.com) 
-- Bofya “Create a resource” na utafute “Static Web App”.
-- Bofya “Create”.
+| Mpangilio | Thamani |
+| --- | --- |
+| Eneo la programu | `quiz-app` |
+| Eneo la API | Acha wazi; programu hii ya chemsha bongo haina API |
+| Eneo la matokeo | `dist` |
+| Amri ya kujenga | `npm run build` |
 
-3. Sanidi Static Web App
-- Misingi: Usajili: Chagua usajili wako wa Azure.
-- Kikundi cha Rasilimali: Unda kikundi kipya cha rasilimali au tumia kilichopo.
-- Jina: Toa jina la programu yako tuli ya wavuti.
-- Eneo: Chagua eneo lililo karibu zaidi na watumiaji wako.
+Kagua mtiririko wa kazi uliotengenezwa kwa ajili ya uwekaji wako badala ya kunakili kiolezo cha zamani cha
+mtiririko wa kazi. Hifadhi vitambulisho vya kuingia vya uwekaji katika siri za GitHub Actions, kamwe
+katika faili za chanzo au matokeo ya daftari. Tumia toleo la Node.js linalotumika lililoelezwa
+hapo juu na usakinishe vitegemezi ukitumia `npm ci`.
 
-- #### Maelezo ya Uwekaji:
-- Chanzo: Chagua “GitHub”.
-- Akaunti ya GitHub: Iidhinishe Azure kufikia akaunti yako ya GitHub.
-- Shirika: Chagua shirika lako la GitHub.
-- Hazina: Chagua hazina iliyo na programu yako tuli ya wavuti.
-- Tawi: Chagua tawi unalotaka kuweka kutoka kwalo.
-
-- #### Maelezo ya Ujenzi:
-- Mipangilio ya Awali ya Ujenzi: Chagua mfumo ambao programu yako imejengwa nao (k.m., React, Angular, Vue, n.k.).
-- Eneo la Programu: Bainisha folda iliyo na msimbo wa programu yako (k.m., / ikiwa iko kwenye mzizi).
-- Eneo la API: Ikiwa una API, bainisha ilipo (si lazima).
-- Eneo la Matokeo: Bainisha folda ambamo matokeo ya ujenzi yanatengenezwa (k.m., build au dist).
-
-4. Kagua na Unda
-Kagua mipangilio yako na ubofye “Create”. Azure itaweka rasilimali zinazohitajika na kuunda mtiririko wa kazi wa GitHub Actions katika hazina yako.
-
-5. Mtiririko wa Kazi wa GitHub Actions
-Azure itaunda kiotomatiki faili ya mtiririko wa kazi wa GitHub Actions katika hazina yako (.github/workflows/azure-static-web-apps-<name>.yml). Mtiririko huu wa kazi utashughulikia mchakato wa ujenzi na uwekaji.
-
-6. Fuatilia Uwekaji
-Nenda kwenye kichupo cha “Actions” katika hazina yako ya GitHub.
-Unapaswa kuona mtiririko wa kazi ukiendelea. Mtiririko huu wa kazi utajenga na kuweka programu yako tuli ya wavuti kwenye Azure.
-Mtiririko wa kazi utakapokamilika, programu yako itapatikana kwenye URL ya Azure uliyopewa.
-
-### Mfano wa Faili ya Mtiririko wa Kazi
-
-Huu hapa mfano wa jinsi faili ya mtiririko wa kazi wa GitHub Actions inavyoweza kuonekana:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Nyenzo Zaidi
-- [Nyaraka za Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [Nyaraka za GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Mchakato wa ujenzi hunakili `public/staticwebapp.config.json` kwenye `dist`. Angalia
+[marejeleo ya sasa ya usanidi](https://learn.microsoft.com/azure/static-web-apps/configuration)
+kwa ajili ya urejeshaji wa urambazaji na uwekaji kwenye njia ndogo. Baada ya kupeleka, fungua na
+pakia upya URL ya moja kwa moja ya jaribio kama vile `/quiz/0?loc=en`; thibitisha kuwa URL za rasilimali ambazo hazipo
+hurejesha 404 badala ya ukurasa wa kuingilia wa HTML.
 
 ---
 

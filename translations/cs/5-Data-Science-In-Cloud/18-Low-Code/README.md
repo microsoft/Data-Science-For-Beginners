@@ -1,339 +1,418 @@
-# Data Science v cloudu: Cesta "Low code/No code"
-
-|![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/cs/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Data Science v cloudu: Low Code - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
-
-Obsah:
-
-- [Data Science v cloudu: Cesta "Low code/No code"](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Kvíz před lekcí](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Úvod](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Co je Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Projekt predikce srdečního selhání:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 Dataset srdečního selhání:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Trénování modelu v Azure ML Studio pomocí Low code/No code](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Vytvoření pracovního prostoru Azure ML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Výpočetní zdroje](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Výběr správných možností pro vaše výpočetní zdroje](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Vytvoření výpočetního clusteru](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Načtení datasetu](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Trénování pomocí AutoML v režimu Low code/No code](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Nasazení modelu a využití endpointu v režimu Low code/No code](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Nasazení modelu](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Využití endpointu](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Výzva](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Kvíz po lekci](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Revize a samostudium](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Úkol](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Úvod
-### 1.1 Co je Azure Machine Learning?
-
-Platforma Azure cloud zahrnuje více než 200 produktů a cloudových služeb navržených tak, aby vám pomohly přivést nové řešení k životu. Datoví vědci věnují značné úsilí průzkumu a předzpracování dat a zkoušení různých typů algoritmů pro trénování modelů, aby vytvořili přesné modely. Tyto úkoly jsou časově náročné a často neefektivně využívají drahý výpočetní hardware.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) je cloudová platforma pro vytváření a provozování řešení strojového učení v Azure. Nabízí širokou škálu funkcí a možností, které pomáhají datovým vědcům připravovat data, trénovat modely, publikovat prediktivní služby a monitorovat jejich využití. Největší výhodou je automatizace mnoha časově náročných úkolů spojených s trénováním modelů a možnost využívat cloudové výpočetní zdroje, které se efektivně škálují, aby zvládly velké objemy dat, přičemž náklady vznikají pouze při jejich skutečném využití.
-
-Azure ML poskytuje všechny nástroje, které vývojáři a datoví vědci potřebují pro své pracovní postupy strojového učení. Patří sem:
-
-- **Azure Machine Learning Studio**: webový portál v Azure Machine Learning pro možnosti trénování modelů, nasazení, automatizace, sledování a správy aktiv v režimu Low code/No code. Studio se integruje s Azure Machine Learning SDK pro bezproblémový zážitek.
-- **Jupyter Notebooks**: rychlé prototypování a testování ML modelů.
-- **Azure Machine Learning Designer**: umožňuje přetahování modulů pro vytváření experimentů a následné nasazení pipeline v prostředí Low code.
-- **Automatizované uživatelské rozhraní strojového učení (AutoML)**: automatizuje iterativní úkoly vývoje modelů strojového učení, což umožňuje vytvářet ML modely s vysokou škálovatelností, efektivitou a produktivitou, přičemž je zachována kvalita modelu.
-- **Označování dat**: asistovaný nástroj ML pro automatické označování dat.
-- **Rozšíření strojového učení pro Visual Studio Code**: poskytuje plně vybavené vývojové prostředí pro vytváření a správu ML projektů.
-- **CLI strojového učení**: poskytuje příkazy pro správu zdrojů Azure ML z příkazového řádku.
-- **Integrace s open-source frameworky** jako PyTorch, TensorFlow, Scikit-learn a mnoho dalších pro trénování, nasazení a správu celého procesu strojového učení.
-- **MLflow**: open-source knihovna pro správu životního cyklu vašich experimentů strojového učení. **MLFlow Tracking** je komponenta MLflow, která zaznamenává a sleduje metriky trénování a artefakty modelu bez ohledu na prostředí vašeho experimentu.
-
-### 1.2 Projekt predikce srdečního selhání:
-
-Není pochyb o tom, že vytváření projektů je nejlepší způsob, jak otestovat své dovednosti a znalosti. V této lekci prozkoumáme dva různé způsoby, jak vytvořit projekt datové vědy pro predikci srdečních selhání v Azure ML Studio, a to pomocí Low code/No code a pomocí Azure ML SDK, jak je znázorněno na následujícím schématu:
-
-![project-schema](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Každý způsob má své výhody a nevýhody. Cesta Low code/No code je jednodušší na začátek, protože zahrnuje práci s grafickým uživatelským rozhraním (GUI) bez nutnosti předchozích znalostí kódu. Tento způsob umožňuje rychlé testování životaschopnosti projektu a vytvoření POC (Proof Of Concept). Jakmile však projekt roste a je potřeba jej připravit na produkční prostředí, není možné vytvářet zdroje pouze prostřednictvím GUI. Je nutné vše programově automatizovat, od vytvoření zdrojů až po nasazení modelu. Zde se stává klíčovým umět používat Azure ML SDK.
-
-|                   | Low code/No code | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| Znalost kódu      | Není nutná       | Nutná                     |
-| Doba vývoje       | Rychlá a snadná  | Závisí na znalostech kódu |
-| Připravenost na produkci | Ne         | Ano                       |
-
-### 1.3 Dataset srdečního selhání: 
-
-Kardiovaskulární onemocnění (CVD) jsou hlavní příčinou úmrtí na celém světě, představují 31 % všech úmrtí. Environmentální a behaviorální rizikové faktory, jako je užívání tabáku, nezdravá strava a obezita, fyzická nečinnost a škodlivé užívání alkoholu, mohou být použity jako vlastnosti pro odhadové modely. Schopnost odhadnout pravděpodobnost vývoje CVD by mohla být velmi užitečná pro prevenci útoků u lidí s vysokým rizikem.
-
-Kaggle zpřístupnil veřejně [dataset srdečního selhání](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data), který použijeme pro tento projekt. Dataset si můžete stáhnout nyní. Jedná se o tabulkový dataset s 13 sloupci (12 vlastností a 1 cílová proměnná) a 299 řádky. 
-
-|    | Název proměnné            | Typ             | Popis                                                    | Příklad           |
-|----|---------------------------|-----------------|----------------------------------------------------------|-------------------|
-| 1  | age                       | numerický       | věk pacienta                                             | 25                |
-| 2  | anaemia                   | boolean         | Snížení počtu červených krvinek nebo hemoglobinu         | 0 nebo 1          |
-| 3  | creatinine_phosphokinase  | numerický       | Hladina enzymu CPK v krvi                                | 542               |
-| 4  | diabetes                  | boolean         | Zda má pacient diabetes                                  | 0 nebo 1          |
-| 5  | ejection_fraction         | numerický       | Procento krve opouštějící srdce při každé kontrakci      | 45                |
-| 6  | high_blood_pressure       | boolean         | Zda má pacient hypertenzi                                | 0 nebo 1          |
-| 7  | platelets                 | numerický       | Počet krevních destiček v krvi                           | 149000            |
-| 8  | serum_creatinine          | numerický       | Hladina sérového kreatininu v krvi                       | 0.5               |
-| 9  | serum_sodium              | numerický       | Hladina sérového sodíku v krvi                           | jun               |
-| 10 | sex                       | boolean         | žena nebo muž                                            | 0 nebo 1          |
-| 11 | smoking                   | boolean         | Zda pacient kouří                                        | 0 nebo 1          |
-| 12 | time                      | numerický       | období sledování (dny)                                   | 4                 |
-|----|---------------------------|-----------------|----------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Cíl]         | boolean         | zda pacient zemře během období sledování                 | 0 nebo 1          |
-
-Jakmile máte dataset, můžeme začít projekt v Azure.
-
-## 2. Trénování modelu v Azure ML Studio pomocí Low code/No code
-### 2.1 Vytvoření pracovního prostoru Azure ML
-Pro trénování modelu v Azure ML je nejprve nutné vytvořit pracovní prostor Azure ML. Pracovní prostor je nejvyšší úroveň zdroje pro Azure Machine Learning, která poskytuje centralizované místo pro práci se všemi artefakty, které vytvoříte při používání Azure Machine Learning. Pracovní prostor uchovává historii všech trénovacích běhů, včetně logů, metrik, výstupů a snímků vašich skriptů. Tyto informace využíváte k určení, který trénovací běh produkuje nejlepší model. [Zjistěte více](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-Doporučuje se používat nejaktuálnější prohlížeč kompatibilní s vaším operačním systémem. Podporované prohlížeče jsou:
-
-- Microsoft Edge (nový Microsoft Edge, nejnovější verze. Ne Microsoft Edge legacy)
-- Safari (nejnovější verze, pouze Mac)
-- Chrome (nejnovější verze)
-- Firefox (nejnovější verze)
-
-Pro použití Azure Machine Learning vytvořte pracovní prostor ve svém předplatném Azure. Tento pracovní prostor pak můžete použít ke správě dat, výpočetních zdrojů, kódu, modelů a dalších artefaktů souvisejících s vašimi pracovními postupy strojového učení.
-
-> **_POZNÁMKA:_** Vaše předplatné Azure bude účtováno malou částkou za úložiště dat, dokud pracovní prostor Azure Machine Learning existuje ve vašem předplatném, takže doporučujeme pracovní prostor Azure Machine Learning smazat, když jej již nebudete používat.
-
-1. Přihlaste se do [Azure portálu](https://ms.portal.azure.com/) pomocí Microsoft přihlašovacích údajů spojených s vaším předplatným Azure.
-2. Vyberte **＋Vytvořit zdroj**
-   
-   ![workspace-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Vyhledejte Machine Learning a vyberte dlaždici Machine Learning
-
-   ![workspace-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   Klikněte na tlačítko vytvořit
-
-   ![workspace-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Vyplňte nastavení následovně:
-   - Předplatné: Vaše předplatné Azure
-   - Skupina zdrojů: Vytvořte nebo vyberte skupinu zdrojů
-   - Název pracovního prostoru: Zadejte jedinečný název pro váš pracovní prostor
-   - Region: Vyberte geografický region nejblíže k vám
-   - Účet úložiště: Poznamenejte si výchozí nový účet úložiště, který bude vytvořen pro váš pracovní prostor
-   - Key vault: Poznamenejte si výchozí nový key vault, který bude vytvořen pro váš pracovní prostor
-   - Application insights: Poznamenejte si výchozí nový zdroj Application Insights, který bude vytvořen pro váš pracovní prostor
-   - Container registry: Žádný (bude vytvořen automaticky při prvním nasazení modelu do kontejneru)
-
-    ![workspace-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - Klikněte na vytvořit + recenze a poté na tlačítko vytvořit
-3. Počkejte, až bude váš pracovní prostor vytvořen (může to trvat několik minut). Poté do něj přejděte v portálu. Najdete jej prostřednictvím služby Machine Learning Azure.
-4. Na stránce Přehled vašeho pracovního prostoru spusťte Azure Machine Learning studio (nebo otevřete novou kartu prohlížeče a přejděte na https://ml.azure.com) a přihlaste se do Azure Machine Learning studio pomocí svého Microsoft účtu. Pokud budete vyzváni, vyberte svůj Azure adresář a předplatné a svůj pracovní prostor Azure Machine Learning.
-   
-![workspace-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. V Azure Machine Learning studio přepněte ikonu ☰ v levém horním rohu, abyste si zobrazili různé stránky v rozhraní. Tyto stránky můžete použít ke správě zdrojů ve vašem pracovním prostoru.
-
-![workspace-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-Pracovní prostor můžete spravovat pomocí Azure portálu, ale pro datové vědce a inženýry operací strojového učení poskytuje Azure Machine Learning Studio více zaměřené uživatelské rozhraní pro správu zdrojů pracovního prostoru.
-
-### 2.2 Výpočetní zdroje
-
-Výpočetní zdroje jsou cloudové zdroje, na kterých můžete spouštět procesy trénování modelů a průzkumu dat. Existují čtyři druhy výpočetních zdrojů, které můžete vytvořit:
-
-- **Výpočetní instance**: Vývojové pracovní stanice, které mohou datoví vědci používat k práci s daty a modely. To zahrnuje vytvoření virtuálního stroje (VM) a spuštění instance notebooku. Poté můžete trénovat model voláním výpočetního clusteru z notebooku.
-- **Výpočetní clustery**: Škálovatelné clustery VM pro zpracování experimentálního kódu na vyžádání. Budete je potřebovat při trénování modelu. Výpočetní clustery mohou také využívat specializované GPU nebo CPU zdroje.
-- **Inference clustery**: Cíle nasazení pro prediktivní služby, které využívají vaše trénované modely.
-- **Připojené výpočetní prostředky**: Odkazy na existující výpočetní prostředky Azure, jako jsou virtuální počítače nebo clustery Azure Databricks.
-
-#### 2.2.1 Výběr správných možností pro vaše výpočetní prostředky
-
-Při vytváření výpočetního prostředku je třeba zvážit několik klíčových faktorů, které mohou být zásadními rozhodnutími.
-
-**Potřebujete CPU nebo GPU?**
-
-CPU (Central Processing Unit) je elektronický obvod, který provádí instrukce tvořící počítačový program. GPU (Graphics Processing Unit) je specializovaný elektronický obvod, který dokáže provádět graficky orientovaný kód velmi rychle.
-
-Hlavní rozdíl mezi architekturou CPU a GPU je v tom, že CPU je navrženo pro rychlé zpracování široké škály úkolů (měřeno rychlostí hodin CPU), ale má omezenou schopnost paralelního zpracování. GPU je navrženo pro paralelní výpočty, a proto je mnohem lepší pro úlohy hlubokého učení.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Méně nákladné                          | Více nákladné              |
-| Nižší úroveň paralelismu               | Vyšší úroveň paralelismu   |
-| Pomalejší při trénování modelů hlubokého učení | Optimální pro hluboké učení |
-
-**Velikost clusteru**
-
-Větší clustery jsou dražší, ale poskytují lepší odezvu. Pokud máte čas, ale omezený rozpočet, měli byste začít s malým clusterem. Naopak, pokud máte peníze, ale málo času, měli byste začít s větším clusterem.
-
-**Velikost virtuálního počítače**
-
-V závislosti na vašich časových a rozpočtových omezeních můžete měnit velikost RAM, disku, počet jader a rychlost hodin. Zvýšení všech těchto parametrů bude dražší, ale povede k lepšímu výkonu.
-
-**Dedikované nebo nízko-prioritní instance?**
-
-Nízko-prioritní instance znamená, že je přerušitelná: Microsoft Azure může tyto prostředky převzít a přiřadit je jinému úkolu, čímž přeruší běžící úlohu. Dedikovaná instance, nebo nepřerušitelná, znamená, že úloha nebude nikdy ukončena bez vašeho svolení. Toto je další úvaha mezi časem a penězi, protože přerušitelné instance jsou levnější než dedikované.
-
-#### 2.2.2 Vytvoření výpočetního clusteru
-
-V [Azure ML workspace](https://ml.azure.com/), který jsme vytvořili dříve, přejděte na výpočetní prostředky a uvidíte různé výpočetní prostředky, o kterých jsme právě diskutovali (tj. výpočetní instance, výpočetní clustery, inference clustery a připojené výpočetní prostředky). Pro tento projekt budeme potřebovat výpočetní cluster pro trénování modelu. Ve Studio klikněte na nabídku "Compute", poté na záložku "Compute cluster" a klikněte na tlačítko "+ New" pro vytvoření výpočetního clusteru.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Vyberte své možnosti: Dedikované vs nízko-prioritní, CPU nebo GPU, velikost virtuálního počítače a počet jader (pro tento projekt můžete ponechat výchozí nastavení).
-2. Klikněte na tlačítko Next.
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Pojmenujte cluster.
-4. Vyberte své možnosti: Minimální/maximální počet uzlů, počet nečinných sekund před zmenšením, přístup SSH. Všimněte si, že pokud je minimální počet uzlů 0, ušetříte peníze, když je cluster nečinný. Všimněte si, že čím vyšší je počet maximálních uzlů, tím kratší bude trénování. Doporučený maximální počet uzlů je 3.  
-5. Klikněte na tlačítko "Create". Tento krok může trvat několik minut.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Skvělé! Nyní, když máme výpočetní cluster, musíme nahrát data do Azure ML Studio.
-
-### 2.3 Nahrání datasetu
-
-1. V [Azure ML workspace](https://ml.azure.com/), který jsme vytvořili dříve, klikněte na "Datasets" v levém menu a klikněte na tlačítko "+ Create dataset" pro vytvoření datasetu. Vyberte možnost "From local files" a vyberte dataset Kaggle, který jsme stáhli dříve.
-   
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Pojmenujte dataset, zadejte typ a popis. Klikněte na Next. Nahrajte data ze souborů. Klikněte na Next.
-   
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. Ve schématu změňte datový typ na Boolean pro následující atributy: anaemia, diabetes, high blood pressure, sex, smoking a DEATH_EVENT. Klikněte na Next a poté na Create.
-   
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Skvělé! Nyní, když je dataset na místě a výpočetní cluster je vytvořen, můžeme začít trénovat model!
-
-### 2.4 Trénování s nízkým kódem/bez kódu pomocí AutoML
-
-Tradiční vývoj modelů strojového učení je náročný na zdroje, vyžaduje značné odborné znalosti a čas na vytvoření a porovnání desítek modelů. Automatizované strojové učení (AutoML) je proces automatizace časově náročných, iterativních úkolů vývoje modelů strojového učení. Umožňuje datovým vědcům, analytikům a vývojářům vytvářet modely ML s vysokou škálovatelností, efektivitou a produktivitou, přičemž zachovává kvalitu modelu. Snižuje čas potřebný k získání modelů ML připravených pro produkci, s velkou lehkostí a efektivitou. [Více informací](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. V [Azure ML workspace](https://ml.azure.com/), který jsme vytvořili dříve, klikněte na "Automated ML" v levém menu a vyberte dataset, který jste právě nahráli. Klikněte na Next.
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Zadejte nový název experimentu, cílový sloupec (DEATH_EVENT) a výpočetní cluster, který jsme vytvořili. Klikněte na Next.
-   
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. Vyberte "Classification" a klikněte na Finish. Tento krok může trvat mezi 30 minutami až 1 hodinou, v závislosti na velikosti vašeho výpočetního clusteru.
-    
-    ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. Jakmile je běh dokončen, klikněte na záložku "Automated ML", klikněte na svůj běh a klikněte na algoritmus v kartě "Best model summary".
-    
-    ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Zde můžete vidět podrobný popis nejlepšího modelu, který AutoML vytvořil. Můžete také prozkoumat další modely v záložce Models. Věnujte několik minut prozkoumání modelů v sekci Explanations (preview button). Jakmile si vyberete model, který chcete použít (zde vybereme nejlepší model vybraný AutoML), podíváme se, jak jej můžeme nasadit.
-
-## 3. Nasazení modelu s nízkým kódem/bez kódu a spotřeba endpointu
-### 3.1 Nasazení modelu
-
-Rozhraní automatizovaného strojového učení umožňuje nasadit nejlepší model jako webovou službu v několika krocích. Nasazení je integrace modelu tak, aby mohl provádět predikce na základě nových dat a identifikovat potenciální oblasti příležitostí. Pro tento projekt nasazení na webovou službu znamená, že lékařské aplikace budou schopny využívat model k provádění živých predikcí rizika srdečního infarktu u pacientů.
-
-V popisu nejlepšího modelu klikněte na tlačítko "Deploy".
-    
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Zadejte název, popis, typ výpočtu (Azure Container Instance), povolte autentizaci a klikněte na Deploy. Tento krok může trvat asi 20 minut. Proces nasazení zahrnuje několik kroků, včetně registrace modelu, generování prostředků a jejich konfigurace pro webovou službu. Stavová zpráva se objeví pod stavem nasazení. Pravidelně klikněte na Refresh pro kontrolu stavu nasazení. Je nasazen a běží, když je stav "Healthy".
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. Jakmile je nasazen, klikněte na záložku Endpoint a klikněte na endpoint, který jste právě nasadili. Zde najdete všechny podrobnosti, které potřebujete vědět o endpointu.
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Úžasné! Nyní, když máme model nasazený, můžeme začít spotřebovávat endpoint.
-
-### 3.2 Spotřeba endpointu
-
-Klikněte na záložku "Consume". Zde najdete REST endpoint a python skript v možnosti spotřeby. Věnujte chvíli čtení python kódu.
-
-Tento skript lze spustit přímo z vašeho lokálního počítače a bude spotřebovávat váš endpoint.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Věnujte chvíli pozornost těmto dvěma řádkům kódu:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Datová věda v cloudu: nízkokódový/způsob bez kódu
+
+## Úvod
+
+Procvičili jste si zachycování, analýzu a sdělování poznatků z dat. Nyní použijte tato
+stejná rozhodnutí v **Azure Machine Learning Studio** a nakonfigurujte klasický
+experiment AutoML s tabulkovými daty. AutoML zkouší algoritmy a nastavení; vy stále
+rozhodujete, zda jsou data, cílová proměnná a vyhodnocení vhodné.
+
+Místní přípravu lze dokončit bez účtu Azure. Trénování a
+volitelné nasazení využívají zpoplatněné prostředky a vyžadují výslovné schválení.
+Vytvoření dat, omezené trénování, kontrola výsledků a registrace modelu byly
+ověřeny v plnohodnotném prohlížeči. Volitelné poskytování modelu prošlo kontrolami SDK a HTTPS,
+ale panel Test v prohlížeči ohlásil chybu sítě. Záznam o nasazení a
+ověření níže vysvětluje toto omezení. Popisky uživatelského rozhraní se mohou lišit; řiďte se
+odkazy na oficiální příručky a zaznamenejte rozdíly, místo abyste odhadovali postup při
+placené operaci.
+
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Cíle výuky
+
+Popíšete problém klasifikace, zkontrolujete verzovaný datový prostředek,
+nakonfigurujete malé hledání AutoML a vyhodnotíte jeho výsledky validace. Tyto
+dovednosti lze využít i v pracovním postupu s Python SDK v2 na stejné platformě v lekci 19.
+
+Naučíte se také oddělovat trénování od volitelného odvozování a vést záznam o
+úklidu. Úspěšná akce v rozhraní neznamená, že je model
+bezpečný nebo užitečný pro navrhovanou populaci.
+
+## Základy pojmů
+
+„ **experiment** “ sdružuje související trénovací úlohy. „ **úloha** “ je konkrétní běh
+a její **podřízené úlohy** jsou pokusy, které testují různé modely. „ **Datový
+prostředek** označuje datovou sadu a verzi, abyste později mohli dohledat vstupy.
+
+Náš příklad používá historickou datovou sadu Heart Failure Clinical Records.
+`DEATH_EVENT` znamená úmrtí během následného sledování u pacientů, kteří již měli srdeční
+selhání — nejde o infarkt ani o vznik srdečního selhání. Jde pouze o výukové
+cvičení, nikoli o službu pro lékařské predikce. Doby sledování se liší,
+kohorta je malá a cvičení binární klasifikace nenahrazuje analýzu přežití
+ani klinickou validaci.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-Proměnná `url` je REST endpoint nalezený v záložce consume a proměnná `api_key` je primární klíč také nalezený v záložce consume (pouze v případě, že jste povolili autentizaci). Takto skript může spotřebovávat endpoint.
 
-18. Při spuštění skriptu byste měli vidět následující výstup:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-To znamená, že predikce srdečního selhání pro zadaná data je pravdivá. To dává smysl, protože pokud se podíváte blíže na data automaticky generovaná ve skriptu, vše je ve výchozím nastavení na 0 a false. Můžete změnit data na následující vzorový vstup:
+## 1. Porozumění datům a jejich příprava
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Nejprve rozhodněte, jaké údaje by byly k dispozici v okamžiku predikce. V tomto
+cvičení používáme výchozí měření a vylučujeme délku následného sledování `time`.
+Zahrnutí měření, které je známo až později, představuje **únik
+informací**: a může zlepšit výsledky validace, aniž by pomohlo skutečné predikci.
+
+Původní soubor CSV má těchto 13 sloupců. Binární číselné sloupce ponechte jako 0/1;
+a 1; mezi trénováním a odvozováním je svévolně nepřevádějte na řetězce
+ani booleovské hodnoty JSON.
+
+| Sloupec | Význam / jednotky |
+| --- | --- |
+| `age` | Věk v letech |
+| `anaemia` | Pokles počtu červených krvinek nebo hemoglobinu, kódovaný jako 0/1 |
+| `creatinine_phosphokinase` | Hladina enzymu CPK, mcg/L podle popisu ve zdroji |
+| `diabetes` | Ukazatel diabetu, 0/1 |
+| `ejection_fraction` | Procento krve vypuzené ze srdce při každé kontrakci |
+| `high_blood_pressure` | Ukazatel hypertenze, 0/1 |
+| `platelets` | Krevní destičky, kilodestičky/mL podle popisu ve zdroji |
+| `serum_creatinine` | Sérový kreatinin, mg/dL |
+| `serum_sodium` | Sérový sodík, mEq/L |
+| `sex` | Binární kódování pohlaví ve zdroji; nevyvozujte z něj úplnou definici genderu |
+| `smoking` | Ukazatel kouření, 0/1 |
+| `time` | Doba následného sledování ve dnech; vylučte z prediktorů dostupných na začátku |
+| `DEATH_EVENT` | Úmrtí během následného sledování, 0/1; cílová proměnná, nikdy vstupní příznak |
+
+Použijte [datovou sadu UCI](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([stažený soubor ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+Zrcadlo na [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+je alternativním zdrojem pouze tehdy, pokud soubor CSV odpovídá níže uvedenému kontrolnímu součtu.
+Uveďte [atribuci licence CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+a citujte zdroj: Chicco a Jurman (2020), *Strojové učení dokáže předpovídat
+přežití pacientů se srdečním selháním pouze na základě sérového kreatininu a ejekční
+frakce*. Původní klinická kohorta je popsána v odkazované
+dokumentaci datové sady. Název článku nepředstavuje klinické doporučení.
+
+Ověřený zdroj obsahuje **299 řádků, z toho 203 nul a 96 jedniček cílové proměnné**. Kontrolní součet SHA-256 souboru CSV
+je:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Podle [pokynů pro místní přípravu v lekci 19](../19-Azure/README.md#acquire-and-prepare-the-data)
+získejte přesné rozdělení na 239 řádků trénovacích/dat a 60 řádků testovacích dat. Spuštění tohoto malého místního
+pomocného skriptu je volitelnou přípravou pro tuto lekci bez kódu, nikoli trénováním pomocí Azure SDK.
+Vyučující může účastníkům, kteří
+upřednostňují výhradně práci v uživatelském rozhraní, poskytnout připravené složky a manifest. Nezaměňujte potichu za neověřenou
+datovou sadu.
+
+Nahrajte pouze `artifacts/train` složku. Obsahuje `records.csv`, s 11
+výchozími prediktory a `DEATH_EVENT`a soubor `MLTable` . `MLTable` je malý
+textový soubor s pokyny ke čtení: uvádí název souboru CSV a určuje oddělovač,
+kódování, záhlaví a celočíselný typ `DEATH_EVENT`. Text CSV neobsahuje
+typy sloupců. Bez výslovné celočíselné konverze může Studio odvodit desetinné
+štítky a odmítnout je pro klasifikaci, přestože je každá hodnota 0 nebo 1.
+Pracovní postup **Table (mltable)** ve Studiu vyžaduje tento soubor vedle dat;
+nahrání samotného souboru CSV nestačí.
+
+Zkontrolujte, že tato složka obsahuje pouze tyto dva soubory a že byl soubor `time` odstraněn
+ze souboru CSV. Ponechte `artifacts/test/records.csv` a `request.json` místní
+pro závěrečné vyhodnocení. V testovací sadě je 19 kladných případů. Nenahrávejte celou složku
+artifacts, která by smíchala trénovací a testovací řádky.
+
+## 2. Konfigurace malého experimentu ve Studiu
+
+Než otevřete Studio, dohodněte se na existujícím pracovním prostoru, předplatném,/skupině
+prostředků, oblasti, oprávněních schválených správcem, kvótě CPU, peněžním rozpočtu
+a osobě odpovědné za úklid. Nevytvářejte pracovní prostor ani nežádejte o rozsáhlou roli Vlastník
+jen proto, abyste obešli chybu oprávnění. Nabídka předplatného ani kredit
+nezaručují, že tento experiment bude zdarma.
+
+Přihlaste se do [Azure Machine Learning Studio](https://ml.azure.com) až po získání
+schválení. Oficiální [kurz bez kódu](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+popisuje obrazovky vytváření úloh, ale používá **jinou datovou sadu**. Některé z
+příkladů nasazení na této stránce stále popisují poskytování pomocí ACI s/vypnutým ověřováním
+; **tato nastavení zde nepoužívejte**. Naše volitelné nasazení se místo toho řídí
+aktuální příručkou ke spravovaným koncovým bodům MLflow.
+
+K interaktivnímu přihlášení použijte plnohodnotný prohlížeč a dokončete v něm případné výzvy Windows Hello,
+bezpečnostního klíče nebo vícefaktorového ověření. Zkontrolujte **Profil** a **Přepnout
+adresář** a ověřte, že prohlížeč používá schválený účet, adresář a předplatné.
+Ověření Azure CLI je samostatné: funkční relace CLI nepotvrzuje,
+který účet používá Studio.
+
+1. Vyberte schválený pracovní prostor. Přejděte do nabídky **Tvorba → Automatizované ML → Nová
+   úloha automatizovaného ML**. V ověřeném průvodci jsou nastavení seskupena pod položkami **Metoda
+   trénování**, **Základní nastavení**, **Typ úlohy a data**, **Nastavení úlohy**,
+   **Výpočetní prostředky** a **Kontrola**. Pokud budete vyzváni k výběru metody, zvolte automatizované trénování.
+2. V části **Základní nastavení**, pojmenujte experiment například `heart-failure-education`
+   a úloze přiřaďte jedinečný název, který si zaznamenáte.
+3. V části **Typ úlohy a data**, vyberte **Klasifikace**. Chcete-li vytvořit nový prostředek,
+   vyberte **Vytvořit** a pojmenujte jej `heart-failure-baseline-studio`. Pokud tento název
+   již existuje, ponechte průvodce úlohou otevřený a v jiné kartě prohlížeče otevřete seznam **Dat**
+   pracovního prostoru. Vyberte existující prostředek a místo vytvoření duplicitního názvu zvolte
+   **Nová verze** . V obou případech ponechte
+   **Table (mltable)** jako jeho typ a pak zvolte **Z místních souborů**.
+4. Vyberte schválené úložiště dat, potom **Nahrát složku** a vyberte pouze
+   `artifacts/train`. Jeho soubor `MLTable` musí odkazovat na `./records.csv` s čárkou jako
+   oddělovačem, kódováním UTF-8, záhlavím v prvním řádku a celočíselnou konverzí pro
+   `DEATH_EVENT`; tato nastavení zapisuje pomocný skript pro přípravu. Potvrďte, že se oba
+   soubory úspěšně nahrály a že je možnost
+   **Přepsat, pokud již existuje** vypnutá. Tento postup používá `MLTable`
+   pokyny ke čtení, nikoli samostatnou obrazovku formátu CSV.
+5. Zkontrolujte a vytvořte datový prostředek. Nový prostředek začíná verzí `1`; oprava
+   vytvoří novou verzi. Zaznamenejte jeho typ, ID a verzi. Vraťte se do průvodce úlohou,
+   klikněte na **Obnovit** v seznamu dat a znovu výslovně vyberte daný prostředek:
+   samotné obnovení může ponechat dřívější výběr. Nepřepisujte soubory
+   použité v předchozí verzi. Jedinečný název zabrání záměně s MLTable z lekce 19.
+   `heart-failure-baseline-train:1` Zkontrolujte, že zdrojový soubor obsahuje 239 řádků
+   a 12 číselných sloupců, obě třídy cílové proměnné a žádné `time`, a zkontrolujte
+   sloupce, které Studio načetlo, ještě před trénováním.
+6. Vyberte `DEATH_EVENT` jako cílovou proměnnou a zkontrolujte, že Studio uvádí celočíselný
+   typ, nikoli **desetinné číslo**. Jako primární metriku zvolte **AUCWeighted** .
+   (Pravopis v SDK: `AUC_weighted`). Zvolte **Křížovou validaci k** početně k
+   **Nastavit počet křížových validací** na **3**. Změna výběru dat může
+   toto pole resetovat, proto ho před odesláním znovu zkontrolujte. Ponechte **Testovací data** nastavená na
+   **Žádná**; ; zadržený testovací soubor nepoužívejte k výběru modelu.
+7. Otevřete **Zobrazit další nastavení konfigurace**. Zrušte zaškrtnutí u položek **Vysvětlit nejlepší
+   model** a **Povolit skládání ansámblu**. Vypněte **Použít všechny podporované
+   modely**, a pak v části **Povolené modely** vyberte **LogisticRegression** a
+   **RandomForest**. Volitelnou položku **Kladné označení třídy** ponechte prázdnou kvůli
+   automatickému výběru. Jde o nastavení modelu, nikoli o pole pro přihlášení: zavřete
+   návrhy správce hesel a odstraňte veškeré automaticky vyplněné údaje účtu.
+   Tato nastavení uložte. Zaznamenejte ekvivalentní seznam zakázaných modelů, pokud
+   vaše rozhraní nabízí tuto možnost.
+8. Rozbalte **Omezení**. Nastavte **Maximální počet pokusů** na **3**, **Maximální počet souběžných pokusů**
+   na **1**, **Maximální počet uzlů** na **1**, **Časový limit experimentu (v minutách)** na **20**
+   a **Časový limit iterace (v minutách)** na **15**. Ověřené rozhraní Studia
+   odmítá časové limity iterací kratší než 15 minut; do tohoto pole nekopírujte
+   pětiminutový limit z příkladu SDK. Než budete pokračovat, zkontrolujte případná
+   chybová hlášení u polí.
+9. Vyberte schválený výpočetní cluster **CPU**, s minimálně **0**, a maximálně **1** jedním uzlem,
+   a nastavte **120 sekund** do automatického vypnutí při nečinnosti. Nepoužívejte trvale spuštěnou
+   výpočetní instanci ani nezkontrolované výchozí nastavení bezserverových prostředků. Konkrétní SKU zvolte
+   až po kontrole paměti, ceny, kapacity oblasti a kvóty.
+10. Před odesláním **trénovací úlohy**. zkontrolujte všechna nastavení. Pokud aktuální uživatelské rozhraní nedokáže
+    vyjádřit tato omezení, před odesláním se zastavte a použijte výslovnou
+    konfiguraci SDK v2 z lekce 19 místo přijetí neomezených výchozích hodnot.
+
+Ověřené rozhraní Studia nabízí přepínač skládání, nikoli však samostatný přepínač hlasování.
+Obě metody kombinují natrénované modely; vypnutí samotného skládání nedokazuje,
+že je hlasování vypnuté. Úloha s hlasovacím ansámblem může přidat práci po
+vyhledávacích pokusech. Profil SDK z lekce 19 výslovně vypíná obě metody a
+používá pětiminutové časové limity pokusů. Zvolte profil odpovídající vašemu schválenému
+rozpočtu; nepovažujte tyto dvě konfigurace za totožné.
+
+Sledujte úlohu a náklady. Pokud běh po 30 minutách uplynulého času stále není dokončen,
+zrušte jej ve Studiu, ověřte zrušení a poté proveďte úklid. Časové limity vyhledávání nejsou
+pevnou horní hranicí útraty: zřizování prostředků, vysvětlení a další operace mohou přidat čas
+i náklady. Malý rozpočet může oprávněně skončit bez úspěšného modelu.
+
+## 3. Kontrola výsledku, nejen žebříčku
+
+Jakmile nadřazená úloha dosáhne stavu **Dokončeno**, otevřete **Modely + podřízené úlohy** a zkontrolujte
+metriky vybraného pokusu **Metriky**. Zaznamenejte ID nadřazené i podřízené úlohy, verzi trénovacích
+dat, vyřešenou verzi prostředí, metriku a metodu validace.
+Kromě AUC zkontrolujte matici záměn a úplnost klasifikace pro jednotlivé třídy.
+
+„Nejlepší“ znamená nejlepší z vyzkoušených pokusů podle této metriky — nikoli nejlepší možný,
+nestranný nebo klinicky platný model. Vysvětlení příznaků popisují chování přizpůsobeného modelu,
+nikoli příčinné vztahy. Generování vysvětlení je volitelná
+úloha s odděleným rozpočtem.
+
+V části **Výstupy + protokoly**, vybraného podřízeného úkolu najděte složku modelu MLflow
+obsahující `MLmodel`, jeho signaturu, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` a uložený model. Prohlédněte si metadata běhového prostředí i
+názvy příznaků; běhové prostředí trénování se liší od vašeho místního prostředí
+Pythonu.
+
+Na panelu nástrojů podřízené úlohy otevřete **Další příkazy → Registrovat model**. Vyberte pojmenovaný
+výstup obsahující danou složku, potvrďte **typ MLflow** a zadejte název a verzi
+modelu. Před **registrací**. zkontrolujte. Otevřete odkaz na úspěšné dokončení a ověřte
+typ, verzi a odkaz „ **Vytvořeno úlohou** “ modelu oproti vybrané podřízené úloze.
+Pokud artefakty chybí, prošetřete úlohu místo výběru
+náhodně vybraný pickle. Porovnejte s
+[oficiálním průvodcem registrací](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4. Volitelné nasazení přes HTTPS a úklid
+
+Výukovou lekci můžete dokončit, aniž byste nechali spuštěnou webovou službu.
+Nasazení je volitelné a má samostatnou kvótu/oprávnění/a rozpočtovou bránu.
+Spravované online instance mohou účtovat poplatky, i když nepřicházejí žádné požadavky.
+
+Chcete-li vyzkoušet inferenci, použijte **Endpoints → Real-time endpoints → Create** a vyberte
+registrovaný model MLflow. Zvolte **More options** místo toho, abyste hned
+odeslali panel rychlého nasazení: ve výchozím nastavení byly zaškrtnuty tři instance.
+V části **Endpoint**, zvolte jedinečný název, **Managed** výpočetní prostředky a **Microsoft Entra
+ověřování pomocí tokenu (Azure AD)** ověřování (`aad_token`). Ověřte, že přihlášená
+identita má oprávnění ke skórování. Před odesláním zkontrolujte nastavení nasazení a výpočetních prostředků,
+včetně přesně jedné schválené obslužné instance.
+
+Nasazení MLflow bez kódu může vytvořit prostředí pro skórování z modelu.
+Než povolíte sestavení, zkontrolujte jeho závislosti a schválené zdroje balíčků vaší organizace.
+Lekce 19 místo toho poskytuje vyřešené prostředí spravované Microsoftem
+s výslovně určeným adaptérem pro skórování a ověřuje stažené artefakty
+modelu.
+
+Krok průvodce pro pokročilé uživatele **Code + environment** obsahuje přepínač **Customize environment
+a scoring script** switch. V této výslovné cestě vyberte
+[adaptér pro skórování z lekce 19](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) a přesnou spravovanou verzi prostředí
+zaznamenanou pro model. Nenahrazujte ji nejnovější verzí z výběru. V ověřeném rozhraní
+byla uvedena možnost `ai-ml-automl:65` , ale
+vyhledání vyřešené verze modelu `41` nevrátilo žádné výsledky. Stránka registru s verzemi
+a reference k sadě SDK byly stále dostupné. Pokud průvodce nenabízí požadovanou
+verzi nebo nastavení ověřování, zastavte se před krokem
+**Deploy** a se schválením použijte výslovnou konfiguraci sady SDK z lekce 19;
+nevypínejte ověřování ani nevytvářejte nezkontrolované náhradní prostředí.
+
+Zaznamenejte, zda bylo nasazení vytvořeno pomocí Studia, nebo sady SDK. Poté zkontrolujte
+skutečné obslužné prostředí a signaturu modelu oproti požadavku s 11 příznaky.
+Počkejte, až nasazení dosáhne stavu **Succeeded**; V ověřeném rozhraní
+se nezobrazila možnost **Test** dokud se nasazení stále vytvářelo. Otevřete **Test**,
+výslovně vyberte zamýšlené nasazení a vložte připravený `request.json`.
+Tento kratší příklad ukazuje stejnou strukturu s jedním řádkem:
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Skript by měl vrátit:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Gratulujeme! Právě jste spotřebovali nasazený model a trénovali jej na Azure ML!
+Výše uvedený řádek je syntetický a slouží pouze k ukázce struktury. Do požadavku nikdy nezahrnujte cílovou hodnotu
+ani délku následného sledování. Tato `input_data` obálka odpovídá obsluze bez kódu v MLflow
+a adaptéru z lekce 19; jiné vlastní skripty mohou vyžadovat
+jiný formát. Ověřte, že
+URI koncového bodu začíná na **HTTPS**, ponechte ověřování TLS zapnuté a nikdy
+nevkládejte přihlašovací údaje do uloženého poznámkového bloku.
 
-> **_POZNÁMKA:_** Jakmile dokončíte projekt, nezapomeňte smazat všechny prostředky.
-## 🚀 Výzva
+Vyberte **Test** a zkontrolujte skutečnou odpověď. Pokud panel hlásí
+**Network Error**, nepovažujte tuto zprávu za predikci a neměňte
+nastavení ověřování, TLS ani ochranu prohlížeče, abyste ji odstranili. Selhání
+prohlížeče zaznamenejte samostatně od všech autorizovaných kontrol/HTTPS pomocí sady SDK. Během
+ověřování uspěl požadavek s jedním řádkem z vyhrazené testovací sady přes
+ověřené HTTPS, ale stejný požadavek ve Studiu zobrazil zprávu
+**Failed to test model: Network Error**.
 
-Podívejte se podrobně na vysvětlení modelu a detaily, které AutoML vytvořil pro nejlepší modely. Pokuste se pochopit, proč je nejlepší model lepší než ostatní. Jaké algoritmy byly porovnány? Jaké jsou mezi nimi rozdíly? Proč je nejlepší model v tomto případě výkonnější?
+Očekávejte jeden štítek třídy pro každý řádek, nikoli zaručenou `[true, false]` sekvenci. Nula
+znamená, že natrénovaný model vybral třídu „během následného sledování nebylo zaznamenáno úmrtí“;
+nepotvrzuje, že je člověk v bezpečí nebo že nedostane infarkt. Použijte
+skutečné zadržené štítky jednou k vykázání přesnosti, úplnosti a základní hodnoty pro většinovou třídu.
+Nejistotu zdokumentujte, místo abyste ladili model podle závěrečné testovací sady.
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+Po testování — nebo po neúspěšném nasazení — odstraňte **pouze koncový bod a nasazení vytvořené pro toto cvičení.**
+Zrušte nedokončené úlohy, odstraňte vyhrazený trénovací cluster
+a zastavte/nebo odstraňte všechny samostatně vytvořené výpočetní instance. Ověřte, že tyto názvy
+již nejsou přítomné a že neběží žádné uzly. Zaznamenejte potvrzení o úklidu. Nahraná
+data, prostředky modelu, úložiště, obrazy registru a protokoly mohou být nadále zpoplatněny;
+archivace prostředků neznamená odstranění jejich dat. Odstranění celé skupiny prostředků
+vyžaduje samostatné potvrzení, že všechny prostředky patří k tomuto cvičení.
+Doba uchovávání při měkkém odstranění ve službě Azure ML může blokovat název odstraněného pracovního prostoru; pro
+nové jednorázové cvičení použijte nový název, místo abyste obnovovali nebo trvale odstraňovali
+pracovní prostor, jehož vlastnictví jste neověřili.
 
-## Přehled & Samostudium
+## Spojení jednotlivých částí
 
-V této lekci jste se naučili, jak trénovat, nasazovat a spotřebovávat model pro predikci rizika srdečního selhání s nízkým kódem/bez kódu v cloudu. Pokud jste to ještě neudělali, ponořte se hlouběji do vysvětlení modelu, které AutoML vytvořil pro nejlepší modely, a pokuste se pochopit, proč je nejlepší model lepší než ostatní.
+Studio a sada SDK v2 vyjadřují stejná rozhodnutí o strojovém učení, i když se jejich průvodci
+datovými prostředky liší. Uchovávejte společně původní hash dat, manifest připraveného rozdělení, přesná
+ID prostředků/verze, prostředí úlohy,/prostředí/ID modelů, vyhodnocení a informace o úklidu.
 
-Můžete se dále ponořit do AutoML s nízkým kódem/bez kódu přečtením této [dokumentace](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Dne 11. prosince 2026 nahrál průchod v plném prohlížeči připravená trénovací
+data, vytvořil opravenou verzi prostředku s celočíselným cílem a odeslal jednu omezenou
+úlohu Studia. Dokončila se přibližně za 12 minut. Výsledková tabulka obsahovala dvě
+varianty RandomForest a vítěznou VotingEnsemble s křížovou validací, jejíž
+vážená AUC činila **0.7644**. . Před registrací vítězovy metriky, soubory MLflow a metadata běhového prostředí
+byly zkontrolovány ve Studiu.
 
-## Zadání
+Surová matice záměn sloučila tři validační části. Řádky představují skutečné
+štítky a sloupce predikované štítky:
 
-[Projekt Data Science s nízkým kódem/bez kódu na Azure ML](assignment.md)
+| Skutečná třída | Predikovaná 0 | Predikovaná 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+Pro třídu 1 je **úplnost** podílem skutečně pozitivních případů, které byly nalezeny:
+`38 / (39 + 38)`, tedy **49.35%**. . To je užitečné varování, abyste model
+neposuzovali pouze podle AUC. Tyto počty popisují řádky křížové validace při trénování,
+nikoli 60řádkovou zadrženou testovací sadu. Poměry vypočtené ze sloučených počtů se také mohou
+lišit od průměrů metrik jednotlivých částí ve Studiu.
+
+Průvodce koncovým bodem byl prozkoumán samostatně: ověřování Entra a vlastní
+skript pro skórování byly k dispozici, ale přesné spravované běhové prostředí nebylo uvedeno.
+Schválená náhradní možnost pomocí sady SDK nasadila model registrovaný ve Studiu s adaptérem kurzu
+a přesným běhovým prostředím. Volání pomocí sady SDK i ověřené HTTPS vrátily
+stejných 60 predikcí pro zadrženou sadu. Požadavky s chybějícím sloupcem a příliš velkým celým číslem
+byly odmítnuty s HTTP 424 a stavem modelu 400; nebyly započítány jako predikce.
+
+Na nedotčené zadržené sadě činila přesnost **71.67%**, oproti **68.33%**
+základní hodnotě většinové třídy. Úplnost pro třídu úmrtí byla **26.32%** (5 z 19 případů);
+a úplnost pro třídu bez úmrtí byla **92.68%** (38 ze 41 případů). Jde o jiné řádky a
+metriky než ve výše uvedených výsledcích křížové validace. Byly shromážděny pouze štítky tříd,
+takže AUC pro zadrženou sadu nebyla vypočtena.
+
+Po nasazení byla prozkoumána nativní karta Test. Požadavek vyvolaný uživatelem
+zobrazil zprávu **Failed to test model: Network Error**, , takže inference v prohlížeči zůstává
+neověřená navzdory úspěšným kontrolám služby. Nejde o tvrzení, že nasazení proběhlo pouze přes
+uživatelské rozhraní nebo že v něm úspěšně fungovalo vše od začátku do konce. Výsledky samostatně
+natrénovaného modelu sady SDK najdete v lekci 19. Vaši vlastní kvótu, oprávnění, kompatibilitu
+prostředí, nasazení, náklady a úklid je stále třeba ověřit; dřívější kontrola
+není zárukou ani klinickým ověřením.
+
+## Čas na procvičení
+
+Dokončete [úkol](assignment.md). Pokud nemáte přístup ke cloudu, odevzdejte
+datovou smlouvu a okomentovaný plán konfigurace s jasně označenými živými kroky, které jsou blokované;
+nevymýšlejte si snímky obrazovky ani metriky.
+
+Další informace o klasickém strojovém učení najdete v kurikulu Microsoftu
+[ML for Beginners pro klasifikaci](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+. Doplňuje koncepty vyhodnocování, aniž by měnilo platformu této lekce.
+
+Jako samostatné volitelné téma prozkoumejte kurz Microsoftu
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
+. Jeho lekce o aplikacích generativní AI nenahrazují tento experiment s klasickým Azure ML
+Studio ani nepřidávají požadavky k úkolu.
+
+## Průvodce řešením
+
+Porovnejte svou konfiguraci s tabulkou a omezeným nastavením úlohy v
+[lekci 19](../19-Azure/README.md). Její referenční materiál zahrnuje místní kontroly požadavků
+a volitelný chráněný pracovní postup Azure. Jiný vítězný algoritmus nebo
+predikce samy o sobě nepředstavují chybu.
+
+Místo toho ověřte, že cílová/hodnota a příznaky jsou správné, testovací sada zůstala stranou,
+metriky jsou konečné, původ dat je zaznamenán a úklid je ověřen. Chybějící kvótu
+nebo neúspěšný trénovací běh poctivě zdokumentujte.
+
+## Ověření znalostí
+
+1. Proč by se měření z následného sledování mělo vyloučit z predikce základního modelu?
+2. Proč vysoká AUC při validaci nedokazuje klinickou užitečnost?
+
+## Shrnutí kapitoly
+
+Propojili jste rozhodnutí o datové sadě s pracovním postupem AutoML ve Studiu a naučili jste se
+rozlišovat malý vzdělávací experiment od provozního systému. V
+následující lekci vyjádříte stejná rozhodnutí pomocí podporované sady SDK v2.
+
+[Test po přednášce](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+
+## Opakování a samostudium
+
+Zdroje ověřené 11. prosince 2026:
+
+- [Konfigurace AutoML](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Koncové body Managed MLflow a formát vstupu](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Ověřování online koncových bodů](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [Datová sada UCI a uvedení zdroje](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
+
+Starší snímky obrazovky v úložišti jsou historické ilustrace, nikoli důkaz
+současného chování uživatelského rozhraní. Netvrdíme, že se Azure Container Instances vyřazuje z provozu;
+tento kurz nyní volí ověřené spravované koncové body.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

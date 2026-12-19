@@ -75,19 +75,27 @@ AIの民主化のおかげで、開発者はAI駆動の意思決定やデータ�
 
 *この分野でプロジェクトを探求し拡張したいですか？*
 
-["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) をチェックしてください。これは、[Jen Looper](https://twitter.com/jenlooper) による素晴らしい例で、データサイエンスを使用して馴染みのある詩を再検討し、その意味や作者の貢献を新しい文脈で評価する方法を問うものです。例えば、_詩のトーンや感情を分析することで、その詩が書かれた季節を予測できるか_ - そしてそれが関連する期間における作者の精神状態について何を教えてくれるのか？
+ぜひご覧ください： [「エミリー・ディキンソンと気分の韻律」](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671)の歴史をたどる解説を手がけた [Jen Looper](https://twitter.com/jenlooper)です。これは、テキスト分析が、季節の異なる詩に関連付けられた感情スコアに違いがあるかどうかなど、よく知られた詩について新たな問いを立てるのにどう役立つかを探ります。感情スコアは、モデルによるテキストの解釈を表すものであり、作者の精神状態を確定したり、季節が語調の変化を引き起こしたことを示したりするものではありません。
 
-その質問に答えるために、データサイエンスライフサイクルのステップをたどります:
+古いサービス設定を現在のデプロイ手順として扱うのではなく、このウォークスルーを使って、これらのライフサイクル段階について説明してください。
+
  * [`データ取得`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - 分析のための関連データセットを収集します。API（例: [Poetry DB API](https://poetrydb.org/index.html)）を使用するか、ウェブページ（例: [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)）をスクレイピングするツール（例: [Scrapy](https://scrapy.org/)）を使用するオプションがあります。
  * [`データクリーニング`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - テキストをフォーマット、整理、簡素化する方法を基本ツール（Visual Studio CodeやMicrosoft Excelなど）を使用して説明します。
  * [`データ分析`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - データセットを「ノートブック」にインポートし、Pythonパッケージ（pandas、numpy、matplotlibなど）を使用してデータを整理し可視化する方法を説明します。
- * [`感情分析`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - Text Analyticsのようなクラウドサービスを統合し、[Power Automate](https://flow.microsoft.com/en-us/) のようなローコードツールを使用して自動データ処理ワークフローを実現する方法を説明します。
+ * [`感情分析`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - 歴史的なテキスト分析の統合を示しています。その出力を詩の人間による読み解きと比較し、比喩表現、歴史的背景、選択バイアスが解釈にどのような影響を与えるかを考察してください。
 
-このワークフローを使用して、詩の感情に季節が与える影響を探り、作者に対する独自の視点を形成することができます。ぜひ試してみてください - その後、ノートブックを拡張して他の質問をしたり、新しい方法でデータを可視化してみてください！
+Azure Language の感情分析と意見マイニングは [2029 年 3 月 31 日に廃止予定です](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview)。サービスのガイダンスでは、新しいプロジェクトに Microsoft Foundry を使用するよう案内しています。別のトピックについて任意で学ぶには、次を参照してください [生成 AI 入門](https://github.com/microsoft/generative-ai-for-beginners)；このコースのクラウドに関するレッスンでは、引き続き従来型の Azure Machine Learning を使用します。
+
+これまでのレッスンで学んだローカルでの分析・可視化手法を使って、テキストのパターンを比較し、不確実性を記録し、別の問いを提案してください。このディスカッションでは、クラウドへのデプロイは必要ありません。
 
 > [デジタル人文学ツールキット](https://github.com/Digital-Humanities-Toolkit) のいくつかのツールを使用して、これらの探求の道を追求することができます。
 
 ## データサイエンス + 持続可能性
+
+この課題では、ライフサイクルと可視化に関する学びを活用して評価するのは
+公開地理空間の事例です。範囲を限定したクエリを記録し、可視化を
+解釈してその限界を説明します。ブラウザーがあれば十分です。この課題では
+公開サービスを利用できない場合に備えて、オフラインでの批評も用意されています。
 
 | ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
@@ -95,17 +103,34 @@ AIの民主化のおかげで、開発者はAI駆動の意思決定やデータ�
 
 [2030年持続可能な開発のためのアジェンダ](https://sdgs.un.org/2030agenda) - 2015年にすべての国連加盟国によって採択されたこのアジェンダは、気候変動の影響から地球を保護することに焦点を当てた目標を含む17の目標を特定しています。[Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) イニシアチブは、2030年までに炭素負債、水のポジティブ化、廃棄物ゼロ、生物多様性の4つの目標に焦点を当て、技術ソリューションがより持続可能な未来を支援し構築する方法を探ることでこれらの目標をサポートしています。
 
-これらの課題にスケーラブルかつタイムリーに取り組むには、クラウドスケールの思考と大規模なデータが必要です。[Planetary Computer](https://planetarycomputer.microsoft.com/) イニシアチブは、データサイエンティストや開発者を支援するために以下の4つのコンポーネントを提供しています:
+これらの課題に取り組むには、規模とエビデンスについて慎重に選択する必要があります。
+まずは公開されている [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+と [Explorer](https://planetarycomputer.microsoft.com/explore)ではなく、有料のコンピューティング
+環境です。 [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+を使うと、場所と日付でメタデータを検索できます。STACはSpatioTemporal Asset
+Catalogの略で、地理空間観測データがいつどこに存在するかを記述する標準的な方法です。
 
- * [データカタログ](https://planetarycomputer.microsoft.com/catalog) - 地球システムデータのペタバイト（無料＆Azureホスト）。
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - ユーザーが空間と時間を超えて関連データを検索するのを支援。
- * [ハブ](https://planetarycomputer.microsoft.com/docs/overview/environment/) - 科学者が巨大な地理空間データセットを処理するための管理環境。
- * [アプリケーション](https://planetarycomputer.microsoft.com/applications) - 持続可能性の洞察のためのユースケースとツールを紹介。
-**Planetary Computerプロジェクトは現在プレビュー段階です（2021年9月時点）** - データサイエンスを活用して持続可能性の解決策に貢献する方法を始めましょう。
+範囲を限定した例として、
+[Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+シアトル周辺の小さな地域と2023年7月の日付範囲を選び、1つの
+シーンをレンダリングします。コレクションを記録し/アイテム ID、地域、日付、バンド、レンダリング設定。
+雲量、センサーの解像度、季節、選択した色スケールは、いずれも推測できる内容に影響する可能性があります。
+1枚の画像だけでは、気候の傾向を立証することはできません。
 
-* [アクセスをリクエスト](https://planetarycomputer.microsoft.com/account/request)して、探索を開始し、仲間とつながりましょう。
-* [ドキュメントを探索](https://planetarycomputer.microsoft.com/docs/overview/about)して、サポートされているデータセットやAPIを理解しましょう。
-* [Ecosystem Monitoring](https://analytics-lab.org/ecosystemmonitoring/)のようなアプリケーションを探索して、アプリケーションアイデアのインスピレーションを得ましょう。
+この [課題](assignment.md) には、公開の1件のメタデータクエリと
+ローカルのイラストによる代替手段が含まれています。いずれも Azure サブスクリプションや Hub
+アカウントは必要ありません。各コレクションのライセンスと提供元のクレジット表記を確認してから
+アセットをコピーしてください。公開アクセス可能だからといって、すべてのデータセットで再利用条件が同じとは限りません。
+大容量のラスター画像のダウンロード、処理、データ転送には、引き続き費用がかかる場合があります。
+
+2026年12月11日、公開カタログAPIは、範囲を限定した例の
+メタデータを返し、その `rendered_preview` PNGが取得され、目視で確認された。
+これは、1シーンの公開API/プレビュー経路を確認したものであり、すべてのコレクションや
+対話型Explorer UIを確認したものではない。カタログ/ExplorerのページはJavaScriptアプリケーションのシェルを返した
+だけであり、それだけでブラウザー操作を検証するわけでは <strong>ない</strong> 。なお、
+[Planetary Computer Hubは2024年6月6日に終了しました](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+終了告知では、このホスト型コンピューティングサービスと公開
+データおよびAPIを区別している。このレッスンを学ぶうえで、過去のHubの手順は前提条件ではない。
 
 データ可視化を活用して、気候変動や森林破壊などの分野における関連する洞察を明らかにしたり、強調したりする方法を考えてみてください。また、洞察を活用して、より持続可能な生活を促す行動変化を動機付ける新しいユーザー体験を創造する方法についても考えてみましょう。
 

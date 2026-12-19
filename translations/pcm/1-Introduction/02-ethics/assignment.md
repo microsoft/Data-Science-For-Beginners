@@ -6,23 +6,29 @@ You don learn about different [Data Ethics Wahala](README.md#2-ethics-challenges
 
 For dis assignment, you go write your own case study wey show one data ethics wahala wey you don experience, or wey dey happen for real-life situation wey you sabi. Just follow dis steps:
 
-1. `Choose Data Ethics Wahala`. Check [the lesson examples](README.md#2-ethics-challenges) or look for online examples like [the Deon Checklist](https://deon.drivendata.org/examples/) to get idea.
+1. `Pick a Data Ethics Challenge`. Check [di lesson examples](README.md#2-ethics-challenges) or explore online examples like [di Deon Checklist](https://deon.drivendata.org/examples/) to get inspiration.
 
-2. `Talk About Real-Life Example`. Think about one situation wey you don hear about (news, research study etc.) or wey you don experience (local community), wey dis wahala happen. Think about the data ethics questions wey dey related to the wahala - and talk about the bad things or wahala wey fit happen because of dis issue. Bonus points: think about solution or process wey fit help stop or reduce the bad impact of dis wahala.
+2. `Describe a Real World Example`. Identify di people wey e affect, di data wey dem collect, who make decisions, and at least two possible harms. Separate wetin dem document as facts from your own interpretation. Suggest one way to reduce each harm, who go carry am out, and how you go check whether e help. Discuss one risk wey still remain.
 
-3. `Add Related Resources`. Share one or more resources (links to article, personal blog post or image, online research paper etc.) to show say dis thing really happen for real life. Bonus points: share resources wey also show the bad things & wahala wey come from the incident, or show good steps wey dem take to stop am from happening again.
+3. `Provide a Related Resources list`. Share one or more resources (links to an article, personal blog post or image, online research paper, and so on) to show say na real-life event. Bonus points: share resources wey also show di possible harms and consequences from di incident, or point out positive steps wey dem take to prevent am from happening again.
 
 
 
 ## Rubric
 
-Exemplary | Adequate | Needs Improvement
+Put date and at least one primary source (for example, decision wey regulator make or report wey organization publish). No include private personal data from wetin you experience yourself.
+
+E stand out | E dey okay | E need improvement
 --- | --- | -- |
-One or more data ethics wahala dey identified. <br/> <br/> The case study dey clearly talk about one real-life incident wey show dat wahala, and e show the bad things or wahala wey e cause. <br/><br/> At least one linked resource dey to show say e happen. | One data ethics wahala dey identified. <br/><br/> At least one bad thing or wahala dey discussed small. <br/><br/> But the talk no too deep or e no show proof say e happen for real life. | One data wahala dey identified. <br/><br/> But the talk or resources no really show the wahala well or no show proof say e happen for real life. |
+E identify people wey matter, two harms, evidence wey get date, two steps wey fit reduce harm, and one risk wey remain; e separate facts from interpretation | E identify incident wey evidence support, people wey matter, at least one harm, and one step wey fit work to reduce harm | E no get evidence wey support am, people wey e affect, or one step wey fit work to reduce harm |
+
+## Example way to do reference
+
+For the lesson about FTC settlement with Facebook for 2019, cite the FTC decision instead of blaming am on breach wey happen later. Explain the risks of sharing data wey dem no disclose and consent wey no work well; propose limits on data collection and consent process wey independent people go audit. Audit fit check whether dem dey comply, but e no prove by itself say users understand every consequence.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say machine translation fit get mistake or no too accurate. Di original docu for di language wey dem first write am na di main correct one. If na important matter, e go better make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

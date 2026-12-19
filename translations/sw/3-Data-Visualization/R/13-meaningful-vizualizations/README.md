@@ -1,173 +1,171 @@
-# Kutengeneza Uwasilishaji wa Takwimu Wenye Maana
+# Kutengeneza Taswira Zenye Maana
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sw/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Mchoro wa sketchnote umetengenezwa na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sw/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Uwasilishaji wa Takwimu Wenye Maana - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+| Taswira Zenye Maana - _Mchoro wa sketchnote umetengenezwa na [@nitya](https://twitter.com/nitya)_ |
 
-> "Ukipachika takwimu kwa muda mrefu vya kutosha, zitakiri chochote" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> “Ukiitesa data kwa muda wa kutosha, itakiri chochote” -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Moja ya ujuzi wa msingi wa mwanasayansi wa takwimu ni uwezo wa kuunda uwasilishaji wa takwimu wenye maana unaosaidia kujibu maswali unayoweza kuwa nayo. Kabla ya kuwasilisha takwimu zako, unahitaji kuhakikisha kuwa zimefanyiwa usafi na maandalizi, kama ulivyofanya katika masomo yaliyopita. Baada ya hapo, unaweza kuanza kuamua jinsi bora ya kuwasilisha takwimu hizo.
+Mojawapo ya stadi za msingi za mwanasayansi wa data ni uwezo wa kuunda taswira ya data yenye maana inayosaidia kujibu maswali ambayo huenda unayo. Kabla ya kuibua data yako kwa taswira, unahitaji kuhakikisha kuwa imesafishwa na kutayarishwa, kama ulivyofanya katika masomo yaliyotangulia. Baada ya hapo, unaweza kuanza kuamua jinsi bora ya kuwasilisha data hiyo.
 
 Katika somo hili, utapitia:
 
-1. Jinsi ya kuchagua aina sahihi ya chati  
-2. Jinsi ya kuepuka chati za kupotosha  
-3. Jinsi ya kutumia rangi  
-4. Jinsi ya kupangilia chati zako ili ziwe rahisi kusomeka  
-5. Jinsi ya kujenga suluhisho za chati za 3D au zenye uhuishaji  
-6. Jinsi ya kuunda uwasilishaji wa ubunifu  
+1. Jinsi ya kuchagua aina sahihi ya chati
+2. Jinsi ya kuepuka chati za kupotosha
+3. Jinsi ya kutumia rangi
+4. Jinsi ya kupanga mtindo wa chati zako ili zisomeke kwa urahisi
+5. Ni lini uhuishaji au 3D husaidia, na ni lini huficha data
+6. Jinsi ya kuunda taswira bunifu
 
-## [Jaribio la Kabla ya Somo](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Jaribio la Kabla ya Somo](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## Chagua aina sahihi ya chati
 
-Katika masomo yaliyopita, ulijaribu kujenga aina mbalimbali za uwasilishaji wa takwimu kwa kutumia Matplotlib na Seaborn. Kwa ujumla, unaweza kuchagua [aina sahihi ya chati](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) kwa swali unalouliza kwa kutumia jedwali hili:
+Katika masomo yaliyotangulia, ulitumia ggplot2 na base R kuunda chati. Chagua [aina sahihi ya chati](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) kwa swali unalouliza ukitumia jedwali hili:
 
-| Unahitaji:                 | Unapaswa kutumia:               |
+| Unahitaji:               | Unapaswa kutumia:                 |
 | -------------------------- | ------------------------------- |
-| Kuonyesha mwenendo wa data kwa muda | Line                            |
-| Kulinganisha makundi       | Bar, Pie                        |
-| Kulinganisha jumla         | Pie, Stacked Bar                |
-| Kuonyesha uhusiano         | Scatter, Line, Facet, Dual Line |
-| Kuonyesha usambazaji       | Scatter, Histogram, Box         |
-| Kuonyesha uwiano           | Pie, Donut, Waffle              |
+| Kuonyesha mitindo ya data kadiri muda unavyopita | Mstari                            |
+| Kulinganisha kategoria         | Chati ya pau yenye msingi wa sifuri        |
+| Kulinganisha jumla na sehemu   | Pau, Pau Zilizopangwa kwa Rafu                |
+| Kuonyesha mahusiano         | Kitawanyiko; tumia sehemu za chati kulinganisha vikundi |
+| Kuonyesha usambazaji         | Histogramu, Kisanduku, Violin          |
+| Kuonyesha uwiano           | Pau; Chati ya duara, Donati au Waffle kwa sehemu chache za kitu kizima |
 
-> ✅ Kulingana na muundo wa data yako, unaweza kuhitaji kuibadilisha kutoka maandishi kwenda namba ili chati fulani iweze kuisapoti.
+> ✅ Badilisha maandishi ya nambari kuwa nambari kabla ya kuchora chati, na uhakiki vipimo na thamani zinazokosekana. Tumia mistari tu pale ambapo kuunganisha uchunguzi kuna maana, kama vile mfuatano wa wakati; majina ya kategoria si kipimo endelevu moja kwa moja.
 
-## Epuka udanganyifu
+## Epuka kupotosha
 
-Hata kama mwanasayansi wa takwimu atakuwa makini kuchagua chati sahihi kwa data sahihi, kuna njia nyingi ambazo data inaweza kuwasilishwa kwa njia ya kuthibitisha hoja fulani, mara nyingi kwa gharama ya kudhoofisha data yenyewe. Kuna mifano mingi ya chati na infografiki za kupotosha!
+Hata kama mwanasayansi wa data atachagua kwa uangalifu chati inayofaa kwa data inayofaa, kuna njia nyingi za kuonyesha data ili kuthibitisha hoja fulani, mara nyingi kwa kudhoofisha uaminifu wa data yenyewe. Kuna mifano mingi ya chati na infografia zinazopotosha!
 
-[![Jinsi Chati Zinavyodanganya na Alberto Cairo](../../../../../translated_images/sw/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "Jinsi chati zinavyodanganya")
+[![Jinsi Chati Zinavyodanganya, na Alberto Cairo](../../../../../translated_images/sw/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Bofya picha hapo juu kwa mazungumzo ya mkutano kuhusu chati za kupotosha
+> 🎥 Bofya picha iliyo hapo juu ili kutazama hotuba ya mkutano kuhusu chati zinazopotosha
 
-Chati hii inageuza mhimili wa X ili kuonyesha kinyume cha ukweli, kulingana na tarehe:
+Chati hii hugeuza mhimili wa X ili kuonyesha kinyume cha ukweli, kwa kuzingatia tarehe:
 
 ![chati mbaya 1](../../../../../translated_images/sw/bad-chart-1.596bc93425a8ac30.webp)
 
-[Chati hii](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) ni ya kupotosha zaidi, kwani jicho linaelekezwa upande wa kulia kuhitimisha kuwa, kwa muda, kesi za COVID zimepungua katika kaunti mbalimbali. Kwa kweli, ukitazama kwa makini tarehe, utagundua kuwa zimepangwa upya ili kuonyesha mwenendo wa kupungua ambao si wa kweli.
+[Chati hii](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) inapotosha zaidi, kwani macho huvutwa upande wa kulia na kufikia hitimisho kwamba visa vya COVID katika kaunti mbalimbali vimepungua kadiri muda unavyopita. Kwa kweli, ukizichunguza tarehe kwa makini, utagundua kuwa zimepangwa upya ili kutoa mtindo huo wa kupungua unaopotosha.
 
 ![chati mbaya 2](../../../../../translated_images/sw/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Mfano huu maarufu unatumia rangi NA mhimili wa Y uliogeuzwa ili kudanganya: badala ya kuhitimisha kuwa vifo vya bunduki viliongezeka baada ya kupitishwa kwa sheria zinazounga mkono bunduki, jicho linadanganywa kufikiri kinyume chake:
+Mfano huu unatumia rangi na mhimili wima uliogeuzwa: idadi kubwa zaidi ya vifo huonekana chini zaidi kwenye ukurasa. Hilo linaweza kufanya ongezeko lionekane kama upungufu. Kuwepo kwa sheria kwenye chati wakati fulani hakuthibitishi peke yake kwamba sheria hiyo ilisababisha mabadiliko:
 
 ![chati mbaya 3](../../../../../translated_images/sw/bad-chart-3.e201e2e915a230bc.webp)
 
-Chati hii ya ajabu inaonyesha jinsi uwiano unavyoweza kudanganywa, kwa njia ya kuchekesha:
+Chati hii ya ajabu inaonyesha jinsi uwiano unavyoweza kuchezewa, kwa matokeo ya kuchekesha:
 
 ![chati mbaya 4](../../../../../translated_images/sw/bad-chart-4.8872b2b881ffa96c.webp)
 
-Kulinganisha vitu visivyolinganishika ni mbinu nyingine ya hila. Kuna [tovuti nzuri](https://tylervigen.com/spurious-correlations) inayohusu 'uwiano wa uongo' ikionyesha 'ukweli' unaohusisha mambo kama kiwango cha talaka huko Maine na matumizi ya siagi ya margarine. Kikundi cha Reddit pia hukusanya [matumizi mabaya](https://www.reddit.com/r/dataisugly/top/?t=all) ya data.
+Uhusiano **wa uwongo** ni uhusiano wa kitakwimu unaoonekana, lakini hauthibitishi uhusiano wa maana wa kisababishi. [Uhusiano wa Uwongo](https://tylervigen.com/spurious-correlations) inaonyesha hili kwa kutumia mfululizo wa data usiohusiana, kama vile viwango vya talaka na matumizi ya majarini. Pia kuna kikundi cha Reddit kinachokusanya [chati zinazopotosha au kutatanisha](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Ni muhimu kuelewa jinsi jicho linavyoweza kudanganywa kwa urahisi na chati za kupotosha. Hata kama nia ya mwanasayansi wa takwimu ni nzuri, uchaguzi wa aina mbaya ya chati, kama chati ya pie inayoonyesha makundi mengi sana, unaweza kupotosha.
+Ni muhimu kuelewa jinsi ilivyo rahisi kudanganywa na chati zinazopotosha. Hata kama nia ya mwanasayansi wa data ni nzuri, kuchagua aina isiyofaa ya chati, kama vile chati ya duara inayoonyesha kategoria nyingi mno, kunaweza kupotosha.
 
 ## Rangi
 
-Umeona katika chati ya 'vurugu za bunduki Florida' jinsi rangi inavyoweza kutoa maana ya ziada kwa chati, hasa zile ambazo hazijatengenezwa kwa kutumia maktaba kama ggplot2 na RColorBrewer ambazo zina maktaba mbalimbali za rangi zilizothibitishwa. Ikiwa unaunda chati kwa mkono, fanya utafiti kidogo wa [nadharia ya rangi](https://colormatters.com/color-and-design/basic-color-theory)
+Katika chati ya 'vurugu za bunduki Florida' hapo juu uliona jinsi rangi inavyoweza kuongeza maana nyingine kwenye chati, hasa zile ambazo hazijatengenezwa kwa kutumia maktaba kama ggplot2 na RColorBrewer zinazokuja na maktaba na rangi-mseto mbalimbali zilizothibitishwa. Ikiwa unatengeneza chati kwa mkono, jifunze kidogo kuhusu [nadharia ya rangi](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Kuwa makini, unapounda chati, kwamba upatikanaji ni kipengele muhimu cha uwasilishaji. Baadhi ya watumiaji wako wanaweza kuwa na upofu wa rangi - je, chati yako inaonyeshwa vizuri kwa watumiaji wenye ulemavu wa kuona?
+> ✅ Usitegemee rangi pekee. Ongeza lebo za moja kwa moja, maumbo ya alama au mitindo ya mistari inayotofautiana, utofauti wa kutosha wa rangi, na muhtasari wa maandishi au jedwali la data. Vidokezo ibukizi viongeze maelezo, visiwe mbadala wa taarifa zinazopatikana bila kuelekeza kishale juu yake.
 
-Kuwa mwangalifu unapochagua rangi kwa chati yako, kwani rangi inaweza kuwasilisha maana ambayo hukusudia. 'Pink ladies' katika chati ya 'urefu' hapo juu zinaonyesha maana ya 'kike' ambayo inaongeza hali ya ajabu ya chati yenyewe.
+Maana za rangi hutofautiana kati ya tamaduni na miktadha; nyekundu haimaanishi hatari kila wakati, wala kijani haimaanishi mafanikio. Eleza uhusishaji huo kwa kutumia lebo badala ya kutarajia wasomaji wautambue wenyewe.
 
-Ingawa [maana ya rangi](https://colormatters.com/color-symbolism/the-meanings-of-colors) inaweza kuwa tofauti katika sehemu mbalimbali za dunia, na huwa zinabadilika kulingana na kivuli chake. Kwa ujumla, maana za rangi ni pamoja na:
+Chagua rangi-mseto kulingana na aina ya kigeu ulicho nacho:
 
-| Rangi   | Maana               |
-| ------- | ------------------- |
-| nyekundu | nguvu               |
-| bluu    | uaminifu, uaminifu  |
-| njano   | furaha, tahadhari   |
-| kijani  | mazingira, bahati, wivu |
-| zambarau | furaha              |
-| machungwa | nguvu              |
+| Kigeu | Rangi-mseto | Mfano |
+| --- | --- | --- |
+| Kategoria zisizopangwa | Rangi tofauti zisizoashiria mpangilio | Aina za ndege |
+| Thamani za nambari zilizopangwa | Mfuatano: mpito dhahiri kutoka rangi nyepesi hadi nyeusi | Uzalishaji kutoka kiwango cha chini hadi cha juu |
+| Thamani zinazozunguka sehemu ya kati yenye maana | Rangi zinazotofautiana: pande mbili zinazoelekea mbali na sehemu ya kati isiyoegemea upande wowote | Mabadiliko chini au juu ya sifuri |
 
-Ikiwa umepewa jukumu la kujenga chati yenye rangi maalum, hakikisha kuwa chati zako ni rahisi kufikiwa na rangi unayochagua inalingana na maana unayojaribu kuwasilisha.
+## Kupanga mtindo wa chati zako ili zisomeke kwa urahisi
 
-## Kupangilia chati zako ili ziwe rahisi kusomeka
+Chati hazina maana ikiwa hazisomeki. Chagua ukubwa unaofanya lebo zisomeke kwa urahisi. Ikiwa kigeu cha kategoria kina lebo nyingi ndefu, kama vile majina ya majimbo, tumia chati za pau mlalo au gawanya chati katika paneli ndogo.
 
-Chati hazina maana ikiwa hazisomeki! Chukua muda wa kuzingatia kupangilia upana na urefu wa chati yako ili ziendane vizuri na data yako. Ikiwa kipengele kimoja (kama majimbo yote 50) kinahitaji kuonyeshwa, yaonyeshe wima kwenye mhimili wa Y ikiwa inawezekana ili kuepuka chati inayosogea mlalo.
+Weka lebo kwenye mihimili yako, toa ufafanuzi wa alama ikiwa inahitajika, na toa vidokezo ibukizi ili kurahisisha uelewa wa data.
 
-Weka lebo kwenye mhimili wako, toa ufafanuzi ikiwa ni lazima, na toa vidokezo vya zana kwa uelewa bora wa data.
+Ikiwa lebo ni ndefu, jaribu kuzikunja kwenye mistari kabla ya kuzizungusha. Kifurushi cha hiari [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) kinaweza kuchora data ya pande tatu, lakini mtazamo wa pembe unaweza kuficha pointi na kupotosha ulinganisho. Pendelea mwonekano wa pande mbili au paneli ndogo isipokuwa kipimo cha tatu kinajibu swali lako. Somo hili halihitaji usakinishaji wa plot3D.
 
-Ikiwa data yako ni ya maandishi na ndefu kwenye mhimili wa X, unaweza kuipangilia kwa pembe kwa usomaji bora. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) inatoa uwezekano wa kuchora kwa 3D, ikiwa data yako inaunga mkono. Uwasilishaji wa takwimu wa hali ya juu unaweza kuzalishwa kwa kutumia maktaba hii.
+![chati za 3d](../../../../../translated_images/sw/3d.db1734c151eee87d.webp)
 
-![chati za 3D](../../../../../translated_images/sw/3d.db1734c151eee87d.webp)
+## Uhuishaji na uonyeshaji wa chati za 3D
 
-## Uhuishaji na maonyesho ya chati za 3D
+Uhuishaji unaweza kuwasaidia wasomaji kufuatilia mabadiliko, lakini pia unaweza kuvuruga au kufanya ulinganisho kuwa mgumu kukumbuka. Toa vidhibiti vya kusitisha, heshimu mapendeleo ya kupunguza mwendo, na toa muhtasari tuli unapounda chati iliyohuishwa.
 
-Baadhi ya uwasilishaji bora wa takwimu leo ni wa kuhuishwa. Shirley Wu ana mifano ya kushangaza iliyofanywa na D3, kama '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', ambapo kila ua ni uwasilishaji wa filamu. Mfano mwingine kwa Guardian ni 'bussed out', uzoefu wa maingiliano unaochanganya uwasilishaji na Greensock na D3 pamoja na makala ya scrollytelling kuonyesha jinsi NYC inavyoshughulikia tatizo la watu wasio na makazi kwa kuwahamisha nje ya jiji.
+Mfano wa kihistoria ni *Bussed Out*, ya Guardian, inayochanganya ramani na chati shirikishi pamoja na makala inayosogezwa ili kuchunguza programu zinazowahamisha watu wanaokabiliwa na ukosefu wa makazi kote Marekani. Ichukulie kama mfano wa usimulizi wa hadithi, si mwongozo wa sasa wa kusanidi maktaba.
 
-![busing](../../../../../translated_images/sw/busing.8157cf1bc89a3f65.webp)
+![usafirishaji kwa mabasi](../../../../../translated_images/sw/busing.8157cf1bc89a3f65.webp)
 
-> "Bussed Out: Jinsi Marekani Inavyohamisha Watu Wasio na Makazi" kutoka [the Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Uwasilishaji na Nadieh Bremer & Shirley Wu
+> “Bussed Out: Jinsi Amerika Inavyowahamisha Wasio na Makazi” kutoka [Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Taswira zimeundwa na Nadieh Bremer na Shirley Wu
 
-Ingawa somo hili halitoshi kufundisha kwa kina maktaba hizi zenye nguvu za uwasilishaji, jaribu kutumia D3 katika programu ya Vue.js kwa kutumia maktaba kuonyesha uwasilishaji wa kitabu "Dangerous Liaisons" kama mtandao wa kijamii uliobuniwa.
+Ingawa somo hili halitoshi kufundisha kwa kina maktaba hizi madhubuti za taswira, jaribu kutumia D3 katika programu ya Vue.js kwa kutumia maktaba inayoonyesha kitabu “Dangerous Liaisons” kama mtandao wa kijamii uliohuishwa.
 
-> "Les Liaisons Dangereuses" ni riwaya ya barua, au riwaya iliyowasilishwa kama mfululizo wa barua. Iliandikwa mwaka 1782 na Choderlos de Laclos, inasimulia hadithi ya hila za kijamii za wahusika wawili wa tabaka la kifalme la Ufaransa mwishoni mwa karne ya 18, Vicomte de Valmont na Marquise de Merteuil. Wote wawili wanakutana na mwisho wao lakini si kabla ya kusababisha madhara makubwa ya kijamii. Riwaya inafunguka kama mfululizo wa barua zilizoandikwa kwa watu mbalimbali katika mzunguko wao, wakipanga kulipiza kisasi au kuleta matatizo. Unda uwasilishaji wa barua hizi kugundua wahusika wakuu wa hadithi, kwa njia ya kuona.
+> *Les Liaisons Dangereuses* (1782), cha Choderlos de Laclos, ni **riwaya ya barua**: hadithi inayosimuliwa kupitia barua. Wahusika wake ni pamoja na Vicomte de Valmont na Marquise de Merteuil. Kuchora ramani ya watumaji na wapokeaji hukuwezesha kuchunguza nani anawasiliana na nani bila kuuchukulia mchoro huo kuwa simulizi kamili ya hadithi.
 
-Utakamilisha programu ya wavuti ambayo itaonyesha mtazamo wa kuhuishwa wa mtandao huu wa kijamii. Inatumia maktaba iliyojengwa kuunda [uwasilishaji wa mtandao](https://github.com/emiliorizzo/vue-d3-network) kwa kutumia Vue.js na D3. Wakati programu inafanya kazi, unaweza kuvuta nodi kwenye skrini ili kupanga upya data.
+Utakamilisha programu ya wavuti ukitumia [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 na toleo la uoanifu la Vue. Kila **nodi** inawakilisha mhusika; **kiungo**, au ukingo, kinawakilisha barua. Uigaji wa nguvu husogeza nodi ili kutengeneza mpangilio unaosomeka. Kuburuta nodi hubadilisha nafasi zake, si data ya msingi ya mawasiliano. Umbali ni chaguo za mpangilio, si vipimo vya urafiki au umuhimu.
+
+Kipengele cha zamani cha grafu kimehifadhiwa kwa zoezi hili, si kuwasilishwa kama utekelezaji asilia wa Vue 3. Tumia vitegemezi vya mradi vilivyojumuishwa badala ya kubadilisha matoleo kwa yale ya mafunzo ya nje. Mwonekano uliohuishwa hautoi njia mbadala inayofikika kikamilifu: unapoubadilisha kwa ajili ya wengine, jumuisha jedwali la mtumaji na mpokeaji pamoja na muhtasari wa maandishi.
 
 ![liaisons](../../../../../translated_images/sw/liaisons.90ce7360bcf84765.webp)
 
-## Mradi: Jenga chati kuonyesha mtandao kwa kutumia D3.js
+## Mradi: Jenga chati ya kuonyesha mtandao kwa kutumia D3.js
 
-> Folda ya somo hili inajumuisha folda ya `solution` ambapo unaweza kupata mradi uliokamilika, kwa marejeleo yako.
+> Mkondo huu wa R unatumia JavaScript [mradi wa kuanzia](../../13-meaningful-visualizations/starter/README.md) na [suluhisho](../../13-meaningful-visualizations/solution/README.md) pamoja na mkondo wa Python; hakuna programu tofauti za wavuti za ndani.
 
-1. Fuata maelekezo katika faili la README.md lililopo kwenye mzizi wa folda ya kuanzia. Hakikisha una NPM na Node.js zikifanya kazi kwenye mashine yako kabla ya kusakinisha utegemezi wa mradi wako.
+1. Fuata maagizo katika README ya mradi wa kuanzia iliyoshirikiwa, iliyo kwenye kiungo hapo juu. Hakikisha una npm na toleo linalotumika la Node.js kabla ya kusakinisha vitegemezi vya mradi.
 
-2. Fungua folda ya `starter/src`. Utakuta folda ya `assets` ambapo unaweza kupata faili ya .json yenye barua zote kutoka kwenye riwaya, zikiwa zimeorodheshwa, na maelezo ya 'to' na 'from'.
+2. Fungua `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Folda yake `assets` ina barua zilizowekewa nambari, pamoja na maelezo ya 'kwa' na 'kutoka'.
 
-3. Kamilisha msimbo katika `components/Nodes.vue` kuwezesha uwasilishaji. Tafuta njia inayoitwa `createLinks()` na ongeza kitanzi kilichopachikwa hapa chini.
+3. Kamilisha `createLinks()` katika `components/Nodes.vue` kwa kutumia utafutaji ulio hapa chini. Majina lazima yalingane kabisa; seti zote mbili za data hutumia kwa uthabiti `Cécile Volanges` (ikiwemo barua ya 1, ambayo awali iliandikwa `Cécile de Volanges`).
 
-Pitia kitu cha .json ili kukamata data ya 'to' na 'from' kwa barua na kujenga kitu cha `links` ili maktaba ya uwasilishaji iweze kuitumia:
+Tengeneza utafutaji kutoka majina ya wahusika hadi vitambulisho vya nodi, kisha unda ingizo moja katika safu ya `links` kwa kila barua. Kataa majina yasiyotambulika badala ya kuunganisha barua kimyakimya na mhusika asiye sahihi:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Endesha programu yako kutoka kwenye terminal (npm run serve) na ufurahie uwasilishaji!
+Kagua uanachama kwa kutumia `Map.has`: kitambulisho cha nodi `0` ni halali, lakini jina lisilojulikana lazima lisababishe hitilafu badala ya kutumia tena ncha za barua iliyotangulia. Kuunda upya kunabadilisha safu badala ya kunakili kingo. Tazama [somo lililoshirikiwa](../../13-meaningful-visualizations/README.md) kwa amri ya majaribio ya urejeshaji wa grafu na matarajio ya viungo 176 katika nodi 15.
+
+Endesha `npm run serve` kutoka kwenye saraka ya mradi wa kuanzia iliyoshirikiwa na ukague grafu. Linganisha viungo kadhaa na rekodi za barua kabla ya kufasiri mtandao.
 
 ## 🚀 Changamoto
 
-Fanya ziara ya mtandao kugundua uwasilishaji wa takwimu za kupotosha. Je, mwandishi anamdanganya mtumiaji kwa njia gani, na je, ni kwa makusudi? Jaribu kurekebisha uwasilishaji ili kuonyesha jinsi unavyopaswa kuonekana.
+Tembelea tovuti mbalimbali ili kugundua taswira zinazopotosha. Mwandishi anamdanganyaje mtumiaji, na je, ni kwa makusudi? Jaribu kusahihisha taswira hizo ili kuonyesha jinsi zinavyopaswa kuonekana.
 
-## [Jaribio la Baada ya Somo](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Jaribio la Baada ya Somo](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
 ## Mapitio na Kujisomea
 
-Hapa kuna makala za kusoma kuhusu uwasilishaji wa takwimu za kupotosha:
+Hapa kuna baadhi ya makala za kusoma kuhusu taswira za data zinazopotosha:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Tazama uwasilishaji huu wa kuvutia wa mali na mabaki ya kihistoria:
+Chunguza taswira hizi za mali na vitu vya kale vya kihistoria:
 
 https://handbook.pubpub.org/
 
-Pitia makala hii kuhusu jinsi uhuishaji unavyoweza kuboresha uwasilishaji wako:
+Soma makala hii kuhusu jinsi uhuishaji unavyoweza kuboresha taswira zako:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Kazi
 
-[Jenga uwasilishaji wako wa kipekee](assignment.md)
+[Jenga taswira yako maalum](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asilia katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

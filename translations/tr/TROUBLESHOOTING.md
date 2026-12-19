@@ -1,18 +1,18 @@
 # Sorun Giderme Kılavuzu
 
-Bu kılavuz, Data Science for Beginners müfredatıyla çalışırken karşılaşabileceğiniz yaygın sorunlara çözümler sunar.
+Bu kılavuz, Başlangıç Seviyesindekiler için Veri Bilimi müfredatıyla çalışırken karşılaşabileceğiniz yaygın sorunlara yönelik çözümler sunar.
 
 ## İçindekiler
 
-- [Python ve Jupyter Sorunları](../..)
-- [Paket ve Bağımlılık Sorunları](../..)
-- [Jupyter Notebook Sorunları](../..)
-- [Quiz Uygulaması Sorunları](../..)
-- [Git ve GitHub Sorunları](../..)
-- [Docsify Dokümantasyon Sorunları](../..)
-- [Veri ve Dosya Sorunları](../..)
-- [Performans Sorunları](../..)
-- [Ek Yardım Alma](../..)
+- [Python ve Jupyter Sorunları](#python-and-jupyter-issues)
+- [Paket ve Bağımlılık Sorunları](#package-and-dependency-issues)
+- [Jupyter Notebook Sorunları](#jupyter-notebook-issues)
+- [Quiz Uygulaması Sorunları](#quiz-application-issues)
+- [Git ve GitHub Sorunları](#git-and-github-issues)
+- [Docsify Belgeleriyle İlgili Sorunlar](#docsify-documentation-issues)
+- [Veri ve Dosya Sorunları](#data-and-file-issues)
+- [Performans Sorunları](#performance-issues)
+- [Ek Yardım Alma](#getting-additional-help)
 
 ## Python ve Jupyter Sorunları
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Windows Çözümü:**
-1. [python.org](https://www.python.org/) adresinden Python'u yeniden yükleyin.
-2. Kurulum sırasında "Add Python to PATH" seçeneğini işaretleyin.
-3. Terminali/komut istemini yeniden başlatın.
 
-### Sanal Ortam Aktifleştirme Sorunları
+1. Python'ı şu adresten yeniden yükleyin: [python.org](https://www.python.org/)
+2. Yükleme sırasında "Add Python to PATH" seçeneğini işaretleyin
+3. Terminalinizi yeniden başlatın/komut istemi
 
-**Sorun:** Sanal ortam aktifleştirilemiyor
+### Sanal Ortamı Etkinleştirme Sorunları
+
+**Sorun:** Sanal ortam etkinleştirilemiyor
 
 **Çözüm:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Aktivasyonu doğrulayın:**
+**Etkinleştirmeyi doğrulayın:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Jupyter Çekirdek Sorunları
+### Jupyter Çekirdeği Sorunları
 
-**Sorun:** "Kernel not found" veya "Kernel keeps dying"
+**Sorun:** "Kernel bulunamadı" veya "Kernel sürekli çöküyor"
 
 **Çözüm:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Sorun:** Jupyter'de yanlış Python sürümü
+**Sorun:** Jupyter'da yanlış Python sürümü
 
 **Çözüm:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -120,13 +122,13 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Pip Kurulum Hataları
+### Pip Yükleme Hataları
 
 **Sorun:** `pip install` izin hatalarıyla başarısız oluyor
 
@@ -142,19 +144,13 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Sorun:** `pip install` SSL sertifika hatalarıyla başarısız oluyor
+**Sorun:** `pip install` SSL sertifikası hatalarıyla başarısız oluyor
 
 **Çözüm:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Sistem saatini, proxy ayarlarını ve sertifika zincirini kontrol edin. Yönetilen bir ağ kullanıyorsanız, onaylı paket yapılandırmasını ve CA sertifikasını yöneticinizden isteyin. Sertifika doğrulamasını etkin tutun; başarısız bir güven denetimini atlamak için `--trusted-host` kullanmayın. Özel paket deposu adreslerini veya kimlik bilgilerini kurs dosyalarına kopyalamayın.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
-
-### Paket Sürüm Çakışmaları
+### Paket Sürümü Çakışmaları
 
 **Sorun:** Uyumsuz paket sürümleri
 
@@ -165,69 +161,62 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Jupyter Notebook Sorunları
 
 ### Jupyter Başlamıyor
 
-**Sorun:** `jupyter notebook` komutu bulunamadı
+**Sorun:** `jupyter lab` komut bulunamadı
 
 **Çözüm:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
 ### Notebook Yüklenmiyor veya Kaydedilmiyor
 
-**Sorun:** "Notebook failed to load" veya kaydetme hataları
+**Sorun:** "Notebook yüklenemedi" veya kaydetme hataları
 
 **Çözüm:**
 
-1. Dosya izinlerini kontrol edin.
+1. Dosya izinlerini kontrol edin
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Dosya bozulmalarını kontrol edin.
+2. Dosyanın bozulup bozulmadığını kontrol edin
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Jupyter önbelleğini temizleyin.
-```bash
-jupyter notebook --clear-cache
-```
+3. Çalışmanızın bir kopyasını kaydettikten sonra JupyterLab'ı kapatıp yeniden açın. Dosyanın kendisi geçersiz JSON ise tarayıcı önbelleğini temizlemek sorunu çözmez; kaydedilmemiş çalışmanızın üzerine yazmadan dosyayı orijinal depo sürümüyle karşılaştırın.
 
-### Hücre Çalışmıyor
+### Hücre Çalıştırılamıyor
 
-**Sorun:** Hücre "In [*]" durumunda takılı kalıyor veya çok uzun sürüyor
+**Sorun:** Hücre şu durumda takılı kaldı: "In [*]" veya çalışması çok uzun sürüyor
 
 **Çözüm:**
 
-1. **Çekirdeği durdurun**: "Interrupt" düğmesine tıklayın veya `I, I` tuşlarına basın.
+1. **Çekirdeği kesin**: "Interrupt" düğmesine tıklayın veya şu tuşa basın: `I, I`
 2. **Çekirdeği yeniden başlatın**: Kernel menüsü → Restart
-3. Kodunuzda **sonsuz döngüleri kontrol edin**.
+3. **Sonsuz döngüleri kontrol edin** kodunuzda
 4. **Çıktıyı temizleyin**: Cell → All Output → Clear
 
-### Grafikler Görünmüyor
+### Grafikler Görüntülenmiyor
 
 **Sorun:** `matplotlib` grafikler notebook'ta görünmüyor
 
@@ -244,34 +233,29 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Etkileşimli grafikler için alternatif:**
+**İsteğe bağlı etkileşimli grafikler:** Uyumlu olanı yükleyin: `ipympl` Aşağıdaki yalnızca notebook'larda kullanılan sihirli komutu kullanmadan önce ortamınızdaki arka uç. Standart kurs kontrollerinde statik grafikler kullanılır ve buna gerek yoktur.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## Quiz Uygulaması Sorunları
 
-### npm install Başarısız
+### npm ci Başarısız Oluyor
 
-**Sorun:** `npm install` sırasında hatalar
+**Sorun:** Şu işlem sırasında hatalar: `npm ci`
 
 **Çözüm:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
+
+Depoda bulunan kilit dosyasını koruyun. Bağımlılık çakışmasını gizlemek için dosyayı silmeyin veya `--legacy-peer-deps` kullanmayın. Hata kimlik doğrulama veya ağla ilgiliyse kuruluşunuzun onaylı paket kurulumunu kullanın. Destek isteğinize tam hata mesajını ve çalışma zamanı sürümlerini ekleyin; ancak belirteçleri ve özel ana bilgisayar bilgilerini çıkarın.
 
 ### Quiz Uygulaması Başlamıyor
 
@@ -281,47 +265,38 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Port Zaten Kullanımda
+### Bağlantı Noktası Zaten Kullanımda
 
-**Sorun:** "Port 8080 is already in use"
+**Sorun:** Quiz uygulamasının varsayılan bağlantı noktası olan 5173 zaten kullanımda.
 
-**Çözüm:**
+**Çözüm:** Vite tarafından yazdırılan adresi kullanın; farklı bir bağlantı noktası seçilmiş olabilir. Alternatif olarak kullanılmayan bir bağlantı noktasını açıkça seçin. Bir bağlantı noktasını boşaltmak için ilgisiz bir uygulamayı sonlandırmayın.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Quiz Yüklenmiyor veya Boş Sayfa
+### Quiz Yüklenmiyor veya Sayfa Boş
 
-**Sorun:** Quiz uygulaması yükleniyor ama boş sayfa gösteriyor
+**Sorun:** Quiz uygulaması yükleniyor ancak sayfa boş görünüyor
 
 **Çözüm:**
 
-1. Tarayıcı konsolunda hataları kontrol edin (F12).
-2. Tarayıcı önbelleğini ve çerezleri temizleyin.
-3. Farklı bir tarayıcı deneyin.
-4. JavaScript'in etkin olduğundan emin olun.
-5. Reklam engelleyicilerin müdahale edip etmediğini kontrol edin.
+1. Tarayıcı konsolunda hata olup olmadığını kontrol edin (F12)
+2. Tarayıcı önbelleğini ve çerezleri temizleyin
+3. Farklı bir tarayıcı deneyin
+4. JavaScript'in etkin olduğundan emin olun
+5. Reklam engelleyicilerin girişimi olup olmadığını kontrol edin
 
 ```bash
 # Rebuild the app
@@ -338,12 +313,14 @@ npm run serve
 **Çözüm:**
 
 **Windows:**
-- [git-scm.com](https://git-scm.com/) adresinden Git'i yükleyin.
-- Kurulumdan sonra terminali yeniden başlatın.
+
+- Git'i şu adresten yükleyin: [git-scm.com](https://git-scm.com/)
+- Yüklemeden sonra terminali yeniden başlatın
 
 **macOS:**
 
-> **Not:** Homebrew yüklü değilse, önce [https://brew.sh/](https://brew.sh/) adresindeki talimatları takip ederek yükleyin.
+> **Not:** Homebrew yüklü değilse, önce yüklemek için şu adresteki talimatları izleyin: [https://brew.sh/](https://brew.sh/) yüklemek için.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,12 +330,13 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Klonlama Başarısız
+### Klonlama Başarısız Oluyor
 
 **Sorun:** `git clone` kimlik doğrulama hatalarıyla başarısız oluyor
 
@@ -375,7 +353,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 
 ### İzin Reddedildi (publickey)
 
-**Sorun:** SSH anahtar kimlik doğrulaması başarısız oluyor
+**Sorun:** SSH anahtarıyla kimlik doğrulama başarısız oluyor
 
 **Çözüm:**
 
@@ -392,7 +370,7 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Docsify Dokümantasyon Sorunları
+## Docsify Belgeleriyle İlgili Sorunlar
 
 ### Docsify Komutu Bulunamadı
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### Dokümantasyon Yüklenmiyor
+### Belgeler Yüklenmiyor
 
-**Sorun:** Docsify çalışıyor ama içerik yüklenmiyor
+**Sorun:** Docsify çalışıyor ancak içerik yüklenmiyor
 
 **Çözüm:**
 
@@ -437,16 +415,16 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### Görseller Görünmüyor
+### Resimler Görüntülenmiyor
 
-**Sorun:** Görseller kırık bağlantı simgesi gösteriyor
+**Sorun:** Resimlerin bozuk bağlantı simgesi görünüyor
 
 **Çözüm:**
 
-1. Görsel yollarının göreceli olduğundan emin olun.
-2. Görsel dosyalarının depoda mevcut olduğundan emin olun.
-3. Tarayıcı önbelleğini temizleyin.
-4. Dosya uzantılarının eşleştiğini doğrulayın (bazı sistemlerde büyük/küçük harf duyarlıdır).
+1. Resim yollarının göreli olduğundan emin olun
+2. Resim dosyalarının depoda bulunduğundan emin olun
+3. Tarayıcı önbelleğini temizleyin
+4. Dosya uzantılarının eşleştiğini doğrulayın (bazı sistemlerde büyük/küçük harfe duyarlıdır)
 
 ## Veri ve Dosya Sorunları
 
@@ -475,7 +453,7 @@ print(os.path.exists('data/filename.csv'))
 
 ### CSV Okuma Hataları
 
-**Sorun:** CSV dosyalarını okurken hatalar
+**Sorun:** CSV dosyalarını okurken hatalar oluşuyor
 
 **Çözüm:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Büyük Veri Setlerinde Bellek Hataları
+### Büyük Veri Kümelerinde Bellek Hataları
 
-**Sorun:** Büyük dosyalar yüklenirken `MemoryError`
+**Sorun:** `MemoryError` büyük dosyalar yüklenirken
 
 **Çözüm:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,7 +499,7 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Performans Sorunları
 
-### Yavaş Notebook Performansı
+### Notebook Performansı Yavaş
 
 **Sorun:** Notebook'lar çok yavaş çalışıyor
 
@@ -531,7 +510,8 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 2. **Kullanılmayan notebook'ları kapatın**
 
-3. **Kodunuzu optimize edin:**
+3. **Kodu optimize edin:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,22 +523,24 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Büyük veri setlerini örnekleyin:**
+4. **Büyük veri kümelerinden örneklem alın:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Tarayıcı Çökmesi
+### Tarayıcı Çöküyor
 
 **Sorun:** Tarayıcı çöküyor veya yanıt vermiyor
 
 **Çözüm:**
 
-1. Kullanılmayan sekmeleri kapatın.
-2. Tarayıcı önbelleğini temizleyin.
-3. Tarayıcı belleğini artırın (Chrome: `chrome://settings/system`).
-4. JupyterLab kullanın:
+1. Kullanılmayan sekmeleri kapatın
+2. Tarayıcı önbelleğini temizleyin
+3. Tarayıcı belleğini artırın (Chrome: `chrome://settings/system`)
+4. Bunun yerine JupyterLab kullanın:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -568,25 +550,26 @@ jupyter lab
 
 ### Yardım İstemeden Önce
 
-1. Bu sorun giderme kılavuzunu kontrol edin.
-2. [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) üzerinde arama yapın.
-3. [INSTALLATION.md](INSTALLATION.md) ve [USAGE.md](USAGE.md) dosyalarını inceleyin.
-4. Hata mesajını çevrimiçi aramayı deneyin.
+1. Bu sorun giderme kılavuzunu inceleyin
+2. Şurada arama yapın: [GitHub Sorunları](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Şunları inceleyin: [INSTALLATION.md](INSTALLATION.md) ve [USAGE.md](USAGE.md)
+4. Hata mesajını internette aramayı deneyin
 
-### Yardım İsterken
+### Nasıl Yardım İstenir
 
-Bir sorun oluştururken veya yardım isterken şunları ekleyin:
+Bir sorun bildirirken veya yardım isterken aşağıdaki bilgileri ekleyin:
 
 1. **İşletim Sistemi**: Windows, macOS veya Linux (hangi dağıtım)
-2. **Python Sürümü**: `python --version` komutunu çalıştırın.
-3. **Hata Mesajı**: Tam hata mesajını kopyalayın.
-4. **Yeniden Üretme Adımları**: Hata oluşmadan önce yaptıklarınız.
-5. **Denediğiniz Çözümler**: Daha önce denediğiniz çözümler.
+2. **Python Sürümü**: Şunu çalıştırın: `python --version`
+3. **Hata Mesajı**: Hata mesajının tamamını kopyalayın
+4. **Yeniden Oluşturma Adımları**: Hata oluşmadan önce ne yaptığınız
+5. **Denediğiniz Çözümler**: Daha önce denediğiniz çözümler
 
 **Örnek:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Bir sorun oluştururken veya yardım isterken şunları ekleyin:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
 ### Topluluk Kaynakları
 
-- **GitHub Issues**: [Sorun oluşturun](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Topluluğumuza katılın](https://aka.ms/ds4beginners/discord)
-- **Tartışmalar**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **GitHub Sorunları**: [Yeniden oluşturulabilir bir ders veya örnek hatasını bildirin](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Kurs veya kurulum sorularını ilgili kanalda sorun](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Soru-Cevap Forumları](https://docs.microsoft.com/answers/)
 
-### İlgili Dokümantasyon
+### İlgili Belgeler
 
 - [INSTALLATION.md](INSTALLATION.md) - Kurulum talimatları
 - [USAGE.md](USAGE.md) - Müfredatın nasıl kullanılacağı
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Katkıda bulunma rehberi
-- [README.md](README.md) - Proje genel bakışı
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Katkıda bulunma yönergeleri
+- [README.md](README.md) - Projeye genel bakış
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çeviriler hata veya yanlışlıklar içerebilir. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan herhangi bir yanlış anlama veya yanlış yorumlama durumunda sorumluluk kabul edilmez.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

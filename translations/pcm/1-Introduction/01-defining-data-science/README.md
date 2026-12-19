@@ -11,6 +11,7 @@
 ## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Wetin Be Data?
+
 For our everyday life, data dey surround us all di time. Di text wey you dey read now na data. Di list of phone numbers of your friends for your smartphone na data too, just like di current time wey your watch dey show. As human beings, na natural thing for us to use data, by counting di money we get or by writing letters give our friends.
 
 But data come dey much more important wen dem create computers. Di main work of computers na to do calculations, but dem need data to work with. So, we need understand how computers dey store and process data.
@@ -33,6 +34,7 @@ Dis definition show dese important parts of data science:
 > Another important part of Data Science na how e dey study di way wey computers fit gather, store and work with data. Statistics dey give us mathematical foundation, while data science dey apply mathematical ideas to really get insights from data.
 
 One way to look at data science (wey dem credit to [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) na to see am as separate way of doing science:
+
 * **Empirical**, where we mostly depend on things we observe and results from experiments
 * **Theoretical**, where new ideas dey come from scientific knowledge wey don already dey
 * **Computational**, where we dey discover new principles based on some computer experiments
@@ -45,51 +47,50 @@ Since data dey everywhere, data science sef na wide field wey touch plenty other
 <dl>
 <dt>Databases</dt>
 <dd>
-One important thing na <b>how to store</b> di data, wey mean how to arrange am so e go process faster. Different kinds of databases dey store structured and unstructured data, and <a href="../../2-Working-With-Data/README.md">we go look dem for our course</a>.
+One important thing na <b>how we go store</b> di data, meaning how to arrange am so e go allow faster processing. Different types of databases dey store structured and unstructured data, wey <a href="../../2-Working-With-Data/README.md">we go look into for our course</a>.
 </dd>
 <dt>Big Data</dt>
 <dd>
-Many times, we need store and process very large amount of data wey get simple structure. Special methods and tools dey to store dat data across different computers inside computer cluster, and process am well.
+Many times, we need to store and process very large amounts of data wey get fairly simple structure. Special methods and tools dey to store dat data across a computer cluster and process am efficiently.
 </dd>
 <dt>Machine Learning</dt>
 <dd>
-One way to understand data na to <b>build a model</b> wey go fit predict wetin we want. Dem dey call di process of building models from data <b>machine learning</b>. You fit check our <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> Curriculum to learn more about am.
+One way to understand data na to <b>build one model</b> wey fit predict the result we want. Dem dey call the process of developing models from data <b>machine learning</b>. You fit check out our <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> Curriculum to learn more about am.
 </dd>
 <dt>Artificial Intelligence</dt>
 <dd>
-Artificial intelligence (AI) sef dey depend on data, and e involve building very complex models wey copy how human mind dey work. Machine learning na one area of AI. AI methods often dey help us turn unstructured data (for example, natural language) into structured insights.
+Artificial intelligence (AI) dey develop systems wey fit do tasks like reasoning, perception, and language processing. Some methods use models wey dem don train; others use clear rules. Machine learning na one area of AI. These systems fit help extract structured information from text or images, but their predictions no show say dem understand things like humans.
 </dd>
 <dt>Visualization</dt>
 <dd>
-Human beings no fit understand huge amount of data easily, but once we create useful visualizations with dat data, we fit understand am better and draw some conclusions. So, e important make we know plenty ways to show information with pictures—na something we go cover for <a href="../../3-Data-Visualization/README.md">Section 3</a> of our course. Other related fields include <b>Infographics</b>, and <b>Human-Computer Interaction</b> generally.
+People no fit make sense of huge amounts of data, but once we create useful visualizations with the data, we fit understand am better and draw some conclusions. So, e important to know plenty ways to visualize information—na something we go cover for <a href="../../3-Data-Visualization/README.md">Section 3</a> of our course. Related fields also include <b>Infographics</b>, and <b>Human-Computer Interaction</b> in general. 
 </dd>
 </dl>
 
 ## Kinds of Data
 
-As we don talk already, data dey everywhere. We just need collect am the right way! E good make we know di difference between **structured** and **unstructured** data. Di first one usually dey arranged in one clear structure, often as one table or plenty tables, while di other one na just collection of files. Sometimes, we fit also talk about **semi-structured** data, wey get some kind structure but e fit change plenty.
+As we don talk before, data dey everywhere. E dey useful make we sabi di difference between **wey get structure** and **wey no get structure** ways of representing data. Data wey get structure dey follow one clear schema, plenty times as one table or group of tables. Content wey no get structure, like prose or image, no dey follow table schema directly. **Partly structured** data dey use features like named fields or tags, but e no necessarily share one fixed table layout. One file fit contain any of these ways of representing data.
 
-| Structured                                                                   | Semi-structured                                                                                | Unstructured                            |
+| Wey get structure                                                                   | Wey get small structure                                                                                | Wey no get structure                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| List of people with their phone numbers                                      | Wikipedia pages with links                                                                     | Text of Encyclopedia Britannica        |
-| Temperature in all rooms of a building at every minute for the last 20 years | Collection of scientific papers in JSON format with authors, data of publication, and abstract | File share with corporate documents     |
-| Data for age and gender of all people entering the building                  | Internet pages                                                                                 | Raw video feed from surveillance camera |
+| List of people and their phone numbers                                      | Wikipedia pages wey get links                                                                     | Text from Encyclopedia Britannica        |
+| Temperature for all rooms inside one building every minute for di last 20 years | Collection of scientific papers for JSON format with authors, date of publication, and abstract | File share with company documents     |
+| Number of visitors wey enter one building each hour                              | Internet pages                                                                                 | Images wey dem use with permission             |
 
 ## Where We Fit Get Data
 
 Plenty places dey where we fit get data, and e no go possible to list all of dem! But make we mention some usual places where you fit get data:
 
-* **Structured**
-  - **Internet of Things** (IoT), wey include data from different sensors, like temperature or pressure sensors, dey provide plenty useful data. For example, if office building get IoT sensors, we fit control heating and lights automatically to reduce cost.
-  - **Surveys** wey we ask users to fill after dem buy something, or after dem visit website.
-  - **Analysis of behavior** fit, for example, help us understand how far user dey go inside website, and di usual reason wey make am leave di site.
-* **Unstructured**
-  - **Texts** fit provide plenty insights, like general **sentiment score**, or finding keywords and meaning.
-  - **Images** or **Video**. Video from surveillance camera fit help us estimate traffic for road, and tell people about possible traffic jam.
-  - Web server **Logs** fit help us understand which pages for our site people dey visit pass, and how long dem dey stay.
-* Semi-structured
-  - **Social Network** graphs fit provide plenty data about users’ personalities and how well information fit spread.
-  - If we get plenty photographs from party, we fit try to get **Group Dynamics** data by building graph of people wey dey take pictures with each other.
+* **Wey Get Structure**
+  - **Internet of Things** (IoT), wey include data from different sensors, like sensors wey dey measure temperature or pressure, dey provide plenty useful data. For example, if dem equip office building with IoT sensors, we fit control heating and lighting automatically so costs go reduce. 
+  - **Surveys** wey we dey ask users to fill after dem buy something or visit website.
+  - **Behavior Analysis** fit help us understand, for example, how far user dey go inside website and wetin usually make dem comot from am.
+* **Wey No Get Structure**
+  - **Texts** fit be rich source of useful insights, like one overall **score wey show general feeling**, or to pull out keywords and meaning.
+  - **Pictures** or **video**. We fit use video from surveillance camera estimate how much traffic dey road, and tell people about possible traffic jam.
+* **Wey Get Small Structure**
+  - Web server **logs**, like JSON records, fit help count how many requests different pages get. The time wey request happen alone no tell us how long person read page.
+  - **Social-network records** fit describe connections and interactions. Dem no prove person character or wetin dem plan to do. Collect and analyze personal data only when get proper reason and permission.
 
 If you know different places wey data fit come from, you fit think about different situations where dem fit use data science techniques to understand wetin dey happen better and improve business processes.
 
@@ -98,30 +99,30 @@ If you know different places wey data fit come from, you fit think about differe
 For Data Science, we dey focus on dese steps for data journey:
 
 <dl>
-<dt>1) Data Acquisition</dt>
+<dt>1) Data Collection</dt>
 <dd>
-Di first step na to collect di data. For plenty cases, e fit be simple process, like data wey dey enter database from web application, but sometimes we need use special methods. For example, data from IoT sensors fit plenty too much, so e good make we use buffering endpoints like IoT Hub to collect all di data before we process am further.
+Di first step na to gather di data. For plenty cases, e fit be straightforward process, like when data dey come from web application enter database, but sometimes we need use special techniques. For example, data from IoT sensors fit too plenty, and e good make we use buffering endpoints like IoT Hub to collect all di data before we process am further.
 </dd>
 <dt>2) Data Storage</dt>
 <dd>
-To store data fit hard, especially if na big data we dey talk about. Wen we dey decide how to store data, e make sense to think about how you go want search for di data later. Dem fit store data in some different ways:
+To store data fit hard, especially if we dey talk about big data. When we dey decide how to store data, e make sense to think ahead about how you go like query di data for future. Data fit dey stored in different ways:
 <ul>
-<li>Relational database dey store collection of tables, and e dey use special language wey dem call SQL to search inside dem. Usually, dem dey arrange tables into different groups wey dem call schemas. Plenty times, we need change di data from di original form so e go fit di schema.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">A NoSQL</a> database, like <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, no force data to follow schemas, and e allow people store more complex data, for example, hierarchical JSON documents or graphs. But NoSQL databases no get all di rich ways to search wey SQL get, and dem no fit enforce referential integrity, wey mean rules about how data dey arranged inside tables and how tables relate to each other.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> storage dey used for large collections of data wey still dey raw, unstructured form. People often dey use data lakes with big data, where all di data no fit enter one computer, so dem need store and process am with cluster of servers. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> na data format wey people often dey use together with big data.</li> 
+<li>Relational database dey store collection of tables, and e dey use special language wey dem call SQL to query dem. Usually, dem arrange tables into different groups wey dem call schemas. For plenty cases, we need convert di data from di original form make e fit di schema.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> systems fit store documents, key-value pairs, graphs or other models. For example, Azure Cosmos DB for NoSQL dey store JSON documents and dey support queries wey be like SQL. Schema validation, joins and relationship constraints dey differ from product to product; flexible schema no mean say you no need validate data.</li>
+<li>A <a href="https://en.wikipedia.org/wiki/Data_lake">data lake</a> fit hold structured, semi-structured and unstructured data for im original or processed forms. Big collections fit need distributed processing. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, for example, na column-oriented format for structured tabular data wey dem often store for data lake.</li>
 </ul>
 </dd>
 <dt>3) Data Processing</dt>
 <dd>
-Na dis be di most exciting part of di data journey. E involve changing di data from di original form into form wey we fit use for visualization/model training. Wen we dey work with unstructured data like text or images, we fit need use some AI techniques to get <b>features</b> from di data, so we go change am into structured form.
+Na di most exciting part of di data journey, wey involve changing di data from im original form enter form wey we fit use for visualization/model training. When we dey work with unstructured data like text or images, we fit need use some AI techniques to extract <b>features</b> from di data, and so change am into structured form.
 </dd>
-<dt>4) Visualization / Human Insights</dt>
+<dt>4) Visualization / Wetin People Understand</dt>
 <dd>
-Many times, to understand data, we need show am with pictures. If we get plenty different visualization techniques to use, we fit find di right way to see am and get insight. Often, data scientist need to "play with data", show am plenty times and look for some relationships. Also, we fit use statistical techniques to test hypothesis or prove say different parts of data get connection.
+Plenty times, to understand di data, we need visualize am. Different visualizations fit show patterns, gaps or surprising values. Statistical techniques help check hypotheses and measure associations, but correlation wey we observe no prove say one thing cause di other.
 </dd>
-<dt>5) Training a predictive model</dt>
+<dt>5) Training predictive model</dt>
 <dd>
-Since di final goal of data science na to make decisions based on data, we fit want use <a href="http://github.com/microsoft/ml-for-beginners">Machine Learning</a> techniques to build model wey fit predict. We fit then use am to make predictions with new data sets wey get similar structure.
+Because di main goal of data science na to fit make decisions based on data, we fit want use di techniques of <a href="http://github.com/microsoft/ml-for-beginners">Machine Learning</a> to build predictive model. We fit then use am to make predictions with new data sets wey get similar structures.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ We fit start by asking, "Wetin we fit turn into digital data?" Di simplest way n
 
 Wen we start to analyze results from multiple-choice tests, we fit try find out which concepts students dey find hard to understand, and use dat information improve the content. To do dat, we need design tests so say each question connect to one particular concept or chunk of knowledge.
 
-If we wan make am even more complex, we fit plot di time wey each module take against di age category of students. We fit discover say for some age categories, e dey take too much time to finish di module, or say students dey drop out before dem finish am. Dis fit help us give age recommendations for di module, and reduce people dissatisfaction wey wrong expectations dey cause.
+We fit still compare how learners dey complete am for different learning conditions, like device type or whether dem get quiet place to study, when e dey appropriate to collect that information. The time wey person take finish no show ability by itself: wetin dem don experience before, accessibility, interruptions and network connection fit all affect am. Join the measurements with feedback wey learners give by choice before you change the course, instead make you exclude learners because of age or another demographic category.
+
+## Wetin you go learn and wetin you need sabi first
+
+You go describe the data-science process, tell the difference between wetin person observe and conclusion wey get good reason, and follow one text example from how dem collect am reach how dem show am visually. You no need know statistics before; basic Python go help for the optional notebook. Use the root [guide for installation](../../INSTALLATION.md).
+
+Before you start to gather data, identify the purpose, permissions, and how long you go keep am. Useful analysis fit stop for clear visualization or one decision; you no always need to train predictive model.
 
 ## 🚀 Challenge
+
+### Setup and wetin suppose happen
+
+Follow di root [installation guide](../../INSTALLATION.md) and install all di things wey e need before you select your notebook kernel. Run each notebook from im own directory. By default, e need live access to Wikipedia; di notebook explain how to provide one saved HTML article wit `WIKIPEDIA_HTML` when you dey offline. If one article no dey available, na acquisition step wey don block, no be successful analysis wey just empty.
+
+Di notebook dey produce article text wey no empty, keyword scores, bar chart and word cloud under `outputs` (abi `COURSE_OUTPUT_DIR`). E no dey ever overwrite di illustration wey dem track. Di [notebook wey dem use as reference](solution/notebook.ipynb) dey analyze Machine Learning; di rankings dey depend on di article wey dem retrieve. Compare at least three phrases and explain why keyword score no be scientific conclusion.
 
 For dis challenge, we go try find concepts wey relate to di field of Data Science by checking texts. We go take one Wikipedia article about Data Science, download and process di text, then build word cloud like dis one:
 

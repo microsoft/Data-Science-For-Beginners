@@ -1,65 +1,69 @@
-# Miktarları Görselleştirme
+# Nicelikleri Görselleştirme
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Miktarları Görselleştirme - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Nicelikleri Görselleştirme - _Sketchnote: [@nitya](https://twitter.com/nitya)_ |
 
-Bu derste, miktar kavramı etrafında ilginç görselleştirmeler oluşturmayı öğrenmek için mevcut Python kütüphanelerinden birini nasıl kullanacağınızı keşfedeceksiniz. Minnesota kuşları hakkında temizlenmiş bir veri seti kullanarak yerel vahşi yaşam hakkında birçok ilginç bilgi edinebilirsiniz.  
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ds/quiz/16)
+Bu derste, Minnesota kuş türlerinden oluşan bir veri kümesindeki ölçümleri karşılaştırmak ve kategorileri saymak için Python kullanacaksınız. 443 satırın her biri tek bir kuşu veya popülasyon araştırmasını değil, bir türü tanımlar. Ayrıca, hazırlanmış bir veri kümesinin hatasız olduğunu varsaymak yerine şüpheli ölçümleri inceleyeceksiniz.
 
-## Matplotlib ile kanat açıklığını gözlemleyin
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-Hem basit hem de karmaşık türdeki grafik ve çizelgeleri oluşturmak için mükemmel bir kütüphane olan [Matplotlib](https://matplotlib.org/stable/index.html) ile tanışın. Genel olarak, bu kütüphaneleri kullanarak veri görselleştirme süreci, veri çerçevenizde hedeflemek istediğiniz bölümleri belirlemeyi, gerekli dönüşümleri yapmayı, x ve y ekseni değerlerini atamayı, hangi tür grafiği göstereceğinize karar vermeyi ve ardından grafiği göstermeyi içerir. Matplotlib çok çeşitli görselleştirmeler sunar, ancak bu derste miktarları görselleştirmek için en uygun olanlara odaklanacağız: çizgi grafikleri, dağılım grafikleri ve çubuk grafikleri.
+## Matplotlib ile kanat açıklığını inceleyin
 
-> ✅ Verinizin yapısına ve anlatmak istediğiniz hikayeye en uygun grafiği kullanın.  
-> - Zaman içindeki eğilimleri analiz etmek için: çizgi  
-> - Değerleri karşılaştırmak için: çubuk, sütun, pasta, dağılım grafiği  
-> - Parçaların bütüne nasıl ilişkili olduğunu göstermek için: pasta  
-> - Verinin dağılımını göstermek için: dağılım grafiği, çubuk  
-> - Eğilimleri göstermek için: çizgi, sütun  
-> - Değerler arasındaki ilişkileri göstermek için: çizgi, dağılım grafiği, balon  
+Çeşitli türlerde hem basit hem de gelişmiş grafikler oluşturmak için mükemmel bir kütüphane [Matplotlib](https://matplotlib.org/stable/index.html)genel olarak, bu kütüphaneleri kullanarak verileri çizme süreci; veri çerçevenizde hedeflemek istediğiniz bölümleri belirlemeyi, bu veriler üzerinde gerekli dönüşümleri yapmayı, x ve y ekseni değerlerini atamayı, gösterilecek grafik türüne karar vermeyi ve ardından grafiği görüntülemeyi içerir. Matplotlib çok çeşitli görselleştirmeler sunar, ancak bu derste niceliği görselleştirmek için en uygun olanlara odaklanalım: çizgi grafikleri, dağılım grafikleri ve çubuk grafikleri.
 
-Bir veri setiniz varsa ve belirli bir öğeden ne kadar bulunduğunu keşfetmeniz gerekiyorsa, ilk görevlerinizden biri değerlerini incelemek olacaktır.
+> ✅ Verinizin yapısına ve anlatmak istediğiniz hikâyeye en uygun grafiği kullanın. 
+>
+> - Zaman içindeki eğilimleri incelemek için: çizgi grafiği
+> - Kategori değerlerini karşılaştırmak için: çubuk veya sütun grafiği
+> - Parçaların bütünle ilişkisini göstermek için: pasta grafiği
+> - Sayısal dağılımı göstermek için: histogram veya kutu grafiği
+> - İki ölçüm arasındaki ilişkileri göstermek için: dağılım grafiği
 
-✅ Matplotlib için çok iyi 'kopya kağıtları' [burada](https://matplotlib.org/cheatsheets/cheatsheets.pdf) mevcuttur.
+Bir veri kümeniz varsa ve belirli bir öğeden ne kadar bulunduğunu öğrenmek istiyorsanız, yapmanız gereken ilk işlerden biri değerlerini incelemektir. 
 
-## Kuş kanat açıklığı değerleri hakkında bir çizgi grafiği oluşturun
+✅ Matplotlib için çok iyi “kopya kâğıtları” [burada](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-Bu ders klasörünün kökünde bulunan `notebook.ipynb` dosyasını açın ve bir hücre ekleyin.
+## Kuşların kanat açıklığı değerleri hakkında bir çizgi grafiği oluşturun
 
-> Not: Veriler bu depo kökünde `/data` klasöründe saklanmaktadır.
+Bu ders klasörünün kök dizinindeki `notebook.ipynb` dosyayı açın ve bir hücre ekleyin.
+
+> Not: Veriler bu deponun kök dizinindeki `/data` klasöründe saklanıyor.
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
-```  
-Bu veri, metin ve sayılar karışımıdır:
+```
 
-|      | Adı                          | BilimselAdı            | Kategori              | Takım         | Aile     | Cins        | KorumaDurumu         | MinUzunluk | MaxUzunluk | MinVücutKütlesi | MaxVücutKütlesi | MinKanatAçıklığı | MaxKanatAçıklığı |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :------------ | :------- | :---------- | :------------------- | ----------: | ----------: | -------------: | -------------: | --------------: | --------------: |
-|    0 | Kara karınlı ıslıkçı ördek   | Dendrocygna autumnalis | Ördekler/Kazlar/Su Kuşları | Anseriformes | Anatidae | Dendrocygna | LC                   |        47   |        56   |          652   |         1020   |           76    |           94    |
-|    1 | Sarı kahverengi ıslıkçı ördek| Dendrocygna bicolor    | Ördekler/Kazlar/Su Kuşları | Anseriformes | Anatidae | Dendrocygna | LC                   |        45   |        53   |          712   |         1050   |           85    |           93    |
-|    2 | Kar kazı                     | Anser caerulescens     | Ördekler/Kazlar/Su Kuşları | Anseriformes | Anatidae | Anser       | LC                   |        64   |        79   |         2050   |         4050   |          135    |          165    |
-|    3 | Ross'un kazı                 | Anser rossii           | Ördekler/Kazlar/Su Kuşları | Anseriformes | Anatidae | Anser       | LC                   |      57.3   |        64   |         1066   |         1567   |          113    |          116    |
-|    4 | Büyük beyaz alınlı kaz       | Anser albifrons        | Ördekler/Kazlar/Su Kuşları | Anseriformes | Anatidae | Anser       | LC                   |        64   |        81   |         1930   |         3310   |          130    |          165    |
+Bu veriler metin ve sayıların karışımından oluşuyor:
 
-Hadi bu ilginç kuşların maksimum kanat açıklığını temel alan basit bir çizgi grafiği oluşturalım.
+
+|      | Ad                         | BilimselAdı         | Kategori              | Takım        | Familya   | Cins       | KorumaDurumu | MinUzunluk | MaksUzunluk | MinVücutKütlesi | MaksVücutKütlesi | MinKanatAçıklığı | MaksKanatAçıklığı |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Kara karınlı ıslıkçı ördek | Dendrocygna autumnalis | Ördekler/Kazlar/Su kuşları | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Sarımsı ıslıkçı ördek       | Dendrocygna bicolor    | Ördekler/Kazlar/Su kuşları | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Kar kazı                   | Anser caerulescens     | Ördekler/Kazlar/Su kuşları | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross kazı                 | Anser rossii           | Ördekler/Kazlar/Su kuşları | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Büyük ak alınlı kaz  | Anser albifrons        | Ördekler/Kazlar/Su kuşları | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+En büyük kanat açıklığı değerlerini çizelim. Bu ilk çizgi, satırları veri kümesindeki sıralarına göre birleştiriyor; zaman sırasına göre değil. Birleştirme çizgileri, grafik çizimini göstermek içindir; bir eğilimin kanıtı değildir. Uzunluklar ve kanat açıklıkları santimetre (cm)olarak, vücut kütlesi ise gram (g)olarak ele alınıyor; şüpheli değerler aşağıda incelenecek.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
-```  
-![Max Wingspan](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png)
-
-Hemen ne fark ettiniz? En az bir aykırı değer var gibi görünüyor - bu oldukça büyük bir kanat açıklığı! 2300 santimetrelik bir kanat açıklığı 23 metreye eşittir - Minnesota'da Pterodactyl'ler mi dolaşıyor? Hadi bunu araştıralım.
-
-Excel'de hızlı bir sıralama yaparak bu aykırı değerleri bulabilirsiniz, ancak görselleştirme sürecine grafikten devam edin.
-
-X eksenine hangi tür kuşların söz konusu olduğunu göstermek için etiketler ekleyin:
-
 ```
+
+![Maks. Kanat Açıklığı](../../../../translated_images/tr/max-wingspan-02.e79fd847b2640b89.webp)
+
+İlk dikkatinizi çeken ne? En az bir aykırı değer var gibi görünüyor; kanat açıklığı gerçekten de oldukça fazla! 2300 santimetrelik kanat açıklığı 23 metreye eşittir. Minnesota’da Pterodaktiller mi dolaşıyor? Gelin inceleyelim.
+
+Bu sıra dışı değerleri bulmak için ölçümleri Excel’de sıralayabilirsiniz. Burada, grafikte doğrudan incelemeye devam edin; kaynağı ve birimleri kontrol etmeden değerleri düzeltmeyin.
+
+Söz konusu kuş türlerini göstermek için x eksenine etiketler ekleyin:
+
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -70,10 +74,11 @@ y = birds['MaxWingspan']
 plt.plot(x, y)
 
 plt.show()
-```  
-![wingspan with labels](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png)
+```
 
-Etiketlerin 45 derece döndürülmesine rağmen, okunamayacak kadar çok etiket var. Farklı bir strateji deneyelim: yalnızca aykırı değerleri etiketleyin ve etiketleri grafik içinde ayarlayın. Etiketleme için daha fazla alan yaratmak adına bir dağılım grafiği kullanabilirsiniz:
+![etiketli kanat açıklığı](../../../../translated_images/tr/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Etiketler 45 derece döndürülse bile okunamayacak kadar çoklar. Farklı bir yöntem deneyelim: yalnızca aykırı değerleri etiketleyin ve etiketleri grafiğin içine yerleştirin. Etiketlere daha fazla yer açmak için dağılım grafiği kullanabilirsiniz:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -88,15 +93,17 @@ for i in range(len(birds)):
         plt.text(x, y * (1 - 0.05), birds['Name'][i], fontsize=12)
     
 plt.show()
-```  
-Burada neler oluyor? `tick_params` kullanarak alt etiketleri gizlediniz ve ardından kuş veri setiniz üzerinde bir döngü oluşturdunuz. `bo` kullanarak küçük yuvarlak mavi noktalarla grafiği çizdiniz, maksimum kanat açıklığı 500'ün üzerinde olan herhangi bir kuşu kontrol ettiniz ve varsa noktanın yanına kuş adını etiket olarak gösterdiniz. Etiketleri y ekseninde biraz kaydırdınız (`y * (1 - 0.05)`) ve kuş adını etiket olarak kullandınız.
+```
+
+Burada neler oluyor? `tick_params` alt etiketleri gizlemek için kullandınız ve ardından kuş veri kümeniz üzerinde bir döngü oluşturdunuz. Grafiği küçük, yuvarlak mavi noktalar kullanarak çizip `bo`ile 500’den büyük maksimum kanat açıklığına sahip kuşları kontrol ettiniz ve varsa etiketlerini noktalarının yanına gösterdiniz. Etiketleri y ekseninde biraz kaydırdınız (`y * (1 - 0.05)`) ve etiket olarak kuşun adını kullandınız.
 
 Ne keşfettiniz?
 
-![outliers](../../../../3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png)  
+![aykırı değerler](../../../../translated_images/tr/labeled-wingspan-02.6110e2d2401cd523.webp)
+
 ## Verilerinizi filtreleyin
 
-Hem Kel Kartal hem de Bozkır Şahini, muhtemelen çok büyük kuşlar olsalar da, maksimum kanat açıklıklarına fazladan bir `0` eklenmiş gibi görünüyor. 25 metrelik kanat açıklığına sahip bir Kel Kartal ile karşılaşmanız pek olası değil, ama eğer öyleyse lütfen bize bildirin! Hadi bu iki aykırı değeri içermeyen yeni bir veri çerçevesi oluşturalım:
+Kel kartalın ve kır şahininin kayıtlı kanat açıklıkları alışılmadık derecede büyük. Bir **aykırı değer** diğer değerlerin çoğundan uzak olan bir değerdir; birim uyuşmazlığını, kayıt hatasını veya gerçek bir gözlemi yansıtıyor olabilir. Grafik tek başına hangisi olduğunu söyleyemez. Karşılaştırma için, bu iki türü geçici olarak hariç tutan bir grafik çizin:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -109,101 +116,107 @@ for i in range(len(birds)):
     if birds['Name'][i] not in ['Bald eagle', 'Prairie falcon']:
         plt.plot(x, y, 'bo')
 plt.show()
-```  
+```
 
-Aykırı değerleri filtreleyerek, verileriniz artık daha tutarlı ve anlaşılır hale geldi.
+Bu grafik şüpheli iki kanat açıklığı değerini geçici olarak hariç tutar; `birds`değiştirmez. Ölçümleri düzeltmeden önce birimleri kaynağa göre doğrulayın. Sayımlar ve uzunluklar bu kanat açıklıklarına bağlı olmadığından, tüm kuşları dahil edin.
 
-![scatterplot of wingspans](../../../../3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png)  
+![kanat açıklıklarının dağılım grafiği](../../../../translated_images/tr/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Artık kanat açıklığı açısından daha temiz bir veri setine sahip olduğumuza göre, bu kuşlar hakkında daha fazla şey keşfedelim.
+Geriye kalan kanat açıklıklarını karşılaştırmak artık daha kolay. Diğer soruları yanıtlamak için tüm veri kümesine geri dönün.
 
-Çizgi ve dağılım grafikleri, veri değerleri ve dağılımları hakkında bilgi gösterebilir, ancak bu veri setinde yer alan değerler hakkında düşünmek istiyoruz. Miktar hakkında şu soruları yanıtlamak için görselleştirmeler oluşturabilirsiniz:
+Çizgi ve dağılım grafikleri veri değerleri ve dağılımları hakkındaki bilgileri gösterebilse de, bu veri kümesinde bulunan değerler üzerine düşünmek istiyoruz. Nicelikle ilgili aşağıdaki soruları yanıtlamak için görselleştirmeler oluşturabilirsiniz:
 
-> Kaç kuş kategorisi var ve bunların sayıları nedir?  
-> Kaç kuş nesli tükenmiş, tehlikede, nadir veya yaygın?  
-> Linnaeus'un terminolojisinde çeşitli cins ve takımlardan kaç tane var?  
+> - Listelenen türlerin kaçı her bir kuş kategorisine ait?
+> - Listelenen türlerin kaçında kayıtlı koruma durumu aynıdır?
+> - Listelenen türlerin kaçı her bir cins veya takıma ait? (biyolojik sınıflandırma grupları)?
+
 ## Çubuk grafiklerini keşfedin
 
-Çubuk grafikleri, veri gruplarını göstermeniz gerektiğinde pratiktir. Bu veri setinde hangi kuş kategorisinin en yaygın olduğunu görmek için kategorileri keşfedelim.
+Veri gruplarını göstermeniz gerektiğinde çubuk grafikleri kullanışlıdır. Bu veri kümesindeki kuş kategorilerini inceleyerek sayıca en yaygın olanı bulalım.
 
-Notebook dosyasında temel bir çubuk grafik oluşturun.
+Not defteri dosyasında basit bir çubuk grafik oluşturun.
 
-✅ Not, önceki bölümde belirlediğimiz iki aykırı kuşu filtreleyebilir, kanat açıklığındaki yazım hatasını düzeltebilir veya kanat açıklığı değerlerine bağlı olmayan bu alıştırmalar için onları bırakabilirsiniz.
+✅ Kategori sayımları için 443 tür kaydının tamamını kullanın. Şüpheli bir kanat açıklığı, bir türün kategorisini geçersiz kılmaz.
 
-Bir çubuk grafik oluşturmak istiyorsanız, odaklanmak istediğiniz verileri seçebilirsiniz. Çubuk grafikleri ham verilerden oluşturulabilir:
-
-```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
-
-```  
-![full data as a bar chart](../../../../3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png)  
-
-Ancak bu çubuk grafik, çok fazla gruplandırılmamış veri olduğu için okunamaz. Yalnızca çizmek istediğiniz verileri seçmeniz gerekiyor, bu yüzden kuşların kategorisine göre uzunluklarına bakalım.
-
-Verilerinizi yalnızca kuşların kategorisini içerecek şekilde filtreleyin.
-
-✅ Pandas'ı veriyi yönetmek için kullandığınızı ve ardından Matplotlib'in grafik oluşturmasını sağladığınızı unutmayın.
-
-Birçok kategori olduğu için bu grafiği dikey olarak görüntüleyebilir ve tüm verileri hesaba katmak için yüksekliğini ayarlayabilirsiniz:
+Tek ve açık birimi olan bir nicelik seçin. Anlamlı biçimde toplanamayacak uzunlukları ve kütleleri üst üste yığmak yerine, her kategorideki türleri sayın:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
+
+```
+
+Kategori adları yatay eksende üst üste geliyor. Sayımları değiştirmeden etiketlerin daha kolay okunması için çubukları yatay çevirin.
+
+✅ Verileri yönetmek için Pandas’ı, grafikleri oluşturmak içinse Matplotlib’i kullandığınıza dikkat edin.
+
+Çok sayıda kategori olduğundan, etiketlerini dikey eksene yerleştirin ve yatay çubuklar kullanın:
+
+```python
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
-```  
-![category and length](../../../../3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png)  
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
+```
 
-Bu çubuk grafiği, her kategorideki kuşların sayısını iyi bir şekilde gösteriyor. Bir bakışta, bu bölgedeki en büyük kuş sayısının Ördekler/Kazlar/Su Kuşları kategorisinde olduğunu görebilirsiniz. Minnesota '10,000 gölün ülkesi' olduğu için bu şaşırtıcı değil!
+![kategori ve uzunluk](../../../../translated_images/tr/category-counts-02.0b9a0a4de42275ae.webp)
 
-✅ Bu veri setinde başka sayımlar deneyin. Sizi şaşırtan bir şey var mı?
+Ördekler/Kazlar/Su kuşları kategorisinde listelenen en fazla tür bulunuyor: 45. Bu, Minnesota’da en fazla tekil kuşun bu kategoride olduğu anlamına gelmez; veri kümesi kuşların bolluğunu ölçmüyor. Okuyucuların görsele bağlı kalmadan kesin değerleri bulabilmesi için kategori sayılarını grafiğin yanında bir tablo olarak da verin.
 
-## Verileri Karşılaştırma
+✅ Bu veri kümesinde başka sayımlar da deneyin. Sizi şaşırtan bir şey var mı?
 
-Gruplandırılmış verilerin farklı karşılaştırmalarını yeni eksenler oluşturarak deneyebilirsiniz. Kuş kategorisine göre bir kuşun MaxUzunluk değerini karşılaştırmayı deneyin:
+## Verileri karşılaştırma
+
+Yeni eksenler oluşturarak gruplandırılmış veriler arasında farklı karşılaştırmalar deneyebilirsiniz. Bir kuşun MaxLength değerini kategorisine göre karşılaştırmayı deneyin:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
-```  
-![comparing data](../../../../3-Data-Visualization/09-visualization-quantities/images/category-length-02.png)  
+```
 
-Burada şaşırtıcı bir şey yok: sinek kuşları, Pelikanlar veya Kazlara kıyasla en az MaxUzunluk değerine sahip. Veriler mantıklı olduğunda iyidir!
+![verileri karşılaştırma](../../../../translated_images/tr/category-length-02.7304bf519375c980.webp)
 
-Çubuk grafiklerin daha ilginç görselleştirmelerini, verileri üst üste bindirerek oluşturabilirsiniz. Hadi bir kuş kategorisindeki Minimum ve Maksimum Uzunluğu üst üste bindirelim:
+Değerleri bu kuşlar hakkındaki beklentilerinizle karşılaştırın, ancak sonucu kabul etmeden önce tabloyu kontrol edin. İlk bakışta makul görünen bir grafik, temel ölçümlerin doğru olduğunun kanıtı değildir.
+
+Verileri üst üste bindirerek çubuk grafiklerle daha ilginç görselleştirmeler oluşturabilirsiniz. Belirli bir kuş kategorisinde Minimum ve Maksimum Uzunluk değerlerini üst üste gösterelim:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
-```  
-Bu grafikte, Minimum Uzunluk ve Maksimum Uzunluk değerlerini kuş kategorisine göre görebilirsiniz. Bu verilere dayanarak, kuş ne kadar büyükse, uzunluk aralığı o kadar geniş diyebilirsiniz. İlginç!
+```
 
-![superimposed values](../../../../3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png)  
+Her kategoride en büyük maksimum uzunluk ve en küçük minimum uzunluk için birer çubuk bulunur. Bu uç değerler farklı türlerden gelebileceğinden, aradaki fark tek bir kuşun büyüme aralığı değildir. Tarihî görseller önceki sürümleri gösterir; güncel kodda açıkça belirtilen toplulaştırmayı ve göstergeyi kullanın.
 
-## 🚀 Zorluk
+![üst üste bindirilmiş değerler](../../../../translated_images/tr/superimposed-02.f03058536baeb2ed.webp)
 
-Bu kuş veri seti, belirli bir ekosistemdeki farklı kuş türleri hakkında zengin bilgiler sunuyor. İnternette araştırma yapın ve başka kuş odaklı veri setleri bulabilir misiniz? Bu kuşlar etrafında grafikler ve çizelgeler oluşturarak farkında olmadığınız gerçekleri keşfetmeye çalışın.
+## 🚀 Meydan okuma
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ds/quiz/17)
+Bu kuş veri kümesi, belirli bir ekosistemdeki farklı kuş türleri hakkında çok sayıda bilgi sunuyor. İnternette başka kuş odaklı veri kümeleri arayın. Fark etmediğiniz gerçekleri keşfetmek için bu kuşlarla ilgili grafikler ve çizelgeler oluşturma alıştırmaları yapın.
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-Bu ilk ders, Matplotlib'i kullanarak miktarları görselleştirme hakkında size bazı bilgiler verdi. Veri setleriyle görselleştirme yapmak için diğer yöntemler hakkında araştırma yapın. [Plotly](https://github.com/plotly/plotly.py) bu derslerde ele almayacağımız bir yöntemdir, bu yüzden sunduğu olanaklara bir göz atın.  
+## Gözden Geçirme ve Bireysel Çalışma
+
+Bu ilk derste, nicelikleri görselleştirmek için Matplotlib’in nasıl kullanılacağı hakkında bilgi edindiniz. Görselleştirme amacıyla veri kümeleriyle çalışmanın başka yolları üzerine araştırma yapın. [Plotly](https://github.com/plotly/plotly.py) bu derslerde ele almayacağımız bir kütüphane; neler sunabileceğine bir göz atın.
+
 ## Ödev
 
-[Çizgiler, Dağılımlar ve Çubuklar](assignment.md)  
+[Çizgiler, Dağılım Grafikleri ve Çubuklar](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

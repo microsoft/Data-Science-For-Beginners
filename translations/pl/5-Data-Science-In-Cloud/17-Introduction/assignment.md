@@ -1,14 +1,18 @@
-# Badania Rynkowe
+# Badanie rynku
 
 ## Instrukcje
 
-W tej lekcji dowiedziałeś się, że istnieje kilku ważnych dostawców usług chmurowych. Przeprowadź badania rynkowe, aby dowiedzieć się, co każdy z nich może zaoferować Data Scientistom. Czy ich oferty są porównywalne? Napisz pracę opisującą oferty trzech lub więcej z tych dostawców usług chmurowych.
+W tej lekcji dowiesz się, że istnieje kilku ważnych dostawców usług chmurowych. Porównaj co najmniej trzech dostawców, korzystając z oficjalnych źródeł dotyczących usług i cen, opatrzonych datą. Porównaj to samo obciążenie i te same założenia dotyczące regionu, uwzględniając pamięć masową, trenowanie, wnioskowanie, transfer danych, kontrolę dostępu i usuwanie zasobów. Wyjaśnij model współdzielonej odpowiedzialności: które zadania należą do dostawcy, a za które nadal odpowiadasz Ty? Wymagane jest wyłącznie badanie — zakładanie kont ani udostępnianie płatnych zasobów nie jest konieczne.
 
 ## Kryteria oceny
 
-Wzorowe | Wystarczające | Wymaga poprawy
---- | --- | --- |
-Jednostronicowa praca opisuje oferty trzech dostawców usług chmurowych dla data science i wskazuje różnice między nimi. | Przedstawiono krótszą pracę | Przedstawiono pracę bez przeprowadzenia analizy
+Wzorowo | Zadowalająco | Wymaga poprawy
+--- | --- | -- |
+Jednostronicowe porównanie obejmuje co najmniej trzech dostawców, zawiera odwołania do oficjalnych źródeł opatrzonych datą oraz określa założenia dotyczące obciążenia/regionu i wyjaśnia kompromisy dotyczące kosztów, prywatności i eksploatacji. | Porównuje trzech dostawców i podaje źródła, ale niektóre założenia lub zakresy odpowiedzialności są niejasne. | Pominięto dostawców, źródła lub porównanie na równych zasadach.
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,20 @@
-# Käytä taitojasi
+# Sovella taitojasi
 
 ## Ohjeet
 
-Tähän mennessä olet työskennellyt Minnesotan lintudatan parissa löytääksesi tietoa lintujen määristä ja populaation tiheydestä. Harjoittele näiden tekniikoiden soveltamista kokeilemalla toista datasettiä, esimerkiksi [Kaggle](https://www.kaggle.com/) -sivustolta. Rakenna notebook, joka kertoo tarinan tästä datasetistä, ja muista käyttää histogrammeja sen käsittelyssä.
+Tähän mennessä olet käyttänyt Minnesotan lintuja käsittelevää aineistoa luetteloitujen lajien lukumäärien ja mittausten, kuten ruumiinpainon ja siipien kärkivälin, jakaumien tutkimiseen. Nämä tiedot eivät mittaa lintukannan tiheyttä: sen selvittämiseen tarvittaisiin yksittäisten lintujen lukumäärä pinta-alayksikköä kohti. Harjoittele näitä tekniikoita toisella aineistolla, joka on ehkä peräisin vaikkapa sivustolta [Kaggle](https://www.kaggle.com/). Rakenna muistikirja, joka kertoo aineistosta tarinan, ja havainnollista sen numeeristen mittausten jakaumia histogrammeilla.
 
-## Arviointikriteerit
+Nimeä jokainen vaaka-akseli mittauksen ja yksiköiden mukaan ja jokainen pystyakseli lukumääräksi tai todennäköisyystiheydeksi. Kirjaa ylös luokkavalintasi. Kun vertailet ryhmiä, käytä samoja luokkarajoja ja selitä, vaikuttavatko eri otoskoot vertailuun. Viidessä histogrammissasi voit tutkia eri mittauksia tai näyttää, miten luokkavalinnat muuttavat samaa jakaumaa.
 
-Erinomainen | Riittävä | Parannusta tarvitaan
+## Arviointiperusteet
+
+Erinomainen | Riittävä | Parantamisen varaa
 --- | --- | -- |
-Notebook sisältää merkintöjä datasetistä, mukaan lukien sen lähde, ja käyttää vähintään 5 histogrammia datan faktojen löytämiseen. | Notebook sisältää puutteellisia merkintöjä tai virheitä. | Notebook ei sisällä merkintöjä ja sisältää virheitä.
+Muistikirja on esitelty ja sisältää aineistoa koskevia huomautuksia, myös sen lähteestä, ja siinä käytetään vähintään viittä histogrammia aineistoa koskevien havaintojen tekemiseen. | Muistikirja on esitelty, mutta sen huomautukset ovat puutteellisia tai siinä on virheitä. | Muistikirja on esitelty ilman huomautuksia, ja siinä on virheitä.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

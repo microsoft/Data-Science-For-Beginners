@@ -1,140 +1,176 @@
-# Przykłady Data Science dla Początkujących
+# Przykłady nauki o danych dla początkujących
 
-Witamy w katalogu przykładów! Ta kolekcja prostych, dobrze skomentowanych przykładów została zaprojektowana, aby pomóc Ci rozpocząć przygodę z data science, nawet jeśli jesteś zupełnym nowicjuszem.
+Witamy w katalogu przykładów! Ten zbiór prostych, dobrze skomentowanych przykładów pomoże Ci rozpocząć naukę o danych, nawet jeśli dopiero zaczynasz.
 
-## 📚 Co znajdziesz tutaj
+## 📚 Co tu znajdziesz
 
 Każdy przykład jest samodzielny i zawiera:
-- **Jasne komentarze** wyjaśniające każdy krok
-- **Prosty, czytelny kod**, który pokazuje jeden koncept na raz
-- **Kontekst z życia codziennego**, aby pomóc Ci zrozumieć, kiedy i dlaczego używać tych technik
-- **Oczekiwany wynik**, abyś wiedział, czego szukać
 
-## 🚀 Jak zacząć
+- **Jasne komentarze** wyjaśniające każdy krok
+- **Prosty, czytelny kod** demonstrujący jedną koncepcję naraz
+- **Kontekst z życia wzięty** pomagający zrozumieć, kiedy i dlaczego używać tych technik
+- **Oczekiwane wyniki** aby wiedzieć, czego się spodziewać
+
+## 🚀 Pierwsze kroki
 
 ### Wymagania wstępne
-Przed uruchomieniem tych przykładów upewnij się, że masz:
-- Zainstalowany Python 3.7 lub nowszy
-- Podstawową wiedzę na temat uruchamiania skryptów w Pythonie
 
-### Instalacja wymaganych bibliotek
+Przed uruchomieniem tych przykładów upewnij się, że masz:
+
+- Środowisko opisane w [Przewodniku instalacji](../INSTALLATION.md): CPython 3.13.5 to powtarzalna wersja bazowa używana w materiałach dydaktycznych; obsługiwane są również Python 3.12 i aktualizowane wydania 3.13. Zanim wybierzesz starszą, konkretną wersję poprawkową, zapoznaj się z uwagą dotyczącą bezpieczeństwa w przewodniku.
+- Podstawową umiejętność uruchamiania skryptów Pythona
+
+### Instalowanie wymaganych bibliotek
+
 ```bash
-pip install pandas numpy matplotlib
+# From the repository root, with the virtual environment active:
+python -m pip install -r requirements.txt
 ```
+
+### Uruchamianie przykładów
+
+Skrypty wyszukują dołączone zbiory danych względem położenia własnych plików, dlatego działają zarówno z poziomu katalogu głównego repozytorium, jak i z `examples`. Na przykład:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python examples/03_simple_analysis.py
+python examples/04_basic_visualization.py --output-dir example-output
+python examples/05_real_world_example.py --output-dir example-output
+```
+
+Przykład 05 zatrzymuje się po przedstawieniu pytań. Użyj `--no-pause` aby uruchomić go bez nadzoru. Przykłady 04 i 05 zapisują odpowiednio cztery wykresy dotyczące miodu i dwa wykresy dotyczące ptaków; jeśli nie podasz `--output-dir`, obrazy zostaną zapisane w bieżącym katalogu. Nie zatwierdzaj wygenerowanych wykresów w repozytorium. Na komputerze bez interfejsu graficznego ustaw `MPLBACKEND=Agg` w powłoce przed uruchomieniem.
+
+Oczekiwane wyniki kontrolne: przykład 01 podaje średnią równą **87.60** oraz najwyższy wynik Diany równy **95**; ; przykład 02 wczytuje **443 wiersze i 13 kolumn**; ; przykład 03 wskazuje **ND** o wartości **33 120 000 funtów** w 2012 r. Przykład 05 wskazuje łabędzia niemego jako najcięższego ptaka, a bielika jako ptaka o największej rozpiętości skrzydeł w dołączonym zbiorze danych. Są to wyniki historyczne pochodzące ze zbioru danych, a nie aktualne szacunki populacji ani produkcji.
+
+Uruchom `python -m unittest discover -s scripts -p "test_examples.py"` z katalogu głównego repozytorium, aby sprawdzić skrypty, katalogi robocze, przekierowane wyjście oraz wygenerowane pliki PNG.
 
 ## 📖 Przegląd przykładów
 
-### 1. Hello World - Styl Data Science
+### 1. Hello World — nauka o danych
+
 **Plik:** `01_hello_world_data_science.py`
 
-Twój pierwszy program w data science! Nauczysz się:
-- Ładować prosty zestaw danych
-- Wyświetlać podstawowe informacje o danych
-- Wydrukować swój pierwszy wynik w data science
+Twój pierwszy program do nauki o danych! Dowiesz się, jak:
 
-Idealne dla absolutnych początkujących, którzy chcą zobaczyć swój pierwszy program w akcji.
+- Wczytać prosty zbiór danych
+- Wyświetlić podstawowe informacje o danych
+- Wyświetlić pierwsze wyniki nauki o danych
+
+Idealny przykład dla początkujących, którzy chcą zobaczyć w praktyce swój pierwszy program do nauki o danych.
 
 ---
 
-### 2. Ładowanie i eksploracja danych
+### 2. Wczytywanie i eksploracja danych
+
 **Plik:** `02_loading_data.py`
 
 Poznaj podstawy pracy z danymi:
-- Odczyt danych z plików CSV
-- Wyświetlanie pierwszych kilku wierszy zestawu danych
-- Uzyskiwanie podstawowych statystyk o danych
-- Zrozumienie typów danych
 
-To często pierwszy krok w każdym projekcie data science!
+- Wczytywanie danych z plików CSV
+- Wyświetlanie kilku pierwszych wierszy zbioru danych
+- Uzyskiwanie podstawowych statystyk dotyczących danych
+- Poznawanie typów danych
+
+To często pierwszy krok w każdym projekcie z zakresu nauki o danych!
 
 ---
 
 ### 3. Prosta analiza danych
+
 **Plik:** `03_simple_analysis.py`
 
-Wykonaj swoją pierwszą analizę danych:
-- Oblicz podstawowe statystyki (średnia, mediana, dominanta)
-- Znajdź wartości maksymalne i minimalne
-- Policz wystąpienia wartości
-- Filtruj dane na podstawie warunków
+Przeprowadź swoją pierwszą analizę danych:
+
+- Obliczanie podstawowych statystyk ((średnia, mediana, moda))
+- Znajdowanie wartości maksymalnych i minimalnych
+- Zliczanie wystąpień wartości
+- Filtrowanie danych według warunków
 
 Zobacz, jak odpowiadać na proste pytania dotyczące danych.
 
 ---
 
 ### 4. Podstawy wizualizacji danych
+
 **Plik:** `04_basic_visualization.py`
 
-Stwórz swoje pierwsze wizualizacje:
-- Wykonaj prosty wykres słupkowy
-- Stwórz wykres liniowy
-- Wygeneruj wykres kołowy
-- Zapisz swoje wizualizacje jako obrazy
+Utwórz swoje pierwsze wizualizacje:
 
-Naucz się komunikować swoje wnioski wizualnie!
+- Tworzenie prostego wykresu słupkowego
+- Tworzenie wykresu liniowego
+- Tworzenie wykresu kołowego
+- Zapisywanie wizualizacji jako obrazów
+
+Naucz się przedstawiać swoje ustalenia w formie wizualnej!
 
 ---
 
-### 5. Praca z prawdziwymi danymi
+### 5. Praca z rzeczywistymi danymi
+
 **Plik:** `05_real_world_example.py`
 
-Połącz wszystko w kompletnym przykładzie:
-- Załaduj prawdziwe dane z repozytorium
-- Wyczyść i przygotuj dane
-- Wykonaj analizę
-- Stwórz znaczące wizualizacje
+Połącz wszystko w kompletny przykład:
+
+- Wczytaj rzeczywiste dane z repozytorium
+- Sprawdź brakujące dane i wyjaśnij, jakie metody ich czyszczenia będą odpowiednie
+- Przeprowadź analizę
+- Utwórz czytelne wizualizacje
 - Wyciągnij wnioski
 
-Ten przykład pokazuje pełny przepływ pracy od początku do końca.
+Ten przykład pokazuje kompletny proces pracy — od początku do końca.
 
 ---
 
 ## 🎯 Jak korzystać z tych przykładów
 
-1. **Zacznij od początku**: Przykłady są ponumerowane według stopnia trudności. Zacznij od `01_hello_world_data_science.py` i przechodź dalej.
-   
+1. **Zacznij od początku**: Przykłady są ponumerowane według rosnącego poziomu trudności. Zacznij od `01_hello_world_data_science.py` i przechodź dalej po kolei.
+
 2. **Czytaj komentarze**: Każdy plik zawiera szczegółowe komentarze wyjaśniające, co robi kod i dlaczego. Czytaj je uważnie!
 
-3. **Eksperymentuj**: Spróbuj modyfikować kod. Co się stanie, jeśli zmienisz wartość? Psuj rzeczy i naprawiaj je - tak się uczysz!
+3. **Eksperymentuj**: Spróbuj zmodyfikować kod. Co się stanie, jeśli zmienisz jakąś wartość? Zepsuj coś i napraw — tak właśnie się uczysz!
 
-4. **Uruchamiaj kod**: Wykonaj każdy przykład i obserwuj wynik. Porównaj go z tym, czego się spodziewałeś.
+4. **Uruchamiaj kod**: Uruchom każdy przykład i obserwuj wyniki. Porównaj je ze swoimi oczekiwaniami.
 
-5. **Rozwijaj go**: Gdy zrozumiesz przykład, spróbuj go rozszerzyć swoimi pomysłami.
+5. **Rozwijaj przykłady**: Gdy zrozumiesz przykład, spróbuj go rozbudować, dodając własne pomysły.
 
 ## 💡 Wskazówki dla początkujących
 
 - **Nie spiesz się**: Poświęć czas na zrozumienie każdego przykładu, zanim przejdziesz do następnego
-- **Przepisuj kod samodzielnie**: Nie kopiuj-wklejaj. Pisanie kodu pomaga w nauce i zapamiętywaniu
-- **Szukaj nieznanych pojęć**: Jeśli zobaczysz coś, czego nie rozumiesz, poszukaj tego w internecie lub w głównych lekcjach
-- **Zadawaj pytania**: Dołącz do [forum dyskusyjnego](https://github.com/microsoft/Data-Science-For-Beginners/discussions), jeśli potrzebujesz pomocy
-- **Ćwicz regularnie**: Staraj się kodować codziennie, zamiast robić długie sesje raz w tygodniu
+- **Samodzielnie wpisuj kod**: Nie ograniczaj się do kopiowania i wklejania. Wpisywanie kodu pomaga się uczyć i zapamiętywać
+- **Sprawdzaj nieznane pojęcia**: Jeśli napotkasz coś, czego nie rozumiesz, poszukaj informacji w internecie lub w głównych lekcjach
+- **Zadawaj pytania**: Dołącz do [dedykowanego kanału Discord](https://aka.ms/foundry/discord) jeśli potrzebujesz pomocy
+- **Ćwicz regularnie**: Staraj się programować codziennie choć przez chwilę, zamiast odbywać długie sesje raz w tygodniu
 
-## 🔗 Kolejne kroki
+## 🔗 Następne kroki
 
-Po ukończeniu tych przykładów jesteś gotowy, aby:
-- Przejść przez główne lekcje programu nauczania
-- Spróbować zadań w każdym folderze lekcji
-- Eksplorować notatniki Jupyter dla bardziej szczegółowej nauki
-- Tworzyć własne projekty data science
+Po ukończeniu tych przykładów możesz:
 
-## 📚 Dodatkowe zasoby
+- Przejść przez lekcje głównego programu nauczania
+- Wykonać zadania w folderach poszczególnych lekcji
+- Poznać notatniki Jupyter, aby zgłębić temat
+- Stworzyć własne projekty z zakresu nauki o danych
 
-- [Główny program nauczania](../README.md) - Kompletny kurs składający się z 20 lekcji
-- [Dla nauczycieli](../for-teachers.md) - Korzystanie z tego programu w klasie
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Darmowe zasoby do nauki online
-- [Dokumentacja Pythona](https://docs.python.org/3/) - Oficjalne odniesienie do Pythona
+## 📚 Dodatkowe materiały
+
+- [Główny program nauczania](../README.md) — kompletny kurs składający się z 20 lekcji
+- [Dla nauczycieli](../for-teachers.md) — jak korzystać z tego programu w klasie
+- [Microsoft Learn](https://docs.microsoft.com/learn/) — bezpłatne materiały edukacyjne online
+- [Dokumentacja Pythona](https://docs.python.org/3/) — oficjalna dokumentacja języka Python
 
 ## 🤝 Współtworzenie
 
-Znalazłeś błąd lub masz pomysł na nowy przykład? Zapraszamy do współtworzenia! Zobacz nasz [Przewodnik dla współtwórców](../CONTRIBUTING.md).
+Znalazłeś błąd lub masz pomysł na nowy przykład? Zachęcamy do współtworzenia! Zapoznaj się z naszym [Przewodnikiem dla współtwórców](../CONTRIBUTING.md).
 
 ---
 
-**Miłej nauki! 🎉**
+**Powodzenia w nauce! 🎉**
 
-Pamiętaj: Każdy ekspert kiedyś był początkującym. Rób wszystko krok po kroku i nie bój się popełniać błędów - są one częścią procesu nauki!
+Pamiętaj: każdy ekspert kiedyś był początkujący. Rób małe kroki i nie bój się popełniać błędów — są częścią procesu nauki!
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

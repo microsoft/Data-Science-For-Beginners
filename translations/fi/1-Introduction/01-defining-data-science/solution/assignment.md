@@ -1,39 +1,20 @@
-# Tehtävä: Data Science -skenaariot
+# Viite: Datatieteen skenaariot
 
-Tässä ensimmäisessä tehtävässä pyydämme sinua pohtimaan joitakin tosielämän prosesseja tai ongelmia eri ongelma-alueilla ja sitä, miten voit parantaa niitä Data Science -prosessin avulla. Mieti seuraavia kysymyksiä:
+Nämä ovat mahdollisia lähestymistapoja, eivät ohjeita henkilötietojen keräämiseen. Hyödyllinen vastaus alkaa kysymyksestä ja kerää vain sen, mitä vastaamiseen tarvitaan.
 
-1. Mitä dataa voit kerätä?
-1. Miten keräisit sen?
-1. Miten tallentaisit datan? Kuinka suurta data todennäköisesti on?
-1. Mitä oivalluksia tästä datasta voisi saada? Mitä päätöksiä voisimme tehdä datan perusteella?
+| Aihealue | Kysymys ja vähimmäistiedot | Kerääminen ja tallennus | Mahdolliset havainnot ja rajoitukset | Suojatoimet |
+|---|---|---|---|---|
+| Koulutus | Mitkä käsitteet kaipaavat selkeämpiä selityksiä? Kerää vapaaehtoista, nimetöntä palautetta ja koosta tietovisan kysymysten tulokset. | Tarjoa helppokäyttöisiä palautelomakkeita; tallenna koontiluvut rajatun käyttöoikeuden taulukkoon ja poista alkuperäiset vastaukset tarkastelun jälkeen. | Tunnista vaikeat käsitteet, älä ”heikkoja oppilaita”. Pelkkien läsnäolotietojen ja arvosanojen perusteella ei voida päätellä syytä; työt, vammat ja omaishoitovastuut voivat vaikuttaa osallistumiseen. | Älä käytä kasvojentunnistusta, laitteiden seurantaa tai julkisia läsnäolorankingeja. Vältä pieniä ryhmiä, joista henkilöt voivat paljastua; tarjoa myös muu kuin digitaalinen vastaustapa. |
+| Rokotukset | Mihin aikoihin klinikan vastaanottoajoille on liian vähän kysyntää? Käytä koottuja ajanvaraustietoja, saatavuutta ja odotusaikoja riittävän suurilta alueilta. | Käytä valtuutettuja klinikan yhteenvetoja; säilytä toiminnanohjaustiedot erillään rajatuin käyttöoikeuksin ja määritellyn säilytysajan mukaisesti. | Muuta klinikan aukioloaikoja tai järjestä esteetöntä kuljetusta; vähäiset ajanvaraukset eivät osoita haluttomuutta ottaa rokotetta. | Älä julkaise yksittäisten henkilöiden terveystietoja tai rankaise ihmisiä pääteltyjen rokotustietojen perusteella. Selvitä esteettömyyden esteitä yhdessä yhteisön kanssa. |
+| Tuottavuus | Milloin minun on helpointa keskittyä? Kirjaa vapaaehtoisesti omien tehtäviesi kesto ja karkea arvio energiatasostasi. | Henkilökohtainen paikallinen taulukkolaskentatiedosto, jota tarkastellaan viikoittain ja joka poistetaan, kun siitä ei enää ole hyötyä. | Vertaa omia toimintamallejani väittämättä, että jokin aikataulu sopisi kaikille tai että sillä olisi syy-seurausvaikutus. | Älä seuraa työtovereiden näyttöjä, viestejä tai laitteita; älä kirjaa muiden ihmisten tietoja. |
 
-Yritä miettiä 3 erilaista ongelmaa/prosessia ja kuvaile yllä olevat kohdat jokaiselle ongelma-alueelle.
+## Arviointi
 
-Tässä on joitakin ongelma-alueita ja ongelmia, jotka voivat auttaa sinua pääsemään alkuun:
-
-1. Miten voit käyttää dataa parantaaksesi lasten koulutusta kouluissa?
-1. Miten voit käyttää dataa pandemian aikana rokotusten hallintaan?
-1. Miten voit käyttää dataa varmistaaksesi, että olet tuottelias työssäsi?
-
-## Ohjeet
-
-Täytä seuraava taulukko (korvaa ehdotetut ongelma-alueet omillasi tarvittaessa):
-
-| Ongelma-alue | Ongelma | Mitä dataa kerätä | Miten tallentaa data | Mitä oivalluksia/päätöksiä voimme tehdä | 
-|--------------|---------|-------------------|-----------------------|-----------------------------------------|
-| Koulutus | Yliopistossa luennoilla on yleensä alhainen osallistumisprosentti, ja meillä on hypoteesi, että opiskelijat, jotka osallistuvat luennoille, pärjäävät keskimäärin paremmin kokeissa. Haluamme kannustaa osallistumista ja testata hypoteesia. | Voimme seurata osallistumista luokassa otettujen valvontakamerakuvien avulla tai seuraamalla opiskelijoiden mobiililaitteiden bluetooth/wifi-osoitteita luokassa. Kokeiden tiedot ovat jo saatavilla yliopiston tietokannassa. | Jos seuraamme valvontakamerakuvia, meidän täytyy tallentaa muutama (5-10) valokuva luennon aikana (jäsentämätön data) ja käyttää tekoälyä opiskelijoiden kasvojen tunnistamiseen (muuntaa data jäsenneltyyn muotoon). | Voimme laskea keskimääräiset osallistumistiedot jokaiselle opiskelijalle ja nähdä, onko sillä korrelaatiota koetulosten kanssa. Puhumme korrelaatiosta tarkemmin [todennäköisyys ja tilastot](../../04-stats-and-probability/README.md) -osiossa. Kannustaaksemme opiskelijoiden osallistumista voimme julkaista viikoittaisen osallistumisluokituksen koulun portaalissa ja arpoa palkintoja parhaiten osallistuneiden kesken. |
-| Rokotus | | | | |
-| Tuottavuus | | | | |
-
-> *Annamme vain yhden vastauksen esimerkkinä, jotta saat käsityksen siitä, mitä tältä tehtävältä odotetaan.*
-
-## Arviointikriteerit
-
-Erinomainen | Riittävä | Parannettavaa
---- | --- | -- |
-On kyetty tunnistamaan järkevät datalähteet, datan tallennustavat ja mahdolliset päätökset/oivallukset kaikille ongelma-alueille | Joitakin ratkaisun osa-alueita ei ole kuvattu yksityiskohtaisesti, datan tallennusta ei ole käsitelty, vähintään 2 ongelma-aluetta on kuvattu | Vain osia dataratkaisusta on kuvattu, vain yksi ongelma-alue on käsitelty.
+Kattava vastaus käsittelee kolmea aihealuetta, perustelee tiedonkeruun ja tallennuksen sekä kertoo, mitä tiedot **eivät** voidaan päätellä, ja sisältää suostumuksen, tietojen minimoinnin, esteettömyyden ja säilytysajan. Myös vaihtoehtoiset ratkaisut ovat tervetulleita, jos niiden hyödyt ja haitat selitetään.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

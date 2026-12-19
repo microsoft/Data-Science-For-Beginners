@@ -1,339 +1,418 @@
-# Andmeteadus pilves: "Vähe koodi/Ilma koodita" lähenemine
-
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Andmeteadus pilves: Vähe koodi - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
-
-Sisukord:
-
-- [Andmeteadus pilves: "Vähe koodi/Ilma koodita" lähenemine](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Eelloengu viktoriin](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Sissejuhatus](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Mis on Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Südamepuudulikkuse ennustamise projekt:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 Südamepuudulikkuse andmestik:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Mudeli treenimine Azure ML Studios vähe koodi/ilma koodita meetodil](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Azure ML tööruumi loomine](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Arvutusressursid](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Õigete arvutusressursside valimine](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Arvutusklastri loomine](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Andmestiku laadimine](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Vähe koodi/ilma koodita treenimine AutoML abil](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Mudeli juurutamine ja tarbimine vähe koodi/ilma koodita meetodil](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Mudeli juurutamine](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Lõpp-punkti tarbimine](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Väljakutse](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Järelloengu viktoriin](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Ülevaade ja iseseisev õppimine](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Kodutöö](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Sissejuhatus
-### 1.1 Mis on Azure Machine Learning?
-
-Azure pilveplatvorm koosneb enam kui 200 tootest ja pilveteenusest, mis on loodud selleks, et aidata teil ellu viia uusi lahendusi. Andmeteadlased kulutavad palju aega andmete uurimisele ja eeltöötlemisele ning erinevate mudeli treenimise algoritmide katsetamisele, et luua täpseid mudeleid. Need ülesanded on ajamahukad ja tihti ebaefektiivsed, kasutades kallist arvutusressurssi.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) on pilvepõhine platvorm masinõppe lahenduste loomiseks ja haldamiseks Azure'is. See sisaldab laia valikut funktsioone ja võimalusi, mis aitavad andmeteadlastel valmistada ette andmeid, treenida mudeleid, avaldada ennustusteenuseid ja jälgida nende kasutamist. Kõige olulisem on see, et see suurendab nende efektiivsust, automatiseerides paljusid ajamahukaid ülesandeid, mis on seotud mudelite treenimisega; ning võimaldab kasutada pilvepõhiseid arvutusressursse, mis skaleeruvad tõhusalt, et hallata suuri andmemahtusid, samal ajal kulusid tekitades ainult kasutamise ajal.
-
-Azure ML pakub kõiki tööriistu, mida arendajad ja andmeteadlased vajavad oma masinõppe töövoogude jaoks. Nende hulka kuuluvad:
-
-- **Azure Machine Learning Studio**: veebipõhine portaal Azure Machine Learningis, mis pakub vähe koodi ja ilma koodita võimalusi mudelite treenimiseks, juurutamiseks, automatiseerimiseks, jälgimiseks ja varade haldamiseks. Studio integreerub Azure Machine Learning SDK-ga, pakkudes sujuvat kogemust.
-- **Jupyter Notebooks**: kiire prototüüpimine ja ML mudelite testimine.
-- **Azure Machine Learning Designer**: võimaldab lohistada ja paigutada mooduleid eksperimentide loomiseks ning seejärel madala koodiga keskkonnas torujuhtmete juurutamiseks.
-- **Automatiseeritud masinõppe kasutajaliides (AutoML)**: automatiseerib masinõppe mudeli arendamise iteratiivseid ülesandeid, võimaldades luua ML mudeleid suure ulatuse, efektiivsuse ja produktiivsusega, säilitades samal ajal mudeli kvaliteedi.
-- **Andmete märgistamine**: abistatud ML tööriist andmete automaatseks märgistamiseks.
-- **Masinõppe laiendus Visual Studio Code'ile**: pakub täisfunktsionaalset arenduskeskkonda ML projektide loomiseks ja haldamiseks.
-- **Masinõppe CLI**: pakub käske Azure ML ressursside haldamiseks käsurealt.
-- **Integreerimine avatud lähtekoodiga raamistikudega**, nagu PyTorch, TensorFlow, Scikit-learn ja paljud teised, treenimiseks, juurutamiseks ja masinõppe protsessi haldamiseks.
-- **MLflow**: avatud lähtekoodiga teek masinõppe eksperimentide elutsükli haldamiseks. **MLFlow Tracking** on MLflow komponent, mis logib ja jälgib teie treeningu jooksu mõõdikuid ja mudeli artefakte, sõltumata teie eksperimendi keskkonnast.
-
-### 1.2 Südamepuudulikkuse ennustamise projekt:
-
-Pole kahtlust, et projektide loomine ja ehitamine on parim viis oma oskuste ja teadmiste proovile panemiseks. Selles õppetunnis uurime kahte erinevat viisi südamepuudulikkuse rünnakute ennustamise andmeteaduse projekti loomiseks Azure ML Studios: vähe koodi/ilma koodita meetodil ja Azure ML SDK abil, nagu on näidatud järgmisel skeemil:
-
-![project-schema](../../../../translated_images/et/project-schema.736f6e403f321eb4.webp)
-
-Igal meetodil on oma plussid ja miinused. Vähe koodi/ilma koodita meetod on lihtsam alustada, kuna see hõlmab graafilise kasutajaliidese (GUI) kasutamist, ilma et oleks vaja eelnevaid teadmisi koodist. See meetod võimaldab projekti elujõulisust kiiresti testida ja luua POC (Proof Of Concept). Kuid kui projekt kasvab ja asjad peavad olema tootmisvalmis, ei ole GUI kaudu ressursside loomine teostatav. Siin muutub Azure ML SDK kasutamise oskus hädavajalikuks.
-
-|                   | Vähe koodi/Ilma koodita | Azure ML SDK              |
-|-------------------|-------------------------|---------------------------|
-| Koodioskused      | Pole vajalik           | Vajalik                  |
-| Arendusaeg        | Kiire ja lihtne        | Sõltub koodioskustest    |
-| Tootmisvalmidus   | Ei                     | Jah                      |
-
-### 1.3 Südamepuudulikkuse andmestik:
-
-Kardiovaskulaarsed haigused (CVD-d) on ülemaailmselt peamine surmapõhjus, moodustades 31% kõigist surmadest. Keskkonna- ja käitumuslikud riskifaktorid, nagu tubaka kasutamine, ebatervislik toitumine ja rasvumine, füüsiline passiivsus ja kahjulik alkoholitarbimine, võiksid olla mudelite hinnangute jaoks kasutatavad tunnused. Võimalus hinnata CVD arengu tõenäosust oleks suureks abiks kõrge riskiga inimeste rünnakute ennetamisel.
-
-Kaggle on teinud avalikult kättesaadavaks [Südamepuudulikkuse andmestiku](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data), mida me selles projektis kasutame. Saate andmestiku kohe alla laadida. See on tabelandmestik, millel on 13 veergu (12 tunnust ja 1 sihtmuutuja) ja 299 rida.
-
-|    | Muutuja nimi              | Tüüp            | Kirjeldus                                               | Näide             |
-|----|---------------------------|-----------------|---------------------------------------------------------|-------------------|
-| 1  | age                       | numbriline      | patsiendi vanus                                         | 25                |
-| 2  | anaemia                   | boolean         | Punaste vereliblede või hemoglobiini vähenemine         | 0 või 1           |
-| 3  | creatinine_phosphokinase  | numbriline      | CPK ensüümi tase veres                                  | 542               |
-| 4  | diabetes                  | boolean         | Kas patsiendil on diabeet                               | 0 või 1           |
-| 5  | ejection_fraction         | numbriline      | Südamest väljuva vere protsent iga kokkutõmbega         | 45                |
-| 6  | high_blood_pressure       | boolean         | Kas patsiendil on hüpertensioon                         | 0 või 1           |
-| 7  | platelets                 | numbriline      | Trombotsüütide arv veres                                | 149000            |
-| 8  | serum_creatinine          | numbriline      | Seerumi kreatiniini tase veres                          | 0.5               |
-| 9  | serum_sodium              | numbriline      | Seerumi naatriumi tase veres                            | jun               |
-| 10 | sex                       | boolean         | naine või mees                                          | 0 või 1           |
-| 11 | smoking                   | boolean         | Kas patsient suitsetab                                  | 0 või 1           |
-| 12 | time                      | numbriline      | jälgimisperiood (päevad)                                | 4                 |
-|----|---------------------------|-----------------|---------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Sihtmuutuja] | boolean         | Kas patsient sureb jälgimisperioodi jooksul             | 0 või 1           |
-
-Kui andmestik on olemas, saame alustada projekti Azure'is.
-
-## 2. Mudeli treenimine Azure ML Studios vähe koodi/ilma koodita meetodil
-### 2.1 Azure ML tööruumi loomine
-Mudeli treenimiseks Azure ML-is peate esmalt looma Azure ML tööruumi. Tööruum on Azure Machine Learningi kõrgeim ressurss, mis pakub tsentraliseeritud kohta kõigi artefaktide haldamiseks, mida loote Azure Machine Learningi kasutamisel. Tööruum hoiab ajalugu kõigist treeningjooksudest, sealhulgas logisid, mõõdikuid, väljundeid ja teie skriptide hetktõmmiseid. Kasutate seda teavet, et määrata, milline treeningjooks annab parima mudeli. [Loe rohkem](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-Soovitatav on kasutada kõige uuemat brauserit, mis sobib teie operatsioonisüsteemiga. Järgmised brauserid on toetatud:
-
-- Microsoft Edge (uusim versioon, mitte Microsoft Edge legacy)
-- Safari (uusim versioon, ainult Mac)
-- Chrome (uusim versioon)
-- Firefox (uusim versioon)
-
-Azure Machine Learningi kasutamiseks looge tööruum oma Azure'i tellimuses. Seejärel saate seda tööruumi kasutada andmete, arvutusressursside, koodi, mudelite ja muude masinõppe töökoormustega seotud artefaktide haldamiseks.
-
-> **_MÄRKUS:_** Teie Azure'i tellimusele rakendatakse väike tasu andmesalvestuse eest seni, kuni Azure Machine Learningi tööruum eksisteerib teie tellimuses, seega soovitame teil kustutada Azure Machine Learningi tööruum, kui te seda enam ei kasuta.
-
-1. Logige sisse [Azure portaali](https://ms.portal.azure.com/) Microsofti mandaatidega, mis on seotud teie Azure'i tellimusega.
-2. Valige **＋Loo ressurss**
-   
-   ![workspace-1](../../../../translated_images/et/workspace-1.ac8694d60b073ed1.webp)
-
-   Otsige Machine Learning ja valige Machine Learningi plaat
-
-   ![workspace-2](../../../../translated_images/et/workspace-2.ae7c486db8796147.webp)
-
-   Klõpsake nuppu "Loo"
-
-   ![workspace-3](../../../../translated_images/et/workspace-3.398ca4a5858132cc.webp)
-
-   Täitke seaded järgmiselt:
-   - Tellimus: Teie Azure'i tellimus
-   - Ressursside grupp: Looge või valige ressursside grupp
-   - Tööruumi nimi: Sisestage oma tööruumile unikaalne nimi
-   - Piirkond: Valige geograafiline piirkond, mis on teile kõige lähemal
-   - Salvestuskonto: Märkige vaikimisi uus salvestuskonto, mis luuakse teie tööruumi jaoks
-   - Võtmehoidla: Märkige vaikimisi uus võtmehoidla, mis luuakse teie tööruumi jaoks
-   - Rakenduse ülevaated: Märkige vaikimisi uus rakenduse ülevaate ressurss, mis luuakse teie tööruumi jaoks
-   - Konteineriregister: Puudub (üks luuakse automaatselt esimesel korral, kui juurutate mudeli konteinerisse)
-
-    ![workspace-4](../../../../translated_images/et/workspace-4.bac87f6599c4df63.webp)
-
-   - Klõpsake nuppu "Loo + ülevaade" ja seejärel nuppu "Loo"
-3. Oodake, kuni teie tööruum luuakse (see võib võtta paar minutit). Seejärel minge portaali. Leiate selle Machine Learning Azure'i teenuse kaudu.
-4. Tööruumi ülevaate lehel käivitage Azure Machine Learning studio (või avage uus brauseri vahekaart ja navigeerige aadressile https://ml.azure.com) ning logige sisse Azure Machine Learning studio kasutades oma Microsofti kontot. Kui küsitakse, valige oma Azure'i kataloog ja tellimus ning Azure Machine Learningi tööruum.
-   
-![workspace-5](../../../../translated_images/et/workspace-5.a6eb17e0a5e64200.webp)
-
-5. Azure Machine Learning studios lülitage ☰ ikooni ülaosas, et vaadata erinevaid lehti liideses. Saate neid lehti kasutada oma tööruumi ressursside haldamiseks.
-
-![workspace-6](../../../../translated_images/et/workspace-6.8dd81fe841797ee1.webp)
-
-Tööruumi saate hallata Azure'i portaali kaudu, kuid andmeteadlaste ja masinõppe operatsioonide inseneride jaoks pakub Azure Machine Learning Studio rohkem keskendunud kasutajaliidest tööruumi ressursside haldamiseks.
-
-### 2.2 Arvutusressursid
-
-Arvutusressursid on pilvepõhised ressursid, millel saate käivitada mudeli treenimise ja andmete uurimise protsesse. Saate luua nelja tüüpi arvutusressursse:
-
-- **Arvutusinstantsid**: Arendustööjaamad, mida andmeteadlased saavad kasutada andmete ja mudelitega töötamiseks. See hõlmab virtuaalmasina (VM) loomist ja märkmiku instantsi käivitamist. Seejärel saate mudelit treenida, kutsudes märkmikust arvutusklastri.
-- **Arvutusklastrid**: Skaleeritavad VM-klastrid eksperimentide koodi nõudmisel töötlemiseks. Vajate seda mudeli treenimiseks. Arvutusklastrid võivad kasutada ka spetsialiseeritud GPU- või CPU-ressursse.
-- **Inference Clusters**: Ennustusteenuste juurutamise sihtkohad, mis kasutavad teie treenitud mudeleid.
-- **Attached Compute**: Lingid olemasolevatele Azure'i arvutusressurssidele, nagu virtuaalmasinad või Azure Databricks klastrid.
-
-#### 2.2.1 Õigete valikute tegemine arvutusressursside jaoks
-
-Arvutusressursi loomisel tuleb arvestada mitmete oluliste teguritega, mis võivad olla kriitilised otsused.
-
-**Kas vajate CPU-d või GPU-d?**
-
-CPU (Central Processing Unit) on elektrooniline vooluring, mis täidab arvutiprogrammi juhiseid. GPU (Graphics Processing Unit) on spetsialiseeritud elektrooniline vooluring, mis suudab graafikaga seotud koodi täita väga suure kiirusega.
-
-Peamine erinevus CPU ja GPU arhitektuuri vahel seisneb selles, et CPU on loodud mitmesuguste ülesannete kiireks täitmiseks (mõõdetuna CPU taktsagedusega), kuid sellel on piiratud samaaegselt töötavate ülesannete arv. GPU-d on loodud paralleelseks arvutamiseks ja seetõttu sobivad need paremini süvaõppe ülesannete jaoks.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Vähem kulukas                           | Kallim                     |
-| Madalam samaaegsuse tase                | Kõrgem samaaegsuse tase    |
-| Aeglasem süvaõppe mudelite treenimisel  | Optimaalne süvaõppe jaoks  |
-
-**Klastri suurus**
-
-Suuremad klastrid on kallimad, kuid tagavad parema reageerimisvõime. Seega, kui teil on aega, kuid mitte piisavalt raha, peaksite alustama väikese klastriga. Vastupidi, kui teil on raha, kuid mitte palju aega, peaksite alustama suurema klastriga.
-
-**VM suurus**
-
-Sõltuvalt teie aja- ja eelarvepiirangutest saate varieerida RAM-i, ketta, tuumade arvu ja taktsageduse suurust. Kõigi nende parameetrite suurendamine on kulukam, kuid tagab parema jõudluse.
-
-**Dedikeeritud või madala prioriteediga instantsid?**
-
-Madala prioriteediga instants tähendab, et see on katkestatav: Microsoft Azure võib need ressursid võtta ja määrata teisele ülesandele, katkestades seega töö. Dedikeeritud instants ehk mittekatkestatav tähendab, et töö lõpetatakse ainult teie loal. See on veel üks aja ja raha kaalutlus, kuna katkestatavad instantsid on odavamad kui dedikeeritud instantsid.
-
-#### 2.2.2 Arvutusklastri loomine
-
-[Azure ML tööruumis](https://ml.azure.com/), mille me varem lõime, minge arvutuse sektsiooni ja näete erinevaid arvutusressursse, mida me just arutasime (st arvutusinstantsid, arvutusklastrid, ennustusklastrid ja seotud arvutus). Selle projekti jaoks vajame mudeli treenimiseks arvutusklastrit. Studios klõpsake menüül "Compute", seejärel vahekaardil "Compute cluster" ja klõpsake nuppu "+ New", et luua arvutusklaster.
-
-![22](../../../../translated_images/et/cluster-1.b78cb630bb543729.webp)
-
-1. Valige oma valikud: Dedikeeritud vs Madala prioriteediga, CPU või GPU, VM suurus ja tuumade arv (võite selle projekti jaoks jätta vaikeseaded).
-2. Klõpsake nupul Next.
-
-![23](../../../../translated_images/et/cluster-2.ea30cdbc9f926bb9.webp)
-
-3. Andke klastrile arvutusnimi.
-4. Valige oma valikud: Minimaalne/maksimaalne sõlmede arv, tühikäigu sekundid enne vähendamist, SSH-juurdepääs. Pange tähele, et kui minimaalne sõlmede arv on 0, säästate raha, kui klaster on tühikäigul. Pange tähele, et mida suurem on maksimaalne sõlmede arv, seda lühem on treenimisaeg. Maksimaalne soovitatav sõlmede arv on 3.  
-5. Klõpsake nupul "Create". See samm võib võtta paar minutit.
-
-![29](../../../../translated_images/et/cluster-3.8a334bc070ec173a.webp)
-
-Suurepärane! Nüüd, kui meil on arvutusklaster, peame andmed Azure ML Studiosse laadima.
-
-### 2.3 Andmestiku laadimine
-
-1. [Azure ML tööruumis](https://ml.azure.com/), mille me varem lõime, klõpsake vasakpoolses menüüs "Datasets" ja klõpsake nuppu "+ Create dataset", et luua andmestik. Valige "From local files" ja valige varem alla laaditud Kaggle'i andmestik.
-
-   ![24](../../../../translated_images/et/dataset-1.e86ab4e10907a6e9.webp)
-
-2. Andke oma andmestikule nimi, tüüp ja kirjeldus. Klõpsake Next. Laadige andmed failidest. Klõpsake Next.
-
-   ![25](../../../../translated_images/et/dataset-2.f58de1c435d5bf9c.webp)
-
-3. Skeemis muutke andmetüüp Boolean järgnevate tunnuste jaoks: anaemia, diabeet, kõrge vererõhk, sugu, suitsetamine ja DEATH_EVENT. Klõpsake Next ja seejärel Create.
-
-   ![26](../../../../translated_images/et/dataset-3.58db8c0eb783e892.webp)
-
-Suurepärane! Nüüd, kui andmestik on paigas ja arvutusklaster loodud, saame alustada mudeli treenimist!
-
-### 2.4 Madala koodiga/koodivaba treenimine AutoML-iga
-
-Traditsiooniline masinõppe mudeli arendamine on ressursimahukas, nõuab märkimisväärset valdkonna teadmisi ja aega, et toota ja võrrelda kümneid mudeleid. Automatiseeritud masinõpe (AutoML) on protsess, mis automatiseerib masinõppe mudeli arendamise aeganõudvaid ja korduvaid ülesandeid. See võimaldab andmeteadlastel, analüütikutel ja arendajatel luua ML-mudeleid suure ulatuse, tõhususe ja produktiivsusega, säilitades samal ajal mudeli kvaliteedi. See vähendab tootmisvalmis ML-mudelite loomise aega, pakkudes suurt lihtsust ja tõhusust. [Loe lähemalt](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. [Azure ML tööruumis](https://ml.azure.com/), mille me varem lõime, klõpsake vasakpoolses menüüs "Automated ML" ja valige just üles laaditud andmestik. Klõpsake Next.
-
-   ![27](../../../../translated_images/et/aml-1.67281a85d3a1e2f3.webp)
-
-2. Sisestage uue eksperimendi nimi, sihtveerg (DEATH_EVENT) ja loodud arvutusklaster. Klõpsake Next.
-
-   ![28](../../../../translated_images/et/aml-2.c9fb9cffb39ccbbe.webp)
-
-3. Valige "Classification" ja klõpsake Finish. See samm võib võtta 30 minutist kuni 1 tunnini, sõltuvalt teie arvutusklastri suurusest.
-
-   ![30](../../../../translated_images/et/aml-3.a7952e4295f38cc6.webp)
-
-4. Kui jooks on lõpetatud, klõpsake vahekaardil "Automated ML", klõpsake oma jooksul ja seejärel klõpsake "Best model summary" kaardil algoritmil.
-
-   ![31](../../../../translated_images/et/aml-4.7a627e09cb6f16d0.webp)
-
-Siin näete üksikasjalikku kirjeldust parimast mudelist, mille AutoML genereeris. Samuti saate uurida teisi mudeleid vahekaardil Models. Võtke paar minutit, et uurida mudeleid selgituste (preview) nupul. Kui olete valinud mudeli, mida soovite kasutada (siin valime AutoML-i poolt valitud parima mudeli), näeme, kuidas seda juurutada.
-
-## 3. Madala koodiga/koodivaba mudeli juurutamine ja lõpp-punkti tarbimine
-### 3.1 Mudeli juurutamine
-
-Automatiseeritud masinõppe liides võimaldab teil parima mudeli veebiteenusena juurutada mõne sammuga. Juurutamine tähendab mudeli integreerimist, et see saaks teha ennustusi uute andmete põhjal ja tuvastada potentsiaalseid võimalusi. Selle projekti puhul tähendab veebiteenuse juurutamine, et meditsiinirakendused saavad mudelit kasutada, et teha reaalajas ennustusi patsientide südameataki riski kohta.
-
-Parima mudeli kirjelduses klõpsake nuppu "Deploy".
-
-![deploy-1](../../../../translated_images/et/deploy-1.ddad725acadc84e3.webp)
-
-15. Andke sellele nimi, kirjeldus, arvutustüüp (Azure Container Instance), lubage autentimine ja klõpsake Deploy. See samm võib võtta umbes 20 minutit. Juurutamisprotsess hõlmab mitmeid samme, sealhulgas mudeli registreerimist, ressursside loomist ja nende konfigureerimist veebiteenuse jaoks. Juurutamise olek ilmub Deploy status all. Valige Refresh perioodiliselt, et kontrollida juurutamise olekut. Kui olek on "Healthy", on see juurutatud ja töötab.
-
-![deploy-2](../../../../translated_images/et/deploy-2.94dbb13f23908647.webp)
-
-16. Kui see on juurutatud, klõpsake vahekaardil Endpoint ja klõpsake just juurutatud lõpp-punkti. Siit leiate kõik üksikasjad, mida peate lõpp-punkti kohta teadma.
-
-![deploy-3](../../../../translated_images/et/deploy-3.fecefef070e8ef3b.webp)
-
-Vinge! Nüüd, kui meil on mudel juurutatud, saame alustada lõpp-punkti tarbimist.
-
-### 3.2 Lõpp-punkti tarbimine
-
-Klõpsake vahekaardil "Consume". Siit leiate REST-lõpp-punkti ja Python-skripti tarbimisvalikus. Võtke aega, et lugeda Python-koodi.
-
-Seda skripti saab otse teie kohalikust masinast käivitada ja see tarbib teie lõpp-punkti.
-
-![35](../../../../translated_images/et/consumption-1.700abd196452842a.webp)
-
-Võtke hetk, et vaadata neid kahte koodirida:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Andmeteadus pilves: vähese koodiga/ja koodivaba viis
+
+## Sissejuhatus
+
+Oled harjutanud andmete kogumist, analüüsimist ja esitlemist. Nüüd kasuta neid
+samu valikuid **Azure Machine Learning Studios** klassikalise
+tabelandmete AutoML-katse seadistamiseks. AutoML proovib algoritme ja sätteid; sina
+otsustad endiselt, kas andmed, sihtväärtus ja hindamine on asjakohased.
+
+Kohaliku ettevalmistuse saab teha ilma Azure'i kontota. Treenimiseks ja
+valikuliseks juurutamiseks kasutatakse tasulisi ressursse ning need nõuavad selgesõnalist luba.
+Andmete loomist, piiratud treenimist, tulemuste kontrollimist ja mudeli registreerimist
+on täielikus brauseris kontrollitud. Valikuline teenindamine läbis SDK ja HTTPS-i kontrollid,
+kuid brauseri Test-paneel andis võrgutõrke. Allpool olev juurutamise ja
+valideerimise kirje selgitab seda piiri. Kasutajaliidese sildid võivad erineda; kasuta
+lingitud ametlikke juhendeid ja pane erinevused kirja, selle asemel et tasulise
+toiminguga oletamise peale edasi minna.
+
+[Loengueelne test](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Õpieesmärgid
+
+Kirjeldad klassifitseerimisülesannet, uurid versioonitud andmevara,
+seadistad väikese AutoML-otsingu ja tõlgendad selle valideerimistulemusi. Need
+oskused kanduvad üle 19. õppetunni Python SDK v2 töövoogu samal platvormil.
+
+Samuti õpid eristama treenimist valikulisest järeldamisest ja pidama
+arvestust puhastamise kohta. Edukas kasutajaliidese toiming ei tõenda, et mudel on
+kavandatud populatsiooni jaoks ohutu või kasulik.
+
+## Mõistete alus
+
+Katse **katse** koondab seotud treenimistöid. Töö **töö** on konkreetne käivitus
+ja selle **alamtööd** on katsed, millega testitakse erinevaid mudeleid. Andme **vara
+vara** nimetab andmestiku ja versiooni, et saaksid sisendeid hiljem jälgida.
+
+Meie näites kasutatakse ajaloolist andmestikku Heart Failure Clinical Records.
+`DEATH_EVENT` on surm jälgimisperioodi jooksul patsientide seas, kellel oli juba südame
+puudulikkus – mitte südameatakk ega südamepuudulikkuse teke. See on üksnes
+õppimisharjutus, mitte meditsiiniline ennustusteenus. Jälgimisperioodid erinevad,
+kohort on väike ja binaarne klassifitseerimisharjutus ei asenda elulemuse
+analüüsi ega kliinilist valideerimist.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-Muutuja `url` on REST-lõpp-punkt, mis on leitav tarbimisvahekaardilt, ja muutuja `api_key` on esmane võti, mis on samuti leitav tarbimisvahekaardilt (ainult juhul, kui olete lubanud autentimise). Nii saab skript lõpp-punkti tarbida.
 
-18. Skripti käivitamisel peaksite nägema järgmist väljundit:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-See tähendab, et südamepuudulikkuse ennustus antud andmete põhjal on tõene. See on loogiline, sest kui vaadata skriptis automaatselt genereeritud andmeid, on kõik vaikimisi 0 ja vale. Saate andmeid muuta järgmise sisendi näidisega:
+## 1. Andmete mõistmine ja ettevalmistamine
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Alusta sellest, et otsustad, millised andmed oleksid ennustuse tegemise ajal kättesaadavad. Selles
+harjutuses kasutame lähteandmeid ja jätame jälgimisperioodi kestuse välja `time`.
+Sellise mõõdiku lisamine, mis saab teatavaks alles hiljem, on **ennustamise ajal
+andmeleke**: see võib muuta valideerimistulemuse paremaks, aitamata samas päris ennustamisel.
+
+Algses CSV-failis on need 13 veergu. Jäta binaarsed arvveerud kujule 0/1;
+ära teisenda neid treenimise ja järeldamise vahel meelevaldselt stringideks või JSON-i tõeväärtusteks.
+Kolonn
+
+| Veerg | Tähendus / ühikud |
+| --- | --- |
+| `age` | Vanus aastates |
+| `anaemia` | Punaste vereliblede või hemoglobiini vähenemine, kodeeritud kujul 0/1 |
+| `creatinine_phosphokinase` | CPK ensüümi tase, mcg/L allika kirjelduses |
+| `diabetes` | Diabeedi näitaja, 0/1 |
+| `ejection_fraction` | Südame iga kokkutõmbega väljutatava vere protsent |
+| `high_blood_pressure` | Hüpertensiooni näitaja, 0/1 |
+| `platelets` | Trombotsüüdid, kilotrombotsüüdid/mL allika kirjelduses |
+| `serum_creatinine` | Seerumi kreatiniin, mg/dL |
+| `serum_sodium` | Seerumi naatrium, mEq/L |
+| `sex` | Allika binaarne soo kodeering; ära järelda sellest kõikehõlmavat soomääratlust |
+| `smoking` | Suitsetamise näitaja, 0/1 |
+| `time` | Jälgimisperiood päevades; jäta lähteennustajatest välja |
+| `DEATH_EVENT` | Surm jälgimisperioodi jooksul, 0/1; sihtväärtus, mitte kunagi sisendtunnus |
+
+Kasuta [UCI andmestikku](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([ZIP-faili allalaadimine](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+Andmestiku [Kaggle'i koopia](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+on alternatiivne allikas ainult siis, kui CSV vastab allpool olevale kontrollsummale.
+Säilita [CC BY 4.0 omistus](https://creativecommons.org/licenses/by/4.0/)
+ja viita allikale: Chicco ja Jurman (2020), *Masinõpe suudab ennustada
+südamepuudulikkusega patsientide elulemust üksnes seerumi kreatiniini ja väljutus
+fraktsiooni põhjal*. Algset kliinilist kohorti kirjeldatakse lingitud
+andmestiku dokumentatsioonis. Artikli pealkiri ei tähenda kliinilist heakskiitu.
+
+Kontrollitud allikas sisaldab **299 rida, millest 203 sihtväärtust on nullid ja 96 ühed**. Selle CSV-faili
+SHA-256 on:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Kasuta [19. õppetunni kohaliku ettevalmistuse juhiseid](../19-Azure/README.md#acquire-and-prepare-the-data)
+täpselt 239-realiseks treening- ja/60-realiseks testiosaks saamiseks. Selle väikese kohaliku abiskripti käivitamine on
+selle vähese koodiga õppetunni valikuline ettevalmistus, mitte Azure SDK-ga treenimine.
+Juhendaja võib anda valmis kaustad ja manifesti õppijatele, kes
+eelistavad täielikult kasutajaliidesel põhinevat lähenemist. Ära asenda andmestikku vaikselt
+kontrollimata andmestikuga.
+
+Laadi üles ainult `artifacts/train` kaust. See sisaldab `records.csv`, 11 lähteennustajat ja
+ning `DEATH_EVENT`faili. `MLTable` on väike `MLTable` tekstifail lugemisjuhistega: see nimetab CSV-faili ning määrab selle eraldaja,
+kodeeringu, päised ja täisarvulise tüübi
+jaoks. CSV-tekst ei sisalda `DEATH_EVENT`veerutüüpe. Selgesõnalise täisarvuks teisendamiseta võib Studio tuletada kümnendväärtusega
+sildid ja need klassifitseerimiseks tagasi lükata, isegi kui kõik väärtused on 0 või 1.
+Studio
+Table **mltable (töövoog nõuab seda faili koos andmetega;)** ainult CSV-faili üleslaadimisest ei piisa.
+Kontrolli, et selles kaustas oleks ainult need kaks faili ja et
+
+oleks CSV-failist `time` eemaldatud. Jäta
+ja `artifacts/test/records.csv` kohalik `request.json` lõplikuks hindamiseks.
+Positiivseid testjuhtumeid on 19. Ära laadi üles kogu
+artifacts-kausta, mis segaks treeningu- ja testread kokku.
+
+## 2. Väikese Studio katse seadistamine
+
+Enne Studiosse sisenemist lepi kokku olemasolev tööruum, tellimus,/ressursi
+rühm, piirkond, administraatori heakskiidetud õigused, protsessori kvoot, rahaline eelarve
+ja puhastamise eest vastutaja. Ära loo tööruumi ega küsi laia omanikurolli
+ainult õiguste vea vältimiseks. Tellimuse pakkumine või krediit ei
+garanteeri, et see katse on tasuta.
+
+Logi sisse [Azure Machine Learning Studiosse](https://ml.azure.com) alles pärast
+heakskiidu saamist. Ametlik [koodivaba õpetus](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+kirjeldab töö loomise ekraane, kuid kasutab **teistsugust andmestikku**. Mõned selle lehe
+juurutamise näited kirjeldavad endiselt ACI-d/autentimine välja lülitatud
+teenindusega; **ära kasuta siin neid sätteid**. Meie valikulisel juurutamisel järgitakse selle asemel
+kehtivat hallatava MLflow lõpp-punkti juhendit.
+
+Kasuta sisselogimiseks täielikku brauserit ning täida seal kõik Windows Hello,
+turvavõtme või mitmikautentimise päringud. Kontrolli jaotisi **Profile** ja **Switch
+Directory** veendumaks, et brauser kasutab heakskiidetud kontot, kataloogi ja tellimust.
+Azure CLI autentimine on eraldi: töötav CLI seanss ei kinnita,
+millist kontot Studio kasutab.
+
+1. Vali heakskiidetud tööruum. Ava **Authoring → Automated ML → New
+   Automated ML job**. Kontrollitud viisard rühmitab sätted jaotistesse **Training
+   method**, **Basic settings**, **Task type & data**, **Task settings**,
+   **Compute** ja **Review**. Kui küsitakse meetodit, vali automaatne treenimine.
+2. Jaotises **Basic settings**, pane katsele nimi, näiteks `heart-failure-education`
+   ja anna tööle kordumatu nimi, mille üles märgid.
+3. Jaotises **Task type & data**, vali **Classification**. Uue vara puhul
+   vali **Create** ja pane sellele nimeks `heart-failure-baseline-studio`. Kui see nimi
+   on juba kasutusel, jäta töö viisard avatuks ja ava tööruumi **Data**
+   loend teises brauseri vahekaardis. Vali olemasolev vara ja seejärel
+   **New version** selle asemel, et luua sama nimega duplikaat. Mõlemal juhul jäta
+   **Table (mltable)** selle tüübiks ja seejärel vali **From local files**.
+4. Vali heakskiidetud andmesalv, seejärel **Upload folder** ja vali ainult
+   `artifacts/train`. Selle `MLTable` seadistus peab viitama failile `./records.csv` komaga
+   eraldamise, UTF-8 kodeeringu, esimese rea päiste ja täisarvuks teisendamisega
+   `DEATH_EVENT`jaoks; ettevalmistusabiprogramm kirjutab need seaded. Kinnita, et mõlema
+   faili üleslaadimine lõppes, jättes
+   **Overwrite if already exists** välja lülitatuks. Selles töövoos kasutatakse `MLTable`
+   lugemisjuhiseid, mitte eraldi CSV-vormingu kuva.
+5. Vaata vara üle ja loo see. Uus vara saab algselt versiooninumbri `1`; paranduse korral
+   luuakse uus versioon. Pane kirja selle tüüp, ID ja versioon. Mine tagasi töö
+   viisardisse, **värskenda** andmete loendit ja vali vara uuesti selgesõnaliselt:
+   ainult värskendamine võib jätta varasema valiku alles. Ära kirjuta üle faile,
+   millel põhineb varasem versioon. Eraldi nimi väldib selle segiajamist 19. õppetunni
+   `heart-failure-baseline-train:1` MLTable'iga. Kontrolli, et lähtefailis oleks 239 rida
+   ja 12 arvulist veergu, mõlemad sihtklassid ning poleks `time`-i, ja uuri
+   veerge, mida Studio enne treenimist loeb.
+6. Vali sihtväärtuseks `DEATH_EVENT` ja kontrolli, et Studio näitaks täisarvulist
+   tüüpi, mitte **Decimal**. Vali esmaseks mõõdikuks **AUCWeighted** esmase mõõdikuna
+   (SDK kirjapilt: `AUC_weighted`). Vali **k-kordne ristvalideerimine** ja määra
+   **Number of cross validations** väärtuseks **3**. Andmete valiku muutmine võib
+   selle välja lähtestada, seega kontrolli seda enne esitamist uuesti. Jäta **Test data** väärtuseks
+   **None**; ära kasuta eraldatud testfaili mudeli valimiseks.
+7. Ava **View additional configuration settings**. Tühjenda **Explain best
+   model** ja **Enable ensemble stacking**. Lülita välja **Use all supported
+   models**, ja vali seejärel **LogisticRegression** ja **RandomForest** jaotises
+   **Allowed models**. Jäta valikuline **Positive class label** tühjaks, et kasutada
+   automaatset valikut. See on mudeli säte, mitte sisselogimisväli: sulge
+   paroolihalduri soovitused ja eemalda kõik automaatselt täidetud kontoandmed.
+   Salvesta need sätted. Pane kirja samaväärne blokeerimisloend, kui kasutajaliides
+   pakub selle asemel seda võimalust.
+8. Laienda jaotist **Limits**. Määra **Max trials** väärtuseks **3**, **Max concurrent trials**
+   väärtuseks **1**, **Max nodes** väärtuseks **1**, **Experiment timeout (minutit)** väärtuseks **20**
+   ja **Iteration timeout (minutit)** väärtuseks **15**. Kontrollitud Studio kasutajaliides
+   lükkab alla 15-minutilised iteratsiooni ajalõpud tagasi; ära kopeeri SDK näite
+   viie minuti piirangut sellele väljale. Enne jätkamist kontrolli, kas kuvatakse
+   väljade valideerimise teateid.
+9. Vali heakskiidetud protsessori **arvutusklaster**, miinimumiks **0**, maksimumiks **1** üks sõlm,
+   ning määra **120 sekundit** jõudeoleku järel skaleerumiseks. Ära kasuta püsivalt töötavat
+   arvutusinstantsi ega üle vaatamata serverivabu vaikesätteid. Vali tegelik SKU
+   alles pärast mälu, hinna, piirkondliku saadavuse ja kvoodi kontrollimist.
+10. Vaata kõik sätted enne üle, kui valid **Submit training job**. Kui praeguses kasutajaliideses ei saa
+    piiranguid väljendada, peatu enne esitamist ja kasuta piiranguteta vaikesätete aktsepteerimise asemel
+    19. õppetunni selgesõnalist SDK v2 konfiguratsiooni.
+
+Kontrollitud Studio kasutajaliideses on virnastamise lüliti, kuid eraldi hääletamise
+lülitit pole. Mõlemad meetodid ühendavad treenitud mudeleid; ainult virnastamise väljalülitamine ei
+tõenda, et hääletamine on keelatud. Hääletava ansambli töö võib pärast
+otsingukatseid lisatööd teha. 19. õppetunni SDK profiil keelab selgesõnaliselt mõlemad meetodid ja
+kasutab viieminutilisi katsete ajalõppe. Vali oma heakskiidetud
+eelarvele sobiv profiil, selle asemel et pidada neid kahte konfiguratsiooni identseks.
+
+Jälgi tööd ja kulusid. Kui seinakellaaeg jõuab 30 minutini ja käivitus pole lõppenud,
+tühista see Studios, kontrolli tühistamist ja seejärel korista ressursid. Otsingu ajalõpud ei ole
+kulude range ülempiir: ettevalmistamine, selgitused ja muud toimingud võivad aega
+ja kulusid lisada. Väikese eelarve tõttu võib katse lõppeda õigustatult eduka mudelita.
+
+## 3. Uuri tulemust, mitte ainult edetabelit
+
+Kui ülemastme töö olekuks saab **Completed**, ava **Models + child jobs** ja uuri
+valitud katse **Metrics**. Pane kirja ülemastme ja alamtöö ID-d, treeningu
+andmeversioon, lahendatud keskkonna versioon, mõõdik ja valideerimismeetod.
+Vaata lisaks AUC-le ka segadusmaatriksit ja klassipõhist saagist.
+
+„Parim” tähendab parimat proovitud katset selle mõõdiku järgi – mitte parimat võimalikku,
+erapooletut või kliiniliselt valideeritud tulemust. Tunnuste selgitused kirjeldavad sobitatud mudeli
+käitumist, mitte põhjuslikke seoseid. Selgituste loomine on valikuline,
+eraldi eelarvestatav töö.
+
+Valitud alamtöö jaotises **Outputs + logs**, otsi MLflow mudelikausta,
+mis sisaldab `MLmodel`, selle signatuuri, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` ja salvestatud mudelit. Loe ka käitusaja metaandmeid, mitte ainult
+tunnuste nimesid; treeningu käituskeskkond on sinu kohalikust Pythoni
+keskkonnast eraldi.
+
+Ava alamtöö tööriistaribalt **More commands → Register model**. Vali selle kaustaga nimega
+väljund, kinnita **MLflow** tüüp ja sisesta mudeli
+nimi ning versioon. Vaata enne **Register**. toimingu tegemist kõik üle. Ava edulingi kaudu mudel ja kontrolli
+selle tüüpi, versiooni ja **Created by job** linki valitud alamtööga võrreldes.
+Kui artefaktid puuduvad, uuri tööd, selle asemel et valida
+juhuslik pickle&#46; Võrdle järgmisega
+[ametlik registreerimisjuhend](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4&#46; Valikuline HTTPS&#45;i juurutamine ja puhastamine
+
+Koolitustunni saad lõpetada ka nii, et veebiteenus ei jää tööle&#46;
+Juurutamine on valikuline ja sellel on eraldi kvoodi/õiguste/ja eelarve kontrollvärav&#46;
+Hallatud võrgus olevad eksemplarid võivad tekitada arveid ka siis, kui päringuid ei saabu&#46;
+
+Järelduse tegemise proovimiseks kasuta valikut **Lõpp&#45;punktid → Reaalajalised lõpp&#45;punktid → Loo** ja vali
+registreeritud MLflow mudel&#46; Vali **Rohkem suvandeid** selle asemel, et kohe
+kiirjuurutuse paneeli esitada&#58; vaikimisi oli märgitud kolm eksemplari&#46;
+Jaotises **Lõpp&#45;punkt**, vali kordumatu nimi, **Hallatud** arvutusressursid ja **Microsoft Entra
+põhinev (Azure AD)** autentimine (`aad_token`)&#46; Kontrolli, et sisselogitud
+identiteedil oleks skoorimise õigus&#46; Vaata juurutuse ja arvutusressursside sätted üle,
+sealhulgas veendu enne esitamist, et heakskiidetud teeninduseksemplare on täpselt üks&#46;
+
+MLflow koodivaba juurutamine saab mudeli põhjal luua skoorimiskeskkonna&#46;
+Enne järgu loomise lubamist vaata üle selle sõltuvused ja oma organisatsiooni heakskiidetud paketiallikad&#46;
+Õppetund 19 pakub selle asemel Microsofti kureeritud lahendatud
+keskkonna koos selgesõnalise skoorimisadapteriga ning kontrollib allalaaditud mudeli
+artefakte&#46;
+
+Täpsema viisardi etapis **Kood &#43; keskkond** on lüliti **Keskkonna kohandamine
+ja skoorimisskript** Selle selgesõnalise tee puhul vali
+[õppetunni 19 skoorimisadapter](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) ja täpne kureeritud
+keskkonna versioon, mis on mudeli jaoks registreeritud&#46; Ära asenda seda valija
+uusima versiooniga&#46; Kontrollitud liideses oli loendis `ai-ml-automl:65` aga
+mudeli lahendatud versiooni järgi filtreerides `41` ei andnud tulemusi&#46; Kättesaadavaks jäid
+versioonitud registri leht ja SDK viide&#46; Kui viisardis pole vajalik versioon või autentimissätted saadaval, peatu enne
+kui valid
+**Juuruta** ning kasuta heakskiidu korral õppetunni 19 selgesõnalist SDK konfiguratsiooni; ära
+keela autentimist ega loo ülevaatamata asenduskeskkonda&#46;
+
+Pane kirja, kas juurutus loodi Studio või SDK kaudu&#46; Seejärel kontrolli
+tegelikku teeninduskeskkonda ja mudeli signatuuri 11 tunnusega
+päringu alusel&#46; Oota, kuni juurutuse olekuks saab **Õnnestus**; kontrollitud liideses
+ei kuvatud valikut **Testi** kuni juurutuse loomine oli veel pooleli&#46; Ava **Testi**,
+vali selgesõnaliselt soovitud juurutus ja kleebi ettevalmistatud `request.json`.
+See lühem näide näitab sama struktuuri ühe reaga&#58;
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Skript peaks tagastama:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Palju õnne! Te just tarbisite juurutatud mudelit ja treenisite seda Azure ML-is!
+Ülalolev rida on sünteetiline ja näitab ainult struktuuri&#46; Ära kunagi lisa päringusse sihtmuutujat
+ega järelkontrolli kestust&#46; See `input_data` ümbris vastab MLflow
+koodivabale teenindamisele ja õppetunni 19 adapterile; teised kohandatud skriptid võivad vajada
+teistsugust vormingut&#46; Kontrolli, et
+lõpp&#45;punkti URI algab **HTTPS&#45;iga**, TLS&#45;i kontrollimine oleks sisse lülitatud ning ära kunagi
+kleebi mandaate salvestatud märkmikku&#46;
 
-> **_MÄRKUS:_** Kui olete projektiga lõpetanud, ärge unustage kõiki ressursse kustutada.
-## 🚀 Väljakutse
+Vali **Testi** ja vaata tegelik vastus üle&#46; Kui paneel kuvab teate
+**Võrguviga**, ära käsitle seda teadet ennustusena ega muuda
+autentimise, TLS&#45;i või brauseri kaitsesätteid selle kadumiseks&#46; Pane kirja
+brauseri tõrge eraldi kõigist lubatud SDK/HTTPS&#45;i kontrollidest&#46; Valideerimise käigus õnnestus reserveeritud testhulgast pärit ühe rea päring autentitud
+HTTPS&#45;i kaudu, kuid sama päringu puhul kuvati Studios teade
+sama päring Studios
+**Mudeli testimine nurjus&#58; võrguviga**.
 
-Vaadake lähemalt AutoML-i poolt genereeritud mudeli selgitusi ja üksikasju parimate mudelite kohta. Proovige mõista, miks parim mudel on parem kui teised. Milliseid algoritme võrreldi? Millised on nende erinevused? Miks on parim mudel antud juhul paremini toimiv?
+Oota iga rea kohta üht klassisilti, mitte garanteeritud `[true, false]` järjestust&#46; Null
+tähendab, et sobitatud mudel valis klassi „järelkontrolli ajal ei registreeritud surma“;
+see ei tõenda, et inimene on ohutus või tal ei teki infarkti&#46; Kasuta
+täpsuse, saagise ja enamuse klassi baastaseme esitamiseks üks kord tegelikke eraldatud testandmete silte&#46;
+Dokumenteeri ebakindlus selle asemel, et lõplikku testhulka häälestamiseks kasutada&#46;
 
-## [Loengu järgne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+Pärast testimist või nurjunud juurutamist kustuta **ainult selle harjutuse**
+lõpp&#45;punkt ja juurutused&#46; Tühista pooleliolevad tööd, kustuta spetsiaalne treeningklaster
+ja peata/kustuta kõik eraldi loodud arvutuseksemplarid&#46; Veendu, et need
+nimed puuduvad ja ükski sõlm ei tööta&#46; Pane puhastamise kinnitus kirja&#46; Üleslaaditud
+andmed, mudeli varad, salvestusruum, registripildid ja logid võivad endiselt tasulised olla;
+varade arhiveerimine ei kustuta nende baite&#46; Kogu ressursirühma kustutamiseks
+on vaja eraldi kinnitust, et kõik ressursid kuuluvad selle harjutuse juurde&#46;
+Azure ML&#45;i pehme kustutamise säilitusaeg võib reserveerida eemaldatud tööruumi nime; kasuta uut nime
+uue ühekordse harjutuse jaoks, selle asemel et taastada või tühjendada tööruum, mille omanikku sa pole kontrollinud&#46;
+tööruumi, mille omanikku sa pole kontrollinud&#46;
+
+## Kõik kokku
+
+Studio ja SDK v2 väljendavad samu masinõppeotsuseid, isegi kui nende andmevara
+viisardid erinevad&#46; Säilita koos algandmete räsi, ettevalmistatud jaotuse manifest, täpsed
+vara&#45;ID&#45;d/versioonid, töö/keskkond/mudeli ID&#45;d, hindamine ja puhastamine&#46;
+
+11&#46; detsembril 2026 laaditi kogu brauseris tehtud juhendi käigus ettevalmistatud treening
+andmed üles, loodi parandatud täisarvulise sihtmuutujaga vara versioon ja esitati üks piiratud
+Studio töö&#46; See valmis umbes 12 minutiga&#46; Edetabelis oli kaks
+RandomForesti katset ja üks võitnud VotingEnsemble koos ristvalideerimise
+kaalutud AUC&#45;ga **0.7644**. Võitja mõõdikud, MLflow failid ja käitusaja metaandmed
+vaadati üle enne selle registreerimist Studio kaudu&#46;
+
+Algne segadusmaatriks liitis kokku kolme valideerimisvoldi tulemused&#46; Read tähistavad tegelikke
+silte ja veerud ennustatud silte&#58;
+
+| Tegelik klass | Ennustatud 0 | Ennustatud 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+Klassi 1 puhul **saagis** näitab tegelike positiivsete osakaalu, mis leiti&#58;
+`38 / (39 + 38)`ehk **49.35%**. See on kasulik meeldetuletus, et
+mudelit ei tasu hinnata ainult AUC põhjal&#46; Need arvud kirjeldavad treeningu ristvalideerimise ridu,
+mitte 60&#45;realist eraldatud testhulka&#46; Koondatud arvudest arvutatud suhtarvud võivad samuti
+erineda Studio voldipõhiste mõõdikute keskmistest&#46;
+
+Lõpp&#45;punkti viisardit uuriti eraldi&#58; Entra autentimine ja kohandatud
+skoorimisskript olid saadaval, kuid täpset kureeritud käituskeskkonda loendis polnud&#46;
+Heakskiidetud SDK varuvariant juurutas Studios registreeritud mudeli kursuse
+adapteri ja täpse käituskeskkonnaga&#46; Nii SDK käivitamine kui ka autentitud HTTPS tagastasid
+samad 60 eraldatud testhulga ennustust&#46; Puuduva veeru ja liiga suure täisarvuga päringud
+lükati tagasi HTTP 424 ja mudeli olekuga 400; neid ei loetud ennustusteks&#46;
+
+Selle puutumata testhulga puhul oli täpsus **71.67%**, võrreldes **68.33%**
+enamuse klassi baastasemega&#46; Surmaklassi saagis oli **26.32%** (5 juhtu 19&#45;st);
+mittesurma klassi saagis oli **92.68%** (38 juhtu 41&#45;st)&#46; Need pärinevad ristvalideerimise tulemustest erinevatest ridadest ja
+mõõdikutest&#46; Koguti ainult klassisilte, seega eraldatud testhulga AUC&#45;d ei arvutatud&#46;
+eraldatud testhulga AUC&#45;d ei arvutatud&#46;
+
+Pärast juurutamist kontrolliti algupärast vahekaarti Test&#46; Kasutaja algatatud päringu puhul
+kuvati teade **Mudeli testimine nurjus&#58; võrguviga**, seega jääb brauseris järelduse tegemine
+edukatest teenuse kontrollidest hoolimata kontrollimata&#46; See ei tähenda, et juurutus toimis ainult kasutajaliideses või et kogu protsess õnnestus kasutajaliideses&#46; Vaata õppetunnist 19
+eraldi SDK&#45;ga treenitud mudeli tulemusi&#46; Sinu enda kvoot, õigused, keskkonna
+ühilduvus, juurutus, kulud ja puhastamine tuleb endiselt üle kontrollida; varasem
+kontroll ei ole garantii ega kliiniline valideerimine&#46;
+varasem kontroll ei ole garantii ega kliiniline valideerimine&#46;
+
+## Harjutamise aeg
+
+Tee ära [ülesanne](assignment.md)&#46; Kui pilvele juurdepääs puudub, esita
+andmeleping ja kommenteeritud konfiguratsiooniplaan ning märgi reaalajas tehtavad sammud selgesõnaliselt
+takistatuks; ära mõtle välja ekraanipilte ega mõõdikuid&#46;
+
+Klassikalise masinõppe lisateadmiste saamiseks vaata Microsofti
+[algajatele mõeldud masinõppe klassifitseerimise õppekava](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+See täiendab hindamise käsitlusi, kuid ei muuda selle õppetunni platvormi&#46;
+
+Eraldi valikulise teemana tutvu Microsofti
+[algajatele mõeldud generatiivse tehisintellekti materjalidega](https://github.com/microsoft/generative-ai-for-beginners).
+Selle generatiivse tehisintellekti rakenduste õppetunnid ei asenda seda klassikalist Azure ML&#45;i
+Studio katset ega lisa ülesandele nõudeid&#46;
+
+## Lahenduse läbivaatus
+
+Võrdle oma konfiguratsiooni tabeli ja piiratud töö sätetega, mis on kirjas
+[õppetunnis 19](../19-Azure/README.md)&#46; Selle näidis sisaldab kohalikke päringukontrolle
+ja valikulist kaitsemeetmetega Azure&#39;i töövoogu&#46; Erinev võitnud algoritm või
+ennustus pole iseenesest viga&#46;
+
+Kontrolli hoopis, kas sihtmuutuja/tunnused on õiged ja kas testhulka ei kasutatud treenimiseks,
+mõõdikud on lõplikud, andmete päritolu on kirjas ja puhastamine kontrollitud&#46; Puuduv kvoot
+või ebaõnnestunud treening tuleb ausalt dokumenteerida&#46;
+
+## Teadmiste kontroll
+
+1. Miks tuleks järelkontrolli mõõtmine baastaseme ennustusest välja jätta?
+2. Miks ei tõenda kõrge valideerimise AUC kliinilist kasulikkust?
+
+## Peatüki kokkuvõte
+
+Sidusid andmestiku valikud Studio AutoML&#45;i töövooga ja õppisid eristama
+väikest õppekatset töösüsteemist&#46; Järgmises õppetunnis väljendad samu otsuseid toetatud SDK v2 abil&#46;
+Järgmises õppetunnis väljendad samu otsuseid toetatud SDK v2 abil&#46;
+
+[Loengu järel tehtav viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/35)
 
 ## Ülevaade ja iseseisev õppimine
 
-Selles õppetunnis õppisite, kuidas treenida, juurutada ja tarbida mudelit, et ennustada südamepuudulikkuse riski madala koodiga/koodivaba viisil pilves. Kui te pole seda veel teinud, süvenege AutoML-i poolt genereeritud mudeli selgitustesse ja proovige mõista, miks parim mudel on parem kui teised.
+Allikad vaadati üle 11&#46; detsembril 2026&#58;
 
-Saate minna kaugemale madala koodiga/koodivaba AutoML-i teemal, lugedes seda [dokumentatsiooni](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+- [AutoML&#45;i konfigureerimine](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Hallatud MLflow lõpp&#45;punktid ja sisendvorming](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Võrgus olevate lõpp&#45;punktide autentimine](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [UCI andmestik ja viitamine](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
 
-## Ülesanne
-
-[Madala koodiga/koodivaba andmeteaduse projekt Azure ML-is](assignment.md)
+Hoidla vanemad ekraanipildid on ajaloolised näited, mitte tõendid
+kasutajaliidese praeguse käitumise kohta&#46; Azure Container Instancesi kasutuselt kõrvaldamist ei väideta;
+see kursus kasutab nüüd autentitud hallatud lõpp&#45;punkte&#46;
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

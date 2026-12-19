@@ -1,22 +1,22 @@
-# Feilsøkingsguide
+# Feilsøkingsveiledning
 
-Denne guiden gir løsninger på vanlige problemer du kan støte på når du jobber med Data Science for Beginners-kurset.
+Denne veiledningen gir løsninger på vanlige problemer du kan støte på når du arbeider med læreplanen Data Science for Beginners.
 
 ## Innholdsfortegnelse
 
-- [Python- og Jupyter-problemer](../..)
-- [Pakke- og avhengighetsproblemer](../..)
-- [Jupyter Notebook-problemer](../..)
-- [Quiz-applikasjonsproblemer](../..)
-- [Git- og GitHub-problemer](../..)
-- [Docsify-dokumentasjonsproblemer](../..)
-- [Data- og filproblemer](../..)
-- [Ytelsesproblemer](../..)
-- [Få ekstra hjelp](../..)
+- [Problemer med Python og Jupyter](#python-and-jupyter-issues)
+- [Problemer med pakker og avhengigheter](#package-and-dependency-issues)
+- [Problemer med Jupyter Notebook](#jupyter-notebook-issues)
+- [Problemer med quizappen](#quiz-application-issues)
+- [Problemer med Git og GitHub](#git-and-github-issues)
+- [Problemer med Docsify-dokumentasjonen](#docsify-documentation-issues)
+- [Problemer med data og filer](#data-and-file-issues)
+- [Ytelsesproblemer](#performance-issues)
+- [Få mer hjelp](#getting-additional-help)
 
-## Python- og Jupyter-problemer
+## Problemer med Python og Jupyter
 
-### Python ikke funnet eller feil versjon
+### Python ble ikke funnet eller har feil versjon
 
 **Problem:** `python: command not found` eller feil Python-versjon
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Løsning for Windows:**
+
 1. Installer Python på nytt fra [python.org](https://www.python.org/)
-2. Under installasjonen, huk av for "Add Python to PATH"
-3. Start terminalen/kommandoprompten på nytt
+2. Merk av for «Add Python to PATH» under installasjonen
+3. Start terminalen på nytt/ledeteksten
 
 ### Problemer med aktivering av virtuelt miljø
 
-**Problem:** Virtuelt miljø aktiveres ikke
+**Problem:** Det virtuelle miljøet lar seg ikke aktivere
 
 **Løsning:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Bekreft aktivering:**
+**Bekreft aktiveringen:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Jupyter-kjerneproblemer
+### Problemer med Jupyter-kjernen
 
-**Problem:** "Kernel not found" eller "Kernel keeps dying"
+**Problem:** «Kjernen ble ikke funnet» eller «Kjernen avsluttes stadig»
 
 **Løsning:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
 **Problem:** Feil Python-versjon i Jupyter
 
 **Løsning:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,7 +105,7 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Pakke- og avhengighetsproblemer
+## Problemer med pakker og avhengigheter
 
 ### Importfeil
 
@@ -120,7 +122,7 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
@@ -128,7 +130,7 @@ python -c "import pandas; print(pandas.__version__)"
 
 ### Feil ved pip-installasjon
 
-**Problem:** `pip install` feiler med tillatelsesfeil
+**Problem:** `pip install` mislykkes på grunn av tillatelsesfeil
 
 **Løsning:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Problem:** `pip install` feiler med SSL-sertifikatfeil
+**Problem:** `pip install` mislykkes på grunn av feil med SSL-sertifikatet
 
 **Løsning:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+Kontroller systemklokken, proxyinnstillingene og sertifikatkjeden. På et administrert nettverk kan du be administratoren om godkjent pakkekonfigurasjon og CA-sertifikat. La sertifikatverifisering være aktivert; ikke bruk `--trusted-host` for å omgå en mislykket tillitskontroll. Ikke kopier private feed-adresser eller legitimasjon inn i kursfiler.
 
 ### Konflikter mellom pakkeversjoner
 
-**Problem:** Uforenlige pakkeversjoner
+**Problem:** Inkompatible pakkeversjoner
 
 **Løsning:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Jupyter Notebook-problemer
+## Problemer med Jupyter Notebook
 
 ### Jupyter starter ikke
 
-**Problem:** `jupyter notebook`-kommandoen ikke funnet
+**Problem:** `jupyter lab` kommandoen ble ikke funnet
 
 **Løsning:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook laster ikke eller lagrer ikke
+### Notatboken lastes ikke inn eller lagres ikke
 
-**Problem:** "Notebook failed to load" eller lagringsfeil
+**Problem:** «Notatboken kunne ikke lastes inn» eller feil ved lagring
 
 **Løsning:**
 
-1. Sjekk filrettigheter
+1. Kontroller filtillatelsene
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Sjekk for filkorrupsjon
+2. Se etter filskader
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Tøm Jupyter-cache
-```bash
-jupyter notebook --clear-cache
-```
+3. Lukk og åpne JupyterLab på nytt etter at du har lagret en kopi av arbeidet. Hvis selve filen inneholder ugyldig JSON, vil det ikke hjelpe å tømme nettleserens hurtigbuffer; sammenlign den med den opprinnelige versjonen i repositoriet uten å overskrive arbeid du ikke har lagret.
 
-### Celle kjører ikke
+### Cellekjøring starter ikke
 
-**Problem:** Celle sitter fast på "In [*]" eller tar evigheter
+**Problem:** Cellen sitter fast på «In [*]» eller bruker svært lang tid
 
 **Løsning:**
 
-1. **Avbryt kjernen**: Klikk på "Interrupt"-knappen eller trykk `I, I`
-2. **Start kjernen på nytt**: Kernel-meny → Restart
-3. **Sjekk for uendelige løkker** i koden din
-4. **Tøm utdata**: Cell → All Output → Clear
+1. **Avbryt kjernen**: Klikk på «Interrupt»-knappen eller trykk `I, I`
+2. **Start kjernen på nytt**: Kjernemeny → Start på nytt
+3. **Se etter uendelige løkker** i koden din
+4. **Tøm utdata**: Celle → Alle utdata → Tøm
 
-### Diagrammer vises ikke
+### Plott vises ikke
 
-**Problem:** `matplotlib`-diagrammer vises ikke i notebook
+**Problem:** `matplotlib` plott vises ikke i notatboken
 
 **Løsning:**
 
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternativ for interaktive diagrammer:**
+**Valgfrie interaktive plott:** installer den kompatible `ipympl` bakenden i miljøet ditt før du bruker den følgende magiske kommandoen, som bare gjelder for notatbøker. Standardkontrollene i kurset bruker statiske plott og krever ikke dette.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Quiz-applikasjonsproblemer
+## Problemer med quizappen
 
-### npm install feiler
+### npm ci mislykkes
 
-**Problem:** Feil under `npm install`
+**Problem:** Feil under `npm ci`
 
 **Løsning:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Quiz-app starter ikke
+Behold den innlagte lockfilen. Ikke slett den eller bruk `--legacy-peer-deps` for å skjule en avhengighetskonflikt. Hvis feilen skyldes autentisering eller nettverk, bruker du organisasjonens godkjente pakkeoppsett. Ta med den nøyaktige feilen og kjøretidsversjonene i en henvendelse til brukerstøtte, men fjern token og detaljer om private verter.
 
-**Problem:** `npm run serve` feiler
+### Quizappen starter ikke
+
+**Problem:** `npm run serve` mislykkes
 
 **Løsning:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Port allerede i bruk
+### Porten er allerede i bruk
 
-**Problem:** "Port 8080 is already in use"
+**Problem:** Quizappens standardport, 5173, er allerede i bruk.
 
-**Løsning:**
+**Løsning:** Bruk adressen som Vite skriver ut; den kan velge en annen port. Du kan også velge en ledig port eksplisitt. Ikke avslutt et uvedkommende program bare for å frigjøre en port.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Quiz laster ikke eller viser blank side
+### Quizen lastes ikke inn eller siden er tom
 
-**Problem:** Quiz-appen laster, men viser blank side
+**Problem:** Quizappen lastes inn, men viser en tom side
 
 **Løsning:**
 
-1. Sjekk nettleserkonsollen for feil (F12)
-2. Tøm nettleserens cache og informasjonskapsler
+1. Se etter feil i nettleserkonsollen (F12)
+2. Tøm nettleserens hurtigbuffer og informasjonskapsler
 3. Prøv en annen nettleser
-4. Sørg for at JavaScript er aktivert
-5. Sjekk om annonseblokkerere forstyrrer
+4. Kontroller at JavaScript er aktivert
+5. Se etter om annonseblokkering forårsaker problemer
 
 ```bash
 # Rebuild the app
@@ -329,21 +304,23 @@ npm run build
 npm run serve
 ```
 
-## Git- og GitHub-problemer
+## Problemer med Git og GitHub
 
-### Git ikke gjenkjent
+### Git gjenkjennes ikke
 
 **Problem:** `git: command not found`
 
 **Løsning:**
 
 **Windows:**
+
 - Installer Git fra [git-scm.com](https://git-scm.com/)
 - Start terminalen på nytt etter installasjonen
 
 **macOS:**
 
-> **Merk:** Hvis du ikke har Homebrew installert, følg instruksjonene på [https://brew.sh/](https://brew.sh/) for å installere det først.
+> **Merk:** Hvis du ikke har installert Homebrew, følger du instruksjonene på [https://brew.sh/](https://brew.sh/) for å installere det først.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Kloning feiler
+### Kloning mislykkes
 
-**Problem:** `git clone` feiler med autentiseringsfeil
+**Problem:** `git clone` mislykkes på grunn av autentiseringsfeil
 
 **Løsning:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Tillatelse nektet (publickey)
+### Tilgang nektet (publickey)
 
-**Problem:** SSH-nøkkelautentisering feiler
+**Problem:** Autentisering med SSH-nøkkel mislykkes
 
 **Løsning:**
 
@@ -392,9 +370,9 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Docsify-dokumentasjonsproblemer
+## Problemer med Docsify-dokumentasjonen
 
-### Docsify-kommando ikke funnet
+### Docsify-kommandoen ble ikke funnet
 
 **Problem:** `docsify: command not found`
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### Dokumentasjon laster ikke
+### Dokumentasjonen lastes ikke inn
 
-**Problem:** Docsify serverer, men innholdet laster ikke
+**Problem:** Docsify kjører, men innholdet lastes ikke inn
 
 **Løsning:**
 
@@ -439,20 +417,20 @@ docsify serve --port 3000
 
 ### Bilder vises ikke
 
-**Problem:** Bilder viser ødelagt lenkeikon
+**Problem:** Bilder vises med et ikon for brutt lenke
 
 **Løsning:**
 
-1. Sjekk at bildefilbanene er relative
-2. Sørg for at bildefilene finnes i depotet
-3. Tøm nettleserens cache
-4. Verifiser at filendelsene stemmer (skift-sensitivt på noen systemer)
+1. Kontroller at bildestiene er relative
+2. Kontroller at bildefilene finnes i repositoriet
+3. Tøm nettleserens hurtigbuffer
+4. Kontroller at filendelsene stemmer overens (skiller mellom store og små bokstaver på enkelte systemer)
 
-## Data- og filproblemer
+## Problemer med data og filer
 
-### Fil ikke funnet-feil
+### Feilmeldinger om at filer ikke finnes
 
-**Problem:** `FileNotFoundError` ved lasting av data
+**Problem:** `FileNotFoundError` ved innlasting av data
 
 **Løsning:**
 
@@ -473,7 +451,7 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### Feil ved lesing av CSV
+### Feil ved lesing av CSV-filer
 
 **Problem:** Feil ved lesing av CSV-filer
 
@@ -498,18 +476,19 @@ df = pd.read_csv('file.csv', delimiter=';')
 
 ### Minnefeil med store datasett
 
-**Problem:** `MemoryError` ved lasting av store filer
+**Problem:** `MemoryError` ved innlasting av store filer
 
 **Løsning:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Ytelsesproblemer
 
-### Langsom ytelse i notebook
+### Treg ytelse i notatbøker
 
-**Problem:** Notebook kjører veldig sakte
+**Problem:** Notatbøker kjører svært sakte
 
 **Løsning:**
 
 1. **Start kjernen på nytt og tøm utdata**
-   - Kernel → Restart & Clear Output
+   - Kjerne → Start på nytt og tøm utdata
 
-2. **Lukk ubrukte notebooks**
+2. **Lukk notatbøker du ikke bruker**
 
-3. **Optimaliser kode:**
+3. **Optimaliser koden:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Bruk utvalg av store datasett:**
+4. **Bruk et utvalg fra store datasett:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Nettleser krasjer
+### Nettleseren krasjer
 
-**Problem:** Nettleseren krasjer eller blir uresponsiv
+**Problem:** Nettleseren krasjer eller slutter å svare
 
 **Løsning:**
 
-1. Lukk ubrukte faner
-2. Tøm nettleserens cache
+1. Lukk faner du ikke bruker
+2. Tøm nettleserens hurtigbuffer
 3. Øk nettleserens minne (Chrome: `chrome://settings/system`)
 4. Bruk JupyterLab i stedet:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## Få ekstra hjelp
+## Få mer hjelp
 
 ### Før du ber om hjelp
 
-1. Sjekk denne feilsøkingsguiden
-2. Søk i [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Gå gjennom [INSTALLATION.md](INSTALLATION.md) og [USAGE.md](USAGE.md)
+1. Sjekk denne feilsøkingsveiledningen
+2. Søk i [GitHub-problemer](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Se gjennom [INSTALLATION.md](INSTALLATION.md) og [USAGE.md](USAGE.md)
 4. Prøv å søke etter feilmeldingen på nettet
 
-### Hvordan be om hjelp
+### Slik ber du om hjelp
 
-Når du oppretter en sak eller ber om hjelp, inkluder:
+Ta med følgende når du oppretter en sak eller ber om hjelp:
 
 1. **Operativsystem**: Windows, macOS eller Linux (hvilken distribusjon)
 2. **Python-versjon**: Kjør `python --version`
 3. **Feilmelding**: Kopier hele feilmeldingen
-4. **Steg for å gjenskape**: Hva du gjorde før feilen oppstod
-5. **Hva du har prøvd**: Løsninger du allerede har forsøkt
+4. **Fremgangsmåte for å gjenskape feilen**: Hva du gjorde før feilen oppstod
+5. **Dette har du prøvd**: Løsninger du allerede har forsøkt
 
 **Eksempel:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Når du oppretter en sak eller ber om hjelp, inkluder:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Fellesskapsressurser
+### Ressurser for fellesskapet
 
-- **GitHub Issues**: [Opprett en sak](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Bli med i fellesskapet vårt](https://aka.ms/ds4beginners/discord)
-- **Diskusjoner**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Q&A-forum](https://docs.microsoft.com/answers/)
+- **GitHub-problemer**: [Rapporter en gjenskapbar feil i en leksjon eller et eksempel](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Still spørsmål om kurset eller oppsettet i den dedikerte kanalen](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Spørsmål og svar-fora](https://docs.microsoft.com/answers/)
 
 ### Relatert dokumentasjon
 
-- [INSTALLATION.md](INSTALLATION.md) - Installasjonsinstruksjoner
-- [USAGE.md](USAGE.md) - Hvordan bruke kurset
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Hvordan bidra
+- [INSTALLATION.md](INSTALLATION.md) - Oppsettsinstruksjoner
+- [USAGE.md](USAGE.md) - Slik bruker du læreplanen
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Slik bidrar du
 - [README.md](README.md) - Prosjektoversikt
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

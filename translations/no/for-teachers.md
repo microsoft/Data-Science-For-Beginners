@@ -1,34 +1,50 @@
-## For lærere
+## For undervisere
 
-Vil du bruke denne læreplanen i klasserommet ditt? Vær så god!
+Vil du bruke dette pensumet i klasserommet ditt? Føl deg fri!
 
-Faktisk kan du bruke den direkte på GitHub ved å bruke GitHub Classroom.
+til å dele leksjonslenker via kursnettstedet ditt og bruke GitHub-repositorier
+til å distribuere startkode og motta studentarbeid. Behold hele pensumet
+samlet, eller lag en mindre mal for én leksjon; et eget repositorium for
+hver leksjon er valgfritt.
 
-For å gjøre det, lag en fork av dette repoet. Du må opprette et repo for hver leksjon, så du må trekke ut hver mappe til et eget repo. På den måten kan [GitHub Classroom](https://classroom.github.com/classrooms) hente opp hver leksjon separat.
+GitHub Classroom ble avviklet 28. august 2026. Eksisterende repositorier og organisasjoner
+påvirkes ikke, men nye kurs bør ikke være avhengige av oppgavetjenesten. Se
+[GitHubs avviklingsvarsel og støttede alternativer](https://docs.github.com/education/manage-coursework-with-github-classroom)
+før du velger et verktøy for oppgaveadministrasjon.
 
-Disse [fullstendige instruksjonene](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) gir deg en idé om hvordan du kan sette opp klasserommet ditt.
+## Bruke repositoriet som det er
 
-## Bruke repoet som det er
+Hvis du vil bruke dette repositoriet direkte, forteller du studentene hvilken leksjon de skal åpne, og hvilken
+oppgave de skal fullføre. De kan lese leksjonen på nettet eller arbeide med en lokal kopi.
 
-Hvis du ønsker å bruke dette repoet slik det står, uten å bruke GitHub Classroom, er det også mulig. Du må kommunisere med studentene dine om hvilken leksjon dere skal jobbe med sammen.
+Ved nettbasert undervisning kan du bruke grupperom til å diskutere quizspørsmål og be studentene
+forklare resonnementene sine. Du kan bruke issues til samarbeid og diskusjon, men
+unngå å legge ut karakterer eller privat studentinformasjon i et offentlig repositorium.
 
-I et nettbasert format (Zoom, Teams eller andre) kan du opprette grupperom for quizene og veilede studentene for å hjelpe dem med å forberede seg på læring. Deretter kan du invitere studentene til å ta quizene og sende inn svarene sine som 'issues' på et bestemt tidspunkt. Du kan gjøre det samme med oppgaver hvis du ønsker at studentene skal jobbe sammen i det åpne.
+Hvis du foretrekker et privat oppsett, kan du be studentene opprette private repositorier som inneholder deres eget arbeid og det
+nødvendige kursmaterialet, samtidig som lisensen beholdes. Et fork av et offentlig repositorium
+kan ikke bare gjøres privat. Inviter de nødvendige samarbeidspartnerne slik at studentene kan
+dele oppgaver uten å publisere arbeidet sitt.
 
-Hvis du foretrekker et mer privat format, kan du be studentene dine om å forke læreplanen, leksjon for leksjon, til sine egne private GitHub-repoer og gi deg tilgang. Da kan de fullføre quizer og oppgaver privat og sende dem til deg via issues på klasseromsrepoet ditt.
+Det finnes mange måter å få dette til å fungere i et nettbasert klasserom. Fortell oss gjerne hva som fungerer best for deg!
 
-Det finnes mange måter å få dette til å fungere i et nettbasert klasseromsformat. Gi oss gjerne beskjed om hva som fungerer best for deg!
+## Dette inngår i pensumet:
 
-## Inkludert i denne læreplanen:
+20 leksjoner, 40 quizer og 20 oppgaver. Sketchnotater følger leksjonene for visuelle elever. Mange leksjoner finnes både i Python og R og kan gjennomføres med Jupyter-notatbøker i VS Code. Finn ut mer om hvordan du setter opp klasserommet ditt for å bruke denne teknologistakken: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 leksjoner, 40 quizer og 20 oppgaver. Sketchnotes følger med leksjonene for visuelle elever. Mange leksjoner er tilgjengelige både i Python og R og kan fullføres ved hjelp av Jupyter-notatbøker i VS Code. Lær mer om hvordan du setter opp klasserommet ditt for å bruke denne teknologistakken: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Alle sketchnotatene, inkludert en plakat i stort format, finnes i [denne mappen](../../sketchnotes).
 
-Alle sketchnotes, inkludert en plakat i stort format, finnes i [denne mappen](../../sketchnotes).
+Du kan også vise de skriftlige leksjonene lokalt ved å bruke [Docsify](https://docsify.js.org/#/).
+[Installer Docsify](https://docsify.js.org/#/quickstart), og kjør deretter `docsify serve`
+fra rotkatalogen i repositoriet.
 
-Du kan også kjøre denne læreplanen som et frittstående, offline-vennlig nettsted ved å bruke [Docsify](https://docsify.js.org/#/). [Installer Docsify](https://docsify.js.org/#/quickstart) på din lokale maskin, og skriv deretter `docsify serve` i rotmappen til din lokale kopi av dette repoet. Nettstedet vil bli servert på port 3000 på localhost: `localhost:3000`.
+Åpne det lokalt driftede pensumet på http://localhost:3000. CDN-ressurser, videoer og skyaktiviteter krever fortsatt nettverkstilkobling; en lokal server alene gjør ikke nettstedet helt frakoblet.
 
-En offline-vennlig versjon av læreplanen vil åpnes som en frittstående nettside: https://localhost:3000
+Før undervisningen følger du [installasjons-](INSTALLATION.md) og [validerings-](VALIDATION.md) veiledningene i et rent miljø. Kontroller eksempelet eller oppgaven du har tenkt å bruke, inkludert arbeidsmappen og forventet resultat. Hold studentenes TODO-er adskilt fra referanseløsningene for undervisere. Vurder analyser med åpne svar ut fra dokumentasjon, antakelser, begrensninger og formidling, i stedet for å kreve identiske diagrammer eller konklusjoner.
 
-Leksjonene er gruppert i 6 deler:
+For videre studier [Maskinlæring for nybegynnere](https://github.com/microsoft/ML-For-Beginners) videreutvikler klassisk modellering og evaluering, mens [Webutvikling for nybegynnere](https://github.com/microsoft/Web-Dev-For-Beginners) hjelper elever som vil videreutvikle det interaktive visualiseringsprosjektet. Dette er valgfrie utvidelser, ikke erstatninger for kursets Azure Machine Learning-løp.
+
+Leksjonene er delt inn i 6 deler:
 
 - 1: Introduksjon
     - 1: Definere datavitenskap
@@ -37,31 +53,35 @@ Leksjonene er gruppert i 6 deler:
     - 4: Oversikt over sannsynlighet og statistikk
 - 2: Arbeide med data
     - 5: Relasjonsdatabaser
-    - 6: Ikke-relasjonsdatabaser
+    - 6: Ikke-relasjonelle databaser
     - 7: Python
-    - 8: Datapreparering
+    - 8: Klargjøring av data
 - 3: Datavisualisering
     - 9: Visualisering av mengder
     - 10: Visualisering av fordelinger
     - 11: Visualisering av proporsjoner
-    - 12: Visualisering av relasjoner
+    - 12: Visualisering av sammenhenger
     - 13: Meningsfulle visualiseringer
-- 4: Datavitenskapens livssyklus
+- 4: Livssyklusen for datavitenskap
     - 14: Introduksjon
     - 15: Analyse
-    - 16: Kommunikasjon
+    - 16: Formidling
 - 5: Datavitenskap i skyen
     - 17: Introduksjon
-    - 18: Lavkode-alternativer
+    - 18: Alternativer med lite koding
     - 19: Azure
 - 6: Datavitenskap i praksis
     - 20: Oversikt
 
-## Gi oss dine tanker!
+## Del gjerne tankene dine med oss!!
 
-Vi ønsker å gjøre denne læreplanen nyttig for deg og studentene dine. Gi oss tilbakemeldinger i diskusjonsforumene! Du kan også opprette et klasseromsområde i diskusjonsforumene for studentene dine.
+Vi ønsker at dette pensumet skal fungere for deg og studentene dine. Del gjerne
+tilbakemeldinger om kurset i den [dedikerte Discord-kanalen](https://aka.ms/foundry/discord).
+Oppbevar studentenes private arbeid og karakterer i klasserommets private område.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vennligst vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

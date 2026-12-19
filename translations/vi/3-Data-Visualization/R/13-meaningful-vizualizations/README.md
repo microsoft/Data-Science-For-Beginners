@@ -1,173 +1,171 @@
-# Tạo Các Biểu Đồ Trực Quan Có Ý Nghĩa
+# Tạo biểu đồ trực quan có ý nghĩa
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/vi/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Bản sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/vi/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Biểu Đồ Trực Quan Có Ý Nghĩa - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
+| Biểu đồ trực quan có ý nghĩa - _Bản sketchnote của [@nitya](https://twitter.com/nitya)_ |
 
-> "Nếu bạn tra tấn dữ liệu đủ lâu, nó sẽ thú nhận bất cứ điều gì" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> “Nếu tra tấn dữ liệu đủ lâu, nó sẽ thú nhận bất cứ điều gì” -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Một trong những kỹ năng cơ bản của một nhà khoa học dữ liệu là khả năng tạo ra các biểu đồ trực quan có ý nghĩa, giúp trả lời các câu hỏi mà bạn có thể có. Trước khi trực quan hóa dữ liệu, bạn cần đảm bảo rằng dữ liệu đã được làm sạch và chuẩn bị, như bạn đã làm trong các bài học trước. Sau đó, bạn có thể bắt đầu quyết định cách tốt nhất để trình bày dữ liệu.
+Một trong những kỹ năng cơ bản của nhà khoa học dữ liệu là khả năng tạo ra một biểu đồ trực quan có ý nghĩa, giúp trả lời những câu hỏi bạn có thể đang đặt ra. Trước khi trực quan hóa dữ liệu, bạn cần đảm bảo dữ liệu đã được làm sạch và chuẩn bị như trong các bài học trước. Sau đó, bạn có thể bắt đầu quyết định cách trình bày dữ liệu phù hợp nhất.
 
-Trong bài học này, bạn sẽ xem xét:
+Trong bài học này, bạn sẽ ôn lại:
 
-1. Cách chọn loại biểu đồ phù hợp  
-2. Cách tránh biểu đồ gây hiểu lầm  
-3. Cách làm việc với màu sắc  
-4. Cách định dạng biểu đồ để dễ đọc  
-5. Cách tạo biểu đồ động hoặc 3D  
-6. Cách tạo biểu đồ sáng tạo  
+1. Cách chọn đúng loại biểu đồ
+2. Cách tránh biểu đồ gây hiểu lầm
+3. Cách làm việc với màu sắc
+4. Cách định dạng biểu đồ để dễ đọc
+5. Khi nào hoạt ảnh hoặc 3D hữu ích, và khi nào chúng che khuất dữ liệu
+6. Cách tạo một hình thức trực quan hóa sáng tạo
 
-## [Câu hỏi trước bài học](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Bài kiểm tra trước bài học](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
-## Chọn loại biểu đồ phù hợp
+## Chọn đúng loại biểu đồ
 
-Trong các bài học trước, bạn đã thử nghiệm xây dựng nhiều loại biểu đồ trực quan thú vị bằng Matplotlib và Seaborn. Nói chung, bạn có thể chọn [loại biểu đồ phù hợp](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) cho câu hỏi bạn đang đặt ra bằng cách sử dụng bảng sau:
+Trong các bài học trước, bạn đã dùng ggplot2 và base R để tạo biểu đồ. Hãy chọn [loại biểu đồ phù hợp](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) với câu hỏi bạn đang đặt ra bằng bảng này:
 
-| Bạn cần:                   | Bạn nên sử dụng:                |
+| Bạn cần:               | Nên dùng:                 |
 | -------------------------- | ------------------------------- |
-| Hiển thị xu hướng theo thời gian | Đường (Line)                  |
-| So sánh các danh mục       | Cột (Bar), Tròn (Pie)           |
-| So sánh tổng số            | Tròn (Pie), Cột xếp chồng       |
-| Hiển thị mối quan hệ       | Điểm (Scatter), Đường, Facet, Đường kép |
-| Hiển thị phân phối         | Điểm (Scatter), Histogram, Box  |
-| Hiển thị tỷ lệ             | Tròn (Pie), Donut, Waffle       |
+| Thể hiện xu hướng dữ liệu theo thời gian | Đường                            |
+| So sánh các danh mục         | Biểu đồ cột có điểm gốc bằng không        |
+| So sánh tổng thể và các phần   | Cột, cột chồng                |
+| Thể hiện mối quan hệ         | Biểu đồ phân tán; dùng các ô phân vùng để so sánh nhóm |
+| Thể hiện phân phối         | Biểu đồ histogram, hộp, violin          |
+| Thể hiện tỷ lệ           | Biểu đồ cột; biểu đồ tròn, vành khuyên hoặc waffle khi toàn thể chỉ có một vài phần |
 
-> ✅ Tùy thuộc vào cấu trúc dữ liệu của bạn, bạn có thể cần chuyển đổi dữ liệu từ dạng văn bản sang số để biểu đồ hỗ trợ.
+> ✅ Chuyển văn bản số thành số trước khi vẽ biểu đồ, đồng thời kiểm tra đơn vị và giá trị thiếu. Chỉ dùng đường nối khi việc nối các quan sát có ý nghĩa, chẳng hạn như một chuỗi thời gian; tên danh mục không mặc nhiên tạo thành một thang đo liên tục.
 
 ## Tránh gây hiểu lầm
 
-Ngay cả khi một nhà khoa học dữ liệu cẩn thận chọn đúng biểu đồ cho dữ liệu, vẫn có nhiều cách để dữ liệu được trình bày nhằm chứng minh một quan điểm, thường là làm tổn hại đến tính chính xác của dữ liệu. Có rất nhiều ví dụ về các biểu đồ và đồ họa thông tin gây hiểu lầm!
+Ngay cả khi nhà khoa học dữ liệu cẩn thận chọn đúng biểu đồ cho đúng dữ liệu, vẫn có nhiều cách trình bày dữ liệu nhằm chứng minh một quan điểm, thường phải đánh đổi bằng việc làm sai lệch chính dữ liệu. Có rất nhiều ví dụ về biểu đồ và đồ họa thông tin gây hiểu lầm!
 
 [![How Charts Lie của Alberto Cairo](../../../../../translated_images/vi/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Nhấp vào hình ảnh trên để xem một bài nói chuyện về các biểu đồ gây hiểu lầm
+> 🎥 Nhấp vào hình phía trên để xem bài nói chuyện tại hội nghị về các biểu đồ gây hiểu lầm
 
-Biểu đồ này đảo ngược trục X để hiển thị điều ngược lại với sự thật, dựa trên ngày tháng:
+Biểu đồ này đảo ngược trục X để thể hiện điều ngược lại với sự thật theo ngày tháng:
 
-![bad chart 1](../../../../../translated_images/vi/bad-chart-1.596bc93425a8ac30.webp)
+![biểu đồ sai 1](../../../../../translated_images/vi/bad-chart-1.596bc93425a8ac30.webp)
 
-[Biểu đồ này](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) thậm chí còn gây hiểu lầm hơn, vì mắt người bị thu hút về phía bên phải để kết luận rằng, theo thời gian, số ca COVID đã giảm ở các quận khác nhau. Thực tế, nếu bạn nhìn kỹ vào các ngày tháng, bạn sẽ thấy chúng đã được sắp xếp lại để tạo ra xu hướng giảm giả.
+[Biểu đồ này](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) còn gây hiểu lầm hơn, vì mắt người xem bị hút về bên phải và đi đến kết luận rằng số ca COVID tại các hạt khác nhau đã giảm theo thời gian. Thực tế, nếu xem kỹ ngày tháng, bạn sẽ thấy chúng đã bị sắp xếp lại để tạo ra xu hướng giảm gây hiểu lầm đó.
 
-![bad chart 2](../../../../../translated_images/vi/bad-chart-2.62edf4d2f30f4e51.webp)
+![biểu đồ sai 2](../../../../../translated_images/vi/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Ví dụ nổi tiếng này sử dụng màu sắc VÀ trục Y bị lật để đánh lừa: thay vì kết luận rằng số ca tử vong do súng tăng vọt sau khi thông qua luật thân thiện với súng, mắt người lại bị đánh lừa để nghĩ điều ngược lại:
+Ví dụ này dùng màu sắc và đảo ngược trục tung: số người tử vong cao hơn lại xuất hiện thấp hơn trên trang. Điều đó có thể khiến mức tăng trông như mức giảm. Việc ghi thời điểm một đạo luật trên biểu đồ tự nó không chứng minh rằng đạo luật đó gây ra thay đổi:
 
-![bad chart 3](../../../../../translated_images/vi/bad-chart-3.e201e2e915a230bc.webp)
+![biểu đồ sai 3](../../../../../translated_images/vi/bad-chart-3.e201e2e915a230bc.webp)
 
-Biểu đồ kỳ lạ này cho thấy cách tỷ lệ có thể bị thao túng, dẫn đến hiệu ứng hài hước:
+Biểu đồ kỳ lạ này cho thấy tỷ lệ có thể bị thao túng như thế nào, với hiệu quả hài hước:
 
-![bad chart 4](../../../../../translated_images/vi/bad-chart-4.8872b2b881ffa96c.webp)
+![biểu đồ sai 4](../../../../../translated_images/vi/bad-chart-4.8872b2b881ffa96c.webp)
 
-So sánh những thứ không thể so sánh là một thủ thuật mờ ám khác. Có một [trang web tuyệt vời](https://tylervigen.com/spurious-correlations) về 'mối tương quan giả' hiển thị các 'sự thật' như tỷ lệ ly hôn ở Maine và mức tiêu thụ bơ thực vật. Một nhóm trên Reddit cũng thu thập [các ví dụ xấu](https://www.reddit.com/r/dataisugly/top/?t=all) về việc sử dụng dữ liệu.
+Một **mối tương quan giả** là một mối liên hệ thống kê có vẻ tồn tại nhưng không chứng minh được quan hệ nhân quả có ý nghĩa. [Spurious Correlations](https://tylervigen.com/spurious-correlations) minh họa điều này bằng các chuỗi thời gian không liên quan, chẳng hạn như tỷ lệ ly hôn và mức tiêu thụ bơ thực vật. Một nhóm trên Reddit cũng tập hợp các [biểu đồ gây hiểu lầm hoặc khó hiểu](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Điều quan trọng là phải hiểu mắt người dễ bị đánh lừa bởi các biểu đồ gây hiểu lầm như thế nào. Ngay cả khi ý định của nhà khoa học dữ liệu là tốt, việc chọn sai loại biểu đồ, chẳng hạn như biểu đồ tròn với quá nhiều danh mục, cũng có thể gây hiểu lầm.
+Điều quan trọng là phải hiểu mắt người dễ bị đánh lừa bởi các biểu đồ gây hiểu lầm đến mức nào. Ngay cả khi nhà khoa học dữ liệu có ý định tốt, việc chọn sai loại biểu đồ, chẳng hạn như biểu đồ tròn có quá nhiều danh mục, cũng có thể gây hiểu lầm.
 
 ## Màu sắc
 
-Bạn đã thấy trong biểu đồ 'bạo lực súng ở Florida' ở trên rằng màu sắc có thể cung cấp một lớp ý nghĩa bổ sung cho biểu đồ, đặc biệt là những biểu đồ không được thiết kế bằng các thư viện như ggplot2 và RColorBrewer, vốn đi kèm với các thư viện và bảng màu đã được kiểm chứng. Nếu bạn tự tạo biểu đồ, hãy nghiên cứu một chút về [lý thuyết màu sắc](https://colormatters.com/color-and-design/basic-color-theory).
+Trong biểu đồ “bạo lực súng đạn ở Florida” phía trên, bạn đã thấy màu sắc có thể bổ sung một lớp ý nghĩa cho biểu đồ, đặc biệt là những biểu đồ không được tạo bằng các thư viện như ggplot2 và RColorBrewer vốn có sẵn nhiều thư viện màu và bảng màu đã được kiểm chứng. Nếu tự tạo biểu đồ, hãy tìm hiểu đôi chút về [lý thuyết màu sắc](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Hãy lưu ý, khi thiết kế biểu đồ, rằng khả năng tiếp cận là một khía cạnh quan trọng của trực quan hóa. Một số người dùng của bạn có thể bị mù màu - liệu biểu đồ của bạn có hiển thị tốt cho những người dùng bị suy giảm thị lực không?
+> ✅ Đừng chỉ dựa vào màu sắc. Hãy thêm nhãn trực tiếp, hình dạng điểm đánh dấu hoặc kiểu đường dễ phân biệt, độ tương phản phù hợp và phần tóm tắt bằng văn bản hoặc bảng dữ liệu. Chú giải công cụ nên bổ sung chứ không thay thế thông tin có thể xem được mà không cần rê chuột.
 
-Hãy cẩn thận khi chọn màu sắc cho biểu đồ của bạn, vì màu sắc có thể truyền tải ý nghĩa mà bạn không mong muốn. Các 'quý cô màu hồng' trong biểu đồ 'chiều cao' ở trên truyền tải một ý nghĩa 'nữ tính' rõ ràng, làm tăng thêm sự kỳ quặc của chính biểu đồ.
+Ý nghĩa của màu sắc thay đổi tùy theo văn hóa và ngữ cảnh; màu đỏ không phải lúc nào cũng có nghĩa là nguy hiểm, cũng như màu xanh lá không phải lúc nào cũng biểu thị thành công. Hãy giải thích cách ánh xạ bằng nhãn, thay vì mong người đọc tự suy ra.
 
-Mặc dù [ý nghĩa màu sắc](https://colormatters.com/color-symbolism/the-meanings-of-colors) có thể khác nhau ở các khu vực khác nhau trên thế giới và có xu hướng thay đổi theo sắc thái, nhưng nói chung, ý nghĩa màu sắc bao gồm:
+Chọn bảng màu phù hợp với loại biến bạn có:
 
-| Màu sắc | Ý nghĩa               |
-| ------- | --------------------- |
-| đỏ      | quyền lực             |
-| xanh    | tin cậy, trung thành  |
-| vàng    | hạnh phúc, cảnh báo   |
-| xanh lá | sinh thái, may mắn, ghen tị |
-| tím     | hạnh phúc             |
-| cam     | sôi động              |
-
-Nếu bạn được giao nhiệm vụ tạo biểu đồ với màu sắc tùy chỉnh, hãy đảm bảo rằng biểu đồ của bạn vừa dễ tiếp cận vừa phù hợp với ý nghĩa mà bạn muốn truyền tải.
+| Biến | Bảng màu | Ví dụ |
+| --- | --- | --- |
+| Danh mục không có thứ tự | Các màu riêng biệt, không hàm ý thứ hạng | Các loài chim |
+| Giá trị số có thứ tự | Tuần tự: chuyển sắc rõ ràng từ sáng đến tối | Sản lượng từ thấp đến cao |
+| Các giá trị xoay quanh một điểm giữa có ý nghĩa | Phân kỳ: hai hướng tách khỏi tâm trung tính | Mức thay đổi thấp hơn hoặc cao hơn số không |
 
 ## Định dạng biểu đồ để dễ đọc
 
-Biểu đồ sẽ không có ý nghĩa nếu chúng không dễ đọc! Hãy dành một chút thời gian để cân nhắc định dạng chiều rộng và chiều cao của biểu đồ sao cho phù hợp với dữ liệu của bạn. Nếu một biến (chẳng hạn như tất cả 50 bang) cần được hiển thị, hãy hiển thị chúng theo chiều dọc trên trục Y nếu có thể để tránh biểu đồ cuộn ngang.
+Biểu đồ sẽ không có ý nghĩa nếu không đọc được. Hãy chọn kích thước sao cho nhãn dễ nhìn. Nếu biến phân loại có nhiều nhãn dài, chẳng hạn tên các tiểu bang, hãy dùng biểu đồ thanh ngang hoặc chia biểu đồ thành các ô nhỏ hơn.
 
-Gắn nhãn các trục, cung cấp chú giải nếu cần thiết và cung cấp các công cụ hỗ trợ như tooltip để giúp hiểu dữ liệu tốt hơn.
+Ghi nhãn cho các trục, thêm chú giải nếu cần và cung cấp chú giải công cụ để giúp người đọc hiểu dữ liệu hơn.
 
-Nếu dữ liệu của bạn là văn bản và dài dòng trên trục X, bạn có thể xoay góc văn bản để dễ đọc hơn. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) cung cấp khả năng vẽ biểu đồ 3D nếu dữ liệu của bạn hỗ trợ. Các biểu đồ trực quan phức tạp có thể được tạo ra bằng cách sử dụng nó.
+Nếu nhãn dài, hãy thử ngắt dòng trước khi xoay chúng. Gói [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) không bắt buộc có thể vẽ dữ liệu ba chiều, nhưng góc nhìn phối cảnh có thể che khuất điểm và làm sai lệch việc so sánh. Hãy ưu tiên góc nhìn hai chiều hoặc các ô nhỏ, trừ khi chiều thứ ba giúp trả lời câu hỏi của bạn. Bài học này không yêu cầu cài đặt plot3D.
 
-![3d plots](../../../../../translated_images/vi/3d.db1734c151eee87d.webp)
+![biểu đồ 3D](../../../../../translated_images/vi/3d.db1734c151eee87d.webp)
 
-## Biểu đồ động và hiển thị 3D
+## Hiển thị biểu đồ bằng hoạt ảnh và 3D
 
-Một số biểu đồ trực quan tốt nhất hiện nay là biểu đồ động. Shirley Wu có những biểu đồ tuyệt vời được thực hiện bằng D3, chẳng hạn như '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', nơi mỗi bông hoa là một biểu đồ trực quan của một bộ phim. Một ví dụ khác cho Guardian là 'bussed out', một trải nghiệm tương tác kết hợp biểu đồ trực quan với Greensock và D3 cùng với định dạng bài viết cuộn để kể câu chuyện về cách NYC xử lý vấn đề người vô gia cư bằng cách đưa họ ra khỏi thành phố.
+Hoạt ảnh có thể giúp người đọc theo dõi một quá trình chuyển đổi, nhưng cũng có thể gây xao nhãng hoặc khiến việc ghi nhớ và so sánh trở nên khó khăn hơn. Khi thiết kế biểu đồ động, hãy cung cấp nút tạm dừng, tôn trọng tùy chọn giảm chuyển động và đưa ra bản tóm tắt tĩnh.
 
-![busing](../../../../../translated_images/vi/busing.8157cf1bc89a3f65.webp)
+Một ví dụ lịch sử là dự án của Guardian *Bussed Out*, kết hợp bản đồ và biểu đồ tương tác với một bài viết cuộn để tìm hiểu các chương trình di dời người vô gia cư trên khắp Hoa Kỳ. Hãy xem đây là ví dụ về kể chuyện, không phải hướng dẫn thiết lập thư viện hiện hành.
 
-> "Bussed Out: How America Moves its Homeless" từ [the Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Biểu đồ trực quan bởi Nadieh Bremer & Shirley Wu
+![di dời bằng xe buýt](../../../../../translated_images/vi/busing.8157cf1bc89a3f65.webp)
 
-Mặc dù bài học này không đủ để đi sâu vào việc dạy các thư viện trực quan hóa mạnh mẽ này, hãy thử sử dụng D3 trong một ứng dụng Vue.js bằng cách sử dụng một thư viện để hiển thị biểu đồ trực quan của cuốn sách "Dangerous Liaisons" dưới dạng một mạng xã hội động.
+> “Bussed Out: How America Moves its Homeless” của [The Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Hình ảnh trực quan hóa do Nadieh Bremer và Shirley Wu thực hiện
 
-> "Les Liaisons Dangereuses" là một tiểu thuyết dưới dạng thư từ, hoặc một tiểu thuyết được trình bày dưới dạng một loạt các bức thư. Được viết vào năm 1782 bởi Choderlos de Laclos, nó kể câu chuyện về những mưu đồ xã hội độc ác và vô đạo đức của hai nhân vật chính đối đầu nhau trong giới quý tộc Pháp cuối thế kỷ 18, Vicomte de Valmont và Marquise de Merteuil. Cả hai đều gặp kết cục bi thảm nhưng không trước khi gây ra rất nhiều tổn hại xã hội. Tiểu thuyết diễn ra dưới dạng một loạt các bức thư được viết cho nhiều người khác nhau trong vòng tròn của họ, âm mưu trả thù hoặc đơn giản là để gây rắc rối. Hãy tạo một biểu đồ trực quan về những bức thư này để khám phá các nhân vật chính của câu chuyện, một cách trực quan.
+Bài học này không đủ dài để hướng dẫn chuyên sâu về các thư viện trực quan hóa mạnh mẽ này, nhưng bạn có thể thử dùng D3 trong ứng dụng Vue.js với một thư viện để hiển thị cuốn sách “Dangerous Liaisons” dưới dạng mạng xã hội động.
 
-Bạn sẽ hoàn thành một ứng dụng web hiển thị một cái nhìn động về mạng xã hội này. Nó sử dụng một thư viện được xây dựng để tạo [biểu đồ mạng](https://github.com/emiliorizzo/vue-d3-network) bằng Vue.js và D3. Khi ứng dụng đang chạy, bạn có thể kéo các nút trên màn hình để sắp xếp lại dữ liệu.
+> *Les Liaisons Dangereuses* (1782), của Choderlos de Laclos, là một **tiểu thuyết thư tín**: —một câu chuyện được kể qua các bức thư. Các nhân vật gồm Vicomte de Valmont và Marquise de Merteuil. Ánh xạ người gửi và người nhận giúp bạn khám phá ai liên lạc với ai, nhưng đừng xem biểu đồ là bản tường thuật đầy đủ của câu chuyện.
+
+Bạn sẽ hoàn thành một ứng dụng web bằng [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 và bản dựng tương thích của Vue. Một **nút** đại diện cho một nhân vật; một **liên kết**, hay cạnh đại diện cho một bức thư. Mô phỏng lực di chuyển các nút để tạo bố cục dễ đọc. Kéo các nút sẽ thay đổi vị trí của chúng, chứ không làm thay đổi dữ liệu thư từ bên dưới. Khoảng cách là lựa chọn bố cục, không phải phép đo tình bạn hay tầm quan trọng.
+
+Thành phần biểu đồ cũ được giữ lại cho bài tập này, chứ không được giới thiệu như một cách triển khai Vue 3 nguyên bản. Hãy dùng các phần phụ thuộc của dự án đã được đưa vào kho mã, thay vì thay thế bằng phiên bản từ hướng dẫn bên ngoài. Chế độ xem động không cung cấp phương án thay thế dễ tiếp cận đầy đủ: khi điều chỉnh cho người khác sử dụng, hãy bổ sung bảng người gửi–người nhận và phần tóm tắt bằng văn bản.
 
 ![liaisons](../../../../../translated_images/vi/liaisons.90ce7360bcf84765.webp)
 
-## Dự án: Tạo biểu đồ hiển thị mạng bằng D3.js
+## Dự án: Tạo biểu đồ mạng bằng D3.js
 
-> Thư mục bài học này bao gồm một thư mục `solution` nơi bạn có thể tìm thấy dự án hoàn chỉnh để tham khảo.
+> Lộ trình R này dùng chung [mã khởi đầu](../../13-meaningful-visualizations/starter/README.md) và [lời giải](../../13-meaningful-visualizations/solution/README.md) với lộ trình Python; không có ứng dụng web riêng để chạy cục bộ.
 
-1. Làm theo hướng dẫn trong tệp README.md trong thư mục gốc của thư mục starter. Đảm bảo rằng bạn đã cài đặt NPM và Node.js trên máy của mình trước khi cài đặt các phụ thuộc của dự án.
+1. Làm theo hướng dẫn trong README của mã khởi đầu dùng chung được liên kết phía trên. Đảm bảo bạn đã cài npm và phiên bản Node.js được hỗ trợ trước khi cài các phần phụ thuộc của dự án.
 
-2. Mở thư mục `starter/src`. Bạn sẽ thấy một thư mục `assets` nơi có tệp .json chứa tất cả các bức thư từ tiểu thuyết, được đánh số, với chú thích 'to' và 'from'.
+2. Mở `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Thư mục này `assets` chứa các bức thư được đánh số, kèm chú thích “to” và “from”.
 
-3. Hoàn thành mã trong `components/Nodes.vue` để kích hoạt biểu đồ trực quan. Tìm phương thức có tên `createLinks()` và thêm vòng lặp lồng nhau sau.
+3. Hoàn thành `createLinks()` trong `components/Nodes.vue` bằng cách dùng bảng tra cứu bên dưới. Tên phải khớp chính xác; cả hai bộ dữ liệu đều nhất quán sử dụng `Cécile Volanges` (kể cả bức thư số 1, vốn ban đầu được viết chính tả là `Cécile de Volanges`).
 
-Duyệt qua đối tượng .json để lấy dữ liệu 'to' và 'from' cho các bức thư và xây dựng đối tượng `links` để thư viện biểu đồ trực quan có thể sử dụng:
+Tạo bảng tra cứu từ tên nhân vật sang ID nút, rồi tạo một mục trong mảng `links` cho mỗi bức thư. Từ chối các tên không nhận diện được thay vì âm thầm nối bức thư với nhầm nhân vật:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Chạy ứng dụng của bạn từ terminal (npm run serve) và tận hưởng biểu đồ trực quan!
+Kiểm tra sự tồn tại bằng `Map.has`: ID nút `0` hợp lệ, nhưng tên không xác định phải gây lỗi thay vì dùng lại các điểm cuối của bức thư trước đó. Tạo lại mảng thay vì thêm các cạnh trùng lặp. Xem [bài học dùng chung](../../13-meaningful-visualizations/README.md) để biết lệnh kiểm tra hồi quy của đồ thị và kết quả mong đợi: 176 liên kết trên 15 nút.
+
+Chạy `npm run serve` từ thư mục mã khởi đầu dùng chung và kiểm tra đồ thị. Đối chiếu một số liên kết với hồ sơ thư trước khi diễn giải mạng lưới.
 
 ## 🚀 Thử thách
 
-Khám phá trên internet để tìm các biểu đồ trực quan gây hiểu lầm. Tác giả đã đánh lừa người dùng như thế nào, và điều đó có phải là cố ý không? Hãy thử chỉnh sửa các biểu đồ để hiển thị chúng đúng cách.
+Khám phá Internet để tìm các hình ảnh trực quan hóa gây hiểu lầm. Tác giả đánh lừa người xem như thế nào, và điều đó có chủ ý không? Hãy thử chỉnh sửa các hình ảnh trực quan hóa để thể hiện cách chúng nên trông như thế nào.
 
-## [Câu hỏi sau bài học](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Bài kiểm tra sau bài học](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
-Dưới đây là một số bài viết để đọc về biểu đồ dữ liệu gây hiểu lầm:
+Dưới đây là một số bài viết về trực quan hóa dữ liệu gây hiểu lầm:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Hãy xem các biểu đồ trực quan thú vị về tài sản và hiện vật lịch sử:
+Khám phá các hình ảnh trực quan hóa về tài sản và hiện vật lịch sử sau:
 
 https://handbook.pubpub.org/
 
-Xem qua bài viết này về cách hoạt hình có thể nâng cao biểu đồ trực quan của bạn:
+Đọc bài viết này về cách hoạt ảnh có thể nâng cao các hình ảnh trực quan hóa của bạn:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Bài tập
 
-[Tự tạo biểu đồ trực quan của riêng bạn](assignment.md)
+[Tạo hình ảnh trực quan tùy chỉnh của riêng bạn](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn tham khảo chính thức. Đối với các thông tin quan trọng, chúng tôi khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

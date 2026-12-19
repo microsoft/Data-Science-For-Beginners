@@ -1,173 +1,173 @@
-# Tworzenie Znaczących Wizualizacji
+# Tworzenie znaczących wizualizacji
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Znaczące Wizualizacje - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
+| Znaczące wizualizacje — _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 
-> "Jeśli wystarczająco długo torturujesz dane, wyznają wszystko" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> „Jeśli będziesz torturować dane wystarczająco długo, przyznają się do wszystkiego” — [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Jedną z podstawowych umiejętności data scientistów jest zdolność do tworzenia znaczących wizualizacji danych, które pomagają odpowiadać na pytania. Przed wizualizacją danych należy upewnić się, że zostały one oczyszczone i przygotowane, jak to miało miejsce w poprzednich lekcjach. Dopiero potem można zacząć decydować, jak najlepiej je zaprezentować.
+Jedną z podstawowych umiejętności analityka danych jest tworzenie znaczących wizualizacji, które pomagają znaleźć odpowiedzi na nurtujące pytania. Zanim zwizualizujesz dane, upewnij się, że zostały oczyszczone i przygotowane, tak jak w poprzednich lekcjach. Potem możesz zacząć decydować, jak najlepiej je przedstawić.
 
 W tej lekcji omówisz:
 
-1. Jak wybrać odpowiedni typ wykresu
-2. Jak unikać zwodniczych wykresów
-3. Jak pracować z kolorem
-4. Jak stylizować wykresy dla czytelności
-5. Jak tworzyć animowane lub trójwymiarowe wykresy
-6. Jak budować kreatywne wizualizacje
+1. jak wybrać odpowiedni typ wykresu
+2. jak unikać mylących wykresów
+3. jak pracować z kolorem
+4. jak stylizować wykresy, aby były czytelne
+5. kiedy animacja lub 3D pomagają, a kiedy zniekształcają dane
+6. jak stworzyć kreatywną wizualizację
 
 ## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
-## Wybór odpowiedniego typu wykresu
+## Wybierz odpowiedni typ wykresu
 
-W poprzednich lekcjach eksperymentowałeś z tworzeniem różnych interesujących wizualizacji danych za pomocą Matplotlib i Seaborn. Ogólnie rzecz biorąc, możesz wybrać [odpowiedni typ wykresu](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) dla pytania, które zadajesz, korzystając z poniższej tabeli:
+W poprzednich lekcjach eksperymentowano z tworzeniem różnego rodzaju interesujących wizualizacji danych za pomocą bibliotek Matplotlib i Seaborn. Ogólnie rzecz biorąc, możesz wybrać [odpowiedni rodzaj wykresu](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) do pytania, które zadajesz, korzystając z tej tabeli:
 
-| Potrzebujesz:              | Powinieneś użyć:                |
+| Chcesz:               | Użyj:                 |
 | -------------------------- | ------------------------------- |
-| Pokazać trendy danych w czasie | Liniowy                        |
-| Porównać kategorie         | Słupkowy, Kołowy                |
-| Porównać sumy              | Kołowy, Słupkowy skumulowany    |
-| Pokazać relacje            | Punktowy, Liniowy, Facet, Podwójny liniowy |
-| Pokazać rozkłady           | Punktowy, Histogram, Boxplot    |
-| Pokazać proporcje          | Kołowy, Donut, Waffle           |
+| Pokazać trendy danych w czasie | Wykresu liniowego                            |
+| Porównać kategorie         | Wykresu słupkowego z osią zaczynającą się od zera        |
+| Porównać sumy i ich części   | Wykresu słupkowego lub skumulowanego wykresu słupkowego                |
+| Pokazać zależności         | Wykresu punktowego; użyj paneli, aby porównać grupy |
+| Pokazać rozkłady         | Histogramu, wykresu pudełkowego lub skrzypcowego          |
+| Pokazać proporcje           | Wykresu słupkowego; dla kilku części całości — wykresu kołowego, pierścieniowego lub waflowego |
 
-> ✅ W zależności od struktury danych, może być konieczne ich konwersja z tekstowych na numeryczne, aby dany typ wykresu mógł je obsłużyć.
+> ✅ Przed utworzeniem wykresu zamień tekst zawierający liczby na wartości liczbowe oraz sprawdź jednostki i brakujące wartości. Łącz obserwacje liniami tylko wtedy, gdy ma to sens, na przykład w szeregu czasowym; nazwy kategorii nie tworzą automatycznie skali ciągłej.
 
-## Unikanie zwodniczych wykresów
+## Unikaj wprowadzania w błąd
 
-Nawet jeśli data scientist starannie wybierze odpowiedni wykres dla odpowiednich danych, istnieje wiele sposobów, w jakie dane mogą być przedstawione w sposób wspierający określony punkt widzenia, często kosztem podważenia samych danych. Istnieje wiele przykładów zwodniczych wykresów i infografik!
+Nawet jeśli analityk danych starannie dobierze wykres do danych, istnieje wiele sposobów przedstawienia danych tak, aby dowodziły określonej tezy, często kosztem zniekształcenia samych danych. Istnieje wiele przykładów wprowadzających w błąd wykresów i infografik!
 
-[![Jak wykresy kłamią autorstwa Alberto Cairo](../../../../3-Data-Visualization/13-meaningful-visualizations/images/tornado.png)](https://www.youtube.com/watch?v=oX74Nge8Wkw "Jak wykresy kłamią")
+[![„Jak kłamią wykresy” Alberta Cairo](../../../../translated_images/pl/tornado.9f42168791208f97.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Kliknij obrazek powyżej, aby obejrzeć konferencyjną prezentację o zwodniczych wykresach
+> 🎥 Kliknij powyższy obraz, aby obejrzeć wystąpienie konferencyjne o wykresach wprowadzających w błąd
 
-Ten wykres odwraca oś X, aby pokazać coś przeciwnego do prawdy, bazując na dacie:
+Na tym wykresie odwrócono oś X, aby pokazać coś przeciwnego do prawdy, w zależności od daty:
 
-![zły wykres 1](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-1.png)
+![zły wykres 1](../../../../translated_images/pl/bad-chart-1.93130f495b748bed.webp)
 
-[Ten wykres](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) jest jeszcze bardziej zwodniczy, ponieważ wzrok kieruje się na prawo, aby wyciągnąć wniosek, że z czasem liczba przypadków COVID spadła w różnych hrabstwach. W rzeczywistości, jeśli przyjrzeć się datom, okazuje się, że zostały one przestawione, aby stworzyć fałszywy trend spadkowy.
+[Ten wykres](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) jest jeszcze bardziej mylący, ponieważ wzrok kieruje się w prawo, skłaniając do wniosku, że liczba przypadków COVID-19 w różnych hrabstwach z czasem spadła. Jeśli jednak dokładnie przyjrzysz się datom, zauważysz, że zostały przestawione, aby uzyskać ten mylący trend spadkowy.
 
-![zły wykres 2](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-2.jpg)
+![zły wykres 2](../../../../translated_images/pl/bad-chart-2.c20e36dd4e6f617c.webp)
 
-Ten słynny przykład używa koloru ORAZ odwróconej osi Y, aby wprowadzić w błąd: zamiast wnioskować, że liczba zgonów z broni palnej wzrosła po uchwaleniu przyjaznych dla broni przepisów, wzrok zostaje oszukany, aby myśleć, że jest odwrotnie:
+W tym przykładzie użyto koloru i odwróconej osi pionowej: większe liczby zgonów znajdują się niżej na stronie. Może to sprawiać wrażenie, że wzrost jest spadkiem. Samo zaznaczenie daty uchwalenia ustawy na wykresie nie dowodzi, że ustawa spowodowała zmianę:
 
-![zły wykres 3](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-3.jpg)
+![zły wykres 3](../../../../translated_images/pl/bad-chart-3.6865d0afac4108d7.webp)
 
-Ten dziwny wykres pokazuje, jak proporcje mogą być manipulowane, co prowadzi do komicznego efektu:
+Ten osobliwy wykres pokazuje, jak można manipulować proporcjami — z przezabawnym skutkiem:
 
-![zły wykres 4](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-4.jpg)
+![zły wykres 4](../../../../translated_images/pl/bad-chart-4.68cfdf4011b45447.webp)
 
-Porównywanie rzeczy nieporównywalnych to kolejny nieuczciwy trik. Istnieje [świetna strona internetowa](https://tylervigen.com/spurious-correlations) poświęcona 'fałszywym korelacjom', pokazująca 'fakty' korelujące takie rzeczy jak wskaźnik rozwodów w Maine i spożycie margaryny. Grupa na Reddit również zbiera [brzydkie użycia](https://www.reddit.com/r/dataisugly/top/?t=all) danych.
+Pozorna **korelacja przypadkowa** to obserwowana zależność statystyczna, która nie dowodzi istnienia znaczącego związku przyczynowego. [Korelacje pozorne](https://tylervigen.com/spurious-correlations) ilustrują to na przykładzie niepowiązanych szeregów czasowych, takich jak wskaźnik rozwodów i spożycie margaryny. Grupa na Reddicie gromadzi również [mylące lub niejasne wykresy](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Ważne jest, aby zrozumieć, jak łatwo wzrok może zostać oszukany przez zwodnicze wykresy. Nawet jeśli intencje data scientistów są dobre, wybór złego typu wykresu, takiego jak wykres kołowy pokazujący zbyt wiele kategorii, może być zwodniczy.
+Warto pamiętać, jak łatwo mylące wykresy mogą oszukać wzrok. Nawet jeśli analityk danych ma dobre intencje, wybór niewłaściwego rodzaju wykresu, na przykład kołowego z nadmierną liczbą kategorii, może wprowadzać w błąd.
 
 ## Kolor
 
-Na wykresie 'przemoc z użyciem broni w Florydzie' powyżej widziałeś, jak kolor może dodać dodatkową warstwę znaczenia do wykresów, szczególnie tych, które nie zostały zaprojektowane za pomocą bibliotek takich jak Matplotlib i Seaborn, które oferują różne sprawdzone biblioteki kolorów i palety. Jeśli tworzysz wykres ręcznie, warto zapoznać się z [teorią kolorów](https://colormatters.com/color-and-design/basic-color-theory).
+Na przedstawionym wcześniej wykresie „Przemoc z użyciem broni na Florydzie” widać, jak kolor może nadać wykresowi dodatkowe znaczenie, zwłaszcza jeśli nie został on utworzony za pomocą bibliotek takich jak Matplotlib i Seaborn, które zawierają sprawdzone biblioteki i palety kolorów. Jeśli tworzysz wykres ręcznie, poświęć trochę czasu na poznanie [teorii koloru](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Pamiętaj, projektując wykresy, że dostępność jest ważnym aspektem wizualizacji. Niektórzy użytkownicy mogą być daltonistami - czy Twój wykres jest czytelny dla osób z wadami wzroku?
+> ✅ Nie polegaj wyłącznie na kolorze. Dodaj bezpośrednie etykiety, wyraźnie różniące się kształty znaczników lub style linii, odpowiedni kontrast oraz podsumowanie tekstowe lub tabelę danych. Podpowiedzi powinny uzupełniać informacje, a nie zastępować te dostępne bez najechania kursorem.
 
-Bądź ostrożny przy wyborze kolorów dla swojego wykresu, ponieważ kolor może przekazywać znaczenie, którego nie zamierzałeś. 'Różowe panie' na wykresie 'wzrostu' powyżej przekazują wyraźnie 'kobiece' przypisane znaczenie, które dodaje do dziwaczności samego wykresu.
+Znaczenie kolorów różni się w zależności od kultury i kontekstu; czerwień nie zawsze oznacza zagrożenie, a zieleń — sukces. Objaśnij znaczenie kolorów za pomocą etykiet, zamiast oczekiwać, że czytelnicy sami je odgadną.
 
-Choć [znaczenie kolorów](https://colormatters.com/color-symbolism/the-meanings-of-colors) może różnić się w różnych częściach świata i zmieniać się w zależności od odcienia, ogólnie rzecz biorąc, znaczenia kolorów obejmują:
+Dobierz paletę do rodzaju zmiennej:
 
-| Kolor  | Znaczenie           |
-| ------ | ------------------- |
-| czerwony | siła               |
-| niebieski | zaufanie, lojalność |
-| żółty   | szczęście, ostrożność |
-| zielony | ekologia, szczęście, zazdrość |
-| fioletowy | szczęście           |
-| pomarańczowy | energia            |
+| Zmienna | Paleta | Przykład |
+| --- | --- | --- |
+| Kategorie bez określonego porządku | Różne kolory bez sugerowania hierarchii | Gatunki ptaków |
+| Uporządkowane wartości liczbowe | Sekwencyjna: wyraźna gradacja od jasnego do ciemnego | Wielkość produkcji od niskiej do wysokiej |
+| Wartości wokół istotnego punktu środkowego | Rozbieżna: dwa kierunki od neutralnego środka | Zmiana poniżej lub powyżej zera |
 
-Jeśli masz za zadanie stworzyć wykres z niestandardowymi kolorami, upewnij się, że Twoje wykresy są zarówno dostępne, jak i że wybrany kolor odpowiada znaczeniu, które chcesz przekazać.
+## Stylizowanie wykresów z myślą o czytelności
 
-## Stylizowanie wykresów dla czytelności
+Wykresy nie mają znaczenia, jeśli są nieczytelne. Wybierz rozmiar, który zapewni czytelność etykiet. Jeśli zmienna kategorialna ma wiele długich etykiet, takich jak nazwy stanów, użyj poziomych słupków lub podziel wykres na mniejsze panele.
 
-Wykresy nie są znaczące, jeśli nie są czytelne! Poświęć chwilę na rozważenie stylizacji szerokości i wysokości wykresu, aby dobrze skalował się z danymi. Jeśli jedna zmienna (np. wszystkie 50 stanów) musi być wyświetlona, pokaż je pionowo na osi Y, jeśli to możliwe, aby uniknąć wykresu przewijanego poziomo.
+Opisz osie, w razie potrzeby dodaj legendę i udostępnij podpowiedzi, aby ułatwić zrozumienie danych.
 
-Oznacz swoje osie, dodaj legendę, jeśli to konieczne, i oferuj podpowiedzi dla lepszego zrozumienia danych.
+Jeśli etykiety są długie, spróbuj zawinąć je przed obróceniem. [Zestaw narzędzi 3D Matplotlib](https://matplotlib.org/stable/tutorials/toolkits/mplot3d.html) umożliwia tworzenie wykresów danych trójwymiarowych, ale perspektywa może zasłaniać punkty i zniekształcać porównania. Jeśli trzeci wymiar nie pomaga odpowiedzieć na pytanie, wybierz widok dwuwymiarowy lub małe panele.
 
-Jeśli Twoje dane są tekstowe i rozbudowane na osi X, możesz ustawić tekst pod kątem dla lepszej czytelności. [Matplotlib](https://matplotlib.org/stable/tutorials/toolkits/mplot3d.html) oferuje wykresy 3D, jeśli Twoje dane na to pozwalają. Zaawansowane wizualizacje danych można tworzyć za pomocą `mpl_toolkits.mplot3d`.
+![wykresy 3D](../../../../translated_images/pl/3d.0cec12bcc60f0ce7.webp)
 
-![wykresy 3D](../../../../3-Data-Visualization/13-meaningful-visualizations/images/3d.png)
+## Animacja i wykresy 3D
 
-## Animacja i wyświetlanie wykresów 3D
+Animacja może pomóc czytelnikom śledzić zmiany, ale może też rozpraszać lub utrudniać zapamiętywanie porównań. Projektując animowany wykres, udostępnij sterowanie pauzą, uwzględnij preferencje ograniczenia ruchu i zapewnij statyczne podsumowanie.
 
-Niektóre z najlepszych wizualizacji danych dzisiaj są animowane. Shirley Wu stworzyła niesamowite wizualizacje za pomocą D3, takie jak '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', gdzie każdy kwiat jest wizualizacją filmu. Innym przykładem dla Guardian jest 'bussed out', interaktywne doświadczenie łączące wizualizacje z Greensock i D3 oraz format artykułu typu scrollytelling, aby pokazać, jak NYC radzi sobie z problemem bezdomności, wysyłając ludzi poza miasto.
+Historycznym przykładem jest projekt Guardiana *Bussed Out*, który łączy interaktywne mapy i wykresy z przewijanym artykułem, aby zbadać programy przesiedlania osób doświadczających bezdomności w różnych częściach Stanów Zjednoczonych. Potraktuj go jako przykład opowiadania historii, a nie aktualny przewodnik po konfiguracji bibliotek.
 
-![busing](../../../../3-Data-Visualization/13-meaningful-visualizations/images/busing.png)
+![przewożenie autobusami](../../../../translated_images/pl/busing.7b9e3b41cd4b981c.webp)
 
-> "Bussed Out: Jak Ameryka przemieszcza swoich bezdomnych" z [the Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Wizualizacje autorstwa Nadieh Bremer & Shirley Wu
+> „Bussed Out: Jak Ameryka przemieszcza osoby bezdomne” — materiał [Guardiana](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Wizualizacje: Nadieh Bremer i Shirley Wu
 
-Choć ta lekcja nie jest wystarczająca, aby szczegółowo nauczyć tych potężnych bibliotek wizualizacyjnych, spróbuj swoich sił w D3 w aplikacji Vue.js, używając biblioteki do wyświetlenia wizualizacji książki "Niebezpieczne związki" jako animowanej sieci społecznej.
+Ta lekcja nie wystarczy, by szczegółowo nauczyć korzystania z tych zaawansowanych bibliotek do wizualizacji, ale spróbuj użyć D3 w aplikacji Vue.js i biblioteki do przedstawienia książki „Niebezpieczne związki” jako animowanej sieci społecznościowej.
 
-> "Les Liaisons Dangereuses" to powieść epistolarna, czyli powieść przedstawiona jako seria listów. Napisana w 1782 roku przez Choderlos de Laclos, opowiada historię okrutnych, moralnie zbankrutowanych społecznych manewrów dwóch rywalizujących protagonistów francuskiej arystokracji z końca XVIII wieku, Wicehrabiego de Valmont i Markizy de Merteuil. Oboje spotykają swój koniec, ale nie bez wyrządzenia dużych szkód społecznych. Powieść rozwija się jako seria listów pisanych do różnych osób w ich kręgach, planując zemstę lub po prostu sprawiając kłopoty. Stwórz wizualizację tych listów, aby odkryć głównych bohaterów narracji, wizualnie.
+> *Niebezpieczne związki* (1782), autorstwa Choderlosa de Laclos, to **powieść epistolarna**: czyli historia opowiedziana za pomocą listów. Jej bohaterami są między innymi wicehrabia de Valmont i markiza de Merteuil. Mapowanie nadawców i odbiorców pozwala sprawdzić, kto z kim się komunikuje, ale nie należy traktować grafu jako pełnego obrazu opowieści.
 
-Ukończysz aplikację internetową, która wyświetli animowany widok tej sieci społecznej. Korzysta ona z biblioteki stworzonej do [wizualizacji sieci](https://github.com/emiliorizzo/vue-d3-network) za pomocą Vue.js i D3. Gdy aplikacja działa, możesz przeciągać węzły na ekranie, aby przemieszczać dane.
+Ukończysz aplikację internetową, korzystając z [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 i kompilacji zgodności z Vue. Węzeł **reprezentuje** bohatera, a łącze **reprezentuje**, list lub krawędź. Symulacja siłowa rozmieszcza węzły, tworząc czytelny układ. Przeciąganie węzłów zmienia ich położenie, a nie dane o korespondencji. Odległości są elementem układu, a nie miarą przyjaźni ani ważności.
 
-![liaisons](../../../../3-Data-Visualization/13-meaningful-visualizations/images/liaisons.png)
+Starszy komponent grafu pozostawiono na potrzeby tego ćwiczenia; nie jest on przedstawiany jako natywna implementacja Vue 3. Korzystaj z zależności zapisanych w projekcie, zamiast zastępować je wersjami z zewnętrznego samouczka. Widok animowany nie zapewnia w pełni dostępnej alternatywy: dostosowując go dla innych osób, dodaj tabelę nadawca–odbiorca i podsumowanie tekstowe.
 
-## Projekt: Stwórz wykres pokazujący sieć za pomocą D3.js
+![liaisons](../../../../translated_images/pl/liaisons.7b440b28f6d07ea4.webp)
 
-> W folderze lekcji znajduje się folder `solution`, w którym możesz znaleźć ukończony projekt jako odniesienie.
+## Projekt: utwórz wykres sieciowy za pomocą D3.js
 
-1. Postępuj zgodnie z instrukcjami w pliku README.md w folderze głównym startera. Upewnij się, że masz zainstalowane NPM i Node.js na swoim komputerze przed instalacją zależności projektu.
+> W folderze tej lekcji znajduje się `solution` folder z ukończonym projektem, z którego możesz skorzystać w celach referencyjnych.
 
-2. Otwórz folder `starter/src`. Znajdziesz tam folder `assets`, w którym znajduje się plik .json zawierający wszystkie listy z powieści, ponumerowane, z adnotacjami 'do' i 'od'.
+1. Postępuj zgodnie z instrukcjami w pliku README.md w głównym folderze startowym. Przed zainstalowaniem zależności projektu upewnij się, że na komputerze masz uruchomione NPM i Node.js.
 
-3. Uzupełnij kod w `components/Nodes.vue`, aby umożliwić wizualizację. Poszukaj metody o nazwie `createLinks()` i dodaj poniższą zagnieżdżoną pętlę.
+2. Otwórz `starter/src` folder. Znajdziesz w nim `assets` folder zawierający plik .json ze wszystkimi listami z powieści, opatrzonymi numerami i adnotacjami „to” oraz „from”.
 
-Przejdź przez obiekt .json, aby uchwycić dane 'do' i 'od' dla listów i zbudować obiekt `links`, aby biblioteka wizualizacyjna mogła go wykorzystać:
+3. Uzupełnij kod w `components/Nodes.vue` aby uruchomić wizualizację. Znajdź metodę o nazwie `createLinks()` i dodaj poniższy kod.
+
+Utwórz mapowanie nazw postaci na identyfikatory ich węzłów, a następnie utwórz jedno łącze dla każdego listu. Nazwy muszą być dokładnie zgodne: w zbiorze danych konsekwentnie użyto `Cécile Volanges`, także w liście 1 (którego zapis źródłowy to `Cécile de Volanges`). Przed utworzeniem krawędzi sprawdź oba końce; jeśli nazwa jest nieznana, nigdy nie zastępuj jej węzłem zero ani nie używaj końców z poprzedniego listu.
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Uruchom aplikację z terminala (npm run serve) i ciesz się wizualizacją!
+`Map.has` odróżnia nieznaną nazwę od prawidłowego identyfikatora `0`. Zastąpienie `this.links` zapobiega również powstawaniu zduplikowanych krawędzi przy ponownym tworzeniu grafu. W rozwiązaniu referencyjnym algorytm ten wydzielono do `src/graph.mjs` , aby można go było testować bez przeglądarki. Uruchom z katalogu tej lekcji polecenie `node --test tests/graph.test.mjs`: oba zbiory danych powinny dać 176 prawidłowo rozpoznanych łączy między 15 postaciami. Powtarzające się listy między tymi samymi postaciami pozostają osobnymi krawędziami.
+
+Dodatkowe informacje o tablicach JavaScript i zdarzeniach przeglądarki znajdziesz w zasobie Microsoftu [Tworzenie stron internetowych dla początkujących](https://github.com/microsoft/Web-Dev-For-Beginners). Materiał ten uzupełnia ćwiczenie z wizualizacji, ale go nie zastępuje.
+
+Uruchom `npm run serve` z katalogu startowego i sprawdź graf. Zanim zinterpretujesz sieć, porównaj kilka łączy z treścią listów.
 
 ## 🚀 Wyzwanie
 
-Przejrzyj internet w poszukiwaniu zwodniczych wizualizacji. Jak autor oszukuje użytkownika i czy jest to zamierzone? Spróbuj poprawić wizualizacje, aby pokazać, jak powinny wyglądać.
+Wyrusz w podróż po internecie i poszukaj mylących wizualizacji. W jaki sposób autor wprowadza użytkownika w błąd i czy robi to celowo? Spróbuj poprawić wykresy, aby pokazać, jak powinny wyglądać.
 
 ## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Oto kilka artykułów do przeczytania o zwodniczych wizualizacjach danych:
+Oto kilka artykułów o wizualizacjach danych, które wprowadzają w błąd:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Zapoznaj się z tymi interesującymi wizualizacjami historycznych zasobów i artefaktów:
+Zapoznaj się z tymi wizualizacjami historycznych dóbr i artefaktów:
 
 https://handbook.pubpub.org/
 
-Przejrzyj ten artykuł o tym, jak animacja może poprawić Twoje wizualizacje:
+Przeczytaj ten artykuł o tym, jak animacja może wzbogacić wizualizacje:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Zadanie
 
-[Stwórz własną niestandardową wizualizację](assignment.md)
+[Stwórz własną, niestandardową wizualizację](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, należy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

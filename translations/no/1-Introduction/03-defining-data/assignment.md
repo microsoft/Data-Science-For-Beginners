@@ -2,15 +2,17 @@
 
 ## Instruksjoner
 
-Følg oppgavene i denne oppgaven for å identifisere og klassifisere data med én av hver av følgende datatyper:
+Følg instruksjonene i denne oppgaven for å identifisere og klassifisere dataene med én av hver av følgende datatyper:
 
-**Strukturtyper**: Strukturert, Semi-strukturert eller Ustrukturert
+**Strukturtyper**: Strukturert, semistrukturert eller ustrukturert
 
-**Verdityper**: Kvalitativ eller Kvantitativ 
+**Verdityper**: Kvalitativ eller kvantitativ 
 
-**Kildetyper**: Primær eller Sekundær
+**Kildetyper**: Primær eller sekundær
 
-1. Et selskap har blitt oppkjøpt og har nå et morselskap. Dataforskerne har mottatt et regneark med kundetelefonnumre fra morselskapet.
+Oppgi hvilket perspektiv du bruker, og hvilke felt du klassifiserer. Gi én setnings begrunnelse for hvert valg; blandede felt og forsvarlige alternativer er velkomne. Filtypen alene avgjør ikke svaret.
+
+1. Et selskap er blitt kjøpt opp og har nå et morselskap. Dataforskerne har mottatt et regneark med kundenes telefonnumre fra morselskapet. 
 
 Strukturtype:
 
@@ -30,7 +32,7 @@ Kildetype:
 
 ---
 
-3. En arbeidsplassundersøkelse om ansattes moral som er lagret i en CSV-fil.
+3. En arbeidsmiljøundersøkelse om de ansattes moral, lagret i en CSV-fil. 
 
 Strukturtype:
 
@@ -40,7 +42,7 @@ Kildetype:
 
 ---
 
-4. Astrofysikere har tilgang til en database over galakser som er samlet inn av en romsonde. Dataene inneholder antall planeter i hver galakse.
+4. Astrofysikere bruker en database over galakser som er samlet inn av en romsonde. Dataene inneholder antallet planeter i hver galakse.
 
 Strukturtype:
 
@@ -50,7 +52,7 @@ Kildetype:
 
 ---
 
-5. En personlig økonomi-app bruker API-er for å koble til en brukers finansielle kontoer for å beregne nettoformuen deres. De kan se alle transaksjonene sine i et format med rader og kolonner som ser ut som et regneark.
+5. En app for personlig økonomi bruker API-er til å koble seg til brukerens finansielle kontoer for å beregne brukerens nettoformue. Appen viser alle transaksjonene i rader og kolonner, i et format som ligner på et regneark.
 
 Strukturtype:
 
@@ -60,11 +62,21 @@ Kildetype:
 
 ## Vurderingskriterier
 
-Eksemplarisk | Tilfredsstillende | Trenger forbedring
+Fremragende | Tilfredsstillende | Bør forbedres
 --- | --- | -- |
-Identifiserer korrekt alle struktur-, verdi- og kildetyper |Identifiserer korrekt 3 struktur-, verdi- og kildetyper|Identifiserer korrekt 2 eller færre struktur-, verdi- og kildetyper|
+Klassifiserer alle fem scenarioene, forklarer felttypene og forskerens perspektiv, og begrunner tvetydigheter | Gir forsvarlige klassifiseringer og begrunnelser for minst tre scenarioer | Gir ubegrunnede klassifiseringer eller omtaler færre enn tre scenarioer |
+
+## Referansebegrunnelser
+
+1. **Kundetelefoner**: strukturert regneark; kvalitative identifikatorer; sekundær for analytikerne som mottar dataene. Regneoperasjoner på telefonnumre gir ingen mening.
+2. **Målinger fra klokken**: semistrukturert JSON (eller strukturert dersom et fast skjema håndheves); kvantitative pulsmålinger samt tidsstempler; primær for en bruker som samler inn målinger til denne studien, sekundær for en forsker som bruker dem på nytt.
+3. **Arbeidsmiljøundersøkelse**: strukturert CSV; ordnede kategorier for vurderingsskalaer og kvalitativ fritekst. Poengsummer krever en begrunnet analyse, fremfor å anta like avstander mellom kategoriene. Primær for teamet som gjennomfører undersøkelsen; sekundær når dataene brukes på nytt.
+4. **Galaksedatabase**: strukturert tabell; kvantitative tellinger samt kategoriske galakseidentifikatorer; primær for studien til oppdraget som samlet inn dataene, sekundær for andre analytikere. Om målingene faktisk underbygger de oppgitte planetantallene, er et separat spørsmål om datakvalitet.
+5. **Økonomiapp**: strukturert transaksjonstabell med kvantitative beløp, kvalitative kontoidentifikatorer og datoer. Vanligvis sekundær for appens analyse, fordi banken samlet inn transaksjonene.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

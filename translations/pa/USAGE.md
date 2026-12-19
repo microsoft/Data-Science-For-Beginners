@@ -1,41 +1,41 @@
 # ਵਰਤੋਂ ਗਾਈਡ
 
-ਇਹ ਗਾਈਡ ਡਾਟਾ ਸਾਇੰਸ ਫਾਰ ਬਿਗਿਨਰਜ਼ ਕਰਿਕੁਲਮ ਦੀ ਵਰਤੋਂ ਲਈ ਉਦਾਹਰਨਾਂ ਅਤੇ ਆਮ ਵਰਕਫਲੋਜ਼ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ।
+ਇਹ ਗਾਈਡ ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ ਡਾਟਾ ਸਾਇੰਸ ਪਾਠਕ੍ਰਮ ਦੀ ਵਰਤੋਂ ਲਈ ਉਦਾਹਰਨਾਂ ਅਤੇ ਆਮ ਕਾਰਜ-ਪ੍ਰਵਾਹ ਦਿੰਦੀ ਹੈ।
 
-## ਸਮੱਗਰੀ ਦੀ ਸੂਚੀ
+## ਵਿਸ਼ਾ-ਸੂਚੀ
 
-- [ਇਸ ਕਰਿਕੁਲਮ ਨੂੰ ਕਿਵੇਂ ਵਰਤਨਾ ਹੈ](../..)
-- [ਪਾਠਾਂ ਨਾਲ ਕੰਮ ਕਰਨਾ](../..)
-- [ਜੂਪਿਟਰ ਨੋਟਬੁੱਕਸ ਨਾਲ ਕੰਮ ਕਰਨਾ](../..)
-- [ਕੁਇਜ਼ ਐਪਲੀਕੇਸ਼ਨ ਦੀ ਵਰਤੋਂ](../..)
-- [ਆਮ ਵਰਕਫਲੋਜ਼](../..)
-- [ਸਵੈ-ਅਧਿਐਨ ਲਈ ਸੁਝਾਅ](../..)
-- [ਅਧਿਆਪਕਾਂ ਲਈ ਸੁਝਾਅ](../..)
+- [ਇਸ ਪਾਠਕ੍ਰਮ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰੀਏ](#how-to-use-this-curriculum)
+- [ਪਾਠਾਂ ਨਾਲ ਕੰਮ ਕਰਨਾ](#working-with-lessons)
+- [Jupyter ਨੋਟਬੁੱਕਾਂ ਨਾਲ ਕੰਮ ਕਰਨਾ](#working-with-jupyter-notebooks)
+- [ਕੁਇਜ਼ ਐਪਲੀਕੇਸ਼ਨ ਦੀ ਵਰਤੋਂ](#using-the-quiz-application)
+- [ਆਮ ਕਾਰਜ-ਪ੍ਰਵਾਹ](#common-workflows)
+- [ਸਵੈ-ਸਿਖਿਆਰਥੀਆਂ ਲਈ ਸੁਝਾਅ](#tips-for-self-learners)
+- [ਅਧਿਆਪਕਾਂ ਲਈ ਸੁਝਾਅ](#tips-for-teachers)
 
-## ਇਸ ਕਰਿਕੁਲਮ ਨੂੰ ਕਿਵੇਂ ਵਰਤਨਾ ਹੈ
+## ਇਸ ਪਾਠਕ੍ਰਮ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰੀਏ
 
-ਇਹ ਕਰਿਕੁਲਮ ਲਚਕੀਲੀ ਹੈ ਅਤੇ ਕਈ ਤਰੀਕਿਆਂ ਨਾਲ ਵਰਤੀ ਜਾ ਸਕਦੀ ਹੈ:
+ਇਹ ਪਾਠਕ੍ਰਮ ਲਚਕੀਲੇ ਢੰਗ ਨਾਲ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਕਈ ਤਰੀਕਿਆਂ ਨਾਲ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ:
 
-- **ਸਵੈ-ਗਤੀ ਅਧਿਐਨ**: ਆਪਣੇ ਸਵੈ-ਗਤੀ ਨਾਲ ਪਾਠਾਂ ਨੂੰ ਖੁਦ ਪੂਰਾ ਕਰੋ
-- **ਕਲਾਸਰੂਮ ਸਿਖਲਾਈ**: ਗਾਈਡ ਕੀਤੀ ਸਿਖਲਾਈ ਨਾਲ ਇੱਕ ਸੰਰਚਿਤ ਕੋਰਸ ਵਜੋਂ ਵਰਤੋ
+- **ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ ਸਿੱਖਣਾ**: ਪਾਠਾਂ ਨੂੰ ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ ਸੁਤੰਤਰ ਤੌਰ ’ਤੇ ਪੂਰਾ ਕਰੋ
+- **ਕਲਾਸਰੂਮ ਵਿੱਚ ਪੜ੍ਹਾਉਣਾ**: ਮਾਰਗਦਰਸ਼ਨ ਵਾਲੀ ਪੜ੍ਹਾਈ ਸਮੇਤ ਇੱਕ ਢਾਂਚਾਬੱਧ ਕੋਰਸ ਵਜੋਂ ਵਰਤੋ
 - **ਅਧਿਐਨ ਸਮੂਹ**: ਸਾਥੀਆਂ ਨਾਲ ਮਿਲ ਕੇ ਸਿੱਖੋ
-- **ਵਰਕਸ਼ਾਪ ਫਾਰਮੈਟ**: ਗਹਿਰੇ ਅਤੇ ਛੋਟੇ ਸਮੇਂ ਦੇ ਸਿਖਲਾਈ ਸੈਸ਼ਨ
+- **ਵਰਕਸ਼ਾਪ ਦਾ ਰੂਪ**: ਥੋੜ੍ਹੇ ਸਮੇਂ ਦੇ ਗਹਿਰੇ ਸਿੱਖਣ ਸੈਸ਼ਨ
 
 ## ਪਾਠਾਂ ਨਾਲ ਕੰਮ ਕਰਨਾ
 
-ਹਰ ਪਾਠ ਇੱਕ ਸਥਿਰ ਢਾਂਚੇ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ ਤਾਂ ਜੋ ਸਿਖਲਾਈ ਨੂੰ ਵਧਾਇਆ ਜਾ ਸਕੇ:
+ਸਿੱਖਣ ਨੂੰ ਵੱਧ ਤੋਂ ਵੱਧ ਕਰਨ ਲਈ ਹਰ ਪਾਠ ਦਾ ਢਾਂਚਾ ਇੱਕੋ ਜਿਹਾ ਹੈ:
 
 ### ਪਾਠ ਦਾ ਢਾਂਚਾ
 
-1. **ਪ੍ਰੀ-ਪਾਠ ਕੁਇਜ਼**: ਤੁਹਾਡੇ ਮੌਜੂਦਾ ਗਿਆਨ ਦੀ ਜਾਂਚ ਕਰੋ
-2. **ਸਕੈਚਨੋਟ** (ਵਿਕਲਪਿਕ): ਮੁੱਖ ਧਾਰਾਵਾਂ ਦਾ ਵਿਜੁਅਲ ਸਾਰ
-3. **ਵੀਡੀਓ** (ਵਿਕਲਪਿਕ): ਸਹਾਇਕ ਵੀਡੀਓ ਸਮੱਗਰੀ
-4. **ਲਿਖਤ ਪਾਠ**: ਮੁੱਖ ਧਾਰਾਵਾਂ ਅਤੇ ਵਿਆਖਿਆਵਾਂ
-5. **ਜੂਪਿਟਰ ਨੋਟਬੁੱਕ**: ਹੱਥ-ਅਧਾਰਿਤ ਕੋਡਿੰਗ ਅਭਿਆਸ
-6. **ਅਸਾਈਨਮੈਂਟ**: ਜੋ ਸਿੱਖਿਆ ਹੈ ਉਸ ਦਾ ਅਭਿਆਸ ਕਰੋ
-7. **ਪੋਸਟ-ਪਾਠ ਕੁਇਜ਼**: ਤੁਹਾਡੀ ਸਮਝ ਨੂੰ ਮਜ਼ਬੂਤ ਕਰੋ
+1. **ਪਾਠ ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਕੁਇਜ਼**: ਆਪਣੇ ਮੌਜੂਦਾ ਗਿਆਨ ਦੀ ਜਾਂਚ ਕਰੋ
+2. **ਸਕੇਚਨੋਟ** (ਵਿਕਲਪਿਕ): ਮੁੱਖ ਸੰਕਲਪਾਂ ਦਾ ਦ੍ਰਿਸ਼ਟੀਗਤ ਸਾਰ
+3. **ਵੀਡੀਓ** (ਵਿਕਲਪਿਕ): ਪੂਰਕ ਵੀਡੀਓ ਸਮੱਗਰੀ
+4. **ਲਿਖਤੀ ਪਾਠ**: ਮੁੱਖ ਸੰਕਲਪ ਅਤੇ ਵਿਆਖਿਆਵਾਂ
+5. **Jupyter ਨੋਟਬੁੱਕ**: ਕੋਡਿੰਗ ਦੇ ਅਭਿਆਸ ਖੁਦ ਕਰਕੇ ਸਿੱਖੋ
+6. **ਅਸਾਈਨਮੈਂਟ**: ਜੋ ਤੁਸੀਂ ਸਿੱਖਿਆ ਹੈ, ਉਸਦਾ ਅਭਿਆਸ ਕਰੋ
+7. **ਪਾਠ ਤੋਂ ਬਾਅਦ ਦੀ ਕੁਇਜ਼**: ਆਪਣੀ ਸਮਝ ਨੂੰ ਪੱਕਾ ਕਰੋ
 
-### ਪਾਠ ਲਈ ਉਦਾਹਰਨ ਵਰਕਫਲੋ
+### ਪਾਠ ਲਈ ਕਾਰਜ-ਪ੍ਰਵਾਹ ਦੀ ਉਦਾਹਰਨ
 
 ```bash
 # 1. Navigate to the lesson directory
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,9 +57,9 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## ਜੂਪਿਟਰ ਨੋਟਬੁੱਕਸ ਨਾਲ ਕੰਮ ਕਰਨਾ
+## Jupyter ਨੋਟਬੁੱਕਾਂ ਨਾਲ ਕੰਮ ਕਰਨਾ
 
-### ਜੂਪਿਟਰ ਸ਼ੁਰੂ ਕਰਨਾ
+### Jupyter ਸ਼ੁਰੂ ਕਰਨਾ
 
 ```bash
 # Activate your virtual environment
@@ -68,14 +68,14 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
-### ਨੋਟਬੁੱਕ ਸੈਲ ਚਲਾਉਣਾ
+### ਨੋਟਬੁੱਕ ਸੈੱਲ ਚਲਾਉਣਾ
 
-1. **ਸੈਲ ਚਲਾਓ**: `Shift + Enter` ਦਬਾਓ ਜਾਂ "Run" ਬਟਨ 'ਤੇ ਕਲਿਕ ਕਰੋ
-2. **ਸਾਰੇ ਸੈਲ ਚਲਾਓ**: ਮੀਨੂ ਵਿੱਚ "Cell" → "Run All" ਚੁਣੋ
-3. **ਕਰਨਲ ਰੀਸਟਾਰਟ ਕਰੋ**: ਜੇਕਰ ਤੁਹਾਨੂੰ ਸਮੱਸਿਆਵਾਂ ਦਾ ਸਾਹਮਣਾ ਹੋਵੇ ਤਾਂ "Kernel" → "Restart" ਚੁਣੋ
+1. **ਇੱਕ ਸੈੱਲ ਚਲਾਓ**: ਦਬਾਓ `Shift + Enter` ਜਾਂ “Run” ਬਟਨ ’ਤੇ ਕਲਿੱਕ ਕਰੋ
+2. **ਸਾਰੇ ਸੈੱਲ ਚਲਾਓ**: JupyterLab ਵਿੱਚ, “Run” → “Run All Cells” ਚੁਣੋ
+3. **ਕਰਨਲ ਮੁੜ ਚਾਲੂ ਕਰੋ**: ਜੇ ਕੋਈ ਸਮੱਸਿਆ ਆਵੇ ਤਾਂ “Kernel” → “Restart” ਚੁਣੋ
 
 ### ਉਦਾਹਰਨ: ਨੋਟਬੁੱਕ ਵਿੱਚ ਡਾਟਾ ਨਾਲ ਕੰਮ ਕਰਨਾ
 
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,22 +95,23 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
-### ਆਪਣਾ ਕੰਮ ਸੇਵ ਕਰਨਾ
+### ਆਪਣਾ ਕੰਮ ਸੰਭਾਲਣਾ
 
-- ਜੂਪਿਟਰ ਸਮੇਂ-ਸਮੇਂ 'ਤੇ ਆਟੋ-ਸੇਵ ਕਰਦਾ ਹੈ
-- ਮੈਨੂਅਲੀ ਸੇਵ: `Ctrl + S` (macOS 'ਤੇ `Cmd + S`) ਦਬਾਓ
-- ਤੁਹਾਡੀ ਪ੍ਰਗਤੀ `.ipynb` ਫਾਈਲ ਵਿੱਚ ਸੇਵ ਹੁੰਦੀ ਹੈ
+- Jupyter ਆਪਣੇ ਆਪ ਸਮੇਂ-ਸਮੇਂ ’ਤੇ ਸੰਭਾਲਦਾ ਹੈ
+- ਹੱਥੀਂ ਸੰਭਾਲਣ ਲਈ ਦਬਾਓ `Ctrl + S` (ਜਾਂ `Cmd + S` macOS ’ਤੇ)
+- ਤੁਹਾਡੀ ਪ੍ਰਗਤੀ ਇਸ ਫ਼ਾਈਲ ਵਿੱਚ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ `.ipynb` ਫ਼ਾਈਲ
 
 ## ਕੁਇਜ਼ ਐਪਲੀਕੇਸ਼ਨ ਦੀ ਵਰਤੋਂ
 
-### ਕੁਇਜ਼ ਐਪ ਨੂੰ ਲੋਕਲ ਚਲਾਉਣਾ
+### ਕੁਇਜ਼ ਐਪ ਸਥਾਨਕ ਤੌਰ ’ਤੇ ਚਲਾਉਣਾ
 
 ```bash
 # Navigate to quiz app directory
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
-### ਕੁਇਜ਼ ਲੈਣਾ
+### ਕੁਇਜ਼ ਦੇਣਾ
 
-1. ਪ੍ਰੀ-ਪਾਠ ਕੁਇਜ਼ ਹਰ ਪਾਠ ਦੇ ਸ਼ੁਰੂ 'ਤੇ ਲਿੰਕ ਕੀਤਾ ਹੁੰਦਾ ਹੈ
-2. ਪੋਸਟ-ਪਾਠ ਕੁਇਜ਼ ਹਰ ਪਾਠ ਦੇ ਅੰਤ ਵਿੱਚ ਲਿੰਕ ਕੀਤਾ ਹੁੰਦਾ ਹੈ
-3. ਹਰ ਕੁਇਜ਼ ਵਿੱਚ 3 ਪ੍ਰਸ਼ਨ ਹੁੰਦੇ ਹਨ
-4. ਕੁਇਜ਼ ਸਿੱਖਣ ਨੂੰ ਮਜ਼ਬੂਤ ਕਰਨ ਲਈ ਬਣਾਏ ਗਏ ਹਨ, ਨਾ ਕਿ ਵਿਆਪਕ ਜਾਂਚ ਲਈ
+1. ਪਾਠ ਤੋਂ ਪਹਿਲਾਂ ਦੀਆਂ ਕੁਇਜ਼ਾਂ ਹਰ ਪਾਠ ਦੇ ਸਿਖਰ ’ਤੇ ਦਿੱਤੀਆਂ ਹੁੰਦੀਆਂ ਹਨ
+2. ਪਾਠ ਤੋਂ ਬਾਅਦ ਦੀਆਂ ਕੁਇਜ਼ਾਂ ਹਰ ਪਾਠ ਦੇ ਅੰਤ ’ਤੇ ਦਿੱਤੀਆਂ ਹੁੰਦੀਆਂ ਹਨ
+3. ਹਰ ਕੁਇਜ਼ ਵਿੱਚ 3 ਸਵਾਲ ਹੁੰਦੇ ਹਨ
+4. ਕੁਇਜ਼ਾਂ ਸਿੱਖਣ ਨੂੰ ਪੱਕਾ ਕਰਨ ਲਈ ਹਨ, ਹਰ ਚੀਜ਼ ਦੀ ਵਿਸਥਾਰ ਨਾਲ ਜਾਂਚ ਕਰਨ ਲਈ ਨਹੀਂ
 
 ### ਕੁਇਜ਼ ਨੰਬਰਿੰਗ
 
-- ਕੁਇਜ਼ 0-39 (ਕੁੱਲ 40 ਕੁਇਜ਼) ਨੰਬਰਿਤ ਹਨ
-- ਹਰ ਪਾਠ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਪ੍ਰੀ ਅਤੇ ਪੋਸਟ ਕੁਇਜ਼ ਹੁੰਦੇ ਹਨ
-- ਕੁਇਜ਼ URLs ਵਿੱਚ ਕੁਇਜ਼ ਨੰਬਰ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- ਕੁਇਜ਼ਾਂ ਦੇ ਨੰਬਰ 0-39 ਹਨ (ਕੁੱਲ 40 ਕੁਇਜ਼ਾਂ)
+- ਆਮ ਤੌਰ ’ਤੇ ਹਰ ਪਾਠ ਲਈ ਪਾਠ ਤੋਂ ਪਹਿਲਾਂ ਅਤੇ ਬਾਅਦ ਦੀ ਇੱਕ-ਇੱਕ ਕੁਇਜ਼ ਹੁੰਦੀ ਹੈ
+- ਕੁਇਜ਼ ਦੇ URL ਵਿੱਚ ਕੁਇਜ਼ ਨੰਬਰ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
-## ਆਮ ਵਰਕਫਲੋਜ਼
+## ਆਮ ਕਾਰਜ-ਪ੍ਰਵਾਹ
 
-### ਵਰਕਫਲੋ 1: ਪੂਰਨ ਬਿਗਿਨਰ ਪਾਥ
+### ਕਾਰਜ-ਪ੍ਰਵਾਹ 1: ਬਿਲਕੁਲ ਸ਼ੁਰੂਆਤੀ ਸਿੱਖਿਆਰਥੀਆਂ ਲਈ ਪੂਰਾ ਰਾਹ
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,9 +156,9 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### ਵਰਕਫਲੋ 2: ਵਿਸ਼ੇਸ਼ ਵਿਸ਼ੇ ਸਿਖਲਾਈ
+### ਕਾਰਜ-ਪ੍ਰਵਾਹ 2: ਕਿਸੇ ਖ਼ਾਸ ਵਿਸ਼ੇ ’ਤੇ ਸਿੱਖਣਾ
 
-ਜੇਕਰ ਤੁਸੀਂ ਕਿਸੇ ਵਿਸ਼ੇ ਵਿੱਚ ਦਿਲਚਸਪੀ ਰੱਖਦੇ ਹੋ:
+ਜੇ ਤੁਹਾਡੀ ਕਿਸੇ ਖ਼ਾਸ ਵਿਸ਼ੇ ਵਿੱਚ ਦਿਲਚਸਪੀ ਹੈ:
 
 ```bash
 # Example: Focus on Data Visualization
@@ -171,7 +172,7 @@ cd 3-Data-Visualization
 # - Lesson 13: Meaningful Visualizations
 ```
 
-### ਵਰਕਫਲੋ 3: ਪ੍ਰੋਜੈਕਟ-ਅਧਾਰਿਤ ਸਿਖਲਾਈ
+### ਕਾਰਜ-ਪ੍ਰਵਾਹ 3: ਪ੍ਰੋਜੈਕਟ-ਅਧਾਰਿਤ ਸਿੱਖਣਾ
 
 ```bash
 # 1. Review the Data Science Lifecycle lessons (14-16)
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### ਵਰਕਫਲੋ 4: ਕਲਾਉਡ-ਅਧਾਰਿਤ ਡਾਟਾ ਸਾਇੰਸ
+### ਕਾਰਜ-ਪ੍ਰਵਾਹ 4: ਕਲਾਉਡ-ਅਧਾਰਿਤ ਡਾਟਾ ਸਾਇੰਸ
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
-## ਸਵੈ-ਅਧਿਐਨ ਲਈ ਸੁਝਾਅ
+ਇਸ ਪਾਠ-ਰਾਹ ਵਿੱਚ Azure ML Studio ਅਤੇ Azure ML ਵਿੱਚ ਰਵਾਇਤੀ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਵਰਤੀ ਜਾਂਦੀ ਹੈ
+SDK v2। ਜਨਰੇਟਿਵ AI ਇੱਕ ਵੱਖਰਾ, ਵਿਕਲਪਿਕ ਵਿਸ਼ਾ ਹੈ: ਵਰਤੋ
+[ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ ਜਨਰੇਟਿਵ AI](https://github.com/microsoft/generative-ai-for-beginners)
+ਜਨਰੇਟਿਵ AI ਅਤੇ Microsoft Foundry ਨਾਲ ਜਾਣ-ਪਛਾਣ ਲਈ। ਇਹ
+ਇਨ੍ਹਾਂ ਪਾਠਾਂ ਨੂੰ ਪੂਰਾ ਕਰਨ ਲਈ ਪੂਰਵ-ਸ਼ਰਤ ਨਹੀਂ ਹੈ।
 
-### ਸੰਗਠਿਤ ਰਹੋ
+## ਸਵੈ-ਸਿਖਿਆਰਥੀਆਂ ਲਈ ਸੁਝਾਅ
+
+### ਵਿਵਸਥਿਤ ਰਹੋ
 
 ```bash
 # Create a learning journal
@@ -208,19 +215,18 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### ਨਿਯਮਿਤ ਅਭਿਆਸ ਕਰੋ
 
-- ਹਰ ਦਿਨ ਜਾਂ ਹਫਤੇ ਵਿੱਚ ਸਮਰਪਿਤ ਸਮਾਂ ਰੱਖੋ
-- ਹਫਤੇ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਾਠ ਪੂਰਾ ਕਰੋ
-- ਪਿਛਲੇ ਪਾਠਾਂ ਨੂੰ ਸਮੇਂ-ਸਮੇਂ 'ਤੇ ਦੁਹਰਾਓ
+- ਹਰ ਦਿਨ ਜਾਂ ਹਫ਼ਤੇ ਲਈ ਸਮਾਂ ਨਿਯਤ ਕਰੋ
+- ਹਰ ਹਫ਼ਤੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪਾਠ ਪੂਰਾ ਕਰੋ
+- ਪਿਛਲੇ ਪਾਠਾਂ ਦੀ ਸਮੇਂ-ਸਮੇਂ ’ਤੇ ਦੁਹਰਾਈ ਕਰੋ
 
-### ਕਮਿਊਨਿਟੀ ਨਾਲ ਜੁੜੋ
+### ਭਾਈਚਾਰੇ ਨਾਲ ਜੁੜੋ
 
-- [Discord ਕਮਿਊਨਿਟੀ](https://aka.ms/ds4beginners/discord) ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ
-- Discord ਵਿੱਚ #Data-Science-for-Beginners ਚੈਨਲ ਵਿੱਚ ਹਿੱਸਾ ਲਵੋ [Discord Discussions](https://aka.ms/ds4beginners/discord)
-- ਆਪਣੀ ਪ੍ਰਗਤੀ ਸਾਂਝੀ ਕਰੋ ਅਤੇ ਪ੍ਰਸ਼ਨ ਪੁੱਛੋ
+- ਸ਼ਾਮਲ ਹੋਵੋ [ਸਮਰਪਿਤ Discord ਚੈਨਲ ਵਿੱਚ](https://aka.ms/foundry/discord)
+- ਆਪਣੀ ਪ੍ਰਗਤੀ ਸਾਂਝੀ ਕਰੋ ਅਤੇ ਸਵਾਲ ਪੁੱਛੋ
 
 ### ਆਪਣੇ ਪ੍ਰੋਜੈਕਟ ਬਣਾਓ
 
-ਪਾਠ ਪੂਰੇ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਧਾਰਾਵਾਂ ਨੂੰ ਨਿੱਜੀ ਪ੍ਰੋਜੈਕਟਾਂ 'ਤੇ ਲਾਗੂ ਕਰੋ:
+ਪਾਠ ਪੂਰੇ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਸੰਕਲਪਾਂ ਨੂੰ ਆਪਣੇ ਨਿੱਜੀ ਪ੍ਰੋਜੈਕਟਾਂ ਵਿੱਚ ਲਾਗੂ ਕਰੋ:
 
 ```python
 # Example: Analyze your own dataset
@@ -238,40 +244,40 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ## ਅਧਿਆਪਕਾਂ ਲਈ ਸੁਝਾਅ
 
-### ਕਲਾਸਰੂਮ ਸੈਟਅਪ
+### ਕਲਾਸਰੂਮ ਦੀ ਤਿਆਰੀ
 
-1. [for-teachers.md](for-teachers.md) ਦੀ ਵਿਸਤ੍ਰਿਤ ਰਾਹਦਾਰੀ ਦੀ ਸਮੀਖਾ ਕਰੋ
-2. ਸਾਂਝੇ ਵਾਤਾਵਰਣ (GitHub Classroom ਜਾਂ Codespaces) ਸੈਟਅਪ ਕਰੋ
-3. ਸੰਚਾਰ ਚੈਨਲ (Discord, Slack, ਜਾਂ Teams) ਸਥਾਪਿਤ ਕਰੋ
+1. ਵੇਖੋ [for-teachers.md](for-teachers.md) ਵਿਸਥਾਰਪੂਰਵਕ ਮਾਰਗਦਰਸ਼ਨ ਲਈ
+2. Codespaces ਵਰਗਾ ਸਾਂਝਾ ਵਾਤਾਵਰਣ ਅਤੇ ਅਸਾਈਨਮੈਂਟਾਂ ਦੇ ਪ੍ਰਬੰਧਨ ਲਈ ਸਮਰਥਿਤ ਟੂਲ ਚੁਣੋ। GitHub Classroom ਅਗਸਤ 2026 ਵਿੱਚ ਬੰਦ ਕਰ ਦਿੱਤਾ ਗਿਆ ਸੀ; ਵੇਖੋ [for-teachers.md](for-teachers.md).
+3. ਸੰਚਾਰ ਲਈ ਇੱਕ ਚੈਨਲ ਬਣਾਓ (Discord, Slack ਜਾਂ Teams)
 
-### ਪਾਠ ਯੋਜਨਾ
+### ਪਾਠ ਦੀ ਯੋਜਨਾ
 
-**ਸੁਝਾਏ ਗਏ 10-ਹਫਤੇ ਦੇ ਸ਼ਡਿਊਲ:**
+**ਸੁਝਾਇਆ ਗਿਆ 10-ਹਫ਼ਤਿਆਂ ਦਾ ਕਾਰਜਕ੍ਰਮ:**
 
-- **ਹਫਤਾ 1-2**: ਪਰਿਚਯ (ਪਾਠ 1-4)
-- **ਹਫਤਾ 3-4**: ਡਾਟਾ ਨਾਲ ਕੰਮ ਕਰਨਾ (ਪਾਠ 5-8)
-- **ਹਫਤਾ 5-6**: ਡਾਟਾ ਵਿਜੁਅਲਾਈਜ਼ੇਸ਼ਨ (ਪਾਠ 9-13)
-- **ਹਫਤਾ 7-8**: ਡਾਟਾ ਸਾਇੰਸ ਲਾਈਫਸਾਈਕਲ (ਪਾਠ 14-16)
-- **ਹਫਤਾ 9**: ਕਲਾਉਡ ਡਾਟਾ ਸਾਇੰਸ (ਪਾਠ 17-19)
-- **ਹਫਤਾ 10**: ਅਸਲ-ਦੁਨੀਆ ਦੇ ਐਪਲੀਕੇਸ਼ਨ ਅਤੇ ਅੰਤਮ ਪ੍ਰੋਜੈਕਟ (ਪਾਠ 20)
+- **ਹਫ਼ਤਾ 1-2**: ਜਾਣ-ਪਛਾਣ (ਪਾਠ 1-4)
+- **ਹਫ਼ਤਾ 3-4**: ਡਾਟਾ ਨਾਲ ਕੰਮ ਕਰਨਾ (ਪਾਠ 5-8)
+- **ਹਫ਼ਤਾ 5-6**: ਡਾਟਾ ਦੀ ਦ੍ਰਿਸ਼ਟੀਕਰਨ (ਪਾਠ 9-13)
+- **ਹਫ਼ਤਾ 7-8**: ਡਾਟਾ ਸਾਇੰਸ ਜੀਵਨ-ਚੱਕਰ (ਪਾਠ 14-16)
+- **ਹਫ਼ਤਾ 9**: ਕਲਾਉਡ ਡਾਟਾ ਸਾਇੰਸ (ਪਾਠ 17-19)
+- **ਹਫ਼ਤਾ 10**: ਅਸਲ-ਦੁਨੀਆ ਵਿੱਚ ਵਰਤੋਂ ਅਤੇ ਅੰਤਿਮ ਪ੍ਰੋਜੈਕਟ (ਪਾਠ 20)
 
-### Docsify ਨੂੰ ਆਫਲਾਈਨ ਐਕਸੈਸ ਲਈ ਚਲਾਉਣਾ
+### ਆਫ਼ਲਾਈਨ ਵਰਤੋਂ ਲਈ Docsify ਚਲਾਉਣਾ
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
-### ਅਸਾਈਨਮੈਂਟ ਗ੍ਰੇਡਿੰਗ
+### ਅਸਾਈਨਮੈਂਟਾਂ ਦੀ ਜਾਂਚ
 
-- ਵਿਦਿਆਰਥੀ ਨੋਟਬੁੱਕਸ ਦੀ ਸਮੀਖਾ ਕਰੋ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਪੂਰੇ ਅਭਿਆਸ ਹਨ
-- ਕੁਇਜ਼ ਸਕੋਰਾਂ ਰਾਹੀਂ ਸਮਝ ਦੀ ਜਾਂਚ ਕਰੋ
-- ਡਾਟਾ ਸਾਇੰਸ ਲਾਈਫਸਾਈਕਲ ਸਿਧਾਂਤਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅੰਤਮ ਪ੍ਰੋਜੈਕਟਾਂ ਦਾ ਮੁਲਾਂਕਨ ਕਰੋ
+- ਪੂਰੇ ਕੀਤੇ ਅਭਿਆਸਾਂ ਲਈ ਵਿਦਿਆਰਥੀਆਂ ਦੀਆਂ ਨੋਟਬੁੱਕਾਂ ਵੇਖੋ
+- ਕੁਇਜ਼ ਦੇ ਅੰਕਾਂ ਰਾਹੀਂ ਸਮਝ ਦੀ ਜਾਂਚ ਕਰੋ
+- ਡਾਟਾ ਸਾਇੰਸ ਜੀਵਨ-ਚੱਕਰ ਦੇ ਸਿਧਾਂਤਾਂ ਅਨੁਸਾਰ ਅੰਤਿਮ ਪ੍ਰੋਜੈਕਟਾਂ ਦਾ ਮੁਲਾਂਕਣ ਕਰੋ
 
-### ਅਸਾਈਨਮੈਂਟ ਬਣਾਉਣਾ
+### ਅਸਾਈਨਮੈਂਟਾਂ ਬਣਾਉਣਾ
 
 ```python
 # Example custom assignment template
@@ -295,9 +301,11 @@ Deliverables:
 """
 ```
 
-## ਆਫਲਾਈਨ ਕੰਮ ਕਰਨਾ
+## ਆਫ਼ਲਾਈਨ ਕੰਮ ਕਰਨਾ
 
 ### ਸਰੋਤ ਡਾਊਨਲੋਡ ਕਰੋ
+
+ਨਾਲ ਦਿੱਤੇ ਸਥਾਨਕ ਡਾਟਾਸੈੱਟ ਅਤੇ ਇੰਸਟਾਲ ਕੀਤੀਆਂ Python ਲਾਇਬ੍ਰੇਰੀਆਂ ਨੈੱਟਵਰਕ ਕਨੈਕਸ਼ਨ ਤੋਂ ਬਿਨਾਂ ਵਰਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ। ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਵੈੱਬਸਾਈਟ ਫਿਰ ਵੀ CDN ਸਰੋਤ ਲੋਡ ਕਰਦੀ ਹੈ, ਅਤੇ ਦੂਰਲੇ ਨੋਟਬੁੱਕਾਂ, ਵੀਡੀਓਆਂ, ਹੋਰ ਥਾਵਾਂ ’ਤੇ ਹੋਸਟ ਕੀਤੀਆਂ ਕੁਇਜ਼ਾਂ ਅਤੇ Azure ਅਭਿਆਸਾਂ ਲਈ ਨੈੱਟਵਰਕ ਦੀਆਂ ਵੱਖਰੀਆਂ ਲੋੜਾਂ ਹਨ। ਇਹ ਨਾ ਮੰਨੋ ਕਿ ਕਲੋਨ ਵਿੱਚ ਹਰ ਸਰੋਤ ਮੌਜੂਦ ਹੈ; ਇਸ ਦੀ ਬਜਾਏ, ਕਲਾਸ ਦੀਆਂ ਯੋਜਨਾਬੱਧ ਗਤੀਵਿਧੀਆਂ ਨੂੰ ਪਹਿਲਾਂ ਆਫ਼ਲਾਈਨ ਅਜ਼ਮਾਓ।
 
 ```bash
 # Clone the entire repository
@@ -307,7 +315,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Most datasets are included in the repository
 ```
 
-### ਦਸਤਾਵੇਜ਼ ਨੂੰ ਲੋਕਲ ਚਲਾਓ
+### ਦਸਤਾਵੇਜ਼ ਸਥਾਨਕ ਤੌਰ ’ਤੇ ਚਲਾਓ
 
 ```bash
 # Serve with Docsify
@@ -316,16 +324,16 @@ docsify serve
 # Access at localhost:3000
 ```
 
-### ਕੁਇਜ਼ ਐਪ ਨੂੰ ਲੋਕਲ ਚਲਾਓ
+### ਕੁਇਜ਼ ਐਪ ਸਥਾਨਕ ਤੌਰ ’ਤੇ ਚਲਾਓ
 
 ```bash
 cd quiz-app
 npm run serve
 ```
 
-## ਅਨੁਵਾਦਿਤ ਸਮੱਗਰੀ ਤੱਕ ਪਹੁੰਚ
+## ਅਨੁਵਾਦ ਕੀਤੀ ਸਮੱਗਰੀ ਤੱਕ ਪਹੁੰਚ
 
-ਅਨੁਵਾਦ 40+ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਉਪਲਬਧ ਹਨ:
+ਅਨੁਵਾਦ 40 ਤੋਂ ਵੱਧ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਉਪਲਬਧ ਹਨ:
 
 ```bash
 # Access translated lessons
@@ -335,31 +343,41 @@ cd translations/de  # German
 # ... and many more
 ```
 
-ਹਰ ਅਨੁਵਾਦ ਅੰਗਰੇਜ਼ੀ ਸੰਸਕਰਣ ਦੇ ਸਮੇ ਢਾਂਚੇ ਨੂੰ ਬਰਕਰਾਰ ਰੱਖਦਾ ਹੈ।
+ਹਰ ਅਨੁਵਾਦ ਅੰਗਰੇਜ਼ੀ ਸੰਸਕਰਣ ਵਾਲਾ ਹੀ ਢਾਂਚਾ ਕਾਇਮ ਰੱਖਦਾ ਹੈ।
 
 ## ਵਾਧੂ ਸਰੋਤ
 
-### ਸਿੱਖਣ ਜਾਰੀ ਰੱਖੋ
+### Microsoft ਦੇ ਪਾਠਕ੍ਰਮਾਂ ਨਾਲ ਅੱਗੇ ਸਿੱਖੋ
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - ਵਾਧੂ ਸਿੱਖਣ ਪਾਥ
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਸਰੋਤ
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - ਕਮਿਊਨਿਟੀ ਫੋਰਮ
+- [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ ਮਸ਼ੀਨ ਲਰਨਿੰਗ](https://github.com/microsoft/ML-For-Beginners): ਡਾਟਾ ਤਿਆਰ ਕਰਨ ਵਾਲੇ ਪਾਠਾਂ ਤੋਂ ਬਾਅਦ ਰਵਾਇਤੀ ਰਿਗ੍ਰੈਸ਼ਨ, ਵਰਗੀਕਰਨ, ਕਲੱਸਟਰਿੰਗ ਅਤੇ ਮਾਡਲ ਮੁਲਾਂਕਣ ਬਾਰੇ ਹੋਰ ਸਿੱਖੋ।
+- [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ AI](https://github.com/microsoft/AI-For-Beginners): ਬੁਨਿਆਦੀ ਡਾਟਾ ਵਰਕਫ਼ਲੋ ਸਮਝਣ ਤੋਂ ਬਾਅਦ ਨਿਊਰਲ ਨੈੱਟਵਰਕ, ਕੰਪਿਊਟਰ ਵਿਜ਼ਨ ਅਤੇ ਭਾਸ਼ਾ ਪ੍ਰੋਸੈਸਿੰਗ ਬਾਰੇ ਜਾਣੋ।
+- [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ ਵੈੱਬ ਡਿਵੈਲਪਮੈਂਟ](https://github.com/microsoft/Web-Dev-For-Beginners): ਪਾਠ 13 ਦੇ ਇੰਟਰਐਕਟਿਵ ਦ੍ਰਿਸ਼ਟੀਕਰਨ ਨੂੰ ਹੋਰ ਵਿਕਸਿਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ HTML, CSS ਅਤੇ JavaScript ਦੇ ਹੁਨਰ ਬਣਾਓ।
 
-### ਸੰਬੰਧਿਤ ਕਰਿਕੁਲਮ
+ਇਹ ਵਿਕਲਪਿਕ ਅਗਲੇ ਕਦਮ ਹਨ, ਹਰ ਪਾਠ ਲਈ ਪੂਰਵ-ਸ਼ਰਤਾਂ ਨਹੀਂ। ਇਸ ਕੋਰਸ ਦਾ ਕਲਾਉਡ ਪਾਠ-ਰਾਹ ਫਿਰ ਵੀ **Azure Machine Learning** ਰਵਾਇਤੀ ਟੇਬੂਲਰ ML ਲਈ ਵਰਤਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਮੌਜੂਦਾ Studio ਵਰਕਫ਼ਲੋ ਅਤੇ SDK v2 ਸ਼ਾਮਲ ਹਨ; ਇਹ ਕਿਸੇ ਹੋਰ AI ਪਲੇਟਫ਼ਾਰਮ ’ਤੇ ਨਹੀਂ ਜਾਂਦਾ।
 
-- [AI for Beginners](https://aka.ms/ai-beginners)
-- [ML for Beginners](https://aka.ms/ml-beginners)
-- [Web Dev for Beginners](https://aka.ms/webdev-beginners)
-- [Generative AI for Beginners](https://aka.ms/genai-beginners)
+### ਸਿੱਖਣਾ ਜਾਰੀ ਰੱਖੋ
 
-## ਮਦਦ ਪ੍ਰਾਪਤ ਕਰਨਾ
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - ਵਾਧੂ ਸਿੱਖਣ ਦੇ ਰਾਹ
+- [ਵਿਦਿਆਰਥੀ ਹੱਬ](https://docs.microsoft.com/learn/student-hub) - ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਸਰੋਤ
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - ਵਿਕਲਪਿਕ AI ਭਾਈਚਾਰਕ ਮੰਚ, ਇਸ ਕੋਰਸ ਦੇ ਰਵਾਇਤੀ Azure ML ਪਾਠ-ਰਾਹ ਤੋਂ ਵੱਖਰਾ
 
-- ਆਮ ਸਮੱਸਿਆਵਾਂ ਲਈ [TROUBLESHOOTING.md](TROUBLESHOOTING.md) ਦੀ ਜਾਂਚ ਕਰੋ
-- [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) ਦੀ ਖੋਜ ਕਰੋ
-- ਸਾਡੇ [Discord](https://aka.ms/ds4beginners/discord) ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ
-- ਸਮੱਸਿਆਵਾਂ ਦੀ ਰਿਪੋਰਟ ਕਰਨ ਜਾਂ ਯੋਗਦਾਨ ਦੇਣ ਲਈ [CONTRIBUTING.md](CONTRIBUTING.md) ਦੀ ਸਮੀਖਾ ਕਰੋ
+### ਸੰਬੰਧਿਤ ਪਾਠਕ੍ਰਮ
+
+- [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ AI](https://aka.ms/ai-beginners)
+- [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ ML](https://aka.ms/ml-beginners)
+- [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ ਵੈੱਬ ਡਿਵੈਲਪਮੈਂਟ](https://aka.ms/webdev-beginners)
+- [ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ ਜਨਰੇਟਿਵ AI](https://aka.ms/genai-beginners)
+
+## ਮਦਦ ਪ੍ਰਾਪਤ ਕਰੋ
+
+- ਵੇਖੋ [TROUBLESHOOTING.md](TROUBLESHOOTING.md) ਆਮ ਸਮੱਸਿਆਵਾਂ ਲਈ
+- ਖੋਜੋ [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+- ਸ਼ਾਮਲ ਹੋਵੋ [Discord ’ਤੇ](https://aka.ms/ds4beginners/discord)
+- ਵੇਖੋ [CONTRIBUTING.md](CONTRIBUTING.md) ਸਮੱਸਿਆਵਾਂ ਦੀ ਰਿਪੋਰਟ ਕਰਨ ਜਾਂ ਯੋਗਦਾਨ ਪਾਉਣ ਲਈ
 
 ---
 
-**ਅਸਵੀਕਰਤੀ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀ ਹੋਣ ਦਾ ਯਤਨ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁਚਤਤਾਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਇਸ ਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਮੌਜੂਦ ਅਸਲ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਅਧਿਕਾਰਤ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

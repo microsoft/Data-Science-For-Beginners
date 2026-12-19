@@ -1,16 +1,20 @@
-# Vonalak, Szórások és Oszlopok
+# Vonaldiagramok, szórásdiagramok és oszlopdiagramok
 
-## Útmutató
+## Utasítások
 
-Ebben a leckében vonaldiagramokkal, szórásdiagramokkal és oszlopdiagramokkal dolgoztál, hogy érdekes tényeket mutass be erről az adathalmazról. Ebben a feladatban mélyebben merülj el az adathalmazban, hogy felfedezz egy tényt egy adott madárfajtáról. Például készíts egy jegyzetfüzetet, amelyben vizualizálod az összes érdekes adatot, amit a hólibákról feltárhatsz. Használd a fent említett három diagramtípust, hogy egy történetet mesélj el a jegyzetfüzetedben.
+Ebben a leckében vonaldiagramokat, szórásdiagramokat és oszlopdiagramokat vizsgáltál. Most válassz ki egy fajcsoportot, például a ludakat, és hasonlítsd össze a róluk rögzített méréseket egy jegyzetfüzetben. Minden sor egy fajt jelöl, ezért egyetlen faj, például a hólúd adatai nem biztosítanak ismételt megfigyeléseket sem az eloszlás vizsgálatához, sem az időbeli trend bemutatásához.
+
+A három diagramtípussal mesélj el egy történetet: magyarázd el, mit mér mindegyik tengely, és tüntesd fel a mértékegységeket. Vonaldiagram esetén rendezd az adatokat egy numerikus mérés szerint, és magyarázd el, miért hasznos összekötni a pontokat; ne sugallja azt, hogy a fajok ábécérendje az idő múlását jelzi. Nevezz meg egy korlátot az adathalmazzal kapcsolatban, és adj rövid szöveges összefoglalót a megállapításaidról.
 
 ## Értékelési szempontok
 
-Kiemelkedő | Megfelelő | Fejlesztésre szorul
+Kiváló | Megfelelő | Fejlesztésre szorul
 --- | --- | -- |
-Egy jegyzetfüzet van bemutatva jó megjegyzésekkel, erős történetmeséléssel és vonzó grafikonokkal | A jegyzetfüzetből hiányzik ezek közül az elemek közül egy | A jegyzetfüzetből hiányzik ezek közül az elemek közül kettő
+A jegyzetfüzet jól megjegyzetelt, meggyőző történetet mesél el, és tetszetős diagramokat tartalmaz | A jegyzetfüzetből hiányzik ezen elemek egyike | A jegyzetfüzetből hiányzik ezen elemek közül kettő
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,27 +1,35 @@
 # Vastuste otsimine
 
-See on jätk eelmise tunni [ülesandele](../14-Introduction/assignment.md), kus vaatasime andmekogumit põgusalt. Nüüd uurime andmeid põhjalikumalt.
+See on eelmise tunni [ülesande](../14-Introduction/assignment.md)jätk, kus heitsime andmestikule lühikese pilgu. Nüüd uurime andmeid põhjalikumalt.
 
-Küsimus, millele klient soovib vastust: **Kas New Yorgi kollaste taksode reisijad annavad talvel või suvel juhtidele suuremaid jootrahasid?**
+Küsimus, millele klient vastust soovib, on taas järgmine: **Kas New Yorgi kollaste taksode reisijad annavad juhtidele talvel või suvel rohkem jootraha?**
 
-Teie meeskond on andmeteaduse elutsükli [analüüsi](README.md) etapis, kus teie ülesandeks on andmekogumi uuriv andmeanalüüs. Teile on antud märkmik ja andmekogum, mis sisaldab 200 taksotehingut jaanuarist ja juulist 2019.
+Teie meeskond on andmeteaduse elutsükli [analüüsi](README.md) etapis. Teie ülesanne on teha andmestikule esialgne andmeanalüüs. Teile on antud märkmik ja andmestik, mis sisaldab 200 taksosõitu 2019. aasta jaanuarist ja juulist.
 
 ## Juhised
 
-Selles kaustas on [märkmik](assignment.ipynb) ja andmed, mis pärinevad [Taksode ja Limusiinide Komisjoni](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets) andmetest. Lisateabe saamiseks andmete kohta vaadake [andmekogumi sõnastikku](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) ja [kasutusjuhendit](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf).
+Selles kataloogis on [märkmik](assignment.ipynb) ja andmed, mille on esitanud [Taksode ja limusiinide komisjon](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets). Andmete kohta lisateabe saamiseks tutvuge [andmestiku sõnastikuga](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) ja [kasutusjuhendiga](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) .
 
-Kasutage selle tunni tehnikaid, et teha märkmikus oma EDA (lisage vajadusel uusi lahtrid) ja vastake järgmistele küsimustele:
 
-- Millised muud andmetes olevad tegurid võivad mõjutada jootraha suurust?
-- Milliseid veerge ei ole tõenäoliselt vaja kliendi küsimustele vastamiseks?
-- Kas seni esitatud andmed viitavad hooajalisele jootraha käitumisele?
+Kasutage selles tunnis käsitletud tehnikaid, et teha märkmikus ise esialgne andmeanalüüs (soovi korral lisage lahtreid) ning vastake järgmistele küsimustele:
+
+- Millised muud andmetes leiduvad tegurid võivad jootraha suurust mõjutada?
+- Milliseid veerge pole tõenäoliselt kliendi küsimustele vastamiseks vaja?
+- Kas senise info põhjal näib, et andmed annavad tõendeid jootraha hooajalise varieerumise kohta?
+
 
 ## Hindamiskriteeriumid
 
-Suurepärane | Piisav | Vajab parandamist  
---- | --- | ---  
+| Kriteerium | Suurepärane | Piisav | Vajab parandamist |
+| --- | --- | --- | --- |
+| Taasesitatav andmete uurimine | Märkmikku saab käivitada sellest kataloogist; selles kontrollitakse 200 rida, kuupäevi, puuduvaid väärtusi ja mõõtühikuid ning dokumenteeritakse kõik andmete filtreerimised. | Kood töötab ja sisaldab põhilisi kokkuvõtteid. | Tulemusi ei saa taasesitada või filtreerimised on selgitamata. |
+| Võrdlused | Võrdleb jaanuari ja juulit kokkuvõtete ning pealkirjastatud graafiku abil; eristab jootraha summat jootraha protsendist ja käsitleb nullhinnaga sõite selgesõnaliselt. | Esitab pealkirjastatud võrdluse ühe sobiva kokkuvõtte abil. | Võrdleb omavahel ühildamatuid näitajaid või jätab mõõtühikud ebaselgeks. |
+| Kallutatus ja segavad tegurid | Käsitleb makseviisi (sularahas antud jootraha ei kajastu andmetes), sõiduhindu/sõitude pikkust ja väikest, mitteesinduslikku valimit. | Selgitab vähemalt üht asjakohast segavat tegurit või valimi piirangut. | Käsitleb korrelatsiooni tõendina selle kohta, et aastaaeg põhjustab jootraha andmist. |
+| Vastus | Vastab tõenditele ja ebakindlusele tuginedes kõigile kolmele küsimusele; vastus „tõendeid pole piisavalt” on sobiv. | Vastab küsimustele ja esitab mõningaid tõendeid. | Järeldab põhjendamatult, et jootraha on suurem kas talvel/või suvel. |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

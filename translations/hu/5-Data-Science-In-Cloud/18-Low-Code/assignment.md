@@ -1,16 +1,43 @@
-# Low code/No code Data Science projekt az Azure ML-en
+# Tervezz meg és értékelj egy low-code osztályozási kísérletet
 
 ## Útmutató
 
-Megnéztük, hogyan lehet az Azure ML platformot használni egy modell betanítására, telepítésére és fogyasztására Low code/No code módon. Most keress valamilyen adatot, amelyet felhasználhatsz egy másik modell betanítására, telepítésére és fogyasztására. Adatokat találhatsz például a [Kaggle](https://kaggle.com) és az [Azure Open Datasets](https://azure.microsoft.com/services/open-datasets/catalog?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) oldalakon.
+Használd a leckéhez tartozó adatkészletet, vagy javasolj egy licencelt, nem bizalmas táblázatos adatkészletet.
+Ismertesd a célváltozót, az előrejelzés időpontját, a forrást/a licencet, az oszloptípusokat és az adatszivárgás
+kockázatait. Készíts külön tanító- és végső tesztadatokat, és indokold meg az értékelési
+metrikát és az egyszerű alapmodellt.
+
+Konfigurálj (vagy hozzáférés hiányában dokumentálj) egy korlátozott Azure ML Studio AutoML-feladatot:
+verziózott adatokkal, nulla alsó/és egy felső korlátú tanítási csomóponttal, egy párhuzamos próbával és
+kifejezett idő-/és próbakeretekkel. Az éles végrehajtáshoz jóváhagyott munkaterület, szerepkörök,
+kvóta és költségkeret szükséges. Csak akkor rögzítsd a tényleges adat-,/modell-/környezet-/feladatazonosítókat és metrikákat,
+ha lefuttattad; ellenkező esetben jelöld ezeket a lépéseket **blokkoltként**.
+
+A felügyelt HTTPS-telepítés nem kötelező, és külön költségkeretet igényel. Ha elvégzed,
+ellenőrizd a hitelesített kérés/és válasz formáját, valamint a hibás bemenetek kezelését, értékeld
+a végső elkülönített adathalmazt újrahangolás nélkül, és ellenőrizd a hatókörre korlátozott takarítást. Magyarázd el, miért
+nem klinikai eszköz a modell. Ne állítsd, hogy egy adott algoritmus vagy címke
+garantált.
 
 ## Értékelési szempontok
 
-| Kiemelkedő | Megfelelő | Fejlesztésre szorul |
-|------------|-----------|---------------------|
-|Az adatok feltöltésekor gondoskodtál arról, hogy szükség esetén megváltoztasd a jellemzők típusát. Az adatokat is megtisztítottad, ha szükséges volt. Egy adathalmazon AutoML segítségével végeztél betanítást, és ellenőrizted a modell magyarázatait. A legjobb modellt telepítetted, és képes voltál azt fogyasztani. | Az adatok feltöltésekor gondoskodtál arról, hogy szükség esetén megváltoztasd a jellemzők típusát. Egy adathalmazon AutoML segítségével végeztél betanítást, a legjobb modellt telepítetted, és képes voltál azt fogyasztani. | Az AutoML által betanított legjobb modellt telepítetted, és képes voltál azt fogyasztani. |
+| Kritérium | Kiváló | Megfelelő | Fejlesztendő |
+| --- | --- | --- | --- |
+| Adatszerződés | Megadja a licencet,/a forrást, ellenőrzi a sémát és a verziókat, ismerteti az előrejelzés időpontját és a kizárt adatszivárgást. | Meghatározza a célváltozót, és ellenőrzi az oszlopok többségét. | Hiányzik az adat eredete, vagy jövőbeli/célváltozó-szivárgást tartalmaz. |
+| Kísérlet | Reprodukálható, korlátozott beállítások, indokolt validációs/és visszatartott adathalmaz, valamint alapmodell; rögzíti az éles futtatás bizonyítékait vagy az egyértelmű akadályokat. | Ismerteti az alapvető beállításokat, de néhány korlátot vagy bizonyítékot kihagy. | Ellenőrizetlen alapértelmezett beállításokat használ, vagy kitalált sikeres végrehajtásról számol be. |
+| Értelmezés | Ismerteti a metrikát, az osztályok kiegyensúlyozatlanságát, a bizonytalanságot és az ok-okozati összefüggést nem bizonyító magyarázatokat. | Eredményeket közöl egy korlátozással együtt. | A ranglista győztesét a valós biztonság bizonyítékának tekinti. |
+| Üzemeltetés | Az opcionális kiszolgálás engedélyezett; a hatókörre korlátozott takarítást és a fennmaradó költségeket dokumentálja, vagy őszintén megtervezi, de nem hajtja végre. | Tartalmazza a takarítást, de néhány erőforrást figyelmen kívül hagy. | Nem számol el a futó erőforrásokkal, vagy széles körű törlést javasol. |
+
+## Opcionális további tanulás
+
+Olvasd el a Microsoft [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+című anyagát, és hasonlítsd össze a tartalomgenerálást egy táblázatos osztályozási célváltozó előrejelzésével.
+Ez a különálló téma itt nem része az értékelésnek, és nem igényel további telepítést;
+a feladatban maradj a klasszikus Azure ML Studio témájánál.
 
 ---
 
-**Felelősségkizárás**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével készült. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt a professzionális, emberi fordítás igénybevétele. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

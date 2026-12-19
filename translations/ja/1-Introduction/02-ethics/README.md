@@ -1,261 +1,285 @@
 # データ倫理入門
 
-|![ スケッチノート by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/02-Ethics.728d166895302ab0.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ja/02-Ethics.728d166895302ab0.webp)|
 |:---:|
-| データサイエンス倫理 - _スケッチノート by [@nitya](https://twitter.com/nitya)_ |
+| データサイエンス倫理 - _スケッチノート作成： [@nitya](https://twitter.com/nitya)_ |
 
 ---
 
 私たちは皆、データ化された世界に生きるデータ市民です。
 
-市場の動向によると、2022年までに3分の1の大企業がオンラインの[マーケットプレイスおよび取引所](https://www.gartner.com/smarterwithgartner/gartner-top-10-trends-in-data-and-analytics-for-2020/)を通じて自社のデータを売買するようになります。<strong>アプリ開発者</strong>として、データ駆動の洞察やアルゴリズム駆動の自動化を日常のユーザー体験に統合することがより簡単かつ安価になります。しかしAIが普及するにつれて、そのようなアルゴリズムの大規模な[兵器化](https://www.youtube.com/watch?v=TQHs8SA1qpk)によって引き起こされる潜在的な害も理解する必要があります。
+データマーケットプレイスでは、組織間でデータセットを交換できます。 <strong>アプリ開発者</strong>, として、データに基づく知見やアルゴリズムによる自動化をユーザー体験に組み込めます。しかし、データが利用可能だからといって、使用許可や品質、適合性が保証されるわけではありません。また、アルゴリズムを大規模に使用した場合に生じうる潜在的な害も考慮する必要があります。
 
-傾向は、2025年までに私たちは[180ゼタバイト](https://www.statista.com/statistics/871513/worldwide-data-created/)を超えるデータを生成し消費すると示しています。<strong>データサイエンティスト</strong>にとって、この情報の爆発は個人および行動データへの前例のないアクセスを提供します。それにより詳細なユーザープロファイルを構築し、しばしば[自由な選択の錯覚](https://www.datasciencecentral.com/the-pareto-set-and-the-paradox-of-choice/)を助長する方法で意思決定に微妙に影響を与える力を持ちます。これはユーザーを望ましい結果に促すために使われることもありますが、同時にデータプライバシー、自律性、アルゴリズムの影響の倫理的境界について重要な疑問を提起します。
+一方、 <strong>データサイエンティスト</strong>, にとって、個人データや行動データの大規模な集積は、詳細なプロファイリングを可能にします。こうしたプロファイルは、人々がその仕組みを理解しないまま意思決定に影響を及ぼすことがあります。これは、プライバシー、自律性、十分な説明に基づく同意、そしてそもそもデータ収集が必要かどうかについての問いを提起します。ここで示す原則は、世界のデータ量に関する特定の予測に左右されません。
 
-データ倫理は現在、データサイエンスとエンジニアリングのための_必要なガードレール_であり、私たちのデータ駆動の行動による潜在的な害や意図しない結果を最小限に抑えるのに役立ちます。[GartnerのAIハイプサイクル](https://www.gartner.com/smarterwithgartner/2-megatrends-dominate-the-gartner-hype-cycle-for-artificial-intelligence-2020/)は、デジタル倫理、責任あるAI、AIガバナンスにおける関連トレンドを、大規模なメガトレンドであるAIの_民主化_と_産業化_のキードライバーとして特定しています。
+データ倫理は _必要不可欠なガードレール_ として、データサイエンスやエンジニアリングにおける潜在的な害や意図しない結果を最小限に抑えるのに役立ちます。以下の2020年のGartnerの図は、これらの課題への業界の関心を示す歴史的な事例であり、現在の予測ではありません。
 
-![2020年のGartner AIハイプサイクル](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
+![GartnerのAIハイプ・サイクル - 2020年](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
 
-本レッスンでは、データ倫理の魅力的な領域を探究します。基礎概念と課題からケーススタディ、そしてガバナンスなどの応用AI概念まで、データとAIに関わるチームや組織で倫理文化を築くための内容です。
-
-
+このレッスンでは、データ倫理の興味深い領域を探ります。基本概念や課題から、ケーススタディ、ガバナンスのような応用AIの概念までを取り上げ、データやAIを扱うチームや組織に倫理文化を根付かせる方法を学びます。
 
 
-## [事前講義クイズ](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
-
-## 基本定義
-
-まずは基本用語を理解しましょう。
-
-「倫理（ethics）」という言葉は、[ギリシャ語の「ethikos」](https://en.wikipedia.org/wiki/Ethics)（およびその語根「ethos」）に由来し、「性格や道徳的本質」を意味します。
-
-<strong>倫理</strong>とは、社会における私たちの行動を支配する共有価値と道徳原則を指します。倫理は法律に基づくものではなく、「正しい対間違い」とされる広く受け入れられた規範に基づいています。しかし倫理的配慮は、企業統治の施策や遵守を促進するための政府規制に影響を与えることがあります。
-
-<strong>データ倫理</strong>は、「_データ、アルゴリズム、およびそれに対応する慣行_に関連する道徳的問題を研究し評価する」[倫理の新しい分野](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1)です。ここでの<strong>「データ」</strong>は生成、記録、管理、処理、普及、共有、使用に関連する行為を指し、<strong>「アルゴリズム」</strong>はAI、エージェント、機械学習、ロボットに注目し、<strong>「慣行」</strong>は責任あるイノベーション、プログラミング、ハッキング、倫理規範のようなトピックを含みます。
-
-<strong>応用倫理</strong>は、[道徳的考慮の実践的適用](https://en.wikipedia.org/wiki/Applied_ethics)です。これは、_現実の行動、製品、プロセス_の文脈で倫理問題を積極的に調査し、定義された倫理価値に合致し続けるように是正措置を取るプロセスです。
-
-<strong>倫理文化</strong>は、[応用倫理を実行化すること](https://hbr.org/2019/05/how-to-design-an-ethical-organization)に関連し、組織全体で倫理的原則と実践が一貫してスケーラブルに採用されることを確実にします。成功した倫理文化は、組織全体で倫理的原則を定義し、遵守に対して意味のあるインセンティブを提供し、組織のあらゆるレベルで望ましい行動を促進して倫理規範を強化します。
 
 
-## 倫理の概念
+## 学習目標と前提条件
 
-このセクションでは、<strong>共有価値</strong>（原則）や<strong>倫理的課題</strong>（問題）といったデータ倫理の概念について説明し、これらの概念を実社会の文脈で理解できるように<strong>ケーススタディ</strong>を紹介します。
+レッスン01で学んだデータサイエンスのプロセスを基に、影響を受ける人々を特定し、倫理的懸念と法的判断を区別し、実践的な安全策を提案します。プログラミングやアカウントは不要です。歴史的な事例は原則を示すものであり、現在の法的助言ではありません。
+
+## [講義前のクイズ](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
+
+## 基本用語
+
+まず、基本的な用語を理解することから始めましょう。
+
+「ethics（倫理）」という言葉は [ギリシャ語の「ethikos」](https://en.wikipedia.org/wiki/Ethics) (と、その語源である「ethos」) に由来し、 _性格または道徳的性質_. 
+
+<strong>倫理</strong> とは、社会における私たちの行動を規定する、共有された価値観や道徳原則のことです。倫理は法律ではなく、
+「何が正しく、何が間違っているか」について広く受け入れられている規範に基づきます。ただし、倫理的な考慮事項は、コンプライアンスへの動機を高める企業統治の取り組みや政府規制に影響を与えることがあります。
+
+<strong>データ倫理</strong> は、 [新しい倫理学の分野](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) であり、「次のことに関連する道徳的な問題を _データ、アルゴリズム、およびそれらに関連する実践_". ここでは、 **"データ"** は、生成、記録、管理、処理、普及、共有、利用に関する行為を指し、 **"アルゴリズム"** は、AI、エージェント、機械学習、ロボットを指し、 **"実践"** は、責任あるイノベーション、プログラミング、ハッキング、倫理規範などのテーマを指します。
+
+<strong>応用倫理</strong> とは、道徳的な考慮事項を [実践に応用すること](https://en.wikipedia.org/wiki/Applied_ethics)です。これは、倫理的課題を調査するプロセスであり、 _現実世界の行動、製品、プロセス_, における課題を調べたうえで、それらを倫理的価値観に沿わせるための是正措置を講じます。
+
+<strong>倫理文化</strong> とは、 [_運用に落とし込むこと_ 応用倫理を](https://hbr.org/2019/05/how-to-design-an-ethical-organization) 通じて、倫理原則と実践が組織全体で一貫性を保ちながら広く定着するようにすることです。倫理文化が根付いた組織は、組織全体の倫理原則を定め、コンプライアンスに有意義な動機を与え、組織のあらゆる階層で望ましい行動を奨励し、後押しすることで倫理規範を強化します。
+
+
+## 倫理に関する概念
+
+このセクションでは、次のような概念について説明します。 <strong>共有された価値観</strong> (原則) や <strong>倫理的課題</strong> (などの問題) をデータ倫理の観点から取り上げ、さらに、これらの概念を現実世界の文脈で理解するのに役立つ <strong>ケーススタディ</strong> を見ていきます。
 
 ### 1. 倫理原則
 
-あらゆるデータ倫理戦略は、受け入れ可能な行動を説明しデータとAIのプロジェクトにおける遵守行動を導く「共有価値」である_倫理原則_を定義することから始まります。これらは個人やチームレベルで定義できますが、多くの大企業はこれを企業レベルで定義し、すべてのチームに一貫して適用される_倫理的AI_のミッションステートメントやフレームワークで概説しています。
+データ倫理戦略は、まず _倫理原則_ を定めることから始まります。倫理原則とは、データやAIのプロジェクトにおいて、許容される行動を示し、コンプライアンスに沿った行動を導く「共有された価値観」です。個人またはチームのレベルで定めることができます。ただし、大半の大規模組織では、これらを _倫理的AI_ のミッションステートメントやフレームワークにまとめ、全社レベルで定義し、すべてのチームに一貫して適用しています。
 
-**例:** Microsoftの[責任あるAI](https://www.microsoft.com/en-us/ai/responsible-ai)のミッションステートメントは、_「私たちは人を第一に置く倫理原則に基づいたAIの進歩にコミットしている」_と述べ、以下の6つの倫理原則を示しています。
+**例:** Microsoftの [責任あるAI](https://www.microsoft.com/en-us/ai/responsible-ai) のミッションステートメントには、次のように記されています。 _"人々を第一に考える倫理原則に基づいて、AIの発展を推進することに取り組みます"_ - 以下のフレームワークで示されている6つの倫理原則を特定しています。
 
 ![Microsoftの責任あるAI](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
 
-これらの原則を簡単に見ていきましょう。_透明性_と_説明責任_は他の原則の基盤となる価値なので、まずここから始めます。
+これらの原則を簡単に見てみましょう。 _透明性_ と _説明責任_ は、他の原則の土台となる基本的な価値観です。まずはここから始めましょう。
 
-* [<strong>説明責任</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6)は、実践者に対しデータおよびAIの運用とこれらの倫理原則を遵守する責任を負わせます。
-* [<strong>透明性</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6)は、データやAIの行動がユーザーにとって_理解可能_（解釈可能）であり、判断の背景にある理由が説明されることを保証します。
-* [<strong>公平性</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6)は、AIが_すべての人_を公平に扱うことに焦点を当て、データやシステムにおける体系的または暗黙の社会技術的偏見を解消します。
-* [<strong>信頼性と安全性</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6)は、AIが定義された価値に_一貫して_従い、潜在的な害や意図しない結果を最小限に抑えることを保証します。
-* [<strong>プライバシーとセキュリティ</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6)は、データの由来を把握し、ユーザーに対して_データプライバシーと関連する保護_を提供することに関わります。
-* [<strong>包摂性</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6)は、AIソリューションを意図的に設計し、多様な人間のニーズと能力を満たすよう適応させることを意味します。
+* [<strong>説明責任</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) によって、実務者は _責任を負い_ データやAIの運用、およびこれらの倫理原則の遵守について責任を担います。
+* [<strong>透明性</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) によって、データやAIに関する行為が _理解可能で_ (解釈可能) になり、意思決定の内容と理由がユーザーに説明されます。
+* [<strong>公平性</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) は、AIが _すべての人々_ を公平に扱うことを重視し、データやシステムに存在する構造的または暗黙の社会技術的な偏りに対処します。
+* [<strong>信頼性と安全性</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) は、AIが定められた価値観に沿って _一貫して_ 動作し、潜在的な害や意図しない結果を最小限に抑えることを保証します。
+* [<strong>プライバシーとセキュリティ</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) は、データの来歴を理解し、ユーザーに _データプライバシーと関連する保護措置_ を提供することです。
+* [<strong>包摂性</strong>](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) とは、意図を持ってAIソリューションを設計し、 _幅広い人間のニーズ_ や能力に応じて調整することです。
 
-> 🚨 あなたのデータ倫理ミッションステートメントはどのようなものになりますか？他の組織の倫理的AIフレームワークを調べてみましょう。例えば、[IBM](https://www.ibm.com/cloud/learn/ai-ethics)、[Google](https://ai.google/principles)、[Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/)の例があります。これらはどのような共有価値を共通して持っていますか？それらの原則は、彼らが運営するAIプロダクトや業界にどのように関連していますか？
+> 🚨 あなたならどのようなデータ倫理のミッションステートメントを掲げるか考えてみましょう。他の組織の倫理的AIフレームワークも調べてみてください。以下に例を挙げます。 [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles)、および [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/)です。共通する価値観は何でしょうか。これらの原則は、それぞれのAI製品や事業分野とどのように関係しているでしょうか。
 
 ### 2. 倫理的課題
 
-倫理原則を定義したら、次は自分たちのデータとAIの行動がこれらの共有価値と一致しているかを評価します。行動を「データ収集」と「アルゴリズム設計」の2つのカテゴリで考えてみましょう。
+倫理原則を定めたら、次のステップでは、データやAIに関する行為が共有された価値観に沿っているかを評価します。自分たちの行為を、次の2つのカテゴリーに分けて考えてみましょう。 _データ収集_ と _アルゴリズム設計_. 
 
-データ収集では、行動はおそらく識別可能な生存個人に関する<strong>個人データ</strong>や個人識別情報(PII)を含みます。これには個人を_総合的に_特定する[多様な非個人データ項目](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en)も含まれます。倫理的課題は、_データプライバシー_、_データ所有権_、および利用者の_インフォームドコンセント_や_知的財産権_などの関連トピックに関わります。
+データ収集では、行為の対象となるのは多くの場合、 <strong>個人データ</strong> または個人を特定できる情報 (（PII）) など、生存する特定可能な個人に関するものです。これには、 [個人を特定できない多様なデータ項目](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) も含まれ、 _それらを組み合わせると_ 個人を特定できる場合があります。倫理的課題は、 _データプライバシー_, _データの所有権_, や、関連するテーマである _十分な説明に基づく同意_ や _知的財産権_ などに関わることがあります。
 
-アルゴリズム設計では、<strong>データセット収集と管理</strong>、それを用いて現実世界の文脈で結果を予測し意思決定を自動化する<strong>データモデル</strong>の訓練と展開を行います。倫理的課題は意図しない不公平や誤解を招きうる_データセットの偏り_、_データ品質_問題、_不公平性_、_誤表現_といったものに由来します。これらには体系的な問題も含まれます。
+アルゴリズム設計では、 <strong>データセット</strong>, を収集・管理し、それらを使って <strong>データモデル</strong> を訓練・展開し、現実世界の文脈で結果を予測したり意思決定を自動化したりします。倫理的課題は、次のような問題から生じることがあります。 _データセットの偏り_, _データ品質_ の問題、 _不公平さ_ 、および _誤った表現_ など、アルゴリズムに関する問題があり、その中には構造的な性質を持つものもあります。
 
-どちらの場合も、倫理的課題は行動が共有価値と衝突する可能性のある領域を示しています。これらの懸念を検出、軽減、最小化、または排除するには、行動に関する道徳的な「イエス／ノー」の質問をし、必要に応じて是正措置を取る必要があります。以下にいくつかの倫理的課題とそれに関わる道徳的質問を見ていきましょう。
+どちらの場合も、倫理的課題は、私たちの行為が共有された価値観と衝突する可能性のある領域を明らかにします。こうした懸念を検出、緩和、最小化、または排除するには、自分たちの行為に関する道徳的な「はい/／いいえ」の問いを立て、必要に応じて是正措置を講じる必要があります。倫理的課題と、そこから生じる道徳的な問いをいくつか見てみましょう。
 
 
-#### 2.1 データ所有権
+#### 2.1 データの所有権
 
-データ収集はしばしばデータ主体を特定可能な個人データを伴います。[データ所有権](https://permission.io/blog/data-ownership)は、データの作成、処理、および普及に関する_管理_と[_ユーザー権利_](https://permission.io/blog/data-ownership)に関わります。
+データ収集には、データ主体を特定できる個人データが含まれることがよくあります。 [データの所有権](https://permission.io/blog/data-ownership) とは、データの作成、処理、普及に関する _管理権_ と [_ユーザーの権利_](https://permission.io/blog/data-ownership) についてのものです。 
 
-問うべき道徳的な質問は：
- * データの所有者は誰か？（ユーザーか組織か）
- * データ主体はどのような権利を持つか？（例：アクセス、消去、可搬性）
- * 組織はどのような権利を持つか？（例：悪意あるユーザーレビューの修正）
+問うべき道徳的な問いは次のとおりです。 
 
-#### 2.2 インフォームド・コンセント
+ * データを所有しているのは誰か。 (ユーザーか、組織か)
+ * データ主体にはどのような権利があるか。 (例：アクセス、消去、ポータビリティ)
+ * 組織にはどのような権利があるか。 (例：悪意のあるユーザーレビューの訂正)
 
-[インフォームド・コンセント](https://legaldictionary.net/informed-consent/)は、ユーザーが目的、潜在的なリスク、代替案を含む関連情報を十分に理解した上で（データ収集などの）行為に同意する行為を定義します。
+#### 2.2 十分な説明に基づく同意
 
-検討すべき質問は：
- * ユーザー（データ主体）はデータの取得と利用の許可を与えたか？
- * ユーザーはなぜそのデータが取得されたのか理解しているか？
- * ユーザーは参加による潜在的リスクを理解しているか？
+[十分な説明に基づく同意](https://legaldictionary.net/informed-consent/) とは、ユーザーがある行為に同意すること (（データ収集など）) にあたり、関連する事実を _十分に理解している_ 状態を指します。これには、目的、潜在的リスク、代替案などが含まれます。 
 
-#### 2.3 知的財産権
+ここで検討すべき問いは次のとおりです。
 
-[知的財産権](https://en.wikipedia.org/wiki/Intellectual_property)は、人間の創造的取り組みによる無形の創作物を指し、それが個人や企業に経済的価値をもたらす場合があります。
+ * ユーザー、つまり (データ主体は) データの取得と利用を許可したか。
+ * ユーザーは、データが取得された目的を理解していたか。
+ * ユーザーは、参加によって生じる潜在的なリスクを理解していたか。
 
-検討すべき質問は：
- * 収集されたデータはユーザーまたは企業に経済的価値があったか？
- * <strong>ユーザー</strong>は知的財産権を持つか？
- * <strong>組織</strong>は知的財産権を持つか？
- * これらの権利が存在する場合、それをどのように保護しているか？
+#### 2.3 知的財産
+
+[知的財産](https://en.wikipedia.org/wiki/Intellectual_property) とは、人間の創意によって生み出された無形の創作物で、 _経済的価値を持つ_ 場合があり、個人や企業に帰属することがあります。 
+
+ここで検討すべき問いは次のとおりです。
+
+ * 収集したデータは、ユーザーや企業にとって経済的価値を持つか。
+ * ユーザーは <strong>このデータに関する</strong> 知的財産権を持つか。
+ * 組織は <strong>このデータに関する</strong> 知的財産権を持つか。
+ * こうした権利が存在する場合、どのように保護しているか。
 
 #### 2.4 データプライバシー
 
-[データプライバシー](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/)または情報プライバシーは、個人識別情報に関してユーザーのプライバシーの保護とユーザーの身元の保護を指します。
+[データプライバシー](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) または情報プライバシーとは、個人を特定できる情報に関して、ユーザーのプライバシーを維持し、ユーザーの身元を保護することを指します。 
 
-検討すべき質問は：
- * ユーザーの（個人）データはハッキングや漏洩から保護されているか？
- * ユーザーデータは許可されたユーザーと利用状況のみにアクセス可能か？
- * データ共有や配布時にユーザーの匿名性は保たれているか？
- * 匿名化されたデータセットからユーザーの特定は可能か？
+ここで検討すべき問いは次のとおりです。
+
+ * ユーザーの (個人) データは、ハッキングや漏えいから保護されているか。
+ * ユーザーのデータにアクセスできるのは、許可されたユーザーと状況に限られているか。
+ * データが共有または普及される際に、ユーザーの匿名性は保たれているか。
+ * このデータセットを他の情報と照合することで、誰かが再特定される可能性はあるか。
+
 
 #### 2.5 忘れられる権利
 
-[忘れられる権利](https://en.wikipedia.org/wiki/Right_to_be_forgotten)または[消去権](https://www.gdpreu.org/right-to-be-forgotten/)は、特定の状況下でインターネット検索や他の場所からの個人データの削除・除去をユーザーが要求できる個人データ保護の追加権利を与えます。過去の行動を理由に不利益を受けずにオンラインで再出発することが可能になります。
+「 [忘れられる権利](https://en.wikipedia.org/wiki/Right_to_be_forgotten) 」または [「消去権」](https://www.gdpreu.org/right-to-be-forgotten/) は、ユーザーに対する個人データ保護を強化します。具体的には、特定の状況下で、ユーザーがインターネット検索やその他の場所から個人データを削除または除去するよう求める権利を認めます。 _特定の状況下で_ 削除を求めることにより、過去の行為によって不利益を受けることなく、オンラインで新たなスタートを切れるようにします。
 
-検討すべき質問は：
- * システムはデータ主体が消去を要求できるか？
- * ユーザーの同意撤回が自動的な消去を起動すべきか？
- * 同意なし、または違法な手段でデータが収集されたことはないか？
- * データプライバシーに関する政府規制を遵守しているか？
+ここで検討すべき問いは次のとおりです。
+
+ * システムはデータ主体による消去の請求を認めているか。
+ * ユーザーが同意を撤回した場合、自動消去が行われるべきか。
+ * データは同意なしに、または違法な手段で収集されたか。
+ * データプライバシーに関する政府規制を遵守しているか。
+
 
 #### 2.6 データセットの偏り
 
-データセットまたは[収集の偏り](http://researcharticles.com/index.php/bias-in-data-collection-in-research/)は、アルゴリズム開発のために_代表性のない_部分集合を選択することで、多様なグループに対する結果の不公平を生み出す可能性があります。偏りの種類には選択バイアス、ボランティアバイアス、計測機器の偏りなどがあります。
+データセットの偏り、または [収集バイアス](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) とは、アルゴリズム開発に使う _代表性のない_ データの一部を選択することで、多様な集団の結果に不公平が生じる可能性があることを指します。偏りには、選択バイアスやサンプリングバイアス、自発的参加バイアス、測定器バイアスなどがあります。 
 
-検討すべき質問は：
- * 代表的なデータ主体セットを募集したか？
- * 収集・管理したデータセットを様々な偏りについてテストしたか？
- * 発見された偏りを軽減または除去できるか？
+ここで検討すべき問いは次のとおりです。
+
+ * 代表性のあるデータ主体を集めたか。
+ * 収集または管理したデータセットに、さまざまな偏りがないか検証したか。
+ * 発見された偏りを緩和または除去できるか。
 
 #### 2.7 データ品質
 
-[データ品質](https://lakefs.io/data-quality-testing/)は、アルゴリズム開発に使用する管理済みデータセットの妥当性を検証し、目的に対して特徴や記録が必要な精度と一貫性を満たしているかどうかを評価します。
+[データ品質](https://lakefs.io/data-quality-testing/) とは、アルゴリズムの開発に使う管理済みデータセットの妥当性を調べることです。特徴量やレコードが、AIの目的に必要な精度と一貫性の要件を満たしているかを確認します。
 
-検討すべき質問は：
- * ユースケースに有効な_特徴_を収集したか？
- * 多様なデータソース間で_一貫した_データ収集が行われたか？
- * 多様な条件やシナリオに対してデータセットは_完全_か？
- * 現実を正確に反映する情報が_正確に_収集されているか？
+ここで検討すべき問いは次のとおりです。
+
+ * ユースケースに適した _特徴量_ を取得したか。
+ * 多様なデータソース間で、データは _一貫した方法で_ 取得されたか。
+ * データセットは多様な条件やシナリオを _網羅して_ いるか。
+ * 現実を _正確に_ 反映した情報を取得しているか。
+
 #### 2.8 アルゴリズムの公平性
 
-[Algorithm Fairness](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f)は、アルゴリズム設計が特定のデータ主体のサブグループに体系的に差別をもたらし、_割り当て_（そのグループからリソースが拒否または withheld される）や_サービスの品質_（AIがあるサブグループに対して他のグループほど正確でない）に[潜在的な害](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml)を生じさせていないかを確認します。
+[アルゴリズムの公平性](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) では、アルゴリズムの設計が特定のデータ主体のサブグループを構造的に差別し、 [潜在的な害](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) をもたらすかどうかを確認します。たとえば、 _資源配分_ (において、特定のグループに資源が与えられない、または差し控えられる場合や、) または _サービスの質_ (において、AIの精度が他のサブグループより一部のサブグループで低い場合があります。). 
 
-ここで検討すべき質問は次の通りです：
- * 多様なサブグループや条件でモデルの精度を評価しましたか？
- * ステレオタイプ化などの潜在的な害がシステムにないか精査しましたか？
- * 特定された害を軽減するためにデータ修正やモデル再学習が可能ですか？
+ここで検討すべき問いは次のとおりです。
 
-[AI Fairnessチェックリスト](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA)などのリソースを活用して詳細を学びましょう。
+ * 多様なサブグループや条件におけるモデルの精度を評価したか。
+ * 潜在的な害がないかシステムを精査したか (例：ステレオタイプ化)?
+ * 特定された害を緩和するために、データを見直す、またはモデルを再訓練できるか。
+
+詳しく知るには、 [AI公平性チェックリスト](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) などの資料を参照してください。
 
 #### 2.9 誤った表現
 
-[Data Misrepresentation](https://www.sciencedirect.com/topics/computer-science/misrepresentation)は、意図した物語を支援するために正直に報告されたデータからの洞察を欺瞞的に伝えていないかを問うものです。
+[データの誤った表現](https://www.sciencedirect.com/topics/computer-science/misrepresentation) とは、望ましい筋書きを裏付けるために、正直に報告されたデータから得た知見を、誤解を招く形で伝えていないかを問うことです。 
 
-ここで検討すべき質問は次の通りです：
- * 不完全または誤ったデータを報告していますか？
- * 誤解を与える結論を導くようなデータの可視化をしていますか？
- * 結果を操作するために選択的な統計手法を使っていますか？
- * 別の結論を示す可能性のある代替説明はありますか？
+ここで検討すべき問いは次のとおりです。
+
+ * 不完全または不正確なデータを報告していないか。
+ * 誤解を招く結論につながるような形でデータを可視化していないか。
+ * 結果を操作するために、統計手法を選択的に使っていないか。
+ * 異なる結論につながる別の説明が存在しないか。
 
 #### 2.10 自由な選択
-[Illusion of Free Choice](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice)は、システムの「選択アーキテクチャ」が、意思決定アルゴリズムを用いて利用者に選択肢とコントロールを持たせているように見せかけつつ、好ましい結果に誘導する現象です。これらの[ダークパターン](https://www.darkpatterns.org/)は、利用者に社会的および経済的な害をもたらす可能性があります。ユーザーの意思決定は行動プロファイルに影響を与えるため、これらの行動は将来の選択に影響し、害を拡大または延長する可能性があります。
 
-ここで検討すべき質問は次の通りです：
- * ユーザーはその選択の意味を理解していましたか？
- * ユーザーは（代替の）選択肢とそれぞれの利点と欠点を認識していましたか？
- * ユーザーは自動化または誘導された選択を後で取り消せますか？
+「 [自由な選択の幻想](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) 」は、システムの「選択アーキテクチャ」が、選択肢や制御権を与えているように見せながら、意思決定アルゴリズムによって人々を望ましい結果へ誘導する場合に生じます。こうした [ダークパターン](https://www.darkpatterns.org/) は、ユーザーに社会的・経済的な害をもたらすことがあります。ユーザーの意思決定は行動プロファイルに影響するため、こうした行為は将来の選択を誘導し、害の影響を増幅させたり、拡大させたりする可能性があります。
+
+ここで検討すべき問いは次のとおりです。
+
+ * ユーザーは、その選択をすることの影響を理解していたか。
+ * ユーザーは (代替の) 選択肢と、それぞれの長所・短所を把握していたか。
+ * ユーザーは後から、自動化または誘導された選択を取り消せるか。
 
 ### 3. ケーススタディ
 
-これらの倫理的課題を実際の文脈で理解するためには、倫理違反を見過ごしたときに個人や社会に及ぶ潜在的な害と結果を浮き彫りにするケーススタディを見るのが役立ちます。
+こうした倫理上の課題が現実の状況でどのような意味を持つのかを理解するには、倫理違反が見過ごされた場合に個人や社会にもたらされる潜在的な害や結果を示す事例研究を見ると役立ちます。 
 
-いくつかの例を示します：
+いくつか例を見てみましょう。
 
-| 倫理課題 | ケーススタディ | 
+| 倫理上の課題 | 事例研究  | 
 |--- |--- |
-| <strong>インフォームドコンセント</strong> | 1972年 - [Tuskegee Syphilis Study](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - 研究に参加したアフリカ系アメリカ人男性は無料の医療を約束されたが、診断結果や治療の有無が被験者に知らせられず欺かれた。多くの被験者が死亡し、パートナーや子供にも影響が及んだ。この調査は40年間続いた。 | 
-| <strong>データプライバシー</strong> | 2007年 - [Netflixデータ賞](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/)は、研究者に50,000人の匿名化された映画評価1,000万件を提供し推薦アルゴリズムの改善を助けた。しかし、研究者は匿名化データとIMDbコメントなどの_外部データセット_を照合し、一部のNetflix加入者の匿名性を事実上喪失させた。|
-| <strong>収集バイアス</strong> | 2013年 - ボストン市が[Street Bump](https://www.boston.gov/transportation/street-bump)という市民が道路の穴を報告できるアプリを開発し、より良い道路データを入手した。しかし[低所得層の人々は車や電話のアクセスが限定的](https://hbr.org/2013/04/the-hidden-biases-in-big-data)で、そのグループの道路問題はこのアプリで見えなくなった。開発者は学者と協力し、公平なアクセスとデジタル格差の問題に取り組んだ。 |
-| <strong>アルゴリズムの公平性</strong> | 2018年 - MITの[Gender Shades Study](http://gendershades.org/overview.html)は性別分類AI製品の精度を評価し、女性や有色人種で精度差を明らかにした。[2019年のApple Card](https://www.wired.com/story/the-apple-card-didnt-see-genderand-thats-the-problem/)は女性に男性よりも少ない信用枠を与えていると見られた。両例はアルゴリズムバイアスが社会経済的害を招く問題を示している。|
-| <strong>データの誤表現</strong> | 2020年 - ジョージア州公衆衛生局がリリースしたCOVID-19チャートは、x軸の非時系列順序により確認された症例の傾向について市民を誤解させるものであった。[グラフによる誤表現の例](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening)として挙げられる。 |
-| <strong>自由な選択の錯覚</strong> | 2020年 - 学習アプリ[ABCmouseがFTCの訴えで1,000万ドル和解](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/)した。親たちは解約できないサブスクリプション料金を支払わされた。これは選択アーキテクチャにおけるダークパターンであり、ユーザーが潜在的に害になる選択に誘導された例である。 |
-| <strong>データプライバシーとユーザー権利</strong> | 2021年 - Facebookの[データ漏えい](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users)により5億3,000万人のデータが漏れ、FTCに50億ドルの和解金を支払った。しかし漏えいをユーザーに通知せず、データ透明性とアクセスに関するユーザー権利を侵害した。 |
+| <strong>インフォームド・コンセント</strong> | 1972 - [タスキギー梅毒研究](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) この研究に参加したアフリカ系アメリカ人男性には無料の医療が提供されると約束されていましたが、 _欺かれ、_ 研究者は被験者に診断結果や治療を受けられることを知らせませんでした。多くの被験者が死亡し、パートナーや子どもにも影響が及びました。この研究は40年間続きました。 | 
+| <strong>データプライバシー</strong> |  2007年、 [Netflixデータ賞](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) では、研究者に _5万人の顧客による1,000万件の匿名化された映画評価データ_ が提供され、推薦アルゴリズムの改善に役立てられました。しかし研究者は、匿名化されたデータを、 _外部データセット_ (（IMDbのコメントなど）) にある個人を特定できるデータと照合できました。その結果、一部のNetflix加入者の「匿名性」が事実上失われました。|
+| <strong>データ収集の偏り</strong>  | 2013年、ボストン市は [Street Bumpを開発しました](https://www.boston.gov/transportation/street-bump)。市民が道路の穴を報告できるアプリで、市はより良い道路データを得て、問題の発見と修復に活用できました。しかし、 [低所得層の人々は車やスマートフォンを利用しにくく、](https://hbr.org/2013/04/the-hidden-biases-in-big-data)そのため、このアプリでは彼らの道路に関する問題が見えない状態になりました。開発者は研究者と協力して、 _公平な利用機会とデジタル格差_ に関する課題に取り組みました。 |
+| <strong>アルゴリズムの公平性</strong> | 2018年、 [Gender Shades研究](http://gendershades.org/overview.html) では、商用分類器における肌の色と二値の性別グループ間のエラー率の差が測定されました。これとは別に、2019年にはApple Cardに関する苦情が公平性への懸念を引き起こしました。 [ニューヨーク州規制当局による2021年の調査](https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231) では **、** 違法な差別の証拠は見つかりませんでしたが、透明性と顧客サービスの不備が指摘されました。申し立て、測定された格差、法的な判断を区別しましょう。 |
+| <strong>データの誤表示</strong> | 2020年、 [ジョージア州公衆衛生局は新型コロナウイルスのグラフを公開しました](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) 。そのグラフは、横軸が時系列順に並んでおらず、感染確認数の推移について市民を誤解させるように見えました。これは、可視化の操作による誤表示の例です。 |
+| <strong>自由選択の幻想</strong> | 2020年、学習アプリの [ABCmouseは、FTCによる申し立ての和解金として $1,000万ドルを支払いました](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) 。保護者が解約できないサブスクリプション料金を支払わされていたためです。これは、選択肢の設計において、ユーザーを害をもたらしかねない選択へ誘導するダークパターンの例です。 |
+| <strong>データプライバシーとユーザーの権利</strong> | 2021年、 [5億3,000万人以上のユーザーのFacebookデータが流出したとの報道](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) を受け、通知と透明性をめぐる疑問が提起されました。これは、別件である [2019 $FTCによる50億ドルのプライバシー関連和解](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook)の原因ではありません。記録された出来事、法的判断、倫理的評価を区別しましょう。 |
 
-さらなるケーススタディを探索したいですか？以下のリソースをチェックしてください：
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - 多様な産業での倫理ジレンマ。
-* [Data Science Ethicsコース](https://www.coursera.org/learn/data-science-ethics#syllabus) - 代表的なケーススタディを探求。
-* [問題が起きた事例](https://deon.drivendata.org/examples/) - deonチェックリストと例。
+事例研究をもっと見てみませんか？こちらの資料をご覧ください。
 
-> 🚨 ご自身が見たケーススタディについて考えてみてください。あなたの人生で似た倫理的課題を経験したり影響を受けたことがありますか？このセクションで議論した倫理課題のいずれかを示す別のケーススタディを少なくとも一つ思い浮かべられますか？
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) — 多様な業界における倫理的ジレンマ。 
+* [データサイエンス倫理コース](https://www.coursera.org/learn/data-science-ethics#syllabus) — 画期的な事例研究を詳しく解説。
+* [問題が起きた事例](https://deon.drivendata.org/examples/) — 事例付きのdeonチェックリスト
+
+> 🚨 これまでに見た事例研究について考えてみましょう。同じような倫理上の課題を、自分の生活で経験したり、その影響を受けたりしたことはありますか？このセクションで取り上げた倫理上の課題のいずれかを示す事例研究を、ほかに少なくとも1つ思いつきますか？
 
 ## 応用倫理
 
-私たちは倫理の概念、課題、現実のケーススタディについて話してきました。しかし、プロジェクトに倫理原則や実践をどのように適用し始めますか？また、より良いガバナンスのためにこれらの実践をどう運用化しますか？実際の解決策を探りましょう：
+倫理の概念や課題、現実の状況における事例研究について見てきました。では、プロジェクトで倫理原則や実践を _適用_ するには、何から始めればよいでしょうか？また、より良いガバナンスのために、こうした実践をどのように _運用に落とし込めば_ よいでしょうか？現実的な解決策を見ていきましょう。 
 
-### 1. プロフェッショナルコード
+### 1. 専門職の倫理規範
 
-プロフェッショナルコードは、組織がメンバーに倫理原則と使命を支持させる「動機付け」の一つの方法を提供します。コードは専門的行動のための_道徳的ガイドライン_であり、従業員やメンバーが組織の原則に沿った意思決定をするのを助けます。これはメンバーの自主的遵守に依存しますが、多くの組織はメンバーの遵守を促すための追加の報酬や罰則を設けています。
+専門職の倫理規範は、組織がメンバーに倫理原則やミッションステートメントを支持するよう「動機付ける」ための選択肢の1つです。規範は、専門職としての行動に関する _道徳的な指針_ であり、従業員やメンバーが所属組織の原則に沿った決定を下すのに役立ちます。ただし、その実効性はメンバーが自発的に遵守するかどうかに左右されます。そのため、多くの組織は遵守を促す追加の報奨や罰則を設けています。
 
-例：
+例としては次のようなものがあります。
 
  * [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) 倫理規範
- * [Data Science Association](http://datascienceassn.org/code-of-conduct.html) 行動規範（2013年制定）
- * [ACM Code of Ethics and Professional Conduct](https://www.acm.org/code-of-ethics)（1993年以降）
+ * [Data Science Association](http://datascienceassn.org/code-of-conduct.html) 行動規範 (2013年制定)
+ * [ACM倫理規範および専門職としての行動規範](https://www.acm.org/code-of-ethics) (1993年から)
 
-> 🚨 あなたはプロのエンジニアリングまたはデータサイエンス組織に所属していますか？彼らのサイトを調べて、プロフェッショナルな倫理規範が定義されているか確認してください。それは彼らの倫理原則について何を言っていますか？メンバーが規範を守るようにどう「動機付け」ていますか？
+> 🚨 専門的なエンジニアリングまたはデータサイエンスの組織に所属していますか？その組織のウェブサイトで、専門職の倫理規範を定めているか確認してみましょう。それは組織の倫理原則について何を示していますか？規範に従うよう、メンバーにどのような「動機付け」をしていますか？
 
 ### 2. 倫理チェックリスト
 
-プロフェッショナルコードは実践者に求められる_倫理的行動_を定義しますが、特に大規模プロジェクトでの執行には[既知の限界](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md)があります。代わりに、多くのデータサイエンス専門家は、原則と実践をより決定的かつ実行可能な方法で<strong>結びつける</strong>[チェックリスト](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md)を推奨しています。
+専門職の倫理規範は実務者に求められる _倫理的な行動_ を定めていますが、 [大規模プロジェクトでは、執行に既知の限界](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) があります。そのため、多くのデータサイエンスの専門家は、 [チェックリストの活用を提唱しています](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md)。チェックリストは、 <strong>原則を実践につなげる</strong> ことで、より確実かつ実行可能な方法を提供できます。 
 
-チェックリストは質問を「はい/いいえ」のタスクに変換し、標準的な製品リリースのワークフローで追跡可能にします。
+チェックリストは質問を「はい」/・「いいえ」で答えられるタスクに変換し、運用可能にすることで、標準的な製品リリースのワークフローの一部として進捗を追跡できるようにします。 
 
-例：
- * [Deon](https://deon.drivendata.org/) - [業界推奨](https://deon.drivendata.org/#checklist-citations)に基づく一般用途のデータ倫理チェックリストで、コマンドラインツールによる統合が容易。
- * [Privacy Audit Checklist](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - 法的・社会的リスクの観点から情報取扱慣行の一般的ガイダンス。
- * [AI Fairness Checklist](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - AI実務者が作成した、公平性チェックの導入と統合をサポート。
- * [22 questions for ethics in data and AI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) - 設計、実装、組織の文脈で倫理問題の初期探究に適したより開かれたフレームワーク。
+例としては次のようなものがあります。
 
-### 3. 倫理規制
+ * [Deon](https://deon.drivendata.org/) — 業界の [推奨事項](https://deon.drivendata.org/#checklist-citations) をもとに作成された汎用的なデータ倫理チェックリストで、簡単に統合できるコマンドラインツールも備えています。
+ * [プライバシー監査チェックリスト](https://cyber.harvard.edu/ecommerce/privacyaudit.html) — 法的・社会的なリスクの観点から、情報の取り扱いに関する一般的な指針を示します。
+ * [AI公平性チェックリスト](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) — AI開発サイクルに公平性チェックを導入し、組み込むことを支援するため、AI実務者が作成しました。
+ * [データとAIに関する倫理の22の問い](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) — 設計、実装、組織に関わる状況で倫理的な問題を初期段階から検討するための、より自由度の高い枠組みです。
 
-倫理は共有価値を定義し、正しいことを_自主的に_行うことです。<strong>コンプライアンス</strong>は、定められた法律を順守することに関わります。<strong>ガバナンス</strong>は組織が倫理原則を実施し、既存の法律に準拠するための運営全般を指します。
+### 3. 倫理に関する規制
 
-今日、ガバナンスは組織内で二つの形態をとっています。第一に、組織内のすべてのAI関連プロジェクトで<strong>倫理的AI</strong>原則を定義し、その導入を運用化する実践を設けること。第二に、運営地域の対象となるすべての政府規制の<strong>データ保護規制</strong>に準拠することです。
+倫理とは、共有する価値観を定め、自発的に正しいことを行うことです。 _自発的に_. <strong>コンプライアンス</strong> とは、 _法律に従うこと_ であり、法律が定められている場合に適用されます。 <strong>ガバナンス</strong> は、倫理原則を実施し、定められた法律を遵守するために組織が行うあらゆる取り組みを広く指します。
 
-主なデータ保護・プライバシー規制の例：
+今日、組織内のガバナンスには2つの形があります。1つ目は、 **倫理的なAIの** 原則を定め、組織内のAI関連プロジェクト全体でそれを運用するための実践を確立することです。2つ目は、事業を展開する地域で政府が義務付けているあらゆる <strong>データ保護規制</strong> を遵守することです。
 
- * `1974`年、[米国プライバシー法](https://www.justice.gov/opcl/privacy-act-1974) - 連邦政府による個人情報の収集、利用、開示を規制。
- * `1996`年、[米国医療保険の携行性と説明責任に関する法律（HIPAA）](https://www.cdc.gov/phlp/publications/topic/hipaa.html) - 個人の健康データを保護。
- * `1998`年、[米国児童オンラインプライバシー保護法（COPPA）](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - 13歳未満の児童のデータプライバシーを保護。
- * `2018`年、[一般データ保護規則（GDPR）](https://gdpr-info.eu/) - ユーザー権利、データ保護、プライバシーを提供。
- * `2018`年、[カリフォルニア消費者プライバシー法（CCPA）](https://www.oag.ca.gov/privacy/ccpa) - 消費者に個人データに関する多くの_権利_を付与。
- * `2021`年、中国の[個人情報保護法](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/)が成立し、世界で最も厳しいオンラインデータプライバシー規制の一つを作成。
+データ保護とプライバシーに関する規制の例：
 
-> 🚨 欧州連合のGDPR（一般データ保護規則）は現在も最も影響力のあるデータプライバシー規制の一つです。それが市民のデジタルプライバシーと個人データを保護する[8つのユーザー権利](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr)も定義していることをご存じでしたか？それらが何か、なぜ重要であるかを学びましょう。
+ * `1974`, [米国プライバシー法](https://www.justice.gov/opcl/privacy-act-1974) — _連邦政府による._ 個人情報の収集、利用、開示を規制します。
+ * `1996`, [米国医療保険の携行性と責任に関する法律 (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) — 個人の健康情報を保護します。
+ * `1998`, [米国児童オンラインプライバシー保護法 (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) — 13歳未満の子どものデータプライバシーを保護します。
+ * `2018`, [一般データ保護規則 (GDPR)](https://gdpr-info.eu/) — ユーザーの権利、データ保護、プライバシーを定めています。
+ * `2018`, [カリフォルニア州消費者プライバシー法 (CCPA)](https://www.oag.ca.gov/privacy/ccpa) — 消費者に、より多くの _権利_ を認め、 (個人) データをより強く管理できるようにします。
+ * `2021`。中国では、 [個人情報保護法](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) が可決され、2021年11月1日に施行されました。これは歴史的な節目であり、現在のすべての義務を網羅するものではありません。適用される法令や規制当局の指針は、管轄地域と時点に応じて確認してください。
 
-### 4. 倫理文化
+> 🚨 欧州連合が定めたGDPR（ (一般データ保護規則) ）は、現在も最も影響力のあるデータプライバシー規制の1つです。この規則では、デジタルプライバシーと個人データを保護するために、 [8つのユーザーの権利](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) も定められていることをご存じでしたか？どのような権利なのか、そしてなぜ重要なのかを学びましょう。
 
-「法律の文面」を満たすだけの_コンプライアンス_と、AIの武器化を加速させ得る[システム的問題](https://www.coursera.org/learn/data-science-ethics/home/week/4)（硬直化、情報の非対称性、分配的不公平など）に対処する間には依然として形にしにくいギャップがあります。
 
-後者は[組織間で感情的なつながりと一貫した共有価値を築く](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f)、産業全体にまたがる倫理文化を定義する[協働的アプローチ](https://www.coursera.org/learn/data-science-ethics/home/week/4)を必要とします。これには、組織内におけるより[形式化されたデータ倫理文化](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/)の構築が求められます。誰でも[アンドンコード](https://en.wikipedia.org/wiki/Andon_(manufacturing))（プロセス初期で倫理懸念を提起）を引ける環境とし、AIプロジェクトのチーム形成において_倫理評価_（例：採用時の評価）を主要基準にします。
+### 4. 倫理的な組織文化
+
+なお、 _コンプライアンス_ (（「法律の字面」を満たすこと）) と、AIの武器化を加速させかねない [構造的な問題](https://www.coursera.org/learn/data-science-ethics/home/week/4) (（硬直化、情報の非対称性、分配上の不公平など）への対処との間には、目に見えない隔たりが残っています。) 。 
+
+後者には、 [倫理的な組織文化を定義するための協働的なアプローチ](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) が必要です。それにより、組織内で感情的なつながりと一貫した共有価値を育み、 _組織全体_ に根付かせます。そのためには、業界における [より体系化されたデータ倫理文化](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) が必要です。これにより、 _誰もが_ プロセスの早い段階で倫理上の懸念を提起するために [アンドンコードを引ける](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (ようになり、) さらに、 _倫理的評価_ (（採用時など）) をAIプロジェクトのチーム編成における中核的な基準とすることができます。
 
 ---
-## [講義後クイズ](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
-## 復習 & 自習
 
-講座や書籍は主要な倫理概念と課題の理解に役立ち、ケーススタディやツールは現実の文脈での応用倫理実践を支援します。以下は出発点としてのリソースです。
+## [講義後の小テスト](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
 
-* [Machine Learning For Beginners](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - Microsoftによる公平性のレッスン。
-* [Principles of Responsible AI](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) - Microsoft Learnの無料学習パス。
-* [Ethics and Data Science](https://resources.oreilly.com/examples/0636920203964) - O'Reillyの電子書籍（M. Loukides、H. Mason他）
-* [Data Science Ethics](https://www.coursera.org/learn/data-science-ethics#syllabus) - ミシガン大学のオンラインコース。
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - テキサス大学のケーススタディ。
+## 復習と自主学習 
 
-# 課題
+講座や書籍は倫理の主要な概念や課題の理解に役立ち、事例研究やツールは現実の状況に応じた応用倫理の実践に役立ちます。まずは次の資料をご覧ください。
 
-[Write A Data Ethics Case Study](assignment.md)
+* [初心者向け機械学習](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) — Microsoftによる公平性のレッスン。
+* [責任あるAIの原則](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) — Microsoft Learnの無料学習パス。
+* [倫理とデータサイエンス](https://resources.oreilly.com/examples/0636920203964) — O'Reillyの電子書籍 (M. Loukides、H. Masonほか)
+* [データサイエンス倫理](https://www.coursera.org/learn/data-science-ethics#syllabus) — ミシガン大学のオンラインコース。
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) — テキサス大学の事例研究。
+
+## 課題
+
+[データ倫理の事例研究を書く](assignment.md)
 
 ---
 

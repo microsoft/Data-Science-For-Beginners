@@ -1,14 +1,16 @@
-# Microsoft Кодекс понашања за отворени код
+# Microsoftov kodeks ponašanja za otvoreni kod
 
-Овај пројекат је усвојио [Microsoft Кодекс понашања за отворени код](https://opensource.microsoft.com/codeofconduct/).
+Ovaj projekat je usvojio [Microsoftov kodeks ponašanja za otvoreni kod](https://opensource.microsoft.com/codeofconduct/).
 
-Ресурси:
+Resursi:
 
-- [Microsoft Кодекс понашања за отворени код](https://opensource.microsoft.com/codeofconduct/)
-- [Microsoft Често постављана питања о Кодексу понашања](https://opensource.microsoft.com/codeofconduct/faq/)
-- Контактирајте [opencode@microsoft.com](mailto:opencode@microsoft.com) за питања или недоумице
+- [Microsoftov kodeks ponašanja za otvoreni kod](https://opensource.microsoft.com/codeofconduct/)
+- [Česta pitanja o Microsoftovom kodeksu ponašanja](https://opensource.microsoft.com/codeofconduct/faq/)
+- Kontaktirajte [opencode@microsoft.com](mailto:opencode@microsoft.com) ako imate pitanja ili nedoumice
 
 ---
 
-**Одрицање од одговорности**:  
-Овај документ је преведен коришћењем услуге за превођење помоћу вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако се трудимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати меродавним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

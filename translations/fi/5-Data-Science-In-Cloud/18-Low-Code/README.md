@@ -1,339 +1,418 @@
-# Data Science pilvessä: "Low code/No code" -lähestymistapa
-
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Data Science pilvessä: Low Code - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
-
-Sisällysluettelo:
-
-- [Data Science pilvessä: "Low code/No code" -lähestymistapa](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Ennakkokysely](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Johdanto](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Mikä on Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Sydämen vajaatoiminnan ennustamisprojekti:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 Sydämen vajaatoiminnan datasetti:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Mallin Low code/No code -koulutus Azure ML Studiossa](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Azure ML -työtilan luominen](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Laskentaresurssit](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Oikeiden laskentaresurssien valinta](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Laskentaklusterin luominen](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Datasetin lataaminen](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Low code/No code -koulutus AutoML:llä](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Mallin Low code/No code -julkaisu ja päätepisteen käyttö](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Mallin julkaisu](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Päätepisteen käyttö](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Haaste](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Jälkikysely](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Kertaus ja itseopiskelu](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Tehtävä](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Johdanto
-### 1.1 Mikä on Azure Machine Learning?
-
-Azure-pilvialusta sisältää yli 200 tuotetta ja pilvipalvelua, jotka on suunniteltu auttamaan uusien ratkaisujen luomisessa. Data-analyytikot käyttävät paljon aikaa datan tutkimiseen ja esikäsittelyyn sekä erilaisten mallin koulutusalgoritmien kokeilemiseen tarkkojen mallien tuottamiseksi. Nämä tehtävät vievät aikaa ja voivat usein käyttää kallista laskentatehoa tehottomasti.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) on pilvipohjainen alusta koneoppimisratkaisujen rakentamiseen ja operointiin Azure-ympäristössä. Se sisältää laajan valikoiman ominaisuuksia ja työkaluja, jotka auttavat data-analyytikkoja valmistamaan dataa, kouluttamaan malleja, julkaisemaan ennustepalveluita ja seuraamaan niiden käyttöä. Tärkeimpänä se parantaa tehokkuutta automatisoimalla monia aikaa vieviä tehtäviä, jotka liittyvät mallien koulutukseen, ja mahdollistaa pilvipohjaisten laskentaresurssien käytön, jotka skaalautuvat tehokkaasti suurten datamäärien käsittelyyn ja aiheuttavat kustannuksia vain käytön aikana.
-
-Azure ML tarjoaa kaikki työkalut, joita kehittäjät ja data-analyytikot tarvitsevat koneoppimisen työnkulkuihin. Näihin kuuluvat:
-
-- **Azure Machine Learning Studio**: verkkopohjainen portaali Azure Machine Learningissä, joka tarjoaa Low code- ja No code -vaihtoehtoja mallien koulutukseen, julkaisuun, automatisointiin, seurantaan ja resurssien hallintaan. Studio integroituu Azure Machine Learning SDK:han saumattoman käyttökokemuksen takaamiseksi.
-- **Jupyter Notebooks**: nopea prototyyppien ja ML-mallien testaus.
-- **Azure Machine Learning Designer**: mahdollistaa moduulien vetämisen ja pudottamisen kokeiden rakentamiseksi ja putkistojen julkaisemiseksi Low code -ympäristössä.
-- **Automated machine learning UI (AutoML)**: automatisoi koneoppimismallien kehityksen iteratiiviset tehtävät, mahdollistaen mallien rakentamisen suurella skaalalla, tehokkuudella ja tuottavuudella, samalla säilyttäen mallin laadun.
-- **Data Labelling**: avustettu ML-työkalu datan automaattiseen merkintään.
-- **Machine learning extension for Visual Studio Code**: tarjoaa täysimittaisen kehitysympäristön ML-projektien rakentamiseen ja hallintaan.
-- **Machine learning CLI**: tarjoaa komentoja Azure ML -resurssien hallintaan komentoriviltä.
-- **Integraatio avoimen lähdekoodin kehysten kanssa**, kuten PyTorch, TensorFlow, Scikit-learn ja monet muut, koneoppimisen prosessin koulutukseen, julkaisuun ja hallintaan.
-- **MLflow**: avoimen lähdekoodin kirjasto koneoppimiskokeiden elinkaaren hallintaan. **MLFlow Tracking** on MLflow-komponentti, joka kirjaa ja seuraa koulutuskertojen mittareita ja mallin artefakteja riippumatta kokeen ympäristöstä.
-
-### 1.2 Sydämen vajaatoiminnan ennustamisprojekti:
-
-Projektien tekeminen ja rakentaminen on epäilemättä paras tapa testata taitoja ja tietämystä. Tässä oppitunnissa tutkimme kahta erilaista tapaa rakentaa data-analytiikkaprojekti sydämen vajaatoiminnan ennustamiseksi Azure ML Studiossa: Low code/No code -lähestymistavalla ja Azure ML SDK:lla, kuten seuraavassa kaaviossa esitetään:
-
-![project-schema](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Kummallakin lähestymistavalla on omat hyvät ja huonot puolensa. Low code/No code -lähestymistapa on helpompi aloittaa, koska se sisältää vuorovaikutuksen graafisen käyttöliittymän (GUI) kanssa, eikä vaadi aiempaa koodausosaamista. Tämä menetelmä mahdollistaa projektin toteutettavuuden nopean testauksen ja POC:n (Proof Of Concept) luomisen. Kuitenkin, kun projekti kasvaa ja asiat täytyy valmistella tuotantokäyttöön, resurssien luominen GUI:n kautta ei ole enää käytännöllistä. Tällöin Azure ML SDK:n käyttö ohjelmalliseen automatisointiin tulee välttämättömäksi.
-
-|                   | Low code/No code | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| Koodiosaaminen    | Ei vaadita       | Vaaditaan                 |
-| Kehitysaika       | Nopea ja helppo  | Riippuu koodausosaamisesta |
-| Tuotantovalmius   | Ei               | Kyllä                     |
-
-### 1.3 Sydämen vajaatoiminnan datasetti: 
-
-Sydän- ja verisuonitaudit (CVD:t) ovat maailmanlaajuisesti yleisin kuolinsyy, ja ne aiheuttavat 31 % kaikista kuolemista. Ympäristö- ja käyttäytymistekijät, kuten tupakointi, epäterveellinen ruokavalio ja lihavuus, fyysinen passiivisuus ja alkoholin haitallinen käyttö, voivat toimia piirteinä ennustemalleissa. Kyky arvioida CVD:n kehittymisen todennäköisyyttä voisi olla erittäin hyödyllistä korkean riskin henkilöiden hyökkäysten ehkäisemiseksi.
-
-Kaggle on tehnyt [Heart Failure -datasetin](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) julkisesti saataville, ja käytämme sitä tässä projektissa. Voit ladata datasetin nyt. Tämä on taulukkomuotoinen datasetti, jossa on 13 saraketta (12 ominaisuutta ja 1 kohdemuuttuja) ja 299 riviä. 
-
-|    | Muuttujan nimi            | Tyyppi           | Kuvaus                                                    | Esimerkki         |
-|----|---------------------------|------------------|----------------------------------------------------------|-------------------|
-| 1  | age                       | numeerinen       | Potilaan ikä                                             | 25                |
-| 2  | anaemia                   | totuusarvo       | Punasolujen tai hemoglobiinin väheneminen                | 0 tai 1           |
-| 3  | creatinine_phosphokinase  | numeerinen       | CPK-entsyymin taso veressä                               | 542               |
-| 4  | diabetes                  | totuusarvo       | Onko potilaalla diabetes                                 | 0 tai 1           |
-| 5  | ejection_fraction         | numeerinen       | Sydämestä lähtevän veren prosenttiosuus jokaisella supistuksella | 45                |
-| 6  | high_blood_pressure       | totuusarvo       | Onko potilaalla verenpainetauti                          | 0 tai 1           |
-| 7  | platelets                 | numeerinen       | Verihiutaleiden määrä veressä                            | 149000            |
-| 8  | serum_creatinine          | numeerinen       | Seerumin kreatiniinin taso veressä                       | 0.5               |
-| 9  | serum_sodium              | numeerinen       | Seerumin natriumin taso veressä                          | jun               |
-| 10 | sex                       | totuusarvo       | Nainen tai mies                                          | 0 tai 1           |
-| 11 | smoking                   | totuusarvo       | Tupakoiko potilas                                        | 0 tai 1           |
-| 12 | time                      | numeerinen       | Seurantajakso (päivää)                                   | 4                 |
-|----|---------------------------|------------------|----------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Kohde]       | totuusarvo       | Kuoleeko potilas seurantajakson aikana                   | 0 tai 1           |
-
-Kun datasetti on ladattu, voimme aloittaa projektin Azure-ympäristössä.
-
-## 2. Mallin Low code/No code -koulutus Azure ML Studiossa
-### 2.1 Azure ML -työtilan luominen
-Jotta voit kouluttaa mallin Azure ML:ssä, sinun täytyy ensin luoda Azure ML -työtila. Työtila on Azure Machine Learningin ylin resurssi, joka tarjoaa keskitetyn paikan kaikille artefakteille, jotka luot Azure Machine Learningiä käyttäessäsi. Työtila pitää kirjaa kaikista koulutuskierroksista, mukaan lukien lokit, mittarit, tulokset ja skriptien tilannekuvat. Näitä tietoja käytetään sen määrittämiseen, mikä koulutuskierros tuottaa parhaan mallin. [Lisätietoja](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-On suositeltavaa käyttää käyttöjärjestelmääsi parhaiten yhteensopivaa ja ajantasaisinta selainta. Seuraavat selaimet ovat tuettuja:
-
-- Microsoft Edge (uusi Microsoft Edge, uusin versio. Ei Microsoft Edge legacy)
-- Safari (uusin versio, vain Mac)
-- Chrome (uusin versio)
-- Firefox (uusin versio)
-
-Azure Machine Learningin käyttöä varten luo työtila Azure-tilauksessasi. Voit sitten käyttää tätä työtilaa datan, laskentaresurssien, koodin, mallien ja muiden koneoppimiseen liittyvien artefaktien hallintaan.
-
-> **_HUOM:_** Azure-tilauksesi veloitetaan pienestä datan tallennusmaksusta niin kauan kuin Azure Machine Learning -työtila on olemassa tilauksessasi, joten suosittelemme työtilan poistamista, kun et enää käytä sitä.
-
-1. Kirjaudu sisään [Azure-portaaliin](https://ms.portal.azure.com/) Microsoft-tunnuksilla, jotka liittyvät Azure-tilaukseesi.
-2. Valitse **＋Luo resurssi**
-   
-   ![workspace-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Etsi Machine Learning ja valitse Machine Learning -laatta
-
-   ![workspace-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   Klikkaa luo-painiketta
-
-   ![workspace-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Täytä asetukset seuraavasti:
-   - Tilaus: Azure-tilauksesi
-   - Resurssiryhmä: Luo tai valitse resurssiryhmä
-   - Työtilan nimi: Anna työtilallesi yksilöllinen nimi
-   - Alue: Valitse maantieteellinen alue, joka on lähimpänä sinua
-   - Tallennustili: Huomioi oletuksena luotava uusi tallennustili työtilallesi
-   - Avainten hallinta: Huomioi oletuksena luotava uusi avainten hallinta työtilallesi
-   - Sovelluksen näkemykset: Huomioi oletuksena luotava uusi sovelluksen näkemykset -resurssi työtilallesi
-   - Konttirekisteri: Ei mitään (yksi luodaan automaattisesti ensimmäisellä kerralla, kun julkaiset mallin konttiin)
-
-    ![workspace-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - Klikkaa luo + tarkista ja sitten luo-painiketta
-3. Odota, että työtilasi luodaan (tämä voi kestää muutaman minuutin). Siirry sitten siihen portaalissa. Löydät sen Machine Learning Azure -palvelun kautta.
-4. Työtilasi yleiskatsaus-sivulla käynnistä Azure Machine Learning Studio (tai avaa uusi selaimen välilehti ja siirry osoitteeseen https://ml.azure.com), ja kirjaudu sisään Azure Machine Learning Studioon Microsoft-tililläsi. Jos sinua pyydetään, valitse Azure-hakemisto ja -tilaus sekä Azure Machine Learning -työtilasi.
-   
-![workspace-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. Azure Machine Learning Studiossa vaihda ☰-ikoni vasemmassa yläkulmassa nähdäksesi käyttöliittymän eri sivut. Voit käyttää näitä sivuja työtilasi resurssien hallintaan.
-
-![workspace-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-Voit hallita työtilaa Azure-portaalin kautta, mutta data-analyytikoille ja koneoppimisen operaatioinsinööreille Azure Machine Learning Studio tarjoaa keskittyneemmän käyttöliittymän työtilan resurssien hallintaan.
-
-### 2.2 Laskentaresurssit
-
-Laskentaresurssit ovat pilvipohjaisia resursseja, joilla voit suorittaa mallin koulutus- ja datan tutkimusprosesseja. Voit luoda neljä erilaista laskentaresurssia:
-
-- **Laskentainstanssit**: Kehitystyöasemia, joita data-analyytikot voivat käyttää datan ja mallien kanssa työskentelyyn. Tämä sisältää virtuaalikoneen (VM) luomisen ja notebook-instanssin käynnistämisen. Voit sitten kouluttaa mallin kutsumalla laskentaklusterin notebookista.
-- **Laskentaklusterit**: Skaalautuvat virtuaalikoneklusterit kokeiden koodin tarpeen mukaan tapahtuvaan käsittelyyn. Tarvitset niitä mallin koulutuksessa. Laskentaklusterit voivat myös käyttää erikoistuneita GPU- tai CPU-resursseja.
-- **Inferenssiklusterit**: Julkaisukohteet ennustepalveluille, jotka käyttävät koulutettuja mallejasi.
-- **Liitetty laskenta**: Linkittää olemassa oleviin Azure-laskentaresursseihin, kuten virtuaalikoneisiin tai Azure Databricks -klustereihin.
-
-#### 2.2.1 Oikeiden vaihtoehtojen valitseminen laskentaresursseillesi
-
-On tärkeää ottaa huomioon muutamia keskeisiä tekijöitä, kun luot laskentaresurssin, sillä nämä valinnat voivat olla kriittisiä päätöksiä.
-
-**Tarvitsetko CPU:n vai GPU:n?**
-
-CPU (keskusyksikkö) on elektroninen piiri, joka suorittaa tietokoneohjelman sisältämiä käskyjä. GPU (grafiikkaprosessori) on erikoistunut elektroninen piiri, joka voi suorittaa grafiikkaan liittyvää koodia erittäin suurella nopeudella.
-
-Pääasiallinen ero CPU:n ja GPU:n arkkitehtuurin välillä on, että CPU on suunniteltu käsittelemään laajaa tehtävävalikoimaa nopeasti (mitattuna CPU:n kellotaajuudella), mutta sen samanaikaisesti suoritettavien tehtävien määrä on rajallinen. GPU:t on suunniteltu rinnakkaislaskentaan, ja siksi ne soveltuvat paljon paremmin syväoppimistehtäviin.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Vähemmän kallis                         | Kalliimpi                  |
-| Alhaisempi samanaikaisuustaso           | Korkeampi samanaikaisuustaso |
-| Hitaampi syväoppimismallien koulutuksessa | Optimaalinen syväoppimiseen |
-
-**Klusterin koko**
-
-Suuremmat klusterit ovat kalliimpia, mutta ne tarjoavat paremman reagointikyvyn. Jos sinulla on aikaa mutta ei tarpeeksi rahaa, kannattaa aloittaa pienellä klusterilla. Jos taas sinulla on rahaa mutta vähän aikaa, kannattaa aloittaa suuremmalla klusterilla.
-
-**VM:n koko**
-
-Ajan ja budjetin rajoitusten mukaan voit vaihdella RAM-muistin, levyn, ytimien määrän ja kellotaajuuden kokoa. Näiden parametrien kasvattaminen on kalliimpaa, mutta parantaa suorituskykyä.
-
-**Dedikoidut vai matalan prioriteetin instanssit?**
-
-Matalan prioriteetin instanssi tarkoittaa, että se on keskeytettävissä: Microsoft Azure voi ottaa nämä resurssit ja osoittaa ne toiseen tehtävään, keskeyttäen työn. Dedikoitu instanssi, eli ei-keskeytettävä, tarkoittaa, että työ keskeytetään vain sinun luvallasi. Tämä on jälleen yksi aika vs raha -kysymys, sillä keskeytettävät instanssit ovat edullisempia kuin dedikoidut.
-
-#### 2.2.2 Laskentaklusterin luominen
-
-[Azure ML -työtilassa](https://ml.azure.com/), jonka loimme aiemmin, siirry laskentaan, ja näet juuri keskustellut laskentaresurssit (esim. laskentainstanssit, laskentaklusterit, inferenssiklusterit ja liitetty laskenta). Tässä projektissa tarvitsemme laskentaklusterin mallin koulutusta varten. Studiossa, klikkaa "Compute"-valikkoa, sitten "Compute cluster" -välilehteä ja klikkaa "+ New" -painiketta luodaksesi laskentaklusterin.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Valitse vaihtoehdot: Dedikoitu vs matalan prioriteetin, CPU tai GPU, VM:n koko ja ytimien määrä (voit pitää oletusasetukset tässä projektissa).
-2. Klikkaa Seuraava-painiketta.
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Anna klusterille laskennan nimi.
-4. Valitse vaihtoehdot: Minimi/maksimi solmujen määrä, tyhjäkäyntisekunnit ennen alasajoa, SSH-yhteys. Huomaa, että jos solmujen minimimäärä on 0, säästät rahaa, kun klusteri on tyhjäkäynnillä. Huomaa, että mitä suurempi solmujen maksimimäärä, sitä lyhyempi koulutusaika. Suositeltu maksimimäärä solmuja on 3.  
-5. Klikkaa "Create"-painiketta. Tämä vaihe voi kestää muutaman minuutin.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Mahtavaa! Nyt kun meillä on laskentaklusteri, meidän täytyy ladata data Azure ML Studioon.
-
-### 2.3 Datan lataaminen
-
-1. [Azure ML -työtilassa](https://ml.azure.com/), jonka loimme aiemmin, klikkaa "Datasets" vasemmassa valikossa ja klikkaa "+ Create dataset" -painiketta luodaksesi datasetin. Valitse "From local files" -vaihtoehto ja valitse aiemmin ladattu Kaggle-datasetti.
-   
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Anna datasetille nimi, tyyppi ja kuvaus. Klikkaa Seuraava. Lataa data tiedostoista. Klikkaa Seuraava.
-   
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. Skeemassa, muuta datatyyppi Booleaniksi seuraaville ominaisuuksille: anaemia, diabetes, korkea verenpaine, sukupuoli, tupakointi ja DEATH_EVENT. Klikkaa Seuraava ja sitten Create.
-   
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Hienoa! Nyt kun datasetti on paikallaan ja laskentaklusteri luotu, voimme aloittaa mallin koulutuksen!
-
-### 2.4 Vähäkoodinen/kooditon koulutus AutoML:llä
-
-Perinteinen koneoppimismallien kehitys on resurssi-intensiivistä, vaatii merkittävää alakohtaista tietämystä ja aikaa kymmenien mallien tuottamiseen ja vertailuun. Automatisoitu koneoppiminen (AutoML) automatisoi koneoppimismallien kehityksen aikaa vievät, iteratiiviset tehtävät. Se mahdollistaa datatieteilijöiden, analyytikoiden ja kehittäjien rakentaa ML-malleja suurella skaalalla, tehokkuudella ja tuottavuudella, samalla säilyttäen mallien laadun. Se vähentää aikaa tuotantovalmiiden ML-mallien saamiseen, helposti ja tehokkaasti. [Lisätietoja](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. [Azure ML -työtilassa](https://ml.azure.com/), jonka loimme aiemmin, klikkaa "Automated ML" vasemmassa valikossa ja valitse juuri ladattu datasetti. Klikkaa Seuraava.
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Anna uusi kokeilun nimi, kohdesarake (DEATH_EVENT) ja luotu laskentaklusteri. Klikkaa Seuraava.
-   
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. Valitse "Classification" ja klikkaa Valmis. Tämä vaihe voi kestää 30 minuutista tuntiin, riippuen laskentaklusterin koosta.
-    
-    ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. Kun ajo on valmis, klikkaa "Automated ML" -välilehteä, klikkaa ajoasi ja klikkaa algoritmia "Best model summary" -kortissa.
-    
-    ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Täällä voit nähdä yksityiskohtaisen kuvauksen parhaasta mallista, jonka AutoML tuotti. Voit myös tutkia muita malleja Models-välilehdessä. Käytä muutama minuutti mallien tutkimiseen Explanations (preview) -painikkeessa. Kun olet valinnut mallin, jota haluat käyttää (tässä valitsemme AutoML:n valitseman parhaan mallin), näemme, kuinka voimme ottaa sen käyttöön.
-
-## 3. Vähäkoodinen/kooditon mallin käyttöönotto ja päätepisteen kulutus
-### 3.1 Mallin käyttöönotto
-
-Automatisoitu koneoppimisen käyttöliittymä mahdollistaa parhaan mallin käyttöönoton verkkopalveluna muutamassa vaiheessa. Käyttöönotto tarkoittaa mallin integrointia siten, että se voi tehdä ennusteita uuden datan perusteella ja tunnistaa mahdollisia kehitysalueita. Tässä projektissa verkkopalveluun käyttöönotto tarkoittaa, että lääketieteelliset sovellukset voivat käyttää mallia tehdäkseen reaaliaikaisia ennusteita potilaidensa sydänkohtauksen riskistä.
-
-Parhaan mallin kuvauksessa, klikkaa "Deploy"-painiketta.
-    
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Anna nimi, kuvaus, laskentatyyppi (Azure Container Instance), ota käyttöön autentikointi ja klikkaa Deploy. Tämä vaihe voi kestää noin 20 minuuttia. Käyttöönotto sisältää useita vaiheita, kuten mallin rekisteröinnin, resurssien luomisen ja niiden konfiguroinnin verkkopalvelua varten. Tilaviesti näkyy Deploy-tilan alla. Valitse Refresh säännöllisesti tarkistaaksesi käyttöönoton tilan. Se on otettu käyttöön ja käynnissä, kun tila on "Healthy".
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. Kun se on otettu käyttöön, klikkaa Endpoint-välilehteä ja klikkaa juuri käyttöönotettua päätepistettä. Täältä löydät kaikki tiedot, jotka sinun tarvitsee tietää päätepisteestä. 
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Mahtavaa! Nyt kun meillä on malli otettu käyttöön, voimme aloittaa päätepisteen kulutuksen.
-
-### 3.2 Päätepisteen kulutus
-
-Klikkaa "Consume"-välilehteä. Täältä löydät REST-päätepisteen ja Python-skriptin kulutusvaihtoehdossa. Käytä hetki Python-koodin lukemiseen.
-
-Tämä skripti voidaan suorittaa suoraan paikalliselta koneeltasi ja se kuluttaa päätepisteesi.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Käytä hetki näiden kahden koodirivin tarkasteluun:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Datatiede pilvessä: vähäkoodinen/kooditon tapa
+
+## Johdanto
+
+Olet harjoitellut tietojen tallentamista, analysointia ja viestintää. Käytä nyt näitä
+samoja päätöksiä **Azure Machine Learning Studiossa** klassisen
+taulukkomuotoisen AutoML-kokeilun määrittämiseen. AutoML kokeilee algoritmeja ja asetuksia; sinä edelleen
+päätät, ovatko tiedot, kohde ja arviointi asianmukaisia.
+
+Paikallinen valmistelu voidaan tehdä ilman Azure-tiliä. Koulutus ja
+valinnainen käyttöönotto käyttävät maksullisia resursseja ja vaativat nimenomaisen luvan.
+Tietojen luonti, rajattu koulutus, tulosten tarkastelu ja mallin rekisteröinti on
+tarkistettu kokonaisuudessaan selaimessa. Valinnainen tarjoilu läpäisi SDK- ja HTTPS-tarkistukset,
+mutta selaimen Test-paneeli ilmoitti verkkovirheestä. Käyttöönoton ja
+validoinnin tiedot selittävät alla tämän rajan. Käyttöliittymän tekstit voivat vaihdella; käytä
+linkitettyjä virallisia oppaita ja kirjaa erot sen sijaan, että arvailisit maksullisessa
+toiminnossa.
+
+[Ennakkokysely](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Oppimistavoitteet
+
+Kuvailet luokitteluongelman, tarkastelet versioitua tietoresurssia,
+määrität pienen AutoML-haun ja tulkitset sen validointituloksia. Nämä
+taidot soveltuvat myös oppitunnin 19 Python SDK v2 -työnkulkuun samalla alustalla.
+
+Opit myös erottamaan koulutuksen valinnaisesta päättelystä ja pitämään
+siivoustiedot tallessa. Onnistunut käyttöliittymätoiminto ei todista mallia
+turvalliseksi tai hyödylliseksi sille ehdotetulle kohdejoukolle.
+
+## Käsitteiden perusteet
+
+Kokeilu **koe** ryhmittelee toisiinsa liittyvät koulutustyöt. Työ **ajo** on tietty suoritus,
+ja sen **alikokeet** ovat kokeiluja, joilla testataan eri malleja. Tieto- **resurssi
+nimeää tietojoukon ja version, jotta voit jäljittää syötteet myöhemmin.** on nimeltään tietoresurssi.
+
+Esimerkissämme käytetään historiallista Heart Failure Clinical Records -tietojoukkoa.
+`DEATH_EVENT` on kuolema seurannan aikana potilailla, joilla oli jo sydämen
+vajaatoiminta – ei sydänkohtaus eikä sydämen vajaatoiminnan puhkeaminen. Tämä on oppimis-
+harjoitus, ei lääketieteellinen ennustepalvelu. Seuranta-ajat vaihtelevat,
+kohortti on pieni, eikä binäärinen luokitteluharjoitus korvaa elinaika-analyysiä
+tai kliinistä validointia.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-`url`-muuttuja on REST-päätepiste, joka löytyy kulutusvälilehdestä, ja `api_key`-muuttuja on ensisijainen avain, joka löytyy myös kulutusvälilehdestä (vain jos olet ottanut autentikoinnin käyttöön). Näin skripti voi kuluttaa päätepisteen.
 
-18. Skriptiä suoritettaessa sinun pitäisi nähdä seuraava tulos:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-Tämä tarkoittaa, että sydämen vajaatoiminnan ennuste annettujen tietojen perusteella on tosi. Tämä on järkevää, koska jos tarkastelet tarkemmin skriptissä automaattisesti luotua dataa, kaikki on oletuksena 0 ja epätosi. Voit muuttaa dataa seuraavalla syöttöesimerkillä:
+## 1. Ymmärrä ja valmistele tiedot
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Aloita pohtimalla, mitä tietoja olisi käytettävissä ennustetta tehtäessä. Tässä
+harjoituksessa käytämme lähtötilanteen mittauksia ja jätämme seurannan keston pois `time`.
+Myöhemmin saatavaksi tulevan mittauksen sisällyttäminen on **ennustushetken
+tietovuotoa**: se voi saada validoinnin näyttämään paremmalta parantamatta todellista ennustetta.
+
+Alkuperäisessä CSV-tiedostossa on nämä 13 saraketta. Säilytä numeeriset binäärisarakkeet arvoina 0/1;
+äläkä muuta niitä mielivaltaisesti merkkijonoiksi tai Boolean-JSON-arvoiksi koulutuksen ja
+päättelyn välillä.
+
+| Sarake | Merkitys / yksikkö |
+| --- | --- |
+| `age` | Ikä vuosina |
+| `anaemia` | Punasolujen tai hemoglobiinin vähenemä, koodattuna arvoksi 0/1 |
+| `creatinine_phosphokinase` | CPK-entsyymitaso, mcg/L lähteen kuvauksessa |
+| `diabetes` | Diabetesindikaattori, 0/1 |
+| `ejection_fraction` | Sydämestä kunkin supistuksen yhteydessä poistuvan veren prosenttiosuus |
+| `high_blood_pressure` | Verenpainetaudin indikaattori, 0/1 |
+| `platelets` | Verihiutaleet, kiloverihiutaleita/mL lähteen kuvauksessa |
+| `serum_creatinine` | Seerumin kreatiniini, mg/dL |
+| `serum_sodium` | Seerumin natrium, mEq/L |
+| `sex` | Lähteen binäärinen sukupuolikoodaus; älä päättele siitä kattavaa sukupuolen määritelmää |
+| `smoking` | Tupakointi-indikaattori, 0/1 |
+| `time` | Seurantajakso päivinä; jätä pois lähtötilanteen ennustemuuttujista |
+| `DEATH_EVENT` | Kuolema seurannan aikana, 0/1; kohde, ei koskaan syöteominaisuus |
+
+Käytä [UCI-tietojoukkoa](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([lataa ZIP-tiedosto](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+Kaggle-peili [Kaggle-peili](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+on vaihtoehtoinen lähde vain, jos CSV vastaa alla olevaa tarkistussummaa.
+Säilytä [CC BY 4.0 -nimeämistiedot](https://creativecommons.org/licenses/by/4.0/)
+ja viittaa lähteeseen: Chicco ja Jurman (2020), *Koneoppiminen voi ennustaa
+sydämen vajaatoimintaa sairastavien potilaiden eloonjäämistä pelkän seerumin kreatiniinin ja ejektio-
+fraktion perusteella*. Alkuperäinen kliininen kohortti on kuvattu linkitetyssä
+tietojoukon dokumentaatiossa. Artikkelin otsikko ei ole kliininen suositus.
+
+Tarkistetussa lähteessä on **299 riviä, joista kohdearvo on 203 rivillä nolla ja 96 rivillä yksi**. Sen CSV-tiedoston
+SHA-256-tarkistussumma on:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Noudata [oppitunnin 19 paikallisen valmistelun ohjeita](../19-Azure/README.md#acquire-and-prepare-the-data)
+saadaksesi täsmälleen 239 rivin koulutus-/ja 60 rivin testijako. Tämän pienen paikallisen
+aputyökalun suorittaminen on valinnaista valmistelua tähän vähäkoodiseen oppituntiin, ei Azure SDK -koulutusta.
+Opettaja voi antaa valmiit kansiot ja manifestin oppijoille, jotka
+haluavat käyttää kokonaan käyttöliittymään perustuvaa polkua. Älä vaihda huomaamatta
+vahvistamatonta tietojoukkoa tilalle.
+
+Lataa vain `artifacts/train` kansio. Se sisältää `records.csv`, jossa on 11
+lähtötilanteen ennustemuuttujaa, sekä `DEATH_EVENT`ja `MLTable` tiedoston. `MLTable` on pieni
+tekstitiedosto, jossa on lukuohjeet: siinä nimetään CSV-tiedosto ja määritetään sen erotin,
+koodaus, otsakkeet ja kokonaislukutyyppi `DEATH_EVENT`. CSV-teksti ei sisällä
+saraketyyppejä. Ilman nimenomaista kokonaislukumuunnosta Studio voi päätellä desimaalimuotoiset
+luokat ja hylätä ne luokittelussa, vaikka jokainen arvo olisi 0 tai 1.
+Studion **Taulukko (mltable)** -työnkulku edellyttää tätä tiedostoa tietojen yhteydessä;
+pelkän CSV-tiedoston lataaminen ei riitä.
+
+Tarkista, että kansiossa on vain nämä kaksi tiedostoa ja että `time` on
+poistettu CSV-tiedostosta. Säilytä `artifacts/test/records.csv` ja `request.json` paikallisesti
+lopullista arviointia varten. Testijoukossa on 19 positiivista tapausta. Älä lataa koko
+artifacts-kansiota, sillä se sekoittaisi koulutus- ja testirivit.
+
+## 2. Määritä pieni Studio-kokeilu
+
+Sovi ennen Studioon siirtymistä käytettävästä työtilasta, tilauksesta ja/resurssi-
+ryhmästä, alueesta, järjestelmänvalvojan hyväksymistä käyttöoikeuksista, suorittimen kiintiöstä, rahabudjetista
+ja siivouksen vastuuhenkilöstä. Älä luo työtilaa tai pyydä laajaa Owner-roolia
+vain käyttöoikeusvirheen kiertämiseksi. Tilaustarjous tai hyvitys ei
+takaa, että tämä kokeilu on maksuton.
+
+Kirjaudu [Azure Machine Learning Studioon](https://ml.azure.com) vasta
+hyväksynnän jälkeen. Virallinen [kooditon opas](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+kuvaa työn luontinäyttöjä, mutta siinä käytetään **eri tietojoukkoa**. Osa
+sivun käyttöönottoesimerkeistä kuvaa edelleen ACI-/todennuksen poistavaa
+tarjoilua; **älä käytä näitä asetuksia tässä**. Valinnainen käyttöönotto noudattaa sen sijaan
+ajantasaista hallitun MLflow-päätepisteen opasta.
+
+Käytä vuorovaikutteiseen kirjautumiseen täysimittaista selainta ja suorita siinä kaikki Windows Hello-,
+suojausavain- tai monivaiheisen tunnistautumisen kehotteet. Tarkista **Profiili** ja **Vaihda
+hakemistoa** varmistaaksesi, että selain käyttää hyväksyttyä tiliä, hakemistoa ja tilausta.
+Azure CLI -todennus on erillinen: toimiva CLI-istunto ei vahvista,
+mitä tiliä Studio käyttää.
+
+1. Valitse hyväksytty työtila. Siirry kohtaan **Tekijätyökalut → Automatisoitu ML → Uusi
+   automatisoidun ML:n työ**. Tarkistetussa ohjatussa toiminnossa asetukset on ryhmitelty kohtiin **Koulutus
+   menetelmä**, **Perusasetukset**, **Tehtävän tyyppi ja tiedot**, **Tehtävän asetukset**,
+   **Laskenta** ja **Tarkista**. Valitse pyydettäessä automatisoitu koulutusmenetelmä.
+2. Kohdassa **Perusasetukset**, nimeä kokeilu esimerkiksi `heart-failure-education`
+   ja anna työlle yksilöllinen nimi, jonka kirjaat muistiin.
+3. Kohdassa **Tehtävän tyyppi ja tiedot**, valitse **Luokittelu**. Valitse uutta tietoresurssia varten
+   Luo **Luo** ja nimeä se `heart-failure-baseline-studio`. Jos kyseinen nimi
+   on jo käytössä, jätä työn ohjattu toiminto auki ja avaa työtilan **Tiedot**
+   luettelo toisessa selaimen välilehdessä. Valitse olemassa oleva tietoresurssi ja valitse
+   **Uusi versio** sen sijaan, että loisit samalla nimellä kaksoiskappaleen. Kummassakin työnkulussa säilytä
+   **Taulukko (mltable)** sen tyyppinä ja valitse sitten **Paikallisista tiedostoista**.
+4. Valitse hyväksytty tietovarasto ja sitten **Lataa kansio** ja valitse vain
+   `artifacts/train`. Sen `MLTable` on viitattava tiedostoon `./records.csv` käyttäen pilkkua
+   erottimena, UTF-8-koodausta, ensimmäisen rivin otsakkeita ja kokonaislukumuunnosta
+   `DEATH_EVENT`varten; valmisteluapuohjelma kirjoittaa nämä asetukset. Varmista, että molempien
+   tiedostojen lataus valmistuu ja että
+   **Korvaa, jos jo olemassa** ei ole valittuna. Tässä työnkulussa käytetään `MLTable`
+   lukuohjeita erillisen CSV-muotoilunäytön sijaan.
+5. Tarkista asetukset ja luo tietoresurssi. Uusi tietoresurssi alkaa versiosta `1`; korjaus
+   luo uuden version. Kirjaa sen tyyppi, tunnus ja versio. Palaa työn
+   ohjattuun toimintoon, **päivitä** tietoluettelo ja valitse tietoresurssi uudelleen nimenomaisesti:
+   pelkkä päivittäminen voi jättää aiemman valinnan voimaan. Älä korvaa tiedostoja,
+   joihin aiempi versio perustuu. Eri nimi estää sekoittamasta sitä oppitunnin 19
+   `heart-failure-baseline-train:1` MLTableen. Tarkista, että lähdetiedostossa on 239 riviä
+   ja 12 numeerista saraketta, molemmat kohdeluokat eikä `time`, ja tarkastele
+   sarakkeita, jotka Studio lukee ennen koulutusta.
+6. Valitse `DEATH_EVENT` kohteeksi ja tarkista, että Studio ilmoittaa tyypiksi kokonaisluvun
+   eikä **desimaalia**. Valitse **AUCWeighted** ensisijaiseksi mittariksi
+   (SDK:n kirjoitusasu: `AUC_weighted`). Valitse **k-kertainen ristiinvalidointi** ja aseta
+   **Ristiinvalidointien määrä** arvoon **3**. Tietojen valinnan muuttaminen voi
+   nollata tämän kentän, joten tarkista se uudelleen ennen lähettämistä. Jätä **Testitiedot** arvoon
+   **Ei mitään**; älä käytä pois jätettyä testitiedostoa mallin valintaan.
+7. Avaa **Näytä lisäasetukset**. Poista valinta **Selitä paras
+   malli** ja **Ota käyttöön ensemble-pinoaminen**. Poista käytöstä **Käytä kaikkia tuettuja
+   malleja**, ja valitse sitten **LogisticRegression** ja **RandomForest** kohdasta
+   **Sallitut mallit**. Jätä valinnainen **Positiivisen luokan tunniste** tyhjäksi, jolloin käytetään
+   automaattista valintaa. Kyseessä on malliasetus, ei kirjautumiskenttä: sulje
+   salasananhallinnan ehdotukset ja poista automaattisesti täytetyt tilitiedot.
+   Tallenna nämä asetukset. Kirjaa vastaava estolista, jos käyttöliittymässäsi
+   on sen sijaan tällainen vaihtoehto.
+8. Avaa **Rajoitukset**. Aseta **Kokeilujen enimmäismääräksi** arvo **3**, **Samanaikaisten kokeilujen enimmäismääräksi**
+   arvo **1**, **Solmujen enimmäismääräksi** arvo **1**, **Kokeilun aikakatkaisuksi (minuuttia)** arvo **20**
+   ja **iteraation aikakatkaisuksi (minuuttia)** arvo **15**. Tarkistetussa Studio-käyttöliittymässä
+   iteraation aikakatkaisuksi ei voi asettaa alle 15 minuuttia; älä kopioi SDK-esimerkin
+   viiden minuutin rajaa tähän kenttään. Tarkista mahdolliset kentän sisäiset validointiviestit
+   ennen jatkamista.
+9. Valitse hyväksytty suoritin- **laskentaklusteri**, vähimmäis- **0**, enimmäismääräksi **1** solmu,
+   ja aseta **120 sekuntia** käyttämättömänä olon jälkeiseksi alasajon viiveeksi. Älä käytä pysyvästi käynnissä olevaa
+   laskentainstanssia tai tarkistamattomia palvelimetonta laskentaa koskevia oletuksia. Valitse todellinen SKU
+   vasta muistin, hinnan, alueellisen kapasiteetin ja kiintiön tarkistamisen jälkeen.
+10. Tarkista kaikki asetukset ennen valintaa **Lähetä koulutustyö**. Jos nykyisessä käyttöliittymässä ei voi
+    määrittää rajoituksia, keskeytä ennen lähettämistä ja käytä oppitunnin 19 nimenomaista SDK v2 -
+    määritystä sen sijaan, että hyväksyisit rajoittamattomat oletusarvot.
+
+Tarkistetussa Studio-käyttöliittymässä on pinoamisen valitsin, mutta erillistä äänestys-
+valitsinta ei ole. Molemmat menetelmät yhdistävät koulutettuja malleja; pelkkä pinoamisen poistaminen käytöstä ei
+todista, että äänestys olisi poissa käytöstä. Äänestysensembleä käyttävä työ voi lisätä työtä
+hakukokeilujen jälkeen. Oppitunnin 19 SDK-profiili poistaa nimenomaisesti käytöstä molemmat menetelmät ja
+käyttää kokeilujen viiden minuutin aikakatkaisuja. Valitse hyväksyttyyn
+budjettiisi sopiva profiili sen sijaan, että pitäisit näitä kahta määritystä samanlaisina.
+
+Seuraa työtä ja kustannuksia. Jos työ ei ole valmis 30 minuutin seinäkelloajan kuluessa, peruuta
+se Studiossa, varmista peruutus ja siivoa sitten. Haun aikakatkaisut eivät ole
+ehdoton kulutusraja: resurssien valmistelu, selitykset ja muut toiminnot voivat lisätä aikaa
+ja kustannuksia. Pieni budjetti voi aivan perustellusti päättyä ilman onnistunutta mallia.
+
+## 3. Tarkastele tulosta, älä vain tulostaulukkoa
+
+Kun ylätason työ on tilassa **Valmis**, avaa **Mallit ja alityöt** ja tarkastele
+valitun kokeilun **mittareita**. Kirjaa ylös ylätason työn ja alityön tunnukset, koulutus-
+tietojen versio, ratkaistu ympäristöversio, mittari ja validointimenetelmä.
+Tarkastele sekaannusmatriisia ja luokkakohtaista saantia AUC-arvon lisäksi.
+
+”Paras” tarkoittaa parasta kokeilluista malleista tämän mittarin perusteella – ei parasta mahdollista,
+harhatonta tai kliinisesti kelvollista. Ominaisuuksien selitykset kuvaavat sovitetun mallin
+toimintaa, eivät syy-yhteyksiä. Selitysten luominen on valinnaista ja
+erikseen budjetoitavaa työtä.
+
+Valitun alityön kohdasta **Tulosteet ja lokit**, etsi MLflow-mallikansio,
+joka sisältää `MLmodel`, sen allekirjoituksen, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` ja tallennetun mallin. Tarkastele ajonaikaisia metatietoja sekä
+ominaisuuksien nimiä; koulutuksen suoritusympäristö on erillinen paikallisesta Python-
+ympäristöstäsi.
+
+Avaa alityön työkalupalkista **Lisää komentoja → Rekisteröi malli**. Valitse nimetty
+tuloste, joka sisältää kansion, vahvista **MLflow-** tyyppi ja anna mallille
+nimi ja versio. Tarkista ennen valintaa **Rekisteröi**. Siirry onnistumislinkin kautta ja tarkista
+mallin tyyppi, versio ja **Luonut työ** -linkki valittuun alityöhön.
+Jos artefaktit puuttuvat, tutki työtä sen sijaan, että valitsisit
+satunnainen pickle. Vertaa ohjeeseen
+[virallisessa rekisteröintioppaassa](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4. Valinnainen HTTPS-käyttöönotto ja siivous
+
+Voit suorittaa harjoituksen loppuun jättämättä verkkopalvelua käyntiin.
+Käyttöönotto on valinnaista, ja sillä on erillinen kiintiö/käyttöoikeus-/ja budjettirajoitus.
+Hallinnoiduista verkkoinstansseista voi kertyä laskutettavia kuluja, vaikka niihin ei saapuisi pyyntöjä.
+
+Jos haluat kokeilla päättelyä, käytä **Päätepisteet → Reaaliaikaiset päätepisteet → Luo** ja valitse
+rekisteröity MLflow-malli. Valitse **Lisää vaihtoehtoja** sen sijaan, että
+lähettäisit heti pikakäyttöönoton paneelin: oletuksena oli valittuna kolme instanssia.
+Kohdassa **Päätepiste**, valitse yksilöllinen nimi, **Hallinnoitu** laskenta ja **Microsoft Entra
+tunnuspohjainen (Azure AD)** todennus (`aad_token`). Varmista, että sisäänkirjautuneella
+identiteetillä on pisteytysoikeus. Tarkista käyttöönotto- ja laskenta-asetukset,
+mukaan lukien se, että käytössä on täsmälleen yksi hyväksytty palveluinstanssi, ennen lähettämistä.
+
+MLflow'n kooditon käyttöönotto voi luoda mallista pisteytysympäristön.
+Tarkista sen riippuvuudet ja organisaatiosi hyväksymät pakettien lähteet ennen
+koontiversion sallimista. Oppitunnissa 19 käytetään sen sijaan ratkaistua, Microsoftin kuratoimaa
+ympäristöä, jossa on eksplisiittinen pisteytyssovitin, ja tarkistetaan ladatut mallin
+artefaktit.
+
+Edistyneen ohjatun toiminnon **Koodi + ympäristö** -vaiheessa on **Mukauta ympäristöä
+ja pisteytyskomentosarjaa** -valitsin. Valitse tässä eksplisiittisessä polussa
+[oppitunnin 19 pisteytyssovitin](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) ja mallille täsmälleen määritetty kuratoitu
+ympäristöversio. Älä korvaa sitä valitsimen uusimmalla versiolla. Tarkistetussa käyttöliittymässä
+oli lueteltu, mutta `ai-ml-automl:65` oli lueteltu, mutta
+mallin ratkaistua versiota suodattamalla `41` ei löytynyt tuloksia. Versioitu
+rekisterisivu ja SDK-viite olivat edelleen saatavilla. Jos ohjatussa toiminnossa ei ole tarvittavaa
+versiota tai todennusasetuksia, keskeytä ennen
+**Käyttöönottoa** ja käytä hyväksynnän kanssa oppitunnin 19 eksplisiittistä SDK-määritystä; älä
+poista todennusta käytöstä tai luo tarkistamatonta korvaavaa ympäristöä.
+
+Kirjaa, luotiinko käyttöönotto Studion vai SDK:n kautta. Tarkista sitten
+todellinen palveluympäristö ja mallin allekirjoitus 11 ominaisuuden
+pyyntöä vasten. Odota, kunnes käyttöönoton tilana on **Onnistui**; tarkistetussa käyttöliittymässä
+ei näkynyt **Testaa** käyttöönoton luonnin aikana. Avaa **Testaa**,
+valitse tarkoitettu käyttöönotto erikseen ja liitä valmisteltu `request.json`.
+Tässä lyhyemmässä esimerkissä on sama rakenne yhdellä rivillä:
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Skripti pitäisi palauttaa:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Onnittelut! Kulutit juuri käyttöönotetun mallin ja koulutit sen Azure ML:ssä!
+Yllä oleva rivi on synteettinen ja havainnollistaa vain rakennetta. Älä koskaan sisällytä kohde-
+tai seuranta-aikaa pyyntöön. Tämä `input_data` kirjekuori vastaa MLflow'n kooditonta palvelua ja oppitunnin 19 sovitinta;
+muut mukautetut komentosarjat voivat edellyttää eri muotoa. Tarkista, että
+päätepisteen URI alkaa merkkijonolla
+HTTPS **ja pidä TLS-varmennus käytössä. Älä koskaan**, liitä tunnistetietoja tallennettuun muistikirjaan.
+Valitse
 
-> **_HUOM:_** Kun olet valmis projektin kanssa, muista poistaa kaikki resurssit.
-## 🚀 Haaste
+Testaa **ja tarkista todellinen vastaus. Jos paneelissa näkyy** Verkkovirhe
+**älä pidä tätä viestiä ennusteena äläkä muuta**, todennusta, TLS:ää tai selaimen suojauksia saadaksesi sen katoamaan. Kirjaa
+selaimen virhe erikseen kaikista sallituista SDK:n
+HTTPS-tarkistuksista. Validoinnin aikana/yksirivinen pyyntö varatusta testijoukosta onnistui
+todennetun HTTPS-yhteyden kautta, mutta sama pyyntö Studiossa näytti
+Testin suorittaminen mallille epäonnistui: verkkovirhe
+**Odotusarvona on yksi luokkatunniste riviä kohti, ei taattua**.
 
-Tutki tarkasti AutoML:n tuottamia malliselityksiä ja yksityiskohtia parhaista malleista. Yritä ymmärtää, miksi paras malli on parempi kuin muut. Mitä algoritmeja verrattiin? Mitkä ovat niiden erot? Miksi paras malli toimii paremmin tässä tapauksessa?
+järjestystä. Nolla `[true, false]` tarkoittaa, että sovitettu malli valitsi luokan ”seurannan aikana ei kirjattua kuolemaa”;
+se ei takaa, että henkilö on turvassa tai ettei hän saa sydänkohtausta. Käytä
+todellisia testijoukon ulkopuolisia luokkia kerran tarkkuuden, palautuksen ja enemmistöluokan
+vertailutason raportointiin. Dokumentoi epävarmuus sen sijaan, että virittäisit mallia lopulliseen testijoukkoon.
+Testauksen jälkeen — tai epäonnistuneen käyttöönoton jälkeen — poista
 
-## [Luennon jälkeinen kysely](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+vain tähän harjoitukseen kuuluvat **päätepiste ja käyttöönotot. Peruuta keskeneräiset työt, poista erillinen koulutusklusteri ja pysäytä**
+sekä
+poista kaikki erikseen luodut laskentainstanssit. Varmista, etteivät nämä/nimet enää esiinny eikä solmuja ole käynnissä. Kirjaa siivouksen kuittaus. Ladatuista
+tiedoista, malliresursseista, tallennustilasta, rekisterin kuvista ja lokeista voi edelleen kertyä kuluja;
+resurssien arkistointi ei poista niiden tavuja. Koko resurssiryhmän poistaminen
+edellyttää erillistä vahvistusta siitä, että kaikki resurssit kuuluvat tähän harjoitukseen.
+Azure ML:n pehmeän poiston säilytysaika voi varata poistetun työtilan nimen; käytä
+uutta nimeä uutta kertakäyttöistä harjoitusta varten sen sijaan, että palauttaisit tai tyhjentäisit
+työtilan, jonka omistajuutta et ole varmistanut.
+Kokonaisuuden yhdistäminen
 
-## Katsaus & Itseopiskelu
+## Studio ja SDK v2 ilmaisevat samat ML-päätökset, vaikka niiden aineistoresurssien
 
-Tässä oppitunnissa opit kouluttamaan, ottamaan käyttöön ja kuluttamaan mallin sydämen vajaatoiminnan riskin ennustamiseksi vähäkoodisella/koodittomalla tavalla pilvessä. Jos et ole vielä tehnyt sitä, tutki syvällisemmin AutoML:n tuottamia malliselityksiä ja yritä ymmärtää, miksi paras malli on parempi kuin muut.
+ohjatut toiminnot eroavat. Säilytä alkuperäisen aineiston tiiviste, valmistellun jaon manifesti, tarkat
+resurssitunnukset
+versiot, työn/ympäristö,/mallien tunnukset, arviointi ja siivous yhdessä./11. joulukuuta 2026 koko selaimessa tehty läpikäynti latasi valmistellut koulutus-
 
-Voit syventyä vähäkoodiseen/koodittomaan AutoML:ään lukemalla tämän [dokumentaation](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+aineistot, loi korjatun kokonaislukukohteen aineistoresurssiversion ja lähetti yhden rajatun
+Studio-työn. Se valmistui noin 12 minuutissa. Tulostaulukossa oli kaksi
+RandomForest-kokeilua ja yksi voittanut VotingEnsemble, jonka ristivalidoinnin
+painotettu AUC oli
+0.7644. Voittajan mittarit, MLflow-tiedostot ja suoritusajan metatiedot **0.7644**. tarkistettiin ennen mallin rekisteröimistä Studion kautta.
+Raaka sekaannusmatriisi yhdisti kolme validointipoimua. Rivit ovat todellisia
 
-## Tehtävä
+luokkia ja sarakkeet ennustettuja luokkia:
+Todellinen luokka
 
-[Vähäkoodinen/kooditon datatiedeprojekti Azure ML:ssä](assignment.md)
+| Ennustettu 0 | Ennustettu 1 | Luokalle 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+palautus **on niiden todellisten positiivisten osuus, jotka löydettiin:** 49.35 % eli
+`38 / (39 + 38)`. Tämä on hyödyllinen varoitus siitä, ettei **49.35%**. mallia pidä arvioida pelkän AUC:n perusteella. Nämä määrät kuvaavat koulutuksen ristivalidointirivejä,
+eivät testijoukon ulkopuolista 60 rivin joukkoa. Yhdistetyistä määristä lasketut osuudet voivat myös
+poiketa Studion poimukohtaisten mittarien keskiarvoista.
+Päätepisteen ohjattu toiminto tarkistettiin erikseen: Entra-todennus ja mukautettu
+
+pisteytyskomentosarja olivat käytettävissä, mutta täsmällistä kuratoitua ajonaikaista ympäristöä ei ollut luettelossa.
+Hyväksytty SDK-varamenetelmä otti käyttöön Studion rekisteröimän mallin kurssin
+sovittimella ja täsmällisellä ajonaikaisella ympäristöllä. Sekä SDK-kutsu että todennettu HTTPS palauttivat
+samat 60 testijoukon ulkopuolista ennustetta. Puuttuvan sarakkeen ja liian suuren kokonaisluvun sisältävät pyynnöt
+hylättiin HTTP-tilalla 424 ja mallin tilalla 400, eikä niitä laskettu ennusteiksi.
+Koskemattomassa testijoukon ulkopuolisessa aineistossa tarkkuus oli
+
+71.67 %, **71.67%**, kun taas **68.33%**
+enemmistöluokan vertailutaso oli **26.32%** (26.32 % (5 tapausta 19:stä););
+kuolemaluokan palautus oli **92.68%** (92.68 % (38 tapausta 41:stä)). Nämä ovat eri rivejä ja
+mittareita kuin edellä esitetyt ristivalidoinnin tulokset. Kerättiin vain luokkatunnisteet,
+joten testijoukon ulkopuolista AUC-arvoa ei laskettu.
+
+Käyttöönoton jälkeen tarkistettiin natiivi Test-välilehti. Käyttäjän käynnistämä pyyntö
+näytti ilmoituksen **Testin suorittaminen mallille epäonnistui: verkkovirhe**, joten päättelyä selaimessa ei ole
+vahvistettu palvelun onnistuneista tarkistuksista huolimatta. Tämä ei tarkoita, että
+käyttöönotto onnistuisi vain käyttöliittymässä tai että käyttöliittymä toimisi päästä päähän. Oppitunnissa 19 käsitellään erillisen
+SDK:lla koulutetun mallin tuloksia. Myös omat kiintiösi, käyttöoikeutesi, ympäristöjen
+yhteensopivuus, käyttöönotto, kustannukset ja siivous on vielä tarkistettava;
+aiempi tarkistus ei ole takuu eikä kliininen validointi.
+
+## Harjoittele
+
+Suorita [tehtävä](assignment.md). Jos pilvipalvelun käyttö ei ole mahdollista, palauta
+aineistosopimus ja kommentoitu määrityssuunnitelma, jossa käytännön vaiheet on nimenomaisesti
+merkitty estyneiksi; älä keksi kuvakaappauksia tai mittareita.
+
+Lisätietoja perinteisestä koneoppimisesta saat Microsoftin
+[ML for Beginners -luokittelukurssista](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+. Se täydentää arviointiin liittyviä käsitteitä muuttamatta tämän oppitunnin alustaa.
+
+Erillisenä valinnaisena aiheena voit tutustua Microsoftin
+[Generative AI for Beginners -kurssiin](https://github.com/microsoft/generative-ai-for-beginners).
+. Sen generatiivisen tekoälyn sovellusoppitunnit eivät korvaa tätä perinteistä Azure ML
+Studio -koetta eivätkä lisää tehtävän vaatimuksia.
+
+## Ratkaisun läpikäynti
+
+Vertaa määrityksiäsi oppitunnin 19 taulukkoon ja rajatun työn asetuksiin
+[oppitunnissa 19](../19-Azure/README.md). Sen viiteaineistossa on paikallisten pyyntöjen tarkistuksia
+ja valinnainen suojattu Azure-työnkulku. Eri voittava algoritmi tai
+ennuste ei itsessään ole virhe.
+
+Tarkista sen sijaan, että kohde ja/ominaisuudet ovat oikein, testijoukko pidettiin erillään,
+mittarit ovat äärellisiä, tietojen alkuperä on kirjattu ja siivous on varmennettu. Puuttuva kiintiö
+tai epäonnistunut koulutusajo tulee dokumentoida rehellisesti.
+
+## Tietovisa
+
+1. Miksi seurantamittaus on jätettävä pois perustason ennusteesta?
+2. Miksi korkea validoinnin AUC ei osoita kliinistä hyödyllisyyttä?
+
+## Luvun kertaus
+
+Yhdistit aineistoa koskevat päätökset Studion AutoML-työnkulkuun ja opit
+erottamaan pienen opetuskokeilun operatiivisesta järjestelmästä. Seuraavalla
+oppitunnilla toteutat samat päätökset tuetulla SDK v2:lla.
+
+[Luentoa seuraava tietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+
+## Kertaus ja itseopiskelu
+
+Lähteet tarkistettu 11. joulukuuta 2026:
+
+- [AutoML:n määrittäminen](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Hallinnoidut MLflow-päätepisteet ja syötemuoto](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Todentaminen verkkopäätepisteissä](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [UCI-aineisto ja lähdemerkintä](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
+
+Tietovaraston vanhemmat kuvakaappaukset ovat historiallisia esimerkkejä, eivät todisteita
+käyttöliittymän nykyisestä toiminnasta. Azure Container Instances -palvelun poistamisesta käytöstä ei väitetä mitään;
+tällä kurssilla valitaan nyt todennetut hallinnoidut päätepisteet.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskääntämistä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

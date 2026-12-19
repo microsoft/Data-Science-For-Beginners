@@ -1,24 +1,24 @@
 # Panduan Pemecahan Masalah
 
-Panduan ini memberikan solusi untuk masalah umum yang mungkin Anda temui saat bekerja dengan kurikulum Data Science untuk Pemula.
+Panduan ini menyediakan solusi untuk masalah umum yang mungkin Anda temui saat menggunakan kurikulum Data Science for Beginners.
 
 ## Daftar Isi
 
-- [Masalah Python dan Jupyter](../..)
-- [Masalah Paket dan Ketergantungan](../..)
-- [Masalah Jupyter Notebook](../..)
-- [Masalah Aplikasi Kuis](../..)
-- [Masalah Git dan GitHub](../..)
-- [Masalah Dokumentasi Docsify](../..)
-- [Masalah Data dan File](../..)
-- [Masalah Performa](../..)
-- [Mendapatkan Bantuan Tambahan](../..)
+- [Masalah Python dan Jupyter](#python-and-jupyter-issues)
+- [Masalah Paket dan Dependensi](#package-and-dependency-issues)
+- [Masalah Jupyter Notebook](#jupyter-notebook-issues)
+- [Masalah Aplikasi Kuis](#quiz-application-issues)
+- [Masalah Git dan GitHub](#git-and-github-issues)
+- [Masalah Dokumentasi Docsify](#docsify-documentation-issues)
+- [Masalah Data dan File](#data-and-file-issues)
+- [Masalah Kinerja](#performance-issues)
+- [Mendapatkan Bantuan Tambahan](#getting-additional-help)
 
 ## Masalah Python dan Jupyter
 
-### Python Tidak Ditemukan atau Versi Salah
+### Python Tidak Ditemukan atau Versinya Salah
 
-**Masalah:** `python: command not found` atau versi Python salah
+**Masalah:** `python: command not found` atau versi Python yang salah
 
 **Solusi:**
 
@@ -37,9 +37,10 @@ python3 -m pip install jupyter
 ```
 
 **Solusi untuk Windows:**
+
 1. Instal ulang Python dari [python.org](https://www.python.org/)
 2. Saat instalasi, centang "Add Python to PATH"
-3. Restart terminal/command prompt Anda
+3. Mulai ulang terminal/prompt perintah
 
 ### Masalah Aktivasi Lingkungan Virtual
 
@@ -48,33 +49,33 @@ python3 -m pip install jupyter
 **Solusi:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
 **Verifikasi aktivasi:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Masalah Kernel Jupyter
 
-**Masalah:** "Kernel tidak ditemukan" atau "Kernel terus mati"
+**Masalah:** "Kernel tidak ditemukan" atau "Kernel terus berhenti"
 
 **Solusi:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Masalah:** Versi Python salah di Jupyter
+**Masalah:** Versi Python yang salah di Jupyter
 
 **Solusi:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,9 +105,9 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Masalah Paket dan Ketergantungan
+## Masalah Paket dan Dependensi
 
-### Kesalahan Import
+### Kesalahan Impor
 
 **Masalah:** `ModuleNotFoundError: No module named 'pandas'` (atau paket lainnya)
 
@@ -120,7 +122,7 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
@@ -146,13 +148,7 @@ pip install package-name
 
 **Solusi:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+Periksa jam sistem, pengaturan proksi, dan rantai sertifikat. Pada jaringan yang dikelola, mintalah administrator Anda memberikan konfigurasi paket dan sertifikat CA yang disetujui. Biarkan verifikasi sertifikat tetap aktif; jangan gunakan `--trusted-host` untuk melewati pemeriksaan kepercayaan yang gagal. Jangan salin alamat umpan privat atau kredensial ke dalam file kursus.
 
 ### Konflik Versi Paket
 
@@ -165,40 +161,35 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Masalah Jupyter Notebook
 
-### Jupyter Tidak Mau Mulai
+### Jupyter Tidak Dapat Dimulai
 
-**Masalah:** Perintah `jupyter notebook` tidak ditemukan
+**Masalah:** `jupyter lab` perintah tidak ditemukan
 
 **Solusi:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook Tidak Mau Dimuat atau Disimpan
+### Notebook Tidak Dapat Dimuat atau Disimpan
 
 **Masalah:** "Notebook gagal dimuat" atau kesalahan saat menyimpan
 
 **Solusi:**
 
 1. Periksa izin file
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
@@ -206,30 +197,28 @@ chmod 644 notebook.ipynb  # If needed
 ```
 
 2. Periksa apakah file rusak
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Hapus cache Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. Tutup dan buka kembali JupyterLab setelah menyimpan salinan pekerjaan Anda. Jika file itu sendiri bukan JSON yang valid, menghapus cache browser tidak akan memperbaikinya; bandingkan dengan versi asli di repositori tanpa menimpa pekerjaan yang belum disimpan.
 
-### Sel Tidak Mau Dieksekusi
+### Sel Tidak Dapat Dieksekusi
 
-**Masalah:** Sel macet di "In [*]" atau membutuhkan waktu lama
+**Masalah:** Sel macet pada "In [*]" atau memerlukan waktu sangat lama
 
 **Solusi:**
 
 1. **Hentikan kernel**: Klik tombol "Interrupt" atau tekan `I, I`
-2. **Restart kernel**: Menu Kernel → Restart
-3. **Periksa apakah ada loop tak berujung** dalam kode Anda
-4. **Hapus output**: Cell → All Output → Clear
+2. **Mulai ulang kernel**: Menu Kernel → Restart
+3. **Periksa apakah ada loop tak terbatas** dalam kode Anda
+4. **Hapus keluaran**: Cell → All Output → Clear
 
-### Grafik Tidak Tampil
+### Plot Tidak Ditampilkan
 
-**Masalah:** Grafik `matplotlib` tidak muncul di notebook
+**Masalah:** `matplotlib` plot tidak muncul di notebook
 
 **Solusi:**
 
@@ -244,36 +233,31 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternatif untuk grafik interaktif:**
+**Plot interaktif opsional:** instal `ipympl` backend yang kompatibel di lingkungan Anda sebelum menggunakan magic khusus notebook berikut. Pemeriksaan kursus standar menggunakan plot statis dan tidak memerlukannya.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## Masalah Aplikasi Kuis
 
-### npm install Gagal
+### npm ci Gagal
 
-**Masalah:** Kesalahan saat menjalankan `npm install`
+**Masalah:** Kesalahan selama `npm ci`
 
 **Solusi:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Aplikasi Kuis Tidak Mau Mulai
+Pertahankan lockfile yang disertakan di repositori. Jangan hapus atau gunakan `--legacy-peer-deps` untuk menyembunyikan konflik dependensi. Jika kesalahan berkaitan dengan autentikasi atau jaringan, gunakan konfigurasi paket yang disetujui organisasi Anda. Sertakan kesalahan persis dan versi runtime dalam permintaan dukungan, tetapi hapus token dan detail host privat.
+
+### Aplikasi Kuis Tidak Dapat Dimulai
 
 **Masalah:** `npm run serve` gagal
 
@@ -281,43 +265,34 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
 ### Port Sudah Digunakan
 
-**Masalah:** "Port 8080 sudah digunakan"
+**Masalah:** Port default aplikasi kuis, 5173, sudah digunakan.
 
-**Solusi:**
+**Solusi:** Gunakan alamat yang ditampilkan oleh Vite, yang mungkin memilih port lain, atau pilih port yang belum digunakan secara eksplisit. Jangan hentikan aplikasi lain yang tidak terkait hanya untuk membebaskan port.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
 ### Kuis Tidak Dimuat atau Halaman Kosong
 
-**Masalah:** Aplikasi kuis dimuat tetapi menunjukkan halaman kosong
+**Masalah:** Aplikasi kuis dimuat tetapi menampilkan halaman kosong
 
 **Solusi:**
 
-1. Periksa konsol browser untuk kesalahan (F12)
+1. Periksa kesalahan di konsol browser (F12)
 2. Hapus cache dan cookie browser
 3. Coba browser lain
 4. Pastikan JavaScript diaktifkan
@@ -338,12 +313,14 @@ npm run serve
 **Solusi:**
 
 **Windows:**
+
 - Instal Git dari [git-scm.com](https://git-scm.com/)
-- Restart terminal setelah instalasi
+- Mulai ulang terminal setelah instalasi
 
 **macOS:**
 
-> **Catatan:** Jika Anda belum menginstal Homebrew, ikuti instruksi di [https://brew.sh/](https://brew.sh/) untuk menginstalnya terlebih dahulu.
+> **Catatan:** Jika Homebrew belum terinstal, ikuti petunjuk di [https://brew.sh/](https://brew.sh/) untuk menginstalnya terlebih dahulu.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,12 +330,13 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Clone Gagal
+### Kloning Gagal
 
 **Masalah:** `git clone` gagal dengan kesalahan autentikasi
 
@@ -437,16 +415,16 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### Gambar Tidak Tampil
+### Gambar Tidak Ditampilkan
 
-**Masalah:** Gambar menunjukkan ikon tautan rusak
+**Masalah:** Gambar menampilkan ikon tautan rusak
 
 **Solusi:**
 
-1. Periksa apakah jalur gambar bersifat relatif
+1. Pastikan jalur gambar bersifat relatif
 2. Pastikan file gambar ada di repositori
 3. Hapus cache browser
-4. Verifikasi ekstensi file sesuai (case-sensitive pada beberapa sistem)
+4. Pastikan ekstensi file cocok (peka huruf besar-kecil di beberapa sistem)
 
 ## Masalah Data dan File
 
@@ -473,7 +451,7 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### Kesalahan Membaca CSV
+### Kesalahan Pembacaan CSV
 
 **Masalah:** Kesalahan saat membaca file CSV
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Kesalahan Memori dengan Dataset Besar
+### Kesalahan Memori pada Kumpulan Data Besar
 
 **Masalah:** `MemoryError` saat memuat file besar
 
 **Solusi:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -518,20 +497,21 @@ df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 ```
 
-## Masalah Performa
+## Masalah Kinerja
 
-### Performa Notebook Lambat
+### Kinerja Notebook Lambat
 
 **Masalah:** Notebook berjalan sangat lambat
 
 **Solusi:**
 
-1. **Restart kernel dan hapus output**
+1. **Mulai ulang kernel dan hapus keluaran**
    - Kernel → Restart & Clear Output
 
 2. **Tutup notebook yang tidak digunakan**
 
 3. **Optimalkan kode:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,22 +523,24 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Ambil sampel dataset besar:**
+4. **Ambil sampel dari kumpulan data besar:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Browser Crash
+### Browser Terhenti
 
-**Masalah:** Browser crash atau tidak responsif
+**Masalah:** Browser terhenti atau tidak merespons
 
 **Solusi:**
 
 1. Tutup tab yang tidak digunakan
 2. Hapus cache browser
-3. Tingkatkan memori browser (Chrome: `chrome://settings/system`)
-4. Gunakan JupyterLab sebagai alternatif:
+3. Tambah memori browser (Chrome: `chrome://settings/system`)
+4. Gunakan JupyterLab sebagai gantinya:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -569,24 +551,25 @@ jupyter lab
 ### Sebelum Meminta Bantuan
 
 1. Periksa panduan pemecahan masalah ini
-2. Cari di [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+2. Telusuri [Masalah GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 3. Tinjau [INSTALLATION.md](INSTALLATION.md) dan [USAGE.md](USAGE.md)
-4. Coba cari pesan kesalahan secara online
+4. Coba telusuri pesan kesalahan secara online
 
 ### Cara Meminta Bantuan
 
 Saat membuat issue atau meminta bantuan, sertakan:
 
-1. **Sistem Operasi**: Windows, macOS, atau Linux (distribusi mana)
+1. **Sistem Operasi**: Windows, macOS, atau Linux (distribusi yang digunakan)
 2. **Versi Python**: Jalankan `python --version`
 3. **Pesan Kesalahan**: Salin pesan kesalahan lengkap
 4. **Langkah untuk Mereproduksi**: Apa yang Anda lakukan sebelum kesalahan terjadi
-5. **Apa yang Sudah Dicoba**: Solusi yang sudah Anda coba
+5. **Yang Sudah Anda Coba**: Solusi yang sudah Anda coba
 
 **Contoh:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Saat membuat issue atau meminta bantuan, sertakan:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
 ### Sumber Daya Komunitas
 
-- **GitHub Issues**: [Buat issue](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Bergabung dengan komunitas kami](https://aka.ms/ds4beginners/discord)
-- **Diskusi**: [Diskusi GitHub](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **Masalah GitHub**: [Laporkan bug pelajaran atau contoh yang dapat direproduksi](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Ajukan pertanyaan tentang kursus atau penyiapan di kanal khusus](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Forum Tanya Jawab](https://docs.microsoft.com/answers/)
 
 ### Dokumentasi Terkait
 
-- [INSTALLATION.md](INSTALLATION.md) - Instruksi pengaturan
+- [INSTALLATION.md](INSTALLATION.md) - Petunjuk penyiapan
 - [USAGE.md](USAGE.md) - Cara menggunakan kurikulum
 - [CONTRIBUTING.md](CONTRIBUTING.md) - Cara berkontribusi
-- [README.md](README.md) - Gambaran proyek
+- [README.md](README.md) - Ikhtisar proyek
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

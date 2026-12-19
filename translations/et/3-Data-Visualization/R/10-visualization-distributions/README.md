@@ -1,174 +1,191 @@
-# Andmete jaotuse visualiseerimine
+# Jaotuste visualiseerimine
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Sketšmärkmik, mis võtab kokku jaotused ja histogrammid](../../../../../translated_images/et/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Andmete jaotuse visualiseerimine - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Jaotuste visualiseerimine – _Sketšmärkmik: [@nitya](https://twitter.com/nitya)_ |
 
-Eelmises tunnis õppisite huvitavaid fakte Minnesota lindude andmestiku kohta. Leidsite vigaseid andmeid, visualiseerides kõrvalekaldeid, ja uurisite erinevusi lindude kategooriate vahel nende maksimaalse pikkuse järgi.
+Eelmises õppetunnis uurisid kahtlasi tiivaulatuse väärtusi ja võrdlesid linnurühmi pikkuse järgi. Siin uurid, kuidas mõõtmistulemused loetletud liikide vahel jaotuvad. Kahtlane väärtus väärib uurimist, kuid hälbiv väärtus ei ole automaatselt viga.
 
-## [Eelloengu viktoriin](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
-## Uurime lindude andmestikku
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Üks viis andmete sügavamaks uurimiseks on vaadata nende jaotust ehk seda, kuidas andmed on telje ulatuses organiseeritud. Näiteks võiksite teada saada, kuidas on jaotunud Minnesota lindude maksimaalne tiivaulatus või maksimaalne kehamass.
+## Tutvu lindude andmestikuga
 
-Avastame mõned faktid selle andmestiku jaotuste kohta. Oma R konsoolis importige `ggplot2` ja andmebaas. Eemaldage andmebaasist kõrvalekalded, nagu tegite eelmises teemas.
+Veel üks viis andmetesse süveneda on vaadata nende jaotust ehk seda, kuidas andmed paiknevad teljel. Näiteks võid soovida teada saada, kuidas jaotuvad Minnesota lindude maksimaalne tiivaulatus või maksimaalne kehamass. 
+
+Käivita R selles õppetunni kataloogis, kus on `ggplot2` juba installitud (vaata [R-i seadistamise ja valideerimise juhendit](../README.md)). Kehamassi histogrammide puhul kasuta kõiki linde: 9. õppetunni ainult tiivaulatust hõlmav filter kehamassi puhul ei kehti.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Nimi                         | Teaduslik nimi         | Kategooria            | Selts        | Sugukond | Perekond    | Kaitsestaatus       | MinPikkus | MaxPikkus | MinKehamass | MaxKehamass | MinTiivaulatus | MaxTiivaulatus |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Mustkõht-vilepart            | Dendrocygna autumnalis | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Kollakas-vilepart            | Dendrocygna bicolor    | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Lumehani                     | Anser caerulescens     | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Rossi hani                   | Anser rossii           | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Suur-valgehan                | Anser albifrons        | Pardid/Haned/Vesilinnud | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Üldiselt saate andmete jaotust kiiresti vaadata hajuvusdiagrammi abil, nagu tegime eelmises tunnis:
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Mustakõht-vilepart | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Kollakaspruun vilepart       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Lumihani                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Rossi hani                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Suur-laukhani  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Üldiselt saad andmete jaotust kiiresti uurida hajuvusdiagrammi abil, nagu tegime eelmises õppetunnis:
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
-![maksimaalne pikkus seltsi järgi](../../../../../translated_images/et/max-length-per-order.e5b283d952c78c12.webp)
 
-See annab ülevaate lindude pikkuse jaotusest seltsi järgi, kuid see pole parim viis tõeliste jaotuste kuvamiseks. Selle ülesande jaoks kasutatakse tavaliselt histogrammi.
-## Töötamine histogrammidega
+![maksimaalne pikkus seltside kaupa](../../../../../translated_images/et/max-length-per-order.e5b283d952c78c12.webp)
 
-`ggplot2` pakub väga häid viise andmete jaotuse visualiseerimiseks histogrammide abil. See diagrammitüüp sarnaneb tulpdiagrammiga, kus jaotust saab näha tulpade tõusu ja languse kaudu. Histogrammi loomiseks on vaja numbrilisi andmeid. Histogrammi loomiseks saate määrata diagrammi tüübi 'hist' histogrammi jaoks. See diagramm näitab MaxBodyMass jaotust kogu andmestiku numbriliste andmete ulatuses. Jagades andmete massiivi väiksemateks osadeks, saab kuvada andmete väärtuste jaotust:
+Iga punkt tähistab ühe liigi maksimaalset pikkust sentimeetrites, rühmitatuna bioloogilise seltsi järgi. Et näha, kui palju liike mõõtmise igasse vahemikku kuulub, kasuta histogrammi.
+
+## Histogrammidega töötamine
+
+Üks **histogramm** jagab arvväärtused intervallideks, mida nimetatakse **klassideks**, ning loendab seejärel igas intervallis olevad vaatlused. Erinevalt nimega kategooriate tulpdiagrammist järgib selle horisontaaltelg arvulist skaalat. ggplot2-s joonistab need tulbad `geom_histogram()` . Siin tähistab iga rida üht liiki, mitte üht üksikut lindu.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
+
 ![jaotus kogu andmestikus](../../../../../translated_images/et/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-Nagu näete, kuulub enamik 400+ linnust selles andmestikus Max Body Mass väärtusega alla 2000. Saate andmetest rohkem aru, kui muudate `bins` parameetri kõrgemaks, näiteks 30:
+Enamiku loetletud liikide maksimaalne kehamass on alla 2000 g. Peenema detailsuse nägemiseks proovi 10 asemel 30 klassi. Klasside valik muudab kujutist, mitte algseid vaatlusi:
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![jaotus-30bins](../../../../../translated_images/et/distribution-30bins.6a3921ea7a421bf7.webp)
+![jaotus-30-klassiga](../../../../../translated_images/et/distribution-30bins.6a3921ea7a421bf7.webp)
 
-See diagramm näitab jaotust veidi detailsemalt. Vähem vasakule kaldu diagrammi saab luua, kui valite andmed ainult teatud vahemikus:
+Kogu jaotus on **paremale viltu**: — enamik vaatlusi paikneb väikeste väärtuste juures ja pikem saba ulatub suuremate massideni. Väiksemate liikide uurimiseks vali alamhulk, kuid kirjelda filtrit selgelt, sest uus diagramm ei esinda enam kõiki liike.
 
-Filtreerige oma andmed, et saada ainult need linnud, kelle kehamass on alla 60, ja kuvage 30 `bins`:
+Filtreeri andmeid nii, et alles jääksid ainult need linnud, kelle maksimaalne kehamass on suurem kui 1 ja väiksem kui 60 grammi, ning kuva 40 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
 ![filtreeritud histogramm](../../../../../translated_images/et/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Proovige mõnda muud filtrit ja andmepunkti. Andmete täieliku jaotuse nägemiseks eemaldage `['MaxBodyMass']` filter, et kuvada märgistatud jaotused.
+✅ Kõigi 443 liigi juurde naasmiseks kasuta `data=birds` selle asemel `data=birds_filtered_1`. Sama mõõtmise valimiseks kasuta `aes(x=MaxBodyMass)` .
 
-Histogramm pakub ka mõningaid toredaid värvi- ja märgistuse täiustusi, mida proovida:
+Histogrammi juures tasub proovida ka mõningaid värvi- ja sildistamisvõimalusi:
 
-Looge 2D histogramm, et võrrelda kahe jaotuse vahelist seost. Võrdleme `MaxBodyMass` ja `MaxLength`. `ggplot2` pakub sisseehitatud viisi kokkulangevuse kuvamiseks heledamate värvide abil:
+Kahemõõtmeline **histogramm** jagab kaks arvulist telge ristkülikukujulisteks klassideks. Iga ristküliku värv näitab, kui palju vaatlusi jääb vastavasse vahemike paari. Võrdle maksimaalset kehamassi grammides maksimaalse pikkusega sentimeetrites:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Tundub, et nende kahe elemendi vahel on oodatud korrelatsioon mööda oodatud telge, kus üks kokkulangevuse punkt on eriti tugev:
 
-![2d diagramm](../../../../../translated_images/et/2d-plot.c504786f439bd7eb.webp)
+Värviskaala näitab liikide arvu, mitte korrelatsiooni tugevust. Uuri, kuhu vaatlused koonduvad, ja seejärel kontrolli, kas näiline seos püsib ka klasside valikut muutes.
 
-Histogrammid töötavad vaikimisi hästi numbriliste andmetega. Aga mis siis, kui peate nägema jaotusi tekstiliste andmete järgi? 
-## Uurime andmestikku jaotuste leidmiseks tekstiliste andmete abil 
+![2D-diagramm](../../../../../translated_images/et/2d-plot.c504786f439bd7eb.webp)
 
-See andmestik sisaldab ka head teavet lindude kategooria, perekonna, liigi ja sugukonna kohta ning nende kaitsestaatuse kohta. Uurime seda kaitsestaatuse teavet. Milline on lindude jaotus nende kaitsestaatuse järgi?
+Arvandmete puhul töötavad histogrammid vaikimisi hästi. Aga kuidas näha jaotusi tekstiandmete põhjal? 
 
-> ✅ Andmestikus kasutatakse mitmeid lühendeid kaitsestaatuse kirjeldamiseks. Need lühendid pärinevad [IUCN Red List Categories](https://www.iucnredlist.org/) organisatsioonilt, mis kataloogib liikide staatust.
+## Uuri tekstiandmete jaotusi andmestikus 
+
+See andmestik sisaldab ka head teavet lindude kategooria, perekonna, liigi ja sugukonna ning looduskaitselise seisundi kohta. Süveneme sellesse looduskaitselisse teabesse. Milline on lindude jaotus looduskaitselise seisundi järgi?
+
+> ✅ Andmestikus kasutatakse looduskaitselise seisundi kirjeldamiseks mitut lühendit. Need lühendid pärinevad organisatsiooni [IUCN ohustatud liikide punase nimestiku kategooriatest](https://www.iucnredlist.org/), mis kataloogib liikide seisundeid.
 > 
-> - CR: Kriitiliselt ohustatud
-> - EN: Ohustatud
-> - EX: Väljasurnud
-> - LC: Vähem muret tekitav
-> - NT: Ohulähedane
-> - VU: Haavatav
+> - CR: kriitilises seisundis
+> - EN: ohustatud
+> - EX: väljasurnud
+> - LC: soodsas seisundis
+> - NT: ohulähedane
+> - VU: ohualdis
 
-Need on tekstipõhised väärtused, seega peate histogrammi loomiseks tegema teisenduse. Kasutades filtritudBirds andmeraami, kuvage selle kaitsestaatus koos minimaalse tiivaulatusega. Mida te näete? 
+Rühmita minimaalsed tiivaulatused looduskaitselise seisundi järgi, kasutades kõigi rühmade jaoks samu klassipiire. Virnastatud histogramm liidab loendused vertikaalselt; ülekate joonistab läbipaistvad tulbad üksteise peale, kõrgusi liitmata. Säilita algsed seisundikoodid ja seo sildid nimetuste, mitte juhusliku järjestuse järgi.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
-![tiivaulatus ja kaitsestaatuse seos](../../../../../translated_images/et/wingspan-conservation-collation.4024e9aa6910866a.webp)
+![tiivaulatus ja looduskaitseline staatus](../../../../../translated_images/et/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Tundub, et minimaalse tiivaulatuse ja kaitsestaatuse vahel pole head korrelatsiooni. Testige selle meetodiga andmestiku teisi elemente. Võite proovida ka erinevaid filtreid. Kas leiate korrelatsiooni?
+193 liigist koosnev alamhulk sisaldab LC=179, NT=10, VU=3 ja EN=1. Toorloendused peegeldavad valdavalt LC-rühma; need ei tõesta, et tiivaulatus ennustab looduskaitselist seisundit. Ajaloolistel piltidel on varasemad versioonid; kasuta praeguse koodi ühiseid klassisilte ja kogusummasid.
 
-## Tiheduse diagrammid
+## Tihedusdiagrammid
 
-Võib-olla olete märganud, et seni vaadatud histogrammid on "astmelised" ega voola sujuvalt kaares. Sujuvama tiheduse diagrammi kuvamiseks võite proovida tiheduse diagrammi.
+Tuumatiheduse hinnang ehk **tuumatiheduse hinnang (KDE)** joonistab arvulise jaotuse sujuva hinnangu. Vertikaaltelg näitab tõenäosustihedust, mitte loendust: normaliseeritud kõvera alune pindala on 1. See ei ole seotud lindude asustustihedusega, mille arvutamiseks oleks vaja üksiklindude arvu pindalaühiku kohta.
 
-Töötame nüüd tiheduse diagrammidega!
+Kasuta `geom_density()` minimaalse tiivaulatuse jaotuse hindamiseks:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
-![tiheduse diagramm](../../../../../translated_images/et/density-plot.675ccf865b76c690.webp)
 
-Näete, kuidas diagramm kajastab varasemat minimaalse tiivaulatuse diagrammi; see on lihtsalt veidi sujuvam. Kui soovite uuesti vaadata seda sakilist MaxBodyMass joont teises loodud diagrammis, saate selle väga hästi siluda, luues selle uuesti selle meetodiga:
+![tihedusdiagramm](../../../../../translated_images/et/density-plot.675ccf865b76c690.webp)
+
+Kõver võtab kokku samad minimaalse tiivaulatuse vaatlused nagu histogramm, kuid selle kõrgus ei ole tulpade loendusega otseselt võrreldav. Silumine võib varjata struktuuri või ulatuda mõõtmise lubatud piiridest kaugemale. Hinda nüüd vaatluste põhjal maksimaalse kehamassi jaotust:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
+
 ![kehamassi tihedus](../../../../../translated_images/et/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Kui soovite sujuvat, kuid mitte liiga sujuvat joont, muutke `adjust` parameetrit: 
+Silumisparameeter ehk **ribalaius** määrab silumise tugevuse. Väiksem `adjust` toob esile rohkem kohalikku varieeruvust; suurem väärtus silub rohkem. Kumbki säte pole automaatselt täpsem:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![vähem sujuv kehamass](../../../../../translated_images/et/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-✅ Lugege selle diagrammitüübi jaoks saadaolevate parameetrite kohta ja katsetage!
+![vähem silutud kehamass](../../../../../translated_images/et/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-See diagrammitüüp pakub kaunilt selgitavaid visualiseeringuid. Näiteks mõne koodirea abil saate näidata maksimaalse kehamassi tihedust lindude seltsi järgi:
+✅ Loe selle diagrammitüübi saadaolevate parameetrite kohta ja katseta nendega!
+
+Võrdle kehamassi jaotusi bioloogiliste seltside kaupa. Iga rühma kõvera alune pindala on 1, seega võrdled kujusid, mitte rühmade suurusi. Lisa diagrammi kõrvale loendustabel, mis näitab, kui palju andmeid iga kõverat toetab:
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
-![kehamass seltsi järgi](../../../../../translated_images/et/bodymass-per-order.9d2b065dd931b928.webp)
+
+Tiheduskõver kuvatakse ainult rühmadele, milles on vähemalt viis erinevat vaatlust. See õpetlik piirang aitab vältida sujuva kõvera sobitamist ühele vaatlusele; see ei ole statistiline garantii. Väikseid rühmi uuri punktide abil.
+![kehamass seltside kaupa](../../../../../translated_images/et/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Väljakutse
 
-Histogrammid on keerukamad diagrammitüübid kui lihtsad hajuvusdiagrammid, tulpdiagrammid või joondiagrammid. Otsige internetist häid näiteid histogrammide kasutamise kohta. Kuidas neid kasutatakse, mida need näitavad ja millistes valdkondades või uurimisvaldkondades neid tavaliselt kasutatakse?
+Leia näiteid histogrammide kasutamisest mõnes teises valdkonnas. Millist mõõtmist kujutatakse, mida iga klass loendab ja kuidas mõjutab klassi laius loo tõlgendamist? Keerukam diagramm ei ole automaatselt kasulikum.
 
-## [Järelloengu viktoriin](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Selles tunnis kasutasite `ggplot2` ja hakkasite looma keerukamaid diagramme. Tehke uurimistööd `geom_density_2d()` kohta, mis on "pidev tõenäosuse tiheduse kõver ühes või mitmes dimensioonis". Lugege [dokumentatsiooni](https://ggplot2.tidyverse.org/reference/geom_density_2d.html), et mõista, kuidas see töötab.
+Kasutasid `ggplot2` arvuliste jaotuste võrdlemiseks. Edasiseks harjutamiseks uuri `geom_density_2d()`, mis joonistab kahe arvulise tunnuse hinnangulise tiheduse samajooned. Loe [dokumentatsiooni](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) ja võrdle samade vaatluste samajooni hajuvusdiagrammiga.
 
 ## Ülesanne
 
-[Rakendage oma oskusi](assignment.md)
+[Rakenda oma oskusi](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

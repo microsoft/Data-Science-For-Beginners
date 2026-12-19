@@ -1,37 +1,20 @@
-# Asignación: Escenarios de Ciencia de Datos
+# Referencia: escenarios de ciencia de datos
 
-En esta primera asignación, te pedimos que pienses en algún proceso o problema de la vida real en diferentes dominios de problemas, y cómo podrías mejorarlo utilizando el proceso de Ciencia de Datos. Reflexiona sobre lo siguiente:
+Estos son enfoques posibles, no instrucciones para recopilar datos personales. Una respuesta útil comienza con una pregunta y recopila solo lo necesario para responderla.
 
-1. ¿Qué datos puedes recopilar?
-1. ¿Cómo los recopilarías?
-1. ¿Cómo almacenarías los datos? ¿Qué tan grandes podrían ser los datos?
-1. ¿Qué información podrías obtener de estos datos? ¿Qué decisiones podríamos tomar basándonos en los datos?
+| Ámbito | Pregunta y datos mínimos | Recopilación y almacenamiento | Posibles conclusiones y limitaciones | Medidas de protección |
+|---|---|---|---|---|
+| Educación | ¿Qué conceptos necesitan explicaciones más claras? Recopile comentarios anónimos opcionales y resultados agregados de las preguntas de los cuestionarios. | Ofrezca formularios de comentarios accesibles; almacene los recuentos agregados en una tabla de acceso restringido y elimine las respuestas sin procesar después de revisarlas. | Identifique los conceptos difíciles, no a los «estudiantes con bajo rendimiento». La asistencia y las calificaciones por sí solas no permiten establecer la causa; el trabajo, la discapacidad y las responsabilidades de cuidado pueden afectar la participación. | No utilice reconocimiento facial, seguimiento de dispositivos ni clasificaciones públicas de asistencia. Evite los grupos pequeños que puedan revelar identidades; ofrezca una forma de responder que no sea digital. |
+| Vacunación | ¿Qué horarios de citas en la clínica tienen menos demanda? Utilice datos agregados de reservas, disponibilidad y tiempos de espera por zonas suficientemente grandes. | Utilice resúmenes autorizados de la clínica; mantenga los datos operativos por separado, con acceso restringido y un período de conservación definido. | Ajuste los horarios de la clínica o el transporte accesible; una baja tasa de reservas no demuestra falta de voluntad para vacunarse. | No publique historiales médicos individuales ni penalice a las personas según su estado de vacunación inferido. Revise con la comunidad las barreras de acceso. |
+| Productividad | ¿En qué momentos siento que puedo concentrarme mejor? Registre voluntariamente la duración de las tareas y una valoración general de energía. | Una hoja de cálculo personal y local, que revisaré semanalmente y eliminaré cuando ya no me sea útil. | Compare mis propios patrones sin afirmar que existe un horario óptimo universal ni que hay una relación causal. | No supervise las pantallas, los mensajes ni los dispositivos de sus compañeros de trabajo; evite registrar datos de otras personas. |
 
-Intenta pensar en 3 problemas/procesos diferentes y describe cada uno de los puntos anteriores para cada dominio de problema.
+## Evaluación
 
-Aquí hay algunos dominios de problemas y problemas que pueden ayudarte a comenzar a pensar:
+Una respuesta completa abarca tres ámbitos, justifica la recopilación y el almacenamiento, e indica lo que los datos **no pueden** demostrar, e incluye consentimiento, minimización, accesibilidad y conservación. Se aceptan soluciones alternativas si se explican sus contrapartidas.
 
-1. ¿Cómo puedes usar datos para mejorar el proceso educativo de los niños en las escuelas?
-1. ¿Cómo puedes usar datos para controlar la vacunación durante la pandemia?
-1. ¿Cómo puedes usar datos para asegurarte de ser productivo en el trabajo?
+---
 
-## Instrucciones
-
-Completa la siguiente tabla (sustituye los dominios de problemas sugeridos por los tuyos si es necesario):
-
-| Dominio del Problema | Problema | Qué datos recopilar | Cómo almacenar los datos | Qué información/decisiones podemos tomar | 
-|-----------------------|----------|---------------------|--------------------------|------------------------------------------|
-| Educación | En la universidad, típicamente tenemos baja asistencia a las clases, y tenemos la hipótesis de que los estudiantes que asisten a las clases en promedio obtienen mejores resultados en los exámenes. Queremos estimular la asistencia y probar la hipótesis. | Podemos rastrear la asistencia mediante fotos tomadas por la cámara de seguridad en clase, o rastreando las direcciones bluetooth/wifi de los teléfonos móviles de los estudiantes en clase. Los datos de los exámenes ya están disponibles en la base de datos de la universidad. | En caso de rastrear imágenes de cámaras de seguridad, necesitamos almacenar algunas (5-10) fotografías durante la clase (datos no estructurados), y luego usar IA para identificar las caras de los estudiantes (convertir los datos a forma estructurada). | Podemos calcular datos promedio de asistencia para cada estudiante y ver si hay alguna correlación con las calificaciones de los exámenes. Hablaremos más sobre correlación en la sección de [probabilidad y estadística](../../04-stats-and-probability/README.md). Para estimular la asistencia de los estudiantes, podemos publicar el índice de asistencia semanal en el portal de la escuela y sortear premios entre aquellos con mayor asistencia. |
-| Vacunación | | | | |
-| Productividad | | | | |
-
-> *Proporcionamos solo una respuesta como ejemplo, para que puedas tener una idea de lo que se espera en esta asignación.*
-
-## Rúbrica
-
-Excepcional | Adecuado | Necesita Mejorar
---- | --- | -- |
-Se identificaron fuentes de datos razonables, formas de almacenar los datos y posibles decisiones/información para todos los dominios de problemas | Algunos aspectos de la solución no están detallados, el almacenamiento de datos no se discute, al menos 2 dominios de problemas están descritos | Solo se describen partes de la solución de datos, solo se considera un dominio de problema.
-
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

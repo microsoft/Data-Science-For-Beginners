@@ -1,14 +1,20 @@
-# Linhas, Dispersões e Barras
+# Linhas, diagramas de dispersão e gráficos de barras
 
 ## Instruções
 
-Nesta lição, trabalhaste com gráficos de linhas, dispersões e gráficos de barras para mostrar factos interessantes sobre este conjunto de dados. Nesta tarefa, explora mais profundamente o conjunto de dados para descobrir um facto sobre um determinado tipo de ave. Por exemplo, cria um script que visualize todos os dados interessantes que conseguires encontrar sobre Gansos-das-neves. Usa os três gráficos mencionados acima para contar uma história no teu caderno.
+Nesta lição, explorou gráficos de linhas, diagramas de dispersão e gráficos de barras. Agora, escolha um grupo de espécies, como gansos, e compare as respetivas medições registadas num script R. Cada linha representa uma espécie, pelo que uma única espécie, como o ganso-das-neves, não fornece observações repetidas que permitam analisar uma distribuição ou uma tendência temporal.
 
-## Rubrica
+Utilize os três tipos de gráficos para contar uma história, explicando o que mede cada eixo e incluindo as unidades. Para um gráfico de linhas, ordene os dados por uma medição numérica e explique por que motivo é útil ligar os pontos; não dê a entender que a ordem alfabética das espécies representa o tempo. Indique uma limitação do conjunto de dados e apresente um breve resumo textual das suas conclusões em comentários ou num documento de acompanhamento.
 
-Exemplar | Adequado | Precisa de Melhorias
---- | --- | --- |
-Um script é apresentado com boas anotações, narrativa sólida e gráficos atrativos | O script está a faltar um destes elementos | O script está a faltar dois destes elementos
+## Grelha de avaliação
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+Excelente | Adequado | A melhorar
+--- | --- | -- |
+É apresentado um script com boas anotações, uma narrativa sólida e gráficos apelativos | Falta um destes elementos no script | Faltam dois destes elementos no script
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

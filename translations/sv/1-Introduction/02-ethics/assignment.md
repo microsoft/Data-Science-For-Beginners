@@ -2,25 +2,33 @@
 
 ## Instruktioner
 
-Du har lärt dig om olika [utmaningar inom dataetik](README.md#2-ethics-challenges) och sett exempel på [fallstudier](README.md#3-case-studies) som speglar utmaningar inom dataetik i verkliga sammanhang.
+Du har lärt dig om olika [utmaningar inom dataetik](README.md#2-ethics-challenges) och sett några exempel på [fallstudier](README.md#3-case-studies) som speglar utmaningar inom dataetik i verkliga sammanhang.
 
-I den här uppgiften ska du skriva din egen fallstudie som speglar en utmaning inom dataetik från din egen erfarenhet eller från ett relevant verkligt sammanhang som du är bekant med. Följ bara dessa steg:
+I den här uppgiften ska du skriva en egen fallstudie som speglar en utmaning inom dataetik från dina egna erfarenheter eller från ett relevant verkligt sammanhang som du känner till. Följ bara de här stegen:
 
-1. `Välj en utmaning inom dataetik`. Titta på [exemplen från lektionen](README.md#2-ethics-challenges) eller utforska exempel online som [Deon Checklist](https://deon.drivendata.org/examples/) för att få inspiration.
+1. `Pick a Data Ethics Challenge`. Titta på [lektionens exempel](README.md#2-ethics-challenges) eller utforska exempel på nätet, till exempel [Deon Checklist](https://deon.drivendata.org/examples/) för att få inspiration.
 
-2. `Beskriv ett verkligt exempel`. Tänk på en situation du har hört talas om (nyhetsrubriker, forskningsstudie etc.) eller upplevt (lokalsamhälle), där denna specifika utmaning inträffade. Fundera på de dataetiska frågorna kopplade till utmaningen – och diskutera de potentiella skadorna eller oavsiktliga konsekvenserna som uppstår på grund av detta problem. Bonuspoäng: fundera på potentiella lösningar eller processer som kan tillämpas här för att eliminera eller mildra den negativa påverkan av denna utmaning.
+2. `Describe a Real World Example`. Identifiera berörda personer, vilka data som samlades in, vem som fattade besluten och minst två möjliga skador. Skilj dokumenterade fakta från din tolkning. Föreslå en åtgärd för att minska varje skada, ange vem som skulle genomföra den och hur du skulle kontrollera om den hjälper. Diskutera en kvarstående risk.
 
-3. `Tillhandahåll en lista med relaterade resurser`. Dela en eller flera resurser (länkar till en artikel, ett personligt blogginlägg eller bild, onlineforskningspapper etc.) för att bevisa att detta var en verklig händelse. Bonuspoäng: dela resurser som också visar de potentiella skadorna och konsekvenserna av händelsen, eller lyfter fram positiva åtgärder som vidtagits för att förhindra att det händer igen.
+3. `Provide a Related Resources list`. Dela en eller flera resurser (länkar till en artikel, ett personligt blogginlägg eller en bild, en forskningsartikel på nätet etc.) som visar att detta inträffade i verkligheten. Extra poäng: dela resurser som också belyser möjliga skador och konsekvenser av händelsen eller visar positiva åtgärder som vidtagits för att förhindra att den upprepas.
 
 
 
-## Bedömningskriterier
+## Bedömningsmatris
 
-Föredömligt | Tillräckligt | Behöver förbättras
+Ange ett datum och minst en primärkälla (till exempel ett beslut från en tillsynsmyndighet eller en publicerad rapport från en organisation). Ta inte med privata personuppgifter från dina egna erfarenheter.
+
+Utmärkt | Tillräckligt | Behöver förbättras
 --- | --- | -- |
-En eller flera utmaningar inom dataetik identifieras. <br/> <br/> Fallstudien beskriver tydligt en verklig händelse som speglar denna utmaning och lyfter fram oönskade konsekvenser eller skador som den orsakade. <br/><br/> Det finns minst en länkad resurs som bevisar att detta inträffade. | En utmaning inom dataetik identifieras. <br/><br/> Minst en relevant skada eller konsekvens diskuteras kortfattat. <br/><br/> Diskussionen är dock begränsad eller saknar bevis på att det inträffade i verkligheten. | En utmaning inom dataetik identifieras. <br/><br/> Beskrivningen eller resurserna återspeglar dock inte tillräckligt utmaningen eller bevisar att den inträffade i verkligheten. |
+Identifierar berörda parter, två skador, daterade belägg, två genomförbara åtgärder och en kvarstående risk; skiljer fakta från tolkning | Identifierar en belagd händelse, berörda parter, minst en skada och en genomförbar åtgärd | Saknar belägg, berörda personer eller en genomförbar åtgärd |
+
+## Exempel på referensmetod
+
+För lektionens förlikning mellan FTC och Facebook från 2019 ska du hänvisa till FTC:s beslut i stället för att tillskriva det ett senare dataintrång. Förklara riskerna med oredovisad datadelning och verkningslöst samtycke; föreslå begränsningar av datainsamlingen och en samtyckesprocess som granskas oberoende. En granskning kan kontrollera efterlevnaden, men visar inte i sig att användarna förstår alla konsekvenser.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

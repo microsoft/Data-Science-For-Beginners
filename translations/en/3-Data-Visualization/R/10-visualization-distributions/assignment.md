@@ -2,15 +2,19 @@
 
 ## Instructions
 
-Up to this point, you’ve worked with the Minnesota birds dataset to uncover insights about bird counts and population density. Now, put these techniques into practice by exploring a different dataset, perhaps one from [Kaggle](https://www.kaggle.com/). Create an R script that tells a story about this dataset, and be sure to incorporate histograms in your analysis.
+So far, you have worked with the Minnesota birds dataset to explore counts of listed species and distributions of measurements such as body mass and wingspan. These records do not measure bird population density: that would require counts of individual birds per unit area. Practice these techniques with a different dataset, perhaps sourced from [Kaggle](https://www.kaggle.com/). Build an R script to tell a story about the dataset, and use histograms to explain the distributions of its numerical measurements.
+
+Label each horizontal axis with the measurement and units, and each vertical axis as count or probability density. Record your bin choices. When comparing groups, use shared bin edges and explain whether different sample sizes affect the comparison. Your five histograms can explore different measurements or show how bin choices change the same distribution.
 
 ## Rubric
 
 Exemplary | Adequate | Needs Improvement
---- | --- | --- |
-A script is provided with detailed annotations about the dataset, including its source, and utilizes at least 5 histograms to extract meaningful insights from the data. | A script is provided with incomplete annotations or contains errors. | A script is provided without annotations and includes errors.
+--- | --- | -- |
+A script is presented with annotations about this dataset, including its source, and uses at least 5 histograms to discover facts about the data. | A script is presented with incomplete annotations or bugs. | A script is presented without annotations and includes bugs.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

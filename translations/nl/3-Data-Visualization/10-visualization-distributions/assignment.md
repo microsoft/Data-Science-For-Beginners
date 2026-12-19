@@ -2,15 +2,19 @@
 
 ## Instructies
 
-Tot nu toe heb je gewerkt met de Minnesota vogels dataset om informatie te ontdekken over vogelhoeveelheden en populatiedichtheid. Oefen het toepassen van deze technieken door een andere dataset te proberen, mogelijk afkomstig van [Kaggle](https://www.kaggle.com/). Bouw een notebook om een verhaal te vertellen over deze dataset en zorg ervoor dat je histogrammen gebruikt bij het bespreken ervan.
+Tot nu toe heb je met de dataset over vogels in Minnesota gewerkt om aantallen vermelde soorten en verdelingen van metingen zoals lichaamsmassa en spanwijdte te onderzoeken. Deze gegevens meten geen dichtheid van vogelpopulaties: daarvoor zouden aantallen individuele vogels per oppervlakte-eenheid nodig zijn. Oefen deze technieken met een andere dataset, wellicht afkomstig van [Kaggle](https://www.kaggle.com/). Maak een notebook om een verhaal over de dataset te vertellen en gebruik histogrammen om de verdelingen van de numerieke metingen ervan uit te leggen.
 
-## Rubriek
+Label elke horizontale as met de meting en de eenheden, en elke verticale as met aantal of kansdichtheid. Noteer je keuzes voor de klassenindeling. Gebruik bij het vergelijken van groepen dezelfde klassegrenzen en leg uit of verschillen in steekproefomvang invloed hebben op de vergelijking. Je vijf histogrammen kunnen verschillende metingen onderzoeken of laten zien hoe keuzes voor de klassenindeling dezelfde verdeling veranderen.
 
-Uitmuntend | Voldoende | Verbetering nodig
+## Beoordelingsrubriek
+
+Uitstekend | Voldoende | Moet worden verbeterd
 --- | --- | -- |
-Een notebook wordt gepresenteerd met annotaties over deze dataset, inclusief de bron, en gebruikt minstens 5 histogrammen om feiten over de data te ontdekken. | Een notebook wordt gepresenteerd met incomplete annotaties of fouten. | Een notebook wordt gepresenteerd zonder annotaties en bevat fouten.
+Er wordt een notebook gepresenteerd met annotaties over deze dataset, inclusief de bron, en er worden minstens 5 histogrammen gebruikt om feiten over de gegevens te ontdekken. | Er wordt een notebook gepresenteerd met onvolledige annotaties of fouten. | Er wordt een notebook gepresenteerd zonder annotaties en met fouten.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen om nauwkeurigheid te garanderen, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

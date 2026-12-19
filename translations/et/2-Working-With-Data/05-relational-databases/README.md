@@ -1,101 +1,101 @@
-# Andmetega töötamine: relatsioonandmebaasid
+# Andmetega töötamine: relatsioonilised andmebaasid
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/05-RelationalData.af50f5a3e50f7456.webp)|
+|![ Visuaalmärkme autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
-| Andmetega töötamine: relatsioonandmebaasid - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
+| Andmetega töötamine: relatsioonilised andmebaasid – _Visuaalmärkme autor [@nitya](https://twitter.com/nitya)_ |
 
-Tõenäoliselt olete varem kasutanud tabelarvutusprogrammi teabe salvestamiseks. Teil oli ridade ja veergude kogum, kus read sisaldasid teavet (või andmeid) ja veerud kirjeldasid teavet (mõnikord nimetatakse seda metainfoks). Relatsioonandmebaas põhineb sellel põhiprintsiibil – veerud ja read tabelites, võimaldades teil hoida teavet mitmes tabelis. See võimaldab teil töötada keerukamate andmetega, vältida dubleerimist ja olla paindlikum andmete uurimisel. Vaatame relatsioonandmebaasi mõisteid.
+Tõenäoliselt oled varem kasutanud teabe talletamiseks arvutustabelit. Selles oli ridade ja veergude kogum, kus read sisaldasid teavet (ehk andmeid), veerud aga kirjeldasid seda teavet (mida mõnikord nimetatakse metaandmeteks). Relatsiooniline andmebaas põhineb sellel veergude ja ridade põhimõttel, mis on paigutatud tabelitesse, võimaldades teavet jagada mitme tabeli vahel. Nii saad töötada keerukamate andmetega, vältida dubleerimist ning uurida andmeid paindlikumalt. Tutvume relatsioonilise andmebaasi mõistetega.
 
-## [Eel-loengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/8)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/8)
 
 ## Kõik algab tabelitest
 
-Relatsioonandmebaasi tuumaks on tabelid. Nagu tabelarvutusprogrammis, on tabel veergude ja ridade kogum. Rida sisaldab andmeid või teavet, millega soovime töötada, näiteks linna nime või sademete hulka. Veerud kirjeldavad andmeid, mida nad hoiavad.
+Relatsioonilise andmebaasi keskmes on tabelid. Nagu arvutustabelgi, koosneb tabel veergudest ja ridadest. Rida sisaldab andmeid või teavet, millega soovime töötada, näiteks linna nime või sademete hulka. Veerud kirjeldavad talletatavaid andmeid.
 
-Alustame uurimist, luues tabeli linnade teabe salvestamiseks. Võiksime alustada nende nime ja riigiga. Seda võiks tabelis hoida järgmiselt:
+Alustame uurimist tabeliga, kuhu talletame teavet linnade kohta. Võime alustada linna nimest ja riigist. Selle võiks talletada näiteks järgmises tabelis:
 
-| Linn     | Riik          |
+| Linn     | Riik       |
 | -------- | ------------- |
-| Tokyo    | Jaapan        |
+| Tokyo    | Jaapan         |
 | Atlanta  | Ameerika Ühendriigid |
 | Auckland | Uus-Meremaa   |
 
-Pange tähele veergude nimed **Linn**, **Riik** ja **Rahvaarv**, mis kirjeldavad salvestatavaid andmeid, ning iga rida sisaldab teavet ühe linna kohta.
+Pane tähele, et veergude nimed **Linn** ja **Riik** kirjeldavad talletatavaid andmeid ning iga rida sisaldab teavet ühe linna kohta.
 
-## Ühe tabeli lähenemise puudused
+## Ühe tabeli lähenemisviisi puudused
 
-Tõenäoliselt tundub ülaltoodud tabel teile üsna tuttav. Lisame oma kasvavasse andmebaasi täiendavaid andmeid – aastased sademed (millimeetrites). Keskendume aastatele 2018, 2019 ja 2020. Kui lisaksime need Tokyo kohta, võiks see välja näha umbes nii:
+Tõenäoliselt tundub ülaltoodud tabel sulle üsna tuttav. Lisame oma kasvavasse andmebaasi veel andmeid – aasta sademete hulga (millimeetrites). Keskendume aastatele 2018, 2019 ja 2020. Kui lisaksime andmed Tokyo kohta, võiks tabel välja näha umbes selline:
 
-| Linn  | Riik   | Aasta | Kogus |
-| ----- | ------ | ----- | ----- |
-| Tokyo | Jaapan | 2020  | 1690  |
-| Tokyo | Jaapan | 2019  | 1874  |
-| Tokyo | Jaapan | 2018  | 1445  |
+| Linn  | Riik | Aasta | Kogus |
+| ----- | ------- | ---- | ------ |
+| Tokyo | Jaapan   | 2020 | 1690   |
+| Tokyo | Jaapan   | 2019 | 1874   |
+| Tokyo | Jaapan   | 2018 | 1445   |
 
-Mida te meie tabelist märkate? Võite märgata, et kordame linna nime ja riiki ikka ja jälle. See võib võtta üsna palju salvestusruumi ning on suuresti tarbetu mitut koopiat hoida. Lõppude lõpuks on Tokyol ainult üks nimi, mis meid huvitab.
+Mida sa meie tabeli juures märkad? Tõenäoliselt paned tähele, et kordame ikka ja jälle linna nime ja riiki. See võib võtta päris palju salvestusruumi ning sama teabe mitmekordne talletamine on suuresti tarbetu. Lõppude lõpuks on Tokyol vaid üks nimi, mis meid huvitab.
 
-Proovime midagi muud. Lisame iga aasta jaoks uued veerud:
+Proovime midagi muud. Lisame iga aasta jaoks uue veeru:
 
-| Linn     | Riik          | 2018 | 2019 | 2020 |
+| Linn     | Riik       | 2018 | 2019 | 2020 |
 | -------- | ------------- | ---- | ---- | ---- |
-| Tokyo    | Jaapan        | 1445 | 1874 | 1690 |
+| Tokyo    | Jaapan         | 1445 | 1874 | 1690 |
 | Atlanta  | Ameerika Ühendriigid | 1779 | 1111 | 1683 |
 | Auckland | Uus-Meremaa   | 1386 | 942  | 1176 |
 
-Kuigi see väldib ridade dubleerimist, tekitab see mõned teised väljakutsed. Me peaksime iga kord, kui tuleb uus aasta, muutma tabeli struktuuri. Lisaks, kui meie andmed kasvavad, teeb aastate veergudena hoidmine väärtuste pärimise ja arvutamise keerulisemaks.
+Kuigi nii väldime ridade dubleerimist, tekib paar muud probleemi. Iga uue aasta lisandumisel peaksime muutma tabeli struktuuri. Peale selle muutub väärtuste hankimine ja arvutamine keerulisemaks, kui andmestik kasvab ja aastad on veergudes.
 
-Seetõttu vajame mitut tabelit ja seoseid. Andmete lahutamisega saame vältida dubleerimist ja olla paindlikumad andmetega töötamisel.
+Seepärast vajame mitut tabelit ja nendevahelisi seoseid. Andmeid osadeks jagades saame vältida dubleerimist ja töötada nendega paindlikumalt.
 
 ## Seoste mõisted
 
-Tagasi meie andmete juurde ja otsustame, kuidas neid jagada. Teame, et soovime salvestada linnade nime ja riigi, seega sobib see tõenäoliselt kõige paremini ühte tabelisse.
+Naaseme oma andmete juurde ja otsustame, kuidas need osadeks jagada. Teame, et soovime talletada linnade nimed ja riigid, seega sobib selleks kõige paremini üks tabel.
 
-| Linn     | Riik          |
+| Linn     | Riik       |
 | -------- | ------------- |
-| Tokyo    | Jaapan        |
+| Tokyo    | Jaapan         |
 | Atlanta  | Ameerika Ühendriigid |
 | Auckland | Uus-Meremaa   |
 
-Enne järgmise tabeli loomist peame välja mõtlema, kuidas iga linna viidata. Me vajame mingit identifikaatorit, ID-d või (tehnilises andmebaasi mõistes) esmavõtit. Esmavõti on väärtus, mida kasutatakse ühe konkreetse rea tuvastamiseks tabelis. Kuigi see võiks põhineda väärtusel endal (näiteks võiksime kasutada linna nime), peaks see peaaegu alati olema number või muu identifikaator. Me ei taha, et id kunagi muutuks, sest see rikuks seose. Enamasti on esmavõti või id automaatselt genereeritud number.
+Enne järgmise tabeli loomist peame aga välja mõtlema, kuidas igale linnale viidata. Vajame mingit identifikaatorit, ID-d ehk (andmebaaside tehnilises kõnepruugis) primaarvõtit. Primaarvõti on väärtus, millega tuvastatakse tabelis kindel rida. Kuigi see võiks põhineda mõnel väärtusel endal (näiteks võiksime kasutada linna nime), peaks see peaaegu alati olema number või muu identifikaator. Me ei taha, et ID kunagi muutuks, sest see rikuks seose. Enamasti luuakse primaarvõti ehk ID automaatselt numbrina.
 
-> ✅ Esmavõtit lühendatakse sageli PK-ks
+> ✅ Primaarvõtit lühendatakse sageli PK-ks
 
 ### linnad
 
-| city_id | Linn     | Riik          |
+| city_id | Linn     | Riik       |
 | ------- | -------- | ------------- |
-| 1       | Tokyo    | Jaapan        |
+| 1       | Tokyo    | Jaapan         |
 | 2       | Atlanta  | Ameerika Ühendriigid |
 | 3       | Auckland | Uus-Meremaa   |
 
-> ✅ Märkate, et selle tunni jooksul kasutame termineid "id" ja "esmavõti" vaheldumisi. Need mõisted kehtivad ka DataFrame'ide puhul, mida uurite hiljem. DataFrame'id ei kasuta terminit "esmavõti", kuid käituvad sarnaselt.
+> ✅ Nendes tabelites on iga `city_id` primaarvõti: see peab olema kordumatu ega tohi olla tühi. Hiljem tutvustatav pandas DataFrame'i indeks ei ole automaatselt primaarvõti; pandas lubab korduvaid indeksisilte, kui sa neid ei kontrolli ega piira.
 
-Kui meie linnade tabel on loodud, salvestame sademed. Selle asemel, et dubleerida kogu linna teavet, võime kasutada id-d. Samuti peaksime tagama, et uuel tabelil oleks *id* veerg, sest kõigil tabelitel peaks olema id või esmavõti.
+Nüüd, kui linnade tabel on loodud, talletame sademete andmed. Selle asemel et korrata iga linna täielikku kirjeldust, saame viidata selle ID-le. Siin anname igale sademete kirjele `rainfall_id` primaarvõtme. Primaarvõti võib koosneda ka mitmest veerust: kui iga linna kohta on üks aastane mõõtmistulemus, siis `(city_id, year)` võib nende kombinatsioon olla kordumatu.
 
 ### sademed
 
 | rainfall_id | city_id | Aasta | Kogus |
-| ----------- | ------- | ----- | ----- |
-| 1           | 1       | 2018  | 1445  |
-| 2           | 1       | 2019  | 1874  |
-| 3           | 1       | 2020  | 1690  |
-| 4           | 2       | 2018  | 1779  |
-| 5           | 2       | 2019  | 1111  |
-| 6           | 2       | 2020  | 1683  |
-| 7           | 3       | 2018  | 1386  |
-| 8           | 3       | 2019  | 942   |
-| 9           | 3       | 2020  | 1176  |
+| ----------- | ------- | ---- | ------ |
+| 1           | 1       | 2018 | 1445   |
+| 2           | 1       | 2019 | 1874   |
+| 3           | 1       | 2020 | 1690   |
+| 4           | 2       | 2018 | 1779   |
+| 5           | 2       | 2019 | 1111   |
+| 6           | 2       | 2020 | 1683   |
+| 7           | 3       | 2018 | 1386   |
+| 8           | 3       | 2019 | 942    |
+| 9           | 3       | 2020 | 1176   |
 
-Pange tähele veergu **city_id** äsja loodud tabelis **sademed**. See veerg sisaldab väärtusi, mis viitavad ID-dele tabelis **linnad**. Tehnilises relatsioonandmete mõistes nimetatakse seda **võõrvõtmeks**; see on esmavõti teisest tabelist. Võite seda lihtsalt mõelda kui viidet või osutajat. **city_id** 1 viitab Tokyole.
+Pane tähele **city_id** veergu vastloodud tabelis **sademed** tabelis. See veerg sisaldab väärtusi, mis viitavad tabeli **linnad** ID-dele. Relatsiooniliste andmete tehnilises kõnepruugis nimetatakse seda **võõrvõtmeks**; see on teise tabeli primaarvõti. Võid mõelda sellest kui viitest või osutist. **city_id** 1 viitab Tokyole.
 
 > [!NOTE] 
 > Võõrvõtit lühendatakse sageli FK-ks
 
-## Andmete pärimine
+## Andmete hankimine
 
-Kui meie andmed on jagatud kaheks tabeliks, võite mõelda, kuidas neid pärida. Kui kasutame relatsioonandmebaasi nagu MySQL, SQL Server või Oracle, saame kasutada keelt nimega Structured Query Language ehk SQL. SQL (mõnikord hääldatakse "sequel") on standardkeel, mida kasutatakse relatsioonandmebaasis andmete pärimiseks ja muutmiseks.
+Kui andmed on jagatud kahe tabeli vahel, võid mõelda, kuidas neid kätte saada. Kui kasutame relatsioonilist andmebaasi, näiteks MySQL-i, SQL Serverit või Oracle'it, saame kasutada keelt nimega SQL ehk struktureeritud päringukeel (Structured Query Language). SQL-i (hääldatakse mõnikord „siikvel”) kasutatakse relatsioonilisest andmebaasist andmete hankimiseks ja muutmiseks.
 
-Andmete pärimiseks kasutatakse käsku `SELECT`. Põhimõtteliselt **valite** veerud, mida soovite näha, **tabelist**, kus need asuvad. Kui soovite kuvada ainult linnade nimesid, võiksite kasutada järgmist:
+Andmete hankimiseks kasutatakse käsku `SELECT`. Põhimõtteliselt **valid** veerud, mida soovid näha, **tabelist,** kus need asuvad. Kui soovid kuvada ainult linnade nimed, saad kasutada järgmist:
 
 ```sql
 SELECT city
@@ -107,12 +107,12 @@ FROM cities;
 -- Auckland
 ```
 
-`SELECT` on koht, kus loetlete veerud, ja `FROM` on koht, kus loetlete tabelid.
+`SELECT` kohas loetled veerud ja `FROM` kohas tabelid.
 
 > [!NOTE] 
-> SQL süntaks ei ole tõstutundlik, mis tähendab, et `select` ja `SELECT` tähendavad sama asja. Kuid sõltuvalt andmebaasi tüübist võivad veerud ja tabelid olla tõstutundlikud. Seetõttu on hea tava käsitleda kõike programmeerimises nagu see oleks tõstutundlik. SQL päringute kirjutamisel on tavapärane panna võtmesõnad suurte tähtedega.
+> SQL-i süntaks ei ole tõstutundlik, mis tähendab, et `select` ja `SELECT` tähendavad sama asja. Olenevalt kasutatavast andmebaasist võivad veerud ja tabelid aga olla tõstutundlikud. Seetõttu on hea tava käsitleda programmeerimises alati kõike tõstutundlikuna. SQL-päringuid kirjutades on tavaks kirjutada märksõnad läbivalt suurtähtedega.
 
-Ülaltoodud päring kuvab kõik linnad. Kujutame ette, et soovime kuvada ainult Uus-Meremaa linnu. Me vajame mingit filtrit. SQL võtmesõna selleks on `WHERE`, ehk "kus midagi on tõene".
+Ülaltoodud päring kuvab kõik linnad. Oletame, et soovime kuvada ainult Uus-Meremaa linnu. Vajame mingit filtrit. Selle SQL-i märksõna on `WHERE`ehk „kus mingi tingimus kehtib“.
 
 ```sql
 SELECT city
@@ -123,31 +123,35 @@ WHERE country = 'New Zealand';
 -- Auckland
 ```
 
+## Õpieesmärgid ja eeldused
+
+Ülaltoodud tabeleid kasutades valid veerge, filtreerid ridu ja ühendad kirjeid võtmete abil. Lugemiseks pole vaja kontot ega andmebaasiserverit. Ülesande jaoks kasuta kaasasolevat SQLite'i faili ja kohalikku SQLite'i klienti; võrdluspäringud selgitavad eeldatavaid kirjete arve ja vaste leidmata ridu.
+
 ## Andmete ühendamine
 
-Senini oleme pärinud andmeid ühest tabelist. Nüüd tahame tuua andmed kokku nii tabelist **linnad** kui ka **sademed**. Seda tehakse nende *ühendamisega*. Teisisõnu loote õmbluse kahe tabeli vahele ja sobitate veergude väärtused.
+Siiani oleme hankinud andmeid ühest tabelist. Nüüd soovime ühendada andmed mõlemast tabelist: **linnad** ja **sademed**. Seda tehakse nii, et *ühendatakse* need omavahel. Sisuliselt moodustad kahe tabeli vahele ühenduse ja seostad omavahel kummagi tabeli ühest veerust pärinevad väärtused.
 
-Meie näites sobitame veeru **city_id** tabelis **sademed** veeruga **city_id** tabelis **linnad**. See seob sademete väärtuse vastava linnaga. Ühenduse tüüp, mida teeme, on nn *sisemine* ühendus, mis tähendab, et kui mõni rida ei sobi teise tabeli ühegi reaga, siis seda ei kuvata. Meie puhul on igal linnal sademed, seega kuvatakse kõik.
+Meie näites seostame **city_id** veeru tabelis **sademed** veeruga **city_id** tabelis **linnad**. Nii seostatakse sademete väärtus vastava linnaga. Kasutame ühendust, mida nimetatakse *sisemiseks* ühenduseks. See tähendab, et ridu, mis ei vasta teise tabeli ühelegi reale, ei kuvata. Meie puhul on kõigil linnadel sademete andmed, seega kuvatakse kõik read.
 
-Võtame pärimiseks 2019. aasta sademed kõigi linnade kohta.
+Hankime kõigi meie linnade 2019. aasta sademete andmed.
 
-Teeme seda sammhaaval. Esimene samm on andmete ühendamine, näidates veerge, mille järgi õmblus tehakse – **city_id**, nagu eelnevalt rõhutatud.
+Teeme seda etappide kaupa. Kõigepealt ühendame andmed, määrates ühenduseks kasutatavad veerud – **city_id** nagu eespool esile tõstetud.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
-    INNER JOIN rainfall ON cities.city_id = rainfall.city_id
+    INNER JOIN rainfall ON cities.city_id = rainfall.city_id;
 ```
 
-Oleme esile tõstnud kaks veergu, mida soovime, ja selle, et tahame ühendada tabelid veeru **city_id** alusel. Nüüd saame lisada `WHERE` lause, et filtreerida ainult aasta 2019 andmed.
+Oleme esile tõstnud kaks soovitud veergu ning märkinud, et tahame tabelid ühendada **city_id**. Nüüd saame lisada `WHERE` lause, et filtreerida välja ainult 2019. aasta andmed.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
-WHERE rainfall.year = 2019
+WHERE rainfall.year = 2019;
 
 -- Output
 
@@ -160,31 +164,29 @@ WHERE rainfall.year = 2019
 
 ## Kokkuvõte
 
-Relatsioonandmebaasid põhinevad teabe jagamisel mitmesse tabelisse, mis seejärel tuuakse kuvamiseks ja analüüsiks uuesti kokku. See annab suure paindlikkuse arvutuste tegemiseks ja andmete manipuleerimiseks. Olete näinud relatsioonandmebaasi põhikontseptsioone ja kuidas teha ühendust kahe tabeli vahel.
+Relatsiooniliste andmebaaside keskmes on teabe jagamine mitme tabeli vahel ning selle hilisem ühendamine kuvamiseks ja analüüsimiseks. See võimaldab arvutusi teha ja andmeid muul viisil töödelda väga paindlikult. Tutvusid relatsioonilise andmebaasi põhimõistetega ning sellega, kuidas kahte tabelit ühendada.
 
 ## 🚀 Väljakutse
 
-Internetis on saadaval palju relatsioonandmebaase. Saate uurida andmeid, kasutades siin õpitud oskusi.
+Internetis on saadaval palju relatsioonilisi andmebaase. Saad andmeid uurida, kasutades eespool õpitud oskusi.
 
-## Järgmise loengu viktoriin
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/9)
 
-## [Järgmise loengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/9)
+## Kordamine ja iseseisev õppimine
 
-## Kordamine ja iseseisev õpe
+Jätkamiseks leiad mitmeid õppematerjale [Microsoft Learnist](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) ning saad edasi uurida SQL-i ja relatsiooniliste andmebaaside mõisteid
 
-[Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) pakub mitmeid ressursse, et jätkata SQL ja relatsioonandmebaasi mõistete uurimist
+- [Kirjelda relatsiooniliste andmete mõisteid](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
+- [Alusta Transact-SQL-i päringute kirjutamist](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL on SQL-i versioon)
+- [SQL-i õppematerjalid Microsoft Learnis](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
 
-- [Kirjeldage relatsioonandmete mõisteid](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
-- [Alustamine päringutega Transact-SQL-iga](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL on SQL versioon)
-- [SQL sisu Microsoft Learn'is](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
+## Ülesanne
 
-## Kodutöö
-
-[Lennujaama andmete kuvamine](assignment.md)
+[Lennujaamaandmete kuvamine](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:
-See dokument on tõlgitud kasutades tehisintellektil põhinevat tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti mõistmiste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

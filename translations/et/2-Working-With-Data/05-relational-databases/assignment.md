@@ -1,36 +1,36 @@
-# Lennujaamade andmete kuvamine
+# Lennujaamaandmete kuvamine
 
-Teile on antud [andmebaas](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db), mis on loodud [SQLite](https://sqlite.org/index.html) abil ja sisaldab teavet lennujaamade kohta. Skeem on allpool kuvatud. Kasutate [SQLite laiendust](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) [Visual Studio Code'is](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum), et kuvada teavet erinevate linnade lennujaamade kohta.
+Sulle on antud [andmebaas](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) mis on üles ehitatud [SQLite](https://sqlite.org/index.html) abil ja sisaldab teavet lennujaamade kohta. Skeem on toodud allpool. Kasutad [SQLite'i laiendust](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) rakenduses [Visual Studio Code](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) eri linnade lennujaamade andmete kuvamiseks.
 
 ## Juhised
 
-Ülesande alustamiseks peate tegema mõned sammud. Teil tuleb paigaldada vajalikud tööriistad ja alla laadida näidisandmebaas.
+Ülesande alustamiseks tuleb teha paar sammu. Pead installima vajalikud tööriistad ja laadima alla näidisandmebaasi.
 
 ### Süsteemi seadistamine
 
-Andmebaasiga suhtlemiseks saate kasutada Visual Studio Code'i ja SQLite laiendust.
+Andmebaasiga töötamiseks saad kasutada Visual Studio Code'i ja SQLite'i laiendust.
 
-1. Minge lehele [code.visualstudio.com](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) ja järgige juhiseid Visual Studio Code'i paigaldamiseks
-1. Paigaldage [SQLite laiendus](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) vastavalt juhistele Marketplace'i lehel
+1. Mine veebilehele [code.visualstudio.com](https://code.visualstudio.com?WT.mc_id=academic-77958-bethanycheum) ja järgi Visual Studio Code'i installimise juhiseid
+1. Installi [SQLite'i laiendus](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum) laiendus Marketplace'i lehel antud juhiste järgi
 
 ### Andmebaasi allalaadimine ja avamine
 
-Järgmisena laadige alla ja avage andmebaas.
+Järgmisena laadi andmebaas alla ja ava see.
 
-1. Laadige [GitHubist andmebaasifail](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) alla ja salvestage see kausta
-1. Avage Visual Studio Code
-1. Avage andmebaas SQLite laienduses, valides **Ctl-Shift-P** (või **Cmd-Shift-P** Macis) ja sisestades `SQLite: Open database`
-1. Valige **Choose database from file** ja avage **airports.db** fail, mille te varem alla laadisite
-1. Pärast andmebaasi avamist (ekraanil ei pruugi näha olla muudatusi), looge uus päringuaken, valides **Ctl-Shift-P** (või **Cmd-Shift-P** Macis) ja sisestades `SQLite: New query`
+1. Laadi alla [andmebaasifail GitHubist](https://raw.githubusercontent.com/Microsoft/Data-Science-For-Beginners/main/2-Working-With-Data/05-relational-databases/airports.db) ja salvesta see kataloogi
+1. Ava Visual Studio Code
+1. Ava andmebaas SQLite'i laienduses, valides **Ctl-Shift-P** (või **Cmd-Shift-P** Maci puhul) ja tippides `SQLite: Open database`
+1. Vali **Vali andmebaas failist** ja ava varem alla laaditud fail **airports.db** fail
+1. Pärast andmebaasi avamist (ei näe ekraanil midagi muutumas), loo uus päringuaken, valides **Ctl-Shift-P** (või **Cmd-Shift-P** Maci puhul) ja tippides `SQLite: New query`
 
-Kui päringuaken on avatud, saab seda kasutada SQL-i käskude täitmiseks andmebaasi vastu. Käskude täitmiseks andmebaasis saate kasutada käsku **Ctl-Shift-Q** (või **Cmd-Shift-Q** Macis).
+Pärast avamist saab uues päringuaknas andmebaasi kohta SQL-lauseid käivitada. Andmebaasi päringute tegemiseks saad kasutada käsku **Ctl-Shift-Q** (või **Cmd-Shift-Q** Maci puhul) .
 
 > [!NOTE] 
-> Lisateabe saamiseks SQLite laienduse kohta võite tutvuda [dokumentatsiooniga](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum)
+> SQLite'i laienduse kohta lisateabe saamiseks tutvu [dokumentatsiooniga](https://marketplace.visualstudio.com/items?itemName=alexcvzz.vscode-sqlite&WT.mc_id=academic-77958-bethanycheum)
 
 ## Andmebaasi skeem
 
-Andmebaasi skeem on selle tabelite kujundus ja struktuur. **airports** andmebaasis on kaks tabelit: `cities`, mis sisaldab Ühendkuningriigi ja Iirimaa linnade loetelu, ja `airports`, mis sisaldab kõigi lennujaamade loetelu. Kuna mõnes linnas võib olla mitu lennujaama, loodi teabe salvestamiseks kaks tabelit. Selles harjutuses kasutate liitumisi, et kuvada teavet erinevate linnade kohta.
+Andmebaasi skeem kirjeldab selle tabelite kujundust ja struktuuri. Andmebaasis **airports** on kaks tabelit: `cities`mis sisaldab Ühendkuningriigi ja Iirimaa linnade loendit, ja `airports`mis sisaldab kõigi lennujaamade loendit. Kuna mõnes linnas võib olla mitu lennujaama, loodi teabe talletamiseks kaks tabelit. Selles harjutuses kasutad eri linnade andmete kuvamiseks ühendamispäringuid.
 
 | Cities           |
 | ---------------- |
@@ -43,23 +43,44 @@ Andmebaasi skeem on selle tabelite kujundus ja struktuur. **airports** andmebaas
 | id (PK, integer)                 |
 | name (text)                      |
 | code (text)                      |
-| city_id (FK to id in **Cities**) |
+| city_id (FK viitab tabeli **Cities id-le**) |
 
 ## Ülesanne
 
-Looge päringud, et tagastada järgmine teave:
+Koosta päringud järgmise teabe väljastamiseks:
 
 1. kõik linnanimed `Cities` tabelis
 1. kõik Iirimaa linnad `Cities` tabelis
-1. kõik lennujaamade nimed koos nende linna ja riigiga
-1. kõik Londoni, Ühendkuningriigi lennujaamad
+1. kõigi lennujaamade nimed koos linna ja riigiga
+1. kõik lennujaamad Londonis, Ühendkuningriigis
 
 ## Hindamiskriteeriumid
 
-| Näidislik | Piisav | Vajab parandamist |
-| --------- | ------ | ----------------- |
+| Suurepärane | Piisav | Vajab parandamist |
+| --------- | -------- | ----------------- |
+| Neli käivitatavat, ainult lugemiseks mõeldud päringut väljastavad soovitud veerud ja õiged read; selgitab vaste puudumisega lennujaamu | Vähemalt kolm päringut töötavad, kuid ühendamise või tulemuste tõlgendamine vajab selgitamist | Vähem kui kolm õiget päringut või ühendamine ilma sobiva võtmeta |
+
+## Näidispäringud ja kontrollid
+
+Andmehoidlas on juba olemas `airports.db`; pärast kloonimist pole vaja midagi alla laadida. Andmebaasi saab kohalikult pärida SQLite'i toega redaktori või Pythoni standardteegi abil `sqlite3` . Ära muuda andmebaasi, et arvud klapiksid.
+
+```sql
+SELECT city FROM cities ORDER BY city;
+SELECT city FROM cities WHERE country = 'Ireland' ORDER BY city;
+SELECT airports.name, cities.city, cities.country
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+ORDER BY airports.name;
+SELECT airports.name, airports.code
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+WHERE cities.city = 'London' AND cities.country = 'United Kingdom'
+ORDER BY airports.name;
+```
+
+Komplekti kuuluva versiooni puhul on oodatavad **170**, **16**, **180** ja **6** rida vastavalt. Lennujaamu on 181, kuid ühel neist puudub sobiv linn; sisemine ühendamine jätab selle välja. Leia see päringuga `LEFT JOIN` ja `WHERE cities.id IS NULL`. Ühendamine võib ridade arvu suurendada ka siis, kui võtmed pole unikaalsed, seega kontrolli alati võtmeid, selle asemel et eeldada tabelite suuruste võrdsust.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

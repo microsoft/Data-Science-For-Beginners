@@ -1,13 +1,14 @@
 # Mga Pagsusulit
 
 Ang mga pagsusulit na ito ang mga pagsusulit bago at pagkatapos ng lecture para sa kurikulum sa data science sa https://aka.ms/datascience-beginners
+
 ## Pagdaragdag ng isinaling hanay ng mga pagsusulit
 
-Magdagdag ng salin ng mga pagsusulit sa pamamagitan ng paggawa ng magkakatugmang istruktura ng pagsusulit sa mga `assets/translations` folder. Nasa `assets/translations/en`ang mga orihinal na pagsusulit. Hinati ang mga pagsusulit sa ilang pangkat. Tiyaking itugma ang pagnunumero sa tamang seksyon ng pagsusulit. May 40 pagsusulit sa kabuuan sa kurikulum na ito, at nagsisimula sa 0 ang bilang.
+Magdagdag ng salin ng pagsusulit sa pamamagitan ng paggawa ng katugmang mga istruktura ng pagsusulit sa `src/assets/translations` mga folder. Nasa `src/assets/translations/en`ang mga kanonikong pagsusulit. Hinati ang mga pagsusulit sa ilang pangkat. Tiyaking itugma ang pagnunumero sa tamang seksyon ng pagsusulit. May kabuuang 40 pagsusulit sa kurikulum na ito, at nagsisimula sa 0 ang bilang.
 
 Pagkatapos i-edit ang mga salin, i-edit ang index.js file sa folder ng salin upang i-import ang lahat ng file ayon sa mga kumbensyon sa `en`.
 
-I-edit ang `index.js` file sa `assets/translations` upang i-import ang mga bagong isinaling file.
+I-edit ang `index.js` file sa `src/assets/translations` upang i-import ang mga bagong isinaling file.
 
 Pagkatapos, i-edit ang dropdown sa `App.vue` sa app na ito upang idagdag ang wika mo. Itugma ang pinaikling pangalan ng wika sa pangalan ng folder para sa wikang iyon.
 
@@ -17,7 +18,8 @@ Panghuli, i-edit ang lahat ng link ng pagsusulit sa mga isinaling aralin, kung m
 
 ## Pagse-set up ng proyekto
 
-Gumamit ng Node.js 22.13.0+ (22.x), 24+ (24.x), o 26+ at npm.
+Gumamit ng Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), o 26+ at npm.
+Isinagawa ang mga shared delivery check gamit ang Node.js 22.24.0.
 Patakbuhin ang mga command na ito mula sa `quiz-app`:
 
 ```sh
@@ -26,13 +28,15 @@ npm ci
 
 ### Kinokompila at awtomatikong nire-reload para sa development
 
-```
+```sh
 npm run serve
 ```
 
+Buksan ang address na ipinapakita ng Vite, karaniwan `http://localhost:5173`.
+
 ### Kinokompila at pinapaliit para sa production
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Saklaw ng mga test ang pagruruta ng pagsusulit, pagpili ng lokalidad, feedback sa mga sagot, at pagkumpleto.
+Sinusuri ng mga test ang lahat ng 40 English quiz ID at susi ng sagot, pati ang bawat tanong na may
+maling sagot,/muling pagsubok, at/gawi sa pagkumpleto, pagbawi mula sa di-wastong ID, pagpili ng wika,
+Sumusulong ang mga tanong batay sa datos ng bawat quiz, hindi sa nakapirming bilang ng tanong.
+Itinatago ng pagkumpleto ang mga button ng sagot.
 
 ### I-customize ang configuration
 
@@ -60,99 +67,56 @@ Gumagamit ang app ng Vue 3, Vue Router 4, vue-i18n 11, at Vite. Tingnan ang
 . Nananatili ang data ng pagsusulit sa `src/assets/translations`; ipinapakita ito
 bilang plain text, at hindi kinokompila bilang mga template ng mensahe ng vue-i18n.
 
-Ang default na pampublikong base ay `/`. Para sa deployment sa isang subpath, patakbuhin ang
+Ang default na pampublikong base ay `/`. Para sa deployment sa subpath, patakbuhin ang
 `npm run build -- --base=/quizzes/` (o `npm run serve -- --base=/quizzes/`
-para sa lokal na development). Ginagamit ng kasaysayan ng router at mga URL ng asset ang kaparehong base.
-I-configure ang host upang maghatid ng `index.html` para sa mga route ng kasaysayan gaya ng `/quiz/0`;
-para sa deployment sa isang subpath, limitahan din sa subpath na iyon ang fallback na ito.
-Ang kasalukuyang `public/routes.json` at favicon ay kinokopya nang `dist` hindi binabago.
-I-deploy `dist`, hindi ang source folder. Muling ginagawa ang mga sinusubaybayang `dist` file
+para sa lokal na development). Iisang base ang ginagamit ng router history at mga URL ng asset.
+I-configure ang host na maghatid ng `index.html` para sa mga history route gaya ng `/quiz/0`;
+para sa deployment sa subpath, limitahan din sa subpath ang fallback na iyon.
+`public/staticwebapp.config.json` ang nagbibigay ng history fallback ng Azure Static
+Web Apps para sa deployment sa root; hindi kasama ang mga asset kaya 404 ang ibinabalik para sa mga nawawalang file.
+Para sa deployment sa subpath, palitan ang fallback ng host ng `/quizzes/index.html`.
+Hindi na ginagamit ang deprecated na `routes.json` configuration.
+I-deploy ang `dist`, hindi ang source folder. Muling binubuo ang mga sinusubaybayang `dist` file
 gamit ang `npm run build`; buuing muli pagkatapos ng mga pagbabago sa dependency o source.
 
-`?loc=en`, `?loc=es`, at nananatiling `?loc=fr` sinusuportahan ang kasalukuyang bahagyang salin.
-Kapag hindi alam o nauulit ang mga parameter ng lokalidad, babalik sa English.
-Pinananatili ng mga link sa Home at pagsusulit ang napiling lokalidad.
+`?loc=en`, `?loc=es`, at nananatili ang kasalukuyang bahagyang `?loc=fr` pagsasalin
+sinusuportahan. Ang mga hindi kilala o inuulit na parameter ng locale ay gumagamit ng English bilang fallback.
+Pinananatili ng mga link ng Home at quiz ang napiling locale.
+Nagpapakita ang mga hindi wastong quiz ID ng link para makabawi sa halip na isang blangkong quiz card.
+
+Mula sa root ng repository, `npm run test:browser` gumagawa ng nakahiwalay na production
+mga kopya para sa `/` at `/quizzes/`, sinusubukan ang direktang pag-load at pag-reload sa Chromium, at pagkatapos ay
+sinusuri ang sidebar ng Docsify at ang mga lokal na larawan. Tinatanggal nito ang mga kopya ng build at
+inihihinto ang lokal nitong server kahit magkaroon ng error; hindi nito pinapalitan kailanman ang mga sinusubaybayang `dist` file.
+Nangangailangan ang bahagi ng Docsify ng access sa mga naka-pin na CDN asset sa `index.html`.
 
 Mga Pasasalamat: Salamat sa orihinal na bersyon ng app ng pagsusulit na ito: https://github.com/arpan45/simple-quiz-vue
 
 ## Pag-deploy sa Azure
 
-Narito ang sunod-sunod na gabay para makapagsimula:
+Opsyonal ang Azure deployment; hindi kailangan ng kurikulum at mga lokal na pagsusulit ang isang
+bayad na resource sa cloud. Suriin muna ang napiling plano, mga pahintulot, at mga gastos.
 
-1. I-fork ang isang GitHub repository
-Tiyaking nasa GitHub repository mo ang code ng static web app mo. I-fork ang repository na ito.
+Sundin ang kasalukuyang [gabay sa mabilisang pagsisimula ng Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+upang ikonekta ang isang repository na kontrolado mo. Gamitin ang mga setting ng build na ito para sa app na ito:
 
-2. Gumawa ng Azure Static Web App
-- Gumawa at [Azure account](http://azure.microsoft.com)
-- Pumunta sa [Azure portal](https://portal.azure.com) 
-- I-click ang “Create a resource” at hanapin ang “Static Web App”.
-- I-click ang “Create”.
+| Setting | Halaga |
+| --- | --- |
+| Lokasyon ng app | `quiz-app` |
+| Lokasyon ng API | Iwanang walang laman; walang API ang quiz app na ito |
+| Lokasyon ng output | `dist` |
+| Utos sa pagbuo | `npm run build` |
 
-3. I-configure ang Static Web App
-- Mga pangunahing kaalaman: Subscription: Piliin ang Azure subscription mo.
-- Resource Group: Gumawa ng bagong resource group o gumamit ng dati nang grupo.
-- Pangalan: Magbigay ng pangalan para sa static web app mo.
-- Rehiyon: Piliin ang rehiyong pinakamalapit sa mga user mo.
+Suriin ang workflow na ginawa para sa iyong deployment sa halip na kopyahin ang isang lumang
+template ng workflow. Itago ang mga kredensyal sa deployment sa mga secret ng GitHub Actions, huwag kailanman
+sa mga source file o output ng notebook. Gamitin ang sinusuportahang bersyon ng Node.js na inilalarawan
+sa itaas at i-install ang mga dependency gamit ang `npm ci`.
 
-- #### Mga detalye ng deployment:
-- Source: Piliin ang “GitHub”.
-- GitHub Account: Pahintulutan ang Azure na i-access ang GitHub account mo.
-- Organization: Piliin ang GitHub organization mo.
-- Repository: Piliin ang repository na naglalaman ng static web app mo.
-- Branch: Piliin ang branch kung saan mo gustong mag-deploy.
-
-- #### Mga detalye ng build:
-- Mga Build Preset: Piliin ang framework na ginamit sa paggawa ng app mo (hal., React, Angular, Vue, atbp.).
-- Lokasyon ng app: Tukuyin ang folder na naglalaman ng code ng app mo (hal., / kung nasa root ito).
-- Lokasyon ng API: Kung mayroon kang API, tukuyin ang lokasyon nito (opsyonal).
-- Lokasyon ng output: Tukuyin ang folder kung saan nalilikha ang output ng build (hal., build o dist).
-
-4. Suriin at gawin
-Suriin ang mga setting mo at i-click ang “Create”. Ihahanda ng Azure ang mga kinakailangang resource at gagawa ng workflow ng GitHub Actions sa repository mo.
-
-5. Workflow ng GitHub Actions
-Awtomatikong gagawa ang Azure ng workflow file ng GitHub Actions sa repository mo (.github/workflows/azure-static-web-apps-<name>.yml). Pangangasiwaan ng workflow na ito ang proseso ng build at deployment.
-
-6. Subaybayan ang deployment
-Pumunta sa tab na “Actions” sa GitHub repository mo.
-Dapat ay may workflow na tumatakbo. Bubuuin at ide-deploy ng workflow na ito ang static web app mo sa Azure.
-Kapag nakumpleto na ang workflow, magiging live na ang app mo sa ibinigay na Azure URL.
-
-### Halimbawang workflow file
-
-Narito ang halimbawa ng maaaring hitsura ng workflow file ng GitHub Actions:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Mga karagdagang mapagkukunan
-- [Dokumentasyon ng Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [Dokumentasyon ng GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Kinokopya ng build `public/staticwebapp.config.json` papunta sa `dist`. Tingnan ang kasalukuyang
+[sanggunian sa configuration](https://learn.microsoft.com/azure/static-web-apps/configuration)
+para sa fallback ng navigation at mga deployment sa subpath. Pagkatapos ng deployment, buksan at
+i-reload ang direktang URL ng quiz gaya ng `/quiz/0?loc=en`; tiyaking ang mga URL ng nawawalang asset
+ay nagbabalik ng 404 sa halip na HTML entry point.
 
 ---
 

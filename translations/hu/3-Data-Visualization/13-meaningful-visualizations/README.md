@@ -1,173 +1,173 @@
-# Jelentőségteljes vizualizációk készítése
+# Értelmes adatvizualizációk készítése
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/13-MeaningfulViz.4db6f1997e519908.webp)|
+|![ Sketchnote készítette: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Jelentőségteljes vizualizációk - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Értelmes adatvizualizációk – _Sketchnote készítette: [@nitya](https://twitter.com/nitya)_ |
 
-> "Ha elég sokáig kínozod az adatokat, bármit bevallanak" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> „Ha elég sokáig kínozzuk az adatokat, bármit bevallanak.” – [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-Az adatelemző egyik alapvető készsége, hogy képes olyan jelentőségteljes adatvizualizációt létrehozni, amely segít megválaszolni a felmerülő kérdéseket. Mielőtt vizualizálnád az adatokat, meg kell győződnöd arról, hogy azokat megtisztítottad és előkészítetted, ahogyan azt a korábbi leckékben tetted. Ezután elkezdheted eldönteni, hogyan mutasd be legjobban az adatokat.
+Az adattudósok egyik alapvető készsége, hogy képesek olyan értelmes adatvizualizációt készíteni, amely segít megválaszolni a felmerülő kérdéseket. Az adatok vizualizálása előtt meg kell győződnie arról, hogy megtisztította és előkészítette őket, ahogyan azt a korábbi leckékben tette. Ezután eldöntheti, hogyan mutassa be legjobban az adatokat.
 
-Ebben a leckében áttekinted:
+Ebben a leckében áttekinti:
 
-1. Hogyan válaszd ki a megfelelő diagramtípust
-2. Hogyan kerüld el a megtévesztő diagramokat
-3. Hogyan dolgozz a színekkel
-4. Hogyan formázd a diagramokat az olvashatóság érdekében
-5. Hogyan készíts animált vagy 3D diagramokat
-6. Hogyan készíts kreatív vizualizációt
+1. a megfelelő diagramtípus kiválasztását
+2. a félrevezető diagramok elkerülését
+3. a színekkel való munkát
+4. a diagramok olvashatóságot szolgáló formázását
+5. hogy mikor hasznos az animáció vagy a 3D, és mikor takarja el az adatokat
+6. egy kreatív vizualizáció elkészítését
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/24)
+## [Lecke előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
-## Válaszd ki a megfelelő diagramtípust
+## Válassza ki a megfelelő diagramtípust
 
-A korábbi leckékben különféle érdekes adatvizualizációkat készítettél Matplotlib és Seaborn segítségével. Általánosságban véve a [megfelelő diagramtípust](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) az alábbi táblázat alapján választhatod ki a kérdésedhez:
+A korábbi leckékben a Matplotlib és a Seaborn segítségével különféle érdekes adatvizualizációk elkészítésével kísérletezett. Általában az alábbi táblázat segítségével választhatja ki a [megfelelő diagramtípust](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) az Ön által feltett kérdéshez:
 
-| Amit szeretnél:            | Amit használnod kell:           |
+| Ezt szeretné:               | Ezt használja:                 |
 | -------------------------- | ------------------------------- |
-| Adattrendek megjelenítése időben | Vonal                        |
-| Kategóriák összehasonlítása | Oszlop, Kördiagram              |
-| Összegek összehasonlítása   | Kördiagram, Halmozott oszlop    |
-| Kapcsolatok megjelenítése   | Szórásdiagram, Vonal, Facet, Kettős vonal |
-| Eloszlások megjelenítése    | Szórásdiagram, Hisztogram, Box  |
-| Arányok megjelenítése       | Kördiagram, Donut, Waffle       |
+| Az adatok időbeli alakulásának bemutatása | Vonaldiagram                            |
+| Kategóriák összehasonlítása         | Oszlopdiagram, nulla alapvonallal        |
+| Összegek és részek összehasonlítása   | Oszlopdiagram, halmozott oszlopdiagram                |
+| Kapcsolatok bemutatása         | Pontdiagram; csoportok összehasonlításához használjon kis többszörös ábrákat |
+| Eloszlások bemutatása         | Hisztogram, dobozdiagram, hegedűdiagram          |
+| Arányok bemutatása           | Oszlopdiagram; egy egész néhány részének bemutatására kördiagram, fánkdiagram vagy gofradiagram |
 
-> ✅ Az adatok összetételétől függően előfordulhat, hogy szöveges adatokat numerikus formátumba kell konvertálnod, hogy a diagram támogassa azokat.
+> ✅ Ábrázolás előtt alakítsa a számokat tartalmazó szöveget számokká, és ellenőrizze a mértékegységeket és a hiányzó értékeket. Csak akkor használjon vonalakat a megfigyelések összekötésére, ha ennek jelentése van, például egy időbeli sorrend esetén; a kategórianevek nem alkotnak automatikusan folytonos skálát.
 
-## Kerüld el a megtévesztést
+## Kerülje a félrevezetést
 
-Még ha az adatelemző gondosan választja is ki a megfelelő diagramot az adatokhoz, számos módon lehet az adatokat úgy megjeleníteni, hogy bizonyos állításokat igazoljanak, gyakran az adatok hitelességének rovására. Számos példa van megtévesztő diagramokra és infografikákra!
+Még ha az adattudós gondosan választja is ki az adatokhoz illő diagramot, számos módja van annak, hogy az adatokat egy állítás bizonyítására alkalmasnak tűnő módon jelenítsük meg, gyakran maguknak az adatoknak a rovására. Sok példa akad félrevezető diagramokra és infografikákra!
 
-[![How Charts Lie by Alberto Cairo](../../../../3-Data-Visualization/13-meaningful-visualizations/images/tornado.png)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
+[![Hogyan hazudnak a diagramok – Alberto Cairo](../../../../translated_images/hu/tornado.9f42168791208f97.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Kattints a fenti képre egy konferencia előadásért a megtévesztő diagramokról
+> 🎥 Kattintson a fenti képre, ha meg szeretné nézni a félrevezető diagramokról szóló konferencia-előadást
 
-Ez a diagram megfordítja az X tengelyt, hogy az igazság ellentétét mutassa, dátum alapján:
+Ez a diagram megfordítja az X tengelyt, hogy a dátumok alapján az igazság ellentétét mutassa:
 
-![rossz diagram 1](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-1.png)
+![rossz diagram 1](../../../../translated_images/hu/bad-chart-1.93130f495b748bed.webp)
 
-[Ez a diagram](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) még megtévesztőbb, mivel a szem a jobb oldalra irányul, hogy arra a következtetésre jusson, hogy az idő múlásával a COVID-esetek csökkentek a különböző megyékben. Valójában, ha alaposan megnézed a dátumokat, kiderül, hogy azokat átrendezték, hogy ezt a megtévesztő csökkenő tendenciát mutassák.
+[Ez a diagram](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) még félrevezetőbb, mert a szem jobbra haladva arra a következtetésre jut, hogy a COVID-esetek száma idővel csökkent a különböző megyékben. Ha azonban alaposabban megnézi a dátumokat, kiderül, hogy átrendezték őket, hogy a csökkenő trend látszatát keltsék.
 
-![rossz diagram 2](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-2.jpg)
+![rossz diagram 2](../../../../translated_images/hu/bad-chart-2.c20e36dd4e6f617c.webp)
 
-Ez a hírhedt példa színt ÉS egy megfordított Y tengelyt használ a megtévesztéshez: ahelyett, hogy arra a következtetésre jutnánk, hogy a fegyveres halálesetek megugrottak a fegyverbarát jogszabályok elfogadása után, valójában a szem becsapódik, hogy az ellenkezőjét gondolja:
+Ez a példa színeket és fordított függőleges tengelyt használ: a nagyobb halálozási értékek lejjebb jelennek meg az oldalon. Ettől a növekedés csökkenésnek tűnhet. Az, hogy egy törvényt feltüntetnek a diagramon, önmagában nem bizonyítja, hogy a törvény okozott változást:
 
-![rossz diagram 3](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-3.jpg)
+![rossz diagram 3](../../../../translated_images/hu/bad-chart-3.6865d0afac4108d7.webp)
 
-Ez a furcsa diagram azt mutatja, hogyan lehet az arányokat manipulálni, komikus hatással:
+Ez a furcsa diagram mulatságos hatással szemlélteti, hogyan lehet manipulálni az arányokat:
 
-![rossz diagram 4](../../../../3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-4.jpg)
+![rossz diagram 4](../../../../translated_images/hu/bad-chart-4.68cfdf4011b45447.webp)
 
-Az összehasonlíthatatlan összehasonlítása egy másik árnyékos trükk. Van egy [csodálatos weboldal](https://tylervigen.com/spurious-correlations), amely 'hamis korrelációkat' mutat be, például a Maine-i válási arány és a margarin fogyasztásának összefüggéseit. Egy Reddit csoport szintén gyűjti az [adatok csúnya felhasználását](https://www.reddit.com/r/dataisugly/top/?t=all).
+A **hamis korreláció** látszólagos statisztikai összefüggés, amely nem bizonyít érdemi ok-okozati kapcsolatot. [A hamis korrelációk](https://tylervigen.com/spurious-correlations) ezt egymástól független idősorokkal szemlélteti, például a válási arányokkal és a margarin fogyasztásával. Egy Reddit-csoport is gyűjti a [félrevezető vagy zavaros diagramokat](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Fontos megérteni, hogy a szem milyen könnyen becsapható megtévesztő diagramokkal. Még ha az adatelemző szándéka jó is, egy rossz diagramtípus, például túl sok kategóriát mutató kördiagram választása megtévesztő lehet.
+Fontos megérteni, milyen könnyen megtéveszthető a szem a félrevezető diagramokkal. Még ha az adattudós szándéka jó is, egy rossz diagramtípus, például túl sok kategóriát bemutató kördiagram kiválasztása félrevezető lehet.
 
 ## Színek
 
-A fent említett 'Florida fegyveres erőszak' diagramon láthattad, hogy a szín hogyan adhat további jelentést a diagramokhoz, különösen azokhoz, amelyeket nem olyan könyvtárak, mint a Matplotlib és Seaborn terveztek, amelyek különféle ellenőrzött színkönyvtárakkal és palettákkal rendelkeznek. Ha kézzel készítesz diagramot, tanulmányozd egy kicsit a [színek elméletét](https://colormatters.com/color-and-design/basic-color-theory).
+A fenti „Florida gun violence” diagramon láthatta, hogy a színek további jelentésréteget adhatnak a diagramokhoz, különösen azokhoz, amelyek nem a Matplotlibhez és a Seabornhoz hasonló, ellenőrzött színkönyvtárakat és palettákat kínáló könyvtárakkal készülnek. Ha kézzel készít diagramot, érdemes egy kicsit tanulmányoznia a [színelméletet](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Légy tudatában annak, hogy a diagramok tervezésekor az akadálymentesség fontos szempont. Néhány felhasználód színvak lehet - vajon a diagramod jól jelenik meg látássérült felhasználók számára?
+> ✅ Ne hagyatkozzon kizárólag a színekre. Használjon közvetlen feliratokat, jól megkülönböztethető jelölőalakzatokat vagy vonalstílusokat, megfelelő kontrasztot, valamint szöveges összefoglalót vagy adattáblázatot. Az eszköztippek egészítsék ki, ne helyettesítsék a rámutatás nélkül is elérhető információkat.
 
-Légy óvatos, amikor színeket választasz a diagramodhoz, mivel a szín olyan jelentést közvetíthet, amelyet nem szándékoztál. A 'rózsaszín hölgyek' a fent említett 'magasság' diagramon kifejezetten 'nőies' jelentést hordoznak, ami tovább növeli a diagram furcsaságát.
+A színek jelentése kultúránként és helyzetenként változik; a piros nem mindig veszélyt, a zöld pedig nem mindig sikert jelent. A megfeleltetést feliratokkal magyarázza el, ahelyett hogy arra számítana, hogy az olvasók maguktól kitalálják.
 
-Bár a [színek jelentése](https://colormatters.com/color-symbolism/the-meanings-of-colors) különböző lehet a világ különböző részein, és árnyalatuk szerint változhat, általánosságban a színek jelentései a következők:
+Válasszon az adata változótípusának megfelelő palettát:
 
-| Szín   | Jelentés             |
-| ------ | ------------------- |
-| piros  | erő                 |
-| kék    | bizalom, hűség      |
-| sárga  | boldogság, óvatosság|
-| zöld   | ökológia, szerencse, irigység |
-| lila   | boldogság           |
-| narancs| élénkség            |
+| Változó | Paletta | Példa |
+| --- | --- | --- |
+| Sorrend nélküli kategóriák | Eltérő színek, amelyek nem sugallnak sorrendet | Madárfajok |
+| Rendezett számértékek | Szekvenciális: egyértelmű világostól sötétig tartó átmenet | Termelés alacsonytól magasig |
+| Értékek egy jelentős középérték körül | Kétirányú: két irányban eltérő értékek egy semleges középponttól | Változás nulla alatt vagy fölött |
 
-Ha az a feladatod, hogy egyedi színekkel készíts diagramot, győződj meg arról, hogy a diagramod akadálymentes, és hogy a választott szín összhangban van azzal a jelentéssel, amit közvetíteni szeretnél.
+## A diagramok formázása az olvashatóságért
 
-## Diagramok formázása az olvashatóság érdekében
+A diagramok nem értelmezhetők, ha nem olvashatók. Olyan méretet válasszon, amelynél a feliratok jól olvashatók. Ha egy kategorikus változónak sok hosszú felirata van, például az államok nevei, használjon vízszintes oszlopokat, vagy ossza a diagramot kisebb panelekre.
 
-A diagramok nem jelentőségteljesek, ha nem olvashatók! Szánj időt arra, hogy a diagram szélességét és magasságát úgy formázd, hogy jól illeszkedjen az adatokhoz. Ha egy változót (például az összes 50 államot) kell megjeleníteni, mutasd őket függőlegesen az Y tengelyen, ha lehetséges, hogy elkerüld a vízszintesen görgethető diagramot.
+Címkézze meg a tengelyeket, szükség esetén adjon jelmagyarázatot, és az adatok jobb megértéséhez biztosítson eszköztippeket.
 
-Címkézd fel a tengelyeket, adj meg egy legendát, ha szükséges, és kínálj fel tooltip-eket az adatok jobb megértése érdekében.
+Ha hosszúak a feliratok, próbálja meg sortöréssel tagolni őket, mielőtt elforgatná. [A Matplotlib 3D-eszközkészlete](https://matplotlib.org/stable/tutorials/toolkits/mplot3d.html) képes háromdimenziós adatokat ábrázolni, de a perspektíva elrejthet pontokat és torzíthatja az összehasonlításokat. Inkább kétdimenziós nézetet vagy kisebb paneleket használjon, kivéve, ha a harmadik dimenzió segít megválaszolni a kérdését.
 
-Ha az adataid szövegesek és bőbeszédűek az X tengelyen, döntsd meg a szöveget az olvashatóság érdekében. A [Matplotlib](https://matplotlib.org/stable/tutorials/toolkits/mplot3d.html) 3D ábrázolást kínál, ha az adataid támogatják. Kifinomult adatvizualizációk készíthetők a `mpl_toolkits.mplot3d` használatával.
+![3D-s diagramok](../../../../translated_images/hu/3d.0cec12bcc60f0ce7.webp)
 
-![3d diagramok](../../../../3-Data-Visualization/13-meaningful-visualizations/images/3d.png)
+## Animáció és 3D-s diagramok megjelenítése
 
-## Animáció és 3D diagramok megjelenítése
+Az animáció segíthet az olvasóknak követni egy változást, de el is terelheti a figyelmet, vagy megnehezítheti az összehasonlítások megjegyzését. Animált diagram tervezésekor biztosítson szüneteltetési vezérlőket, vegye figyelembe a csökkentett mozgásra vonatkozó beállításokat, és adjon statikus összefoglalót is.
 
-A legjobb adatvizualizációk közül ma sok animált. Shirley Wu lenyűgözőeket készített D3-mal, például '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', ahol minden virág egy film vizualizációja. Egy másik példa a Guardian számára a 'bussed out', egy interaktív élmény, amely vizualizációkat kombinál Greensock és D3 segítségével, valamint egy görgethető cikkformátumot, hogy bemutassa, hogyan kezeli NYC a hajléktalan problémáját azzal, hogy embereket buszoztat ki a városból.
+Történelmi példa a Guardian *Buszoztatás*, című anyaga, amely interaktív térképeket és diagramokat kombinál egy görgethető cikkel, hogy bemutassa az Egyesült Államokban a hajléktalanságot megtapasztaló embereket átköltöztető programokat. Ezt történetmesélési példaként kezelje, ne egy aktuális könyvtárbeállítási útmutatóként.
 
-![buszoztatás](../../../../3-Data-Visualization/13-meaningful-visualizations/images/busing.png)
+![buszoztatás](../../../../translated_images/hu/busing.7b9e3b41cd4b981c.webp)
 
-> "Bussed Out: Hogyan mozgatja Amerika a hajléktalanokat" a [Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study) oldalán. Vizualizációk: Nadieh Bremer & Shirley Wu
+> „Buszoztatás: hogyan költözteti Amerika a hajléktalanokat” – [a Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). A vizualizációkat Nadieh Bremer és Shirley Wu készítette
 
-Bár ez a lecke nem elég mély ahhoz, hogy megtanítsa ezeket az erőteljes vizualizációs könyvtárakat, próbáld ki a D3-at egy Vue.js alkalmazásban egy könyvtár segítségével, amely a "Veszedelmes viszonyok" című könyv animált társadalmi hálózatának vizualizációját jeleníti meg.
+Ez a lecke nem ad elég teret ahhoz, hogy részletesen bemutassa ezeket a hatékony vizualizációs könyvtárakat, de próbálja ki a D3-at egy Vue.js-alkalmazásban: egy könyvtár segítségével jelenítse meg animált közösségi hálózatként a „Veszedelmes viszonyok” című könyvet.
 
-> "Les Liaisons Dangereuses" egy levélregény, vagyis egy levelek sorozataként bemutatott regény. Choderlos de Laclos írta 1782-ben, és a francia arisztokrácia két főszereplőjének, a Vicomte de Valmontnak és a Marquise de Merteuilnek a kegyetlen, erkölcsileg romlott társadalmi manővereiről szól a 18. század végén. Mindketten elbuknak a végén, de nem anélkül, hogy jelentős társadalmi károkat okoznának. A regény levelek sorozataként bontakozik ki, amelyeket különböző embereknek írtak a körükben, bosszút tervezve vagy egyszerűen csak bajt okozva. Készíts vizualizációt ezekről a levelekről, hogy felfedezd a narratíva főszereplőit vizuálisan.
+> *Veszedelmes viszonyok* (1782)című műve, amelyet Choderlos de Laclos írt, egy **levélregény**: vagyis levelekben elmesélt történet. Szereplői közé tartozik de Valmont vikomt és de Merteuil márkiné. A feladók és címzettek feltérképezésével megvizsgálhatja, ki kivel kommunikál, anélkül hogy a gráfot a történet teljes leírásának tekintené.
 
-Egy webalkalmazást fogsz elkészíteni, amely animált nézetet mutat be erről a társadalmi hálózatról. Egy könyvtárat használ, amelyet arra terveztek, hogy [hálózatot vizualizáljon](https://github.com/emiliorizzo/vue-d3-network) Vue.js és D3 segítségével. Amikor az alkalmazás fut, az adatokat a képernyőn húzva átrendezheted.
+Egy webalkalmazást fog elkészíteni a következők használatával: [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), a D3 és a Vue kompatibilitási buildje. Egy **csomópont** egy szereplőt jelöl; egy **kapcsolat**, vagy él egy levelet jelöl. Az erőszimuláció úgy mozgatja a csomópontokat, hogy olvasható elrendezést hozzon létre. A csomópontok húzásával megváltozik a helyzetük, de a levelezés alapjául szolgáló adatok nem. A távolságok az elrendezésből adódnak, nem a barátság vagy a fontosság mérőszámai.
 
-![liaisons](../../../../3-Data-Visualization/13-meaningful-visualizations/images/liaisons.png)
+A régebbi gráfkomponenst a feladat miatt tartottuk meg; nem tekintjük natív Vue 3-megvalósításnak. Külső oktatóanyagokból származó verziók helyett a projektben rögzített függőségeket használja. Az animált nézet nem biztosít teljes körű, akadálymentes alternatívát: ha mások számára alakítja át, mellékeljen feladó–címzett táblázatot és szöveges összefoglalót.
 
-## Projekt: Hálózatot ábrázoló diagram készítése D3.js segítségével
+![veszedelmes viszonyok](../../../../translated_images/hu/liaisons.7b440b28f6d07ea4.webp)
 
-> Ez a lecke mappa tartalmaz egy `solution` mappát, ahol megtalálhatod a kész projektet referenciaként.
+## Projekt: Készítsen hálózatot bemutató diagramot a D3.js segítségével
 
-1. Kövesd az utasításokat a README.md fájlban a kezdő mappa gyökerében. Győződj meg róla, hogy az NPM és a Node.js fut a gépeden, mielőtt telepíted a projekt függőségeit.
+> Ez a leckemappa tartalmaz egy `solution` mappát, amelyben megtalálja az elkészült projektet referenciaként.
 
-2. Nyisd meg a `starter/src` mappát. Felfedezel egy `assets` mappát, ahol található egy .json fájl az összes levéllel a regényből, számozva, 'to' és 'from' annotációval.
+1. Kövesse a kezdőmappa gyökerében található README.md fájl utasításait. A projekt függőségeinek telepítése előtt győződjön meg róla, hogy az NPM és a Node.js fut a számítógépén.
 
-3. Egészítsd ki a kódot a `components/Nodes.vue` fájlban, hogy engedélyezd a vizualizációt. Keresd meg a `createLinks()` nevű metódust, és add hozzá a következő beágyazott ciklust.
+2. Nyissa meg a `starter/src` mappát. Találni fog benne egy `assets` mappát, amelyben a regény összes levele egy .json fájlban található, megszámozva, „to” és „from” jelöléssel.
 
-Ciklusozd végig a .json objektumot, hogy rögzítsd a levelek 'to' és 'from' adatait, és építsd fel a `links` objektumot, hogy a vizualizációs könyvtár fel tudja dolgozni:
+3. Egészítse ki a kódot a `components/Nodes.vue` fájlban a vizualizáció engedélyezéséhez. Keresse meg a `createLinks()` nevű metódust, és adja hozzá a következő kódot.
+
+Készítsen leképezést, amely minden szereplő nevét a csomópontazonosítójához rendeli, majd hozzon létre egy kapcsolatot minden levélhez. A neveknek pontosan egyezniük kell: az adatkészlet következetesen ezt használja `Cécile Volanges`, az 1. levélben is (az eredeti helyesírása pedig `Cécile de Volanges`). Él létrehozása előtt ellenőrizze mindkét végpontot; ismeretlen név esetén soha ne helyettesítse azt a nulla csomóponttal, és ne használja újra az előző levél végpontjait.
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Futtasd az alkalmazásodat a terminálból (npm run serve), és élvezd a vizualizációt!
+`Map.has` megkülönbözteti az ismeretlen nevet az érvényes azonosítótól `0`. A `this.links` használata az ismétlődő éleket is megakadályozza a gráf újjáépítésekor. A referenciamegoldás ezt az algoritmust a `src/graph.mjs` fájlba helyezi ki, így böngésző nélkül is tesztelhető. Futtassa a következő parancsot ebből a leckekönyvtárból: `node --test tests/graph.test.mjs`: mindkét adatkészletnek 15 szereplő között 176 helyesen azonosított kapcsolatot kell eredményeznie. Ugyanazon szereplők közötti ismétlődő levelek külön élek maradnak.
+
+A JavaScript-tömbökkel és böngészőeseményekkel kapcsolatos kiegészítő háttéranyagért tekintse meg a Microsoft [Kezdőknek szóló webfejlesztés](https://github.com/microsoft/Web-Dev-For-Beginners)című anyagát. Ez kiegészíti, de nem helyettesíti a vizualizációs feladatot.
+
+Futtassa a `npm run serve` parancsot a kezdőkönyvtárból, és vizsgálja meg a gráfot. Értelmezés előtt vesse össze a kapcsolatokat több levél adataival.
 
 ## 🚀 Kihívás
 
-Tegyél egy internetes túrát, hogy megtaláld a megtévesztő vizualizációkat. Hogyan csapja be a szerző a felhasználót, és szándékos-e? Próbáld meg kijavítani a vizualizációkat, hogy megmutasd, hogyan kellene kinézniük.
+Barangoljon az interneten, és keressen félrevezető vizualizációkat. Hogyan vezeti félre a szerző a felhasználót, és szándékos-e ez? Próbálja meg kijavítani a vizualizációkat, hogy helyesen mutassák az adatokat.
 
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/25)
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Íme néhány cikk, amelyet érdemes elolvasni a megtévesztő adatvizualizációkról:
+Íme néhány cikk a félrevezető adatvizualizációkról:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Nézd meg ezeket az érdekes vizualizációkat történelmi eszközökről és tárgyakról:
+Fedezze fel ezeket a történelmi javakat és műtárgyakat bemutató vizualizációkat:
 
 https://handbook.pubpub.org/
 
-Olvasd el ezt a cikket arról, hogyan fokozhatja az animáció a vizualizációkat:
+Olvassa el ezt a cikket arról, hogyan teheti hatásosabbá az animáció a vizualizációkat:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Feladat
 
-[Készítsd el saját egyedi vizualizációdat](assignment.md)
+[Készítse el saját egyéni vizualizációját](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

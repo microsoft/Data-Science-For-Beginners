@@ -1,15 +1,29 @@
 # Támogatás
-## Hogyan lehet hibákat jelenteni és segítséget kérni  
 
-Ez a projekt a GitHub Issues-t használja a hibák és funkciókérések nyomon követésére. Kérjük, keresse meg a meglévő hibákat, mielőtt újakat jelentene, hogy elkerülje a duplikációkat. Új hibák esetén jelentse a hibát vagy a funkciókérést új Issue-ként.
+## Hibajelentés és segítségkérés módja
 
-Ha segítségre vagy kérdése van a projekt használatával kapcsolatban, nyisson egy Issue-t.
+Tanfolyammal vagy beállítással kapcsolatos kérdéseiddel fordulj a
+[kijelölt Discord-csatornán](https://aka.ms/foundry/discord).
+Megnézheted továbbá a [Telepítési útmutatót](INSTALLATION.md)
+és a [Hibaelhárítási útmutatót](TROUBLESHOOTING.md) ha segítségre van szükséged az induláshoz.
 
-## Microsoft Támogatási Irányelve  
+Egy leckében vagy példában reprodukálható hiba esetén keresd meg a meglévő
+[hibajegyeket](https://github.com/microsoft/Data-Science-For-Beginners/issues) mielőtt megnyitnál
+egy újat. Add meg a leckét, a fájlt, a reprodukálás lépéseit, a várt és a tényleges viselkedést,
+valamint a környezet verzióit. Ha nem vagy biztos benne, hogy a probléma hiba-e, kérdezz a
+Discordon, és oszd meg, mit próbáltál.
 
-Ennek a tárolónak a támogatása az itt felsorolt erőforrásokra korlátozódik.
+A funkciójavaslatokat is szívesen fogadjuk a hibajegyek között. Ne adj meg hitelesítő adatokat vagy bizalmas
+adatokat a hibajegyekben, Discord-üzenetekben vagy képernyőképeken. A feltételezett biztonsági réseket jelentsd
+bizalmasan, a [SECURITY.md fájlban leírtak szerint](SECURITY.md).
+
+## A Microsoft támogatási szabályzata
+
+Az adattár támogatása a fent felsorolt erőforrásokra korlátozódik.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

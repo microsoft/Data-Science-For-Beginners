@@ -1,13 +1,14 @@
 # Quizler
 
 Bu quizler, veri bilimi müfredatındaki dersler öncesi ve sonrası quizlerdir: https://aka.ms/datascience-beginners
+
 ## Çevrilmiş bir quiz seti ekleme
 
-Bir quiz çevirisi eklemek için şu konumda eşleşen quiz yapıları oluşturun: `assets/translations` klasörleri. Asıl quizler şu konumdadır: `assets/translations/en`. Bu müfredatta toplam 40 quiz bulunur ve numaralandırma 0'dan başlar. Quizler birkaç gruba ayrılmıştır. Numaralandırmayı doğru quiz bölümüyle eşleştirdiğinizden emin olun.
+Eşleşen test yapılarını oluşturup test çevirisi ekleyin: `src/assets/translations` klasörlerinde. Asıl testler şu konumda bulunur: `src/assets/translations/en`. Testler birkaç gruba ayrılmıştır. Numaralandırmanın doğru test bölümüyle eşleştiğinden emin olun. Bu müfredatta toplam 40 test vardır ve sayım 0'dan başlar.
 
 Çevirileri düzenledikten sonra, tüm dosyaları şu kurallara uyarak içe aktarmak için çeviri klasöründeki index.js dosyasını düzenleyin: `en`.
 
-Yeni çevrilmiş dosyaları içe aktarmak için `index.js` dosyasını `assets/translations` konumunda düzenleyin.
+Düzenleyin `index.js` adlı dosyayı `src/assets/translations` içinde yeni çevrilmiş dosyaları içe aktarmak için.
 
 Ardından, dilinizi eklemek için bu uygulamadaki `App.vue` açılır menüyü düzenleyin. Yerelleştirilmiş kısaltmayı dilinizin klasör adıyla eşleştirin.
 
@@ -17,8 +18,9 @@ Son olarak, çevrilmiş derslerdeki tüm quiz bağlantıları varsa, bunlara sor
 
 ## Proje kurulumu
 
-Node.js 22.13.0 veya üzerini kullanın (22.x), 24+ (24.x)veya 26+ ve npm.
-Bu komutları şu konumdan çalıştırın: `quiz-app`:
+Node.js 22.22.2+ kullanın (22.x), 24.15.0+ (24.x), veya 26+ ve npm.
+Paylaşılan teslimat kontrolleri Node.js 22.24.0 ile çalıştırıldı.
+Bu komutları şuradan çalıştırın `quiz-app`:
 
 ```sh
 npm ci
@@ -26,13 +28,15 @@ npm ci
 
 ### Geliştirme için derler ve sıcak yeniden yükleme yapar
 
-```
+```sh
 npm run serve
 ```
 
+Vite'ın gösterdiği adresi açın, genellikle `http://localhost:5173`.
+
 ### Üretim için derler ve küçültür
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Testler quiz yönlendirmesini, yerel ayar seçimini, yanıt geri bildirimini ve tamamlanma durumunu kapsar.
+Testler, 40 İngilizce sınav kimliğinin ve cevap anahtarının tümünü, her sorunun
+yanlış yanıt,/yeniden deneme ve/tamamlanma davranışını, geçersiz kimlik kurtarmayı, yerel ayar seçimini,
+yönlendirme yeniden kullanımını ve dağıtım tabanlarını doğrular. Sorular, sabit kodlanmış bir soru sayısına göre değil, her sınavın
+verilerine göre ilerler. Tamamlandığında yanıt düğmeleri gizlenir.
 
 ### Yapılandırmayı özelleştirme
 
@@ -60,99 +67,56 @@ Uygulama Vue 3, Vue Router 4, vue-i18n 11 ve Vite kullanır. Şuraya bakın:
 gerekli değildir. Quiz verileri `src/assets/translations`içinde kalır; bu veriler
 vue-i18n ileti şablonları olarak derlenmek yerine düz metin olarak görüntülenir.
 
-Varsayılan genel temel yol `/`şeklindedir. Bir alt yol dağıtımı için şunu çalıştırın:
+Varsayılan genel URL tabanı `/`. Alt yol dağıtımı için
 `npm run build -- --base=/quizzes/` (veya `npm run serve -- --base=/quizzes/`
-yerel geliştirme için). Yönlendirici geçmişi ve varlık URL'leri aynı temel yolu kullanır.
-Ana makineyi, aşağıdaki dosyayı sunacak şekilde yapılandırın: `index.html` alt yol dağıtımı için `/quiz/0`;
-gibi geçmiş rotalarında bu geri dönüşü alt yol için de kapsamlandırın.
-Mevcut `public/routes.json` ve favicon, `dist` konumuna değiştirilmeden kopyalanır.
-Dağıtım için `dist`kaynak klasörünü değil. İzlenen `dist` dosyaları yeniden oluşturulur
-komutuyla; bağımlılıklar veya kaynak değiştikten sonra yeniden derleyin. `npm run build`ile
+yerel geliştirme için). Yönlendirici geçmişi ve varlık URL'leri aynı tabanı kullanır.
+Ana makineyi şu şekilde hizmet verecek biçimde yapılandırın: `index.html` gibi geçmiş rotaları için `/quiz/0`;
+Alt yol dağıtımı için bu geri dönüşü de alt yolla sınırlandırın.
+`public/staticwebapp.config.json` kök dağıtımın Azure Static
+Web Apps geçmiş geri dönüşünü sağlar; varlıklar kapsam dışında tutulur, bu nedenle eksik dosyalar 404 döndürür.
+Alt yol dağıtımı için ana makine geri dönüşünü şu şekilde değiştirin: `/quizzes/index.html`.
+Kullanımdan kaldırılmış `routes.json` yapılandırması kullanılmaz.
+Dağıtın `dist`, kaynak klasörünü değil. İzlenen `dist` dosyalar yeniden oluşturulur,
+şu komut kullanılarak `npm run build`; bağımlılık veya kaynak değişikliklerinden sonra yeniden derleyin.
 
-`?loc=en`, `?loc=es`ve mevcut kısmi `?loc=fr` çevirisi desteklenmeye devam eder.
-Bilinmeyen veya yinelenen yerel ayar parametreleri İngilizceye geri döner.
-Ana sayfa ve quiz bağlantıları seçili yerel ayarı korur.
+`?loc=en`, `?loc=es`, ve mevcut kısmi `?loc=fr` çevirisi
+desteklenmeye devam eder. Bilinmeyen veya yinelenen yerel ayar parametreleri İngilizceye döner.
+Ana sayfa ve sınav bağlantıları seçilen yerel ayarı korur.
+Geçersiz sınav kimlikleri, boş bir sınav kartı yerine kurtarma bağlantısı gösterir.
+
+Depo kökünden, `npm run test:browser` yalıtılmış üretim kopyaları oluşturur
+şunlar için `/` ve `/quizzes/`, Chromium'da doğrudan yüklemeleri ve yeniden yüklemeleri test eder, ardından
+Docsify kenar çubuğunu ve yerel görselleri denetler. Derleme kopyalarını siler ve
+başarısızlık durumunda bile yerel sunucusunu durdurur; izlenen `dist` dosyaların.
+Docsify bölümü, sabitlenmiş CDN varlıklarına erişim gerektirir `index.html`.
 
 Teşekkür: Bu quiz uygulamasının özgün sürümü için teşekkürler: https://github.com/arpan45/simple-quiz-vue
 
 ## Azure'a dağıtım
 
-Başlamanıza yardımcı olacak adım adım bir kılavuz:
+Azure dağıtımı isteğe bağlıdır; müfredat ve yerel sınavlar herhangi bir
+ücretli bulut kaynağı gerektirmez. Önce seçilen planı, izinleri ve maliyetleri gözden geçirin.
 
-1. Bir GitHub deposunu forklayın
-Statik web uygulamanızın kodunun GitHub deponuzda olduğundan emin olun. Bu depoyu forklayın.
+Güncel [Azure Static Web Apps hızlı başlangıç kılavuzunu](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+kontrol ettiğiniz bir depoyu bağlamak için izleyin. Bu uygulama için şu derleme ayarlarını kullanın:
 
-2. Bir Azure Static Web App oluşturun
-- Bir [Azure hesabı oluşturun ve](http://azure.microsoft.com)
-- şuraya gidin: [Azure portalı](https://portal.azure.com) 
-- “Kaynak oluştur” seçeneğine tıklayın ve “Static Web App” araması yapın.
-- “Oluştur”a tıklayın.
+| Ayar | Değer |
+| --- | --- |
+| Uygulama konumu | `quiz-app` |
+| API konumu | Boş bırakın; bu quiz uygulamasının API'si yok |
+| Çıktı konumu | `dist` |
+| Derleme komutu | `npm run build` |
 
-3. Static Web App'i yapılandırın
-- Temel Bilgiler: Abonelik: Azure aboneliğinizi seçin.
-- Kaynak Grubu: Yeni bir kaynak grubu oluşturun veya mevcut bir grubu kullanın.
-- Ad: Statik web uygulamanız için bir ad girin.
-- Bölge: Kullanıcılarınıza en yakın bölgeyi seçin.
+Dağıtımınız için oluşturulan iş akışını, eski bir
+iş akışı şablonunu kopyalamak yerine gözden geçirin. Dağıtım kimlik bilgilerini GitHub Actions secrets'ta tutun, asla
+kaynak dosyalarda veya not defteri çıktılarında. Yukarıda açıklanan desteklenen Node.js sürümünü kullanın
+ve bağımlılıkları şu komutla yükleyin `npm ci`.
 
-- #### Dağıtım Ayrıntıları:
-- Kaynak: “GitHub”ı seçin.
-- GitHub Hesabı: Azure'a GitHub hesabınıza erişme yetkisi verin.
-- Kuruluş: GitHub kuruluşunuzu seçin.
-- Depo: Statik web uygulamanızı içeren depoyu seçin.
-- Dal: Dağıtım yapmak istediğiniz dalı seçin.
-
-- #### Derleme Ayrıntıları:
-- Derleme Önayarları: Uygulamanızın oluşturulduğu çatıyı seçin (ör. React, Angular, Vue vb.).
-- Uygulama Konumu: Uygulama kodunuzu içeren klasörü belirtin (ör. / kök dizindeyse).
-- API Konumu: Bir API'niz varsa konumunu belirtin (isteğe bağlı).
-- Çıktı Konumu: Derleme çıktısının oluşturulduğu klasörü belirtin (ör. build veya dist).
-
-4. Gözden Geçirin ve Oluşturun
-Ayarlarınızı gözden geçirin ve “Oluştur”a tıklayın. Azure gerekli kaynakları ayarlayacak ve deponuzda bir GitHub Actions iş akışı oluşturacaktır.
-
-5. GitHub Actions iş akışı
-Azure, deponuzda otomatik olarak şu adlı bir GitHub Actions iş akışı dosyası oluşturacaktır: (.github/workflows/azure-static-web-apps-<name>.yml). Bu iş akışı derleme ve dağıtım sürecini yönetecektir.
-
-6. Dağıtımı izleyin
-GitHub deponuzdaki “Actions” sekmesine gidin.
-Çalışan bir iş akışı görmelisiniz. Bu iş akışı, statik web uygulamanızı Azure'da derleyip dağıtacaktır.
-İş akışı tamamlandığında uygulamanız sağlanan Azure URL'sinde yayında olacaktır.
-
-### Örnek iş akışı dosyası
-
-GitHub Actions iş akışı dosyasının nasıl görünebileceğine dair bir örnek:
-ad: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Ek kaynaklar
-- [Azure Static Web Apps belgeleri](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actions belgeleri](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Derleme kopyalar `public/staticwebapp.config.json` içine `dist`. Güncel
+[yapılandırma referansına](https://learn.microsoft.com/azure/static-web-apps/configuration)
+gezinme geri dönüşü ve alt yol dağıtımları için başvurun. Dağıtımdan sonra, ... açın ve
+doğrudan bir quiz URL'sini, örneğin `/quiz/0?loc=en`; eksik varlık URL'lerinin
+HTML giriş noktası yerine 404 döndürdüğünü doğrulayın.
 
 ---
 

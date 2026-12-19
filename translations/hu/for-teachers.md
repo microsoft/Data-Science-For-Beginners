@@ -1,41 +1,57 @@
 ## Oktatóknak
 
-Szeretné használni ezt a tananyagot az osztályában? Nyugodtan tegye meg!
+Szeretné ezt a tantervet használni az osztályában? Nyugodtan tegye!
 
-Valójában a GitHub segítségével is használhatja, a GitHub Classroom funkcióval.
+Megoszthatja a leckék hivatkozásait a kurzus weboldalán, és GitHub-tárolókat használhat
+a kezdőkód kiosztására és a diákok munkáinak bekérésére. Tartsa együtt a teljes tantervet,
+vagy készítsen kisebb sablont egyetlen leckéhez; külön tárolót létrehozni
+minden leckéhez nem kötelező.
 
-Ehhez forkolja ezt a repót. Minden egyes leckéhez létre kell hoznia egy külön repót, tehát ki kell emelnie minden mappát egy külön repóba. Így a [GitHub Classroom](https://classroom.github.com/classrooms) külön-külön tudja kezelni az egyes leckéket.
+A GitHub Classroom 2026. augusztus 28-án megszűnt. A meglévő tárolókat és szervezeteket
+ez nem érinti, de az új kurzusok ne támaszkodjanak a feladatkezelő szolgáltatására. Lásd a
+[GitHub megszüntetési közleményét és a támogatott alternatívákat](https://docs.github.com/education/manage-coursework-with-github-classroom)
+mielőtt feladatkezelő eszközt választ.
 
-Ezek az [részletes útmutatók](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) segítenek abban, hogyan állítsa be az osztálytermet.
+## A tároló használata változtatás nélkül
 
-## A repó használata jelenlegi formájában
+Ha közvetlenül ezt a tárolót szeretné használni, mondja meg a diákoknak, melyik leckét nyissák meg, és melyik
+feladatot végezzék el. Online elolvashatják a leckét, vagy dolgozhatnak annak helyi másolatával.
 
-Ha szeretné a repót úgy használni, ahogy most van, GitHub Classroom nélkül, az is lehetséges. Ebben az esetben kommunikálnia kell a diákokkal, hogy melyik leckén dolgozzanak együtt.
+Online oktatás esetén használjon különszobákat a kvízkérdések megvitatására, és kérje meg a diákokat,
+hogy magyarázzák el az érvelésüket. Az együttműködésen alapuló megbeszélésekhez használhat issue-kat, de
+ne tegyen közzé jegyeket vagy bizalmas tanulói adatokat nyilvános tárolóban.
 
-Online formátumban (Zoom, Teams vagy más platform) létrehozhat kisebb csoportokat a kvízekhez, és mentorálhatja a diákokat, hogy felkészüljenek a tanulásra. Ezután meghívhatja őket a kvízekre, és kérheti, hogy bizonyos időpontban "issues" formájában nyújtsák be válaszaikat. Ugyanezt teheti a feladatokkal is, ha azt szeretné, hogy a diákok nyíltan, együttműködve dolgozzanak.
+Ha inkább privát megoldást szeretne, kérje meg a diákokat, hogy hozzanak létre privát tárolókat, amelyek a saját munkájukat és az
+előírt tananyagot tartalmazzák, annak licencét megőrizve. Egy nyilvános tároló forkja
+nem tehető egyszerűen priváttá. Hívja meg a szükséges közreműködőket, hogy a diákok
+megoszthassák a feladatokat anélkül, hogy közzétennék a munkájukat.
 
-Ha inkább privát formátumot szeretne, kérje meg a diákokat, hogy forkolják a tananyagot, leckéről leckére, saját GitHub repóikba, privát repóként, és adjanak Önnek hozzáférést. Így a kvízeket és feladatokat privát módon tudják elvégezni, és az Ön osztálytermi repóján keresztül "issues" formájában nyújthatják be.
+Sokféleképpen megvalósítható ez online osztálytermi formában. Kérjük, mondja el, mi vált be Önnek a legjobban!
 
-Számos módja van annak, hogy ez működjön egy online osztálytermi formátumban. Kérjük, ossza meg velünk, mi működik a legjobban Önnek!
+## A tanterv tartalma:
 
-## A tananyag tartalma:
+20 lecke, 40 kvíz és 20 feladat. A leckéket a vizuális tanulók számára sketchnote-ok kísérik. Számos lecke Python és R nyelven is elérhető, és Jupyter notebookokkal, VS Code-ban is elvégezhető. Tudjon meg többet arról, hogyan állíthatja be osztálytermi környezetét ennek a technológiai csomagnak a használatához: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 lecke, 40 kvíz és 20 feladat. A leckékhez vizuális tanulók számára sketchnote-ok is tartoznak. Sok lecke elérhető Pythonban és R-ben is, és Jupyter notebookok segítségével elvégezhető a VS Code-ban. Tudjon meg többet arról, hogyan állítsa be az osztálytermet ehhez a technológiai környezethez: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Az összes sketchnote, köztük egy nagyméretű poszter is, itt található: [ebben a mappában](../../sketchnotes).
 
-Minden sketchnote, beleértve egy nagy formátumú posztert is, ebben a mappában található: [this folder](../../sketchnotes).
+Az írott leckéket helyben is kiszolgálhatja a következővel: [Docsify](https://docsify.js.org/#/).
+[Telepítse a Docsifyt](https://docsify.js.org/#/quickstart), majd futtassa a következőt `docsify serve`
+a tároló gyökérkönyvtárából.
 
-Ezt a tananyagot önálló, offline-barát weboldalként is futtathatja a [Docsify](https://docsify.js.org/#/) segítségével. [Telepítse a Docsify-t](https://docsify.js.org/#/quickstart) a helyi gépére, majd a repó helyi másolatának gyökérmappájában írja be: `docsify serve`. A weboldal a localhost 3000-es portján lesz elérhető: `localhost:3000`.
+Nyissa meg a helyben kiszolgált tantervet itt: http://localhost:3000. A CDN-eszközök, videók és felhőbeli tevékenységek továbbra is hálózati kapcsolatot igényelnek; önmagában a helyi szerver nem teszi teljesen offline elérhetővé a webhelyet.
 
-Egy offline-barát verziója a tananyagnak önálló weboldalként fog megnyílni: https://localhost:3000
+Az óra előtt kövesse a [telepítési](INSTALLATION.md) és [ellenőrzési](VALIDATION.md) útmutatókat tiszta környezetben. Ellenőrizze a használni kívánt mintát vagy feladatot, beleértve a munkakönyvtárát és a várt kimenetet is. A diákok TODO-feladatait tartsa külön az oktatói mintamegoldásoktól. A nyílt végű elemzéseket a bizonyítékok, feltételezések, korlátok és a kommunikáció alapján értékelje, ne pedig azonos diagramokat vagy következtetéseket várjon el.
+
+A további tanulmányokhoz a [Gépi tanulás kezdőknek](https://github.com/microsoft/ML-For-Beginners) a klasszikus modellezést és értékelést fejleszti tovább, míg a [Webfejlesztés kezdőknek](https://github.com/microsoft/Web-Dev-For-Beginners) az interaktív vizualizációs projekt továbbfejlesztésében támogatja a tanulókat. Ezek opcionális kiegészítések, nem helyettesítik a kurzus Azure Machine Learning-tananyagát.
 
 A leckék 6 részre vannak osztva:
 
 - 1: Bevezetés
-    - 1: Adattudomány meghatározása
+    - 1: Az adattudomány meghatározása
     - 2: Etika
-    - 3: Adatok meghatározása
-    - 4: Valószínűség és statisztika áttekintése
-- 2: Adatokkal való munka
+    - 3: Az adatok meghatározása
+    - 4: A valószínűségszámítás és a statisztika áttekintése
+- 2: Adatok kezelése
     - 5: Relációs adatbázisok
     - 6: Nem relációs adatbázisok
     - 7: Python
@@ -45,23 +61,27 @@ A leckék 6 részre vannak osztva:
     - 10: Eloszlások vizualizációja
     - 11: Arányok vizualizációja
     - 12: Kapcsolatok vizualizációja
-    - 13: Értelmes vizualizációk
-- 4: Adattudomány életciklusa
+    - 13: Beszédes vizualizációk
+- 4: Az adattudomány életciklusa
     - 14: Bevezetés
     - 15: Elemzés
     - 16: Kommunikáció
 - 5: Adattudomány a felhőben
     - 17: Bevezetés
-    - 18: Low-Code lehetőségek
+    - 18: Kódolás nélküli lehetőségek
     - 19: Azure
 - 6: Adattudomány a gyakorlatban
     - 20: Áttekintés
 
-## Kérjük, ossza meg velünk a véleményét!
+## Ossza meg velünk véleményét!!
 
-Szeretnénk, hogy ez a tananyag az Ön és diákjai számára is működjön. Kérjük, adjon visszajelzést a vitafórumokon! Nyugodtan hozzon létre egy osztálytermi területet a vitafórumokon a diákjai számára.
+Szeretnénk, ha ez a tanterv Önnek és a diákjainak is megfelelne. Kérjük, ossza meg
+a kurzussal kapcsolatos visszajelzését a [erre a célra létrehozott Discord-csatornán](https://aka.ms/foundry/discord).
+A diákok bizalmas munkáit és jegyeit az osztályterem privát terében tartsa.
 
 ---
 
-**Felelősségkizárás**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével készült. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

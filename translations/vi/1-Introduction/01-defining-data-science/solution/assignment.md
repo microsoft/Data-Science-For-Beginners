@@ -1,39 +1,20 @@
-# Bài tập: Các tình huống Khoa học Dữ liệu
+# Tham khảo: Các tình huống khoa học dữ liệu
 
-Trong bài tập đầu tiên này, chúng tôi yêu cầu bạn suy nghĩ về một quy trình hoặc vấn đề thực tế trong các lĩnh vực khác nhau, và cách bạn có thể cải thiện nó bằng quy trình Khoa học Dữ liệu. Hãy cân nhắc các câu hỏi sau:
+Đây là những cách tiếp cận khả thi, không phải hướng dẫn thu thập dữ liệu cá nhân. Một câu trả lời hữu ích bắt đầu bằng một câu hỏi và chỉ thu thập những gì cần thiết để trả lời câu hỏi đó.
 
-1. Bạn có thể thu thập dữ liệu nào?
-1. Bạn sẽ thu thập dữ liệu như thế nào?
-1. Bạn sẽ lưu trữ dữ liệu ở đâu? Dữ liệu có khả năng lớn đến mức nào?
-1. Những thông tin nào bạn có thể rút ra từ dữ liệu này? Những quyết định nào chúng ta có thể đưa ra dựa trên dữ liệu?
+| Lĩnh vực | Câu hỏi và dữ liệu tối thiểu | Thu thập và lưu trữ | Thông tin có thể thu được và hạn chế | Biện pháp bảo vệ |
+|---|---|---|---|---|
+| Giáo dục | Những khái niệm nào cần được giải thích rõ hơn? Thu thập phản hồi ẩn danh không bắt buộc và tổng hợp kết quả theo từng câu hỏi trong bài kiểm tra. | Cung cấp biểu mẫu phản hồi dễ tiếp cận; lưu số liệu tổng hợp trong bảng có quyền truy cập hạn chế và xóa các phản hồi thô sau khi xem xét. | Xác định những khái niệm khó hiểu, chứ không phải “học sinh kém”. Chỉ riêng tỷ lệ chuyên cần và điểm số không thể xác định nguyên nhân; công việc, tình trạng khuyết tật và trách nhiệm chăm sóc có thể ảnh hưởng đến mức độ tham gia. | Không sử dụng nhận diện khuôn mặt, theo dõi thiết bị hoặc công khai xếp hạng chuyên cần. Tránh các nhóm quá nhỏ có thể để lộ danh tính; cung cấp phương thức phản hồi không dùng kỹ thuật số. |
+| Tiêm chủng | Những khung giờ hẹn tại phòng khám nào chưa đáp ứng đủ nhu cầu? Sử dụng số liệu tổng hợp về lịch hẹn, khả năng đáp ứng và thời gian chờ theo các khu vực đủ lớn. | Sử dụng bản tổng hợp được phòng khám cho phép; lưu riêng dữ liệu vận hành với quyền truy cập hạn chế và thời hạn lưu giữ được xác định rõ. | Điều chỉnh giờ hoạt động của phòng khám hoặc phương tiện đi lại dễ tiếp cận; tỷ lệ đặt lịch thấp không chứng minh rằng mọi người không muốn tiêm chủng. | Không công khai hồ sơ sức khỏe cá nhân hoặc phạt người dựa trên tình trạng tiêm chủng suy đoán. Cùng cộng đồng xem xét các rào cản tiếp cận. |
+| Năng suất | Khi nào tôi cảm thấy tập trung tốt nhất? Tự nguyện ghi lại thời lượng thực hiện nhiệm vụ và đánh giá mức năng lượng theo thang phân loại khái quát. | Một bảng tính cá nhân lưu trên thiết bị của tôi, được xem lại hằng tuần và xóa khi không còn hữu ích. | So sánh các kiểu hình của chính tôi mà không khẳng định có một lịch trình tối ưu cho tất cả mọi người hoặc có quan hệ nhân quả. | Không theo dõi màn hình, tin nhắn hoặc thiết bị của đồng nghiệp; tránh ghi lại thông tin về người khác. |
 
-Hãy cố gắng suy nghĩ về 3 vấn đề/quy trình khác nhau và mô tả từng điểm trên cho mỗi lĩnh vực.
+## Đánh giá
 
-Dưới đây là một số lĩnh vực và vấn đề để bạn bắt đầu suy nghĩ:
-
-1. Làm thế nào bạn có thể sử dụng dữ liệu để cải thiện quá trình giáo dục cho trẻ em trong trường học?
-1. Làm thế nào bạn có thể sử dụng dữ liệu để kiểm soát việc tiêm chủng trong đại dịch?
-1. Làm thế nào bạn có thể sử dụng dữ liệu để đảm bảo rằng bạn đang làm việc hiệu quả?
-
-## Hướng dẫn
-
-Điền vào bảng sau (thay thế các lĩnh vực gợi ý bằng các lĩnh vực của riêng bạn nếu cần):
-
-| Lĩnh vực | Vấn đề | Dữ liệu cần thu thập | Cách lưu trữ dữ liệu | Những thông tin/quyết định có thể đưa ra | 
-|----------|--------|----------------------|----------------------|------------------------------------------|
-| Giáo dục | Trong trường đại học, chúng tôi thường có tỷ lệ tham dự thấp trong các buổi giảng, và chúng tôi có giả thuyết rằng sinh viên tham dự lớp học thường xuyên hơn sẽ làm bài thi tốt hơn. Chúng tôi muốn khuyến khích tham dự và kiểm tra giả thuyết này. | Chúng tôi có thể theo dõi sự tham dự thông qua hình ảnh chụp bởi camera an ninh trong lớp, hoặc bằng cách theo dõi địa chỉ bluetooth/wifi của điện thoại di động của sinh viên trong lớp. Dữ liệu bài thi đã có sẵn trong cơ sở dữ liệu của trường. | Trong trường hợp chúng tôi theo dõi hình ảnh từ camera an ninh - chúng tôi cần lưu trữ một vài (5-10) bức ảnh trong lớp (dữ liệu không có cấu trúc), sau đó sử dụng AI để nhận diện khuôn mặt sinh viên (chuyển dữ liệu sang dạng có cấu trúc). | Chúng tôi có thể tính toán dữ liệu tham dự trung bình cho mỗi sinh viên, và xem liệu có bất kỳ mối tương quan nào với điểm thi hay không. Chúng tôi sẽ nói thêm về tương quan trong phần [xác suất và thống kê](../../04-stats-and-probability/README.md). Để khuyến khích sinh viên tham dự, chúng tôi có thể công bố xếp hạng tham dự hàng tuần trên cổng thông tin của trường, và trao giải thưởng cho những người có tỷ lệ tham dự cao nhất. |
-| Tiêm chủng | | | | |
-| Hiệu suất làm việc | | | | |
-
-> *Chúng tôi chỉ cung cấp một câu trả lời làm ví dụ, để bạn có thể hình dung những gì được mong đợi trong bài tập này.*
-
-## Tiêu chí đánh giá
-
-Xuất sắc | Đạt yêu cầu | Cần cải thiện
---- | --- | -- |
-Có thể xác định các nguồn dữ liệu hợp lý, cách lưu trữ dữ liệu và các quyết định/thông tin có thể rút ra cho tất cả các lĩnh vực | Một số khía cạnh của giải pháp không được chi tiết, cách lưu trữ dữ liệu không được thảo luận, ít nhất 2 lĩnh vực được mô tả | Chỉ mô tả một phần của giải pháp dữ liệu, chỉ xem xét một lĩnh vực.
+Một câu trả lời hoàn chỉnh đề cập đến ba lĩnh vực, giải thích lý do thu thập và lưu trữ, nêu rõ dữ liệu **không thể** xác lập, đồng thời bao gồm sự đồng thuận, nguyên tắc tối thiểu hóa dữ liệu, khả năng tiếp cận và thời hạn lưu giữ. Có thể đưa ra các giải pháp thay thế nếu giải thích rõ những đánh đổi của chúng.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

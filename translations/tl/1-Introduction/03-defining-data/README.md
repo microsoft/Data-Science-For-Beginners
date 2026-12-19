@@ -4,42 +4,55 @@
 |:---:|
 |Pagbibigay Kahulugan sa Datos - _Sketchnote mula kay [@nitya](https://twitter.com/nitya)_ |
 
-Ang datos ay mga katotohanan, impormasyon, mga obserbasyon at mga panukat na ginagamit upang makagawa ng mga tuklas at suportahan ang mga may kaalamang desisyon. Ang isang data point ay isang hiwalay na yunit ng datos sa loob ng isang dataset, na isang koleksyon ng mga data points. Ang mga dataset ay maaaring magkakaiba ang format at estruktura, at karaniwang nakabase sa pinagmulan nito, o kung saan nagmula ang datos. Halimbawa, ang buwanang kita ng isang kumpanya ay maaaring nasa spreadsheet ngunit ang datos ng heart rate bawat oras mula sa isang smartwatch ay maaaring nasa [JSON](https://stackoverflow.com/a/383699) na format. Karaniwan para sa mga data scientist na magtrabaho sa iba't ibang uri ng datos sa loob ng isang dataset. 
+Ang datos ay binubuo ng mga katotohanan, obserbasyon, at sukat na ginagamit upang siyasatin ang mga tanong at suportahan ang mga pinagbatayang desisyon. Ang isang **punto ng datos** ay iisang obserbasyon o halaga sa loob ng isang **set ng datos**, isang koleksyon ng magkakaugnay na datos. Nagkakaiba ang mga format at estruktura ng mga set ng datos depende sa pinagmulan at layunin ng mga ito. Halimbawa, maaaring ilagay sa isang spreadsheet ang buwanang kita, samantalang maaaring magtala ang isang smartwatch ng mga sukat ng tibok ng puso sa JavaScript Object Notation (**JSON**), isang format ng teksto para sa mga pinangalanang halaga at mga naka-nest na object. Maaaring maglaman ang isang set ng datos ng ilang uri ng datos.
 
 Ang araling ito ay nakatuon sa pagtukoy at pagsuri ng datos ayon sa mga katangian nito at pinagmulan.
 
+## Mga layunin sa pagkatuto at mga paunang kinakailangan
+
+Pagkatapos ng mga panimulang aralin, uuriin mo ang mga representasyon, pagbubukurin ang mga dami at mga code ng kategorya, at ipaliliwanag ang pagkakaiba ng pangunahin at pangalawang datos mula sa pananaw ng isang imbestigador. Hindi kailangan ng programming. Magsanay na bigyang-katwiran ang isang pag-uuri sa halip na isaulo ang mga extension.
+
 ## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## Paano Inilalarawan ang Datos
 
 ### Raw Data
-Ang raw data ay datos na nagmula sa pinagmulan nito sa unang estado nito at hindi pa nasuri o naayos. Upang maunawaan kung ano ang nangyayari sa isang dataset, kailangan itong ayusin sa isang format na mauunawaan ng mga tao pati na rin ng teknolohiya na maaaring gamitin upang suriin ito ng mas malalim. Ang estruktura ng isang dataset ay naglalarawan kung paano ito naayos at maaaring uriin bilang structured, unstructured, at semi-structured. Ang mga uri ng estrukturang ito ay nagbabago depende sa pinagmulan pero karaniwang mapapaloob sa tatlong kategoryang ito. 
+
+Ang hilaw na datos ay datos na pinananatili sa anyo kung paano ito nakolekta, bago isagawa ang mga pagbabagong ginagamit sa pagsusuri. Maaari na itong may estruktura: hilaw na datos pa rin ang orihinal na CSV export ng isang sensor. Suriin ang source format, mga yunit at nawawalang halaga bago ito baguhin, at magtabi ng orihinal na kopya. Inilalarawan ng structured, semi-structured at unstructured ang pagkakaayos ng datos, hindi kung nasuri na ito.
 
 ### Quantitative Data
+
 Ang quantitative data ay mga numerikal na obserbasyon sa loob ng isang dataset at karaniwang maaaring pag-aralan, sukatin, at gamitin sa matematika. Ilan sa mga halimbawa ng quantitative data ay: populasyon ng isang bansa, taas ng isang tao, o kita ng isang kumpanya kada quarter. Sa karagdagang pagsusuri, ang quantitative data ay maaaring gamitin upang tuklasin ang mga seasonal na trend ng Air Quality Index (AQI) o tantiyahin ang posibilidad ng trapiko tuwing rush hour sa isang tipikal na araw ng trabaho.
 
 ### Qualitative Data
-Ang qualitative data, na kilala rin bilang categorical data, ay datos na hindi maaaring masukat nang obhetibo tulad ng mga obserbasyon ng quantitative data. Ito ay karaniwang iba't ibang mga porma ng subjective na datos na kumakatawan sa kalidad ng isang bagay, tulad ng produkto o proseso. Minsan, ang qualitative data ay numerikal ngunit karaniwang hindi ginagamit sa matematika, gaya ng mga numero ng telepono o timestamps. Ilan sa mga halimbawa ng qualitative data ay: mga komento sa video, brand at modelo ng sasakyan, o paboritong kulay ng iyong mga malalapit na kaibigan. Ang qualitative data ay maaaring gamitin upang maunawaan kung alin sa mga produkto ang pinakagusto ng mga konsyumer o upang matukoy ang mga popular na keyword sa mga resume ng aplikasyon sa trabaho.
+
+Inilalarawan ng kwalitatibong datos ang mga kategorya o katangian, sa halip na mga dami. Maaaring itala nang obhetibo ang mga kategorya (modelo ng kotse) o subhetibo (opinyon ng isang tao). Ang numero ng telepono ay isang identifier, hindi isang dami: walang kapaki-pakinabang na kahulugan ang pagkuha ng average ng mga numero ng telepono. Iimbak ang mga identifier bilang mga string upang mapanatili ang mga serong nasa unahan at mga internasyonal na prefix. Temporal na datos ang mga timestamp: masusukat ng mga pagkakaiba sa pagitan ng mga timestamp ang mga tagal. Kwalitatibong nilalaman ang mga komentong malayang teksto, ngunit hindi nangangahulugang bahagi ang mga ito ng isang nakapirming hanay ng mga kategorya.
 
 ### Structured Data
-Ang structured data ay datos na inayos sa mga hilera at kolum, kung saan bawat hilera ay may parehong set ng mga kolum. Ang mga kolum ay kumakatawan sa halaga ng isang partikular na uri at may pangalan na naglalarawan kung ano ang kinakatawan ng halaga, habang ang mga hilera ay naglalaman ng aktwal na mga halaga. Karaniwan, ang mga kolum ay may mga patakaran o limitasyon sa mga halaga upang matiyak na tama ang mga kinakatawang values sa kolum. Halimbawa, isipin ang isang spreadsheet ng mga customer kung saan bawat hilera ay dapat may numero ng telepono at ang mga numero ng telepono ay hindi naglalaman ng mga titik. Maaaring may mga patakaran para sa kolum ng numero ng telepono upang matiyak na hindi ito walang laman at naglalaman lamang ng mga numero. 
+
+Ang nakaayos na datos ay sumusunod sa isang itinakdang iskema, karaniwang mga hanay at kolum. May tiyak na kahulugan at inaasahang uri ang bawat kolum. Nakakatulong ang mga panuntunan sa pagpapatunay upang matiyak na kapaki-pakinabang ang mga halaga: maaaring kailanganin sa isang field ng numero ng telepono ang internasyonal na prefix at ang angkop na bilang ng digit, habang iniimbak ang halaga bilang teksto upang mapanatili `+` at ang mga nauunang sero. Dapat naaayon ang isang panuntunan sa layunin at sa mga taong kinakatawan, sa halip na ipagpalagay na magkakapareho ang format sa bawat bansa.
 
 Isang benepisyo ng structured data ay maaari itong ayusin sa paraan na maiuugnay ito sa ibang structured data. Gayunpaman, dahil ang datos ay disenyo na maayos sa isang partikular na paraan, ang paggawa ng mga pagbabago sa kabuuang estruktura nito ay maaaring mangailangan ng maraming pagsisikap. Halimbawa, ang pagdagdag ng isang email column sa spreadsheet ng customer na hindi maaaring maging walang laman ay nangangahulugang kailangan mong planuhin kung paano mo idaragdag ang mga halagang ito sa mga kasalukuyang hilera ng mga customer sa dataset. 
 
-Mga halimbawa ng structured data: spreadsheet, relational databases, numero ng telepono, bank statements
+Mga halimbawa ng nakaayos na datos: isang spreadsheet na pare-parehong nakaayos sa mga talahanayan, isang relational na talahanayan, o mga na-export na transaksiyon sa bangko na may nakapirming schema. Ang numero ng telepono ay isang value ng field, hindi isang istruktura ng dataset; ang na-scan na statement ng bangko ay isang larawan, hindi isang talahanayan, hangga't hindi kinukuha ang nilalaman nito.
 
 ### Unstructured Data
-Ang unstructured data ay karaniwang hindi maisasailalim sa mga hilera o kolum at walang tiyak na format o set ng mga patakaran na sinusunod. Dahil ang unstructured data ay may mas kaunting mga restriksiyon sa estruktura nito, mas madali itong dagdagan ng bagong impormasyon kumpara sa structured dataset. Kung ang isang sensor na kumukuha ng datos tungkol sa barometric pressure tuwing 2 minuto ay nakatanggap ng update na pinapayagan itong sukatin at irekord ang temperatura, hindi na kailangan baguhin ang umiiral na datos kung ito ay unstructured. Gayunpaman, maaaring tumagal ng mas matagal ang pagsusuri o imbestigasyon ng ganitong uri ng datos. Halimbawa, isang siyentipiko na nais alamin ang average na temperatura ng nakaraang buwan mula sa datos ng sensor, ngunit natuklasan na may "e" na naitala sa ilang bahagi ng datos bilang palatandaan na ito ay sira, hindi isang karaniwang numero, na nangangahulugang hindi kumpleto ang datos.
+
+Hindi tuwirang maipapasok ang hindi nakabalangkas na nilalaman sa isang nakapirming talahanayan ng mga field. Kabilang sa mga halimbawa ang prosa sa komento ng customer, isang audio recording o isang litrato. Mayroon pa ring mga teknikal na format at tuntunin sa encoding ang mga file na ito; hindi nangangahulugan ang “hindi nakabalangkas” na “walang anumang estruktura.”
+
+Upang suriin ang nilalamang ito bilang isang talahanayan, maaari mo munang kunin ang mga katangian gaya ng bilang ng mga salita o sukat ng larawan. Panatilihin ang orihinal na nilalaman at idokumento kung paano nakuha ang mga katangiang iyon. Karaniwang structured o semi-structured ang isang tala ng sensor na may mga pinangalanang field para sa temperatura at presyon, kahit may ilang halagang nawawala o hindi wasto.
 
 Mga halimbawa ng unstructured data: mga text file, mga text message, mga video file
 
 ### Semi-structured
+
 Ang semi-structured data ay may mga katangian na pinagsasama ang structured at unstructured data. Karaniwan, hindi ito sumusunod sa format ng mga hilera at kolum ngunit inaayos sa paraang itinuturing na structured at maaaring sumunod sa isang tiyak na format o set ng mga patakaran. Ang estruktura ay nag-iiba sa bawat pinagmulan, tulad ng isang malinaw na hierarchy hanggang sa isang mas flexible na format na nagpapadali ng integrasyon ng bagong impormasyon. Ang metadata ay mga tagapagpahiwatig na tumutulong tukuyin kung paano inaayos at iniimbak ang datos at may iba't ibang pangalan depende sa uri ng datos. Ilan sa mga karaniwang tawag sa metadata ay tags, elements, entities, at attributes. Halimbawa, ang isang tipikal na email message ay may subject, body, at set ng mga recipient at maaaring iayos ayon sa sino o kailan ito ipinadala. 
 
-Mga halimbawa ng semi-structured data: HTML, mga CSV file, JavaScript Object Notation (JSON)
+Mga halimbawa ng bahagyang nakaayos na data: HTML at naka-nest na JavaScript Object Notation (JSON). Karaniwang itinuturing na nakaayos na tabular na data ang CSV na may magkakatugmang column; maaari ring sumunod sa mahigpit na schema ang isang dokumentong JSON. Uriin ang aktuwal na representasyon at mga field, hindi lamang ang extension ng filename. Maaaring maglaman ang isang dataset ng magkakasamang daming kuwantitatibo, mga kategoryang identifier, at mga komentong walang istruktura.
 
 ## Mga Pinagmulan ng Datos 
 
-Ang data source ay ang unang lokasyon kung saan nagmula ang datos, o kung saan ito "nakatira" at nag-iiba depende kung paano at kailan ito nakolekta. Ang datos na ginawa ng mga gumagamit nito ay tinatawag na primary data habang ang secondary data ay nagmumula sa pinagmulan na nangolekta ng datos para sa pangkalahatang gamit. Halimbawa, isang grupo ng mga siyentipiko na nangongolekta ng mga obserbasyon sa isang rainforest ay itinuturing na primary data at kung kanilang ibabahagi ito sa ibang mga siyentipiko, magiging secondary ito para sa mga gagamit nito. 
+Ang pinagmumulan ng datos ay kung saan nalikha o nakuha ang datos. **Pangunahing datos** ay direktang kinokolekta para sa kasalukuyang pag-aaral ng mananaliksik; **sekundaryang datos** ay nakolekta na dati o ng ibang tao at muling ginagamit. Nakadepende ang pagkakaiba kung sino ang nagtatanong at kung bakit kinolekta ang datos, hindi kung dumating ito sa pamamagitan ng API o file. Maaaring pangunahing datos ang mga obserbasyon sa rainforest para sa pangkat ng pananaliksik sa larangan at sekundaryang datos para sa ibang pangkat na muling gumagamit ng mga ito.
 
 Ang mga database ay isang karaniwang pinagmulan at umaasa sa database management system upang i-host at panatilihin ang datos kung saan gumagamit ang mga user ng mga komang tinatawag na queries upang tuklasin ang datos. Ang mga file bilang pinagmulan ng datos ay maaaring audio, imahe, at video files pati na rin mga spreadsheet tulad ng Excel. Ang mga internet source ay isang karaniwang lokasyon para mag-host ng datos, kung saan makikita ang mga database pati na rin mga file. Ang application programming interfaces, kilala rin bilang APIs, ay nagpapahintulot sa mga programmer na gumawa ng mga paraan upang ibahagi ang datos sa panlabas na mga user sa pamamagitan ng internet, habang ang proseso ng web scraping ay kumukuha ng datos mula sa isang web page. Ang [mga aralin sa Paggamit ng Data](../../../../../../../../../2-Working-With-Data) ay nakatuon sa kung paano gamitin ang iba't ibang mga pinagmulan ng datos. 
 
@@ -54,10 +67,10 @@ Sa araling ito natutunan natin:
 
 ## 🚀 Hamon
 
-Ang Kaggle ay isang mahusay na pinagkukunan ng bukas na mga dataset. Gamitin ang [dataset search tool](https://www.kaggle.com/datasets) upang maghanap ng mga kawili-wiling dataset at uriin ang 3-5 mga dataset gamit ang mga sumusunod na kriteriya:
+Gamitin ang Kaggle [tool sa paghahanap ng dataset](https://www.kaggle.com/datasets) upang makahanap ng 3–5 dataset. Suriin ang lisensya at mga kinakailangan sa pag-access ng bawat dataset, pagkatapos ay uriin ang aktuwal na nilalaman ng mga ito:
 
-- Ang datos ba ay quantitative o qualitative?
-- Ang datos ba ay structured, unstructured, o semi-structured?
+- Aling mga field ang kwantitatibo, kwalitatibo, o temporal? Maaaring maglaman ang isang dataset ng tatlo.
+- Structured, unstructured, o semi-structured ba ang data?
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/5)
 

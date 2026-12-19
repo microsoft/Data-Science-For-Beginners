@@ -1,65 +1,69 @@
-# Memvisualkan Kuantiti
+# Memvisualisasikan Kuantiti
 
 |![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Memvisualkan Kuantiti - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+| Memvisualisasikan Kuantiti - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
-Dalam pelajaran ini, anda akan meneroka cara menggunakan salah satu daripada banyak perpustakaan Python yang tersedia untuk belajar bagaimana mencipta visualisasi menarik berkaitan konsep kuantiti. Dengan menggunakan dataset yang telah dibersihkan tentang burung-burung di Minnesota, anda boleh mempelajari banyak fakta menarik tentang hidupan liar tempatan.  
-## [Kuiz pra-kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/16)
+Dalam pelajaran ini, anda akan menggunakan Python untuk membandingkan ukuran dan mengira kategori dalam set data spesies burung Minnesota. Setiap satu daripada 443 baris menerangkan satu spesies, bukannya seekor burung individu atau tinjauan populasi. Anda juga akan menyiasat ukuran yang mencurigakan dan bukannya menganggap set data yang telah disediakan bebas daripada ralat.
 
-## Perhatikan lebar sayap dengan Matplotlib
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-Satu perpustakaan yang sangat baik untuk mencipta plot dan carta yang mudah serta kompleks adalah [Matplotlib](https://matplotlib.org/stable/index.html). Secara umum, proses memplot data menggunakan perpustakaan ini melibatkan mengenal pasti bahagian dataframe yang ingin anda sasarkan, melakukan transformasi data yang diperlukan, menetapkan nilai paksi x dan y, memutuskan jenis plot yang ingin ditunjukkan, dan kemudian memaparkan plot tersebut. Matplotlib menawarkan pelbagai jenis visualisasi, tetapi untuk pelajaran ini, mari kita fokus pada jenis yang paling sesuai untuk memvisualkan kuantiti: carta garis, scatterplot, dan bar plot.
+## Perhatikan rentang sayap menggunakan Matplotlib
 
-> ✅ Gunakan carta terbaik yang sesuai dengan struktur data anda dan cerita yang ingin anda sampaikan.  
-> - Untuk menganalisis trend dari masa ke masa: garis  
-> - Untuk membandingkan nilai: bar, kolum, pai, scatterplot  
-> - Untuk menunjukkan bagaimana bahagian berkaitan dengan keseluruhan: pai  
-> - Untuk menunjukkan taburan data: scatterplot, bar  
-> - Untuk menunjukkan trend: garis, kolum  
-> - Untuk menunjukkan hubungan antara nilai: garis, scatterplot, bubble  
+Salah satu pustaka yang sangat baik untuk menghasilkan pelbagai jenis plot dan carta, daripada yang ringkas hingga yang canggih, ialah [Matplotlib](https://matplotlib.org/stable/index.html). Secara umum, proses memplot data menggunakan pustaka ini merangkumi mengenal pasti bahagian bingkai data yang ingin disasarkan, melakukan sebarang transformasi yang diperlukan pada data tersebut, menetapkan nilai paksi x dan y, menentukan jenis plot yang hendak dipaparkan, kemudian memaparkan plot itu. Matplotlib menawarkan pelbagai visualisasi, tetapi dalam pelajaran ini, mari tumpukan perhatian pada visualisasi yang paling sesuai untuk menggambarkan kuantiti: carta garis, plot serakan dan plot bar.
 
-Jika anda mempunyai dataset dan perlu mengetahui berapa banyak item tertentu yang termasuk, salah satu tugas pertama yang perlu dilakukan adalah memeriksa nilainya.  
+> ✅ Gunakan carta yang paling sesuai dengan struktur data anda dan cerita yang ingin anda sampaikan. 
+>
+> - Untuk menganalisis trend dari semasa ke semasa: garis
+> - Untuk membandingkan nilai kategori: bar atau lajur
+> - Untuk menunjukkan hubungan bahagian dengan keseluruhan: pai
+> - Untuk menunjukkan taburan berangka: histogram atau plot kotak
+> - Untuk menunjukkan hubungan antara dua ukuran: plot serakan
 
-✅ Terdapat 'cheat sheets' yang sangat baik untuk Matplotlib [di sini](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
+Jika anda mempunyai set data dan perlu mengetahui jumlah sesuatu item yang terkandung di dalamnya, salah satu tugas pertama yang perlu dilakukan ialah memeriksa nilainya. 
 
-## Bina plot garis tentang nilai lebar sayap burung
+✅ Terdapat helaian rujukan ringkas Matplotlib yang sangat baik [di sini](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-Buka fail `notebook.ipynb` di root folder pelajaran ini dan tambahkan sel.
+## Bina plot garis untuk nilai rentang sayap burung
 
-> Nota: data disimpan di root repo ini dalam folder `/data`.
+Buka `notebook.ipynb` fail di dalam direktori akar folder pelajaran ini dan tambahkan sel.
+
+> Nota: data disimpan di direktori akar repositori ini dalam folder `/data` folder.
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
-```  
-Data ini adalah campuran teks dan nombor:
+```
 
-|      | Nama                         | NamaSaintifik          | Kategori              | Order        | Famili   | Genus       | StatusKonservasi    | MinPanjang | MaxPanjang | MinBeratBadan | MaxBeratBadan | MinLebarSayap | MaxLebarSayap |
+Data ini merupakan gabungan teks dan nombor:
+
+
+|      | Nama                         | NamaSaintifik         | Kategori              | Order        | Famili   | Genus       | StatusPemuliharaan | PanjangMinimum | PanjangMaksimum | JisimBadanMinimum | JisimBadanMaksimum | RentangSayapMinimum | RentangSayapMaksimum |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Itik bersiul perut hitam     | Dendrocygna autumnalis | Itik/Angsa/Burung Air | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Itik bersiul fulvous         | Dendrocygna bicolor    | Itik/Angsa/Burung Air | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Angsa salji                  | Anser caerulescens     | Itik/Angsa/Burung Air | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Angsa Ross                   | Anser rossii           | Itik/Angsa/Burung Air | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Angsa putih besar            | Anser albifrons        | Itik/Angsa/Burung Air | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Itik siulan berperut hitam | Dendrocygna autumnalis | Itik/Angsa/Unggas air | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Itik siulan fulvus       | Dendrocygna bicolor    | Itik/Angsa/Unggas air | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Angsa salji                   | Anser caerulescens     | Itik/Angsa/Unggas air | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Angsa Ross                 | Anser rossii           | Itik/Angsa/Unggas air | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Angsa dahi putih besar  | Anser albifrons        | Itik/Angsa/Unggas air | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Mari kita mulakan dengan memplot beberapa data numerik menggunakan plot garis asas. Katakan anda ingin melihat lebar sayap maksimum untuk burung-burung menarik ini.
+Mari plotkan nilai rentang sayap maksimum. Garis pertama ini menghubungkan baris mengikut susunan dalam set data, bukannya mengikut masa: segmen penghubung ini hanyalah demonstrasi pemplotan, bukan bukti trend. Panjang dan rentang sayap dianggap dalam sentimeter (cm), manakala jisim badan dalam gram (g), dengan nilai yang mencurigakan disiasat di bawah.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
-```  
-![Max Wingspan](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png)
+```
 
-Apa yang anda perhatikan dengan segera? Nampaknya terdapat sekurang-kurangnya satu nilai luar biasa - itu lebar sayap yang sangat besar! Lebar sayap 2300 sentimeter bersamaan dengan 23 meter - adakah terdapat Pterodactyl berkeliaran di Minnesota? Mari kita selidiki.
+![Rentang Sayap Maksimum](../../../../translated_images/ms/max-wingspan-02.e79fd847b2640b89.webp)
 
-Walaupun anda boleh melakukan sort cepat dalam Excel untuk mencari nilai luar biasa tersebut, teruskan proses visualisasi dengan bekerja dari dalam plot.
+Apakah yang anda perhatikan serta-merta? Nampaknya terdapat sekurang-kurangnya satu nilai terpencil — rentang sayap itu sungguh besar! Rentang sayap sepanjang 2300 sentimeter bersamaan 23 meter — adakah Pterodactyl berkeliaran di Minnesota? Mari kita siasat.
+
+Anda boleh mengisih ukuran dalam Excel untuk mencari nilai luar biasa ini. Di sini, teruskan penyiasatan dengan melihat plot; jangan betulkannya tanpa menyemak sumber dan unit.
 
 Tambahkan label pada paksi x untuk menunjukkan jenis burung yang dimaksudkan:
 
-```
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -70,10 +74,11 @@ y = birds['MaxWingspan']
 plt.plot(x, y)
 
 plt.show()
-```  
-![wingspan with labels](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png)
+```
 
-Walaupun dengan putaran label ditetapkan pada 45 darjah, terlalu banyak untuk dibaca. Mari cuba strategi yang berbeza: label hanya nilai luar biasa tersebut dan tetapkan label dalam carta. Anda boleh menggunakan scatter chart untuk memberikan lebih ruang kepada pelabelan:
+![rentang sayap dengan label](../../../../translated_images/ms/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Walaupun label diputar sebanyak 45 darjah, jumlahnya terlalu banyak untuk dibaca. Mari cuba strategi lain: labelkan hanya nilai terpencil itu dan letakkan label dalam carta. Anda boleh menggunakan carta serakan untuk menyediakan lebih banyak ruang bagi label:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -88,15 +93,17 @@ for i in range(len(birds)):
         plt.text(x, y * (1 - 0.05), birds['Name'][i], fontsize=12)
     
 plt.show()
-```  
-Apa yang berlaku di sini? Anda menggunakan `tick_params` untuk menyembunyikan label bawah dan kemudian mencipta gelung atas dataset burung anda. Dengan memplot carta menggunakan titik bulat biru kecil dengan `bo`, anda memeriksa mana-mana burung dengan lebar sayap maksimum melebihi 500 dan memaparkan label mereka di sebelah titik jika ada. Anda mengimbangi label sedikit pada paksi y (`y * (1 - 0.05)`) dan menggunakan nama burung sebagai label.
+```
 
-Apa yang anda temui?
+Apakah yang berlaku di sini? Anda menggunakan `tick_params` untuk menyembunyikan label di bahagian bawah, kemudian mencipta gelung untuk set data burung anda. Dengan memplot carta menggunakan titik biru bulat yang kecil melalui `bo`, anda menyemak sama ada terdapat burung dengan rentang sayap maksimum melebihi 500 dan memaparkan labelnya di sebelah titik jika ada. Anda mengalih sedikit label pada paksi y (`y * (1 - 0.05)`) dan menggunakan nama burung sebagai label.
 
-![outliers](../../../../3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png)  
+Apakah yang anda temui?
+
+![nilai terpencil](../../../../translated_images/ms/labeled-wingspan-02.6110e2d2401cd523.webp)
+
 ## Tapis data anda
 
-Kedua-dua Bald Eagle dan Prairie Falcon, walaupun mungkin burung yang sangat besar, nampaknya salah dilabelkan, dengan tambahan `0` pada lebar sayap maksimum mereka. Tidak mungkin anda akan bertemu Bald Eagle dengan lebar sayap 25 meter, tetapi jika ya, sila maklumkan kepada kami! Mari kita cipta dataframe baru tanpa dua nilai luar biasa tersebut:
+Helang botak dan falcon prairie mempunyai rekod rentang sayap yang luar biasa besar. Nilai **terpencil** ialah nilai yang jauh berbeza daripada kebanyakan nilai lain; ia mungkin menunjukkan ketidakpadanan unit, ralat catatan atau pemerhatian sebenar. Carta sahaja tidak dapat memberitahu kita yang mana satu. Sebagai perbandingan, lukiskan plot yang mengetepikan sementara dua spesies ini:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -109,101 +116,107 @@ for i in range(len(birds)):
     if birds['Name'][i] not in ['Bald eagle', 'Prairie falcon']:
         plt.plot(x, y, 'bo')
 plt.show()
-```  
+```
 
-Dengan menapis nilai luar biasa, data anda kini lebih kohesif dan mudah difahami.
+Plot ini mengetepikan sementara dua rentang sayap yang mencurigakan; ia tidak mengubah `birds`. Sahkan unit dengan sumber sebelum membetulkan ukuran. Kekalkan semua burung untuk pengiraan bilangan dan panjang, yang tidak bergantung pada rentang sayap ini.
 
-![scatterplot of wingspans](../../../../3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png)  
+![plot serakan rentang sayap](../../../../translated_images/ms/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Sekarang kita mempunyai dataset yang lebih bersih sekurang-kurangnya dari segi lebar sayap, mari kita temui lebih banyak tentang burung-burung ini.
+Setelah rentang sayap yang selebihnya lebih mudah dibandingkan, kembali kepada set data lengkap untuk soalan lain.
 
-Walaupun plot garis dan scatter plot boleh memaparkan maklumat tentang nilai data dan taburannya, kita ingin memikirkan nilai-nilai yang wujud dalam dataset ini. Anda boleh mencipta visualisasi untuk menjawab soalan-soalan berikut tentang kuantiti:
+Walaupun plot garis dan plot serakan boleh memaparkan maklumat tentang nilai data dan taburannya, kita mahu meneliti nilai yang wujud dalam set data ini. Anda boleh menghasilkan visualisasi untuk menjawab soalan berikut tentang kuantiti:
 
-> Berapa banyak kategori burung yang ada, dan berapa bilangannya?  
-> Berapa banyak burung yang pupus, terancam, jarang, atau biasa?  
-> Berapa banyak genus dan order yang terdapat dalam terminologi Linnaeus?  
-## Teroka carta bar
+> - Berapa banyak spesies yang disenaraikan bagi setiap kategori burung?
+> - Berapa banyak spesies yang disenaraikan bagi setiap status pemuliharaan yang direkodkan?
+> - Berapa banyak spesies yang disenaraikan bagi setiap genus atau order (kumpulan pengelasan biologi)?
 
-Carta bar adalah praktikal apabila anda perlu menunjukkan pengelompokan data. Mari kita teroka kategori burung yang wujud dalam dataset ini untuk melihat mana yang paling biasa berdasarkan bilangan.
+## Terokai carta bar
 
-Dalam fail notebook, cipta carta bar asas.
+Carta bar berguna apabila anda perlu menunjukkan pengelompokan data. Mari terokai kategori burung dalam set data ini untuk melihat kategori yang paling lazim dari segi bilangan.
 
-✅ Nota, anda boleh sama ada menapis dua burung luar biasa yang telah kita kenal pasti dalam bahagian sebelumnya, mengedit kesalahan dalam lebar sayap mereka, atau biarkan mereka dalam latihan ini yang tidak bergantung pada nilai lebar sayap.
+Dalam fail buku nota, cipta carta bar asas.
 
-Jika anda ingin mencipta carta bar, anda boleh memilih data yang ingin anda fokuskan. Carta bar boleh dicipta daripada data mentah:
+✅ Gunakan semua 443 rekod spesies untuk mengira kategori. Rentang sayap yang mencurigakan tidak membatalkan kategori sesuatu spesies.
 
-```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
-
-```  
-![full data as a bar chart](../../../../3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png)
-
-Namun, carta bar ini tidak dapat dibaca kerana terdapat terlalu banyak data yang tidak dikelompokkan. Anda perlu memilih hanya data yang ingin anda plot, jadi mari kita lihat panjang burung berdasarkan kategori mereka.
-
-Tapis data anda untuk memasukkan hanya kategori burung.
-
-✅ Perhatikan bahawa anda menggunakan Pandas untuk mengurus data, dan kemudian membiarkan Matplotlib melakukan pemetaan carta.
-
-Oleh kerana terdapat banyak kategori, anda boleh memaparkan carta ini secara menegak dan menyesuaikan ketinggiannya untuk mengambil kira semua data:
+Pilih kuantiti dengan satu unit yang jelas. Kira spesies dalam setiap kategori dan bukannya menyusun panjang dan jisim, yang tidak boleh dijumlahkan secara bermakna:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
+
+```
+
+Banyak nama kategori memenuhi paksi mendatar. Jadikan bar melintang supaya label lebih mudah dibaca tanpa mengubah bilangannya.
+
+✅ Perhatikan bahawa anda menggunakan Pandas untuk mengurus data, kemudian membiarkan Matplotlib menghasilkan carta.
+
+Memandangkan terdapat banyak kategori, letakkan labelnya pada paksi menegak dan gunakan bar mendatar:
+
+```python
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
-```  
-![category and length](../../../../3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png)
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
+```
 
-Carta bar ini menunjukkan pandangan yang baik tentang bilangan burung dalam setiap kategori. Sekilas pandang, anda dapat melihat bahawa bilangan burung terbesar di kawasan ini adalah dalam kategori Itik/Angsa/Burung Air. Minnesota adalah 'tanah 10,000 tasik' jadi ini tidak mengejutkan!
+![kategori dan panjang](../../../../translated_images/ms/category-counts-02.0b9a0a4de42275ae.webp)
 
-✅ Cuba beberapa kiraan lain pada dataset ini. Adakah ada yang mengejutkan anda?
+Kategori Itik/Angsa/Kategori Unggas air mempunyai spesies tersenarai paling banyak: 45. Ini tidak bermakna kategori itu merangkumi paling banyak burung individu di Minnesota; set data ini tidak mengukur kelimpahan. Sertakan bilangan kategori dalam jadual di samping carta supaya pembaca boleh mendapatkan nilai tepat tanpa bergantung pada imej.
+
+✅ Cuba kiraan lain menggunakan set data ini. Ada apa-apa yang mengejutkan anda?
 
 ## Membandingkan data
 
-Anda boleh mencuba perbandingan data yang dikelompokkan dengan mencipta paksi baru. Cuba perbandingan MaxLength burung, berdasarkan kategorinya:
+Anda boleh mencuba perbandingan berlainan bagi data berkumpulan dengan mencipta paksi baharu. Cuba bandingkan MaxLength burung berdasarkan kategorinya:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
-```  
-![comparing data](../../../../3-Data-Visualization/09-visualization-quantities/images/category-length-02.png)
+```
 
-Tiada yang mengejutkan di sini: burung kolibri mempunyai MaxLength paling kecil berbanding Pelikan atau Angsa. Bagus apabila data masuk akal secara logik!
+![membandingkan data](../../../../translated_images/ms/category-length-02.7304bf519375c980.webp)
 
-Anda boleh mencipta visualisasi carta bar yang lebih menarik dengan meletakkan data secara bertindih. Mari kita letakkan Minimum dan Maximum Length pada kategori burung tertentu:
+Bandingkan nilai dengan jangkaan anda tentang burung ini, tetapi semak jadual sebelum menerima hasilnya. Carta yang kelihatan munasabah bukan bukti bahawa ukuran asasnya betul.
+
+Anda boleh menghasilkan visualisasi carta bar yang lebih menarik dengan menindihkan data. Mari tindihkan Panjang Minimum dan Panjang Maksimum bagi kategori burung tertentu:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
-```  
-Dalam plot ini, anda dapat melihat julat per kategori burung untuk Minimum Length dan Maximum Length. Anda boleh mengatakan dengan yakin bahawa, berdasarkan data ini, semakin besar burung, semakin besar julat panjangnya. Menarik!
+```
 
-![superimposed values](../../../../3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png)
+Setiap kategori mempunyai satu bar untuk nilai maksimum terpanjang dan satu lagi untuk nilai minimum terpendek. Nilai ekstrem ini mungkin berasal daripada spesies yang berlainan, jadi jurangnya bukan julat pertumbuhan seekor burung. Imej terdahulu menunjukkan versi lama; gunakan pengagregatan dan petunjuk yang dinyatakan dengan jelas dalam kod semasa.
+
+![nilai bertindih](../../../../translated_images/ms/superimposed-02.f03058536baeb2ed.webp)
 
 ## 🚀 Cabaran
 
-Dataset burung ini menawarkan banyak maklumat tentang pelbagai jenis burung dalam ekosistem tertentu. Cari di internet dan lihat jika anda boleh menemui dataset lain yang berorientasikan burung. Latih diri anda membina carta dan graf tentang burung-burung ini untuk menemui fakta yang tidak anda sedari.
+Set data burung ini menawarkan banyak maklumat tentang pelbagai jenis burung dalam ekosistem tertentu. Cari di internet untuk melihat sama ada anda dapat menemukan set data lain yang berkaitan dengan burung. Berlatihlah membina carta dan graf berdasarkan burung ini untuk menemui fakta yang tidak anda sedari sebelum ini.
 
-## [Kuiz pasca-kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/17)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Ulasan & Kajian Kendiri
+## Ulang Kaji & Pembelajaran Kendiri
 
-Pelajaran pertama ini telah memberikan anda beberapa maklumat tentang cara menggunakan Matplotlib untuk memvisualkan kuantiti. Lakukan penyelidikan tentang cara lain untuk bekerja dengan dataset untuk visualisasi. [Plotly](https://github.com/plotly/plotly.py) adalah salah satu yang tidak akan kita bahas dalam pelajaran ini, jadi lihat apa yang boleh ditawarkan olehnya.  
+Pelajaran pertama ini telah memberikan anda sedikit maklumat tentang cara menggunakan Matplotlib untuk memvisualisasikan kuantiti. Buat kajian tentang cara lain untuk menggunakan set data bagi tujuan visualisasi. [Plotly](https://github.com/plotly/plotly.py) ialah salah satu yang tidak akan kita kupas dalam pelajaran ini, jadi lihatlah perkara yang boleh ditawarkannya.
+
 ## Tugasan
 
-[Lines, Scatters, and Bars](assignment.md)  
+[Garis, Plot Serakan dan Bar](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

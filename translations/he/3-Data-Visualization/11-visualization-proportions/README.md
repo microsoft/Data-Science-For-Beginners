@@ -1,39 +1,43 @@
-# הצגת פרופורציות
+# המחשת יחסים
 
-|![סקצ'נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/he/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ סקצ׳נוט מאת [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/he/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|הצגת פרופורציות - _סקצ'נוט מאת [@nitya](https://twitter.com/nitya)_ |
+|המחשת יחסים – _סקצ׳נוט מאת [@nitya](https://twitter.com/nitya)_ |
 
-בשיעור זה, תשתמשו במאגר נתונים ממוקד-טבע כדי להציג פרופורציות, כמו כמה סוגים שונים של פטריות מופיעים במאגר נתונים מסוים על פטריות. בואו נחקור את הפטריות המרתקות הללו באמצעות מאגר נתונים שמקורו ב-Audubon, הכולל פרטים על 23 מינים של פטריות בעלות זימים ממשפחות Agaricus ו-Lepiota. תתנסו בהדמיות מעניינות כמו:
+בשיעור הזה תמחישו **יחסים**: ספירות הקטגוריות מחולקות במספר התצפיות הכולל. מערך הנתונים של פטריות Agaricus/ו־Lepiota מכיל 8,124 דגימות היפותטיות ו־23 עמודות. מספר השורות אינו ספירה של מינים נפרדים ואינו אומדן לשכיחותם בטבע.
 
-- תרשימי עוגה 🥧  
-- תרשימי דונאט 🍩  
-- תרשימי וופל 🧇  
+הדגימות האלה מיועדות ללימוד ניתוח נתונים, ולא להחלטה אם פטרייה אמיתית בטוחה לאכילה. תשוו בין שלוש דרכים להצגת חלקים מתוך שלם:
 
-> 💡 פרויקט מעניין מאוד בשם [Charticulator](https://charticulator.com) מבית Microsoft Research מציע ממשק גרירה ושחרור חינמי ליצירת הדמיות נתונים. באחד המדריכים שלהם הם משתמשים גם במאגר הנתונים הזה על פטריות! כך תוכלו לחקור את הנתונים וללמוד את הספרייה בו-זמנית: [מדריך Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+- תרשימי עוגה 🥧
+- תרשימי טבעת 🍩
+- תרשימי וופל 🧇
 
-## [שאלון לפני השיעור](https://ff-quizzes.netlify.app/en/ds/quiz/20)
+> 💡 השתמשו בדוגמאות של Matplotlib ושל PyWaffle בשיעור הזה כדי לחקור את מערך הנתונים של הפטריות. המאגר של Microsoft, [מאגר Charticulator](https://github.com/microsoft/charticulator) נשמר בארכיון; המדריכים ההיסטוריים שבו אינם מסלול לימוד נדרש או מתוחזק.
+
+## [בוחן לפני השיעור](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## הכירו את הפטריות שלכם 🍄
 
-פטריות הן מאוד מעניינות. בואו נייבא מאגר נתונים כדי ללמוד עליהן:
+פטריות הן דבר מעניין מאוד. בואו נייבא מערך נתונים כדי ללמוד אותו:
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
-```  
-טבלה מוצגת עם נתונים נהדרים לניתוח:
+```
+
+מודפסת טבלה עם נתונים נהדרים לניתוח:
+
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| רעילה     | קמורה    | חלקה        | חומה      | חבורות  | חריפה   | חופשית          | צפופה        | צרה       | שחורה      | מתרחבת      | שווה       | חלקה                     | חלקה                     | לבנה                   | לבנה                   | חלקית     | לבנה       | אחת         | תלויה    | שחורה             | מפוזרת     | עירונית |
-| אכילה     | קמורה    | חלקה        | צהובה     | חבורות  | שקדים   | חופשית          | צפופה        | רחבה      | שחורה      | מתרחבת      | מועדון     | חלקה                     | חלקה                     | לבנה                   | לבנה                   | חלקית     | לבנה       | אחת         | תלויה    | חומה              | מרובה      | עשב |
-| אכילה     | פעמון    | חלקה        | לבנה      | חבורות  | אניס    | חופשית          | צפופה        | רחבה      | חומה       | מתרחבת      | מועדון     | חלקה                     | חלקה                     | לבנה                   | לבנה                   | חלקית     | לבנה       | אחת         | תלויה    | חומה              | מרובה      | אחו |
-| רעילה     | קמורה    | קשקשית      | לבנה      | חבורות  | חריפה   | חופשית          | צפופה        | צרה       | חומה       | מתרחבת      | שווה       | חלקה                     | חלקה                     | לבנה                   | לבנה                   | חלקית     | לבנה       | אחת         | תלויה    | שחורה             | מפוזרת     | עירונית |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 
-מיד שמים לב שכל הנתונים הם טקסטואליים. תצטרכו להמיר את הנתונים הללו כדי שתוכלו להשתמש בהם בתרשים. רוב הנתונים, למעשה, מיוצגים כאובייקט:
+העמודות מתארות קטגוריות באמצעות טקסט. כדי לשרטט יחסים, ספרו את השורות בכל קטגוריה; אין צורך לשייך מספרים שרירותיים לשמות הקטגוריות. בפרופיל הלימודי של הקורס ל־pandas 2.3, עמודות הטקסט האלה משתמשות בסוג `object` נתונים (סוג נתונים):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
@@ -49,8 +53,9 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'stalk-color-below-ring', 'veil-type', 'veil-color', 'ring-number',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
-```  
-קחו את הנתונים הללו והמירו את עמודת 'class' לקטגוריה:
+```
+
+גרסאות חדשות יותר של pandas עשויות להסיק סוג נתונים ייעודי למחרוזות, ולכן הרשימה שלמעלה עשויה להיות שונה. ההמרה האופציונלית הבאה משנה את עמודות הטקסט שזוהו לסוג `category` ; שלבי הספירה פועלים עם עמודות טקסט או עמודות קטגוריות.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -58,46 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-כעת, אם תדפיסו את נתוני הפטריות, תוכלו לראות שהם חולקו לקטגוריות לפי מחלקת רעילות/אכילה:
+`edibleclass` היא סיכום חדש המקובץ לפי מחלקת/האכילות או הרעילות; השורות המקוריות ב־ `mushrooms` עדיין זמינות. `count()` סופרת רשומות שאינן חסרות בכל עמודה. כאן הספירות האלה זהות, כי בעמודות המשמשות לתרשימים האלה אין ערכים חסרים.
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| אכילה     | 4208      | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| רעילה     | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
 
-אם תעקבו אחר הסדר המוצג בטבלה זו ליצירת תוויות קטגוריות, תוכלו לבנות תרשים עוגה:
+| מחלקה | מספר דגימות | חלק מתוך 8,124 דגימות |
+| --- | ---: | ---: |
+| Edible | 4,208 | 51.8% |
+| Poisonous | 3,916 | 48.2% |
+
+הטבלה התמציתית הזאת מסכמת את הספירות שמשמשות בהמשך. העמודה `population` המקורית מכילה תוויות קטגוריה כגון ״Scattered״; `edibleclass['population']` מכילה את **מספר הרשומות שאינן חסרות**, ולא אוכלוסיית פטריות שנמדדה.
+
+אם תפעלו לפי הסדר שמוצג בטבלה הזאת כדי ליצור את תוויות הקטגוריות, תוכלו לבנות תרשים עוגה:
 
 ## עוגה!
 
+תרשים **עוגה** מחלק עיגול לפרוסות ביחס לספירות. השתמשו בקטגוריות שאינן חופפות זו לזו ושביחד מרכיבות את השלם המצוין. הציגו לצד התרשים טבלת ספירות, כדי שהקוראים לא יצטרכו לאמוד ערכים לפי זוויות הפרוסות.
+
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
-```  
-והנה, תרשים עוגה שמציג את הפרופורציות של נתונים אלו לפי שתי הקטגוריות של פטריות. חשוב מאוד לוודא שהסדר של התוויות נכון, במיוחד כאן, אז הקפידו לבדוק את הסדר שבו נבנית מערך התוויות!
+```
 
-![תרשים עוגה](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+והנה, תרשים עוגה המציג את היחסים בנתונים האלה לפי שתי מחלקות הפטריות. חשוב מאוד להגדיר את סדר התוויות נכון, במיוחד כאן, לכן הקפידו לבדוק את הסדר שבו נבנה מערך התוויות!
 
-## דונאט!
+![תרשים עוגה](../../../../translated_images/he/pie1-wb.e201f2fcc3354131.webp)
 
-תרשים עוגה מעניין יותר מבחינה ויזואלית הוא תרשים דונאט, שהוא תרשים עוגה עם חור במרכז. בואו נסתכל על הנתונים שלנו בשיטה זו.
+## סופגניות!
 
-הסתכלו על בתי הגידול השונים שבהם פטריות גדלות:
+תרשים עוגה מעניין יותר מבחינה חזותית הוא תרשים טבעת, שהוא תרשים עוגה עם חור במרכז. בואו נבחן את הנתונים שלנו בשיטה הזאת.
+
+בדקו את בתי הגידול השונים שבהם צומחות פטריות:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
-```  
-כאן, אתם מקבצים את הנתונים לפי בית גידול. ישנם 7 בתי גידול רשומים, אז השתמשו בהם כתוויות לתרשים הדונאט שלכם:
+```
+
+כאן הנתונים מקובצים לפי בית גידול. יש 7 בתי גידול ברשימה, לכן השתמשו בהם כתוויות לתרשים הטבעת:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -112,69 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![תרשים דונאט](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![תרשים טבעת](../../../../translated_images/he/donut-wb.be3c12a22712302b.webp)
 
-הקוד הזה מצייר תרשים ומעגל מרכזי, ואז מוסיף את המעגל המרכזי לתרשים. ערכו את רוחב המעגל המרכזי על ידי שינוי `0.40` לערך אחר.
+הקוד הזה מוסיף עיגול לבן מעל מרכז העוגה. שנו את `0.40` כדי לכוונן את רדיוס החור, ולא את היחסים שבנתונים. כשיש שבע קטגוריות, לרוב קל יותר להשוות ביניהן באמצעות תרשים עמודות אופקי עם תוויות מאשר באמצעות פרוסות.
 
-ניתן לשנות תרשימי דונאט בדרכים שונות כדי לשפר את התוויות. התוויות בפרט יכולות להיות מודגשות לקריאות טובה יותר. למדו עוד ב-[תיעוד](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+אפשר לשנות תרשימי טבעת בכמה דרכים, למשל את התוויות. בפרט, אפשר להדגיש את התוויות כדי שיהיה קל יותר לקרוא אותן. מידע נוסף זמין ב־ [תיעוד](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-כעת, כשאתם יודעים כיצד לקבץ את הנתונים שלכם ואז להציגם כעוגה או דונאט, תוכלו לחקור סוגים אחרים של תרשימים. נסו תרשים וופל, שהוא פשוט דרך שונה לחקור כמויות.
+עכשיו, אחרי שלמדתם לקבץ את הנתונים ולהציג אותם כתרשים עוגה או טבעת, תוכלו לחקור סוגי תרשימים נוספים. נסו תרשים וופל, שהוא פשוט דרך אחרת לבחון כמויות.
 
 ## וופלים!
 
-תרשים מסוג 'וופל' הוא דרך שונה להציג כמויות כטבלה דו-ממדית של ריבועים. נסו להציג את הכמויות השונות של צבעי כובע הפטריות במאגר הנתונים הזה. לשם כך, תצטרכו להתקין ספריית עזר בשם [PyWaffle](https://pypi.org/project/pywaffle/) ולהשתמש ב-Matplotlib:
+תרשים ״וופל״ מציג יחסים כרשת של ריבועים. השתמשו ב־ [PyWaffle](https://pywaffle.readthedocs.io/) מתוך [סביבת הקורס המשותפת](../../INSTALLATION.md); הכינו אותה לפני פתיחת המחברת, במקום להתקין חבילות בתוך תאי הניתוח.
+
+בחרו מקטע מהנתונים שלכם כדי לקבץ:
 
 ```python
-pip install pywaffle
-```
-
-בחרו קטע מהנתונים שלכם לקיבוץ:
-
-```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-צרו תרשים וופל על ידי יצירת תוויות ואז קיבוץ הנתונים שלכם:
+צרו תרשים וופל על ידי יצירת תוויות ואז קיבוץ הנתונים:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-באמצעות תרשים וופל, ניתן לראות בבירור את הפרופורציות של צבעי כובעי הפטריות במאגר הנתונים הזה. מעניין לראות שיש הרבה פטריות עם כובעים ירוקים!
+כל אחד מ־1,000 האריחים מייצג כ־0.1% מהתצפיות. עיגול כלפי מטה של המכסות המדויקות והקצאת האריחים הנותרים לשאריות השבריות הגדולות ביותר מבטיחים שהסכום יהיה בדיוק 1,000; ההפרש בין כל קטגוריה לחלקה המדויק קטן מאריח אחד. התוויות והצבעים משתמשים באותו אינדקס קטגוריה, ולכן הם אינם יכולים לסטות זה מזה בלי שתבחינו בכך. הדגימות ההיפותטיות האלה נועדו לניתוח בלבד, ואינן מדריך לקביעה אם פטרייה ראויה למאכל.
 
-![תרשים וופל](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![תרשים וופל](../../../../translated_images/he/waffle.5455dbae4ccf17d5.webp)
 
-✅ PyWaffle תומכת באייקונים בתוך התרשימים שמשתמשים בכל אייקון זמין ב-[Font Awesome](https://fontawesome.com/). ערכו ניסויים ליצירת תרשים וופל מעניין יותר באמצעות אייקונים במקום ריבועים.
+✅ PyWaffle תומכת גם בסמלים ממשאבי Font Awesome הכלולים בחבילה; הסמלים הזמינים תלויים בגרסה המותקנת. אם תנסו סמלים, שמרו על גודל אחיד והציגו ספירות או אחוזים בטקסט, במקום להסתמך על צבע בלבד.
 
-בשיעור זה למדתם שלוש דרכים להציג פרופורציות. ראשית, עליכם לקבץ את הנתונים שלכם לקטגוריות ואז להחליט מהי הדרך הטובה ביותר להציג את הנתונים - עוגה, דונאט, או וופל. כל הדרכים טעימות ומספקות למשתמש תמונת מצב מיידית של מאגר הנתונים.
+תרגלתם שלוש דרכים להצגת חלקים מתוך שלם. לפני שתבחרו באחת מהן, בדקו שהקטגוריות אינן חופפות ושהספירות שלהן מסתכמות בסך הכול המצוין. הציגו את הספירות המדויקות, והשתמשו בתרשים עמודות כאשר השוואה מדויקת חשובה יותר מהצגת חלקים מתוך שלם.
 
 ## 🚀 אתגר
 
-נסו לשחזר את התרשימים הטעימים הללו ב-[Charticulator](https://charticulator.com).
+השתמשו ב־Matplotlib כדי להשוות את ספירות הקטגוריות באמצעות תרשים עוגה ותרשים עמודות. שמרו על עקביות בתוויות ובצבעים של הקטגוריות, והסבירו באיזה תרשים קל יותר להשוות הבדלים קטנים.
 
-## [שאלון לאחר השיעור](https://ff-quizzes.netlify.app/en/ds/quiz/21)
+## [בוחן לאחר השיעור](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-## סקירה ולמידה עצמית
+## חזרה ולימוד עצמי
 
-לפעמים לא ברור מתי להשתמש בתרשים עוגה, דונאט, או וופל. הנה כמה מאמרים לקריאה בנושא:
+לפעמים לא ברור מתי כדאי להשתמש בתרשים עוגה, טבעת או וופל. הנה כמה מאמרים בנושא:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -184,13 +190,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-ערכו מחקר נוסף כדי למצוא מידע נוסף על ההחלטה הדביקה הזו.
+חפשו מידע נוסף על ההחלטה המורכבת הזאת.
 
-## משימה
+## מטלה
 
-[נסו זאת ב-Excel](assignment.md)  
+[נסו זאת ב־Excel](assignment.md)
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). בעוד שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי-דיוקים. המסמך המקורי בשפתו המקורית נחשב למקור הסמכותי. למידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי בני אדם. איננו נושאים באחריות לכל אי-הבנה או פרשנות שגויה הנובעת משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

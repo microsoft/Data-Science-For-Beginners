@@ -1,304 +1,380 @@
-# Sains Data di Awan: Cara "Azure ML SDK"
+# Sains Data dalam Awan: Azure Machine Learning SDK v2
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Sains Data di Awan: Azure ML SDK - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+## Pengenalan
 
-Kandungan:
+Dalam pelajaran 18, anda menggunakan Azure Machine Learning Studio untuk menerangkan satu
+eksperimen latihan. Di sini, anda menerangkan tugas pengelasan jadual klasik yang sama dalam
+Python. Platformnya masih **Azure Machine Learning**, bukannya perkhidmatan AI yang
+berbeza.
 
-- [Sains Data di Awan: Cara "Azure ML SDK"](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Kuiz Pra-Kuliah](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Pengenalan](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Apa itu Azure ML SDK?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Pengenalan projek dan dataset ramalan kegagalan jantung](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Melatih model dengan Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Membuat ruang kerja Azure ML](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Membuat instans pengiraan](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 Memuat dataset](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Membuat Notebook](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Melatih model](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Menyediakan ruang kerja, eksperimen, kluster pengiraan, dan dataset](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 Konfigurasi dan latihan AutoML](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Penyebaran model dan penggunaan endpoint dengan Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 Menyimpan model terbaik](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Penyebaran model](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Penggunaan endpoint](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Cabaran](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Kuiz Pasca-Kuliah](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Ulasan & Kajian Kendiri](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Tugasan](../../../../5-Data-Science-In-Cloud/19-Azure)
+Mulakan secara setempat: anda boleh mengesahkan data dan membina objek SDK tanpa log masuk
+atau membelanjakan wang. Latihan dan penggunaan pilihan ialah langkah berasingan yang
+memerlukan kebenaran nyata. **Pemeriksaan luar talian tidak membuktikan bahawa kerja awan atau titik akhir
+berfungsi.**
 
-## [Kuiz Pra-Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Pengenalan
+## Objektif Pembelajaran
 
-### 1.1 Apa itu Azure ML SDK?
+Anda akan mengaitkan peringkat pengumpulan, analisis dan penyelenggaraan dalam kitaran hayat dengan
+aset Azure ML berversi. Versi ialah petikan bernama yang membolehkan anda
+mengenal pasti input yang menghasilkan sesuatu keputusan.
 
-Saintis data dan pembangun AI menggunakan Azure Machine Learning SDK untuk membina dan menjalankan aliran kerja pembelajaran mesin dengan perkhidmatan Azure Machine Learning. Anda boleh berinteraksi dengan perkhidmatan ini dalam mana-mana persekitaran Python, termasuk Jupyter Notebooks, Visual Studio Code, atau IDE Python kegemaran anda.
+Pada akhir pelajaran, anda boleh menyediakan pemisahan yang mengelakkan kebocoran, menerangkan
+kerja AutoML yang terhad, menjejaki keturunan data/kerja/persekitaran/model, serta menerangkan cara menguji dan
+mengalih keluar titik akhir terurus pilihan yang memerlukan pengesahan.
 
-Bidang utama SDK termasuk:
+## Asas Konsep
 
-- Meneroka, menyediakan, dan mengurus kitaran hayat dataset yang digunakan dalam eksperimen pembelajaran mesin.
-- Mengurus sumber awan untuk pemantauan, log, dan pengorganisasian eksperimen pembelajaran mesin anda.
-- Melatih model sama ada secara tempatan atau menggunakan sumber awan, termasuk latihan model yang dipercepatkan GPU.
-- Menggunakan pembelajaran mesin automatik, yang menerima parameter konfigurasi dan data latihan. Ia secara automatik mengulangi algoritma dan tetapan hiperparameter untuk mencari model terbaik untuk menjalankan ramalan.
-- Menyebarkan perkhidmatan web untuk menukar model yang telah dilatih menjadi perkhidmatan RESTful yang boleh digunakan dalam mana-mana aplikasi.
+Sasaran `DEATH_EVENT` bermaksud **kematian semasa tempoh susulan dalam kalangan pesakit yang mengalami kegagalan
+jantung**. Ia tidak bermaksud serangan jantung atau permulaan kegagalan jantung. Set data sejarah yang kecil ini
+adalah untuk tujuan pendidikan, bukan diagnosis, triage atau rawatan.
+Tempoh susulan yang berbeza-beza dan populasi terpilih mengehadkan kebolehgunaan umum.
 
-[Ketahui lebih lanjut tentang Azure Machine Learning SDK](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+Kami mengetepikan `time` (tempoh susulan) daripada peramal kerana ia tidak diketahui pada
+masa ramalan asas yang dicadangkan. Menggugurkannya tidak menjadikan latihan ini
+model klinikal yang disahkan. Lihat [pelajaran 18](../18-Low-Code/README.md) untuk
+makna ciri, atribusi sumber dan tetapan Studio yang sepadan.
 
-Dalam [pelajaran sebelumnya](../18-Low-Code/README.md), kita telah melihat cara melatih, menyebarkan, dan menggunakan model dengan cara Low code/No code. Kita menggunakan dataset Kegagalan Jantung untuk menghasilkan model ramalan kegagalan jantung. Dalam pelajaran ini, kita akan melakukan perkara yang sama tetapi menggunakan Azure Machine Learning SDK.
-
-![skema-projek](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Pengenalan projek dan dataset ramalan kegagalan jantung
-
-Rujuk [di sini](../18-Low-Code/README.md) untuk pengenalan projek dan dataset ramalan kegagalan jantung.
-
-## 2. Melatih model dengan Azure ML SDK
-### 2.1 Membuat ruang kerja Azure ML
-
-Untuk kemudahan, kita akan bekerja dalam jupyter notebook. Ini bermaksud anda sudah mempunyai Ruang Kerja dan instans pengiraan. Jika anda sudah mempunyai Ruang Kerja, anda boleh terus ke bahagian 2.3 Penciptaan Notebook.
-
-Jika belum, sila ikuti arahan dalam bahagian **2.1 Membuat ruang kerja Azure ML** dalam [pelajaran sebelumnya](../18-Low-Code/README.md) untuk membuat ruang kerja.
-
-### 2.2 Membuat instans pengiraan
-
-Dalam [Ruang Kerja Azure ML](https://ml.azure.com/) yang telah kita buat sebelum ini, pergi ke menu pengiraan dan anda akan melihat pelbagai sumber pengiraan yang tersedia.
-
-![instans-pengiraan-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Mari kita buat instans pengiraan untuk menyediakan jupyter notebook. 
-1. Klik butang + Baru. 
-2. Berikan nama kepada instans pengiraan anda.
-3. Pilih pilihan anda: CPU atau GPU, saiz VM, dan bilangan teras.
-4. Klik butang Buat.
-
-Tahniah, anda baru sahaja membuat instans pengiraan! Kita akan menggunakan instans pengiraan ini untuk membuat Notebook dalam [bahagian Membuat Notebook](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-### 2.3 Memuat dataset
-Rujuk [pelajaran sebelumnya](../18-Low-Code/README.md) dalam bahagian **2.3 Memuat dataset** jika anda belum memuat naik dataset.
-
-### 2.4 Membuat Notebook
-
-> **_NOTA:_** Untuk langkah seterusnya, anda boleh sama ada membuat notebook baru dari awal, atau anda boleh memuat naik [notebook yang telah kita buat](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) ke dalam Azure ML Studio anda. Untuk memuat naiknya, klik sahaja pada menu "Notebook" dan muat naik notebook tersebut.
-
-Notebook adalah bahagian yang sangat penting dalam proses sains data. Ia boleh digunakan untuk menjalankan Analisis Data Eksploratori (EDA), memanggil kluster komputer untuk melatih model, atau memanggil kluster inferens untuk menyebarkan endpoint.
-
-Untuk membuat Notebook, kita memerlukan nod pengiraan yang menjalankan instans jupyter notebook. Kembali ke [Ruang Kerja Azure ML](https://ml.azure.com/) dan klik pada Instans Pengiraan. Dalam senarai instans pengiraan, anda sepatutnya melihat [instans pengiraan yang kita buat sebelum ini](../../../../5-Data-Science-In-Cloud/19-Azure). 
-
-1. Dalam bahagian Aplikasi, klik pada pilihan Jupyter. 
-2. Tandakan kotak "Ya, saya faham" dan klik butang Teruskan.
-![notebook-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)
-3. Ini akan membuka tab pelayar baru dengan instans jupyter notebook anda seperti berikut. Klik pada butang "Baru" untuk membuat notebook.
-
-![notebook-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Sekarang kita mempunyai Notebook, kita boleh mula melatih model dengan Azure ML SDK.
-
-### 2.5 Melatih model
-
-Pertama sekali, jika anda mempunyai keraguan, rujuk [dokumentasi Azure ML SDK](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Ia mengandungi semua maklumat yang diperlukan untuk memahami modul yang akan kita lihat dalam pelajaran ini.
-
-#### 2.5.1 Menyediakan ruang kerja, eksperimen, kluster pengiraan, dan dataset
-
-Anda perlu memuatkan `workspace` dari fail konfigurasi menggunakan kod berikut:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Ini akan mengembalikan objek jenis `Workspace` yang mewakili ruang kerja. Kemudian anda perlu membuat `experiment` menggunakan kod berikut:
+## 1. Sediakan persekitaran setempat anda
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```
-Untuk mendapatkan atau membuat eksperimen dari ruang kerja, anda meminta eksperimen menggunakan nama eksperimen. Nama eksperimen mesti terdiri daripada 3-36 aksara, bermula dengan huruf atau nombor, dan hanya boleh mengandungi huruf, nombor, garis bawah, dan tanda hubung. Jika eksperimen tidak dijumpai dalam ruang kerja, eksperimen baru akan dibuat.
+Gunakan persekitaran Python kursus untuk buku nota. Pasang profil
+[awan](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) dalam persekitaran terpencil, bukan
+persekitaran yang menjalankan aplikasi pengeluaran. Python 3.10–3.13 memenuhi keperluan
+pakej klien ini; persekitaran latihan AutoML yang diurus dari jauh
+ialah persekitaran yang berbeza.
 
-Sekarang anda perlu membuat kluster pengiraan untuk latihan menggunakan kod berikut. Perhatikan bahawa langkah ini mungkin mengambil masa beberapa minit. 
+Keluaran awam stabil yang disemak pada **11 Disember 2026** ialah
+`azure-ai-ml==1.35.2` dan `azure-identity==1.27.1`. “SDK v2” ialah generasi API;
+versi `1.x` pakej itu **tidak** menjadikannya SDK v1. Laluan yang telah ditamatkan
+`azureml.core`/`azureml-sdk` tidak digunakan. Jangan salin contoh `AutoMLConfig`,
+`AciWebservice` atau `Model.deploy` daripadanya ke dalam buku nota ini.
 
-```python
-from azureml.core.compute import AmlCompute
+Daripada `5-Data-Science-In-Cloud/19-Azure`:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Anda boleh mendapatkan dataset dari ruang kerja menggunakan nama dataset seperti berikut:
+Ujian ini membina dan mensirikan entiti SDK sebenar dengan rangkaian disekat.
+Ujian ini juga menolak input pemarkahan yang cacat. Ujian ini tidak mengesahkan identiti, menghantar
+kerja atau mengesahkan kebenaran perkhidmatan.
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
-```
-#### 2.5.2 Konfigurasi dan latihan AutoML
+### Dapatkan dan sediakan data
 
-Untuk menetapkan konfigurasi AutoML, gunakan [kelas AutoMLConfig](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Muat turun [ZIP Rekod Klinikal Kegagalan Jantung UCI](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+dan ekstrak `heart_failure_clinical_records_dataset.csv` ke dalam `artifacts/source`.
+Sebagai alternatif, dapatkan bait yang sama daripada [cermin Kaggle kursus](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+Jangan muat naik data pesakit peribadi. Bait sumber telah disemak dengan SHA-256 ini:
 
-Seperti yang diterangkan dalam dokumen, terdapat banyak parameter yang boleh anda ubah suai. Untuk projek ini, kita akan menggunakan parameter berikut:
-
-- `experiment_timeout_minutes`: Jumlah masa maksimum (dalam minit) yang dibenarkan untuk eksperimen berjalan sebelum ia dihentikan secara automatik dan hasilnya tersedia secara automatik.
-- `max_concurrent_iterations`: Bilangan maksimum iterasi latihan serentak yang dibenarkan untuk eksperimen.
-- `primary_metric`: Metrik utama yang digunakan untuk menentukan status eksperimen.
-- `compute_target`: Sasaran pengiraan Azure Machine Learning untuk menjalankan eksperimen Pembelajaran Mesin Automatik.
-- `task`: Jenis tugas yang akan dijalankan. Nilai boleh 'classification', 'regression', atau 'forecasting' bergantung pada jenis masalah ML automatik yang ingin diselesaikan.
-- `training_data`: Data latihan yang akan digunakan dalam eksperimen. Ia harus mengandungi ciri latihan dan lajur label (secara opsional lajur berat sampel).
-- `label_column_name`: Nama lajur label.
-- `path`: Laluan penuh ke folder projek Azure Machine Learning.
-- `enable_early_stopping`: Sama ada untuk membolehkan penamatan awal jika skor tidak bertambah baik dalam jangka pendek.
-- `featurization`: Penunjuk sama ada langkah featurization harus dilakukan secara automatik atau tidak, atau sama ada featurization tersuai harus digunakan.
-- `debug_log`: Fail log untuk menulis maklumat debug.
-
-```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
-Sekarang setelah konfigurasi anda ditetapkan, anda boleh melatih model menggunakan kod berikut. Langkah ini mungkin mengambil masa sehingga satu jam bergantung pada saiz kluster anda.
-
-```python
-remote_run = experiment.submit(automl_config)
-```
-Anda boleh menjalankan widget RunDetails untuk menunjukkan eksperimen yang berbeza.
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
-## 3. Penyebaran model dan penggunaan endpoint dengan Azure ML SDK
-
-### 3.1 Menyimpan model terbaik
-
-`remote_run` adalah objek jenis [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Objek ini mengandungi kaedah `get_output()` yang mengembalikan eksperimen terbaik dan model yang sesuai.
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-Anda boleh melihat parameter yang digunakan untuk model terbaik dengan hanya mencetak `fitted_model` dan melihat sifat model terbaik menggunakan kaedah [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-
-```python
-best_run.get_properties()
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-Sekarang daftarkan model dengan kaedah [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
+Skrip [penyediaan](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) menyemak checksum ini, 13 lajur sumber,
+nilai berangka terhingga, 299 baris dan bilangan sasaran (203 sifar, 96 satu).
+Muat turun yang berbeza perlu disiasat, bukan diterima secara senyap sebagai versi 1.
+
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
-### 3.2 Penyebaran model
 
-Setelah model terbaik disimpan, kita boleh menyebarkannya dengan kelas [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109). InferenceConfig mewakili tetapan konfigurasi untuk persekitaran tersuai yang digunakan untuk penyebaran. Kelas [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py) mewakili model pembelajaran mesin yang disebarkan sebagai endpoint perkhidmatan web pada Azure Container Instances. Perkhidmatan yang disebarkan adalah endpoint HTTP yang seimbang beban dengan API REST. Anda boleh menghantar data ke API ini dan menerima ramalan yang dikembalikan oleh model.
+Ia menulis 239 baris latihan dan 60 baris pegangan keluar, serta fail `MLTable` di sebelah setiap CSV,
+`request.json` dan `data-manifest.json`. MLTable menerangkan cara membaca jadual.
+Setiap fail menukar secara nyata `DEATH_EVENT` kepada integer: teks CSV tidak
+mengisytiharkan jenis lajur, dan Studio menolak sasaran perpuluhan yang disimpulkan untuk
+pengelasan. Arahan pembacaan ini tidak menulis semula nilai CSV.
+SDK memuat naik folder hanya apabila anda mendaftarkan data secara nyata.
 
-Model disebarkan menggunakan kaedah [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Pemisahan menggunakan benih 42 dalam setiap kelas sasaran, dengan 19 kes ujian positif.
+Jauhkan set ujian itu daripada pemilihan model. CSV yang disediakan mengandungi 11 peramal
+asas berserta sasaran; kedua-duanya tidak mengandungi `time`.
+
+### Buka buku nota
+
+Jalankan [buku nota berpandu](notebook.ipynb) daripada direktori pelajaran ini. Ia bermula
+dengan input sintetik semata-mata untuk menguji format permintaan, bukan untuk mensimulasikan
+bukti klinikal. Jalankan [buku nota rujukan](solution/notebook.ipynb) daripada `solution`;
+ia mencari pembantu induk dan artifak secara nyata.
+
+Semua suis awan rujukan ditetapkan secara lalai kepada `False`. Biarkan suis itu dinyahdayakan sehingga syarat
+berikut dipenuhi. Jangan gunakan “Run all” selepas mendayakan operasi awan.
+
+## 2. Berikan kebenaran untuk larian latihan kecil
+
+Gunakan ruang kerja Azure ML sedia ada yang diluluskan secara nyata. Persetujui langganan,
+kumpulan sumber, rantau, kebenaran yang diluluskan pentadbir, kuota CPU dan
+belanjawan kewangan sebelum log masuk. Buku nota ini tidak pernah mencipta ruang kerja atau
+menetapkan peranan. Minta pentadbir memberikan hanya operasi yang diperlukan untuk data ruang kerja/kerja,
+pengiraan dan (jika perlu,) titik akhir, bukannya akses Owner seluruh langganan.
+
+Selepas mendapat kebenaran, sahkan identiti menggunakan Azure CLI pada mesin anda dan pilih
+langganan yang diluluskan. Rujukan ini menggunakan `AzureCliCredential` supaya ia
+menggunakan log masuk yang disengajakan itu dan bukannya mencuba kelayakan yang tidak berkaitan. Tetapkan
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` dan
+`AZUREML_TRAINING_SKU` dalam shell setempat anda. Pengecam ini ialah konfigurasi,
+bukannya rahsia; jangan sekali-kali memasukkan token atau kelayakan ke dalam buku nota.
+
+SKU ialah pilihan yang disengajakan selepas menyemak ketersediaan rantau, memori,
+harga dan kuota. Saiz CPU seperti `Standard_DS3_v2` ialah contoh, bukannya
+jaminan kapasiti atau harga tetap.
+
+| Tetapan | Lalai kursus | Sebab |
+| --- | --- | --- |
+| Nod latihan | Minimum 0, maksimum 1 | Kurangkan skala pengiraan latihan yang melahu. |
+| Penskalaan turun semasa melahu | 120 saat | Elakkan nod minimum yang sentiasa aktif. |
+| Keserentakan percubaan | 1 | Hadkan latihan serentak. |
+| Had masa AutoML / had masa percubaan | 20 / 5 minit | Hadkan carian; model yang berguna tidak dijamin. |
+| Percubaan / lipatan pengesahan | 3 / 3 | Carian kecil dengan pengesahan silang hanya pada data latihan. |
+| Ensemble / kerja kebolehjelasan | Dinyahdayakan pada mulanya | Elakkan kerja tambahan di luar had masa utama. |
+| Instans pengiraan buku nota | Tidak diperlukan | Orkestrakan secara setempat dan bukannya menyewa VM lain. |
+| Penggunaan dalam talian | Dimatikan | Inferens yang diperuntukkan boleh dikenakan caj walaupun melahu. |
+
+Had masa bukan had kewangan: giliran baris gilir,/peruntukan, storan dan pembersihan boleh
+memanjangkan masa berlalu. Rujukan ini turut membatalkan kerja latihan yang belum selesai
+selepas tempoh pemantauan setempat selama 30 minit. Pantau Cost Management dan
+kerja dalam Studio; memutuskan sambungan buku nota tidak **akan** membatalkan kerja jauh.
+
+## 3. Bina, periksa dan jejak kerja
+
+Pembantu ini membina kerja tanpa menghantarnya ke Azure. Mulakan dengan objek kecil:
 
 ```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
-
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
-
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
-
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
-Langkah ini mungkin mengambil masa beberapa minit.
 
-### 3.3 Penggunaan endpoint
+Rujukan ini mendaftarkan folder yang disediakan sebagai MLTable berversi secara nyata,
+kemudian membekalkan ID aset yang dipulangkan kepada fungsi ini. Ia menggunakan pengelasan,
+`AUC_weighted` dan pengesahan silang tiga lipatan. AUC mengukur pemeringkatan merentas
+ambang; ia bukan kebarangkalian individu yang ditentukur atau kelulusan klinikal.
+Periksa juga ingatan semula khusus kelas, matriks kekeliruan dan batasan populasi.
 
-Anda boleh menggunakan endpoint anda dengan mencipta input sampel:
+Selepas kerja **Completed** induk, gunakan **Models + child jobs** Studio untuk memeriksa
+percubaan yang dipilih. Catat nama kerja anak yang tepat dan metrik utama terhingga
+antara 0 hingga 1. Jangan membuat pilihan dengan melihat keputusan ujian pegangan keluar. Rujukan ini
+sengaja meminta anda menyemak anak kerja itu dan bukannya memperkenalkan
+runtime AutoML/MLflow setempat yang kedua.
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+Dalam **Outputs + logs**, sahkan bahawa folder `outputs/mlflow-model` mengandungi
+`MLmodel`, tandatangan model dan `conda.yaml`. Buku nota ini mendaftarkan
+folder itu, bukannya fail pickle yang diteka, menggunakan nama dan versi model yang nyata.
+Kemudian, buku nota memuat turun model berdaftar melalui API aset model dan menyemak
+tandatangan ciri, lokasi fail kebergantungan dan cincangan fail tanpa
+menyahsirikan model. Cara ini juga mengelakkan `jobs.download()`, yang secara dalaman memanggil
+pengambilan kerja anak yang tidak disokong untuk sesetengah larian AutoML.
+Ia menyemak bahawa kerja yang dipilih ialah anak kerja yang selesai dan disenaraikan di bawah induk ini.
+Sesetengah anak AutoML boleh disenaraikan melalui SDK tetapi tidak boleh diperoleh menggunakan
+`jobs.get(child_name)`. Rujukan ini menggunakan penyenaraian, bukan
+pengambilan yang tidak disokong itu. Jika penyenaraian tidak menyertakan persekitaran, salin rujukan
+berversi yang telah diselesaikan bagi kerja **Environment** yang dipilih daripada Studio ke dalam `REVIEWED_ENVIRONMENT_ID`.
+Jangan gantikan dengan versi yang diteka atau `latest` label.
 
-test_sample = str.encode(json.dumps(data))
-```
-Dan kemudian anda boleh menghantar input ini ke model anda untuk mendapatkan ramalan:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```
-Ini sepatutnya menghasilkan `'{"result": [false]}'`. Ini bermaksud bahawa input pesakit yang kita hantar ke endpoint menghasilkan ramalan `false`, yang bermaksud orang ini tidak berkemungkinan mengalami serangan jantung.
+Rujukan ini mencari versi persekitaran yang tepat itu dalam daftarnya atau
+ruang kerja semasa; ID yang berformat betul tetapi tidak wujud tidak mencukupi.
+Ia merekodkan ID persekitaran yang telah diselesaikan dan asal usulnya bersama-sama data,
+kerja induk, kerja anak dan ID model dalam `lineage.json`. Kekalkan takrif persekitaran,
+kod latihan yang dijana dan fail kebergantungan model bersama bukti larian anda.
+Dakwaan tidak dibuat bahawa rujukan persekitaran yang disemak secara manual itu
+disimpulkan secara automatik daripada SDK.
 
-Tahniah! Anda baru sahaja menggunakan model yang telah dilatih dan dideploy di Azure ML dengan Azure ML SDK!
+Rujukan ini enggan menulis ganti `lineage.json`. Sebelum memulakan
+larian lain, selesaikan dan sahkan pembersihan, kemudian simpan resit itu di bawah ID
+larian tersebut dalam direktori bukti anda. Jangan sekali-kali mengalih keluar resit yang belum selesai hanya untuk memintas
+semakan ini; inilah cara anda mencari sumber selepas sesi buku nota gagal.
 
+AutoML memilih persekitaran latihan terurusnya; SDK yang dipinkan secara setempat tidak
+meminkan runtime jauh itu. Jangan gantikannya dengan imej “latest” yang direka-reka.
+Untuk kebolehulangan latihan semula yang ketat, semak kod latihan yang dieksport dan
+persekitaran yang telah diselesaikan sebelum membina kerja perintah yang berasingan.
 
-> **_NOTA:_** Setelah anda selesai dengan projek ini, jangan lupa untuk memadam semua sumber.
+## 4. Inferens HTTPS terurus pilihan dan pembersihan
 
-## 🚀 Cabaran
+Rujukan ini memadankan model MLflow yang `python_function` berdaftar dengan
+[penyesuai pemarkahan yang nyata](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) dan persekitaran latihan yang telah diselesaikan. Untuk contoh AutoML ini, gunakan
+persekitaran terpilih Microsoft yang sepadan dan sahkan bahawa ia menyokong model yang dieksport serta pelayan
+inferens. Jangan mereka-reka tag imej atau memasang pakej ke dalam binaan kontena
+yang belum disemak.
+Ini ialah laluan pemarkahan tersuai yang didokumenkan, bukan penjanaan persekitaran
 
-Terdapat banyak perkara lain yang boleh anda lakukan melalui SDK, malangnya, kita tidak dapat membincangkannya semua dalam pelajaran ini. Tetapi berita baiknya, belajar cara untuk menyemak imbas dokumentasi SDK boleh membantu anda jauh secara berdikari. Lihat dokumentasi Azure ML SDK dan cari kelas `Pipeline` yang membolehkan anda mencipta pipeline. Pipeline adalah koleksi langkah-langkah yang boleh dilaksanakan sebagai satu aliran kerja.
+automatik tanpa kod. Penyesuai memuatkan model yang disahkan sekali, membaca nama cirinya
+daripada tandatangan model, mengesahkan permintaan dan memulangkan label kelas berangka.
+Ia tidak memasang pakej. Membekalkan persekitaran latihan sahaja tidak
+membuktikan bahawa kontena inferens yang dijana secara automatik akan bermula.
+Semak
 
-**PETUNJUK:** Pergi ke [dokumentasi SDK](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) dan taip kata kunci seperti "Pipeline" di bar carian. Anda sepatutnya melihat kelas `azureml.pipeline.core.Pipeline` dalam hasil carian.
+kuota titik akhir terurus [yang ditempah](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+bukan sekadar bilangan teras satu VM. Bagi SKU yang tertakluk pada simpanan instans 20%,
+satu instans memerlukan kuota untuk dua selepas pembundaran ke atas. Oleh itu, DS3_v2
+DS3_v2 memerlukan lapan teras keluarga yang tersedia dalam pengesahan, bukannya enam. Pilih
+SKU yang diluluskan dan memenuhi kedua-dua keperluan memori runtime serta kuota sebenar;
+jangan pintas semakan ini atau anggap bahawa instans yang lebih kecil pasti berfungsi.
 
-## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+Pembantu ini menyemak semula cincangan artifak yang dimuat turun sebelum penggunaan. Semak
+tandatangan model sebelum menghantar JSON `input_data` yang disediakan. Skrip
+pemarkahan yang dijana mempunyai `Inputs` sampul surat **kontrak** yang berbeza.
 
-## Ulasan & Kajian Kendiri
+Dengan kuota penyajian yang diluluskan secara berasingan,/tetapkan `AZUREML_SERVING_SKU` dan
+dayakan penggunaan. Titik akhir terurus menggunakan pengesahan Microsoft Entra,
+(`aad_token`)satu instans dan HTTPS. Identiti yang memanggilnya juga memerlukan kebenaran pemarkahan titik akhir
+yang sesuai. Jangan nyahdayakan pengesahan TLS atau mencetak token pembawa. Buku nota ini mengesahkan URI pemarkahan HTTPS, memanggil
+penggunaan tertentu dan menyemak satu hasil 0 hingga
+1 bagi setiap input. Ia tidak menjanjikan/label tertentu. Permintaan dengan lajur yang tiada mesti gagal pengesahan; Azure mungkin
+memulangkan HTTP 400 atau
+422 secara langsung, atau HTTP 424 dengan pengepala ralat model yang mengenal pasti/422. Kegagalan pengesahan identiti bukan ujian input cacat yang berjaya.
+400/Apabila penggunaan gagal, pembantu cuba menyimpan log diagnostik secara setempat
+sebelum pembersihan. Pastikan log ini sulit. Kegagalan permulaan kontena memerlukan
+diagnosis runtime, bukan pengesahan yang lebih lemah atau anggapan bahawa kuota ialah puncanya.
+Gunakan label pegangan keluar sekali untuk melaporkan ketepatan dan ingatan semula khusus kelas,
 
-Dalam pelajaran ini, anda telah belajar cara melatih, mendeply, dan menggunakan model untuk meramal risiko kegagalan jantung dengan Azure ML SDK di awan. Semak [dokumentasi ini](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) untuk maklumat lanjut tentang Azure ML SDK. Cuba cipta model anda sendiri dengan Azure ML SDK.
+termasuk garis dasar kelas majoriti dan saiz ujian yang kecil. Pelarasan berulang
+berdasarkan set ujian ini akan menjadikannya set pengesahan yang lain. Penjelasan model
+pilihan memerlukan kerja tambahan dan menerangkan model terpasang, bukan sebab-akibat.
+Jalankan pembersihan yang disahkan secara nyata dalam rujukan ini walaupun selepas kegagalan. Ia
 
-## Tugasan
+memadamkan hanya titik akhir dan kluster latihan dengan nama unik
+serta tag pemilikan untuk larian ini. Pemadaman titik akhir turut mengalih keluar penggunaannya. Sahkan pemadaman
+dan periksa Studio untuk kerja yang sedang berjalan, nod dan sebarang instans pengiraan yang dibuat
+secara berasingan. Aset model,
+data,/blob yang dimuat naik, imej daftar dan log mungkin
+kekal dan dikenakan caj. Mengarkibkan aset tidak memadamkan bait yang disimpannya.
+Padamkan seluruh kumpulan sumber hanya melalui proses pembersihan sumber khusus yang
+diluluskan secara berasingan—bukan melalui buku nota ini.
 
-[Projek Sains Data menggunakan Azure ML SDK](assignment.md)
+Pemadaman lembut ruang kerja [Azure ML](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+boleh mengekalkan metadata dan menempah nama ruang kerja yang dipadamkan selama 14 hari. Mengalih keluar
+kumpulan sumber tidak bermakna nama itu boleh digunakan semula serta-merta. Bagi ruang kerja sementara yang
+dibenarkan secara berasingan, semak pemadaman kekal **sebelum** mengalih keluar
+kumpulan sumbernya; jangan sekali-kali memadam secara kekal/ruang kerja kongsi sedia ada untuk memintas
+konflik nama.
+
+## Menggabungkan Semuanya
+
+Kini anda mempunyai dua jenis bukti yang berbeza: skema setempat/semakan API dan,
+hanya selepas pelaksanaan yang dibenarkan, hasil perkhidmatan langsung. Rekodkannya secara berasingan.
+Simpan cincangan sumber, cincangan pecahan terbitan, aset tepat/persekitaran/ID kerja,
+metrik, tandatangan model, bentuk respons dan bukti pembersihan bersama-sama.
+
+Pada 11 Disember 2026, semakan Azure ML klasik yang terasing telah menyelesaikan pendaftaran data,
+ketiga-tiga percubaan AutoML yang terhad, pendaftaran model dan pengesahan lima
+fail model yang dimuat turun. Penyesuai pemarkahan eksplisit itu digunakan pada tika DS2_v2
+dengan persekitaran pilihan Microsoft yang telah dikenal pasti dan memulangkan 60
+ramalan berangka melalui titik akhir HTTPS yang disahkan.
+
+Ketepatan pada set pegangan ialah **70%**, berbanding **68.3%** garis dasar kelas majoriti sebanyak
+Kadar ingatan kelas kematian hanya **36.8%**; manakala kadar ingatan kelas bukan kematian ialah
+**85.4%**. AUC pengesahan silang latihan sebanyak **0.7738** ialah metrik yang berbeza
+pada baris yang berbeza. Keputusan daripada kohort kecil ini bukan pengesahan klinikal.
+
+Semakan permintaan cacat yang pertama mendedahkan kegagalan penguraian ralat SDK kerana
+penyesuai memulangkan rentetan ralat dan bukannya objek yang mempunyai kod dan
+mesej. Selepas pembetulan itu, susulan langsung yang terhad mengesahkan kedua-dua
+seruan SDK dan HTTPS terus yang disahkan. Kedua-duanya memulangkan 60 ramalan yang sama
+untuk input yang sah. Permintaan lajur yang tiada dan integer terlalu besar masing-masing memulangkan
+HTTP 424 dengan status model 400 serta ralat berstruktur `InvalidRequest` ini. Di sini,
+424 menunjukkan bahawa model menolak input; ini ialah semakan penolakan yang dijangka,
+bukan ramalan yang berjaya atau kegagalan pengesahan.
+
+Susulan itu menggunakan semula model yang telah disahkan dan persekitaran tepat yang telah dibina tanpa
+latihan semula, dan cincangan sumber pemarkahannya sepadan dengan penyesuai yang diterbitkan. Titik
+akhir dan ruang kerja khusus telah dialih keluar, dengan ketiadaan kumpulan sumber
+disahkan secara bebas. Kegagalan permulaan kontena dan kuota penyajian yang terdahulu
+kekal sebagai kegagalan sejarah sebenar, bukannya ujian negatif yang dijangka.
+
+Panduan langkah demi langkah berasingan menggunakan pelayar penuh kemudiannya mencipta aset latihan
+berversi, menyelesaikan kerja terhad yang dihantar melalui Studio dan memeriksa metriknya,
+matriks kekeliruan, lima fail MLflow dan metadata masa jalan. Model pemenangnya,
+VotingEnsemble, didaftarkan melalui Studio. AUC pengesahan silangnya ialah
+**0.7644**; jangan kelirukan larian itu dengan model yang dilatih melalui SDK dan dinilai di atas.
+Lihat [panduan langkah demi langkah pelajaran 18](../18-Low-Code/README.md#putting-it-together)
+untuk konfigurasi UI dan tafsirannya.
+
+Wizard titik akhir lanjutan memaparkan pengesahan Entra dan pemarkahan tersuai,
+tetapi pemilih persekitaran pilihan susunannya tidak menyenaraikan versi model yang telah dikenal pasti.
+Halaman pendaftaran berversi masih boleh diakses. Sandaran SDK yang diluluskan
+menggunakan persekitaran tepat itu dan penyesuai yang tidak berubah bersama model
+yang didaftarkan melalui Studio. Seruan SDK dan HTTPS yang disahkan sekali lagi memulangkan
+60 ramalan yang sepadan, dan kedua-dua kes input cacat memulangkan HTTP 424 dengan
+status model 400 dan `InvalidRequest`.
+
+Bagi model yang dilatih melalui Studio ini, ketepatan pada set pegangan ialah **71.67%** berbanding
+garis dasar yang sama, iaitu **68.33%** Kadar ingatan kelas kematian ialah **26.32%** dan kadar ingatan kelas bukan kematian
+ialah **92.68%**. Ketepatan yang lebih tinggi tidak bermakna pengecaman kelas
+kematian lebih baik. Keputusan ini adalah daripada larian VotingEnsemble yang berasingan,
+bukan RandomForest yang dilatih melalui SDK sebelum ini. Tiada AUC set pegangan dikira daripada
+label kelas yang dikumpulkan.
+
+Tab asli Studio **Test** muncul sebaik sahaja penggunaan selesai. Permintaannya
+yang dicetuskan pengguna dengan satu baris memaparkan **Failed to test model: Network Error**,
+walaupun permintaan yang sama itu berjaya melalui HTTPS yang disahkan. Oleh itu, inferens
+pelayar belum disahkan; kejayaan perkhidmatan tidak memadamkan kegagalan UI itu.
+Jangan bertukar masa jalan secara senyap, melumpuhkan pengesahan atau melemahkan
+perlindungan pelayar. Simpan bukti pembersihan berskop bagi setiap larian; bil awan akhir
+belum disahkan.
+
+## Masa untuk Berlatih
+
+Lengkapkan [tugasan](assignment.md)itu. Tanpa akses Azure, serahkan
+semakan setempat dan spesifikasi kerja yang telah disemak, dengan jelas menandakan langkah langsung sebagai tersekat.
+Itu bukti yang berguna, bukannya dakwaan bahawa model telah digunakan.
+
+Bandingkan penerangan anda tentang pengelasan dan penilaian dengan pelajaran pengelasan Microsoft
+[ML for Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Bahan ML klasik tambahan ini tidak menggantikan platform Azure ML.
+
+Jika anda kemudian mahu membina aplikasi AI generatif,
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+Microsoft ialah laluan pembelajaran pilihan yang berasingan. Model dan aliran kerja aplikasinya
+bukan pengganti eksperimen Azure ML SDK v2 klasik dalam pelajaran ini.
+
+## Panduan Penyelesaian
+
+Buku nota [rujukan](solution/notebook.ipynb) mengasingkan penyediaan, latihan,
+pemilihan,/pendaftaran, penggunaan dan pembersihan. Baca sel penjelasan
+sebelum mengaktifkan setiap peringkat. Pembantu ini dikongsi dengan buku nota berpandu, jadi
+skema muatan dan tetapan kerja selamat kedua-duanya tidak boleh berubah secara berasingan.
+
+Hasil setempat yang dijangka ialah 239/baris latihan dan 60/baris ujian, tanpa lajur/susulan sasaran
+dalam permintaan, serta ujian luar talian yang lulus. Pemenang langsung, metrik dan label ramalan
+bergantung pada larian; kegagalan dan kuota yang tidak tersedia mesti dilaporkan.
+
+## Semakan Pengetahuan
+
+1. Mengapakah mengecualikan `time` mengurangkan kebocoran pada masa ramalan tanpa membuktikan kesahan klinikal?
+2. Kos apakah yang boleh kekal selepas kluster latihan minimum sifar menjadi melahu?
+
+## Rumusan Bab
+
+Anda menghubungkan kontrak data dengan aliran kerja AutoML berversi yang terhad dan mempelajari
+di mana bukti setempat berakhir. Seterusnya, pelajaran 20 meneroka cara mempersoalkan bukti
+dalam aplikasi dunia sebenar.
+
+[Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Sumber dan semakan versi
+
+Disemak pada 11 Disember 2026:
+
+- [Sejarah keluaran Azure ML](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) dan [Sejarah keluaran Azure Identity](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md): pin klien stabil semasa yang dinyatakan di atas; entri yang belum dikeluarkan bukan sasaran pemasangan.
+- [Keluaran PyYAML](https://github.com/yaml/pyyaml/releases): penghurai yang dipinkan membaca metadata model yang dieksport dengan `safe_load`; profil ini bukan fail kunci transitif penuh.
+- [Konfigurasikan AutoML dengan SDK v2](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2): MLTable, pengelasan dan had.
+- [Contoh AutoML jadual rasmi](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing): kerja anak dan artifak yang dijana; set datanya berbeza daripada set data kami.
+- [Panduan titik akhir terurus MLflow](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2): model berdaftar, pemarkahan tanpa kod dan pemarkahan tersuai eksplisit, serta `input_data`.
+- [Pengesahan titik akhir](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) dan [keizinan ruang kerja](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [Notis sokongan SDK v1](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1): sokongan berakhir pada 30 Jun 2026; ini tidak bermaksud setiap kerja v1 sedia ada telah berhenti berjalan.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

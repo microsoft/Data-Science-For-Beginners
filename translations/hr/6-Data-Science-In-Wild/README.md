@@ -1,16 +1,18 @@
-# Data znanost u divljini
+# Znanost o podacima u stvarnom svijetu
 
-Primjene podatkovne znanosti u stvarnom svijetu kroz različite industrije.
+Primjene znanosti o podacima u stvarnom svijetu u različitim industrijama.
 
-### Teme
+## Teme
 
-1. [Podatkovna znanost u stvarnom svijetu](20-Real-World-Examples/README.md)
+1. [Znanost o podacima u stvarnom svijetu](20-Real-World-Examples/README.md)
 
-### Zasluge
+## Zasluge
 
-Napisano s ❤️ od strane [Nitya Narasimhan](https://twitter.com/nitya)
+S ljubavlju, autor: [Nitya Narasimhan](https://twitter.com/nitya)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

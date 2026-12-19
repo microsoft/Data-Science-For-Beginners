@@ -1,21 +1,23 @@
 # Životní cyklus datové vědy
 
-![communication](../../../translated_images/cs/communication.06d8e2a88d30d168.webp)
-> Foto od <a href="https://unsplash.com/@headwayio?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Headway</a> na <a href="https://unsplash.com/s/photos/communication?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![komunikace](../../../translated_images/cs/communication.06d8e2a88d30d168.webp)
+> Fotografie od <a href="https://unsplash.com/@headwayio?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Headway</a> na <a href="https://unsplash.com/s/photos/communication?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-V těchto lekcích prozkoumáte některé aspekty životního cyklu datové vědy, včetně analýzy a komunikace kolem dat.
+V těchto lekcích prozkoumáte některé aspekty životního cyklu datové vědy, včetně analýzy dat a komunikace o nich.
 
-### Témata
+## Témata
 
 1. [Úvod](14-Introduction/README.md)
 2. [Analýza](15-analyzing/README.md)
 3. [Komunikace](16-communication/README.md)
 
-### Autoři
+## Autoři
 
-Tyto lekce byly napsány s ❤️ [Jalenem McGee](https://twitter.com/JalenMCG) a [Jasmine Greenaway](https://twitter.com/paladique)
+Tyto lekce napsali s ❤️ [Jalen McGee](https://twitter.com/JalenMCG) a [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nenese odpovědnost za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

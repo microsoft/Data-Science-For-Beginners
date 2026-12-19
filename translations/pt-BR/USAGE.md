@@ -1,41 +1,41 @@
-# Guia de Uso
+# Guia de uso
 
-Este guia fornece exemplos e fluxos de trabalho comuns para usar o currículo de Ciência de Dados para Iniciantes.
+Este guia apresenta exemplos e fluxos de trabalho comuns para usar o currículo Ciência de Dados para Iniciantes.
 
-## Índice
+## Sumário
 
-- [Como Usar Este Currículo](../..)
-- [Trabalhando com as Lições](../..)
-- [Trabalhando com Jupyter Notebooks](../..)
-- [Usando o Aplicativo de Quiz](../..)
-- [Fluxos de Trabalho Comuns](../..)
-- [Dicas para Autodidatas](../..)
-- [Dicas para Professores](../..)
+- [Como usar este currículo](#how-to-use-this-curriculum)
+- [Como trabalhar com as lições](#working-with-lessons)
+- [Como trabalhar com notebooks Jupyter](#working-with-jupyter-notebooks)
+- [Como usar o aplicativo de questionários](#using-the-quiz-application)
+- [Fluxos de trabalho comuns](#common-workflows)
+- [Dicas para quem estuda por conta própria](#tips-for-self-learners)
+- [Dicas para professores](#tips-for-teachers)
 
-## Como Usar Este Currículo
+## Como usar este currículo
 
-Este currículo foi projetado para ser flexível e pode ser usado de várias maneiras:
+Este currículo foi desenvolvido para ser flexível e pode ser usado de várias maneiras:
 
-- **Aprendizado autônomo**: Trabalhe nas lições de forma independente, no seu próprio ritmo
-- **Instrução em sala de aula**: Use como um curso estruturado com orientação
-- **Grupos de estudo**: Aprenda colaborativamente com colegas
-- **Formato de workshop**: Sessões intensivas de aprendizado de curto prazo
+- **Aprendizagem no próprio ritmo**: Estude as lições por conta própria, no seu ritmo
+- **Ensino em sala de aula**: Use como um curso estruturado, com orientação do professor
+- **Grupos de estudo**: Aprenda em colaboração com colegas
+- **Formato de oficina**: Sessões intensivas de aprendizagem de curta duração
 
-## Trabalhando com as Lições
+## Como trabalhar com as lições
 
 Cada lição segue uma estrutura consistente para maximizar o aprendizado:
 
-### Estrutura da Lição
+### Estrutura da lição
 
-1. **Quiz pré-lição**: Teste seus conhecimentos existentes
-2. **Sketchnote** (Opcional): Resumo visual dos conceitos principais
-3. **Vídeo** (Opcional): Conteúdo de vídeo complementar
-4. **Lição escrita**: Conceitos principais e explicações
-5. **Jupyter Notebook**: Exercícios práticos de codificação
-6. **Tarefa**: Pratique o que aprendeu
-7. **Quiz pós-lição**: Reforce sua compreensão
+1. **Questionário pré-aula**: Teste seus conhecimentos atuais
+2. **Esboço visual** (Opcional): resumo visual dos principais conceitos
+3. **Vídeo** (Opcional): conteúdo complementar em vídeo
+4. **Lição escrita**: Conceitos e explicações fundamentais
+5. **Notebook Jupyter**: Exercícios práticos de programação
+6. **Atividade**: Pratique o que você aprendeu
+7. **Questionário pós-aula**: Reforce sua compreensão
 
-### Exemplo de Fluxo de Trabalho para uma Lição
+### Exemplo de fluxo de trabalho para uma lição
 
 ```bash
 # 1. Navigate to the lesson directory
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,9 +57,9 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## Trabalhando com Jupyter Notebooks
+## Como trabalhar com notebooks Jupyter
 
-### Iniciando o Jupyter
+### Iniciar o Jupyter
 
 ```bash
 # Activate your virtual environment
@@ -68,16 +68,16 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
-### Executando Células do Notebook
+### Executar células do notebook
 
 1. **Executar uma célula**: Pressione `Shift + Enter` ou clique no botão "Run"
-2. **Executar todas as células**: Selecione "Cell" → "Run All" no menu
-3. **Reiniciar kernel**: Selecione "Kernel" → "Restart" se encontrar problemas
+2. **Executar todas as células**: No JupyterLab, selecione "Run" → "Run All Cells"
+3. **Reiniciar o kernel**: Selecione "Kernel" → "Restart" se encontrar problemas
 
-### Exemplo: Trabalhando com Dados em um Notebook
+### Exemplo: trabalhando com dados em um notebook
 
 ```python
 # Import required libraries
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,22 +95,23 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
-### Salvando Seu Trabalho
+### Salvar seu trabalho
 
 - O Jupyter salva automaticamente periodicamente
-- Salve manualmente: Pressione `Ctrl + S` (ou `Cmd + S` no macOS)
-- Seu progresso é salvo no arquivo `.ipynb`
+- Salve manualmente: pressione `Ctrl + S` (ou `Cmd + S` no macOS)
+- Seu progresso é salvo no arquivo `.ipynb` arquivo
 
-## Usando o Aplicativo de Quiz
+## Como usar o aplicativo de questionários
 
-### Executando o Aplicativo de Quiz Localmente
+### Executar o aplicativo de questionários localmente
 
 ```bash
 # Navigate to quiz app directory
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
-### Realizando os Quizzes
+### Responder aos questionários
 
-1. Os quizzes pré-lição estão vinculados no início de cada lição
-2. Os quizzes pós-lição estão vinculados no final de cada lição
-3. Cada quiz tem 3 perguntas
-4. Os quizzes são projetados para reforçar o aprendizado, não para testar exaustivamente
+1. Os questionários pré-aula estão vinculados no início de cada lição
+2. Os questionários pós-aula estão vinculados no final de cada lição
+3. Cada questionário tem 3 perguntas
+4. Os questionários foram elaborados para reforçar o aprendizado, não para testar todo o conteúdo de forma exaustiva
 
-### Numeração dos Quizzes
+### Numeração dos questionários
 
-- Os quizzes são numerados de 0 a 39 (40 quizzes no total)
-- Cada lição geralmente tem um quiz pré e pós
-- Os URLs dos quizzes incluem o número do quiz: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- Os questionários são numerados de 0 a 39 (40 questionários no total)
+- Cada lição normalmente tem um questionário pré-aula e um pós-aula
+- Os URLs dos questionários incluem o número do questionário: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
-## Fluxos de Trabalho Comuns
+## Fluxos de trabalho comuns
 
-### Fluxo de Trabalho 1: Caminho para Iniciantes
+### Fluxo de trabalho 1: jornada para iniciantes
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,9 +156,9 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### Fluxo de Trabalho 2: Aprendizado Específico por Tópico
+### Fluxo de trabalho 2: aprendizagem por tópicos
 
-Se você estiver interessado em um tópico específico:
+Se você tiver interesse em um tópico específico:
 
 ```bash
 # Example: Focus on Data Visualization
@@ -171,7 +172,7 @@ cd 3-Data-Visualization
 # - Lesson 13: Meaningful Visualizations
 ```
 
-### Fluxo de Trabalho 3: Aprendizado Baseado em Projetos
+### Fluxo de trabalho 3: aprendizagem baseada em projetos
 
 ```bash
 # 1. Review the Data Science Lifecycle lessons (14-16)
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### Fluxo de Trabalho 4: Ciência de Dados na Nuvem
+### Fluxo de trabalho 4: ciência de dados na nuvem
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
-## Dicas para Autodidatas
+Esta trilha usa aprendizado de máquina clássico no Azure ML Studio e o Azure ML
+SDK v2. IA generativa é um tópico separado e opcional: use
+[IA generativa para iniciantes](https://github.com/microsoft/generative-ai-for-beginners)
+para uma introdução à IA generativa e ao Microsoft Foundry. Isso não é um
+pré-requisito para concluir estas lições.
 
-### Mantenha-se Organizado
+## Dicas para quem estuda por conta própria
+
+### Mantenha-se organizado
 
 ```bash
 # Create a learning journal
@@ -206,21 +213,20 @@ mkdir my-learning-journal
 echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 ```
 
-### Pratique Regularmente
+### Pratique regularmente
 
-- Reserve tempo dedicado diariamente ou semanalmente
-- Complete pelo menos uma lição por semana
-- Revise lições anteriores periodicamente
+- Reserve um horário específico todos os dias ou todas as semanas
+- Conclua pelo menos uma lição por semana
+- Revise as lições anteriores periodicamente
 
-### Engaje-se com a Comunidade
+### Participe da comunidade
 
-- Junte-se à [comunidade no Discord](https://aka.ms/ds4beginners/discord)
-- Participe do canal #Data-Science-for-Beginners no Discord [Discussões no Discord](https://aka.ms/ds4beginners/discord)
-- Compartilhe seu progresso e faça perguntas
+- Entre no [canal dedicado no Discord](https://aka.ms/foundry/discord)
+- Compartilhe seu progresso e tire dúvidas
 
-### Construa Seus Próprios Projetos
+### Crie seus próprios projetos
 
-Após concluir as lições, aplique os conceitos em projetos pessoais:
+Depois de concluir as lições, aplique os conceitos em projetos pessoais:
 
 ```python
 # Example: Analyze your own dataset
@@ -236,42 +242,42 @@ my_data = pd.read_csv('my-project/data.csv')
 # - Analysis (Lesson 15)
 ```
 
-## Dicas para Professores
+## Dicas para professores
 
-### Configuração da Sala de Aula
+### Preparação da sala de aula
 
-1. Revise [for-teachers.md](for-teachers.md) para orientações detalhadas
-2. Configure um ambiente compartilhado (GitHub Classroom ou Codespaces)
+1. Consulte [for-teachers.md](for-teachers.md) para obter orientações detalhadas
+2. Escolha um ambiente compartilhado, como o Codespaces, e uma ferramenta de gerenciamento de atividades compatível. O GitHub Classroom foi descontinuado em agosto de 2026; consulte [for-teachers.md](for-teachers.md).
 3. Estabeleça um canal de comunicação (Discord, Slack ou Teams)
 
-### Planejamento de Lições
+### Planejamento das lições
 
 **Cronograma sugerido de 10 semanas:**
 
-- **Semana 1-2**: Introdução (Lições 1-4)
-- **Semana 3-4**: Trabalhando com Dados (Lições 5-8)
-- **Semana 5-6**: Visualização de Dados (Lições 9-13)
-- **Semana 7-8**: Ciclo de Vida da Ciência de Dados (Lições 14-16)
-- **Semana 9**: Ciência de Dados na Nuvem (Lições 17-19)
-- **Semana 10**: Aplicações Reais & Projetos Finais (Lição 20)
+- **Semanas 1–2**: Introdução (Lições 1–4)
+- **Semanas 3–4**: Trabalho com dados (Lições 5–8)
+- **Semanas 5–6**: Visualização de dados (Lições 9–13)
+- **Semanas 7–8**: Ciclo de vida da ciência de dados (Lições 14–16)
+- **Semana 9**: Ciência de dados na nuvem (Lições 17–19)
+- **Semana 10**: Aplicações do mundo real e projetos finais (Lição 20)
 
-### Executando Docsify para Acesso Offline
+### Executar o Docsify para acesso offline
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
-### Avaliação de Tarefas
+### Avaliação das atividades
 
-- Revise os notebooks dos alunos para exercícios concluídos
-- Verifique a compreensão por meio das pontuações dos quizzes
+- Revise os notebooks dos alunos para verificar se os exercícios foram concluídos
+- Verifique a compreensão por meio das pontuações dos questionários
 - Avalie os projetos finais usando os princípios do ciclo de vida da ciência de dados
 
-### Criando Tarefas
+### Criar atividades
 
 ```python
 # Example custom assignment template
@@ -295,9 +301,11 @@ Deliverables:
 """
 ```
 
-## Trabalhando Offline
+## Trabalhar offline
 
-### Baixar Recursos
+### Baixar recursos
+
+Os conjuntos de dados locais incluídos e as bibliotecas Python instaladas podem ser usados sem conexão com a internet. O site da documentação ainda carrega recursos de CDN, e notebooks remotos, vídeos, questionários hospedados em outros lugares e exercícios do Azure têm requisitos de rede próprios. Teste suas atividades planejadas em sala de aula offline com antecedência, em vez de presumir que um clone contém todos os recursos.
 
 ```bash
 # Clone the entire repository
@@ -307,7 +315,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Most datasets are included in the repository
 ```
 
-### Executar Documentação Localmente
+### Executar a documentação localmente
 
 ```bash
 # Serve with Docsify
@@ -316,16 +324,16 @@ docsify serve
 # Access at localhost:3000
 ```
 
-### Executar Aplicativo de Quiz Localmente
+### Executar o aplicativo de questionários localmente
 
 ```bash
 cd quiz-app
 npm run serve
 ```
 
-## Acessando Conteúdo Traduzido
+## Acessar o conteúdo traduzido
 
-As traduções estão disponíveis em mais de 40 idiomas:
+Há traduções disponíveis em mais de 40 idiomas:
 
 ```bash
 # Access translated lessons
@@ -337,29 +345,39 @@ cd translations/de  # German
 
 Cada tradução mantém a mesma estrutura da versão em inglês.
 
-## Recursos Adicionais
+## Recursos adicionais
 
-### Continue Aprendendo
+### Continue com os currículos da Microsoft
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Caminhos de aprendizado adicionais
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - Recursos para estudantes
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Fórum da comunidade
+- [Aprendizado de Máquina para Iniciantes](https://github.com/microsoft/ML-For-Beginners): aprofunde-se em regressão clássica, classificação, agrupamento e avaliação de modelos após as lições sobre preparação de dados.
+- [IA para Iniciantes](https://github.com/microsoft/AI-For-Beginners): explore redes neurais, visão computacional e processamento de linguagem depois de entender o fluxo de trabalho fundamental de dados.
+- [Desenvolvimento Web para Iniciantes](https://github.com/microsoft/Web-Dev-For-Beginners): desenvolva habilidades em HTML, CSS e JavaScript antes de ampliar a visualização interativa da lição 13.
 
-### Currículos Relacionados
+Estas são próximas etapas opcionais, não pré-requisitos para todas as lições. A trilha de nuvem deste curso continua usando **Azure Machine Learning** para ML clássico com dados tabulares, com fluxos de trabalho atuais do Studio e o SDK v2; ela não muda para outra plataforma de IA.
 
-- [AI para Iniciantes](https://aka.ms/ai-beginners)
+### Continue aprendendo
+
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Trilhas de aprendizagem adicionais
+- [Central do aluno](https://docs.microsoft.com/learn/student-hub) - Recursos para estudantes
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Fórum opcional da comunidade de IA, separado da trilha clássica de Azure ML deste curso
+
+### Currículos relacionados
+
+- [IA para Iniciantes](https://aka.ms/ai-beginners)
 - [ML para Iniciantes](https://aka.ms/ml-beginners)
 - [Desenvolvimento Web para Iniciantes](https://aka.ms/webdev-beginners)
-- [IA Generativa para Iniciantes](https://aka.ms/genai-beginners)
+- [IA generativa para Iniciantes](https://aka.ms/genai-beginners)
 
-## Obtendo Ajuda
+## Como obter ajuda
 
-- Consulte [TROUBLESHOOTING.md](TROUBLESHOOTING.md) para problemas comuns
-- Pesquise [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-- Junte-se ao nosso [Discord](https://aka.ms/ds4beginners/discord)
-- Revise [CONTRIBUTING.md](CONTRIBUTING.md) para relatar problemas ou contribuir
+- Consulte [TROUBLESHOOTING.md](TROUBLESHOOTING.md) para ver problemas comuns
+- Pesquise em [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+- Participe do nosso [Discord](https://aka.ms/ds4beginners/discord)
+- Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para relatar problemas ou contribuir
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

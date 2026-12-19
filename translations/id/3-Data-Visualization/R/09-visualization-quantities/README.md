@@ -1,69 +1,74 @@
-# Visualisasi Kuantitas
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+# Memvisualisasikan Kuantitas
+
+|![Sketchnote yang merangkum cara memvisualisasikan kuantitas](../../../../../translated_images/id/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Visualisasi Kuantitas - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+| Memvisualisasikan Kuantitas - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
-Dalam pelajaran ini, Anda akan mempelajari cara menggunakan beberapa pustaka paket R yang tersedia untuk membuat visualisasi menarik seputar konsep kuantitas. Dengan menggunakan dataset yang telah dibersihkan tentang burung-burung di Minnesota, Anda dapat mempelajari banyak fakta menarik tentang satwa liar lokal.  
-## [Kuis sebelum pelajaran](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+Dalam pelajaran ini, Anda akan menggunakan R untuk membandingkan pengukuran dan menghitung kategori dalam kumpulan data spesies burung Minnesota. Masing-masing dari 443 baris menjelaskan satu spesies, bukan burung individual atau survei populasi. Anda juga akan menyelidiki pengukuran yang mencurigakan, alih-alih menganggap bahwa kumpulan data yang telah disiapkan bebas dari kesalahan.
 
-## Mengamati lebar sayap dengan ggplot2
-Pustaka yang sangat baik untuk membuat plot dan grafik sederhana maupun kompleks dari berbagai jenis adalah [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Secara umum, proses memplot data menggunakan pustaka ini melibatkan identifikasi bagian dari dataframe yang ingin Anda targetkan, melakukan transformasi data yang diperlukan, menetapkan nilai sumbu x dan y, memutuskan jenis plot yang akan ditampilkan, dan kemudian menampilkan plot tersebut.
+## [Kuis sebelum pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-`ggplot2` adalah sistem untuk membuat grafik secara deklaratif, berdasarkan The Grammar of Graphics. [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2) adalah skema umum untuk visualisasi data yang memecah grafik menjadi komponen semantik seperti skala dan lapisan. Dengan kata lain, kemudahan membuat plot dan grafik untuk data univariat atau multivariat dengan sedikit kode menjadikan `ggplot2` paket paling populer yang digunakan untuk visualisasi di R. Pengguna memberi tahu `ggplot2` cara memetakan variabel ke estetika, primitif grafis yang akan digunakan, dan `ggplot2` mengurus sisanya.
+## Amati rentang sayap menggunakan ggplot2
 
-> ✅ Plot = Data + Estetika + Geometri  
-> - Data mengacu pada dataset  
-> - Estetika menunjukkan variabel yang akan dipelajari (variabel x dan y)  
-> - Geometri mengacu pada jenis plot (plot garis, plot batang, dll.)  
+Pustaka yang sangat bagus untuk membuat berbagai jenis plot dan bagan, baik yang sederhana maupun canggih, adalah [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Secara umum, proses memplot data menggunakan pustaka ini mencakup mengidentifikasi bagian dataframe yang ingin Anda gunakan, melakukan transformasi yang diperlukan pada data tersebut, menetapkan nilai sumbu x dan y, menentukan jenis plot yang akan ditampilkan, lalu menampilkan plot tersebut.
 
-Pilih geometri terbaik (jenis plot) sesuai dengan data Anda dan cerita yang ingin Anda sampaikan melalui plot.  
+`ggplot2` mengikuti [Tata Bahasa Grafis](https://en.wikipedia.org/wiki/Ggplot2): cara untuk menjelaskan bagan sebagai data, pemetaan visual, dan lapisan. Sebuah **pemetaan estetika** menghubungkan kolom dengan properti visual, seperti posisi horizontal atau warna. Sebuah **geometri** menentukan tanda yang akan digambar, seperti titik, garis, atau batang.
 
-> - Untuk menganalisis tren: garis, kolom  
-> - Untuk membandingkan nilai: batang, kolom, pie, scatterplot  
-> - Untuk menunjukkan bagaimana bagian-bagian berhubungan dengan keseluruhan: pie  
-> - Untuk menunjukkan distribusi data: scatterplot, batang  
-> - Untuk menunjukkan hubungan antar nilai: garis, scatterplot, bubble  
+> ✅ Plot = Data + Estetika + Geometri
+>
+> - Data mengacu pada kumpulan data
+> - Estetika menunjukkan variabel yang akan dikaji (variabel x dan y)
+> - Geometri mengacu pada jenis plot (plot garis, plot batang, dan sebagainya.)
 
-✅ Anda juga dapat melihat [cheatsheet](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) deskriptif ini untuk ggplot2.
+Pilih geometri terbaik (jenis plot) sesuai dengan data dan cerita yang ingin Anda sampaikan melalui plot tersebut. 
 
-## Membuat plot garis tentang nilai lebar sayap burung
+> - Untuk menganalisis tren dari waktu ke waktu: garis
+> - Untuk membandingkan nilai kategori: batang atau kolom
+> - Untuk menunjukkan hubungan bagian dengan keseluruhan: diagram lingkaran
+> - Untuk menunjukkan distribusi numerik: histogram atau plot kotak
+> - Untuk menunjukkan hubungan antara dua pengukuran: diagram pencar
 
-Buka konsol R dan impor dataset.  
-> Catatan: Dataset disimpan di root repositori ini dalam folder `/data`.
+✅ Anda juga dapat melihat [lembar contekan](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) deskriptif ini untuk ggplot2.
 
-Mari kita impor dataset dan amati bagian atas (5 baris pertama) data.
+## Buat plot garis untuk nilai rentang sayap burung
+
+Buka konsol R dengan direktori pelajaran ini sebagai direktori kerja, lalu impor kumpulan datanya. Sebelum memulai, siapkan R dengan `ggplot2` dan `dplyr` menggunakan sumber paket yang disetujui institusi Anda. Tidak ada contoh yang memasang paket; lihat [petunjuk validasi R](../README.md).
+> Catatan: Kumpulan data disimpan di root repositori ini dalam `/data` folder.
+
+Mari impor kumpulan data dan periksa baris-baris pertamanya. Fungsi R `head()` menampilkan enam baris secara default; tabel di bawah ini adalah cuplikan lima baris.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-Bagian atas data memiliki campuran teks dan angka:
+```
 
-|      | Nama                         | NamaIlmiah             | Kategori              | Ordo         | Famili   | Genus       | StatusKonservasi    | PanjangMin | PanjangMax | MassaTubuhMin | MassaTubuhMax | LebarSayapMin | LebarSayapMax |
+Bagian awal data berisi campuran teks dan angka:
+
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Bebek/Angsa/BurungAir | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Bebek/Angsa/BurungAir | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snow goose                   | Anser caerulescens     | Bebek/Angsa/BurungAir | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross's goose                 | Anser rossii           | Bebek/Angsa/BurungAir | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Greater white-fronted goose  | Anser albifrons        | Bebek/Angsa/BurungAir | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Bebek siulan perut hitam | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Bebek siulan fulvous       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Angsa salju                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Angsa Ross                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Angsa dahi putih besar  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Mari kita mulai dengan memplot beberapa data numerik menggunakan plot garis dasar. Misalnya, Anda ingin melihat lebar sayap maksimum untuk burung-burung menarik ini.
+Mari plot nilai rentang sayap maksimum. Panjang dan rentang sayap dianggap dalam satuan sentimeter (cm), dan massa tubuh dalam gram (g), dengan nilai yang mencurigakan akan diselidiki di bawah ini.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Di sini, Anda menginstal paket `ggplot2` dan kemudian mengimpornya ke dalam workspace menggunakan perintah `library("ggplot2")`. Untuk memplot grafik apa pun di ggplot, fungsi `ggplot()` digunakan dan Anda menentukan dataset, variabel x dan y sebagai atribut. Dalam kasus ini, kita menggunakan fungsi `geom_line()` karena kita ingin memplot grafik garis.
+```
 
-![MaxWingspan-lineplot](../../../../../translated_images/id/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
+Di sini, Anda memuat paket `ggplot2` yang sudah terpasang dengan `library("ggplot2")`. `ggplot()` menentukan kumpulan data dan variabel sumbu; `geom_line()` menambahkan garis. Nama burung bukanlah deret waktu, jadi garis pertama ini merupakan penelusuran nilai, bukan bukti tren.
 
-Apa yang Anda perhatikan segera? Tampaknya ada setidaknya satu outlier - itu lebar sayap yang luar biasa! Lebar sayap lebih dari 2000+ sentimeter sama dengan lebih dari 20 meter - apakah ada Pterodactyl yang berkeliaran di Minnesota? Mari kita selidiki.
+![Plot garis MaxWingspan](../../../../../translated_images/id/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Meskipun Anda dapat melakukan pengurutan cepat di Excel untuk menemukan outlier tersebut, yang mungkin adalah kesalahan pengetikan, lanjutkan proses visualisasi dengan bekerja dari dalam plot.
+Apa yang langsung Anda perhatikan? Tampaknya ada setidaknya satu pencilan—rentang sayap itu cukup besar! Rentang sayap lebih dari 2.000 sentimeter sama dengan lebih dari 20 meter—apakah Pterodactylus berkeliaran di Minnesota? Mari kita selidiki.
 
-Tambahkan label ke sumbu x untuk menunjukkan jenis burung yang dimaksud:
+Anda dapat mengurutkan pengukuran di Excel untuk menemukan nilai-nilai yang tidak biasa ini. Di sini, lanjutkan penyelidikan langsung pada plot; jangan mengoreksinya tanpa memeriksa sumber dan satuannya.
+
+Tambahkan label pada sumbu x untuk menunjukkan jenis burung yang dimaksud:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Kami menentukan sudut dalam `theme` dan menentukan label sumbu x dan y dalam `xlab()` dan `ylab()` masing-masing. `ggtitle()` memberikan nama pada grafik/plot.
+```
 
-![MaxWingspan-lineplot-improved](../../../../../translated_images/id/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+Kami menentukan sudutnya di `theme` dan menentukan label sumbu x dan y di `xlab()` dan `ylab()` secara berurutan. Fungsi `ggtitle()` memberi nama pada grafik/plot.
 
-Bahkan dengan rotasi label yang diatur ke 45 derajat, masih terlalu banyak untuk dibaca. Mari coba strategi yang berbeda: hanya beri label pada outlier dan atur label di dalam grafik. Anda dapat menggunakan grafik scatter untuk memberikan lebih banyak ruang untuk pelabelan:
+![Plot garis MaxWingspan yang disempurnakan](../../../../../translated_images/id/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+
+Bahkan setelah rotasi label diatur ke 45 derajat, jumlahnya terlalu banyak untuk dibaca. Mari coba strategi lain: beri label hanya pada pencilan dan letakkan label di dalam bagan. Anda dapat menggunakan diagram pencar agar tersedia lebih banyak ruang untuk label:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Apa yang terjadi di sini? Anda menggunakan fungsi `geom_point()` untuk memplot titik-titik scatter. Dengan ini, Anda menambahkan label untuk burung yang memiliki `MaxWingspan > 500` dan juga menyembunyikan label pada sumbu x untuk mengurangi kekacauan pada plot.
+  ggtitle("Max Wingspan in Centimeters")
+```
+
+Apa yang terjadi di sini? Anda menggunakan fungsi `geom_point()` untuk memplot titik-titik pencar. Dengan ini, Anda menambahkan label untuk burung yang memiliki nilai `MaxWingspan > 500` dan juga menyembunyikan label pada sumbu x agar plot lebih mudah dibaca. 
 
 Apa yang Anda temukan?
 
-![MaxWingspan-scatterplot](../../../../../translated_images/id/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
+![Plot pencar MaxWingspan](../../../../../translated_images/id/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
-## Memfilter data Anda
+## Saring data Anda
 
-Baik Bald Eagle maupun Prairie Falcon, meskipun mungkin burung yang sangat besar, tampaknya salah diberi label, dengan tambahan angka 0 pada lebar sayap maksimum mereka. Tidak mungkin Anda akan bertemu Bald Eagle dengan lebar sayap 25 meter, tetapi jika iya, beri tahu kami! Mari buat dataframe baru tanpa dua outlier tersebut:
+Elang botak dan elang prairie memiliki catatan rentang sayap yang sangat besar. Sebuah **pencilan** adalah nilai yang jauh berbeda dari sebagian besar nilai lainnya; hal ini mungkin menunjukkan ketidakcocokan satuan, kesalahan pencatatan, atau pengamatan yang benar-benar terjadi. Bagan saja tidak dapat memberi tahu kita yang mana. Buat dataframe terpisah dengan rentang sayap di bawah 500 cm untuk membandingkan nilai-nilai lainnya:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,115 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Kami membuat dataframe baru `birds_filtered` dan kemudian memplot grafik scatter. Dengan memfilter outlier, data Anda sekarang lebih kohesif dan dapat dipahami.
+```
 
-![MaxWingspan-scatterplot-improved](../../../../../translated_images/id/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
+Kami membuat dataframe terpisah `birds_filtered` untuk ilustrasi rentang sayap ini. Pertahankan data `birds` asli untuk penghitungan dan pengukuran lainnya: rentang sayap yang mencurigakan tidak membuat kategori atau massa burung menjadi tidak valid. Selidiki satuan dengan membandingkannya terhadap sumber sebelum mengoreksi atau menghapus pengamatan.
 
-Sekarang kita memiliki dataset yang lebih bersih setidaknya dalam hal lebar sayap, mari kita temukan lebih banyak tentang burung-burung ini.
+![Plot pencar MaxWingspan yang disempurnakan](../../../../../translated_images/id/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Meskipun grafik garis dan scatter dapat menampilkan informasi tentang nilai data dan distribusinya, kita ingin memikirkan nilai-nilai yang melekat dalam dataset ini. Anda dapat membuat visualisasi untuk menjawab pertanyaan berikut tentang kuantitas:
+Setelah rentang sayap lainnya lebih mudah dibandingkan, kembali ke kumpulan data lengkap untuk pertanyaan lain.
 
-> Berapa banyak kategori burung yang ada, dan berapa jumlahnya?  
-> Berapa banyak burung yang punah, terancam, langka, atau umum?  
-> Berapa banyak genus dan ordo yang ada dalam terminologi Linnaeus?  
-## Mengeksplorasi grafik batang
+Meskipun plot garis dan pencar dapat menampilkan informasi tentang nilai data dan distribusinya, kita ingin memikirkan nilai-nilai yang melekat pada kumpulan data ini. Anda dapat membuat visualisasi untuk menjawab pertanyaan kuantitas berikut:
 
-Grafik batang praktis ketika Anda perlu menunjukkan pengelompokan data. Mari kita eksplorasi kategori burung yang ada dalam dataset ini untuk melihat mana yang paling umum berdasarkan jumlah.  
-Mari kita buat grafik batang pada data yang telah difilter.
+> - Berapa banyak spesies yang tercantum dalam setiap kategori burung?
+> - Berapa banyak spesies yang tercantum untuk setiap status konservasi yang tercatat?
+> - Berapa banyak spesies yang tercantum dalam setiap genus atau ordo (kelompok klasifikasi biologis)?
+
+## Jelajahi diagram batang
+
+Diagram batang praktis digunakan saat Anda perlu menampilkan pengelompokan data. Mari jelajahi kategori burung yang ada dalam kumpulan data ini untuk mengetahui kategori yang paling umum berdasarkan jumlahnya.
+Mari hitung spesies dalam kumpulan data asli. Jangan menumpuk panjang, massa, dan rentang sayap: satuannya berbeda sehingga tidak dapat dijumlahkan secara bermakna.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+Fungsi [dplyr `count()` mengembalikan](https://dplyr.tidyverse.org/reference/count.html) satu baris untuk setiap kategori. `geom_col()` menggunakan jumlah ini sebagai tinggi batang. Jumlahnya mencakup seluruh 443 spesies.
 
-```  
-Dalam cuplikan berikut, kami menginstal paket [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) dan [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) untuk membantu memanipulasi dan mengelompokkan data guna memplot grafik batang bertumpuk. Pertama, Anda mengelompokkan data berdasarkan `Category` burung dan kemudian merangkum kolom `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan`. Kemudian, plot grafik batang menggunakan paket `ggplot2` dan tentukan warna untuk kategori yang berbeda serta labelnya.
+Nama kategori berdesakan pada sumbu horizontal. Kita dapat membuatnya lebih mudah dibaca tanpa mengubah jumlahnya.
 
-![Stacked bar chart](../../../../../translated_images/id/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Namun, grafik batang ini tidak dapat dibaca karena terlalu banyak data yang tidak dikelompokkan. Anda perlu memilih hanya data yang ingin Anda plot, jadi mari kita lihat panjang burung berdasarkan kategorinya.
-
-Filter data Anda untuk hanya menyertakan kategori burung.
-
-Karena ada banyak kategori, Anda dapat menampilkan grafik ini secara vertikal dan menyesuaikan tingginya untuk mengakomodasi semua data:
+Karena kategorinya banyak, letakkan labelnya pada sumbu vertikal dan gunakan batang horizontal:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Anda pertama-tama menghitung nilai unik dalam kolom `Category` dan kemudian mengurutkannya ke dalam dataframe baru `birds_count`. Data yang diurutkan ini kemudian difaktorkan pada level yang sama sehingga dapat diplot dengan cara yang diurutkan. Menggunakan `ggplot2` Anda kemudian memplot data dalam grafik batang. `coord_flip()` memplot batang horizontal.
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
 
-![category-length](../../../../../translated_images/id/category-length.7e34c296690e85d6.webp)
+`count()` menghitung baris untuk setiap kategori, dan `sort = TRUE` mengurutkan jumlah dari terbesar ke terkecil. Pengaturan level faktor mempertahankan urutan kategori ini dalam bagan. `coord_flip()` menukar sumbu untuk menghasilkan batang horizontal.
 
-Grafik batang ini menunjukkan pandangan yang baik tentang jumlah burung dalam setiap kategori. Sekilas, Anda melihat bahwa jumlah burung terbesar di wilayah ini berada dalam kategori Bebek/Angsa/BurungAir. Minnesota adalah 'tanah 10.000 danau' jadi ini tidak mengejutkan!
+![Panjang kategori](../../../../../translated_images/id/category-length.7e34c296690e85d6.webp)
 
-✅ Coba beberapa hitungan lain pada dataset ini. Apakah ada yang mengejutkan Anda?
+Kategori Bebek/Angsa/dan Unggas air memiliki spesies tercatat terbanyak: 45. Ini bukan berarti kategori tersebut mencakup burung individual terbanyak di Minnesota; kumpulan data ini tidak mengukur kelimpahan. Sertakan `birds_count` sebagai tabel di samping bagan agar pembaca dapat melihat nilai persis tanpa hanya mengandalkan gambar.
+
+✅ Coba hitung hal lain dari kumpulan data ini. Adakah yang mengejutkan Anda?
 
 ## Membandingkan data
 
-Anda dapat mencoba berbagai perbandingan data yang dikelompokkan dengan membuat sumbu baru. Coba perbandingan MaxLength burung, berdasarkan kategorinya:
+Anda dapat mencoba berbagai perbandingan data yang dikelompokkan dengan membuat sumbu baru. Cobalah membandingkan MaxLength burung berdasarkan kategorinya:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Kami mengelompokkan data `birds_filtered` berdasarkan `Category` dan kemudian memplot grafik batang.
+```
 
-![comparing data](../../../../../translated_images/id/comparingdata.f486a450d61c7ca5.webp)
+Kami merangkum data `birds` asli berdasarkan `Category`: panjang maksimum terpanjang dan minimum terpendek dalam setiap kategori, dalam sentimeter. Kedua nilai ekstrem ini dapat berasal dari spesies yang berbeda; keduanya bukan rentang panjang seekor burung.
 
-Tidak ada yang mengejutkan di sini: burung kolibri memiliki MaxLength paling kecil dibandingkan dengan Pelikan atau Angsa. Bagus ketika data masuk akal secara logis!
+![Membandingkan data](../../../../../translated_images/id/comparingdata.f486a450d61c7ca5.webp)
 
-Anda dapat membuat visualisasi grafik batang yang lebih menarik dengan menumpangkan data. Mari kita tumpangkan Panjang Minimum dan Maksimum pada kategori burung tertentu:
+Bandingkan nilainya dengan perkiraan Anda tentang burung-burung ini, tetapi periksa tabel sebelum menerima hasilnya. Bagan yang tampak masuk akal bukanlah bukti bahwa pengukuran yang mendasarinya benar.
+
+Anda dapat membuat visualisasi diagram batang yang lebih menarik dengan menumpangtindihkan data. Mari tumpangtindihkan Panjang Minimum dan Maksimum untuk kategori burung tertentu:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![super-imposed values](../../../../../translated_images/id/superimposed-values.5363f0705a1da416.webp)
+```
+
+![Nilai yang ditumpangtindihkan](../../../../../translated_images/id/superimposed-values.5363f0705a1da416.webp)
+
+Batang biru menunjukkan panjang maksimum tercatat terpanjang dalam kategori tersebut; warna oranye menunjukkan panjang minimum tercatat terpendek. Keduanya ditumpangtindihkan, bukan dijumlahkan. Sajikan nilai-nilai ini dalam tabel dan jelaskan warnanya agar pembaca tidak perlu menebak makna kedua batang tersebut.
 
 ## 🚀 Tantangan
 
-Dataset burung ini menawarkan banyak informasi tentang berbagai jenis burung dalam ekosistem tertentu. Cari di internet dan lihat apakah Anda dapat menemukan dataset lain yang berorientasi pada burung. Latihlah membuat grafik dan diagram seputar burung-burung ini untuk menemukan fakta yang tidak Anda sadari.  
-## [Kuis setelah pelajaran](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+Kumpulan data burung ini menyediakan banyak informasi tentang berbagai jenis burung dalam ekosistem tertentu. Cari di internet untuk menemukan kumpulan data lain yang berfokus pada burung. Berlatihlah membuat bagan dan grafik tentang burung-burung ini untuk menemukan fakta yang belum Anda ketahui.
 
-## Tinjauan & Studi Mandiri
+## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-Pelajaran pertama ini telah memberikan Anda beberapa informasi tentang cara menggunakan `ggplot2` untuk memvisualisasikan kuantitas. Lakukan penelitian tentang cara lain untuk bekerja dengan dataset untuk visualisasi. Cari dan temukan dataset yang dapat Anda visualisasikan menggunakan paket lain seperti [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) dan [Plotly](https://github.com/plotly/plotly.R#readme).
+## Tinjauan & Belajar Mandiri
 
-## Tugas  
-[Lines, Scatters, and Bars](assignment.md)
+Anda telah menggunakan `ggplot2` untuk memvisualisasikan kuantitas. Untuk latihan opsional, jelajahi pustaka visualisasi lain, seperti [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) atau [Plotly](https://github.com/plotly/plotly.R#readme), lalu bandingkan cara pustaka tersebut menyajikan data yang sama.
+
+## Tugas
+
+[Garis, Pencar, dan Batang](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

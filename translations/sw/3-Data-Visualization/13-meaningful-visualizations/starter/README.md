@@ -1,32 +1,39 @@
 # Mradi wa taswira ya data wa Mahusiano Hatari
 
-Ili kuanza, sakinisha npm na Node.js **20.19+ au 22.12+**. Sakinisha vitegemezi (`npm ci`) kisha endesha mradi kwenye kompyuta yako (`npm run serve`).
+Tumia toleo linalotumika la Node.js kutoka kwenye wasifu wa hazina nzima katika [INSTALLATION.md](../../../INSTALLATION.md), ambalo pia linakidhi sharti la injini la programu hii. npm imejumuishwa na Node.js. Tekeleza amri zifuatazo kutoka kwenye `starter` saraka hii.
 
 ## Usanidi wa mradi
-```
+
+```shell
 npm ci
 ```
 
 ### Hukompaili na kupakia upya kiotomatiki kwa ajili ya uendelezaji
-```
+
+```shell
 npm run serve
 ```
 
 ### Hukompaili na kupunguza ukubwa wa faili kwa ajili ya uzalishaji
-```
+
+```shell
 npm run build
 ```
 
 ### Hukagua msimbo kwa kutumia ESLint
-```
+
+```shell
 npm run lint
 ```
 
 ### Geuza usanidi kukufaa
+
 Angalia [marejeleo ya usanidi wa Vite](https://vite.dev/config/).
 Seva ya uendelezaji husikiliza localhost pekee. Faili za uzalishaji huandikwa kwenye `dist`.
 Muundo wa uoanifu wa Vue huwezesha kipengele cha `vue-d3-network` cha somo kufanya kazi
 bila kuhifadhi msururu wa vitegemezi wa Vue CLI uliopitwa na wakati.
+
+`createLinks()` in `src/components/Nodes.vue` haijakamilishwa kwa makusudi: kianzishi huonyesha nodi 15 za herufi zilizotengwa hadi utakapoitekeleza. Fuata [algoriti ya somo iliyo salama kwa utambulisho](../README.md); suluhisho la marejeleo lina viungo 176. Tazama [maagizo ya kuthibitisha suluhisho](../solution/README.md#validate-the-graph) kwa ukaguzi wa seti ya data na kivinjari unaotumiwa na programu zote mbili.
 
 ---
 

@@ -1,24 +1,24 @@
-# Visualisasi Hubungan: Semua Tentang Madu 🍯
+# Memvisualisasikan Hubungan: Semua tentang Madu 🍯
 
 |![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Visualisasi Hubungan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+|Memvisualisasikan Hubungan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
-Melanjutkan fokus penelitian kami pada alam, mari kita temukan visualisasi menarik untuk menunjukkan hubungan antara berbagai jenis madu, berdasarkan dataset yang berasal dari [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php).
+Melanjutkan contoh yang berfokus pada alam, jelajahi hubungan antara produksi madu, jumlah koloni, hasil, dan harga menggunakan kumpulan data yang bersumber dari [Departemen Pertanian Amerika Serikat](https://www.nass.usda.gov/About_NASS/index.php). Baris-barisnya menggambarkan negara bagian dan tahun, bukan varietas madu.
 
-Dataset ini, yang terdiri dari sekitar 600 item, menampilkan produksi madu di banyak negara bagian AS. Sebagai contoh, Anda dapat melihat jumlah koloni, hasil per koloni, total produksi, stok, harga per pon, dan nilai madu yang diproduksi di negara bagian tertentu dari tahun 1998-2012, dengan satu baris per tahun untuk setiap negara bagian.
+Kumpulan data historis ini memiliki 626 observasi dari 44 negara bagian AS pada 1998–2012, dengan satu baris untuk setiap negara bagian pelapor/tahun. Cakupannya bervariasi tiap tahun. Harga dinyatakan dalam USD nominal per pon (dan tidak disesuaikan dengan inflasi); produksi diukur dalam pon dan hasil dalam pon per koloni. Observasi ini dapat menunjukkan keterkaitan, tetapi tidak dapat memastikan penyebab perubahan kesehatan lebah atau menggambarkan kondisi saat ini.
 
-Akan menarik untuk memvisualisasikan hubungan antara produksi tahunan suatu negara bagian dan, misalnya, harga madu di negara bagian tersebut. Alternatifnya, Anda dapat memvisualisasikan hubungan antara hasil madu per koloni di berbagai negara bagian. Rentang tahun ini mencakup periode 'CCD' atau 'Colony Collapse Disorder' yang pertama kali terlihat pada tahun 2006 (http://npic.orst.edu/envir/ccd.html), sehingga dataset ini menjadi bahan studi yang menyentuh. 🐝
+Anda dapat menanyakan bagaimana produksi dan harga bervariasi dalam suatu negara bagian, atau membandingkan hasil per koloni antarnegara bagian. Periode ini beririsan dengan laporan tentang [gangguan keruntuhan koloni](https://npic.orst.edu/envir/ccd.html), tetapi kumpulan data ini tidak memuat pengukuran langsung tentang gangguan tersebut, penyakit, ataupun kesehatan lebah secara individual.
 
-## [Kuis Pra-Pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/22)
+## [Kuis sebelum kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-Dalam pelajaran ini, Anda dapat menggunakan Seaborn, yang telah Anda gunakan sebelumnya, sebagai pustaka yang baik untuk memvisualisasikan hubungan antar variabel. Yang menarik adalah penggunaan fungsi `relplot` dari Seaborn yang memungkinkan scatter plot dan line plot untuk dengan cepat memvisualisasikan '[hubungan statistik](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)', yang memungkinkan data scientist memahami lebih baik bagaimana variabel saling berhubungan.
+Dalam pelajaran ini, Anda dapat menggunakan Seaborn, yang pernah Anda gunakan sebelumnya, sebagai pustaka yang bagus untuk memvisualisasikan hubungan antarvariabel. Yang sangat menarik adalah penggunaan `relplot` fungsi yang memungkinkan diagram sebar dan diagram garis dengan cepat memvisualisasikan “[hubungan statistik](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)”, yang membantu ilmuwan data memahami dengan lebih baik bagaimana variabel saling berhubungan.
 
-## Scatterplot
+## Diagram Sebar
 
-Gunakan scatterplot untuk menunjukkan bagaimana harga madu berkembang dari tahun ke tahun di setiap negara bagian. Seaborn, dengan menggunakan `relplot`, secara praktis mengelompokkan data negara bagian dan menampilkan titik data untuk data kategoris maupun numerik.
+Gunakan diagram sebar untuk menunjukkan perubahan harga madu dari tahun ke tahun pada setiap negara bagian. Seaborn, dengan menggunakan `relplot`, dengan praktis mengelompokkan data negara bagian dan menampilkan titik data untuk data kategoris maupun numerik. 
 
-Mari kita mulai dengan mengimpor data dan Seaborn:
+Mari mulai dengan mengimpor data dan Seaborn:
 
 ```python
 import pandas as pd
@@ -27,7 +27,8 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-Anda akan melihat bahwa data madu memiliki beberapa kolom menarik, termasuk tahun dan harga per pon. Mari kita eksplorasi data ini, dikelompokkan berdasarkan negara bagian AS:
+
+Anda akan melihat bahwa data madu memiliki beberapa kolom menarik, termasuk tahun dan harga per pon. Mari jelajahi data ini, yang dikelompokkan berdasarkan negara bagian AS:
 
 | state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
@@ -37,23 +38,26 @@ Anda akan melihat bahwa data madu memiliki beberapa kolom menarik, termasuk tahu
 | CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 
-Buat scatterplot dasar untuk menunjukkan hubungan antara harga per pon madu dan asal negara bagian AS. Buat sumbu `y` cukup tinggi untuk menampilkan semua negara bagian:
+
+Buat diagram sebar sederhana untuk menunjukkan hubungan antara harga madu per pon dan negara bagian asalnya di AS. Buat `y` sumbu cukup tinggi untuk menampilkan semua negara bagian:
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 1](../../../../translated_images/id/scatter1.5e1aa5fd6706c5d1.webp)
 
-Sekarang, tampilkan data yang sama dengan skema warna madu untuk menunjukkan bagaimana harga berkembang dari tahun ke tahun. Anda dapat melakukannya dengan menambahkan parameter 'hue' untuk menunjukkan perubahan dari tahun ke tahun:
+![diagram sebar 1](../../../../translated_images/id/scatter1.5e1aa5fd6706c5d1.webp)
 
-> ✅ Pelajari lebih lanjut tentang [palet warna yang dapat Anda gunakan di Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html) - coba skema warna pelangi yang indah!
+Sekarang, tampilkan data yang sama dengan skema warna madu untuk menunjukkan perubahan harga dari tahun ke tahun. Anda dapat melakukannya dengan menambahkan parameter 'hue' untuk menunjukkan perubahan tahunan:
+
+> ✅ Untuk nilai berurutan seperti tahun, pilih palet berurutan dengan gradasi jelas dari terang ke gelap. Lihat [panduan palet warna Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html). Sertakan legenda dan alternatif berbentuk tabel; warna saja tidak dapat diakses oleh semua pembaca.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 2](../../../../translated_images/id/scatter2.c0041a58621ca702.webp)
 
-Dengan perubahan skema warna ini, Anda dapat melihat bahwa ada perkembangan yang jelas selama bertahun-tahun dalam hal harga madu per pon. Memang, jika Anda melihat sampel data untuk memverifikasi (pilih negara bagian tertentu, misalnya Arizona), Anda dapat melihat pola kenaikan harga dari tahun ke tahun, dengan beberapa pengecualian:
+![diagram sebar 2](../../../../translated_images/id/scatter2.c0041a58621ca702.webp)
+
+Periksa nilai aktual suatu negara bagian alih-alih hanya mengandalkan warna. Harga nominal Arizona lebih tinggi di akhir periode daripada di awal, tetapi tidak naik setiap tahun:
 
 | state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
@@ -73,51 +77,56 @@ Dengan perubahan skema warna ini, Anda dapat melihat bahwa ada perkembangan yang
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Cara lain untuk memvisualisasikan perkembangan ini adalah dengan menggunakan ukuran, bukan warna. Untuk pengguna yang buta warna, ini mungkin menjadi pilihan yang lebih baik. Edit visualisasi Anda untuk menunjukkan kenaikan harga dengan peningkatan lingkaran titik:
+
+Cara lain untuk merepresentasikan tahun adalah dengan ukuran titik, bukan warna. Titik yang lebih besar menunjukkan tahun yang lebih akhir, bukan harga yang lebih tinggi; posisi horizontal tetap menunjukkan harga. Legenda ukuran membantu pembaca membedakan kedua representasi tersebut:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
-Anda dapat melihat ukuran titik yang secara bertahap meningkat.
 
-![scatterplot 3](../../../../translated_images/id/scatter3.3c160a3d1dcb36b3.webp)
+Anda dapat melihat ukuran titik yang bertambah secara bertahap.
 
-Apakah ini kasus sederhana dari hukum permintaan dan penawaran? Karena faktor seperti perubahan iklim dan keruntuhan koloni, apakah madu yang tersedia untuk dibeli semakin sedikit dari tahun ke tahun, sehingga harga meningkat?
+![diagram sebar 3](../../../../translated_images/id/scatter3.3c160a3d1dcb36b3.webp)
 
-Untuk menemukan korelasi antara beberapa variabel dalam dataset ini, mari kita eksplorasi beberapa grafik garis.
+Apakah perubahan produksi dapat membantu menjelaskan pola harga? Ini adalah pertanyaan untuk diselidiki, bukan kesimpulan. Catatan ini saja tidak dapat memisahkan pengaruh pasokan, permintaan, inflasi, perubahan pelaporan, atau lingkungan. Mulailah dengan membandingkan ringkasan tahunan.
 
-## Grafik Garis
+## Diagram Garis
 
-Pertanyaan: Apakah ada kenaikan harga madu per pon yang jelas dari tahun ke tahun? Anda dapat dengan mudah menemukannya dengan membuat grafik garis tunggal:
-
-```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
-```
-Jawaban: Ya, dengan beberapa pengecualian sekitar tahun 2003:
-
-![line chart 1](../../../../translated_images/id/line1.f36eb465229a3b1f.webp)
-
-✅ Karena Seaborn mengagregasi data di sekitar satu garis, ia menampilkan "pengukuran ganda pada setiap nilai x dengan memplot rata-rata dan interval kepercayaan 95% di sekitar rata-rata". [Sumber](https://seaborn.pydata.org/tutorial/relational.html). Perilaku yang memakan waktu ini dapat dinonaktifkan dengan menambahkan `ci=None`.
-
-Pertanyaan: Nah, pada tahun 2003 apakah kita juga melihat lonjakan pasokan madu? Bagaimana jika Anda melihat total produksi dari tahun ke tahun?
+Pertanyaan: Apakah harga madu per pon jelas meningkat dari tahun ke tahun? Cara termudah untuk mengetahuinya adalah dengan membuat satu diagram garis:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
 
-![line chart 2](../../../../translated_images/id/line2.a5b3493dc01058af.webp)
+Harga rata-rata negara bagian umumnya naik sepanjang periode tersebut, tetapi tidak setiap tahun. Misalnya, harganya naik dari sekitar $1.37/lb pada 2002 menjadi $1.49/lb pada 2003, lalu turun menjadi $1.28/lb pada 2004. Jumlah negara bagian pelapor juga berubah dari 44 menjadi 41 pada 2004.
 
-Jawaban: Tidak juga. Jika Anda melihat total produksi, sebenarnya tampaknya meningkat pada tahun tersebut, meskipun secara umum jumlah madu yang diproduksi menurun selama tahun-tahun ini.
+![diagram garis 1](../../../../translated_images/id/line1.f36eb465229a3b1f.webp)
 
-Pertanyaan: Dalam hal ini, apa yang bisa menyebabkan lonjakan harga madu sekitar tahun 2003?
+✅ Kami mengagregasikan data secara eksplisit sebelum membuat diagram: `mean_price` adalah rata-rata tanpa pembobotan dari harga negara bagian pelapor, bukan harga nasional yang dibobot berdasarkan produksi. `totalprod` dan `numcol` merupakan total dari negara bagian pelapor. `yieldpercol` adalah total produksi dibagi total koloni (hasil yang dibobot berdasarkan koloni). `estimator=None, errorbar=None` mencegah agregasi kedua atau pita kepercayaan bootstrap. Rentang di sekitar rata-rata harga negara bagian tidak menyatakan ketidakpastian tentang total nasional. Lihat [tutorial relasional Seaborn](https://seaborn.pydata.org/tutorial/relational.html).
 
-Untuk menemukan ini, Anda dapat mengeksplorasi facet grid.
+Apakah produksi madu negara bagian pelapor meningkat atau menurun dari 2002 ke 2003? Bandingkan total tahunan:
 
-## Facet Grids
+```python
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
+```
 
-Facet grid mengambil satu aspek dari dataset Anda (dalam kasus kami, Anda dapat memilih 'tahun' untuk menghindari terlalu banyak aspek yang dihasilkan). Seaborn kemudian dapat membuat plot untuk masing-masing aspek tersebut berdasarkan koordinat x dan y yang Anda pilih untuk perbandingan visual yang lebih mudah. Apakah tahun 2003 menonjol dalam jenis perbandingan ini?
+![diagram garis 2](../../../../translated_images/id/line2.a5b3493dc01058af.webp)
 
-Buat facet grid dengan terus menggunakan `relplot` seperti yang direkomendasikan oleh [dokumentasi Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid).
+Produksi meningkat dari 171.265.000 lb pada 2002 menjadi 181.372.000 lb pada 2003, dengan 44 negara bagian pelapor pada kedua tahun tersebut. Produksi dan harga rata-rata negara bagian sama-sama naik selama periode itu; penjelasan sederhana bahwa “produksi yang lebih rendah berarti harga yang lebih tinggi” tidak menggambarkan perbandingan ini.
+
+Perbandingan ini tidak mengidentifikasi penyebab perubahan harga. Selanjutnya, periksa observasi tingkat negara bagian untuk melihat pola yang tersembunyi oleh total tahunan.
+
+## Grid Faset
+
+Sebuah **grid faset** mengulang diagram yang sama dalam panel terpisah untuk kelompok observasi. Di sini, setiap panel menampilkan satu tahun dengan variabel dan skala sumbu yang sama, sehingga perbandingan menjadi lebih mudah. Lima belas panel tahunan sudah cukup banyak: hindari pemisahan berdasarkan negara bagian sekaligus tahun kecuali pembaca masih dapat memahami hasilnya.
+
+Buat grid faset dengan tetap menggunakan `relplot` seperti yang direkomendasikan oleh [dokumentasi Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,56 +134,58 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-Dalam visualisasi ini, Anda dapat membandingkan hasil per koloni dan jumlah koloni dari tahun ke tahun, berdampingan dengan pengaturan wrap pada 3 untuk kolom:
 
-![facet grid](../../../../translated_images/id/facet.6a34851dcd540050.webp)
+Setiap titik adalah observasi negara bagian/tahun. Jangan hubungkan negara bagian yang berbeda dengan garis: tidak ada urutan alami pada sumbu ini. Bandingkan hasil dan jumlah koloni pada setiap tahun, dengan tiga faset per baris:
 
-Untuk dataset ini, tidak ada yang secara khusus menonjol terkait jumlah koloni dan hasilnya, dari tahun ke tahun dan negara bagian ke negara bagian. Apakah ada cara lain untuk menemukan korelasi antara kedua variabel ini?
+![grid faset](../../../../translated_images/id/facet.6a34851dcd540050.webp)
 
-## Grafik Garis Ganda
+Carilah negara bagian dengan jumlah koloni atau hasil yang sangat tinggi, lalu cocokkan titik yang menarik dengan tabel. Panel yang tampak serupa bukan bukti bahwa kondisinya tidak berubah.
 
-Cobalah grafik multiline dengan menumpangkan dua grafik garis di atas satu sama lain, menggunakan 'despine' dari Seaborn untuk menghapus tulang belakang atas dan kanan mereka, dan menggunakan `ax.twinx` [berasal dari Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Twinx memungkinkan grafik berbagi sumbu x dan menampilkan dua sumbu y. Jadi, tampilkan hasil per koloni dan jumlah koloni, ditumpangkan:
+## Diagram Garis dengan Dua Sumbu
+
+Sebuah **diagram garis dua sumbu** menggunakan satu sumbu horizontal, tetapi memberikan skala vertikal tersendiri untuk setiap rangkaian data. Fitur Matplotlib [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) memungkinkan Anda membandingkan jumlah total koloni dengan hasil per koloni, yang memiliki satuan berbeda. Bacalah setiap garis dengan mengacu pada sumbunya sendiri yang berlabel:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
-![superimposed plots](../../../../translated_images/id/dual-line.a4c28ce659603fab.webp)
 
-Meskipun tidak ada yang mencolok di sekitar tahun 2003, ini memungkinkan kita mengakhiri pelajaran ini dengan catatan yang sedikit lebih bahagia: meskipun jumlah koloni secara keseluruhan menurun, jumlah koloni mulai stabil meskipun hasil per koloni menurun.
+![diagram yang ditumpuk](../../../../translated_images/id/dual-line.a4c28ce659603fab.webp)
 
-Semangat, lebah, semangat!
+Kedua sumbu memiliki skala yang dipilih secara terpisah: perpotongan garis tidak berarti nilainya sama atau menunjukkan hubungan sebab-akibat. Cobalah diagram terpisah yang disusun sejajar secara vertikal sebagai alternatif yang lebih jelas. Gambar historis di atas menunjukkan versi terdahulu; contoh yang dapat dijalankan kini menampilkan total eksplisit dari negara bagian pelapor, hasil berbobot, dan faset diagram sebar. Tafsirkan hanya periode 1998–2012 dan periksa `annual['states']` perubahan cakupan.
+
+Ayo, lebah, ayo!!
 
 🐝❤️
+
 ## 🚀 Tantangan
 
-Dalam pelajaran ini, Anda belajar lebih banyak tentang penggunaan scatterplot dan line grid lainnya, termasuk facet grid. Tantang diri Anda untuk membuat facet grid menggunakan dataset yang berbeda, mungkin yang telah Anda gunakan sebelumnya dalam pelajaran ini. Perhatikan berapa lama waktu yang dibutuhkan untuk membuatnya dan bagaimana Anda perlu berhati-hati tentang berapa banyak grid yang perlu Anda gambar menggunakan teknik ini.
+Dalam pelajaran ini, Anda telah mempelajari lebih banyak kegunaan diagram sebar dan grid garis, termasuk grid faset. Tantang diri Anda untuk membuat grid faset menggunakan kumpulan data lain, mungkin yang pernah Anda gunakan sebelum pelajaran ini. Perhatikan berapa lama waktu yang dibutuhkan dan pastikan Anda mempertimbangkan dengan cermat berapa banyak grid yang perlu digambar menggunakan teknik ini.
 
-## [Kuis Pasca-Pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/23)
+## [Kuis setelah kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Grafik garis bisa sederhana atau cukup kompleks. Lakukan sedikit pembacaan di [dokumentasi Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) tentang berbagai cara Anda dapat membangunnya. Cobalah untuk meningkatkan grafik garis yang Anda buat dalam pelajaran ini dengan metode lain yang tercantum dalam dokumen.
+Diagram garis bisa sederhana atau cukup rumit. Bacalah sedikit [dokumentasi Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) tentang berbagai cara untuk membuatnya. Cobalah menyempurnakan diagram garis yang Anda buat dalam pelajaran ini dengan metode lain yang tercantum dalam dokumentasi.
 
 ## Tugas
 
-[Masuk ke sarang lebah](assignment.md)
+[Jelajahi sarang lebah](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemah manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

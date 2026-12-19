@@ -1,32 +1,51 @@
 # 危険な関係のデータ可視化プロジェクト
 
-始めるには、npm と Node.js **20.19+ または 22.12+** をインストールしてください。依存関係 (`npm ci`) をインストールしてから、プロジェクトをローカルで実行します (`npm run serve`)。
+リポジトリ全体のプロファイルでサポートされている Node.js リリースを使用してください。 [INSTALLATION.md](../../../INSTALLATION.md)。このリリースは、このアプリのエンジン要件も満たしています。npm は Node.js に含まれています。以下のコマンドをこの `solution` ディレクトリで実行してください。
 
 ## プロジェクトのセットアップ
-```
+
+```shell
 npm ci
 ```
 
 ### 開発用のコンパイルとホットリロード
-```
+
+```shell
 npm run serve
 ```
 
 ### 本番用のコンパイルと最小化
-```
+
+```shell
 npm run build
 ```
 
 ### ESLint によるコードチェック
-```
+
+```shell
 npm run lint
 ```
 
 ### 設定のカスタマイズ
+
 [Vite の設定リファレンス](https://vite.dev/config/)を参照してください。
 開発サーバーは localhost のみでリッスンします。本番用ファイルは `dist` に書き込まれます。
 Vue の互換ビルドにより、レッスンの `vue-d3-network` コンポーネントが引き続き動作します。
 旧式の Vue CLI 依存関係チェーンを保持する必要はありません。
+
+### グラフを検証
+
+実行 `npm test` すると、ここで両方のデータセットの同一性を確認でき (176文字と15文字（1文字目を含む）) および未知の名前の拒否。スターターの `createLinks()` は引き続き演習として残されています。D3アダプターはノードとリンクを非リアクティブなシミュレーション状態にコピーするため、D3による座標の更新でVueの入力ウォッチャーが繰り返し実行されることはありません。tickコールバックは描画されたグラフを更新し、アンマウント時にはシミュレーションを停止します。
+
+ブラウザーの確認には、承認済みのブラウザーインストール手順で Playwright Chromium を準備してください。指定先として `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` 既存の Chromium 実行ファイルを使えば、ダウンロードする必要はありません。リポジトリのルートから、両方のアプリをソース出力ディレクトリの外にビルドしてから、次を実行します:
+
+```shell
+npm --prefix 3-Data-Visualization/13-meaningful-visualizations/starter run build -- --outDir ../../artifacts/starter-dist
+npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution run build -- --outDir ../../artifacts/solution-dist
+npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution run test:browser
+```
+
+このテストでは、ループバック専用サーバーを起動し、外部へのブラウザーリクエストをブロックして、ノード/リンク、アニメーション、サイズ変更、終了処理を確認し、スクリーンショットを `3-Data-Visualization/artifacts`に保存し、ブラウザーとサーバーを閉じます。ビルド前に両方のアプリディレクトリに依存関係をインストールしてください。Playwright はソリューションのみの開発依存関係です。
 
 ---
 

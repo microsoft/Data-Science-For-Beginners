@@ -1,147 +1,180 @@
-# Data Science sa Tunay na Mundo
+# Agham ng Datos sa Tunay na Mundo
 
 | ![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
-|               Data Science sa Tunay na Mundo - _Sketchnote ni [@nitya](https://twitter.com/nitya)_               |
+|               Agham ng Datos sa Tunay na Mundo - _Sketchnote ni [@nitya](https://twitter.com/nitya)_               |
 
-Malapit na tayo sa dulo ng ating paglalakbay sa pag-aaral!
+Malapit na tayo sa dulo ng paglalakbay na ito sa pagkatuto!
 
-Nagsimula tayo sa mga depinisyon ng data science at etika, sinuri ang iba't ibang tools at teknik para sa pagsusuri at pagpapakita ng datos, nirepaso ang lifecycle ng data science, at tinalakay ang pag-scale at pag-automate ng mga workflow gamit ang cloud computing services. Kaya marahil iniisip mo: _"Paano ko nga ba maiaangkop ang lahat ng ito sa mga tunay na sitwasyon?"_
+Nagsimula tayo sa mga depinisyon ng agham ng datos at etika, sinuri ang iba't ibang tool at teknik para sa pagsusuri at visualization ng datos, nirepaso ang lifecycle ng agham ng datos, at tiningnan kung paano palakihin at i-automate ang mga workflow nito gamit ang mga serbisyo sa cloud computing. Kaya malamang na itinatanong mo: _"Paano ko nga ba maiuugnay ang lahat ng natutuhan ko sa mga konteksto sa tunay na mundo?"_
 
-Sa araling ito, tatalakayin natin ang mga aplikasyon ng data science sa iba't ibang industriya at susuriin ang mga partikular na halimbawa sa pananaliksik, digital humanities, at sustainability. Titingnan din natin ang mga oportunidad para sa mga proyekto ng mag-aaral at magtatapos sa mga kapaki-pakinabang na resources upang ipagpatuloy ang iyong pag-aaral!
+Sa araling ito, susuriin natin ang mga aplikasyon ng agham ng datos sa tunay na mundo sa iba't ibang industriya at titingnan nang mas malalim ang mga partikular na halimbawa sa pananaliksik, digital humanities, at pagpapanatili. Titingnan natin ang mga oportunidad para sa mga proyekto ng mag-aaral at magtatapos sa mga kapaki-pakinabang na sanggunian para maipagpatuloy mo ang paglalakbay mo sa pagkatuto!
 
-## Pre-Lecture Quiz
+## Pagsusulit Bago ang Aralin
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/38)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ds/quiz/38)
 
-## Data Science + Industriya
+## Agham ng Datos + Industriya
 
-Dahil sa democratization ng AI, mas madali na ngayon para sa mga developer na magdisenyo at mag-integrate ng mga AI-driven na desisyon at data-driven na insights sa mga karanasan ng user at workflow ng development. Narito ang ilang halimbawa kung paano "inaangkop" ang data science sa mga tunay na aplikasyon sa industriya:
+Dahil sa demokratisasyon ng AI, mas madali na ngayon para sa mga developer na magdisenyo at magsama ng pagdedesisyong pinapatakbo ng AI at mga insight na batay sa datos sa mga karanasan ng user at workflow sa development. Narito ang ilang halimbawa kung paano “inilalapat” ang agham ng datos sa mga aplikasyon sa tunay na mundo sa iba't ibang industriya:
 
- * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) - gumamit ng data science upang iugnay ang mga search term sa mga trend ng trangkaso. Bagama't may mga kakulangan ang pamamaraan, nagbigay ito ng kamalayan sa mga posibilidad (at hamon) ng mga prediksyon sa kalusugan gamit ang datos.
+ * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) gumamit ng agham ng datos upang iugnay ang mga termino sa paghahanap sa mga trend ng trangkaso. May mga pagkukulang ang paraang ito, ngunit nagpaigting ito ng kamalayan sa mga posibilidad (at hamon) ng mga prediksiyon sa pangangalagang pangkalusugan na batay sa datos.
 
- * [UPS Routing Predictions](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - nagpapaliwanag kung paano ginagamit ng UPS ang data science at machine learning upang hulaan ang pinakamainam na ruta para sa paghahatid, isinasaalang-alang ang kondisyon ng panahon, trapiko, at mga deadline ng paghahatid.
+ * [Mga Prediksiyon sa Ruta ng UPS](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - ipinapaliwanag kung paano ginagamit ng UPS ang agham ng datos at machine learning upang hulaan ang pinakamainam na ruta ng paghahatid, nang isinasaalang-alang ang lagay ng panahon, mga pattern ng trapiko, mga deadline ng paghahatid, at iba pa.
 
- * [NYC Taxicab Route Visualization](http://chriswhong.github.io/nyctaxi/) - ang datos na nakalap gamit ang [Freedom Of Information Laws](https://chriswhong.com/open-data/foil_nyc_taxi/) ay tumulong sa pag-visualize ng isang araw sa buhay ng mga taxi sa NYC, na nagpapakita kung paano sila nagna-navigate sa abalang lungsod, ang kanilang kita, at ang tagal ng mga biyahe sa loob ng 24 na oras.
+ * [Visualization ng mga Ruta ng Taksi sa NYC](http://chriswhong.github.io/nyctaxi/) - nakatulong ang datos na nakalap gamit ang [Mga Batas sa Kalayaan sa Impormasyon](https://chriswhong.com/open-data/foil_nyc_taxi/) sa pag-visualize ng isang araw sa buhay ng mga taksi sa NYC, kaya nauunawaan natin kung paano sila naglalakbay sa mataong lungsod, magkano ang kinikita nila, at gaano katagal ang mga biyahe sa bawat 24 na oras.
 
- * [Uber Data Science Workbench](https://eng.uber.com/dsw/) - gumagamit ng datos (tulad ng pickup at dropoff locations, tagal ng biyahe, at mga paboritong ruta) mula sa milyun-milyong biyahe araw-araw upang makabuo ng tool sa data analytics para sa pagpepresyo, kaligtasan, pagtuklas ng pandaraya, at mga desisyon sa nabigasyon.
+ * [Data Science Workbench ng Uber](https://eng.uber.com/dsw/) - gumagamit ng datos (tungkol sa mga lokasyon ng pagsakay at pagbaba, tagal ng biyahe, mga gustong ruta, atbp.) na nakalap mula sa milyun-milyong biyahe sa Uber *araw-araw* upang bumuo ng tool sa analytics ng datos na makatutulong sa mga pagpapasya tungkol sa pagpepresyo, kaligtasan, pagtukoy ng pandaraya, at nabigasyon.
 
- * [Sports Analytics](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - nakatuon sa _predictive analytics_ (pagsusuri ng koponan at manlalaro - tulad ng [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - at pamamahala ng tagahanga) at _data visualization_ (mga dashboard ng koponan at tagahanga, mga laro, atbp.) na may mga aplikasyon tulad ng talent scouting, pagsusugal sa sports, at pamamahala ng imbentaryo/venue.
+ * [Analytics sa Palakasan](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - nakatuon sa _predictive analytics_ (na pagsusuri sa mga koponan at manlalaro - isipin ang [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - at pamamahala sa mga tagahanga) at _visualization ng datos_ (mga dashboard para sa koponan at mga tagahanga, mga laro, atbp.) na may mga aplikasyon tulad ng paghahanap ng talento, pustahan sa palakasan, at pamamahala ng imbentaryo/at lugar ng palakasan.
 
- * [Data Science sa Banking](https://data-flair.training/blogs/data-science-in-banking/) - binibigyang-diin ang halaga ng data science sa industriya ng pananalapi na may mga aplikasyon mula sa risk modeling at pagtuklas ng pandaraya, hanggang sa customer segmentation, real-time prediction, at recommender systems. Ang predictive analytics ay mahalaga rin sa mga sukatan tulad ng [credit scores](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
+ * [Agham ng Datos sa Pagbabangko](https://data-flair.training/blogs/data-science-in-banking/) - itinatampok ang halaga ng agham ng datos sa industriya ng pananalapi, na may mga aplikasyon mula sa pagmomodelo ng panganib at pagtukoy ng pandaraya hanggang sa pagse-segment ng customer, real-time na prediksiyon, at mga sistema ng rekomendasyon. Pinapatakbo rin ng predictive analytics ang mahahalagang hakbang tulad ng [mga credit score](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
 
- * [Data Science sa Healthcare](https://data-flair.training/blogs/data-science-in-healthcare/) - binibigyang-diin ang mga aplikasyon tulad ng medical imaging (hal., MRI, X-Ray, CT-Scan), genomics (DNA sequencing), pagbuo ng gamot (pagtatasa ng panganib, prediksyon ng tagumpay), predictive analytics (pangangalaga sa pasyente at logistics ng suplay), pagsubaybay at pag-iwas sa sakit, atbp.
+ * [Agham ng Datos sa Pangangalagang Pangkalusugan](https://data-flair.training/blogs/data-science-in-healthcare/) - itinatampok ang mga aplikasyon tulad ng medical imaging (hal., MRI, X-Ray, CT-Scan), genomics (pagkakasunod-sunod ng DNA), pagbuo ng gamot (pagtataya ng panganib, prediksiyon ng tagumpay), predictive analytics (pangangalaga sa pasyente at logistics ng suplay), pagsubaybay at pag-iwas sa sakit, atbp.
 
-![Mga Aplikasyon ng Data Science sa Tunay na Mundo](../../../../translated_images/tl/data-science-applications.4e5019cd8790ebac.webp) Kredito ng Imahe: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
+![Mga Aplikasyon ng Agham ng Datos sa Tunay na Mundo](../../../../translated_images/tl/data-science-applications.4e5019cd8790ebac.webp) Kredito sa larawan: [Data Flair: 6 na Kamangha-manghang Aplikasyon ng Agham ng Datos ](https://data-flair.training/blogs/data-science-applications/)
 
-Ipinapakita ng larawan ang iba pang mga domain at halimbawa ng paggamit ng mga teknik sa data science. Gusto mo bang tuklasin ang iba pang aplikasyon? Tingnan ang seksyong [Review & Self Study](../../../../6-Data-Science-In-Wild/20-Real-World-Examples) sa ibaba.
+Ipinapakita sa larawan ang iba pang larangan at halimbawa ng paggamit ng mga teknik ng agham ng datos. Gusto mo bang tuklasin ang iba pang aplikasyon? Tingnan ang seksyong [Pagbabalik-aral at Sariling Pag-aaral](?id=review-amp-self-study) sa ibaba.
 
-## Data Science + Pananaliksik
+## Agham ng Datos + Pananaliksik
 
 | ![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Data Science at Pananaliksik - _Sketchnote ni [@nitya](https://twitter.com/nitya)_              |
+|              Agham ng Datos at Pananaliksik - _Sketchnote ni [@nitya](https://twitter.com/nitya)_              |
 
-Bagama't ang mga aplikasyon sa tunay na mundo ay madalas na nakatuon sa mga kaso ng paggamit sa industriya, ang mga aplikasyon at proyekto sa _pananaliksik_ ay maaaring maging kapaki-pakinabang mula sa dalawang perspektibo:
+Bagama't madalas nakatuon ang mga aplikasyon sa tunay na mundo sa malawakang paggamit sa industriya, _mga aplikasyon sa pananaliksik_ at proyekto ay maaaring maging kapaki-pakinabang sa dalawang pananaw:
 
-* _mga oportunidad sa inobasyon_ - tuklasin ang mabilisang prototyping ng mga advanced na konsepto at pagsubok ng mga karanasan ng user para sa mga susunod na henerasyon ng aplikasyon.
-* _mga hamon sa deployment_ - suriin ang mga potensyal na pinsala o hindi inaasahang epekto ng mga teknolohiya ng data science sa mga tunay na konteksto.
+* _mga oportunidad para sa inobasyon_ - tuklasin ang mabilis na pagbuo ng prototype ng mga makabagong konsepto at pagsubok sa mga karanasan ng user para sa mga aplikasyon sa susunod na henerasyon.
+* _mga hamon sa deployment_ - siyasatin ang mga posibleng pinsala o di-inaasahang bunga ng mga teknolohiya ng agham ng datos sa mga konteksto sa tunay na mundo.
 
-Para sa mga mag-aaral, ang mga proyektong pananaliksik na ito ay maaaring magbigay ng parehong oportunidad sa pag-aaral at pakikipagtulungan na maaaring magpabuti sa iyong pag-unawa sa paksa, at palawakin ang iyong kamalayan at pakikilahok sa mga kaugnay na tao o koponan na nagtatrabaho sa mga interesadong larangan. Ano ang hitsura ng mga proyektong pananaliksik at paano ito nakakaapekto?
+Para sa mga mag-aaral, maaaring magbigay ang mga proyektong ito sa pananaliksik ng mga oportunidad para sa pagkatuto at pakikipagtulungan na magpapahusay sa pag-unawa mo sa paksa, at magpapalawak sa iyong kamalayan at pakikilahok sa mga taong o pangkat na may kaugnayan sa mga larangang kinaiinteresan mo. Ano nga ba ang hitsura ng mga proyekto sa pananaliksik, at paano sila makapagbibigay ng epekto?
 
-Tingnan natin ang isang halimbawa - ang [MIT Gender Shades Study](http://gendershades.org/overview.html) mula kay Joy Buolamwini (MIT Media Labs) na may [signature research paper](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) na isinulat kasama si Timnit Gebru (noon ay nasa Microsoft Research) na nakatuon sa:
+Tingnan natin ang isang halimbawa - ang [Pag-aaral ng MIT na Gender Shades](http://gendershades.org/overview.html) ni Joy Buolamwini (MIT Media Labs) na may [pangunahing papel sa pananaliksik](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) na kapwa isinulat kasama si Timnit Gebru (na noon ay nasa Microsoft Research) na nakatuon sa 
 
- * **Ano:** Ang layunin ng proyekto ay _suriin ang bias sa mga automated facial analysis algorithms at datasets_ batay sa kasarian at kulay ng balat.
- * **Bakit:** Ang facial analysis ay ginagamit sa mga lugar tulad ng pagpapatupad ng batas, seguridad sa paliparan, mga sistema ng pagkuha ng trabaho, at iba pa - mga konteksto kung saan ang maling klasipikasyon (hal., dahil sa bias) ay maaaring magdulot ng potensyal na pinsalang pang-ekonomiya at panlipunan sa mga apektadong indibidwal o grupo. Ang pag-unawa (at pag-aalis o pagpapagaan) ng bias ay mahalaga para sa patas na paggamit.
- * **Paano:** Napansin ng mga mananaliksik na ang mga umiiral na benchmark ay pangunahing gumagamit ng mga subject na may mas maputing balat, kaya lumikha sila ng bagong dataset (1000+ na larawan) na _mas balanse_ ayon sa kasarian at kulay ng balat. Ang dataset ay ginamit upang suriin ang katumpakan ng tatlong produkto ng gender classification (mula sa Microsoft, IBM, at Face++).
+ * **Ano:** Layunin ng proyektong pananaliksik na _suriin ang pagkiling sa mga algorithm at dataset ng awtomatikong pagsusuri ng mukha_ batay sa kasarian at uri ng balat. 
+ * **Bakit:** Ginagamit ang pagsusuri ng mukha sa mga larangan tulad ng pagpapatupad ng batas, seguridad sa paliparan, mga sistema sa pagkuha ng empleyado, at iba pa - mga kontekstong maaaring magdulot ng mga pinsalang pang-ekonomiya at panlipunan sa mga indibidwal o grupong apektado ang mga maling klasipikasyon (hal., dahil sa pagkiling) ay maaaring magdulot nito. Mahalagang maunawaan (at alisin o bawasan) ang mga pagkiling upang matiyak ang pagiging patas sa paggamit.
+ * **Paano:** Napansin ng mga mananaliksik na pangunahing mga taong maputi ang balat ang ginamit sa mga umiiral na benchmark, kaya bumuo sila ng bagong dataset na may (mahigit 1000 larawan) na _mas balansyado_ ayon sa kasarian at uri ng balat. Ginamit ang dataset upang suriin ang katumpakan ng tatlong produkto sa klasipikasyon ng kasarian (mula sa Microsoft, IBM at Face++). 
 
-Ipinakita ng mga resulta na bagama't maganda ang pangkalahatang katumpakan ng klasipikasyon, may kapansin-pansing pagkakaiba sa error rates sa pagitan ng iba't ibang subgroup - kung saan mas mataas ang **misgendering** para sa mga babae o taong may mas maitim na balat, na nagpapahiwatig ng bias.
+Ipinakita ng mga resulta na bagama't maganda ang pangkalahatang katumpakan ng klasipikasyon, may kapansin-pansing pagkakaiba sa mga rate ng error sa iba't ibang subgroup - mas madalas ang **maling pagtukoy sa kasarian** sa mga babae o taong mas maitim ang balat, na nagpapahiwatig ng pagkiling.
 
-**Pangunahing Resulta:** Nagbigay ng kamalayan na ang data science ay nangangailangan ng mas _representative datasets_ (balanseng subgroup) at mas _inclusive teams_ (iba't ibang pinagmulan) upang maagang matukoy at maalis o mabawasan ang mga bias sa mga solusyon sa AI. Ang mga pagsisikap sa pananaliksik tulad nito ay mahalaga rin sa maraming organisasyon sa pagtukoy ng mga prinsipyo at kasanayan para sa _responsible AI_ upang mapabuti ang patas na paggamit sa kanilang mga produkto at proseso ng AI.
+**Mahahalagang Kinalabasan:** Nagpaigting ng kamalayan na kailangan ng agham ng datos ang mas _representatibong mga dataset_ (balansyadong mga subgroup) at mas _inklusibong mga pangkat_ (na may magkakaibang pinagmulan) upang mas maagang matukoy at maalis o mabawasan ang mga pagkiling na ito sa mga solusyon ng AI. Mahalaga rin ang mga pagsisikap sa pananaliksik na tulad nito sa pagtukoy ng maraming organisasyon ng mga prinsipyo at gawi para sa _responsableng AI_ upang mapahusay ang pagiging patas sa mga produkto at proseso nila ng AI.
 
-**Gusto mo bang matuto tungkol sa mga kaugnay na pagsisikap sa pananaliksik sa Microsoft?**
 
-* Tingnan ang [Microsoft Research Projects](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) sa Artificial Intelligence.
+**Gusto mo bang matuto tungkol sa mga kaugnay na pagsisikap sa pananaliksik sa Microsoft?** 
+
+* Tingnan ang [Mga Proyekto sa Pananaliksik ng Microsoft](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) tungkol sa Artificial Intelligence.
 * Tuklasin ang mga proyekto ng mag-aaral mula sa [Microsoft Research Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
-* Tingnan ang [Fairlearn](https://fairlearn.org/) na proyekto at ang mga inisyatibo sa [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6).
+* Tingnan ang proyektong [Fairlearn](https://fairlearn.org/) at ang mga inisyatiba para sa [Responsableng AI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) .
 
-## Data Science + Humanities
+
+
+## Agham ng Datos + Humanidades
 
 | ![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Data Science at Digital Humanities - _Sketchnote ni [@nitya](https://twitter.com/nitya)_              |
+|              Agham ng Datos at Digital Humanities - _Sketchnote ni [@nitya](https://twitter.com/nitya)_              |
 
-Ang Digital Humanities [ay naipaliwanag](https://digitalhumanities.stanford.edu/about-dh-stanford) bilang "isang koleksyon ng mga praktika at pamamaraan na pinagsasama ang computational methods sa humanistic inquiry". Ang mga proyekto ng [Stanford](https://digitalhumanities.stanford.edu/projects) tulad ng _"rebooting history"_ at _"poetic thinking"_ ay nagpapakita ng koneksyon sa pagitan ng [Digital Humanities at Data Science](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) - na binibigyang-diin ang mga teknik tulad ng network analysis, information visualization, spatial at text analysis na makakatulong sa atin na muling suriin ang mga historical at literary dataset upang makakuha ng bagong pananaw.
+
+Digital Humanities [ay binigyang-kahulugan](https://digitalhumanities.stanford.edu/about-dh-stanford) bilang “koleksiyon ng mga gawi at pamamaraang pinagsasama ang mga computational na metodo at makataong pagsisiyasat.” [Ang mga proyekto sa Stanford](https://digitalhumanities.stanford.edu/projects) tulad ng _"muling pagbuhay sa kasaysayan"_ at _"makatang pag-iisip"_ ay nagpapakita ng ugnayan ng [Digital Humanities at Agham ng Datos](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) - na nagbibigay-diin sa mga teknik tulad ng pagsusuri ng network, visualization ng impormasyon, at pagsusuri ng espasyo at teksto na makatutulong sa muling pagsusuri ng mga makasaysayan at pampanitikang dataset upang makakuha ng mga bagong insight at pananaw.
 
 *Gusto mo bang tuklasin at palawakin ang isang proyekto sa larangang ito?*
 
-Tingnan ang ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - isang mahusay na halimbawa mula kay [Jen Looper](https://twitter.com/jenlooper) na nagtatanong kung paano natin magagamit ang data science upang muling suriin ang pamilyar na tula at muling suriin ang kahulugan nito at ang kontribusyon ng may-akda sa mga bagong konteksto. Halimbawa, _maaari ba nating mahulaan ang panahon kung kailan isinulat ang isang tula sa pamamagitan ng pagsusuri sa tono o damdamin nito_ - at ano ang sinasabi nito tungkol sa estado ng pag-iisip ng may-akda sa panahong iyon?
+Tingnan ang [“Emily Dickinson at ang Sukat ng Damdamin”](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), isang makasaysayang pagsusuri ni [Jen Looper](https://twitter.com/jenlooper). Ipinapakita nito kung paano makatutulong ang pagsusuri ng teksto sa pagtatanong ng mga bagong bagay tungkol sa pamilyar na tula, gaya ng kung nag-iiba ang mga marka ng sentiment sa mga tulang iniuugnay sa iba't ibang panahon. Inilalarawan ng marka ng sentiment ang interpretasyon ng isang modelo sa teksto: hindi nito itinatatag ang kalagayang pangkaisipan ng may-akda, ni ipinakikitang nagdulot ng pagbabago sa tono ang isang panahon.
 
-Upang sagutin ang tanong na iyon, sundin natin ang mga hakbang ng lifecycle ng data science:
- * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - upang mangolekta ng kaugnay na dataset para sa pagsusuri. Kasama sa mga opsyon ang paggamit ng API (hal., [Poetry DB API](https://poetrydb.org/index.html)) o pag-scrape ng mga web page (hal., [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) gamit ang mga tool tulad ng [Scrapy](https://scrapy.org/).
- * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - nagpapaliwanag kung paano maaaring i-format, linisin, at gawing simple ang teksto gamit ang mga pangunahing tool tulad ng Visual Studio Code at Microsoft Excel.
- * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - nagpapaliwanag kung paano natin maaaring i-import ang dataset sa "Notebooks" para sa pagsusuri gamit ang mga Python package (tulad ng pandas, numpy, at matplotlib) upang ayusin at i-visualize ang datos.
- * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - nagpapaliwanag kung paano natin maaaring isama ang mga cloud service tulad ng Text Analytics, gamit ang mga low-code tool tulad ng [Power Automate](https://flow.microsoft.com/en-us/) para sa automated na pagproseso ng datos.
+Gamitin ang walkthrough upang talakayin ang mga yugtong ito ng lifecycle, sa halip na ituring na kasalukuyang mga tagubilin sa deployment ang mas lumang setup ng serbisyo nito:
 
-Gamit ang workflow na ito, maaari nating suriin ang epekto ng panahon sa damdamin ng mga tula, at matulungan tayong bumuo ng sarili nating pananaw tungkol sa may-akda. Subukan mo ito - pagkatapos ay palawakin ang notebook upang magtanong ng iba pang mga tanong o i-visualize ang datos sa mga bagong paraan!
+ * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - upang mangalap ng kaugnay na dataset para sa pagsusuri. Kabilang sa mga opsyon ang paggamit ng API ( hal., [Poetry DB API](https://poetrydb.org/index.html)) o pag-scrape ng mga web page  (hal., [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) gamit ang mga tool tulad ng [Scrapy](https://scrapy.org/).
+ * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - ipinapaliwanag kung paano i-format, linisin, at pasimplehin ang teksto gamit ang mga batayang tool tulad ng Visual Studio Code at Microsoft Excel.
+ * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - ipinapaliwanag kung paano natin maiaangkat ngayon ang dataset sa “Notebooks” para suriin gamit ang mga Python package (tulad ng pandas, numpy at matplotlib) upang isaayos at i-visualize ang datos.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - inilalarawan ang isang makasaysayang integrasyon ng Text Analytics. Ihambing ang mga output nito sa pagbasa ng mga tao sa mga tula, at isaalang-alang kung paano nakaaapekto sa interpretasyon ang matalinghagang pananalita, kontekstong pangkasaysayan, at pagkiling sa pagpili.
 
-> Maaari mong gamitin ang ilan sa mga tool sa [Digital Humanities toolkit](https://github.com/Digital-Humanities-Toolkit) upang ituloy ang mga ganitong uri ng pagsusuri.
+Ang pagsusuri ng sentiment at opinion mining ng Azure Language ay [nakaiskedyul na ihinto sa Marso 31, 2029](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). Itinuturo ng gabay sa serbisyo ang mga bagong proyekto sa Microsoft Foundry. Para sa opsyonal na panimula sa hiwalay na paksang iyon, tingnan ang [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners); patuloy na ginagamit ng mga aralin sa cloud sa kursong ito ang klasikong Azure Machine Learning.
 
-## Data Science + Sustainability
+Gamitin ang mga lokal na teknik sa pagsusuri at visualization mula sa mga naunang aralin upang ihambing ang mga pattern sa teksto, idokumento ang kawalang-katiyakan, at magmungkahi ng isa pang tanong. Hindi kailangan ang deployment sa cloud para sa talakayang ito.
+
+> Maaari mong gamitin ang ilan sa mga tool sa [toolkit ng Digital Humanities](https://github.com/Digital-Humanities-Toolkit) upang saliksikin ang mga paksang ito
+
+
+## Agham ng Datos + Pagpapanatili
+
+Para sa gawaing ito, gamitin ang mga aralin tungkol sa lifecycle at visualization upang suriin
+ang isang pampublikong geospatial na halimbawa. Itatala mo ang isang limitadong query, bibigyang-kahulugan ang isang
+visualization at ipaliliwanag ang mga limitasyon nito. Sapat na ang browser; nag-aalok din ang takdang-aralin ng offline na pagsusuri kung hindi magamit ang pampublikong serbisyo.
+May opsyon din ang takdang-aralin para sa offline na pagsusuri kung hindi magamit ang pampublikong serbisyo.
 
 | ![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Data Science at Sustainability - _Sketchnote ni [@nitya](https://twitter.com/nitya)_              |
+|              Agham ng Datos at Pagpapanatili - _Sketchnote ni [@nitya](https://twitter.com/nitya)_              |
 
-Ang [2030 Agenda For Sustainable Development](https://sdgs.un.org/2030agenda) - na inaprubahan ng lahat ng miyembro ng United Nations noong 2015 - ay nagtatakda ng 17 layunin kabilang ang mga nakatuon sa **Pagprotekta sa Planeta** mula sa pagkasira at epekto ng pagbabago ng klima. Ang inisyatibong [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) ay sumusuporta sa mga layuning ito sa pamamagitan ng paggalugad kung paano makakatulong ang mga teknolohikal na solusyon sa pagbuo ng mas napapanatiling kinabukasan na may [pokus sa 4 na layunin](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - pagiging carbon negative, water positive, zero waste, at bio-diverse pagsapit ng 2030.
+Ang [2030 Agenda para sa Napapanatiling Pag-unlad](https://sdgs.un.org/2030agenda) - na pinagtibay ng lahat ng miyembro ng United Nations noong 2015 - ay nagtatakda ng 17 layunin, kabilang ang mga nakatuon sa **Pagprotekta sa Planeta** laban sa pagkasira at mga epekto ng pagbabago ng klima. Sinusuportahan ng inisyatiba ng [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) ang mga layuning ito sa pamamagitan ng pagtuklas kung paano makatutulong ang mga teknolohikal na solusyon sa pagbuo ng mas napapanatiling kinabukasan, na may [pokus sa 4 na layunin](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - maging carbon negative, water positive, walang basura, at mayaman sa biodiversity pagsapit ng 2030.
 
-Ang pagtugon sa mga hamong ito sa isang scalable at napapanahong paraan ay nangangailangan ng cloud-scale na pag-iisip - at malakihang datos. Ang inisyatibong [Planetary Computer](https://planetarycomputer.microsoft.com/) ay nagbibigay ng 4 na bahagi upang matulungan ang mga data scientist at developer sa pagsisikap na ito:
+Nangangailangan ng maingat na pagpapasya tungkol sa saklaw at ebidensiya ang pagtugon sa mga hamong ito.
+Magsimula sa pampublikong [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+at [Explorer](https://planetarycomputer.microsoft.com/explore), hindi sa bayad na compute
+environment. Hinahayaan ka ng [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+na maghanap sa metadata ayon sa lokasyon at petsa. Ang STAC ay nangangahulugang SpatioTemporal Asset
+Catalog: isang pamantayang paraan ng paglalarawan kung saan at kailan umiiral ang mga geospatial na obserbasyon.
 
- * [Data Catalog](https://planetarycomputer.microsoft.com/catalog) - na may petabytes ng Earth Systems data (libre at naka-host sa Azure).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - upang matulungan ang mga user na maghanap ng kaugnay na datos sa espasyo at panahon.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - isang managed environment para sa mga siyentipiko upang iproseso ang malalaking geospatial dataset.
- * [Applications](https://planetarycomputer.microsoft.com/applications) - nagpapakita ng mga kaso ng paggamit at mga tool para sa mga pananaw sa sustainability.
-**Ang Planetary Computer Project ay kasalukuyang nasa preview (mula Setyembre 2021)** - narito kung paano ka makakapagsimula sa pag-aambag sa mga solusyon para sa sustainability gamit ang data science.
+Para sa isang limitadong halimbawa, siyasatin ang
+[Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+pumili ng maliit na lugar sa palibot ng Seattle at saklaw ng petsa sa Hulyo 2023, at i-render ang isang
+eksena. Itala ang collection/item ID, lugar, mga petsa, banda, at mga piniling setting sa pag-render.
+Maaaring makaapekto ang cloud cover, resolusyon ng sensor, panahon, at piniling color scale sa
+maihihinuha mo. Hindi sapat ang isang larawan upang patunayan ang trend ng klima.
 
-* [Humiling ng access](https://planetarycomputer.microsoft.com/account/request) upang simulan ang pag-explore at makipag-ugnayan sa mga kapwa mananaliksik.
-* [Mag-explore ng dokumentasyon](https://planetarycomputer.microsoft.com/docs/overview/about) upang maunawaan ang mga suportadong dataset at API.
-* Mag-explore ng mga aplikasyon tulad ng [Ecosystem Monitoring](https://analytics-lab.org/ecosystemmonitoring/) para sa inspirasyon sa mga ideya ng aplikasyon.
+Kasama sa [takdang-aralin](assignment.md) ang pampublikong metadata query para sa iisang item at isang
+lokal na alternatibong ilustrasyon. Hindi kailangan ang Azure subscription o Hub
+account para sa alinman sa mga ito. Basahin ang lisensya at pagkilala sa provider ng bawat collection bago kumopya ng
+mga asset; hindi nangangahulugang pare-pareho ang mga tuntunin sa muling paggamit ng lahat ng dataset dahil lang pampubliko ang mga ito.
+Maaari pa ring gumastos ang malalaking raster download, pagproseso, at egress.
 
-Pag-isipan kung paano mo magagamit ang data visualization upang ipakita o palakasin ang mga mahahalagang insight sa mga larangan tulad ng pagbabago ng klima at deforestation. O pag-isipan kung paano magagamit ang mga insight upang lumikha ng mga bagong karanasan para sa mga gumagamit na magpapasigla sa pagbabago ng ugali para sa mas sustainable na pamumuhay.
+Noong Disyembre 11, 2026, ibinalik ng pampublikong catalog API ang metadata ng limitadong halimbawa, at
+nakuha at biswal na sinuri ang PNG nito. `rendered_preview` Ikinukumpirma nito ang ruta ng preview para sa iisang eksena sa pampublikong API
+ngunit hindi ang bawat collection o/ang interactive na Explorer UI. Ibinabalik ng mga pahina ng Catalog
+Explorer ang shell ng JavaScript/application; hindi sapat iyon para
+mapatunayang gumagana ang interaksiyon sa browser. Nagretiro ang **hindi** ng
+[Planetary Computer Hub noong Hunyo 6, 2024](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+; ibinubukod sa abiso ng pagreretiro ang naka-host na serbisyong compute mula sa pampublikong
+datos at mga API. Hindi kailangan ang makasaysayang mga tagubilin ng Hub para sa araling ito.
+  
+Pag-isipan kung paano mo magagamit ang pagbiswalisa ng datos upang ilantad o higit pang bigyang-diin ang mahahalagang kaalaman tungkol sa mga larangan gaya ng pagbabago ng klima at pagkakalbo ng kagubatan. O pag-isipan kung paano magagamit ang mga kaalamang ito upang lumikha ng mga bagong karanasan para sa mga user na maghihikayat ng mga pagbabago sa pag-uugali tungo sa mas napapanatiling pamumuhay. 
 
-## Data Science + Mga Mag-aaral
+## Agham ng Datos + mga Mag-aaral
 
-Napag-usapan na natin ang mga aplikasyon sa totoong mundo sa industriya at pananaliksik, at na-explore ang mga halimbawa ng aplikasyon ng data science sa digital humanities at sustainability. Kaya paano mo maitatayo ang iyong mga kasanayan at maibabahagi ang iyong kaalaman bilang mga baguhan sa data science?
+Napag-usapan na natin ang mga aplikasyon sa totoong mundo sa industriya at pananaliksik, at sinuri ang mga halimbawa ng aplikasyon ng agham ng datos sa digital humanities at pagpapanatili ng kapaligiran. Kaya paano mo mapapaunlad ang iyong mga kasanayan at maibabahagi ang iyong kaalaman bilang baguhan sa agham ng datos?
 
-Narito ang ilang mga halimbawa ng mga proyekto ng data science para sa mga mag-aaral upang magbigay inspirasyon sa iyo.
+Narito ang ilang halimbawa ng mga proyekto ng mga mag-aaral sa agham ng datos na maaaring magbigay sa iyo ng inspirasyon.
 
-* [MSR Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) na may mga proyekto sa GitHub [projects](https://github.com/msr-ds3) na nag-eexplore ng mga paksa tulad ng:
-    - [Racial Bias in Police Use of Force](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
-    - [Reliability of NYC Subway System](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
-* [Digitizing Material Culture: Exploring socio-economic distributions in Sirkap](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc) - mula kay [Ornella Altunyan](https://twitter.com/ornelladotcom) at ang kanyang team sa Claremont, gamit ang [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
+ * [MSR Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) kasama ang GitHub [mga proyekto](https://github.com/msr-ds3) na nagsisiyasat sa mga paksang gaya ng:
+    - [Pagkiling ng Lahi sa Paggamit ng Puwersa ng Pulisya](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
+    - [Pagiging Maaasahan ng Sistema ng Subway ng NYC](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
+ * [Pagdidigitalisa ng Kulturang Materyal: Pagsisiyasat sa mga Distribusyong Sosyo-ekonomiko sa Sirkap](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc)- mula kina [Ornella Altunyan](https://twitter.com/ornelladotcom) at ng pangkat sa Claremont, gamit ang [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
 
 ## 🚀 Hamon
 
-Maghanap ng mga artikulo na nagrerekomenda ng mga proyekto sa data science na angkop para sa mga baguhan - tulad ng [mga 50 paksa](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) o [mga 21 ideya ng proyekto](https://www.intellspot.com/data-science-project-ideas) o [mga 16 na proyekto na may source code](https://data-flair.training/blogs/data-science-project-ideas/) na maaari mong pag-aralan at i-remix. At huwag kalimutang mag-blog tungkol sa iyong mga learning journey at ibahagi ang iyong mga insight sa aming lahat.
+Maghanap ng mga artikulong nagrerekomenda ng mga proyektong pang-agham ng datos na angkop para sa mga baguhan—gaya ng [50 paksang ito](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) o [21 ideya ng proyektong ito](https://www.intellspot.com/data-science-project-ideas) o [16 proyektong ito na may source code](https://data-flair.training/blogs/data-science-project-ideas/) na maaari mong suriin at baguhin ayon sa sarili mong ideya. At huwag kalimutang magsulat sa blog tungkol sa iyong mga karanasan sa pagkatuto at ibahagi sa aming lahat ang mga natutuhan mo.
 
-## Post-Lecture Quiz
+## Pagsusulit Pagkatapos ng Lektyur
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/39)
+## [Pagsusulit pagkatapos ng lektyur](https://ff-quizzes.netlify.app/en/ds/quiz/39)
 
-## Review & Self Study
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Gusto mo bang mag-explore ng mas maraming use cases? Narito ang ilang mga kaugnay na artikulo:
-* [17 Data Science Applications and Examples](https://builtin.com/data-science/data-science-applications-examples) - Hulyo 2021
-* [11 Breathtaking Data Science Applications in Real World](https://myblindbird.com/data-science-applications-real-world/) - Mayo 2021
-* [Data Science In The Real World](https://towardsdatascience.com/data-science-in-the-real-world/home) - Koleksyon ng Artikulo
-* [12 Real-World Data Science Applications with Examples](https://www.scaler.com/blog/data-science-applications/) - Mayo 2024
-* Data Science Sa: [Edukasyon](https://data-flair.training/blogs/data-science-in-education/), [Agrikultura](https://data-flair.training/blogs/data-science-in-agriculture/), [Pananalapi](https://data-flair.training/blogs/data-science-in-finance/), [Pelikula](https://data-flair.training/blogs/data-science-at-movies/), [Pangangalaga sa Kalusugan](https://onlinedegrees.sandiego.edu/data-science-health-care/) at iba pa.
+Gusto mo bang tumuklas pa ng mga gamit nito? Narito ang ilang kaugnay na artikulo:
 
-## Assignment
+ * [17 Aplikasyon at Halimbawa ng Agham ng Datos](https://builtin.com/data-science/data-science-applications-examples) - Hul 2021
+ * [11 Kahanga-hangang Aplikasyon ng Agham ng Datos sa Totoong Mundo](https://myblindbird.com/data-science-applications-real-world/) - May 2021
+ * [Agham ng Datos sa Totoong Mundo](https://towardsdatascience.com/data-science-in-the-real-world/home) - Koleksiyon ng mga Artikulo
+ * [12 Aplikasyon ng Agham ng Datos sa Totoong Mundo, na may mga Halimbawa](https://www.scaler.com/blog/data-science-applications/) - May 2024
+ * Agham ng Datos sa: [Edukasyon](https://data-flair.training/blogs/data-science-in-education/), [Agrikultura](https://data-flair.training/blogs/data-science-in-agriculture/), [Pananalapi](https://data-flair.training/blogs/data-science-in-finance/), [Mga Pelikula](https://data-flair.training/blogs/data-science-at-movies/), [Pangangalagang Pangkalusugan](https://onlinedegrees.sandiego.edu/data-science-health-care/) at iba pa.
 
-[Mag-explore ng Dataset ng Planetary Computer](assignment.md)
+## Takdang-aralin
+
+[Siyasatin ang isang Dataset ng Planetary Computer](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang orihinal na wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

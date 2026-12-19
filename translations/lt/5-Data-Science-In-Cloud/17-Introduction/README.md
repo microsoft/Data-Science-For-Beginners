@@ -1,101 +1,125 @@
-# Duomenų mokslas debesyje: Įvadas
+# Įvadas į duomenų mokslą the Cloud
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/17-DataScience-Cloud.0df76ac874805c14.webp)|
+|![ Sketchnote parengė [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Duomenų mokslas debesyje: Įvadas - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Duomenų mokslas debesijoje: įvadas – _sketchnote sukūrė [@nitya](https://twitter.com/nitya)_ |
 
-Šioje pamokoje sužinosite pagrindinius debesijos principus, kodėl gali būti naudinga naudoti debesijos paslaugas savo duomenų mokslo projektams vykdyti, ir peržiūrėsime keletą pavyzdžių, kaip duomenų mokslo projektai vykdomi debesyje.
 
-## [Prieš paskaitą: testas](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+Šioje pamokoje sužinosite pagrindinius debesijos principus, tada pamatysite, kodėl jums gali būti naudinga naudotis debesijos paslaugomis duomenų mokslo projektams vykdyti, ir apžvelgsite keletą debesijoje vykdomų duomenų mokslo projektų pavyzdžių. 
+
+
+## [Testas prieš pamoką](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+
 
 ## Kas yra debesija?
 
-Debesija arba debesų kompiuterija – tai įvairių mokamų pagal poreikį kompiuterinių paslaugų, kurios yra talpinamos infrastruktūroje internete, teikimas. Paslaugos apima tokius sprendimus kaip saugyklos, duomenų bazės, tinklai, programinė įranga, analizė ir intelektualiosios paslaugos.
+Debesija arba debesų kompiuterija – tai įvairių mokamų pagal naudojimą kompiuterinių paslaugų teikimas per internetą, naudojant infrastruktūrą. Paslaugos apima tokius sprendimus kaip saugyklos, duomenų bazės, tinklai, programinė įranga, analitika ir išmaniosios paslaugos. 
 
-Paprastai skiriame viešąjį, privatųjį ir hibridinį debesis:
+Paprastai išskiriame viešąją, privačiąją ir hibridinę debesiją: 
 
-* Viešasis debesis: viešasis debesis priklauso trečiosios šalies debesijos paslaugų teikėjui, kuris savo kompiuterinius išteklius teikia viešai per internetą.
-* Privatus debesis: tai debesijos ištekliai, naudojami tik vienos įmonės ar organizacijos, su paslaugomis ir infrastruktūra, palaikoma privačiame tinkle.
-* Hibridinis debesis: tai sistema, kuri sujungia viešuosius ir privačius debesis. Vartotojai renkasi vietinį duomenų centrą, tačiau leidžia duomenims ir programoms veikti viename ar keliuose viešuosiuose debesyse.
+* Viešoji debesija: ją valdo ir eksploatuoja trečiosios šalies debesijos paslaugų teikėjas, kuris teikia kompiuterinius išteklius visuomenei internetu. 
+* Privati debesija: tai debesų kompiuterijos ištekliai, kuriuos išimtinai naudoja viena įmonė ar organizacija, o paslaugos ir infrastruktūra palaikomos privačiame tinkle. 
+* Hibridinė debesija: ji sujungia privačiosios debesijos arba vietinę infrastruktūrą su viešosios debesijos paslaugomis, todėl organizacijos gali pasirinkti, kur laikyti skirtingus darbo krūvius ir duomenis.
 
-Dauguma debesijos paslaugų skirstomos į tris kategorijas: infrastruktūra kaip paslauga (IaaS), platforma kaip paslauga (PaaS) ir programinė įranga kaip paslauga (SaaS).
+Dauguma debesų kompiuterijos paslaugų priskiriamos trims kategorijoms: infrastruktūra kaip paslauga (IaaS), platforma kaip paslauga (PaaS) ir programinė įranga kaip paslauga (SaaS).
 
-* Infrastruktūra kaip paslauga (IaaS): vartotojai nuomojasi IT infrastruktūrą, tokią kaip serveriai, virtualios mašinos (VM), saugyklos, tinklai, operacinės sistemos.
-* Platforma kaip paslauga (PaaS): vartotojai nuomojasi aplinką programų kūrimui, testavimui, pristatymui ir valdymui. Vartotojams nereikia rūpintis serverių, saugyklų, tinklų ir duomenų bazių infrastruktūros nustatymu ar valdymu.
-* Programinė įranga kaip paslauga (SaaS): vartotojai gauna prieigą prie programinės įrangos per internetą pagal poreikį, dažniausiai prenumeratos pagrindu. Vartotojams nereikia rūpintis programinės įrangos talpinimu, valdymu, infrastruktūra ar priežiūra, pvz., atnaujinimais ir saugumo pataisomis.
+* Infrastruktūra kaip paslauga (IaaS): naudotojai nuomojasi IT infrastruktūrą, pavyzdžiui, serverius ir virtualiąsias mašinas (VM), saugyklas, tinklus, operacines sistemas 
+* Platforma kaip paslauga (PaaS): naudotojai nuomojasi aplinką programoms kurti, išbandyti, teikti ir valdyti. Jiems nereikia rūpintis serverių, saugyklų, tinklų ir duomenų bazių, reikalingų kūrimui, infrastruktūros parengimu ar valdymu. 
+* Programinė įranga kaip paslauga (SaaS): naudotojai pagal poreikį, paprastai už prenumeratos mokestį, internetu gauna prieigą prie programų. Jiems nereikia rūpintis programos priegloba ir valdymu, pagrindine infrastruktūra ar priežiūra, pavyzdžiui, programinės įrangos naujinimais ir saugos pataisomis. 
 
-Didžiausi debesijos paslaugų teikėjai yra Amazon Web Services, Google Cloud Platform ir Microsoft Azure.
+Vieni didžiausių debesijos paslaugų teikėjų yra Amazon Web Services, Google Cloud Platform ir Microsoft Azure.
 
-## Kodėl rinktis debesiją duomenų mokslui?
+Atsakomybė yra bendra: net jei teikėjas valdo serverius ir programinės įrangos
+naujinimus, vis tiek turite tinkamai nustatyti duomenų leidimus, prieigos valdiklius,
+konfigūraciją ir saugojimo trukmę. Mokėjimas pagal naudojimą nereiškia išlaidų ribos.
+Už saugyklą ir parengtą išvadų gavimo galinį punktą gali būti skaičiuojamas mokestis, net kai
+nevykdomas joks mokymo procesas.
+
+## Kodėl duomenų mokslui verta rinktis debesiją? 
 
 Kūrėjai ir IT specialistai renkasi debesiją dėl daugelio priežasčių, įskaitant šias:
 
-* Inovacijos: galite integruoti debesijos teikėjų sukurtas inovatyvias paslaugas tiesiai į savo programas.
-* Lankstumas: mokate tik už tas paslaugas, kurių jums reikia, ir galite rinktis iš plataus paslaugų spektro. Paprastai mokate pagal naudojimą ir pritaikote paslaugas pagal savo poreikius.
-* Biudžetas: nereikia pradinių investicijų įrangai ir programinei įrangai įsigyti, vietiniams duomenų centrams įrengti ir valdyti – mokate tik už tai, ką naudojate.
-* Skalavimas: jūsų ištekliai gali būti pritaikyti pagal projekto poreikius, o tai reiškia, kad jūsų programos gali naudoti daugiau ar mažiau skaičiavimo galios, saugyklos ir pralaidumo, prisitaikydamos prie išorinių veiksnių bet kuriuo metu.
-* Produktyvumas: galite sutelkti dėmesį į savo verslą, o ne gaišti laiką užduotims, kurias gali atlikti kiti, pvz., duomenų centrų valdymui.
-* Patikimumas: debesija siūlo įvairius būdus nuolat kurti duomenų atsargines kopijas ir galite nustatyti atkūrimo po nelaimių planus, kad jūsų verslas ir paslaugos veiktų net krizės metu.
-* Saugumas: galite pasinaudoti politikomis, technologijomis ir kontrolės priemonėmis, kurios sustiprina jūsų projekto saugumą.
+* Inovacijos: galite papildyti savo programas naujoviškomis debesijos paslaugų teikėjų sukurtomis paslaugomis.
+* Lankstumas: mokate tik už reikalingas paslaugas ir galite rinktis iš plataus jų asortimento. Paprastai mokate pagal naudojimą ir pritaikote paslaugas prie kintančių poreikių. 
+* Biudžetas: nereikia iš anksto investuoti į aparatinę ir programinę įrangą, kurti ir eksploatuoti vietinių duomenų centrų – mokate tik už tai, ką naudojate. 
+* Mastelio keitimas: išteklių kiekį galite pritaikyti prie projekto poreikių, todėl programos bet kuriuo metu gali naudoti daugiau arba mažiau skaičiavimo galios, saugyklos ir pralaidumo, atsižvelgiant į išorinius veiksnius. 
+* Produktyvumas: galite susitelkti į savo veiklą, užuot gaišę laiką užduotims, kurias gali atlikti kiti, pavyzdžiui, duomenų centrų valdymui. 
+* Patikimumas: debesų kompiuterija suteikia įvairių būdų nuolat kurti atsargines duomenų kopijas ir parengti atkūrimo po nelaimių planus, kad jūsų veikla ir paslaugos tęstųsi net krizės metu.
+* Saugumas: galite pasinaudoti strategijomis, technologijomis ir valdikliais, kurie sustiprina jūsų projekto saugumą. 
 
-Tai yra keletas dažniausiai minimų priežasčių, kodėl žmonės renkasi debesijos paslaugas. Dabar, kai geriau suprantame, kas yra debesija ir kokie jos pagrindiniai privalumai, pažvelkime konkrečiau į duomenų mokslininkų ir kūrėjų, dirbančių su duomenimis, darbus ir kaip debesija gali padėti spręsti įvairius iššūkius:
+ Štai kelios dažniausios priežastys, kodėl žmonės renkasi debesijos paslaugas. Dabar, kai geriau suprantame, kas yra debesija ir kokie pagrindiniai jos privalumai, konkrečiau aptarkime duomenų mokslininkų ir su duomenimis dirbančių kūrėjų veiklą bei tai, kaip debesija gali padėti įveikti įvairius jiems kylančius sunkumus: 
 
-* Didelių duomenų saugojimas: vietoj to, kad pirktumėte, valdytumėte ir apsaugotumėte didelius serverius, galite saugoti savo duomenis tiesiogiai debesyje, naudodami tokius sprendimus kaip Azure Cosmos DB, Azure SQL Database ir Azure Data Lake Storage.
-* Duomenų integracija: duomenų integracija yra esminė duomenų mokslo dalis, leidžianti pereiti nuo duomenų rinkimo prie veiksmų. Naudodamiesi debesijos siūlomomis duomenų integracijos paslaugomis, galite rinkti, transformuoti ir integruoti duomenis iš įvairių šaltinių į vieną duomenų saugyklą, naudodami Data Factory.
-* Duomenų apdorojimas: didelių duomenų apdorojimas reikalauja daug skaičiavimo galios, o ne visi turi prieigą prie pakankamai galingų mašinų, todėl daugelis renkasi tiesiogiai naudotis debesijos didžiule skaičiavimo galia savo sprendimams vykdyti ir diegti.
-* Duomenų analizės paslaugos: debesijos paslaugos, tokios kaip Azure Synapse Analytics, Azure Stream Analytics ir Azure Databricks, padeda paversti jūsų duomenis į veiksmingas įžvalgas.
-* Mašininis mokymasis ir duomenų intelekto paslaugos: vietoj to, kad pradėtumėte nuo nulio, galite naudoti debesijos teikėjo siūlomus mašininio mokymosi algoritmus, pvz., AzureML. Taip pat galite naudotis kognityvinėmis paslaugomis, tokiomis kaip kalbos atpažinimas, teksto į kalbą konvertavimas, kompiuterinė rega ir kt.
+* Didelių duomenų kiekių saugojimas: užuot pirkę, valdę ir saugoję didelius serverius, galite saugoti duomenis tiesiogiai debesijoje, naudodami tokius sprendimus kaip Azure Cosmos DB, Azure SQL Database ir Azure Data Lake Storage.
+* Duomenų integravimas: duomenų integravimas yra esminė duomenų mokslo dalis, leidžianti pereiti nuo duomenų rinkimo prie veiksmų. Naudodamiesi debesijoje teikiamomis duomenų integravimo paslaugomis, galite rinkti, transformuoti ir integruoti duomenis iš įvairių šaltinių į vieną duomenų saugyklą, pasitelkdami Data Factory. 
+* Duomenų apdorojimas: dideliems duomenų kiekiams apdoroti reikia daug skaičiavimo galios, o ne visi turi pakankamai galingas mašinas. Todėl daugelis renkasi tiesiogiai pasitelkti didžiulę debesijos skaičiavimo galią savo sprendimams vykdyti ir diegti. 
+* Duomenų analitikos paslaugų naudojimas: debesijos paslaugos, tokios kaip Azure Synapse Analytics, Azure Stream Analytics ir Azure Databricks, padeda paversti duomenis įžvalgomis, kuriomis galima remtis priimant sprendimus. 
+* Mašininio mokymosi ir duomenų analizės paslaugų naudojimas: užuot pradėję nuo nulio, galite naudoti debesijos paslaugų teikėjo siūlomus mašininio mokymosi algoritmus, pavyzdžiui, AzureML. Taip pat galite naudoti kognityvines paslaugas, tokias kaip kalbos vertimas į tekstą, teksto vertimas į kalbą, kompiuterinė rega ir kitas.
 
-## Duomenų mokslas debesyje: pavyzdžiai
+## Mokymosi tikslai ir būtinos žinios
 
-Pažvelkime į keletą scenarijų, kad tai būtų aiškiau.
+Remdamiesi duomenų gyvavimo ciklu, paaiškinkite, kada naudingi nuotoliniai skaičiavimo ištekliai/ir saugykla,
+palyginkite debesijos paslaugų atsakomybes ir išlaidas bei nustatykite, kada pakanka vietinės
+analizės. Tai skaitymo ir/tiriamųjų darbų pamoka: paskyros, diegimo
+ar mokamų išteklių nereikia. Kitos dvi pamokos toliau nagrinėja Azure Machine
+Learning klasikinį lentelinių duomenų mašininį mokymąsi.
 
-### Socialinių tinklų nuotaikų analizė realiuoju laiku
+## Duomenų mokslo debesijoje pavyzdžiai 
 
-Pradėkime nuo scenarijaus, kurį dažnai nagrinėja pradedantieji mašininio mokymosi srityje: socialinių tinklų nuotaikų analizė realiuoju laiku.
+Kad tai būtų konkrečiau, aptarkime kelis scenarijus. 
+ 
+### Nuotaikų socialiniuose tinkluose analizė realiuoju laiku
 
-Tarkime, jūs valdote naujienų svetainę ir norite naudoti tiesioginius duomenis, kad suprastumėte, kokiu turiniu jūsų skaitytojai galėtų būti suinteresuoti. Norėdami tai sužinoti, galite sukurti programą, kuri atlieka realaus laiko nuotaikų analizę iš „Twitter“ publikacijų, susijusių su jūsų skaitytojams aktualiomis temomis.
+Tai istorinės architektūros iliustracija, o ne vykdoma užduotis. Šios
+kurso peržiūros metu (2026 m. gruodžio 11 d.), tiesioginiams X/Twitter duomenims reikia atskirai gauti
+patvirtintą API prieigą, įvertinti naudojimo sąlygas, privatumą,/sutikimo sprendimus ir kainas. Azure srautinio duomenų apdorojimo
+ištekliai taip pat gali kainuoti. Šios pamokos tiriamajai užduočiai jų neparenkite; projekto aptarimui
+naudokite tinkamai licencijuotą statinį pavyzdį.
 
-Pagrindiniai rodikliai, kuriuos stebėsite, yra tviterių apimtis tam tikromis temomis (žymomis) ir nuotaikos, kurios nustatomos naudojant analizės įrankius, atliekančius nuotaikų analizę pagal nurodytas temas.
+Pradėsime nuo scenarijaus, kurį dažnai nagrinėja pradedantieji mokytis mašininio mokymosi: nuotaikų socialiniuose tinkluose analizės realiuoju laiku. 
 
-Šio projekto kūrimo žingsniai yra šie:
+Tarkime, valdote naujienų svetainę ir norite panaudoti tiesioginius duomenis, kad suprastumėte, koks turinys galėtų dominti jūsų skaitytojus. Tam galite sukurti programą, kuri realiuoju laiku analizuoja nuotaikas pagal Twitter įrašus jūsų skaitytojams aktualiomis temomis. 
 
-* Sukurti įvykių centrą duomenų srautui rinkti, kuris rinks duomenis iš „Twitter“.
-* Suaktyvinti ir paleisti „Twitter“ kliento programą, kuri naudos „Twitter“ srautų API.
-* Sukurti srautų analizės užduotį.
-* Nustatyti užduoties įvestį ir užklausą.
-* Sukurti išvesties saugyklą ir nurodyti užduoties išvestį.
-* Paleisti užduotį.
+Pagrindiniai rodikliai, kuriuos stebėsite, yra tviterio žinučių konkrečiomis temomis (saigtažymių) kiekis ir nuotaikos, nustatomos analitikos įrankiais, analizuojančiais nurodytas temas. 
 
-Visą procesą galite peržiūrėti [dokumentacijoje](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+Šiam projektui sukurti reikia atlikti šiuos veiksmus: 
+
+* Sukurkite įvykių telkinį srautiniams duomenims priimti; jis rinks duomenis iš Twitter 
+* Sukonfigūruokite ir paleiskite Twitter kliento programą, kuri iškvies Twitter Streaming API 
+* Sukurkite Stream Analytics užduotį 
+* Nurodykite užduoties įvestį ir užklausą 
+* Sukurkite išvesties paskirties vietą ir nurodykite užduoties išvestį 
+* Paleiskite užduotį 
+
+Norėdami pamatyti visą procesą, peržiūrėkite [dokumentaciją](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
 ### Mokslinių straipsnių analizė
 
-Pažvelkime į kitą projektą, kurį sukūrė [Dmitrijus Sošnikovas](http://soshnikov.com), vienas iš šios mokymo programos autorių.
+Panagrinėkime kitą projektą, kurį sukūrė [Dmitry Soshnikov](http://soshnikov.com), vienas iš šios mokymo programos autorių. 
 
-Dmitrijus sukūrė įrankį, kuris analizuoja COVID straipsnius. Peržiūrėję šį projektą, pamatysite, kaip galite sukurti įrankį, kuris išgauna žinias iš mokslinių straipsnių, gauna įžvalgas ir padeda tyrėjams efektyviai naršyti per dideles straipsnių kolekcijas.
+Dmitry sukūrė įrankį COVID-19 straipsniams analizuoti. Išnagrinėję šį projektą pamatysite, kaip galima sukurti įrankį, kuris iš mokslinių straipsnių ištraukia žinias, suteikia įžvalgų ir padeda tyrėjams veiksmingai naršyti didelėse straipsnių kolekcijose.
 
-Štai kokie žingsniai buvo naudojami:
+Apžvelkime skirtingus tam naudotus veiksmus: 
 
-* Informacijos išgavimas ir išankstinis apdorojimas naudojant [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Naudojant [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) apdorojimo procesų lygiagretinimui.
-* Informacijos saugojimas ir užklausų vykdymas naudojant [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Interaktyvios duomenų tyrimo ir vizualizacijos ataskaitų srities kūrimas naudojant Power BI.
+* Informacijos ištraukimas ir išankstinis apdorojimas naudojant [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Naudojant [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) apdorojimui lygiagretinti
+* Informacijos saugojimas ir užklausų vykdymas naudojant [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Sukurkite interaktyvią duomenų tyrinėjimo ir vizualizavimo ataskaitų sritį naudodami Power BI
 
-Visą procesą galite peržiūrėti [Dmitrijaus tinklaraštyje](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+Visą procesą rasite [Dmitry tinklaraštyje](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Kaip matote, duomenų mokslui atlikti galime įvairiai pasitelkti debesijos paslaugas. 
 
-Kaip matote, debesijos paslaugos gali būti naudojamos įvairiais būdais duomenų mokslui vykdyti.
-
-## Pastabos
+## Išnaša
 
 Šaltiniai:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Po paskaitos: testas
+## Testas po pamokos
 
-## [Po paskaitos: testas](https://ff-quizzes.netlify.app/en/ds/quiz/33)
+## [Testas po pamokos](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
 ## Užduotis
 
@@ -103,5 +127,7 @@ Kaip matote, debesijos paslaugos gali būti naudojamos įvairiais būdais duomen
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

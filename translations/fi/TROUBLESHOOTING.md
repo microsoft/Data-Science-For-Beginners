@@ -1,22 +1,22 @@
 # Vianmääritysopas
 
-Tämä opas tarjoaa ratkaisuja yleisiin ongelmiin, joita saatat kohdata työskennellessäsi Data Science for Beginners -opetussuunnitelman parissa.
+Tämä opas sisältää ratkaisuja yleisiin ongelmiin, joita saatat kohdata työskennellessäsi Data Science for Beginners -opetussuunnitelman parissa.
 
 ## Sisällysluettelo
 
-- [Python- ja Jupyter-ongelmat](../..)
-- [Paketit ja riippuvuudet](../..)
-- [Jupyter Notebook -ongelmat](../..)
-- [Tietovisa-sovelluksen ongelmat](../..)
-- [Git- ja GitHub-ongelmat](../..)
-- [Docsify-dokumentaatio-ongelmat](../..)
-- [Data- ja tiedosto-ongelmat](../..)
-- [Suorituskykyongelmat](../..)
-- [Lisäavun saaminen](../..)
+- [Python- ja Jupyter-ongelmat](#python-and-jupyter-issues)
+- [Paketti- ja riippuvuusongelmat](#package-and-dependency-issues)
+- [Jupyter Notebook -ongelmat](#jupyter-notebook-issues)
+- [Tietovisasovelluksen ongelmat](#quiz-application-issues)
+- [Git- ja GitHub-ongelmat](#git-and-github-issues)
+- [Docsify-dokumentaation ongelmat](#docsify-documentation-issues)
+- [Data- ja tiedosto-ongelmat](#data-and-file-issues)
+- [Suorituskykyongelmat](#performance-issues)
+- [Lisäavun saaminen](#getting-additional-help)
 
 ## Python- ja Jupyter-ongelmat
 
-### Pythonia ei löydy tai väärä versio
+### Pythonia ei löydy tai käytössä on väärä versio
 
 **Ongelma:** `python: command not found` tai väärä Python-versio
 
@@ -36,10 +36,11 @@ alias pip=pip3
 python3 -m pip install jupyter
 ```
 
-**Windows-ratkaisu:**
-1. Asenna Python uudelleen [python.org](https://www.python.org/) -sivustolta
-2. Asennuksen aikana valitse "Add Python to PATH"
-3. Käynnistä terminaali/komentokehote uudelleen
+**Ratkaisu Windowsissa:**
+
+1. Asenna Python uudelleen osoitteesta [python.org](https://www.python.org/)
+2. Valitse asennuksen aikana kohta ”Add Python to PATH”
+3. Käynnistä pääte uudelleen/komentokehote
 
 ### Virtuaaliympäristön aktivointiongelmat
 
@@ -48,33 +49,33 @@ python3 -m pip install jupyter
 **Ratkaisu:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
 **Varmista aktivointi:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Jupyter-ytimen ongelmat
 
-**Ongelma:** "Kernel not found" tai "Kernel keeps dying"
+**Ongelma:** ”Ydintä ei löydy” tai ”Ydin lakkaa jatkuvasti toimimasta”
 
 **Ratkaisu:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Ongelma:** Väärä Python-versio Jupyterissä
+**Ongelma:** Jupyterissa on käytössä väärä Python-versio
 
 **Ratkaisu:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,11 +105,11 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Paketit ja riippuvuudet
+## Paketti- ja riippuvuusongelmat
 
 ### Tuontivirheet
 
-**Ongelma:** `ModuleNotFoundError: No module named 'pandas'` (tai muita paketteja)
+**Ongelma:** `ModuleNotFoundError: No module named 'pandas'` (tai muut paketit)
 
 **Ratkaisu:**
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Pip-asennusvirheet
+### Pip-asennuksen epäonnistuminen
 
-**Ongelma:** `pip install` epäonnistuu käyttöoikeusvirheiden vuoksi
+**Ongelma:** `pip install` asennus epäonnistuu käyttöoikeusvirheiden vuoksi
 
 **Ratkaisu:**
 
@@ -142,17 +144,11 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Ongelma:** `pip install` epäonnistuu SSL-varmennevirheiden vuoksi
+**Ongelma:** `pip install` asennus epäonnistuu SSL-varmennevirheiden vuoksi
 
 **Ratkaisu:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+Tarkista järjestelmän kello, välityspalvelimen asetukset ja varmenneketju. Hallitussa verkossa pyydä järjestelmänvalvojalta hyväksytty pakettimääritys ja CA-varmenne. Pidä varmenteen tarkistus käytössä; älä käytä `--trusted-host` ohittaaksesi epäonnistuvan luottamustarkistuksen. Älä kopioi yksityisten pakettivarastojen osoitteita tai tunnistetietoja kurssitiedostoihin.
 
 ### Pakettiversioiden ristiriidat
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## Jupyter Notebook -ongelmat
 
 ### Jupyter ei käynnisty
 
-**Ongelma:** `jupyter notebook` -komentoa ei löydy
+**Ongelma:** `jupyter lab` komentoa ei löydy
 
 **Ratkaisu:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook ei lataudu tai tallennu
+### Muistikirja ei lataudu tai tallennu
 
-**Ongelma:** "Notebook failed to load" tai tallennusvirheet
+**Ongelma:** ”Muistikirjan lataaminen epäonnistui” tai tallennusvirheitä
 
 **Ratkaisu:**
 
 1. Tarkista tiedoston käyttöoikeudet
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Tarkista tiedoston korruptio
+2. Tarkista, onko tiedosto vioittunut
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Tyhjennä Jupyterin välimuisti
-```bash
-jupyter notebook --clear-cache
-```
+3. Sulje ja avaa JupyterLab uudelleen tallennettuasi työstäsi kopion. Jos tiedosto itsessään ei ole kelvollista JSON-muotoa, selaimen välimuistin tyhjentäminen ei korjaa sitä. Vertaa tiedostoa alkuperäiseen repositorioversioon korvaamatta tallentamattomia muutoksiasi.
 
-### Solu ei suoriteta
+### Solu ei suoritu
 
-**Ongelma:** Solu jumissa tilassa "In [*]" tai kestää ikuisuuden
+**Ongelma:** Solu jumittuu tilaan ”In [*]” tai sen suorittaminen kestää ikuisuuden
 
 **Ratkaisu:**
 
-1. **Keskeytä ydin**: Klikkaa "Interrupt"-painiketta tai paina `I, I`
+1. **Keskeytä ydin**: Napsauta ”Interrupt”-painiketta tai paina `I, I`
 2. **Käynnistä ydin uudelleen**: Kernel-valikko → Restart
-3. **Tarkista koodin äärettömät silmukat**
-4. **Tyhjennä tulosteet**: Cell → All Output → Clear
+3. **Tarkista, ettei koodissa ole ääretöntä silmukkaa** koodissasi
+4. **Tyhjennä tuloste**: Cell → All Output → Clear
 
-### Kuviot eivät näy
+### Kaaviot eivät näy
 
-**Ongelma:** `matplotlib`-kuviot eivät näy notebookissa
+**Ongelma:** `matplotlib` kaaviot eivät näy muistikirjassa
 
 **Ratkaisu:**
 
@@ -244,36 +233,31 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Vaihtoehto interaktiivisille kuvioille:**
+**Valinnaiset vuorovaikutteiset kaaviot:** asenna yhteensopiva `ipympl` taustaosa ympäristöösi ennen seuraavan, vain muistikirjassa toimivan maagisen komennon käyttöä. Kurssin tavalliset tarkistukset käyttävät staattisia kaavioita eivätkä edellytä sitä.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Tietovisa-sovelluksen ongelmat
+## Tietovisasovelluksen ongelmat
 
-### npm install epäonnistuu
+### npm ci epäonnistuu
 
-**Ongelma:** Virheitä `npm install` -komennon aikana
+**Ongelma:** Virheitä komennon `npm ci`
 
 **Ratkaisu:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Tietovisa-sovellus ei käynnisty
+Säilytä versionhallintaan lisätty lukitustiedosto. Älä poista sitä tai käytä `--legacy-peer-deps` riippuvuusristiriidan piilottamiseen. Jos virhe liittyy todennukseen tai verkkoon, käytä organisaatiosi hyväksyttyä pakettimääritystä. Sisällytä tukipyyntöön tarkka virheilmoitus ja suorituksenaikaiset versiot, mutta poista tunnukset ja yksityisten palvelimien tiedot.
+
+### Tietovisasovellus ei käynnisty
 
 **Ongelma:** `npm run serve` epäonnistuu
 
@@ -281,47 +265,38 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Portti jo käytössä
+### Portti on jo käytössä
 
-**Ongelma:** "Port 8080 is already in use"
+**Ongelma:** Tietovisasovelluksen oletusportti 5173 on jo käytössä.
 
-**Ratkaisu:**
+**Ratkaisu:** Käytä Viten tulostamaa osoitetta, sillä se saattaa valita toisen portin, tai valitse käyttämätön portti itse. Älä lopeta asiaan liittymättömän sovelluksen toimintaa vain vapauttaaksesi portin.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Tietovisa ei lataudu tai näyttää tyhjän sivun
+### Tietovisa ei lataudu tai sivu on tyhjä
 
-**Ongelma:** Tietovisa-sovellus latautuu mutta näyttää tyhjän sivun
+**Ongelma:** Tietovisasovellus latautuu, mutta sivu on tyhjä
 
 **Ratkaisu:**
 
-1. Tarkista selaimen konsoli virheiden varalta (F12)
+1. Tarkista virheet selaimen konsolista (F12)
 2. Tyhjennä selaimen välimuisti ja evästeet
 3. Kokeile toista selainta
 4. Varmista, että JavaScript on käytössä
-5. Tarkista, häiritsevätkö mainosten estäjät
+5. Tarkista, häiritsevätkö mainosten estäjät toimintaa
 
 ```bash
 # Rebuild the app
@@ -331,19 +306,21 @@ npm run serve
 
 ## Git- ja GitHub-ongelmat
 
-### Git ei tunnisteta
+### Gitiä ei tunnisteta
 
 **Ongelma:** `git: command not found`
 
 **Ratkaisu:**
 
 **Windows:**
-- Asenna Git [git-scm.com](https://git-scm.com/) -sivustolta
-- Käynnistä terminaali uudelleen asennuksen jälkeen
+
+- Asenna Git osoitteesta [git-scm.com](https://git-scm.com/)
+- Käynnistä pääte uudelleen asennuksen jälkeen
 
 **macOS:**
 
-> **Huom:** Jos sinulla ei ole Homebrew'ta asennettuna, seuraa ohjeita [https://brew.sh/](https://brew.sh/) -sivustolla sen asentamiseksi.
+> **Huomautus:** Jos Homebrew ei ole asennettuna, asenna se ensin noudattamalla ohjeita osoitteessa [https://brew.sh/](https://brew.sh/) .
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,6 +330,7 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
@@ -375,7 +353,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 
 ### Käyttö estetty (publickey)
 
-**Ongelma:** SSH-avaimen todennus epäonnistuu
+**Ongelma:** SSH-avaimella tunnistautuminen epäonnistuu
 
 **Ratkaisu:**
 
@@ -392,7 +370,7 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Docsify-dokumentaatio-ongelmat
+## Docsify-dokumentaation ongelmat
 
 ### Docsify-komentoa ei löydy
 
@@ -420,7 +398,7 @@ export PATH="$PATH:/usr/local/bin"
 
 ### Dokumentaatio ei lataudu
 
-**Ongelma:** Docsify toimii, mutta sisältö ei lataudu
+**Ongelma:** Docsify-palvelin käynnistyy, mutta sisältö ei lataudu
 
 **Ratkaisu:**
 
@@ -439,20 +417,20 @@ docsify serve --port 3000
 
 ### Kuvat eivät näy
 
-**Ongelma:** Kuvat näyttävät rikkinäisen linkin kuvakkeen
+**Ongelma:** Kuvien kohdalla näkyy rikkinäisen linkin kuvake
 
 **Ratkaisu:**
 
 1. Tarkista, että kuvapolut ovat suhteellisia
-2. Varmista, että kuvatiedostot ovat olemassa repositoriossa
+2. Varmista, että kuvatiedostot ovat repositoriossa
 3. Tyhjennä selaimen välimuisti
-4. Varmista, että tiedostopäätteet täsmäävät (kirjainkokoherkkä joillakin järjestelmillä)
+4. Varmista, että tiedostopäätteet vastaavat toisiaan (kirjainkoolla on merkitystä joissakin järjestelmissä)
 
 ## Data- ja tiedosto-ongelmat
 
 ### Tiedostoa ei löydy -virheet
 
-**Ongelma:** `FileNotFoundError` datan lataamisen yhteydessä
+**Ongelma:** `FileNotFoundError` dataa ladattaessa
 
 **Ratkaisu:**
 
@@ -473,7 +451,7 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### CSV-lukemisvirheet
+### CSV-tiedostojen lukuvirheet
 
 **Ongelma:** Virheitä CSV-tiedostojen lukemisessa
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Muistivirheet suurten tietoaineistojen kanssa
+### Muistivirheet suurten aineistojen kanssa
 
-**Ongelma:** `MemoryError` suurten tiedostojen lataamisen yhteydessä
+**Ongelma:** `MemoryError` suuria tiedostoja ladattaessa
 
 **Ratkaisu:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Suorituskykyongelmat
 
-### Notebookin hidas suorituskyky
+### Muistikirja toimii hitaasti
 
-**Ongelma:** Notebookit toimivat erittäin hitaasti
+**Ongelma:** Muistikirjat toimivat erittäin hitaasti
 
 **Ratkaisu:**
 
 1. **Käynnistä ydin uudelleen ja tyhjennä tulosteet**
    - Kernel → Restart & Clear Output
 
-2. **Sulje käyttämättömät notebookit**
+2. **Sulje käyttämättömät muistikirjat**
 
 3. **Optimoi koodi:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,22 +523,24 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Ota näytteitä suurista tietoaineistoista:**
+4. **Ota käyttöön suurten aineistojen otos:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Selaimen kaatuminen
+### Selain kaatuu
 
-**Ongelma:** Selain kaatuu tai muuttuu vastaamattomaksi
+**Ongelma:** Selain kaatuu tai lakkaa vastaamasta
 
 **Ratkaisu:**
 
 1. Sulje käyttämättömät välilehdet
 2. Tyhjennä selaimen välimuisti
 3. Lisää selaimen muistia (Chrome: `chrome://settings/system`)
-4. Käytä JupyterLabia:
+4. Käytä sen sijaan JupyterLabia:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -568,25 +550,26 @@ jupyter lab
 
 ### Ennen avun pyytämistä
 
-1. Tarkista tämä vianmääritysopas
-2. Etsi [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) -sivustolta
-3. Lue [INSTALLATION.md](INSTALLATION.md) ja [USAGE.md](USAGE.md)
+1. Tutustu tähän vianmääritysoppaaseen
+2. Hae [GitHub-ongelmat](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Tutustu tiedostoon [INSTALLATION.md](INSTALLATION.md) ja [USAGE.md](USAGE.md)
 4. Kokeile etsiä virheilmoitusta verkosta
 
-### Kuinka pyytää apua
+### Avun pyytäminen
 
-Kun luot ongelmaraportin tai pyydät apua, sisällytä:
+Kun luot ongelmaraportin tai pyydät apua, sisällytä seuraavat tiedot:
 
 1. **Käyttöjärjestelmä**: Windows, macOS tai Linux (mikä jakelu)
 2. **Python-versio**: Suorita `python --version`
-3. **Virheilmoitus**: Kopioi täydellinen virheilmoitus
-4. **Toistettavat vaiheet**: Mitä teit ennen virheen ilmenemistä
+3. **Virheilmoitus**: Kopioi koko virheilmoitus
+4. **Virheen toistamiseen tarvittavat vaiheet**: Mitä teit ennen virheen ilmenemistä
 5. **Mitä olet kokeillut**: Ratkaisut, joita olet jo yrittänyt
 
 **Esimerkki:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Kun luot ongelmaraportin tai pyydät apua, sisällytä:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Yhteisön resurssit
+### Yhteisön tukikanavat
 
-- **GitHub Issues**: [Luo ongelmaraportti](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Liity yhteisöömme](https://aka.ms/ds4beginners/discord)
-- **Keskustelut**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Q&A-foorumit](https://docs.microsoft.com/answers/)
+- **GitHub-ongelmat**: [Ilmoita toistettavasta oppitunnin tai esimerkin virheestä](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Esitä kurssia tai käyttöönottoa koskevia kysymyksiä niille tarkoitetulla kanavalla](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Kysymys- ja vastausfoorumit](https://docs.microsoft.com/answers/)
 
-### Liittyvä dokumentaatio
+### Aiheeseen liittyvä dokumentaatio
 
-- [INSTALLATION.md](INSTALLATION.md) - Asennusohjeet
+- [INSTALLATION.md](INSTALLATION.md) - Käyttöönotto-ohjeet
 - [USAGE.md](USAGE.md) - Opetussuunnitelman käyttöohjeet
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Kuinka osallistua
-- [README.md](README.md) - Projektin yleiskatsaus
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Ohjeet osallistumiseen
+- [README.md](README.md) - Projektin yleiskuvaus
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,261 +1,278 @@
-# Une brève introduction aux statistiques et probabilités
+# Brève introduction aux statistiquescs and Probability
 
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/04-Statistics-Probability.cfc569d84a9f1867.webp)|
+|![ Ssketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
-| Statistiques et Probabilités - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
+| Statistiques et probabilités - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 
-La théorie des statistiques et des probabilités sont deux domaines étroitement liés des mathématiques, très pertinents pour la science des données. Il est possible de travailler avec des données sans une connaissance approfondie des mathématiques, mais il est tout de même préférable de connaître au moins quelques concepts de base. Voici une courte introduction pour vous aider à démarrer.
+La théorie des statistiques et des probabilités sont deux domaines des mathématiques étroitement liés et très pertinents pour la science des données. Il est possible de travailler avec des données sans connaissances approfondies en mathématiques, mais il est tout de même préférable d’en connaître quelques concepts de base. Nous allons présenter ici une brève introduction qui vous aidera à vous lancer.
 
-[![Vidéo d'introduction](../../../../translated_images/fr/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
+[![Vidéo d’introduction](../../../../translated_images/fr/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
 
-## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-## Probabilité et variables aléatoires
+## Objectifs d’apprentissage et prérequis
 
-**La probabilité** est un nombre compris entre 0 et 1 qui exprime à quel point un **événement** est probable. Elle est définie comme le nombre de résultats positifs (qui mènent à l'événement), divisé par le nombre total de résultats, en supposant que tous les résultats sont également probables. Par exemple, lorsque nous lançons un dé, la probabilité d'obtenir un nombre pair est de 3/6 = 0,5.
+Utilisez des moyennes et des graphiques pour résumer les données, interprétez les intervalles de confiance et les valeurs p avec prudence, et distinguez la corrélation linéaire de la causalité. La leçon 03 et les notions de base en arithmétique suffisent pour cette lecture. Pour les exercices pratiques en Python, suivez le guide d’ [installation](../../INSTALLATION.md) et exécutez le notebook principal depuis ce répertoire (le devoir de référence de `solution`).
 
-Lorsque nous parlons d'événements, nous utilisons des **variables aléatoires**. Par exemple, la variable aléatoire qui représente le nombre obtenu en lançant un dé prend des valeurs de 1 à 6. L'ensemble des nombres de 1 à 6 est appelé **espace d'échantillonnage**. Nous pouvons parler de la probabilité qu'une variable aléatoire prenne une certaine valeur, par exemple P(X=3)=1/6.
+## [Quiz préalable à la leçon](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-La variable aléatoire dans l'exemple précédent est appelée **discrète**, car elle possède un espace d'échantillonnage dénombrable, c'est-à-dire qu'il existe des valeurs distinctes qui peuvent être énumérées. Il existe des cas où l'espace d'échantillonnage est un intervalle de nombres réels ou l'ensemble complet des nombres réels. Ces variables sont appelées **continues**. Un bon exemple est l'heure d'arrivée d'un bus.
+## Probabilités et variables aléatoires
 
-## Distribution de probabilité
+**La probabilité** est un nombre compris entre 0 et 1 qui exprime la probabilité qu’un **événement** se produise. Elle est définie comme le nombre d’issues favorables (à la réalisation de l’événement), divisé par le nombre total d’issues, lorsque toutes les issues sont équiprobables. Par exemple, lorsqu’on lance un dé, la probabilité d’obtenir un nombre pair est de 3/6 = 0.5.
 
-Dans le cas des variables aléatoires discrètes, il est facile de décrire la probabilité de chaque événement par une fonction P(X). Pour chaque valeur *s* de l'espace d'échantillonnage *S*, elle donnera un nombre compris entre 0 et 1, de sorte que la somme de toutes les valeurs de P(X=s) pour tous les événements soit égale à 1.
+Pour parler d’événements, nous utilisons des **variables aléatoires**. Par exemple, la variable aléatoire représentant le nombre obtenu lorsqu’on lance un dé peut prendre les valeurs de 1 à 6. L’ensemble des nombres de 1 à 6 s’appelle l’ **espace échantillonnal**. Nous pouvons parler de la probabilité qu’une variable aléatoire prenne une certaine valeur, par exemple P(X=3)=1/6.
 
-La distribution discrète la plus connue est la **distribution uniforme**, dans laquelle il existe un espace d'échantillonnage de N éléments, avec une probabilité égale de 1/N pour chacun d'eux.
+La variable aléatoire de l’exemple précédent est dite **discrète**, car son espace échantillonnal est dénombrable, c’est-à-dire qu’il existe des valeurs distinctes que l’on peut énumérer. Dans certains cas, l’espace échantillonnal est un intervalle de nombres réels, ou l’ensemble des nombres réels. Ces variables sont dites **continues**. Un bon exemple est l’heure d’arrivée du bus.
 
-Il est plus difficile de décrire la distribution de probabilité d'une variable continue, avec des valeurs tirées d'un intervalle [a,b], ou de l'ensemble complet des nombres réels ℝ. Prenons l'exemple de l'heure d'arrivée d'un bus. En réalité, pour chaque heure d'arrivée exacte *t*, la probabilité qu'un bus arrive exactement à cette heure est de 0 !
+## Loi de probabilité
 
-> Vous savez maintenant que des événements avec une probabilité de 0 se produisent, et très souvent ! Au moins chaque fois qu'un bus arrive !
+Dans le cas des variables aléatoires discrètes, il est facile de décrire la probabilité de chaque événement à l’aide d’une fonction P(X). Pour chaque valeur *s* de l’espace échantillonnal *S* , elle donne un nombre compris entre 0 et 1, de telle sorte que la somme de toutes les valeurs de P(X=s) pour tous les événements soit égale à 1.
 
-Nous ne pouvons parler que de la probabilité qu'une variable tombe dans un intervalle donné de valeurs, par exemple P(t<sub>1</sub>≤X<t<sub>2</sub>). Dans ce cas, la distribution de probabilité est décrite par une **fonction de densité de probabilité** p(x), telle que
+La loi discrète la plus connue est la **loi uniforme**, dans laquelle l’espace échantillonnal contient N éléments, chacun ayant une probabilité égale à 1/N. 
+
+Il est plus difficile de décrire la loi de probabilité d’une variable continue, dont les valeurs sont tirées d’un intervalle [a,b], ou de l’ensemble des nombres réels &Ropf;. Considérons l’heure d’arrivée du bus. En fait, pour chaque heure d’arrivée exacte *t*, , la probabilité que le bus arrive exactement à cette heure est de 0!
+
+> Vous savez maintenant que des événements de probabilité nulle se produisent, et très souvent! au moins chaque fois que le bus arrive!
+
+Nous pouvons seulement parler de la probabilité qu’une variable se trouve dans un intervalle de valeurs donné, par exemple P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). Dans ce cas, la loi de probabilité est décrite par une **fonction de densité de probabilité** p(x), telle que
 
 ![P(t_1\le X<t_2)=\int_{t_1}^{t_2}p(x)dx](../../../../translated_images/fr/probability-density.a8aad29f17a14afb.webp)
+  
+L’analogue continu de la loi uniforme s’appelle la loi **uniforme continue**, définie sur un intervalle fini. La probabilité que la valeur X se trouve dans un intervalle de longueur l est proportionnelle à l et augmente jusqu’à atteindre 1.
 
-Un analogue continu de la distribution uniforme est appelé **uniforme continue**, qui est défini sur un intervalle fini. La probabilité que la valeur X tombe dans un intervalle de longueur l est proportionnelle à l, et augmente jusqu'à 1.
-
-Une autre distribution importante est la **distribution normale**, dont nous parlerons plus en détail ci-dessous.
+Une autre loi importante est la loi **normale**, que nous examinerons plus en détail ci-dessous.
 
 ## Moyenne, variance et écart-type
 
-Supposons que nous tirons une séquence de n échantillons d'une variable aléatoire X : x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Nous pouvons définir la **moyenne** (ou **moyenne arithmétique**) de la séquence de manière traditionnelle comme (x<sub>1</sub>+x<sub>2</sub>+x<sub>n</sub>)/n. En augmentant la taille de l'échantillon (c'est-à-dire en prenant la limite avec n→∞), nous obtiendrons la moyenne (également appelée **espérance**) de la distribution. Nous noterons l'espérance par **E**(x).
+Supposons que nous observions n valeurs d’une variable aléatoire X : x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Leur **moyenne** (ou **moyenne arithmétique**) est (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. La moyenne de la population est également appelée l’ **espérance**, notée **E**(X). Sous des hypothèses d’échantillonnage appropriées, la moyenne de l’échantillon tend vers cette espérance à mesure que l’échantillon grandit ; nous reviendrons sur ces hypothèses dans la loi des grands nombres.
 
-> Il peut être démontré que pour toute distribution discrète avec des valeurs {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} et des probabilités correspondantes p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, l'espérance serait égale à E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
+> On peut démontrer que pour toute loi discrète ayant pour valeurs {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} et pour probabilités correspondantes p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, l’espérance est égale à E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-Pour identifier à quel point les valeurs sont dispersées, nous pouvons calculer la variance σ<sup>2</sup> = ∑(x<sub>i</sub> - μ)<sup>2</sup>/n, où μ est la moyenne de la séquence. La valeur σ est appelée **écart-type**, et σ<sup>2</sup> est appelée **variance**.
+Pour déterminer dans quelle mesure les valeurs sont dispersées, nous pouvons calculer la variance &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, où &mu; est la moyenne de la série. La valeur &sigma; est appelée **écart-type**, et &sigma;<sup>2</sup> est appelée **variance**.
+
+Cette formule décrit la variance des valeurs observées (par défaut de NumPy). Lorsqu’on estime la variance de la population à partir d’un échantillon, utilisez la variance de l’échantillon avec le dénominateur `n - 1`; pandas `var()` et `std()` utilisent cette convention par défaut. La variance s’exprime en unités au carré ; l’écart-type s’exprime dans les unités d’origine.
 
 ## Mode, médiane et quartiles
 
-Parfois, la moyenne ne représente pas adéquatement la valeur "typique" des données. Par exemple, lorsqu'il y a quelques valeurs extrêmes complètement hors de portée, elles peuvent affecter la moyenne. Une autre bonne indication est la **médiane**, une valeur telle que la moitié des points de données sont inférieurs à elle, et l'autre moitié - supérieurs.
+Parfois, la moyenne ne représente pas adéquatement une valeur « typique » : quelques observations extrêmes peuvent la déplacer considérablement. La **médiane** est la valeur centrale après le tri ; lorsque le nombre d’observations est pair, on calcule généralement la moyenne des deux valeurs centrales. Au moins la moitié des observations est inférieure ou égale à cette valeur, et au moins la moitié lui est supérieure ou égale, ex æquo compris.
 
-Pour nous aider à comprendre la distribution des données, il est utile de parler des **quartiles** :
+Pour mieux comprendre la distribution des données, il est utile de parler des **quartiles**:
 
-* Le premier quartile, ou Q1, est une valeur telle que 25 % des données sont inférieures à celle-ci
-* Le troisième quartile, ou Q3, est une valeur telle que 75 % des données sont inférieures à celle-ci
+* Le premier quartile, ou Q1, est une valeur en dessous de laquelle se trouvent 25 % des données
+* Le troisième quartile, ou Q3, est une valeur en dessous de laquelle se trouvent 75 % des données
 
-Graphiquement, nous pouvons représenter la relation entre la médiane et les quartiles dans un diagramme appelé **boîte à moustaches** :
+On peut représenter graphiquement la relation entre la médiane et les quartiles dans un diagramme appelé **boîte à moustaches**:
 
-<img src="../../../../translated_images/fr/boxplot_explanation.4039b7de08780fd4.webp" alt="Explication du diagramme en boîte" width="50%">
+<img src="../../../../translated_images/fr/boxplot_explanation.4039b7de08780fd4.webp" alt="Box Plot Explanation" width="50%">
 
-Ici, nous calculons également l'**étendue interquartile** IQR=Q3-Q1, et les **valeurs aberrantes** - des valeurs qui se situent en dehors des limites [Q1-1.5*IQR,Q3+1.5*IQR].
+Nous calculons également l’ **écart interquartile** IQR=Q3-Q1, ainsi que les valeurs dites **aberrantes** — les valeurs qui se situent en dehors des limites [Q1-1.5*IQR,Q3+1.5*IQR].
 
-Pour une distribution finie contenant un petit nombre de valeurs possibles, une bonne valeur "typique" est celle qui apparaît le plus fréquemment, appelée **mode**. Elle est souvent appliquée aux données catégoriques, comme les couleurs. Prenons une situation où nous avons deux groupes de personnes - certains qui préfèrent fortement le rouge, et d'autres qui préfèrent le bleu. Si nous codons les couleurs par des nombres, la valeur moyenne pour une couleur préférée serait quelque part dans le spectre orange-vert, ce qui n'indique pas la préférence réelle d'aucun groupe. Cependant, le mode serait soit l'une des couleurs, soit les deux couleurs, si le nombre de personnes votant pour elles est égal (dans ce cas, nous appelons l'échantillon **multimodal**).
+Le **mode** est la valeur observée le plus souvent et est utile pour les données catégorielles, comme les couleurs préférées. Si le rouge est codé par 1 et le bleu par 2, la moyenne de ces codes ne représente pas une couleur préférée significative ; les codes sont des étiquettes arbitraires. Le mode correspond à la couleur la plus populaire. Si deux couleurs ou plus ont la fréquence la plus élevée, il existe plusieurs modes.
 
-## Données du monde réel
+## Données réelles
 
-Lorsque nous analysons des données provenant de la vie réelle, elles ne sont souvent pas des variables aléatoires en tant que telles, dans le sens où nous ne réalisons pas d'expériences avec un résultat inconnu. Par exemple, considérons une équipe de joueurs de baseball et leurs données corporelles, telles que la taille, le poids et l'âge. Ces nombres ne sont pas exactement aléatoires, mais nous pouvons tout de même appliquer les mêmes concepts mathématiques. Par exemple, une séquence de poids de personnes peut être considérée comme une séquence de valeurs tirées d'une variable aléatoire. Voici la séquence des poids de joueurs de baseball réels de la [Major League Baseball](http://mlb.mlb.com/index.jsp), tirée de [ce jeu de données](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (pour votre commodité, seuls les 20 premiers poids sont affichés) :
+Lorsque nous analysons des données réelles, il ne s’agit souvent pas de variables aléatoires à proprement parler, au sens où nous ne réalisons pas d’expériences dont le résultat est inconnu. Prenons par exemple une équipe de joueurs de baseball et leurs caractéristiques physiques, comme la taille, le poids et l’âge. Ces nombres ne sont pas exactement aléatoires, mais nous pouvons tout de même appliquer les mêmes concepts mathématiques. Par exemple, une série de poids de personnes peut être considérée comme une suite de valeurs tirées d’une variable aléatoire. Voici la série de poids de vrais joueurs de baseball de la [Major League Baseball](http://mlb.mlb.com/index.jsp), tirée de [cet ensemble de données](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (pour plus de commodité, seules les 20 premières valeurs sont affichées):
 
-```
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
-> **Note** : Pour voir un exemple de travail avec ce jeu de données, consultez le [notebook associé](notebook.ipynb). Il y a également un certain nombre de défis tout au long de cette leçon, et vous pouvez les compléter en ajoutant du code à ce notebook. Si vous ne savez pas comment manipuler des données, ne vous inquiétez pas - nous reviendrons sur le travail avec des données en utilisant Python plus tard. Si vous ne savez pas comment exécuter du code dans Jupyter Notebook, consultez [cet article](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> **Remarque**: Pour voir un exemple d’utilisation de cet ensemble de données, consultez le [notebook associé](notebook.ipynb). Cette leçon comprend également plusieurs exercices que vous pouvez réaliser en ajoutant du code à ce notebook. Si vous ne savez pas comment manipuler des données, ne vous inquiétez pas : nous reviendrons plus tard sur l’utilisation de données avec Python. Si vous ne savez pas comment exécuter du code dans Jupyter Notebook, consultez [cet article](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-Voici le diagramme en boîte montrant la moyenne, la médiane et les quartiles pour nos données :
+Voici la boîte à moustaches représentant la moyenne, la médiane et les quartiles de nos données :
 
-![Diagramme en boîte des poids](../../../../translated_images/fr/weight-boxplot.1dbab1c03af26f8a.webp)
+![Boîte à moustaches des poids](../../../../translated_images/fr/weight-boxplot.1dbab1c03af26f8a.webp)
 
-Étant donné que nos données contiennent des informations sur différents **rôles** de joueurs, nous pouvons également réaliser un diagramme en boîte par rôle - cela nous permettra de comprendre comment les valeurs des paramètres diffèrent selon les rôles. Cette fois, nous considérerons la taille :
+Comme nos données contiennent des informations sur les différents **postes**, des joueurs, nous pouvons également tracer la boîte à moustaches par poste ; cela nous permettra de voir comment les valeurs des paramètres varient selon les postes. Cette fois, nous examinerons la taille :
 
-![Diagramme en boîte par rôle](../../../../translated_images/fr/boxplot_byrole.036b27a1c3f52d42.webp)
+![Boîte à moustaches par poste](../../../../translated_images/fr/boxplot_byrole.036b27a1c3f52d42.webp)
 
-Ce diagramme suggère qu'en moyenne, la taille des joueurs de première base est supérieure à celle des joueurs de deuxième base. Plus tard dans cette leçon, nous apprendrons comment tester cette hypothèse de manière plus formelle et comment démontrer que nos données sont statistiquement significatives pour le prouver.
+Ce diagramme suggère que, dans cet échantillon, les joueurs de premier but sont en moyenne plus grands que ceux de deuxième but. Nous examinerons plus tard cette différence de manière plus formelle, en précisant les hypothèses et les limites de cette comparaison.
 
-> Lorsque nous travaillons avec des données du monde réel, nous supposons que tous les points de données sont des échantillons tirés d'une certaine distribution de probabilité. Cette hypothèse nous permet d'appliquer des techniques d'apprentissage automatique et de construire des modèles prédictifs fonctionnels.
+> Un modèle probabiliste peut nous aider à raisonner sur les observations, mais nous devons tenir compte de la manière dont les données ont été recueillies. Les observations peuvent être dépendantes ou non représentatives. L’application d’une méthode statistique ne suffit pas, à elle seule, à rendre une prédiction fiable.
 
-Pour voir quelle est la distribution de nos données, nous pouvons tracer un graphique appelé **histogramme**. L'axe X contiendra un certain nombre d'intervalles de poids différents (appelés **bins**), et l'axe vertical montrera le nombre de fois où notre échantillon de variable aléatoire se trouvait dans un intervalle donné.
+Pour voir la distribution de nos données, nous pouvons tracer un graphique appelé **histogramme**. L’axe des x comporterait plusieurs intervalles de poids différents (appelés **classes**), et l’axe vertical indiquerait le nombre de fois où un échantillon de notre variable aléatoire se trouve dans un intervalle donné. 
 
-![Histogramme des données du monde réel](../../../../translated_images/fr/weight-histogram.bfd00caf7fc30b14.webp)
+![Histogramme de données réelles](../../../../translated_images/fr/weight-histogram.bfd00caf7fc30b14.webp)
 
-À partir de cet histogramme, vous pouvez voir que toutes les valeurs sont centrées autour d'un certain poids moyen, et plus nous nous éloignons de ce poids, moins nous rencontrons de poids de cette valeur. Autrement dit, il est très improbable que le poids d'un joueur de baseball soit très différent du poids moyen. La variance des poids montre dans quelle mesure les poids sont susceptibles de différer de la moyenne.
+Cet histogramme montre que toutes les valeurs sont centrées autour d’un certain poids moyen et que, plus on s’éloigne de ce poids, moins les poids correspondants sont fréquents. Autrement dit, il est très improbable que le poids d’un joueur de baseball soit très différent du poids moyen. La variance des poids indique dans quelle mesure ils sont susceptibles de s’écarter de la moyenne.
 
-> Si nous prenons les poids d'autres personnes, pas de la ligue de baseball, la distribution sera probablement différente. Cependant, la forme de la distribution sera la même, mais la moyenne et la variance changeront. Ainsi, si nous entraînons notre modèle sur des joueurs de baseball, il est probable qu'il donne des résultats erronés lorsqu'il est appliqué à des étudiants d'une université, car la distribution sous-jacente est différente.
+> Une population différente, comme les étudiants universitaires, peut avoir une moyenne et une variance différentes **ainsi qu’une forme différente**. Un modèle entraîné sur des joueurs de baseball n’est pas automatiquement adapté à cette population. C’est l’une des raisons pour lesquelles il faut examiner qui est représenté dans un ensemble de données.
+>
+## Loi normale
 
-## Distribution normale
+La distribution des poids observée ci-dessus est très courante, et de nombreuses mesures réelles suivent le même type de distribution, mais avec des moyennes et des variances différentes. Cette distribution s’appelle la loi **normale**, et elle joue un rôle très important en statistiques.
 
-La distribution des poids que nous avons vue ci-dessus est très typique, et de nombreuses mesures du monde réel suivent le même type de distribution, mais avec des moyennes et des variances différentes. Cette distribution est appelée **distribution normale**, et elle joue un rôle très important en statistiques.
+La loi normale constitue une approximation utile pour certaines mesures, mais toutes les mesures ne la suivent pas nécessairement. Après avoir vérifié que cette approximation convient, nous pouvons simuler des poids à l’aide de la moyenne et de l’écart-type observés :
 
-Utiliser la distribution normale est une manière correcte de générer des poids aléatoires de joueurs de baseball potentiels. Une fois que nous connaissons le poids moyen `mean` et l'écart-type `std`, nous pouvons générer 1000 échantillons de poids de la manière suivante :
 ```python
 samples = np.random.normal(mean,std,1000)
-```
+``` 
 
-Si nous traçons l'histogramme des échantillons générés, nous verrons une image très similaire à celle montrée ci-dessus. Et si nous augmentons le nombre d'échantillons et le nombre de bins, nous pouvons générer une image de distribution normale plus proche de l'idéal :
+Si nous traçons l’histogramme des échantillons générés, nous verrons une image très semblable à celle présentée ci-dessus. En augmentant le nombre d’échantillons et le nombre de classes, nous pouvons obtenir une représentation de la loi normale plus proche de la forme idéale :
 
-![Distribution normale avec moyenne=0 et écart-type=1](../../../../translated_images/fr/normal-histogram.dfae0d67c202137d.webp)
+![Loi normale de moyenne=0 et d’écart-type=1](../../../../translated_images/fr/normal-histogram.dfae0d67c202137d.webp)
 
-*Distribution normale avec moyenne=0 et écart-type=1*
+*Loi normale de moyenne=0 et d’écart-type=1*
 
 ## Intervalles de confiance
 
-Lorsque nous parlons des poids des joueurs de baseball, nous supposons qu'il existe une certaine **variable aléatoire W** qui correspond à la distribution de probabilité idéale des poids de tous les joueurs de baseball (appelée **population**). Notre séquence de poids correspond à un sous-ensemble de tous les joueurs de baseball que nous appelons **échantillon**. Une question intéressante est : pouvons-nous connaître les paramètres de la distribution de W, c'est-à-dire la moyenne et la variance de la population ?
+Lorsque nous parlons du poids des joueurs de baseball, nous supposons qu’il existe une certaine **variable aléatoire W** qui correspond à la distribution de probabilité idéale des poids de tous les joueurs de baseball (appelée **population**). Notre série de poids correspond à un sous-ensemble de tous les joueurs de baseball, que nous appelons un **échantillon**. Une question intéressante se pose : pouvons-nous connaître les paramètres de la distribution de W, c’est-à-dire la moyenne et la variance de la population ?
 
-La réponse la plus simple serait de calculer la moyenne et la variance de notre échantillon. Cependant, il pourrait arriver que notre échantillon aléatoire ne représente pas précisément la population complète. Ainsi, il est logique de parler d'**intervalle de confiance**.
+La réponse la plus simple serait de calculer la moyenne et la variance de notre échantillon. Cependant, il se peut que notre échantillon aléatoire ne représente pas fidèlement l’ensemble de la population. Il est donc pertinent de parler d’un **intervalle de confiance**.
 
-> **Intervalle de confiance** est l'estimation de la vraie moyenne de la population donnée notre échantillon, qui est précise avec une certaine probabilité (ou **niveau de confiance**).
+> Un **intervalle de confiance à 95 %** est obtenu au moyen d’une procédure qui, sous réserve de ses hypothèses, inclurait la moyenne fixe de la population dans environ 95 % d’échantillons indépendants répétés. Cela ne signifie pas que 95 % des joueurs se trouvent dans l’intervalle, ni qu’un intervalle déjà calculé a 95 % de chances de contenir la moyenne.
 
-Supposons que nous ayons un échantillon X
+Dans des échantillons répétés, la moyenne de l’échantillon et les bornes de l’intervalle varient ; la moyenne de la population &mu; ne varie pas. Il faut un processus d’échantillonnage représentatif et des hypothèses d’indépendance appropriées. Un intervalle étroit ne peut pas corriger un échantillonnage biaisé.
 
-1</sub>, ..., X<sub>n</sub> de notre distribution. Chaque fois que nous tirons un échantillon de notre distribution, nous obtenons une valeur moyenne μ différente. Ainsi, μ peut être considéré comme une variable aléatoire. Un **intervalle de confiance** avec une confiance p est une paire de valeurs (L<sub>p</sub>,R<sub>p</sub>), telle que **P**(L<sub>p</sub>≤μ≤R<sub>p</sub>) = p, c'est-à-dire qu'il y a une probabilité p que la valeur moyenne mesurée se situe dans l'intervalle.
+Le notebook utilise un intervalle de **Student**. Pour des observations indépendantes et normalement distribuées, la moyenne de l’échantillon standardisée à l’aide de l’écart-type estimé suit la loi t de Student. Pour d’autres populations, il peut s’agir d’une approximation ; examinez la taille de l’échantillon, l’asymétrie et la dépendance.
 
-Il dépasse le cadre de cette introduction de discuter en détail de la manière dont ces intervalles de confiance sont calculés. Vous pouvez trouver plus de détails [sur Wikipédia](https://fr.wikipedia.org/wiki/Intervalle_de_confiance). En résumé, nous définissons la distribution de la moyenne d'échantillon calculée par rapport à la vraie moyenne de la population, appelée **distribution de Student**.
+> **Fait intéressant**: La loi de Student doit son nom au mathématicien William Sealy Gosset, qui a publié son article sous le pseudonyme « Student ». Il travaillait à la brasserie Guinness et, selon l’une des versions, son employeur ne voulait pas que le grand public sache qu’il utilisait des tests statistiques pour déterminer la qualité des matières premières.
 
-> **Fait intéressant** : La distribution de Student porte le nom du mathématicien William Sealy Gosset, qui a publié son article sous le pseudonyme "Student". Il travaillait dans la brasserie Guinness et, selon une version, son employeur ne voulait pas que le grand public sache qu'ils utilisaient des tests statistiques pour évaluer la qualité des matières premières.
+Pour un niveau de confiance p, prenez le quantile positif `(1+p)/2` de la loi t de Student à `n-1` degrés de liberté. L’intervalle est X&pm;A*D/&radic;n, où X est la moyenne de l’échantillon et D l’écart-type de l’échantillon.
 
-Si nous voulons estimer la moyenne μ de notre population avec une confiance p, nous devons prendre le *(1-p)/2-ème percentile* d'une distribution de Student A, qui peut être obtenu à partir de tables ou calculé à l'aide de fonctions intégrées dans des logiciels statistiques (par exemple Python, R, etc.). L'intervalle pour μ serait alors donné par X±A*D/√n, où X est la moyenne obtenue de l'échantillon, et D est l'écart-type.
+> **Remarque**: Nous omettons également la discussion d’un concept important : les [degrés de liberté](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), qui sont importants dans le contexte de la loi de Student. Vous pouvez consulter des ouvrages de statistique plus complets pour approfondir ce concept.
 
-> **Note** : Nous omettons également la discussion d'un concept important, celui des [degrés de liberté](https://fr.wikipedia.org/wiki/Degr%C3%A9s_de_libert%C3%A9_(statistiques)), qui est essentiel en relation avec la distribution de Student. Vous pouvez consulter des ouvrages plus complets sur les statistiques pour approfondir ce concept.
+Un exemple de calcul d’un intervalle de confiance pour les poids et les tailles est présenté dans les [notebooks associés](notebook.ipynb).
 
-Un exemple de calcul d'intervalle de confiance pour les poids et les tailles est donné dans les [notebooks associés](notebook.ipynb).
+| p | Poids moyen |
+|-----|-----------|
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
-| p    | Moyenne du poids |
-|------|------------------|
-| 0.85 | 201,73±0,94     |
-| 0.90 | 201,73±1,08     |
-| 0.95 | 201,73±1,28     |
+Les poids sont exprimés en livres et les tailles en pouces. Le fichier TSV fourni stocke **la taille avant le poids**. Nous omettons le poids manquant plutôt que d’inventer une valeur à partir du joueur précédent ; 1 033 poids observés contribuent à ces intervalles.
 
-Remarquez que plus la probabilité de confiance est élevée, plus l'intervalle de confiance est large.
+On remarque que plus le niveau de confiance est élevé, plus l’intervalle de confiance est large. 
 
-## Test d'hypothèses
+## Tests d’hypothèse 
 
-Dans notre ensemble de données sur les joueurs de baseball, il existe différents rôles de joueurs, qui peuvent être résumés ci-dessous (consultez le [notebook associé](notebook.ipynb) pour voir comment ce tableau peut être calculé) :
+Dans notre jeu de données sur les joueurs de baseball, on trouve différents postes, qui peuvent être résumés ci-dessous (consultez le [notebook associé](notebook.ipynb) pour voir comment ce tableau peut être calculé):
 
-| Rôle               | Taille   | Poids    | Nombre |
-|--------------------|----------|----------|--------|
-| Receveur           | 72,723684 | 204,328947 | 76     |
-| Frappeur désigné   | 74,222222 | 220,888889 | 18     |
-| Premier but        | 74,000000 | 213,109091 | 55     |
-| Voltigeur          | 73,010309 | 199,113402 | 194    |
-| Lanceur de relève  | 74,374603 | 203,517460 | 315    |
-| Deuxième but       | 71,362069 | 184,344828 | 58     |
-| Arrêt-court        | 71,903846 | 182,923077 | 52     |
-| Lanceur partant    | 74,719457 | 205,163636 | 221    |
-| Troisième but      | 73,044444 | 200,955556 | 45     |
+| Poste | Taille | Poids | Effectif |
+|------|--------|--------|-------|
+| Catcher | 72.723684 | 204.328947 | 76 |
+| Designated_Hitter | 74.222222 | 220.888889 | 18 |
+| First_Baseman | 74.000000 | 213.109091 | 55 |
+| Outfielder | 73.010309 | 199.113402 | 194 |
+| Relief_Pitcher | 74.374603 | 203.517460 | 315 |
+| Second_Baseman | 71.362069 | 184.344828 | 58 |
+| Shortstop | 71.903846 | 182.923077 | 52 |
+| Starting_Pitcher | 74.719457 | 205.163636 | 221 |
+| Third_Baseman | 73.044444 | 200.955556 | 45 |
 
-Nous pouvons remarquer que la taille moyenne des premiers buts est supérieure à celle des deuxièmes buts. Ainsi, nous pourrions être tentés de conclure que **les premiers buts sont plus grands que les deuxièmes buts**.
+On remarque que la taille moyenne des joueurs de première base est supérieure à celle des joueurs de deuxième base. Nous pourrions donc être tentés de conclure que **les joueurs de première base sont plus grands que ceux de deuxième base**.
 
-> Cette affirmation est appelée **une hypothèse**, car nous ne savons pas si ce fait est réellement vrai ou non.
+> Cette affirmation s’appelle **une hypothèse**, car nous ne savons pas si elle est réellement vraie ou non.
 
-Cependant, il n'est pas toujours évident de pouvoir tirer cette conclusion. D'après la discussion précédente, nous savons que chaque moyenne est associée à un intervalle de confiance, et cette différence peut donc simplement être une erreur statistique. Nous avons besoin d'une méthode plus formelle pour tester notre hypothèse.
+Cependant, il n’est pas toujours évident de savoir si nous pouvons tirer cette conclusion. Comme nous l’avons vu plus haut, chaque moyenne est associée à un intervalle de confiance ; cette différence pourrait donc simplement être une erreur statistique. Il nous faut une méthode plus formelle pour tester notre hypothèse.
 
-Calculons les intervalles de confiance séparément pour les tailles des premiers et deuxièmes buts :
+Calculons séparément les intervalles de confiance des tailles des joueurs de première et de deuxième base :
 
-| Confiance | Premiers buts | Deuxièmes buts |
-|-----------|---------------|----------------|
-| 0.85      | 73,62..74,38  | 71,04..71,69   |
-| 0.90      | 73,56..74,44  | 70,99..71,73   |
-| 0.95      | 73,47..74,53  | 70,92..71,81   |
+| Niveau de confiance | Joueurs de première base | Joueurs de deuxième base |
+|------------|---------------|----------------|
+| 0.85 | 73.62..74.38 | 71.04..71.69 |
+| 0.90 | 73.56..74.44 | 70.99..71.73 |
+| 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-Nous pouvons voir qu'à aucun niveau de confiance les intervalles ne se chevauchent. Cela prouve notre hypothèse selon laquelle les premiers buts sont plus grands que les deuxièmes buts.
+Les intervalles affichés ne se chevauchent pas, ce qui suggère une différence. Comparer des intervalles distincts ne revient pas à tester une différence, et aucune de ces approches ne prouve une affirmation concernant chaque joueur ou l’ensemble de la population.
 
-Plus formellement, le problème que nous résolvons est de voir si **deux distributions de probabilité sont identiques**, ou du moins ont les mêmes paramètres. Selon la distribution, nous devons utiliser différents tests pour cela. Si nous savons que nos distributions sont normales, nous pouvons appliquer le **[test t de Student](https://fr.wikipedia.org/wiki/Test_t_de_Student)**.
+Plus formellement, le problème que nous cherchons à résoudre consiste à déterminer si **deux distributions de probabilité sont identiques**, ou, du moins, si elles ont les mêmes paramètres. Selon la distribution, nous devons utiliser des tests différents. Si nous savons que nos distributions sont normales, nous pouvons appliquer le **[test t de Student](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-Dans le test t de Student, nous calculons ce qu'on appelle la **valeur t**, qui indique la différence entre les moyennes en tenant compte de la variance. Il est démontré que la valeur t suit une **distribution de Student**, ce qui nous permet d'obtenir la valeur seuil pour un niveau de confiance donné **p** (cela peut être calculé ou consulté dans des tables numériques). Nous comparons ensuite la valeur t à ce seuil pour approuver ou rejeter l'hypothèse.
+Ici, nous utilisons le **test t de Welch pour deux échantillons**, qui ne suppose pas que les variances des populations sont égales. Son hypothèse nulle est que les tailles moyennes des deux populations sont égales. La statistique t exprime la différence observée entre les moyennes relativement à son erreur standard estimée.
 
-En Python, nous pouvons utiliser le package **SciPy**, qui inclut la fonction `ttest_ind` (en plus de nombreuses autres fonctions statistiques utiles !). Cette fonction calcule la valeur t pour nous et effectue également la recherche inverse de la valeur de confiance p, de sorte que nous pouvons simplement examiner la confiance pour tirer une conclusion.
+La fonction de SciPy `ttest_ind(..., equal_var=False)` renvoie une statistique t et une valeur p bilatérale. La valeur p est la probabilité, **si l’hypothèse nulle et les hypothèses du test sont vérifiées**, , d’obtenir un résultat au moins aussi extrême que celui observé. Ce n’est pas la probabilité que l’hypothèse nulle soit vraie. Choisissez un seuil de signification avant le test et indiquez la différence en pouces ainsi que la valeur p.
 
-Par exemple, notre comparaison entre les tailles des premiers et deuxièmes buts nous donne les résultats suivants : 
+Par exemple, la comparaison des tailles des joueurs de première et de deuxième base donne les résultats suivants : 
+
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
-Dans notre cas, la valeur p est très faible, ce qui signifie qu'il existe des preuves solides soutenant que les premiers buts sont plus grands.
 
-Il existe également d'autres types d'hypothèses que nous pourrions vouloir tester, par exemple :
-* Prouver qu'un échantillon donné suit une distribution spécifique. Dans notre cas, nous avons supposé que les tailles sont distribuées normalement, mais cela nécessite une vérification statistique formelle.
-* Prouver qu'une valeur moyenne d'un échantillon correspond à une valeur prédéfinie.
-* Comparer les moyennes de plusieurs échantillons (par exemple, quelle est la différence des niveaux de bonheur entre différents groupes d'âge).
+La faible valeur p constitue un indice contre l’égalité des tailles moyennes, sous réserve des hypothèses du test. Dans cet échantillon, les joueurs de première base mesurent en moyenne environ 2,64 pouces de plus. Cette comparaison observationnelle ne démontre pas que le fait de jouer à un poste donné entraîne une différence de taille.
+
+Il existe également d’autres types d’hypothèses que nous pourrions vouloir tester, par exemple :
+
+* Évaluer si les données observées sont compatibles avec une distribution spécifiée ; ne pas rejeter l’hypothèse ne prouve pas que cette distribution est la bonne.
+* Tester une moyenne de population par rapport à une valeur spécifiée
+* Comparer les moyennes de plusieurs échantillons (par exemple, quelle est la différence de niveau de bonheur entre les différents groupes d’âge)
 
 ## Loi des grands nombres et théorème central limite
 
-L'une des raisons pour lesquelles la distribution normale est si importante est le **théorème central limite**. Supposons que nous ayons un grand échantillon de N valeurs indépendantes X<sub>1</sub>, ..., X<sub>N</sub>, échantillonnées à partir de n'importe quelle distribution avec une moyenne μ et une variance σ<sup>2</sup>. Alors, pour un N suffisamment grand (en d'autres termes, lorsque N→∞), la moyenne Σ<sub>i</sub>X<sub>i</sub> sera distribuée normalement, avec une moyenne μ et une variance σ<sup>2</sup>/N.
+Le **théorème central limite** explique pourquoi les moyennes peuvent être approximées par une loi normale. Pour des observations indépendantes et identiquement distribuées, ayant une moyenne finie &mu; et une variance positive finie &sigma;<sup>2</sup>, la moyenne d’échantillon standardisée tend vers une loi normale lorsque N augmente. Pour N suffisamment grand, la moyenne d’échantillon `(X₁ + ... + Xₙ)/N` suit approximativement une loi normale de moyenne &mu; et de variance &sigma;<sup>2</sup>/N.
 
-> Une autre façon d'interpréter le théorème central limite est de dire que, quelle que soit la distribution, lorsque vous calculez la moyenne d'une somme de valeurs de variables aléatoires, vous obtenez une distribution normale.
+> Ce résultat concerne la distribution des moyennes d’échantillons répétées, et non celle des observations d’origine. Il ne s’applique pas aux observations arbitrairement dépendantes ni aux distributions de variance infinie sans conditions supplémentaires.
 
-D'après le théorème central limite, il s'ensuit également que, lorsque N→∞, la probabilité que la moyenne de l'échantillon soit égale à μ devient 1. Cela est connu sous le nom de **loi des grands nombres**.
+La **loi des grands nombres** est un résultat distinct : sous certaines hypothèses, la moyenne d’échantillon se rapproche autant que l’on veut de &mu; à mesure que la taille de l’échantillon augmente. Elle ne garantit pas une égalité exacte pour un échantillon fini.
 
 ## Covariance et corrélation
 
-L'une des tâches de la science des données est de trouver des relations entre les données. Nous disons que deux séries **corrèlent** lorsqu'elles présentent un comportement similaire au même moment, c'est-à-dire qu'elles augmentent/diminuent simultanément, ou qu'une série augmente lorsque l'autre diminue, et vice versa. En d'autres termes, il semble y avoir une relation entre les deux séries.
+L’une des tâches de la science des données consiste à trouver des relations entre les données. Nous disons que deux suites sont **corrélées** lorsqu’elles présentent un comportement similaire au même moment, c’est-à-dire qu’elles augmentent ou/diminuent simultanément, ou que l’une augmente lorsque l’autre diminue, et inversement. Autrement dit, il semble exister une relation entre les deux suites.
 
-> La corrélation n'indique pas nécessairement une relation causale entre deux séries ; parfois, les deux variables peuvent dépendre d'une cause externe, ou il peut s'agir d'une simple coïncidence. Cependant, une forte corrélation mathématique est une bonne indication que deux variables sont d'une certaine manière connectées.
+> Une corrélation seule n’établit pas de lien de causalité. Des variables confondantes, des effets de sélection et le hasard peuvent produire une association. Tracez les données et examinez la manière dont elles ont été recueillies avant d’interpréter une corrélation.
 
-Mathématiquement, le concept principal qui montre la relation entre deux variables aléatoires est la **covariance**, qui est calculée comme suit : Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Nous calculons l'écart des deux variables par rapport à leurs valeurs moyennes, puis le produit de ces écarts. Si les deux variables dévient ensemble, le produit sera toujours une valeur positive, ce qui donnera une covariance positive. Si les deux variables dévient de manière désynchronisée (c'est-à-dire qu'une diminue en dessous de la moyenne lorsque l'autre augmente au-dessus de la moyenne), nous obtiendrons toujours des nombres négatifs, ce qui donnera une covariance négative. Si les écarts ne sont pas dépendants, ils s'annuleront approximativement à zéro.
+ Mathématiquement, le concept principal qui exprime la relation entre deux variables aléatoires est la **covariance**, qui se calcule ainsi : Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Nous calculons l’écart de chaque variable par rapport à sa moyenne, puis nous multiplions ces écarts. Si les deux variables s’écartent de leur moyenne dans le même sens, leur produit est toujours positif, ce qui donne une covariance positive. Si les deux variables s’écartent dans des sens opposés (c’est-à-dire si l’une est inférieure à la moyenne lorsque l’autre lui est supérieure), les produits sont toujours négatifs, ce qui donne une covariance négative. Si les écarts ne dépendent pas l’un de l’autre, leur somme sera approximativement nulle.
 
-La valeur absolue de la covariance ne nous dit pas grand-chose sur l'ampleur de la corrélation, car elle dépend de la magnitude des valeurs réelles. Pour la normaliser, nous pouvons diviser la covariance par l'écart-type des deux variables, pour obtenir la **corrélation**. L'avantage est que la corrélation est toujours dans la plage de [-1,1], où 1 indique une forte corrélation positive entre les valeurs, -1 une forte corrélation négative, et 0 aucune corrélation (les variables sont indépendantes).
+La covariance dépend des unités de mesure. En divisant par les deux écarts-types, on obtient la **corrélation de Pearson**, comprise entre -1 et 1 lorsque les deux variables ont une variance non nulle. Les valeurs 1 et -1 indiquent des relations linéaires positives et négatives parfaites ; 0 signifie qu’il n’y a pas de relation linéaire, **et non qu’il y a indépendance**. Par exemple, X et X² peuvent avoir une corrélation nulle lorsque la distribution de X est symétrique, tout en étant dépendantes.
 
-**Exemple** : Nous pouvons calculer la corrélation entre les poids et les tailles des joueurs de baseball à partir de l'ensemble de données mentionné ci-dessus :
+**Exemple**: Nous pouvons calculer la corrélation entre le poids et la taille des joueurs de baseball à partir du jeu de données mentionné ci-dessus :
+
 ```python
-print(np.corrcoef(weights,heights))
-```
-En résultat, nous obtenons une **matrice de corrélation** comme celle-ci :
-```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+complete = df[['Weight', 'Height']].dropna()
+print(complete.corr().to_numpy())
 ```
 
-> La matrice de corrélation C peut être calculée pour n'importe quel nombre de séries d'entrée S<sub>1</sub>, ..., S<sub>n</sub>. La valeur de C<sub>ij</sub> est la corrélation entre S<sub>i</sub> et S<sub>j</sub>, et les éléments diagonaux sont toujours égaux à 1 (ce qui correspond également à l'auto-corrélation de S<sub>i</sub>).
+On obtient ainsi une **matrice de corrélation** comme celle-ci :
 
-Dans notre cas, la valeur 0,53 indique qu'il existe une certaine corrélation entre le poids et la taille d'une personne. Nous pouvons également tracer un nuage de points d'une valeur par rapport à l'autre pour voir visuellement la relation :
+```text
+[[1.         0.53188586]
+ [0.53188586 1.        ]]
+```
 
-![Relation entre poids et taille](../../../../translated_images/fr/weight-height-relationship.3f06bde4ca2aba99.webp)
+> Dans une matrice de corrélation C, C<sub>ij</sub> est la corrélation entre les variables S<sub>i</sub> et S<sub>j</sub>. Les éléments diagonaux valent 1 lorsque la variable présente une variance non nulle et qu’un nombre suffisant d’observations valides est disponible. Les colonnes constantes ou comportant trop peu d’observations peuvent plutôt produire des éléments (`NaN`) non définis.
 
-> Plus d'exemples de corrélation et de covariance peuvent être trouvés dans le [notebook associé](notebook.ipynb).
+Dans notre cas, la valeur 0,53 indique qu’il existe une certaine corrélation entre le poids et la taille d’une personne. Nous pouvons également tracer une valeur en fonction de l’autre afin de visualiser cette relation :
+
+![Relation entre le poids et la taille](../../../../translated_images/fr/weight-height-relationship.3f06bde4ca2aba99.webp)
+
+> Vous trouverez d’autres exemples de corrélation et de covariance dans le [notebook associé](notebook.ipynb).
 
 ## Conclusion
 
 Dans cette section, nous avons appris :
 
-* les propriétés statistiques de base des données, telles que la moyenne, la variance, le mode et les quartiles
-* les différentes distributions de variables aléatoires, y compris la distribution normale
+* les propriétés statistiques fondamentales des données, comme la moyenne, la variance, le mode et les quartiles
+* différentes distributions de variables aléatoires, notamment la loi normale
 * comment trouver la corrélation entre différentes propriétés
-* comment utiliser des outils mathématiques et statistiques pour prouver certaines hypothèses
-* comment calculer des intervalles de confiance pour une variable aléatoire à partir d'un échantillon de données
+* comment utiliser des tests statistiques pour évaluer les éléments en faveur d’hypothèses, sans prétendre les prouver,
+* comment calculer des intervalles de confiance pour une variable aléatoire à partir d’un échantillon de données
 
-Bien que cette liste ne soit pas exhaustive des sujets existant dans les probabilités et les statistiques, elle devrait suffire à vous donner un bon départ dans ce cours.
+Bien que cette liste des sujets abordés en probabilités et en statistique soit loin d’être exhaustive, elle devrait vous permettre de bien commencer ce cours.
 
 ## 🚀 Défi
 
-Utilisez le code d'exemple dans le notebook pour tester d'autres hypothèses :
-1. Les premiers buts sont plus âgés que les deuxièmes buts.
-2. Les premiers buts sont plus grands que les troisièmes buts.
-3. Les arrêts-courts sont plus grands que les deuxièmes buts.
+Utilisez le code d’exemple du notebook pour tester les autres hypothèses suivantes : 
 
-## [Quiz post-cours](https://ff-quizzes.netlify.app/fr/ds/quiz/7)
+1. Les joueurs de première base sont plus âgés que ceux de deuxième base
+2. Les joueurs de première base sont plus grands que ceux de troisième base
+3. Les arrêts-courts sont plus grands que les joueurs de deuxième base
 
-## Révision et auto-apprentissage
+## [Quiz de fin de cours](https://ff-quizzes.netlify.app/en/ds/quiz/7)
 
-Les probabilités et les statistiques sont un sujet si vaste qu'il mérite son propre cours. Si vous souhaitez approfondir la théorie, vous pouvez continuer à lire certains des livres suivants :
+## Révision et étude autonome
 
-1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) de l'Université de New York propose d'excellentes notes de cours [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (disponibles en ligne).
-1. [Peter et Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[code d'exemple en R](https://github.com/andrewgbruce/statistics-for-data-scientists)].
-1. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[code d'exemple en R](https://github.com/PacktPublishing/Statistics-for-Data-Science)].
+Les probabilités et les statistiques constituent un domaine si vaste qu’il mérite un cours à part entière. Si vous souhaitez approfondir la théorie, vous pouvez poursuivre votre lecture avec les ouvrages suivants :
+
+1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) de l’université de New York propose d’excellentes notes de cours [Probabilités et statistiques pour la science des données](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (disponible en ligne)
+1. [Peter et Andrew Bruce. Statistiques pratiques pour les scientifiques des données.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[code d’exemple en R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
+1. [James D. Miller. Statistiques pour la science des données](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[code d’exemple en R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
 
 ## Devoir
 
@@ -267,5 +284,7 @@ Cette leçon a été rédigée avec ♥️ par [Dmitry Soshnikov](http://soshnik
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de faire appel à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

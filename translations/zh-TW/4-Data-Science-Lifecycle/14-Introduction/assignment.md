@@ -1,26 +1,34 @@
-# 評估數據集
+# 評估資料集
 
-一位客戶向您的團隊尋求幫助，調查紐約市計程車乘客的季節性消費習慣。
+有位客戶請你們團隊協助調查紐約市計程車乘客的季節性消費習慣。
 
-他們想知道：**紐約市的黃計程車乘客在冬季還是夏季給司機的小費更多？**
+他們想知道： **紐約市的黃色計程車乘客在冬季還是夏季會給司機更多小費?**
 
-您的團隊目前處於數據科學生命週期的[捕捉階段](Readme.md#Capturing)，而您負責處理數據集。您已獲得一個筆記本和[數據](../../../../data/taxi.csv)進行探索。
+你們團隊目前處於 [蒐集](README.md#capturing) 資料科學生命週期的階段，而你負責處理資料集。你收到了一份筆記本和 [資料](../../../../data/taxi.csv) 供你探索。
 
-在此目錄中，有一個[筆記本](../../../../4-Data-Science-Lifecycle/14-Introduction/notebook.ipynb)，使用 Python 從[紐約市計程車與禮車委員會](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets)載入黃計程車行程數據。
-您也可以使用文字編輯器或像 Excel 這樣的電子表格軟體打開計程車數據文件。
+此目錄中有一份 [筆記本](notebook.ipynb) 使用 Python 從 [紐約市計程車暨禮車委員會](https://learn.microsoft.com/azure/open-datasets/dataset-taxi-yellow).
+載入黃色計程車行程資料。你也可以用文字編輯器或 Excel 等試算表軟體開啟計程車資料檔。
 
-## 指導說明
+## 說明
 
-- 評估此數據集中的數據是否能幫助回答問題。
-- 探索[紐約市開放數據目錄](https://data.cityofnewyork.us/browse?sortBy=most_accessed&utf8=%E2%9C%93)。識別一個可能有助於回答客戶問題的額外數據集。
-- 撰寫 3 個您會向客戶提出的問題，以便更清楚地了解問題並獲得更多澄清。
+- 評估此資料集中的資料是否能協助回答問題。
+- 探索 [紐約市開放資料目錄](https://data.cityofnewyork.us/browse)。找出另一個可能有助於回答客戶問題的資料集。
+- 寫下三個你會詢問客戶、以釐清問題的問題。
 
-請參考[數據集字典](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf)和[用戶指南](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf)，以獲取有關數據的更多信息。
+參考 [資料字典](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) 和 [使用者指南](https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) 以取得更多資訊。
 
 ## 評分標準
 
-卓越 | 足夠 | 需要改進
---- | --- | ---
+| 評量項目 | 優異 | 尚可 | 需要改進 |
+| --- | --- | --- | --- |
+| 資料適用性 | 檢查日期、單位、缺失值和 200 筆樣本；區分此樣本與紐約市所有行程。說明記錄的小費不包含現金小費。 | 檢查日期和相關欄位；指出至少一項限制。 | 未經查證便假設此樣本代表所有行程。 |
+| 補充證據 | 引用另一個資料集，並說明其連結鍵、涵蓋範圍，以及它如何協助回答問題。 | 指出相關資料集及其用途。 | 未提供資料來源，或未說明與問題的關聯。 |
+| 利害關係人問題 | 提出三個不同的問題，涵蓋「更多」的意義 (金額或百分比)、研究對象/時間範圍和預期決策。 | 提出三個相關問題，但部分內容重疊。 | 提出少於三個相關問題。 |
+| 結論 | 說明是否需要更多證據，但不宣稱季節造成影響。 | 提出結論並指出一項限制。 | 在缺乏支持的情況下，判定哪個季節較高。 |
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

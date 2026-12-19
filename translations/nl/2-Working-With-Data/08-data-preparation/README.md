@@ -1,37 +1,50 @@
-# Werken met Data: Data Voorbereiding
+# Werken met gegevens: gegevens voorbereiden
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/08-DataPreparation.e3b185c37958e964.webp)|
+|![ Schetsnotitie van [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/08-DataPreparation.e3b185c37958e964.webp)|
 |:---:|
-|Data Voorbereiding - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
+|Gegevens voorbereiden - _Schetsnotitie van [@nitya](https://twitter.com/nitya)_ |
 
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/14)
+## [Kennistoets voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ds/quiz/14)
 
-Afhankelijk van de bron kan ruwe data inconsistenties bevatten die uitdagingen opleveren bij analyse en modellering. Met andere woorden, deze data kan worden gecategoriseerd als "vervuild" en moet worden opgeschoond. Deze les richt zich op technieken voor het opschonen en transformeren van data om uitdagingen zoals ontbrekende, onnauwkeurige of onvolledige data aan te pakken. Onderwerpen die in deze les worden behandeld, maken gebruik van Python en de Pandas-bibliotheek en worden [gedemonstreerd in het notebook](../../../../2-Working-With-Data/08-data-preparation/notebook.ipynb) binnen deze map.
 
-## Het belang van het opschonen van data
 
-- **Gebruiksgemak en herbruikbaarheid**: Wanneer data goed georganiseerd en genormaliseerd is, is het eenvoudiger om te zoeken, te gebruiken en te delen met anderen.
+Afhankelijk van de herkomst kunnen ruwe gegevens inconsistenties bevatten die problemen veroorzaken bij analyse en modellering. Met andere woorden: deze gegevens kunnen als ‘vuil’ worden aangemerkt en moeten worden opgeschoond. Deze les richt zich op technieken voor het opschonen en transformeren van gegevens om problemen met ontbrekende, onjuiste of onvolledige gegevens aan te pakken. De onderwerpen in deze les maken gebruik van Python en de Pandas-bibliotheek en worden [gedemonstreerd in het notebook](notebook.ipynb) in deze map.
 
-- **Consistentie**: Data science vereist vaak het werken met meerdere datasets, waarbij datasets uit verschillende bronnen moeten worden samengevoegd. Door ervoor te zorgen dat elke dataset een gemeenschappelijke standaardisatie heeft, blijft de data bruikbaar wanneer ze worden samengevoegd tot één dataset.
+Gebruik de Python-vereisten uit de hoofdmap en voer de code uit vanuit de map van deze les. Het notebook veroorzaakt bewust een fout `TypeError` bij het optellen van een array met `None`; lees de uitleg en ga daarna verder met de volgende cel. Deze ene cel is gemarkeerd als `raises-exception` voor begrensde validatie. Oefencellen met alleen opmerkingen en de laatste TODO zijn werk voor de student, geen uitgewerkte oplossingen.
 
-- **Modelnauwkeurigheid**: Data die is opgeschoond, verbetert de nauwkeurigheid van modellen die ervan afhankelijk zijn.
+Wijs gevulde kolommen expliciet toe, bijvoorbeeld `df['age'] = df['age'].fillna(df['age'].median())`. Gebruik niet `df['age'].fillna(..., inplace=True)`: het aanpassen van een geselecteerde Series werkt niet betrouwbaar door in de bovenliggende gegevens, met name bij pandas Copy-on-Write. Voorwaarts en/achterwaarts vullen gebruikt `.ffill()` en `.bfill()`; gebruik dit alleen als de rijvolgorde een betekenisvolle samenhang heeft.
 
-## Veelvoorkomende schoonmaakdoelen en strategieën
+Voor bijna-duplicaten `.str.strip()` verwijdert alleen de spaties aan de uiteinden; `.str.replace(r'\s+', ' ', regex=True).str.strip()` verwijdert ook meerdere interne spaties. Overeenkomende namen zijn kandidaten voor controle, **geen unieke persoons-ID's**. Het notebook markeert kandidaten en behoudt verschillende ID's en aankoopregistraties, in plaats van personen stilzwijgend te verwijderen.
 
-- **Een dataset verkennen**: Het verkennen van data, wat wordt behandeld in een [latere les](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/4-Data-Science-Lifecycle/15-analyzing), kan helpen om data te ontdekken die moet worden opgeschoond. Het visueel observeren van waarden binnen een dataset kan verwachtingen scheppen over hoe de rest eruit zal zien of een idee geven van de problemen die kunnen worden opgelost. Verkenning kan bestaan uit eenvoudige query's, visualisaties en steekproeven.
+## Leerdoelen en vereisten
 
-- **Formatteren**: Afhankelijk van de bron kan data inconsistenties bevatten in hoe het wordt gepresenteerd. Dit kan problemen veroorzaken bij het zoeken naar en weergeven van waarden, waarbij de data wel zichtbaar is in de dataset, maar niet correct wordt weergegeven in visualisaties of queryresultaten. Veelvoorkomende formatteringsproblemen omvatten het oplossen van witruimtes, datums en datatypes. Het oplossen van formatteringsproblemen is meestal de verantwoordelijkheid van de gebruikers van de data. Bijvoorbeeld, standaarden over hoe datums en getallen worden gepresenteerd, kunnen per land verschillen.
+Na les 07 kun je ontbrekende waarden inspecteren, een opschoningsstrategie kiezen en onderbouwen, en onderscheid maken tussen een dubbele registratie en een mogelijk gedeelde naam. De Python-omgeving in de hoofdmap bevat de benodigde bibliotheken; er is geen serviceaccount nodig. Behoud de oorspronkelijke waarden en licht elke transformatie toe, zodat iemand anders je keuzes kan beoordelen.
 
-- **Duplicaties**: Data die meer dan één keer voorkomt, kan onnauwkeurige resultaten opleveren en moet meestal worden verwijderd. Dit komt vaak voor bij het samenvoegen van twee of meer datasets. Er zijn echter gevallen waarin duplicatie in samengevoegde datasets extra informatie kan bevatten en mogelijk behouden moet blijven.
+## Het belang van gegevens opschonen
 
-- **Ontbrekende data**: Ontbrekende data kan onnauwkeurigheden veroorzaken, evenals zwakke of bevooroordeelde resultaten. Soms kan dit worden opgelost door de data opnieuw te laden, de ontbrekende waarden in te vullen met berekeningen en code zoals Python, of simpelweg de waarde en bijbehorende data te verwijderen. Er zijn talloze redenen waarom data kan ontbreken, en de acties die worden ondernomen om deze ontbrekende waarden op te lossen, kunnen afhangen van hoe en waarom ze zijn verdwenen.
+- **Gebruiksgemak en hergebruik**: Wanneer gegevens goed zijn geordend en genormaliseerd, zijn ze gemakkelijker te doorzoeken, te gebruiken en met anderen te delen.
 
-## Informatie over DataFrames verkennen
-> **Leerdoel:** Aan het einde van deze subsectie moet je comfortabel zijn met het vinden van algemene informatie over de data die is opgeslagen in pandas DataFrames.
+- **Consistentie**: Bij datawetenschap moet je vaak met meerdere datasets werken, die uit verschillende bronnen afkomstig kunnen zijn en met elkaar moeten worden samengevoegd. Door ervoor te zorgen dat elke afzonderlijke dataset op dezelfde manier is gestandaardiseerd, blijven de gegevens bruikbaar wanneer ze worden samengevoegd tot één dataset.
 
-Zodra je je data hebt geladen in pandas, zal deze waarschijnlijk in een DataFrame staan (zie de vorige [les](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/07-python#dataframe) voor een gedetailleerd overzicht). Maar als de dataset in je DataFrame 60.000 rijen en 400 kolommen heeft, hoe begin je dan een idee te krijgen van waar je mee werkt? Gelukkig biedt [pandas](https://pandas.pydata.org/) enkele handige tools om snel algemene informatie over een DataFrame te bekijken, naast de eerste en laatste paar rijen.
+- **Modelkwaliteit**: Passende opschoning kan de modelkwaliteit verbeteren; ongefundeerde imputatie of verwijdering kan ook vertekening veroorzaken. Pas aangeleerde voorbewerking alleen toe op trainingsgegevens en beoordeel het effect ervan, in plaats van aan te nemen dat elke opschoningsstap helpt.
 
-Om deze functionaliteit te verkennen, importeren we de Python scikit-learn bibliotheek en gebruiken we een iconische dataset: de **Iris dataset**.
+## Veelvoorkomende doelen en strategieën voor opschoning
+
+- **Een dataset verkennen**: Gegevensverkenning, die aan bod komt in een [latere les](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/4-Data-Science-Lifecycle/15-analyzing) kan je helpen gegevens te ontdekken die moeten worden opgeschoond. Door waarden in een dataset visueel te bekijken, kun je verwachtingen vormen over hoe de rest eruitziet of problemen ontdekken die kunnen worden opgelost. Verkennen kan bestaan uit eenvoudige query's, visualisaties en steekproeven.
+
+-  **Opmaak**: Afhankelijk van de bron kunnen gegevens inconsistenties vertonen in de manier waarop ze worden weergegeven. Dit kan problemen veroorzaken bij het zoeken naar en weergeven van waarden: ze zijn wel in de dataset aanwezig, maar worden niet goed weergegeven in visualisaties of queryresultaten. Veelvoorkomende opmaakproblemen hebben te maken met witruimte, datums en gegevenstypen. Het oplossen van opmaakproblemen is doorgaans aan degenen die de gegevens gebruiken. Zo kunnen de standaarden voor de weergave van datums en getallen per land verschillen. 
+
+- **Duplicaten**: Dubbele rijen kunnen het gevolg zijn van een onbedoelde herhaalde import, een legitieme herhaalde gebeurtenis of een één-op-veel-join. Bepaal wat één registratie voorstelt voordat je iets verwijdert. Controleer identificatoren en totalen om dubbele registraties te onderscheiden van herhaalde waarden.
+
+- **Ontbrekende gegevens**: Ontbrekende gegevens kunnen onnauwkeurigheden en zwakke of vertekende resultaten veroorzaken. Soms kun je dit oplossen door de gegevens opnieuw te laden, ontbrekende waarden aan te vullen met berekeningen en code zoals Python, of door de waarde en bijbehorende gegevens simpelweg te verwijderen. Er zijn allerlei redenen waarom gegevens kunnen ontbreken, en de stappen om die ontbrekende waarden aan te pakken hangen mogelijk af van hoe en waarom ze in eerste instantie ontbraken. 
+
+## Informatie over een DataFrame verkennen
+>
+> **Leerdoel:** Aan het einde van deze subsectie kun je algemene informatie vinden over de gegevens in pandas-DataFrames.
+
+Zodra je gegevens in pandas hebt geladen, staan ze vrijwel zeker in een DataFrame(raadpleeg de vorige [les](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/07-python#dataframe) voor een gedetailleerd overzicht). Maar als de dataset in je DataFrame 60.000 rijen en 400 kolommen heeft, hoe krijg je dan een idee van waar je mee werkt? Gelukkig [biedt pandas](https://pandas.pydata.org/) handige hulpmiddelen om snel algemene informatie over een DataFrame te bekijken, naast de eerste en laatste paar rijen.
+
+Om deze functionaliteit te verkennen, importeren we de Python-bibliotheek scikit-learn en gebruiken we een iconische dataset: de **Iris-dataset**.
 
 ```python
 import pandas as pd
@@ -40,19 +53,22 @@ from sklearn.datasets import load_iris
 iris = load_iris()
 iris_df = pd.DataFrame(data=iris['data'], columns=iris['feature_names'])
 ```
-|                                        |sepal lengte (cm)|sepal breedte (cm)|petal lengte (cm)|petal breedte (cm)|
-|----------------------------------------|-----------------|------------------|-----------------|------------------|
-|0                                       |5.1              |3.5               |1.4              |0.2               |
-|1                                       |4.9              |3.0               |1.4              |0.2               |
-|2                                       |4.7              |3.2               |1.3              |0.2               |
-|3                                       |4.6              |3.1               |1.5              |0.2               |
-|4                                       |5.0              |3.6               |1.4              |0.2               |
 
-- **DataFrame.info**: Om te beginnen wordt de `info()`-methode gebruikt om een samenvatting van de inhoud in een `DataFrame` af te drukken. Laten we deze dataset bekijken om te zien wat we hebben:
+|                                        |kelkbladlengte (cm)|kelkbladbreedte (cm)|kroonbladlengte (cm)|kroonbladbreedte (cm)|
+|----------------------------------------|-----------------|----------------|-----------------|----------------|
+|0                                       |5.1              |3.5             |1.4              |0.2             |
+|1                                       |4.9              |3.0             |1.4              |0.2             |
+|2                                       |4.7              |3.2             |1.3              |0.2             |
+|3                                       |4.6              |3.1             |1.5              |0.2             |
+|4                                       |5.0              |3.6             |1.4              |0.2             |
+
+- **DataFrame.info**: Om te beginnen wordt de `info()` methode gebruikt om een samenvatting af te drukken van de inhoud van een `DataFrame`. Laten we deze dataset bekijken om te zien wat erin staat:
+
 ```python
 iris_df.info()
 ```
-```
+
+```text
 RangeIndex: 150 entries, 0 to 149
 Data columns (total 4 columns):
  #   Column             Non-Null Count  Dtype  
@@ -64,13 +80,16 @@ Data columns (total 4 columns):
 dtypes: float64(4)
 memory usage: 4.8 KB
 ```
-Hieruit weten we dat de *Iris* dataset 150 items heeft in vier kolommen zonder lege waarden. Alle data is opgeslagen als 64-bits floating-point getallen.
 
-- **DataFrame.head()**: Vervolgens gebruiken we de `head()`-methode om de daadwerkelijke inhoud van de `DataFrame` te bekijken. Laten we de eerste paar rijen van onze `iris_df` bekijken:
+Hieruit weten we dat de *Iris-* dataset 150 gegevenspunten in vier kolommen bevat, zonder null-waarden. Alle gegevens zijn opgeslagen als 64-bits getallen met drijvende komma.
+
+- **DataFrame.head()**: Vervolgens gebruiken we de `DataFrame`om de daadwerkelijke inhoud van de `head()` methode te bekijken. Laten we eens kijken hoe de eerste paar rijen van onze `iris_df` eruitzien:
+
 ```python
 iris_df.head()
 ```
-```
+
+```text
    sepal length (cm)  sepal width (cm)  petal length (cm)  petal width (cm)
 0                5.1               3.5                1.4               0.2
 1                4.9               3.0                1.4               0.2
@@ -78,11 +97,14 @@ iris_df.head()
 3                4.6               3.1                1.5               0.2
 4                5.0               3.6                1.4               0.2
 ```
-- **DataFrame.tail()**: Omgekeerd gebruiken we de `tail()`-methode om de laatste paar rijen van de `DataFrame` te bekijken:
+
+- **DataFrame.tail()**: Omgekeerd gebruiken we de `DataFrame`om de laatste paar rijen van de `tail()` methode te bekijken:
+
 ```python
 iris_df.tail()
 ```
-```
+
+```text
      sepal length (cm)  sepal width (cm)  petal length (cm)  petal width (cm)
 145                6.7               3.0                5.2               2.3
 146                6.3               2.5                5.0               1.9
@@ -90,52 +112,60 @@ iris_df.tail()
 148                6.2               3.4                5.4               2.3
 149                5.9               3.0                5.1               1.8
 ```
-> **Conclusie:** Zelfs door alleen naar de metadata over de informatie in een DataFrame of de eerste en laatste paar waarden te kijken, kun je direct een idee krijgen van de grootte, vorm en inhoud van de data waarmee je werkt.
 
-## Omgaan met ontbrekende data
-> **Leerdoel:** Aan het einde van deze subsectie moet je weten hoe je null-waarden in DataFrames kunt vervangen of verwijderen.
+> **Kort samengevat:** Zelfs door alleen de metadata over de informatie in een DataFrame of de eerste en laatste paar waarden ervan te bekijken, krijg je meteen een idee van de omvang, vorm en inhoud van de gegevens waarmee je werkt.
 
-Meestal bevatten de datasets die je wilt gebruiken (of moet gebruiken) ontbrekende waarden. Hoe je met ontbrekende data omgaat, brengt subtiele afwegingen met zich mee die je uiteindelijke analyse en resultaten in de echte wereld kunnen beïnvloeden.
+## Omgaan met ontbrekende gegevens
+>
+> **Leerdoel:** Aan het einde van deze subsectie weet je hoe je null-waarden in DataFrames kunt vervangen of verwijderen.
 
-Pandas gaat op twee manieren om met ontbrekende waarden. De eerste heb je al eerder gezien in vorige secties: `NaN`, of Not a Number. Dit is eigenlijk een speciale waarde die deel uitmaakt van de IEEE floating-point specificatie en wordt alleen gebruikt om ontbrekende floating-point waarden aan te geven.
+Veel datasets bevatten ontbrekende waarden. De manier waarop je daarmee omgaat, kan zowel je analyse als de daarop gebaseerde beslissingen beïnvloeden.
 
-Voor ontbrekende waarden anders dan floats gebruikt pandas het Python `None`-object. Hoewel het verwarrend kan lijken dat je twee verschillende soorten waarden tegenkomt die in wezen hetzelfde zeggen, zijn er goede programmatische redenen voor dit ontwerp en stelt het pandas in staat een goed compromis te bieden voor de meeste gevallen. Desondanks hebben zowel `None` als `NaN` beperkingen waarmee je rekening moet houden met betrekking tot hoe ze kunnen worden gebruikt.
+Een markering die je al hebt gezien, is `NaN`, oftewel Not a Number (geen getal). Dit is een speciale waarde met drijvende komma die pandas vaak gebruikt om een ontbrekende numerieke waarneming aan te geven.
 
-Lees meer over `NaN` en `None` in het [notebook](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/4-Data-Science-Lifecycle/15-analyzing/notebook.ipynb)!
+De markering voor ontbrekende waarden hangt af van het dtype: kolommen met getallen met drijvende komma gebruiken vaak `NaN`, datum- en tijdkolommen gebruiken `NaT`, en nullable pandas-typen kunnen `pd.NA`gebruiken. Python `None` kan ook voorkomen in objectkolommen of worden omgezet naar de ontbrekende-waardenmarkering van de kolom. Gebruik `isna()`/`notna()` in plaats van waarden rechtstreeks met deze markeringen te vergelijken, en controleer het dtype voordat je een bewerking kiest.
 
-- **Null-waarden detecteren**: In `pandas` zijn de methoden `isnull()` en `notnull()` je primaire methoden om null-data te detecteren. Beide retourneren Booleaanse maskers over je data. We zullen `numpy` gebruiken voor `NaN`-waarden:
+Verken `NaN` en `None` in het [notebook](notebook.ipynb)van deze les. De opzettelijke `TypeError` demonstreert een NumPy-objectarray, niet het gedrag van elke pandas-reductie.
+
+- **Null-waarden detecteren**: In `pandas`zijn de methoden `isnull()` en `notnull()` je belangrijkste methoden om null-gegevens te detecteren. Beide geven Booleaanse maskers voor je gegevens terug. We gebruiken `numpy` voor `NaN` waarden:
+
 ```python
 import numpy as np
 
 example1 = pd.Series([0, np.nan, '', None])
 example1.isnull()
 ```
-```
+
+```text
 0    False
 1     True
 2    False
 3     True
 dtype: bool
 ```
-Kijk goed naar de uitvoer. Verrast iets je? Hoewel `0` een aritmetische null is, is het toch een geldig geheel getal en pandas behandelt het als zodanig. `''` is iets subtieler. Hoewel we het in Sectie 1 gebruikten om een lege stringwaarde weer te geven, is het toch een stringobject en geen weergave van null volgens pandas.
 
-Laten we dit nu omdraaien en deze methoden gebruiken zoals je ze in de praktijk zult gebruiken. Je kunt Booleaanse maskers direct gebruiken als een ``Series`` of ``DataFrame``-index, wat handig kan zijn bij het werken met geïsoleerde ontbrekende (of aanwezige) waarden.
+Bekijk de uitvoer goed. Nul is een geldige waarde, geen ontbrekende waarde. De lege tekenreeks `''` wordt hier ook als een aanwezige waarde behandeld. Als je gegevensbron een lege tekenreeks gebruikt voor ‘onbekend’, leg die afspraak dan vast en zet deze expliciet om in een markering voor ontbrekende waarden voordat je de gegevens analyseert.
 
-> **Conclusie**: Zowel de `isnull()`- als de `notnull()`-methoden produceren vergelijkbare resultaten wanneer je ze gebruikt in `DataFrame`s: ze tonen de resultaten en de index van die resultaten, wat je enorm zal helpen bij het worstelen met je data.
+Laten we dit nu omdraaien en deze methoden gebruiken op een manier die meer lijkt op het praktische gebruik ervan. Je kunt Booleaanse maskers rechtstreeks gebruiken als ``Series`` of ``DataFrame`` index, wat handig kan zijn wanneer je met afzonderlijke ontbrekende (of aanwezige) waarden wilt werken.
 
-- **Null-waarden verwijderen**: Naast het identificeren van ontbrekende waarden biedt pandas een handige manier om null-waarden te verwijderen uit `Series` en `DataFrame`s. (Bij grote datasets is het vaak verstandiger om ontbrekende [NA] waarden gewoon te verwijderen uit je analyse dan ze op andere manieren te verwerken.) Laten we dit in actie zien met `example1`:
+> **Kort samengevat**: Zowel de `isnull()` als de `notnull()` methoden geven vergelijkbare resultaten wanneer je ze gebruikt in `DataFrame`s: ze tonen de resultaten en de index ervan, wat je enorm helpt bij het verwerken van je gegevens.
+
+- **Null-waarden verwijderen**: pandas kan ontbrekende waarden uit een `Series` verwijderen, of rijen en kolommen uit een `DataFrame`. De omvang van een dataset is op zichzelf geen reden om gegevens te verwijderen: denk eerst na over waarom waarden ontbreken en of verwijdering je resultaten zou vertekenen. Ga terug naar om de bewerking te bekijken `example1`:
+
 ```python
 example1 = example1.dropna()
 example1
 ```
-```
+
+```text
 0    0
 2     
 dtype: object
 ```
-Merk op dat dit eruit zou moeten zien als je uitvoer van `example3[example3.notnull()]`. Het verschil hier is dat, in plaats van alleen te indexeren op de gemaskeerde waarden, `dropna` die ontbrekende waarden heeft verwijderd uit de `Series` `example1`.
 
-Omdat `DataFrame`s twee dimensies hebben, bieden ze meer opties voor het verwijderen van data.
+Voordat je het resultaat opnieuw toewijst, `example1.dropna()` selecteert dezelfde waarden als `example1[example1.notnull()]`. Door het resultaat toe te wijzen, vervang je onze variabele door de gefilterde Series; de resterende indexlabels zijn nog steeds 0 en 2.
+
+Omdat `DataFrame`s twee dimensies hebben, bieden ze meer mogelijkheden voor het verwijderen van gegevens.
 
 ```python
 example2 = pd.DataFrame([[1,      np.nan, 7], 
@@ -143,63 +173,75 @@ example2 = pd.DataFrame([[1,      np.nan, 7],
                          [np.nan, 6,      9]])
 example2
 ```
+
 |      | 0 | 1 | 2 |
 |------|---|---|---|
 |0     |1.0|NaN|7  |
 |1     |2.0|5.0|8  |
 |2     |NaN|6.0|9  |
 
-(Heb je opgemerkt dat pandas twee van de kolommen heeft omgezet naar floats om de `NaN`s te accommoderen?)
+(Is het je opgevallen dat pandas twee kolommen heeft omgezet naar floats om de `NaN`s te kunnen bevatten?)
 
-Je kunt geen enkele waarde uit een `DataFrame` verwijderen, dus je moet volledige rijen of kolommen verwijderen. Afhankelijk van wat je doet, wil je misschien het een of het ander doen, en pandas geeft je opties voor beide. Omdat in data science kolommen meestal variabelen vertegenwoordigen en rijen observaties, ben je eerder geneigd rijen data te verwijderen; de standaardinstelling voor `dropna()` is om alle rijen te verwijderen die null-waarden bevatten:
+Je kunt geen afzonderlijke waarde uit een `DataFrame`verwijderen; je moet dus volledige rijen of kolommen verwijderen. Afhankelijk van wat je doet, wil je misschien het een of het ander verwijderen. Daarom biedt pandas opties voor beide. Omdat kolommen in datawetenschap doorgaans variabelen voorstellen en rijen waarnemingen, verwijder je waarschijnlijk eerder rijen met gegevens; de standaardinstelling van `dropna()` is om alle rijen te verwijderen die null-waarden bevatten:
 
 ```python
 example2.dropna()
 ```
-```
+
+```text
 	0	1	2
 1	2.0	5.0	8
 ```
-Indien nodig kun je NA-waarden uit kolommen verwijderen. Gebruik `axis=1` om dit te doen:
+
+Zo nodig kun je NA-waarden uit kolommen verwijderen. Gebruik `axis=1` hiervoor:
+
 ```python
 example2.dropna(axis='columns')
 ```
-```
+
+```text
 	2
 0	7
 1	8
 2	9
 ```
-Merk op dat dit veel data kan verwijderen die je misschien wilt behouden, vooral in kleinere datasets. Wat als je alleen rijen of kolommen wilt verwijderen die meerdere of zelfs alle null-waarden bevatten? Je specificeert die instellingen in `dropna` met de parameters `how` en `thresh`.
 
-Standaard is `how='any'` (als je dit zelf wilt controleren of wilt zien welke andere parameters de methode heeft, voer dan `example4.dropna?` uit in een codecel). Je kunt ook `how='all'` specificeren om alleen rijen of kolommen te verwijderen die volledig null-waarden bevatten. Laten we ons voorbeeld `DataFrame` uitbreiden om dit in actie te zien.
+Houd er rekening mee dat hierdoor veel gegevens kunnen worden verwijderd die je misschien wilt behouden, vooral in kleinere datasets. Wat als je alleen rijen of kolommen wilt verwijderen die meerdere of zelfs uitsluitend null-waarden bevatten? Je geeft die instellingen op in `dropna` met de parameters `how` en `thresh` .
+
+Standaard `how='any'`. Gebruik `help(example2.dropna)` om de beschikbare opties te bekijken. Met `how='all'` verwijder je alleen rijen of kolommen waarvan alle waarden ontbreken. Laten we een volledig ontbrekende kolom toevoegen aan ons voorbeeld:
 
 ```python
 example2[3] = np.nan
 example2
 ```
+
 |      |0  |1  |2  |3  |
 |------|---|---|---|---|
 |0     |1.0|NaN|7  |NaN|
 |1     |2.0|5.0|8  |NaN|
 |2     |NaN|6.0|9  |NaN|
 
-De parameter `thresh` geeft je fijnmazigere controle: je stelt het aantal *niet-null* waarden in dat een rij of kolom moet hebben om behouden te blijven:
+De `thresh` parameter biedt meer gedetailleerde controle: je stelt in hoeveel *niet-null* waarden een rij of kolom moet bevatten om behouden te blijven:
+
 ```python
 example2.dropna(axis='rows', thresh=3)
 ```
-```
+
+```text
 	0	1	2	3
 1	2.0	5.0	8	NaN
 ```
-Hier zijn de eerste en laatste rij verwijderd, omdat ze slechts twee niet-null waarden bevatten.
 
-- **Null-waarden invullen**: Afhankelijk van je dataset kan het soms logischer zijn om null-waarden in te vullen met geldige waarden in plaats van ze te verwijderen. Je zou `isnull` kunnen gebruiken om dit ter plekke te doen, maar dat kan arbeidsintensief zijn, vooral als je veel waarden moet invullen. Omdat dit een veelvoorkomende taak is in data science, biedt pandas `fillna`, dat een kopie van de `Series` of `DataFrame` retourneert met de ontbrekende waarden vervangen door een waarde naar keuze. Laten we een ander voorbeeld `Series` maken om te zien hoe dit in de praktijk werkt.
+Hier zijn de eerste en laatste rij verwijderd, omdat ze slechts twee niet-null-waarden bevatten.
+
+- **Nullwaarden invullen**: Afhankelijk van je dataset kan het soms zinvoller zijn om nullwaarden in te vullen met geldige waarden dan om ze te verwijderen. Je kunt `isnull` gebruiken om dit ter plekke te doen, maar dat kan omslachtig zijn, vooral als je veel waarden moet invullen. Omdat dit een veelvoorkomende taak in datawetenschap is, biedt pandas `fillna`, waarmee een kopie wordt teruggegeven van de `Series` of `DataFrame` waarin de ontbrekende waarden zijn vervangen door een waarde naar keuze. Laten we nog een voorbeeld maken `Series` om te zien hoe dit in de praktijk werkt.
+
 ```python
 example3 = pd.Series([1, np.nan, 2, None, 3], index=list('abcde'))
 example3
 ```
-```
+
+```text
 a    1.0
 b    NaN
 c    2.0
@@ -207,11 +249,14 @@ d    NaN
 e    3.0
 dtype: float64
 ```
-Je kunt alle null-items invullen met een enkele waarde, zoals `0`:
+
+Je kunt alle nullwaarden invullen met één waarde, zoals `0`:
+
 ```python
 example3.fillna(0)
 ```
-```
+
+```text
 a    1.0
 b    0.0
 c    2.0
@@ -219,11 +264,14 @@ d    0.0
 e    3.0
 dtype: float64
 ```
-Je kunt null-waarden **voorwaarts invullen**, wat betekent dat je de laatste geldige waarde gebruikt om een null in te vullen:
+
+Je kunt **voorwaarts invullen** nullwaarden, waarbij de laatst geldige waarde wordt gebruikt om een nullwaarde in te vullen:
+
 ```python
-example3.fillna(method='ffill')
+example3.ffill()
 ```
-```
+
+```text
 a    1.0
 b    1.0
 c    2.0
@@ -231,11 +279,14 @@ d    2.0
 e    3.0
 dtype: float64
 ```
-Je kunt ook **achterwaarts invullen** om de volgende geldige waarde terug te propaganderen om een null in te vullen:
+
+Je kunt ook **achterwaarts invullen** om de volgende geldige waarde achterwaarts door te geven en zo een nullwaarde in te vullen:
+
 ```python
-example3.fillna(method='bfill')
+example3.bfill()
 ```
-```
+
+```text
 a    1.0
 b    2.0
 c    2.0
@@ -243,31 +294,41 @@ d    3.0
 e    3.0
 dtype: float64
 ```
-Zoals je misschien al vermoedt, werkt dit hetzelfde met `DataFrame`s, maar je kunt ook een `axis` specificeren langs welke je null-waarden wilt invullen. Neem opnieuw het eerder gebruikte `example2`:
+
+Voor een `DataFrame`kun je een `axis` opgeven waarlangs ontbrekende waarden moeten worden ingevuld. Gebruik `example2` opnieuw:
+
 ```python
-example2.fillna(method='ffill', axis=1)
+example2.ffill(axis=1)
 ```
-```
+
+```text
 	0	1	2	3
 0	1.0	1.0	7.0	7.0
 1	2.0	5.0	8.0	8.0
 2	NaN	6.0	9.0	9.0
 ```
-Merk op dat wanneer een vorige waarde niet beschikbaar is voor voorwaarts invullen, de null-waarde blijft staan.
-> **Belangrijk punt:** Er zijn meerdere manieren om om te gaan met ontbrekende waarden in je datasets. De specifieke strategie die je kiest (ze verwijderen, vervangen, of zelfs hoe je ze vervangt) moet worden bepaald door de specifieke kenmerken van die data. Je zult een beter gevoel ontwikkelen voor hoe je met ontbrekende waarden omgaat naarmate je meer datasets verwerkt en ermee werkt.
-## Verwijderen van dubbele gegevens
 
-> **Leerdoel:** Aan het einde van deze subsectie moet je in staat zijn om dubbele waarden in DataFrames te identificeren en te verwijderen.
+Merk op dat wanneer er geen eerdere waarde beschikbaar is om voorwaarts in te vullen, de nullwaarde behouden blijft.
 
-Naast ontbrekende gegevens kom je in datasets uit de praktijk vaak ook dubbele gegevens tegen. Gelukkig biedt `pandas` een eenvoudige manier om dubbele vermeldingen te detecteren en te verwijderen.
+Dit is een mechanische demonstratie, geen aanbeveling om waarden tussen niet-gerelateerde kolommen over te nemen. Een ontbrekende temperatuur invullen met een aangrenzende bevolkingskolom zou betekenisloos zijn. Vul alleen voorwaarts in als de volgorde en betekenis van de waarnemingen dat rechtvaardigen.
 
-- **Identificeren van duplicaten: `duplicated`**: Je kunt dubbele waarden eenvoudig opsporen met de `duplicated`-methode in pandas. Deze methode geeft een Boolean-masker terug dat aangeeft of een invoer in een `DataFrame` een duplicaat is van een eerdere invoer. Laten we een ander voorbeeld-`DataFrame` maken om dit in de praktijk te zien.
+> **Belangrijkste punt:** Er zijn meerdere manieren om met ontbrekende waarden in je datasets om te gaan. De specifieke strategie die je gebruikt (of je ze verwijdert, vervangt of zelfs hoe je ze vervangt) moet worden bepaald door de specifieke kenmerken van die gegevens. Hoe meer je met datasets werkt en ermee omgaat, hoe beter je leert hoe je ontbrekende waarden kunt aanpakken.
+
+## Dubbele gegevens verwijderen
+
+> **Leerdoel:** Aan het einde van deze subsectie kun je dubbele waarden in DataFrames herkennen en verwijderen.
+
+Naast ontbrekende gegevens kom je in datasets uit de echte wereld vaak ook dubbele gegevens tegen. Gelukkig `pandas` biedt pandas een eenvoudige manier om dubbele vermeldingen te detecteren en te verwijderen.
+
+- **Dubbele waarden herkennen: `duplicated`**: Je kunt dubbele waarden eenvoudig opsporen met de `duplicated` methode in pandas, die een Booleaanse maskering teruggeeft die aangeeft of een item in een `DataFrame` een duplicaat is van een eerder item. Laten we nog een voorbeeld maken `DataFrame` om dit in actie te zien.
+
 ```python
 example4 = pd.DataFrame({'letters': ['A','B'] * 2 + ['B'],
                          'numbers': [1, 2, 1, 3, 3]})
 example4
 ```
-|      |letters|numbers|
+
+|      |letters|getallen|
 |------|-------|-------|
 |0     |A      |1      |
 |1     |B      |2      |
@@ -278,7 +339,8 @@ example4
 ```python
 example4.duplicated()
 ```
-```
+
+```text
 0    False
 1    False
 2     True
@@ -286,51 +348,59 @@ example4.duplicated()
 4     True
 dtype: bool
 ```
-- **Verwijderen van duplicaten: `drop_duplicates`:** retourneert simpelweg een kopie van de gegevens waarbij alle `duplicated`-waarden `False` zijn:
+
+- **Duplicaten verwijderen: `drop_duplicates`:** geeft simpelweg een kopie terug van de gegevens waarin alle `duplicated` waarden `False`:
+
 ```python
 example4.drop_duplicates()
 ```
-```
+
+```text
 	letters	numbers
 0	A	1
 1	B	2
 3	B	3
 ```
-Zowel `duplicated` als `drop_duplicates` beschouwen standaard alle kolommen, maar je kunt specificeren dat ze alleen een subset van kolommen in je `DataFrame` onderzoeken:
+
+Zowel `duplicated` als `drop_duplicates` gaan standaard uit van alle kolommen, maar je kunt opgeven dat ze slechts een subset van de kolommen in je `DataFrame`:
+
 ```python
 example4.drop_duplicates(['letters'])
 ```
-```
+
+```text
 letters	numbers
 0	A	1
 1	B	2
 ```
 
-> **Belangrijk punt:** Het verwijderen van dubbele gegevens is een essentieel onderdeel van bijna elk data-scienceproject. Dubbele gegevens kunnen de resultaten van je analyses beïnvloeden en tot onnauwkeurige uitkomsten leiden!
+> **Belangrijkste punt:** Onderzoek dubbele records voordat je ze verwijdert. Herhaalde transacties, metingen of gedeelde namen kunnen legitiem zijn. Bepaal de sleutel van het record en controleer het effect op totalen; documenteer alle verwijderde rijen.
 
 
 ## 🚀 Uitdaging
 
-Alle besproken materialen zijn beschikbaar als een [Jupyter Notebook](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/08-data-preparation/notebook.ipynb). Daarnaast zijn er oefeningen na elk gedeelte, probeer ze eens uit!
+Al het besproken materiaal is beschikbaar als een [Jupyter Notebook](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/2-Working-With-Data/08-data-preparation/notebook.ipynb). Daarnaast staan er oefeningen na elke sectie. Probeer ze eens!
 
-## [Quiz na de les](https://ff-quizzes.netlify.app/en/ds/quiz/15)
+## [Quiz na het college](https://ff-quizzes.netlify.app/en/ds/quiz/15)
 
 
 
-## Herziening & Zelfstudie
+## Herhaling en zelfstudie
 
-Er zijn veel manieren om je gegevens voor te bereiden op analyse en modellering, en het opschonen van gegevens is een belangrijke stap die een "hands-on" ervaring vereist. Probeer deze uitdagingen van Kaggle om technieken te verkennen die in deze les niet aan bod zijn gekomen.
+Er zijn veel manieren om je gegevens te verkennen en voor te bereiden op analyse en modellering. Het opschonen van gegevens is een belangrijke stap die je vooral leert door zelf aan de slag te gaan. Probeer deze uitdagingen van Kaggle om technieken te verkennen die in deze les niet aan bod kwamen.
 
-- [Data Cleaning Challenge: Parsing Dates](https://www.kaggle.com/rtatman/data-cleaning-challenge-parsing-dates/)
+- [Uitdaging gegevens opschonen: datums parseren](https://www.kaggle.com/rtatman/data-cleaning-challenge-parsing-dates/)
 
-- [Data Cleaning Challenge: Scale and Normalize Data](https://www.kaggle.com/rtatman/data-cleaning-challenge-scale-and-normalize-data)
+- [Uitdaging gegevens opschonen: gegevens schalen en normaliseren](https://www.kaggle.com/rtatman/data-cleaning-challenge-scale-and-normalize-data)
 
 
 ## Opdracht
 
-[Evalueren van gegevens uit een formulier](assignment.md)
+[Gegevens uit een formulier evalueren](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, willen we u erop wijzen dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,40 +1,56 @@
 ## Pour les enseignants
 
-Souhaitez-vous utiliser ce programme dans votre classe ? N'hésitez pas !
+Souhaitez-vous utiliser ce programme dans votre classe ? N'hésitez pas!
 
-En fait, vous pouvez l'utiliser directement sur GitHub en passant par GitHub Classroom.
+Vous pouvez partager les liens des leçons sur le site Web de votre cours et utiliser des dépôts GitHub
+pour distribuer le code de départ et recevoir les travaux des élèves. Conservez le programme complet
+ensemble ou préparez un modèle plus court pour une leçon ; un dépôt distinct pour
+chaque leçon est facultatif.
 
-Pour cela, faites un fork de ce dépôt. Vous devrez créer un dépôt pour chaque leçon, donc il vous faudra extraire chaque dossier dans un dépôt distinct. De cette manière, [GitHub Classroom](https://classroom.github.com/classrooms) pourra gérer chaque leçon séparément.
-
-Ces [instructions complètes](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vous donneront une idée de la manière de configurer votre classe.
+GitHub Classroom a été retiré le 28 août 2026. Les dépôts et organisations existants
+ne sont pas concernés, mais les nouveaux cours ne devraient pas dépendre de son service de devoirs. Consultez
+[l’avis de retrait de GitHub et les solutions de remplacement prises en charge](https://docs.github.com/education/manage-coursework-with-github-classroom)
+avant de choisir un outil de gestion des devoirs.
 
 ## Utiliser le dépôt tel quel
 
-Si vous souhaitez utiliser ce dépôt tel qu'il est, sans passer par GitHub Classroom, c'est également possible. Vous devrez simplement indiquer à vos étudiants quelle leçon suivre ensemble.
+Pour utiliser directement ce dépôt, indiquez aux élèves quelle leçon ouvrir et quel
+devoir réaliser. Ils peuvent lire la leçon en ligne ou travailler à partir d’une copie locale.
 
-Dans un format en ligne (Zoom, Teams ou autre), vous pourriez organiser des salles de discussion pour les quiz et encadrer les étudiants afin de les préparer à apprendre. Ensuite, invitez les étudiants à participer aux quiz et à soumettre leurs réponses sous forme de "issues" à un moment donné. Vous pourriez faire de même avec les devoirs, si vous souhaitez que les étudiants travaillent de manière collaborative et ouverte.
+Pour l’enseignement en ligne, utilisez des salles de discussion pour débattre des questions des quiz et demandez aux élèves
+d’expliquer leur raisonnement. Vous pouvez utiliser les issues pour des discussions collaboratives, mais
+évitez de publier des notes ou des renseignements personnels sur les élèves dans un dépôt public.
 
-Si vous préférez un format plus privé, demandez à vos étudiants de forker le programme, leçon par leçon, dans leurs propres dépôts GitHub privés, et donnez-vous accès. Ils pourront alors compléter les quiz et les devoirs de manière privée et vous les soumettre via des "issues" sur votre dépôt de classe.
+Si vous préférez un format privé, demandez aux élèves de créer des dépôts privés contenant leurs propres travaux et le
+matériel pédagogique requis, en conservant sa licence. Un fork d’un dépôt public
+ne peut pas simplement être rendu privé. Invitez les collaborateurs requis afin que les élèves puissent
+partager leurs devoirs sans publier leurs travaux.
 
-Il existe de nombreuses façons de faire fonctionner cela dans un format de classe en ligne. Faites-nous savoir ce qui fonctionne le mieux pour vous !
+Il existe de nombreuses façons d’adapter cela à une classe en ligne. Faites-nous savoir ce qui vous convient le mieux!
 
-## Inclus dans ce programme :
+## Ce programme comprend :
 
-20 leçons, 40 quiz et 20 devoirs. Des sketchnotes accompagnent les leçons pour les apprenants visuels. De nombreuses leçons sont disponibles à la fois en Python et en R et peuvent être réalisées à l'aide de notebooks Jupyter dans VS Code. Apprenez-en davantage sur la configuration de votre classe pour utiliser cette pile technologique : https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+20 leçons, 40 quiz et 20 devoirs. Les leçons sont accompagnées de sketchnotes pour les apprenants visuels. De nombreuses leçons sont proposées à la fois en Python et en R et peuvent être réalisées à l’aide de notebooks Jupyter dans VS Code. Découvrez comment configurer votre environnement de classe pour utiliser cette pile technologique : https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
 Toutes les sketchnotes, y compris une affiche grand format, se trouvent dans [ce dossier](../../sketchnotes).
 
-Vous pouvez également exécuter ce programme comme un site web autonome, accessible hors ligne, en utilisant [Docsify](https://docsify.js.org/#/). [Installez Docsify](https://docsify.js.org/#/quickstart) sur votre machine locale, puis dans le dossier racine de votre copie locale de ce dépôt, tapez `docsify serve`. Le site web sera accessible sur le port 3000 de votre localhost : `localhost:3000`.
+Vous pouvez également héberger localement les leçons écrites à l’aide de [Docsify](https://docsify.js.org/#/).
+[Installez Docsify](https://docsify.js.org/#/quickstart), puis exécutez `docsify serve`
+à la racine du dépôt.
 
-Une version hors ligne du programme s'ouvrira comme une page web autonome : https://localhost:3000
+Ouvrez le programme hébergé localement à l’adresse http://localhost:3000. Les ressources CDN, les vidéos et les activités infonuagiques nécessitent toujours une connexion réseau ; un serveur local ne rend pas le site entièrement accessible hors ligne.
 
-Les leçons sont regroupées en 6 parties :
+Avant le cours, suivez les guides d’ [installation](INSTALLATION.md) et de [validation](VALIDATION.md) dans un environnement propre. Vérifiez l’exemple ou le devoir que vous comptez utiliser, y compris son répertoire de travail et le résultat attendu. Distinguez les TODO destinés aux élèves des solutions de référence pour les enseignants. Pour évaluer les analyses ouvertes, tenez compte des éléments de preuve, des hypothèses, des limites et de la qualité de la communication plutôt que d’exiger des graphiques ou des conclusions identiques.
+
+Pour approfondir, [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners) aborde la modélisation classique et son évaluation, tandis que [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) aide les apprenants à enrichir le projet de visualisation interactive. Il s’agit de prolongements facultatifs, qui ne remplacent pas le parcours Azure Machine Learning de ce cours.
+
+Les leçons sont réparties en 6 parties :
 
 - 1 : Introduction
     - 1 : Définir la science des données
     - 2 : Éthique
     - 3 : Définir les données
-    - 4 : Aperçu des probabilités et statistiques
+    - 4 : Aperçu des probabilités et des statistiques
 - 2 : Travailler avec les données
     - 5 : Bases de données relationnelles
     - 6 : Bases de données non relationnelles
@@ -45,23 +61,27 @@ Les leçons sont regroupées en 6 parties :
     - 10 : Visualisation des distributions
     - 11 : Visualisation des proportions
     - 12 : Visualisation des relations
-    - 13 : Visualisations significatives
+    - 13 : Visualisations pertinentes
 - 4 : Cycle de vie de la science des données
     - 14 : Introduction
     - 15 : Analyse
     - 16 : Communication
 - 5 : Science des données dans le cloud
     - 17 : Introduction
-    - 18 : Options low-code
+    - 18 : Solutions low-code
     - 19 : Azure
-- 6 : Science des données dans la pratique
+- 6 : La science des données sur le terrain
     - 20 : Aperçu
 
-## Donnez-nous votre avis !
+## Faites-nous part de vos impressions!
 
-Nous souhaitons que ce programme fonctionne pour vous et vos étudiants. Merci de nous faire part de vos retours dans les forums de discussion ! N'hésitez pas à créer un espace dédié à votre classe dans les forums pour vos étudiants.
+Nous souhaitons que ce programme réponde à vos besoins et à ceux de vos élèves. Merci de nous faire part de vos
+commentaires sur le cours dans le [canal Discord dédié](https://aka.ms/foundry/discord).
+Conservez les travaux privés des élèves et leurs notes dans l’espace privé de votre classe.
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de faire appel à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

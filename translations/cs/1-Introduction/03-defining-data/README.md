@@ -4,42 +4,55 @@
 |:---:|
 |Definování dat - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
-Data jsou fakta, informace, pozorování a měření, které se používají k objevům a k podpoře informovaných rozhodnutí. Datový bod je jednotlivá jednotka dat v sadě dat, což je kolekce datových bodů. Sady dat mohou mít různé formáty a struktury a obvykle budou založeny na svém zdroji, tedy odkud data pocházejí. Například měsíční výdělky společnosti mohou být v tabulce, ale hodinová data o srdečním tepu ze smartphonu mohou být ve formátu [JSON](https://stackoverflow.com/a/383699). Je běžné, že datoví vědci pracují s různými typy dat v rámci jedné sady dat.
+Data jsou souborem faktů, pozorování a měření používaných k prozkoumávání otázek a podpoře informovaných rozhodnutí. Jeden **datový bod** je jednotlivé pozorování nebo hodnota v rámci **datové sady**, , tedy souboru souvisejících dat. Datové sady mají různé formáty a struktury podle svého zdroje a účelu. Například měsíční výdělky mohou být v tabulce, zatímco chytré hodinky mohou zaznamenávat měření srdečního tepu ve formátu JavaScript Object Notation (**JSON**), což je textový formát pro pojmenované hodnoty a vnořené objekty. Jedna datová sada může obsahovat několik typů dat.
 
 Tato lekce se zaměřuje na identifikaci a klasifikaci dat podle jejich vlastností a zdrojů.
 
+## Výukové cíle a předpoklady
+
+Po úvodních lekcích budete klasifikovat reprezentace, rozlišovat číselné hodnoty od kódů kategorií a vysvětlovat primární a sekundární data z pohledu výzkumníka. Programování není potřeba. Procvičujte si zdůvodňování klasifikace místo memorování přípon.
+
 ## [Přednáškový kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## Jak jsou data popsána
 
 ### Surová data
-Surová data jsou data, která pocházejí ze svého zdroje ve svém počátečním stavu a nebyla analyzována ani uspořádána. Abychom pochopili, co se se sadou dat děje, musí být uspořádána do formátu, který může být chápán jak lidmi, tak technologiemi, jež je mohou dál analyzovat. Struktura sady dat popisuje, jak je uspořádána, a může být klasifikována jako strukturovaná, nestrukturovaná a polostrukturovaná. Tyto typy struktur se budou lišit v závislosti na zdroji, ale nakonec spadají do těchto tří kategorií.
+
+Surová data jsou data uchovávaná v podobě, v jaké byla shromážděna, před transformacemi použitými při analýze. Mohou už mít určitou strukturu: původní export senzoru do CSV je stále surovými daty. Než je změníte, zkontrolujte zdrojový formát, jednotky a chybějící hodnoty a zachovejte původní kopii. Pojmy strukturovaná, částečně strukturovaná a nestrukturovaná popisují organizaci dat, nikoli to, zda byla analyzována.
 
 ### Kvantitativní data
+
 Kvantitativní data jsou číselná pozorování ve skupině dat a obvykle je lze analyzovat, měřit a používat matematicky. Některé příklady kvantitativních dat jsou: populace země, výška osoby nebo čtvrtletní výdělky společnosti. S další analýzou by kvantitativní data mohla být použita k objevení sezónních trendů indexu kvality ovzduší (AQI) nebo k odhadu pravděpodobnosti dopravní špičky v typický pracovní den.
 
 ### Kvalitativní data
-Kvalitativní data, také známá jako kategoriální data, jsou data, která nelze objektivně měřit jako pozorování kvantitativních dat. Obvykle jde o různé formáty subjektivních dat, která zachycují kvalitu něčeho, například produktu nebo procesu. Někdy jsou kvalitativní data číselná a obvykle by nebyla používána matematicky, jako jsou telefonní čísla nebo časová razítka. Některé příklady kvalitativních dat jsou: komentáře k videím, značka a model auta nebo oblíbená barva vašich nejbližších přátel. Kvalitativní data lze použít k pochopení, které produkty mají spotřebitelé nejraději, nebo k identifikaci populárních klíčových slov v životopisech pracovních uchazečů.
+
+Kvalitativní údaje popisují kategorie nebo vlastnosti, nikoli množství. Kategorie lze zaznamenat objektivně (model automobilu) nebo subjektivně (názor člověka). Telefonní číslo je identifikátor, nikoli množství: průměr telefonních čísel nemá žádný užitečný význam. Identifikátory ukládejte jako řetězce, aby se zachovaly úvodní nuly a mezinárodní předvolby. Časová razítka jsou časové údaje: rozdíly mezi časovými razítky mohou měřit dobu trvání. Komentáře ve volném textu jsou kvalitativním obsahem, ale nemusí představovat pevně danou množinu kategorií.
 
 ### Strukturovaná data
-Strukturovaná data jsou data uspořádaná do řádků a sloupců, kde každý řádek má stejnou sadu sloupců. Sloupce představují hodnotu určitého typu a jsou identifikovány názvem, který popisuje, co hodnota představuje, zatímco řádky obsahují skutečné hodnoty. Sloupce často mají specifické sady pravidel nebo omezení na hodnoty, aby bylo zajištěno, že hodnoty správně reprezentují sloupec. Například si představte tabulku zákazníků, kde každý řádek musí mít telefonní číslo a telefonní čísla nikdy neobsahují abecední znaky. Mohou být na sloupec s telefonním číslem aplikována pravidla, aby nikdy nebyl prázdný a obsahoval pouze čísla.
+
+Strukturovaná data mají pevně stanovené schéma, obvykle podobu řádků a sloupců. Každý sloupec má pojmenovaný význam a očekávaný typ. Validační pravidla pomáhají zajistit užitečné hodnoty: pole pro telefonní číslo může vyžadovat mezinárodní předvolbu a odpovídající počet číslic, přičemž se hodnota ukládá jako text, aby se zachovaly `+` a počáteční nuly. Pravidlo by mělo odpovídat účelu a osobám, jichž se data týkají, místo aby předpokládalo, že formát je ve všech zemích stejný.
 
 Výhodou strukturovaných dat je, že mohou být uspořádána tak, aby bylo možné je vztáhnout k jiným strukturovaným datům. Nicméně, protože data jsou navržena k uspořádání určitým způsobem, může být změna jejich celkové struktury náročná. Například přidání sloupce s e-mailem do tabulky zákazníků, který nesmí být prázdný, znamená, že budete muset zjistit, jak tyto hodnoty přidat k existujícím řádkům zákazníků v sadě dat.
 
-Příklady strukturovaných dat: tabulky, relační databáze, telefonní čísla, bankovní výpisy
+Příklady strukturovaných dat: konzistentně uspořádaný tabulkový sešit, relační tabulka nebo exportované bankovní transakce s pevně daným schématem. Telefonní číslo je hodnota pole, nikoli struktura datové sady; naskenovaný bankovní výpis je obrázek, nikoli tabulka, dokud z něj není extrahován obsah.
 
 ### Nestrukturovaná data
-Nestrukturovaná data obvykle nelze kategorizovat do řádků nebo sloupců a neobsahují formát ani sadu pravidel, která by bylo třeba dodržovat. Protože nestrukturovaná data mají méně omezení na svou strukturu, je snazší přidávat nové informace ve srovnání se strukturovanou sadou dat. Pokud senzor, který snímá data o barometrickém tlaku každé 2 minuty, dostane aktualizaci, která mu umožní měřit a zaznamenávat teplotu, nebude nutné měnit stávající data, pokud jsou nestrukturovaná. Toto však může znamenat, že analýza nebo zkoumání takových dat potrvá déle. Například vědec, který chce zjistit průměrnou teplotu za předchozí měsíc z dat senzoru, ale zjistí, že senzor zaznamenal v některých datech písmeno „e“ pro označení, že byl senzor rozbitý místo typického čísla, což znamená, že data nejsou kompletní.
+
+Nestrukturovaný obsah přímo neodpovídá pevně dané tabulce polí. Příkladem je próza v komentáři zákazníka, zvukový záznam nebo fotografie. Tyto soubory mají i nadále technické formáty a pravidla kódování; „nestrukturovaný“ neznamená „bez jakékoli struktury“.
+
+Chcete-li tento obsah analyzovat jako tabulku, můžete nejprve extrahovat vlastnosti, jako je počet slov nebo rozměry obrázků. Původní obsah zachovejte a zdokumentujte, jak jste tyto vlastnosti odvodili. Záznam ze senzoru s pojmenovanými poli pro teplotu a tlak je obvykle strukturovaný nebo polostrukturovaný, i když některé hodnoty chybí nebo jsou neplatné.
 
 Příklady nestrukturovaných dat: textové soubory, textové zprávy, video soubory
 
 ### Polostrukturovaná data
+
 Polostrukturovaná data mají vlastnosti, které z nich činí kombinaci strukturovaných a nestrukturovaných dat. Obvykle neodpovídají formátu řádků a sloupců, ale jsou uspořádána způsobem, který je považován za strukturovaný a může dodržovat pevný formát nebo sadu pravidel. Struktura se bude lišit podle zdrojů, například od dobře definované hierarchie až po něco flexibilnějšího, co umožňuje snadnou integraci nových informací. Metadata jsou indikátory, které pomáhají rozhodnout, jak jsou data uspořádána a uložena, a mají různá jména podle typu dat. Některá běžná jména pro metadata jsou tagy, elementy, entity a atributy. Například běžný e-mail bude mít předmět, tělo a sadu příjemců a může být uspořádán podle toho, kdo nebo kdy byl odeslán.
 
-Příklady polostrukturovaných dat: HTML, CSV soubory, JavaScript Object Notation (JSON)
+Příklady polostrukturovaných dat: HTML a vnořená JavaScript Object Notation (JSON). Soubor CSV s konzistentními sloupci je obvykle strukturovanými tabulkovými daty; dokument JSON může také odpovídat přísnému schématu. Klasifikujte skutečnou reprezentaci a pole, nikoli pouze příponu názvu souboru. Jedna datová sada může obsahovat kvantitativní hodnoty, kategoriální identifikátory a nestrukturované komentáře zároveň.
 
 ## Zdroje dat
 
-Zdroj dat je počáteční místo, kde byla data vytvořena nebo kde „žijí“ a bude se lišit podle toho, jak a kdy byla data shromážděna. Data generovaná svými uživateli jsou známá jako primární data, zatímco sekundární data pocházejí ze zdroje, který data shromažďoval pro obecné použití. Například skupina vědců sbírajících pozorování v deštném pralese by byla považována za primární zdroj a pokud je rozhodnou sdílet s jinými vědci, budou pro ty, kdo je používají, považována za sekundární.
+Zdrojem dat je místo, kde byla data vytvořena nebo získána. **Primární data** se shromažďují přímo pro aktuální výzkumnou studii; **sekundární data** byla shromážděna dříve nebo někým jiným a znovu se používají. Rozdíl závisí na tom, kdo otázku klade a proč byla data shromážděna, nikoli na tom, zda byla získána prostřednictvím API, nebo ze souboru. Pozorování deštného pralesa mohou být primární pro výzkumný tým pracující v terénu a sekundární pro jiný tým, který je znovu použije.
 
 Databáze jsou běžným zdrojem a spoléhají na systém pro správu databází k hostování a udržování dat, kde uživatelé používají příkazy zvané dotazy k průzkumu dat. Soubory jako zdroje dat mohou být audio, obrazové a video soubory, stejně jako tabulky typu Excel. Internetové zdroje jsou běžným místem pro hostování dat, kde lze najít databáze i soubory. Rozhraní aplikačního programování, známá také jako API, umožňují programátorům vytvářet způsoby sdílení dat s externími uživateli přes internet, zatímco proces web scrapingu extrahuje data z webové stránky. [Lekce v sekci Práce s daty](../../../../../../../../../2-Working-With-Data) se zaměřují na to, jak využívat různé zdroje dat.
 
@@ -54,10 +67,10 @@ V této lekci jsme se naučili:
 
 ## 🚀 Výzva
 
-Kaggle je vynikajícím zdrojem otevřených sad dat. Použijte [nástroj pro hledání sad dat](https://www.kaggle.com/datasets), abyste našli zajímavé sady dat a klasifikovali 3-5 sad pomocí těchto kritérií:
+Použijte nástroj Kaggle pro [vyhledávání datových sad](https://www.kaggle.com/datasets) k nalezení 3–5 datových sad. Zkontrolujte licenci a požadavky na přístup u každé datové sady a poté klasifikujte její skutečný obsah:
 
-- Jsou data kvantitativní nebo kvalitativní?
-- Jsou data strukturovaná, nestrukturovaná, nebo polostrukturovaná?
+- Která pole jsou kvantitativní, kvalitativní nebo časová? Datová sada může zahrnovat všechny tři typy.
+- Je datová sada strukturovaná, nestrukturovaná, nebo semistrukturovaná?
 
 ## [Popřednáškový kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/5)
 

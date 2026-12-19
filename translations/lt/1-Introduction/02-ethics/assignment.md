@@ -1,24 +1,34 @@
 ## Parašykite duomenų etikos atvejo analizę
 
-## Instrukcijos
+## Nurodymai
 
-Jūs susipažinote su įvairiais [Duomenų etikos iššūkiais](README.md#2-ethics-challenges) ir matėte keletą [Atvejo analizių](README.md#3-case-studies), kurios atspindi duomenų etikos iššūkius realiame pasaulyje.
+Sužinojote apie įvairius [duomenų etikos iššūkius](README.md#2-ethics-challenges) ir matėte keletą [atvejų analizių](README.md#3-case-studies) atspindinčių duomenų etikos iššūkius realaus pasaulio kontekstuose.
 
-Šioje užduotyje turėsite parašyti savo atvejo analizę, atspindinčią duomenų etikos iššūkį, su kuriuo susidūrėte asmeniškai arba kuris yra susijęs su jums žinomu realaus pasaulio kontekstu. Tiesiog vadovaukitės šiais žingsniais:
+Atlikdami šią užduotį parašysite savo atvejo analizę, kurioje aptarsite duomenų etikos iššūkį iš savo patirties arba iš jums gerai pažįstamo aktualaus realaus pasaulio konteksto. Tiesiog atlikite šiuos veiksmus:
 
-1. `Pasirinkite duomenų etikos iššūkį`. Peržiūrėkite [pamokos pavyzdžius](README.md#2-ethics-challenges) arba ieškokite internetinių pavyzdžių, tokių kaip [Deon kontrolinis sąrašas](https://deon.drivendata.org/examples/), kad gautumėte įkvėpimo.
+1. `Pick a Data Ethics Challenge`. Peržiūrėkite [pamokos pavyzdžius](README.md#2-ethics-challenges) arba ieškokite internete tokių pavyzdžių kaip [„Deon“ kontrolinis sąrašas](https://deon.drivendata.org/examples/) kad pasisemtumėte įkvėpimo.
 
-2. `Aprašykite realaus pasaulio pavyzdį`. Pagalvokite apie situaciją, apie kurią girdėjote (antraštės, mokslinis tyrimas ir pan.) arba patyrėte (vietinė bendruomenė), kurioje įvyko šis konkretus iššūkis. Apmąstykite duomenų etikos klausimus, susijusius su šiuo iššūkiu, ir aptarkite galimą žalą ar netikėtas pasekmes, kurios kyla dėl šios problemos. Papildomi taškai: pagalvokite apie galimus sprendimus ar procesus, kurie galėtų būti taikomi siekiant pašalinti arba sumažinti neigiamą šio iššūkio poveikį.
+2. `Describe a Real World Example`. Nustatykite paveiktus žmones, renkamus duomenis, sprendimus priėmusius asmenis ir bent dvi galimas žalas. Atskirkite dokumentuotus faktus nuo savo interpretacijos. Kiekvienai žalai pasiūlykite mažinimo priemonę, nurodykite, kas ją įgyvendintų ir kaip patikrintumėte, ar ji padeda. Aptarkite vieną likutinę riziką.
 
-3. `Pateikite susijusių šaltinių sąrašą`. Pasidalinkite vienu ar keliais šaltiniais (nuorodos į straipsnį, asmeninį tinklaraščio įrašą ar vaizdą, internetinį mokslinį darbą ir pan.), kad įrodytumėte, jog tai buvo realaus pasaulio įvykis. Papildomi taškai: pasidalinkite šaltiniais, kurie taip pat parodo galimą žalą ir pasekmes dėl šio incidento arba pabrėžia teigiamus žingsnius, atliktus siekiant užkirsti kelią jo pasikartojimui.
+3. `Provide a Related Resources list`. Pasidalykite vienu ar keliais ištekliais (nuorodomis į straipsnį, asmeninį tinklaraščio įrašą ar vaizdą, internetinį mokslinį straipsnį ir pan.) įrodančiais, kad tai įvyko realiame pasaulyje. Papildomi taškai: pasidalykite ištekliais, kuriuose taip pat atskleidžiama galima incidento žala ir pasekmės arba pabrėžiami teigiami veiksmai, kurių imtasi siekiant užkirsti kelią jo pasikartojimui.
+
+
 
 ## Vertinimo kriterijai
 
+Įtraukite datą ir bent vieną pirminį šaltinį (pavyzdžiui, reguliavimo institucijos sprendimą arba organizacijos paskelbtą ataskaitą). Neįtraukite privačių asmens duomenų iš savo patirties.
+
 Puikiai | Pakankamai | Reikia tobulinti
 --- | --- | -- |
-Identifikuotas vienas ar daugiau duomenų etikos iššūkių. <br/> <br/> Atvejo analizė aiškiai aprašo realaus pasaulio įvykį, atspindintį šį iššūkį, ir pabrėžia nepageidaujamas pasekmes ar žalą, kurią jis sukėlė. <br/><br/> Pateiktas bent vienas susietas šaltinis, įrodantis, kad tai įvyko. | Identifikuotas vienas duomenų etikos iššūkis. <br/><br/> Bent viena susijusi žala ar pasekmė aptarta trumpai. <br/><br/> Tačiau aptarimas yra ribotas arba trūksta įrodymų apie realaus pasaulio įvykį. | Identifikuotas duomenų iššūkis. <br/><br/> Tačiau aprašymas ar šaltiniai nepakankamai atspindi iššūkį arba neįrodo jo realaus pasaulio įvykio. |
+Nustatyti suinteresuotieji asmenys, dvi žalos, datuoti įrodymai, dvi įgyvendinamos mažinimo priemonės ir likutinė rizika; faktai atskirti nuo interpretacijos | Nurodytas pagrįstais įrodymais patvirtintas incidentas, suinteresuotieji asmenys, bent viena žala ir įgyvendinama mažinimo priemonė | Trūksta patvirtinančių įrodymų, paveiktų žmonių arba įgyvendinamos mažinimo priemonės |
+
+## Pavyzdinis nuorodų pateikimo būdas
+
+Nurodydami pamokoje aptartą 2019 m. FTC susitarimą su „Facebook“, pateikite nuorodą į FTC sprendimą, o ne priskirkite jį vėlesniam duomenų saugumo pažeidimui. Paaiškinkite neatskleisto dalijimosi duomenimis ir neveiksmingo sutikimo keliamą riziką; pasiūlykite apriboti duomenų rinkimą ir įdiegti nepriklausomai audituojamą sutikimo procesą. Auditas gali patikrinti, ar laikomasi reikalavimų, tačiau pats savaime neįrodo, kad naudotojai supranta visas pasekmes.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

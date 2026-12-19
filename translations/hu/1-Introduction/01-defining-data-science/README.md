@@ -11,6 +11,7 @@
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Mi az adat?
+
 Mindennapi életünkben folyamatosan adatok vesznek körül minket. Az a szöveg, amelyet most olvas, adat.  Az okostelefonodban tárolt barátaid telefonszámainak listája is adat, ahogy az órádon látható pontos idő is. Emberként természetes módon dolgozunk adatokkal: megszámoljuk a pénzünket, vagy levelet írunk a barátainknak.
 
 A számítógépek megjelenésével azonban az adatok sokkal fontosabbá váltak.  A számítógépek elsődleges feladata a számítások elvégzése, de ehhez adatokra van szükségük.  Ezért meg kell értenünk, hogyan tárolják és dolgozzák fel a számítógépek az adatokat.
@@ -33,6 +34,7 @@ Ez a meghatározás kiemeli az adattudomány alábbi fontos jellemzőit:
 > Az adattudomány másik fontos jellemzője, hogy azt vizsgálja, miként gyűjthetők, tárolhatók és dolgozhatók fel az adatok számítógépek segítségével.  A statisztika matematikai alapokat biztosít számunkra, az adattudomány pedig matematikai fogalmakat alkalmaz arra, hogy ténylegesen meglátásokat nyerjen ki az adatokból.
 
 Az adattudomány egyik megközelítése (amelyet [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist)) nevéhez kötnek) az, hogy a tudomány önálló paradigmájának tekintjük:
+
 * **Empirikus**, amely főként megfigyelésekre és kísérleti eredményekre támaszkodik
 * **Elméleti**, ahol új fogalmak születnek a meglévő tudományos ismeretekből
 * **Számításalapú**, ahol számítási kísérletek alapján fedezünk fel új elveket
@@ -45,51 +47,50 @@ Mivel az adatok mindenütt jelen vannak, maga az adattudomány is széles terül
 <dl>
 <dt>Adatbázisok</dt>
 <dd>
-Fontos szempont, <b>hogyan tároljuk</b> az adatokat, vagyis hogyan strukturáljuk őket a gyorsabb feldolgozás érdekében.  Különféle adatbázisok tárolnak strukturált és strukturálatlan adatokat; ezekkel <a href="../../2-Working-With-Data/README.md">a kurzusunk során foglalkozunk</a>.
+Fontos szempont, hogy <b>hogyan tároljuk</b> az adatokat, vagyis hogyan strukturáljuk őket a gyorsabb feldolgozás érdekében. Különböző típusú adatbázisok tárolnak strukturált és strukturálatlan adatokat, amelyeket <a href="../../2-Working-With-Data/README.md">a kurzusunkon fogunk tárgyalni</a>.
 </dd>
-<dt>Nagy adatok</dt>
+<dt>Big Data</dt>
 <dd>
-Gyakran kell nagyon nagy mennyiségű, viszonylag egyszerű szerkezetű adatot tárolnunk és feldolgoznunk.  Vannak speciális megközelítések és eszközök arra, hogy az ilyen adatokat elosztott módon, egy számítógépklaszteren tároljuk, és hatékonyan dolgozzuk fel.
+Gyakran kell nagy mennyiségű, viszonylag egyszerű szerkezetű adatot tárolnunk és feldolgoznunk. Léteznek speciális módszerek és eszközök az ilyen adatok számítógépklaszteren, elosztott módon történő tárolására és hatékony feldolgozására.
 </dd>
 <dt>Gépi tanulás</dt>
 <dd>
-Az adatok megértésének egyik módja, ha <b>modellt építünk</b>, amely képes előre jelezni a kívánt eredményt. Az adatokból modellek létrehozását <b>gépi tanulásnak</b> nevezzük. Ha többet szeretnél megtudni róla, érdemes megnézned a <a href="https://aka.ms/ml-beginners">Gépi tanulás kezdőknek</a> tananyagunkat.
+Az adatok megértésének egyik módja, ha <b>modellt építünk</b> amely képes megjósolni a kívánt eredményt. Az adatokból modellek fejlesztését <b>gépi tanulásnak nevezzük</b>. Érdemes megnézned a <a href="https://aka.ms/ml-beginners">Kezdőknek szóló gépi tanulás</a> tantervünket, ha többet szeretnél megtudni róla.
 </dd>
 <dt>Mesterséges intelligencia</dt>
 <dd>
-A mesterséges intelligencia (MI) szintén adatokra támaszkodik, és olyan, nagy összetettségű modellek létrehozásával foglalkozik, amelyek utánozzák az emberi gondolkodási folyamatokat.  A gépi tanulás az MI egyik területe. Az MI módszereivel gyakran strukturálatlan adatokból (például természetes nyelvből) nyerhetünk strukturált meglátásokat.
+A mesterséges intelligencia (MI) olyan rendszereket fejleszt, amelyek olyan feladatokat végeznek, mint a következtetés, az észlelés és a nyelvfeldolgozás. Egyes megközelítések tanult modelleket, mások explicit szabályokat használnak. A gépi tanulás a mesterséges intelligencia egyik területe. Ezek a rendszerek segíthetnek strukturált információkat kinyerni szövegekből vagy képekből, de az előrejelzéseik nem bizonyítják, hogy emberi módon értenék meg azokat.
 </dd>
-<dt>Vizualizáció</dt>
+<dt>Adatvizualizáció</dt>
 <dd>
-Az emberek számára hatalmas mennyiségű adat nehezen értelmezhető, de ha hasznos vizualizációkat készítünk belőle, jobban átláthatjuk az adatokat, és következtetéseket vonhatunk le. Ezért fontos, hogy sokféleképpen tudjunk információt vizualizálni – ezzel a kurzusunk <a href="../../3-Data-Visualization/README.md">3. fejezetében</a> foglalkozunk. A kapcsolódó területek közé tartozik az <b>infografika</b> és általában az <b>ember–számítógép interakció</b> is. 
+Az adatok hatalmas mennyisége az ember számára felfoghatatlan, de ha hasznos vizualizációkat készítünk belőlük, jobban megérthetjük az adatokat, és következtetéseket vonhatunk le. Ezért fontos ismerni az információk vizualizálásának számos módját – ezekkel a kurzusunk <a href="../../3-Data-Visualization/README.md">3. fejezetében</a> fogunk foglalkozni. A kapcsolódó területek közé tartozik még <b>az infografika</b>, valamint <b>az ember–számítógép interakció</b> általában. 
 </dd>
 </dl>
 
 ## Adattípusok
 
-Ahogy már említettük, az adatok mindenütt jelen vannak.  Csak a megfelelő módon kell rögzítenünk őket!  Hasznos különbséget tenni a **strukturált** és a **strukturálatlan** adatok között. Az előbbi általában jól strukturált formában, gyakran táblázatként vagy több táblázatból álló gyűjteményként jelenik meg, míg az utóbbi csupán fájlok gyűjteménye.  Néha **félig strukturált** adatokról is beszélhetünk, amelyek valamilyen szerkezettel rendelkeznek, de az jelentősen eltérő lehet.
+Mint már említettük, az adatok mindenütt jelen vannak. Hasznos különbséget tenni a **strukturált** és **strukturálatlan** reprezentációk között. A strukturált adatok meghatározott sémát követnek, gyakran táblázatként vagy táblázatok gyűjteményeként. A strukturálatlan tartalom, például a próza vagy egy kép, nem követ közvetlenül táblázatos sémát. **Félig strukturált** adatok olyan jellemzőket használnak, mint a nevesített mezők vagy címkék, anélkül, hogy feltétlenül egyetlen rögzített táblázatelrendezést követnének. Egy fájl ezen reprezentációk bármelyikét tartalmazhatja.
 
-| Strukturált                                                                   | Félig strukturált                                                                                | Strukturálatlan                         |
+| Strukturált                                                                   | Félig strukturált                                                                                | Strukturálatlan                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Telefonszámokkal együtt szereplő személyek listája                           | Hivatkozásokat tartalmazó Wikipédia-oldalak                                                     | A Britannica enciklopédia szövege       |
-| Egy épület összes helyiségének hőmérséklete percenként, az elmúlt 20 évben    | Szerzőket, megjelenési dátumot és kivonatot tartalmazó tudományos cikkek gyűjteménye JSON-formátumban | Vállalati dokumentumokat tartalmazó fájlmegosztás |
-| Az épületbe belépő összes személy életkorára és nemére vonatkozó adat         | Internetes oldalak                                                                              | Térfigyelő kamera nyers videófelvétele  |
+| Telefonszámaikkal ellátott személyek listája                                      | Hivatkozásokat tartalmazó Wikipédia-oldalak                                                                     | Az Encyclopaedia Britannica szövege        |
+| Egy épület összes helyiségének hőmérséklete percenként az elmúlt 20 évben | Tudományos cikkek gyűjteménye JSON-formátumban, szerzőkkel, megjelenési dátummal és kivonattal | Vállalati dokumentumokat tartalmazó fájlmegosztás     |
+| Az épületbe óránként belépő látogatók száma                              | Internetes oldalak                                                                                 | Engedéllyel felhasznált képek             |
 
 ## Honnan szerezhetünk adatokat?
 
 Számos lehetséges adatforrás létezik, lehetetlen lenne mindet felsorolni! Azonban említsünk meg néhány tipikus helyet, ahonnan adatokat szerezhetsz:
 
 * **Strukturált**
-  - **Dolgok internete** (IoT), beleértve a különféle érzékelőktől, például hőmérséklet- vagy nyomásérzékelőktől származó adatokat, rengeteg hasznos információt nyújt.  Ha például egy irodaház fel van szerelve IoT-érzékelőkkel, automatikusan szabályozhatjuk a fűtést és a világítást a költségek minimalizálása érdekében. 
-  - **Kérdőívek**, amelyeket vásárlás után vagy egy webhely felkeresését követően töltetünk ki a felhasználókkal.
-  - A **viselkedés elemzése** például segíthet megérteni, hogy egy felhasználó milyen mélyen jut el egy webhelyen, és általában miért hagyja el az oldalt.
+  - **A dolgok internete** (IoT), amely különböző érzékelőkből, például hőmérséklet- vagy nyomásérzékelőkből származó adatokat is tartalmaz, sok hasznos adatot szolgáltat. Például ha egy irodaházat IoT-érzékelőkkel szerelnek fel, automatikusan szabályozhatjuk a fűtést és a világítást a költségek minimalizálása érdekében. 
+  - **Kérdőívek** amelyek kitöltésére vásárlás után vagy egy webhely meglátogatását követően kérjük a felhasználókat.
+  - **Viselkedéselemzés** például segíthet megérteni, meddig jut el egy felhasználó egy webhelyen, és mi a webhely elhagyásának tipikus oka.
 * **Strukturálatlan**
-  - A **szövegek** gazdag forrásai lehetnek a meglátásoknak, például egy általános **hangulatelemzési pontszám** vagy a kulcsszavak és a szemantikai jelentés kinyerése révén.
-  - **Képek** vagy **videók**. Egy térfigyelő kamerából származó videó felhasználható az úton zajló forgalom becslésére, és figyelmeztetheti az embereket a lehetséges forgalmi dugókra.
-  - A webszerver **naplói** segítségével megérthetjük, mely oldalainkat látogatják a leggyakrabban, és mennyi ideig.
-* Félig strukturált
-  - A **közösségi hálózatok** gráfjai nagyszerű adatforrások lehetnek a felhasználók személyiségéről és az információk terjedésének várható hatékonyságáról.
-  - Ha van egy csomó fényképünk egy partiról, megpróbálhatunk **csoportdinamikai** adatokat kinyerni azáltal, hogy gráfot készítünk az egymást fényképező emberekről.
+  - **Szövegek** gazdag információforrást jelenthetnek, például az általános **hangulatelemzési pontszámot**, vagy kulcsszavak és szemantikai jelentés kinyerését.
+  - **Képek** vagy **videók**. Egy térfigyelő kamera videója felhasználható az úton zajló forgalom becslésére, és a lehetséges forgalmi dugókról való tájékoztatásra.
+* **Félig strukturált**
+  - Webszerver **naplók**, például JSON-rekordok, segíthetnek megszámolni a különböző oldalakra érkező kéréseket. Egy kérés időbélyege önmagában nem árulja el, mennyi ideig olvasott valaki egy oldalt.
+  - **Közösségi hálózati adatok** leírhatják a kapcsolatokat és az interakciókat. Nem állapítják meg valakinek a személyiségét vagy szándékait. Személyes adatokat csak megfelelő céllal és engedéllyel gyűjtsön és elemezzen.
 
 A különböző lehetséges adatforrások ismeretében elgondolkodhatsz olyan helyzeteken, amelyekben az adattudományi technikák alkalmazásával jobban megérthetjük a helyzetet és javíthatjuk az üzleti folyamatokat. 
 
@@ -100,28 +101,28 @@ Az adattudományban az adat útjának alábbi lépéseire összpontosítunk:
 <dl>
 <dt>1) Adatgyűjtés</dt>
 <dd>
-Az első lépés az adatok összegyűjtése.  Sok esetben ez egyszerű folyamat lehet, például amikor egy webalkalmazás adatokat küld egy adatbázisba, máskor azonban speciális technikákra van szükség. Az IoT-érzékelőkből származó adatok például túl nagy mennyiségűek lehetnek, ezért bevett gyakorlat olyan pufferelő végpontokat használni, mint az IoT Hub, hogy az összes adatot összegyűjtsük a további feldolgozás előtt.
+Az első lépés az adatok összegyűjtése. Sok esetben ez egyszerű folyamat, például amikor egy webalkalmazás adatokat küld egy adatbázisba, de néha speciális technikákat kell alkalmaznunk. Az IoT-érzékelőkből érkező adatok például túl nagy mennyiségűek lehetnek, ezért célszerű olyan pufferelő végpontokat használni az összegyűjtésükre, mint az IoT Hub, mielőtt tovább dolgoznánk fel őket.
 </dd>
 <dt>2) Adattárolás</dt>
 <dd>
-Az adatok tárolása kihívást jelenthet, különösen akkor, ha nagy adatmennyiségről van szó.  Az adattárolás módjának kiválasztásakor érdemes előre átgondolni, hogyan szeretnénk majd lekérdezni az adatokat.  Az adatok tárolására többféle lehetőség van:
+Az adatok tárolása kihívást jelenthet, különösen, ha big datáról van szó. Az adatok tárolási módjának kiválasztásakor érdemes előre átgondolni, hogyan szeretnénk majd lekérdezni őket. Az adatok tárolására többféle lehetőség van:
 <ul>
-<li>A relációs adatbázis táblák gyűjteményét tárolja, és egy SQL nevű speciális nyelvet használ a lekérdezésükhöz. A táblák jellemzően sémáknak nevezett különböző csoportokba rendeződnek. Sok esetben az adatokat az eredeti formájukból át kell alakítanunk, hogy megfeleljenek a sémának.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">A NoSQL</a> adatbázis, például a <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, nem ír elő sémákat az adatok számára, és összetettebb adatok tárolását is lehetővé teszi, például hierarchikus JSON-dokumentumok vagy gráfok formájában. A NoSQL-adatbázisok azonban nem rendelkeznek az SQL gazdag lekérdezési lehetőségeivel, és nem tudják kikényszeríteni a hivatkozási integritást, vagyis az adatok táblákon belüli szerkezetére és a táblák közötti kapcsolatokra vonatkozó szabályokat.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Az adattó</a> tárolás nagy, nyers, strukturálatlan formájú adatgyűjteményekhez használható. Az adattavakat gyakran nagy adatmennyiségek esetén alkalmazzák, amikor az összes adat nem fér el egyetlen gépen, ezért azt szerverek klaszterén kell tárolni és feldolgozni. A <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> olyan adatformátum, amelyet gyakran használnak nagy adatmennyiségek kezelésére.</li> 
+<li>A relációs adatbázis táblák gyűjteményét tárolja, és lekérdezésükhöz az SQL nevű speciális nyelvet használja. A táblákat általában sémáknak nevezett csoportokba rendezik. Sok esetben az adatokat az eredeti formájukból át kell alakítanunk, hogy megfeleljenek a sémának.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> rendszerek dokumentumokat, kulcs-érték párokat, gráfokat vagy más adatmodelleket tárolhatnak. Az Azure Cosmos DB for NoSQL például JSON-dokumentumokat tárol, és SQL-szerű lekérdezéseket támogat. A sémaellenőrzés, az összekapcsolások és a kapcsolati megkötések termékenként eltérnek; a rugalmas séma nem teszi szükségtelenné az adatok ellenőrzését.</li>
+<li>Az <a href="https://en.wikipedia.org/wiki/Data_lake">adattó</a> strukturált, félig strukturált és strukturálatlan adatokat is tárolhat eredeti vagy feldolgozott formában. A nagy adathalmazok feldolgozásához elosztott feldolgozásra lehet szükség. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>például oszloporientált formátum strukturált, táblázatos adatokhoz, amelyeket gyakran adattóban tárolnak.</li>
 </ul>
 </dd>
 <dt>3) Adatfeldolgozás</dt>
 <dd>
-Ez az adat útjának legizgalmasabb része: ilyenkor az adatokat eredeti formájukból olyan formába alakítjuk, amely vizualizációra vagy modell betanítására használható.  Strukturálatlan adatok, például szövegek vagy képek esetén előfordulhat, hogy MI-technikákra van szükségünk ahhoz, hogy **jellemzőket** nyerjünk ki az adatokból, és így strukturált formába alakítsuk őket.
+Ez az adatút legizgalmasabb része: az adatokat eredeti formájukból olyan formára alakítjuk, amely/modellbetanításra használható. Strukturálatlan adatok, például szövegek vagy képek esetén előfordulhat, hogy MI-technikákat kell alkalmaznunk a <b>jellemzők</b> adatokból való kinyerésére, ezáltal strukturált formára alakítva azokat.
 </dd>
-<dt>4) Vizualizáció / emberi meglátások</dt>
+<dt>4) Adatvizualizáció / Emberi felismerések</dt>
 <dd>
-Az adatok megértéséhez gyakran vizualizálnunk kell őket.  Ha sokféle vizualizációs technika áll rendelkezésünkre, megtalálhatjuk a megfelelő nézetet ahhoz, hogy felismerjünk valamit. Az adattudósoknak gyakran „játszaniuk kell az adatokkal”: többször is megjelenítik őket, és összefüggéseket keresnek.  Emellett statisztikai módszereket is használhatunk egy hipotézis tesztelésére, vagy a különböző adatok közötti korreláció igazolására.   
+Gyakran szükségünk van az adatok vizualizálására ahhoz, hogy megértsük őket. A különböző vizualizációk mintázatokat, hiányokat vagy meglepő értékeket tárhatnak fel. A statisztikai módszerek segítenek a hipotézisek értékelésében és az összefüggések számszerűsítésében, de a megfigyelt korreláció önmagában nem bizonyít ok-okozati kapcsolatot.
 </dd>
 <dt>5) Prediktív modell betanítása</dt>
 <dd>
-Mivel az adattudomány végső célja, hogy az adatok alapján döntéseket hozhassunk, a <a href="http://github.com/microsoft/ml-for-beginners">gépi tanulás</a> módszereivel prediktív modellt építhetünk.  Ezt aztán hasonló szerkezetű új adathalmazok felhasználásával előrejelzések készítésére használhatjuk.
+Mivel az adattudomány végső célja, hogy az adatok alapján döntéseket hozhassunk, érdemes lehet alkalmaznunk a <a href="http://github.com/microsoft/ml-for-beginners">gépi tanulás</a> módszereit prediktív modell létrehozásához. Ezután új, hasonló felépítésű adathalmazokkal jóslatokat készíthetünk.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Kezdhetjük azzal, hogy megkérdezzük: „Mi digitalizálható?”  A legegysze
 
 Amikor elkezdjük elemezni a feleletválasztós tesztek eredményeit, megpróbálhatjuk meghatározni, mely fogalmak megértése okoz nehézséget a diákoknak, és ezeket az információkat felhasználhatjuk a tartalom javítására. Ehhez úgy kell megterveznünk a teszteket, hogy minden kérdés egy adott fogalomhoz vagy tudásrészlethez kapcsolódjon.
 
-Ha még tovább bonyolítanánk a dolgot, ábrázolhatnánk az egyes modulok elvégzéséhez szükséges időt a diákok korcsoportja szerint. Kiderülhet, hogy bizonyos korcsoportok számára indokolatlanul sokáig tart a modul elvégzése, vagy hogy a diákok még a befejezése előtt abbahagyják. Ez segíthet abban, hogy korosztályi ajánlásokat adjunk a modulhoz, és mérsékeljük az emberek elégedetlenségét, amelyet a téves elvárások okoznak.
+A teljesítési mintázatokat a tanulási körülmények, például az eszköz típusa vagy a csendes tanulási helyhez való hozzáférés szerint is összehasonlíthatjuk, ha ezek az adatok megfelelő módon gyűjthetők. A teljesítéshez szükséges idő önmagában nem méri a képességeket: a korábbi tapasztalat, az akadálymentesség, a megszakítások és a kapcsolódási lehetőségek mind befolyásolhatják. Mielőtt módosítanánk a tanfolyamot, vessük össze a méréseket a tanulók önkéntes visszajelzéseivel, és ne zárjunk ki tanulókat életkoruk vagy más demográfiai jellemzőjük alapján.
+
+## Tanulási célok és előfeltételek
+
+Leírod az adattudományi folyamatot, megkülönbözteted a megfigyelést az alátámasztott következtetéstől, és végigköveted egy szöveges példa útját az adatgyűjtéstől a megjelenítésig. Előzetes statisztikai ismeretekre nincs szükség; az alapvető Python-ismeretek hasznosak az opcionális jegyzetfüzethez. Használd a fő [telepítési útmutatót](../../INSTALLATION.md).
+
+Az adatgyűjtés előtt határozz meg célt, engedélyeket és megőrzési időtartamot. A hasznos elemzés lezárulhat egy áttekinthető vizualizációval vagy egy döntéssel is; nem mindig szükséges prediktív modellt tanítani.
 
 ## 🚀 Kihívás
+
+### Beállítás és várható eredmény
+
+Kövesd a gyökérszintű [telepítési útmutatót](../../INSTALLATION.md) és telepítsd a függőségeit, mielőtt kiválasztod a notebook kerneljét. Minden notebookot a saját könyvtárából futtass. Alapértelmezés szerint szükség van élő Wikipedia-hozzáférésre; a notebook bemutatja, hogyan adhatsz meg egy mentett HTML-cikket a `WIKIPEDIA_HTML` használatával, ha nincs internetkapcsolat. Ha egy cikk nem érhető el, az meghiúsult adatgyűjtési lépést jelent, nem pedig üres, de sikeres elemzést.
+
+A jegyzetfüzet nem üres cikkszöveget, kulcsszópontszámokat, oszlopdiagramot és szófelhőt állít elő a `outputs` (vagy `COURSE_OUTPUT_DIR`)alatt. Soha nem írja felül a verziókövetett illusztrációt. A [referencia-jegyzetfüzet](solution/notebook.ipynb) elemzi a gépi tanulást; a rangsorok a lekért cikktől függenek. Hasonlíts össze legalább három kifejezést, és magyarázd el, miért nem jelent tudományos következtetést egy kulcsszó pontszáma.
 
 Ebben a kihívásban szövegek vizsgálatával próbálunk az adattudomány területéhez kapcsolódó fogalmakat találni. Letöltjük és feldolgozzuk az adattudományról szóló Wikipédia-cikk szövegét, majd készítünk egy ilyen szófelhőt:
 

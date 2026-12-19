@@ -1,22 +1,24 @@
-# डेटा सोबत काम करणे
+# डेटासह काम करणे
 
-![डेटा प्रेम](../../../translated_images/mr/data-love.a22ef29e6742c852.webp)
-> फोटो <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">अलेक्झांडर सिन</a> यांनी Unsplash वर <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> वर दिला आहे
+![डेटाप्रेम](../../../translated_images/mr/data-love.a22ef29e6742c852.webp)
+> छायाचित्र <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexander Sinn</a> यांचे <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-या धड्यांमध्ये, तुम्ही डेटा व्यवस्थापित करणे, बदलणे आणि अनुप्रयोगांमध्ये वापरण्याचे काही मार्ग शिकाल. तुम्ही रिलेशनल आणि नॉन-रिलेशनल डेटाबेसबद्दल शिकाल आणि त्यामध्ये डेटा कसा संग्रहित केला जाऊ शकतो हे समजून घ्याल. तुम्ही डेटा व्यवस्थापित करण्यासाठी Python सोबत काम करण्याचे मूलभूत तत्त्व शिकाल आणि Python चा वापर करून डेटा व्यवस्थापित आणि शोधण्यासाठी असलेल्या अनेक पद्धती शोधाल. 
+या धड्यांमध्ये, डेटाचे व्यवस्थापन, फेरफार आणि अनुप्रयोगांमध्ये वापर करण्याचे काही मार्ग तुम्ही शिकाल. रिलेशनल आणि नॉन-रिलेशनल डेटाबेस तसेच त्यांमध्ये डेटा कसा साठवता येतो, याबद्दल तुम्ही जाणून घ्याल. डेटा व्यवस्थापित करण्यासाठी Python वापरण्याची मूलतत्त्वे तुम्ही शिकाल आणि डेटा व्यवस्थापित व उत्खनित करण्यासाठी Python वापरण्याचे अनेक मार्गही जाणून घ्याल. 
 
-### विषय
+## विषय
 
 1. [रिलेशनल डेटाबेस](05-relational-databases/README.md)
 2. [नॉन-रिलेशनल डेटाबेस](06-non-relational/README.md)
-3. [Python सोबत काम करणे](07-python/README.md)
+3. [Python सह काम करणे](07-python/README.md)
 4. [डेटा तयार करणे](08-data-preparation/README.md)
 
-### श्रेय
+## श्रेय
 
-हे धडे ❤️ सह [क्रिस्टोफर हॅरिसन](https://twitter.com/geektrainer), [दिमित्री सोश्निकोव](https://twitter.com/shwars) आणि [जॅस्मिन ग्रीनवे](https://twitter.com/paladique) यांनी लिहिले आहेत.
+हे धडे ❤️ यांच्या सहकार्याने लिहिले गेले आहेत [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) आणि [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**अस्वीकरण**:  
-हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) वापरून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी कृपया लक्षात ठेवा की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेचा अभाव असू शकतो. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर करून निर्माण होणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

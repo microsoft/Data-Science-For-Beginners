@@ -1,65 +1,69 @@
-# Hình dung Số lượng
+# Trực quan hóa số lượng
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/09-Visualizing-Quantities.5c846edd805a5238.webp)|
+|![ Phác họa ghi chú bởi [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Hình dung Số lượng - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
+| Trực quan hóa số lượng - _Phác họa ghi chú bởi [@nitya](https://twitter.com/nitya)_ |
 
-Trong bài học này, bạn sẽ khám phá cách sử dụng một trong nhiều thư viện Python có sẵn để học cách tạo ra các hình ảnh minh họa thú vị xoay quanh khái niệm về số lượng. Sử dụng một tập dữ liệu đã được làm sạch về các loài chim ở Minnesota, bạn có thể tìm hiểu nhiều thông tin thú vị về động vật hoang dã địa phương.  
-## [Câu hỏi trước bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/16)
+Trong bài học này, bạn sẽ dùng Python để so sánh các phép đo và đếm các nhóm trong tập dữ liệu về các loài chim ở Minnesota. Mỗi trong số 443 hàng mô tả một loài, chứ không phải một cá thể chim hay một cuộc khảo sát quần thể. Bạn cũng sẽ kiểm tra những phép đo đáng ngờ thay vì cho rằng tập dữ liệu đã được chuẩn bị thì không thể có lỗi.
 
-## Quan sát sải cánh với Matplotlib
+## [Câu đố trước bài học](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-Một thư viện tuyệt vời để tạo các biểu đồ và đồ thị từ đơn giản đến phức tạp là [Matplotlib](https://matplotlib.org/stable/index.html). Nói chung, quá trình vẽ dữ liệu bằng các thư viện này bao gồm việc xác định các phần của dataframe mà bạn muốn nhắm mục tiêu, thực hiện các phép biến đổi cần thiết trên dữ liệu đó, gán giá trị cho trục x và y, quyết định loại biểu đồ cần hiển thị, và sau đó hiển thị biểu đồ. Matplotlib cung cấp một loạt các hình ảnh minh họa, nhưng trong bài học này, chúng ta sẽ tập trung vào những loại phù hợp nhất để hình dung số lượng: biểu đồ đường, biểu đồ phân tán và biểu đồ cột.
+## Quan sát sải cánh bằng Matplotlib
 
-> ✅ Sử dụng biểu đồ phù hợp nhất với cấu trúc dữ liệu và câu chuyện bạn muốn kể.  
-> - Để phân tích xu hướng theo thời gian: biểu đồ đường  
-> - Để so sánh giá trị: biểu đồ cột, biểu đồ thanh, biểu đồ tròn, biểu đồ phân tán  
-> - Để hiển thị mối quan hệ giữa các phần và tổng thể: biểu đồ tròn  
-> - Để hiển thị phân phối dữ liệu: biểu đồ phân tán, biểu đồ cột  
-> - Để hiển thị xu hướng: biểu đồ đường, biểu đồ cột  
-> - Để hiển thị mối quan hệ giữa các giá trị: biểu đồ đường, biểu đồ phân tán, biểu đồ bong bóng  
+Một thư viện tuyệt vời để tạo cả biểu đồ đơn giản lẫn phức tạp với nhiều kiểu khác nhau là [Matplotlib](https://matplotlib.org/stable/index.html). Nói chung, quy trình vẽ dữ liệu bằng các thư viện này gồm việc xác định các phần trong dataframe mà bạn muốn sử dụng, thực hiện mọi phép biến đổi cần thiết trên dữ liệu đó, gán giá trị cho trục x và y, quyết định kiểu biểu đồ cần hiển thị, rồi hiển thị biểu đồ. Matplotlib cung cấp rất nhiều kiểu trực quan hóa, nhưng trong bài học này, hãy tập trung vào những kiểu phù hợp nhất để trực quan hóa số lượng: biểu đồ đường, biểu đồ phân tán và biểu đồ cột.
 
-Nếu bạn có một tập dữ liệu và cần khám phá số lượng của một mục cụ thể, một trong những nhiệm vụ đầu tiên bạn cần làm là kiểm tra các giá trị của nó.  
+> ✅ Chọn biểu đồ phù hợp nhất với cấu trúc dữ liệu và câu chuyện bạn muốn kể. 
+>
+> - Để phân tích xu hướng theo thời gian: biểu đồ đường
+> - Để so sánh giá trị giữa các nhóm: biểu đồ thanh hoặc biểu đồ cột
+> - Để cho thấy các phần liên hệ với toàn thể như thế nào: biểu đồ tròn
+> - Để thể hiện phân bố số liệu: biểu đồ tần suất hoặc biểu đồ hộp
+> - Để thể hiện mối quan hệ giữa hai phép đo: biểu đồ phân tán
 
-✅ Có rất nhiều 'cheat sheet' hữu ích cho Matplotlib [ở đây](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
+Nếu có một tập dữ liệu và cần tìm hiểu một mục nhất định xuất hiện với số lượng bao nhiêu, một trong những việc đầu tiên bạn cần làm là kiểm tra các giá trị của nó. 
 
-## Tạo biểu đồ đường về giá trị sải cánh của chim
+✅ Có sẵn nhiều “bảng tóm tắt” rất hữu ích cho Matplotlib [tại đây](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-Mở tệp `notebook.ipynb` ở thư mục gốc của bài học này và thêm một ô lệnh.
+## Tạo biểu đồ đường về sải cánh của chim
 
-> Lưu ý: dữ liệu được lưu trữ ở thư mục gốc của repo này trong thư mục `/data`.
+Mở `notebook.ipynb` trong thư mục gốc của thư mục bài học này và thêm một ô.
+
+> Lưu ý: dữ liệu được lưu trong thư mục gốc của kho lưu trữ này, bên trong thư mục `/data` .
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
-```  
-Dữ liệu này là sự kết hợp giữa văn bản và số:
+```
 
-|      | Tên                          | Tên khoa học           | Loại                  | Bộ           | Họ       | Chi         | Tình trạng bảo tồn | Chiều dài nhỏ nhất | Chiều dài lớn nhất | Khối lượng cơ thể nhỏ nhất | Khối lượng cơ thể lớn nhất | Sải cánh nhỏ nhất | Sải cánh lớn nhất |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | ------------------: | ------------------: | --------------------------: | --------------------------: | ----------------: | ----------------: |
-|    0 | Vịt huýt sáo bụng đen        | Dendrocygna autumnalis | Vịt/Ngỗng/Chim nước   | Anseriformes | Anatidae | Dendrocygna | LC                 |                 47  |                 56  |                       652  |                      1020  |               76  |               94  |
-|    1 | Vịt huýt sáo hung            | Dendrocygna bicolor    | Vịt/Ngỗng/Chim nước   | Anseriformes | Anatidae | Dendrocygna | LC                 |                 45  |                 53  |                       712  |                      1050  |               85  |               93  |
-|    2 | Ngỗng tuyết                  | Anser caerulescens     | Vịt/Ngỗng/Chim nước   | Anseriformes | Anatidae | Anser       | LC                 |                 64  |                 79  |                      2050  |                      4050  |              135  |              165  |
-|    3 | Ngỗng Ross                   | Anser rossii           | Vịt/Ngỗng/Chim nước   | Anseriformes | Anatidae | Anser       | LC                 |               57.3  |                 64  |                      1066  |                      1567  |              113  |              116  |
-|    4 | Ngỗng trán trắng lớn         | Anser albifrons        | Vịt/Ngỗng/Chim nước   | Anseriformes | Anatidae | Anser       | LC                 |                 64  |                 81  |                      1930  |                      3310  |              130  |              165  |
+Dữ liệu này bao gồm cả văn bản lẫn số:
 
-Hãy bắt đầu bằng cách vẽ một số dữ liệu số bằng biểu đồ đường cơ bản. Giả sử bạn muốn xem giá trị sải cánh lớn nhất của những loài chim thú vị này.
+
+|      | Tên                         | Tên khoa học         | Danh mục              | Bộ        | Họ   | Chi       | Tình trạng bảo tồn | Chiều dài tối thiểu | Chiều dài tối đa | Khối lượng cơ thể tối thiểu | Khối lượng cơ thể tối đa | Sải cánh tối thiểu | Sải cánh tối đa |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Hãy vẽ các giá trị sải cánh tối đa. Đường đầu tiên này nối các hàng theo thứ tự trong tập dữ liệu, không phải theo thứ tự thời gian: các đoạn nối chỉ nhằm minh họa cách vẽ, chứ không phải bằng chứng về xu hướng. Chiều dài và sải cánh được tính bằng centimet (cm), còn khối lượng cơ thể tính bằng gam (g), các giá trị đáng ngờ sẽ được kiểm tra bên dưới.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
-```  
-![Max Wingspan](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png)
-
-Bạn nhận thấy điều gì ngay lập tức? Có vẻ như có ít nhất một giá trị ngoại lai - đó là một sải cánh khá lớn! Một sải cánh 2300 cm tương đương 23 mét - liệu có phải Pterodactyl đang bay lượn ở Minnesota? Hãy điều tra.
-
-Mặc dù bạn có thể thực hiện một phép sắp xếp nhanh trong Excel để tìm các giá trị ngoại lai, nhưng hãy tiếp tục quá trình hình dung bằng cách làm việc từ trong biểu đồ.
-
-Thêm nhãn vào trục x để hiển thị loại chim nào đang được đề cập:
-
 ```
+
+![Sải cánh tối đa](../../../../translated_images/vi/max-wingspan-02.e79fd847b2640b89.webp)
+
+Bạn nhận thấy điều gì ngay lập tức? Có vẻ có ít nhất một giá trị ngoại lệ — sải cánh đó thật đáng kinh ngạc! Sải cánh 2300 centimet tương đương 23 mét — liệu có thằn lằn bay Pterodactyl lang thang ở Minnesota không? Hãy cùng tìm hiểu.
+
+Bạn có thể sắp xếp các phép đo trong Excel để tìm những giá trị bất thường này. Ở đây, hãy tiếp tục kiểm tra chúng trực tiếp trên biểu đồ; đừng sửa chúng khi chưa kiểm tra nguồn dữ liệu và đơn vị đo.
+
+Thêm nhãn vào trục x để cho biết đây là những loài chim nào:
+
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -70,10 +74,11 @@ y = birds['MaxWingspan']
 plt.plot(x, y)
 
 plt.show()
-```  
-![wingspan with labels](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png)
+```
 
-Ngay cả khi đã xoay nhãn 45 độ, vẫn có quá nhiều nhãn để đọc. Hãy thử một chiến lược khác: chỉ gắn nhãn cho các giá trị ngoại lai và đặt nhãn trong biểu đồ. Bạn có thể sử dụng biểu đồ phân tán để tạo thêm không gian cho việc gắn nhãn:
+![sải cánh có nhãn](../../../../translated_images/vi/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Ngay cả khi xoay nhãn 45 độ, vẫn có quá nhiều nhãn để đọc. Hãy thử một cách khác: chỉ gắn nhãn cho các giá trị ngoại lệ và đặt nhãn bên trong biểu đồ. Bạn có thể dùng biểu đồ phân tán để có thêm chỗ cho nhãn:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -88,15 +93,17 @@ for i in range(len(birds)):
         plt.text(x, y * (1 - 0.05), birds['Name'][i], fontsize=12)
     
 plt.show()
-```  
-Chuyện gì đang xảy ra ở đây? Bạn đã sử dụng `tick_params` để ẩn các nhãn ở dưới cùng và sau đó tạo một vòng lặp qua tập dữ liệu chim của bạn. Vẽ biểu đồ với các chấm tròn nhỏ màu xanh bằng cách sử dụng `bo`, bạn kiểm tra bất kỳ loài chim nào có sải cánh lớn nhất trên 500 và hiển thị nhãn của chúng bên cạnh chấm nếu có. Bạn đã dịch nhãn một chút trên trục y (`y * (1 - 0.05)`) và sử dụng tên loài chim làm nhãn.
+```
+
+Có chuyện gì ở đây? Bạn đã dùng `tick_params` để ẩn các nhãn phía dưới, rồi tạo một vòng lặp qua tập dữ liệu chim. Khi vẽ biểu đồ bằng các chấm tròn nhỏ màu xanh với `bo`, bạn kiểm tra xem có loài chim nào có sải cánh tối đa trên 500 hay không và nếu có thì hiển thị nhãn bên cạnh chấm đó. Bạn dịch nhãn lên một chút trên trục y (`y * (1 - 0.05)`) và dùng tên loài chim làm nhãn.
 
 Bạn đã phát hiện ra điều gì?
 
-![outliers](../../../../3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png)  
-## Lọc dữ liệu của bạn
+![các giá trị ngoại lệ](../../../../translated_images/vi/labeled-wingspan-02.6110e2d2401cd523.webp)
 
-Cả Đại bàng Đầu trắng và Chim cắt Prairie, mặc dù có thể là những loài chim rất lớn, dường như đã bị gắn nhãn sai, với một số `0` thừa được thêm vào sải cánh lớn nhất của chúng. Khó có khả năng bạn sẽ gặp một Đại bàng Đầu trắng có sải cánh 25 mét, nhưng nếu có, hãy cho chúng tôi biết! Hãy tạo một dataframe mới không bao gồm hai giá trị ngoại lai đó:
+## Lọc dữ liệu
+
+Đại bàng đầu trắng và cắt đồng cỏ có số liệu sải cánh được ghi nhận lớn bất thường. Một **giá trị ngoại lệ** là giá trị khác xa phần lớn các giá trị còn lại; nguyên nhân có thể là nhầm lẫn đơn vị, lỗi ghi chép hoặc một quan sát có thật. Chỉ nhìn biểu đồ thì không thể biết nguyên nhân nào đúng. Để so sánh, hãy vẽ một biểu đồ tạm thời bỏ qua hai loài này:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -109,102 +116,107 @@ for i in range(len(birds)):
     if birds['Name'][i] not in ['Bald eagle', 'Prairie falcon']:
         plt.plot(x, y, 'bo')
 plt.show()
-```  
+```
 
-Bằng cách lọc bỏ các giá trị ngoại lai, dữ liệu của bạn giờ đây trở nên gắn kết và dễ hiểu hơn.
+Biểu đồ này tạm thời loại trừ hai giá trị sải cánh đáng ngờ; việc đó không thay đổi `birds`. Hãy đối chiếu đơn vị với nguồn dữ liệu trước khi sửa các phép đo. Khi đếm và tính chiều dài — vốn không phụ thuộc vào những số liệu sải cánh này — hãy giữ lại tất cả các loài chim.
 
-![scatterplot of wingspans](../../../../3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png)
+![biểu đồ phân tán về sải cánh](../../../../translated_images/vi/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Bây giờ chúng ta đã có một tập dữ liệu sạch hơn ít nhất là về sải cánh, hãy khám phá thêm về những loài chim này.
+Giờ đây, khi sải cánh của các loài còn lại dễ so sánh hơn, hãy quay lại tập dữ liệu đầy đủ để tìm hiểu những câu hỏi khác.
 
-Mặc dù biểu đồ đường và biểu đồ phân tán có thể hiển thị thông tin về giá trị dữ liệu và phân phối của chúng, chúng ta muốn suy nghĩ về các giá trị vốn có trong tập dữ liệu này. Bạn có thể tạo các hình ảnh minh họa để trả lời các câu hỏi sau về số lượng:
+Biểu đồ đường và biểu đồ phân tán có thể hiển thị thông tin về các giá trị dữ liệu và phân bố của chúng, nhưng ta muốn xem xét các giá trị vốn có trong tập dữ liệu này. Bạn có thể tạo biểu đồ để trả lời những câu hỏi về số lượng sau đây:
 
-> Có bao nhiêu loại chim, và số lượng của chúng là bao nhiêu?  
-> Có bao nhiêu loài chim đã tuyệt chủng, đang nguy cấp, hiếm, hoặc phổ biến?  
-> Có bao nhiêu loài thuộc các chi và bộ khác nhau theo thuật ngữ của Linnaeus?  
+> - Có bao nhiêu loài được liệt kê thuộc mỗi nhóm chim?
+> - Có bao nhiêu loài được liệt kê có từng tình trạng bảo tồn được ghi nhận?
+> - Có bao nhiêu loài được liệt kê thuộc mỗi chi hoặc bộ (các nhóm phân loại sinh học)?
+
 ## Khám phá biểu đồ cột
 
-Biểu đồ cột rất hữu ích khi bạn cần hiển thị các nhóm dữ liệu. Hãy khám phá các loại chim có trong tập dữ liệu này để xem loại nào phổ biến nhất theo số lượng.
+Biểu đồ cột rất hữu ích khi bạn cần thể hiện các nhóm dữ liệu. Hãy khám phá các nhóm chim trong tập dữ liệu này để xem nhóm nào phổ biến nhất về số lượng.
 
-Trong tệp notebook, tạo một biểu đồ cột cơ bản.
+Trong tệp notebook, hãy tạo một biểu đồ cột cơ bản.
 
-✅ Lưu ý, bạn có thể lọc bỏ hai loài chim ngoại lai mà chúng ta đã xác định ở phần trước, chỉnh sửa lỗi đánh máy trong sải cánh của chúng, hoặc giữ nguyên chúng cho các bài tập này không phụ thuộc vào giá trị sải cánh.
+✅ Dùng dữ liệu của cả 443 loài để đếm số lượng theo nhóm. Sải cánh đáng ngờ không làm mất giá trị phân loại của một loài.
 
-Nếu bạn muốn tạo một biểu đồ cột, bạn có thể chọn dữ liệu mà bạn muốn tập trung. Biểu đồ cột có thể được tạo từ dữ liệu thô:
-
-```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
-
-```  
-![full data as a bar chart](../../../../3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png)
-
-Tuy nhiên, biểu đồ cột này không thể đọc được vì có quá nhiều dữ liệu không được nhóm lại. Bạn cần chọn chỉ dữ liệu mà bạn muốn vẽ, vì vậy hãy xem xét chiều dài của chim dựa trên loại của chúng.
-
-Lọc dữ liệu của bạn để chỉ bao gồm loại chim.
-
-✅ Lưu ý rằng bạn sử dụng Pandas để quản lý dữ liệu, và sau đó để Matplotlib thực hiện việc vẽ biểu đồ.
-
-Vì có nhiều loại, bạn có thể hiển thị biểu đồ này theo chiều dọc và điều chỉnh chiều cao của nó để phù hợp với tất cả dữ liệu:
+Chọn một đại lượng có đơn vị rõ ràng. Hãy đếm số loài trong mỗi nhóm thay vì xếp chồng chiều dài và khối lượng, vì không thể cộng chúng một cách có ý nghĩa:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
+
+```
+
+Nhiều tên nhóm chen chúc trên trục ngang. Xoay các cột nằm ngang để nhãn dễ đọc hơn mà không làm thay đổi số lượng.
+
+✅ Lưu ý rằng bạn dùng Pandas để quản lý dữ liệu, rồi để Matplotlib vẽ biểu đồ.
+
+Vì có nhiều nhóm, hãy đặt nhãn trên trục dọc và dùng các thanh ngang:
+
+```python
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
-```  
-![category and length](../../../../3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png)
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
+```
 
-Biểu đồ cột này cho thấy một cái nhìn tốt về số lượng chim trong mỗi loại. Trong nháy mắt, bạn thấy rằng số lượng chim lớn nhất trong khu vực này thuộc loại Vịt/Ngỗng/Chim nước. Minnesota là 'vùng đất của 10.000 hồ' nên điều này không có gì ngạc nhiên!
+![nhóm và chiều dài](../../../../translated_images/vi/category-counts-02.0b9a0a4de42275ae.webp)
 
-✅ Thử một số đếm khác trên tập dữ liệu này. Có điều gì làm bạn ngạc nhiên không?
+Nhóm Vịt/Ngỗng/Nhóm Thủy cầm có nhiều loài được liệt kê nhất: 45. Điều này không có nghĩa là nhóm này có nhiều cá thể chim nhất ở Minnesota; tập dữ liệu không đo độ phong phú. Hãy thêm số lượng theo nhóm vào một bảng đặt cạnh biểu đồ để người đọc có thể tra cứu giá trị chính xác mà không phải dựa vào hình ảnh.
+
+✅ Thử đếm một số mục khác trong tập dữ liệu này. Có điều gì khiến bạn ngạc nhiên không?
 
 ## So sánh dữ liệu
 
-Bạn có thể thử các so sánh khác nhau của dữ liệu được nhóm bằng cách tạo các trục mới. Thử so sánh MaxLength của một loài chim, dựa trên loại của nó:
+Bạn có thể thử những cách so sánh khác nhau giữa các nhóm dữ liệu bằng cách tạo các trục mới. Hãy thử so sánh MaxLength của một loài chim dựa trên nhóm của nó:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
-```  
-![comparing data](../../../../3-Data-Visualization/09-visualization-quantities/images/category-length-02.png)
+```
 
-Không có gì ngạc nhiên ở đây: chim ruồi có MaxLength nhỏ nhất so với Bồ nông hoặc Ngỗng. Thật tốt khi dữ liệu có ý nghĩa logic!
+![so sánh dữ liệu](../../../../translated_images/vi/category-length-02.7304bf519375c980.webp)
 
-Bạn có thể tạo các hình ảnh minh họa thú vị hơn của biểu đồ cột bằng cách chồng dữ liệu lên nhau. Hãy chồng giá trị Chiều dài nhỏ nhất và Chiều dài lớn nhất trên một loại chim cụ thể:
+So sánh các giá trị với những gì bạn mong đợi về các loài chim này, nhưng hãy kiểm tra bảng trước khi chấp nhận kết quả. Một biểu đồ trông có vẻ hợp lý không chứng minh rằng các phép đo bên dưới là chính xác.
+
+Bạn có thể tạo biểu đồ cột thú vị hơn bằng cách chồng dữ liệu lên nhau. Hãy chồng Chiều dài tối thiểu và tối đa cho một nhóm chim:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
-```  
-Trong biểu đồ này, bạn có thể thấy phạm vi trên mỗi loại chim của Chiều dài nhỏ nhất và Chiều dài lớn nhất. Bạn có thể tự tin nói rằng, dựa trên dữ liệu này, chim càng lớn thì phạm vi chiều dài của chúng càng lớn. Thật thú vị!
+```
 
-![superimposed values](../../../../3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png)
+Mỗi nhóm có một cột biểu thị chiều dài tối đa lớn nhất và một cột biểu thị chiều dài tối thiểu nhỏ nhất. Các giá trị cực đại này có thể thuộc về những loài khác nhau, vì vậy khoảng cách giữa chúng không phải là phạm vi tăng trưởng của một cá thể chim. Hình ảnh cũ thể hiện các phiên bản trước; hãy dùng phép tổng hợp và chú giải được nêu rõ trong mã hiện tại.
+
+![các giá trị chồng lên nhau](../../../../translated_images/vi/superimposed-02.f03058536baeb2ed.webp)
 
 ## 🚀 Thử thách
 
-Tập dữ liệu chim này cung cấp rất nhiều thông tin về các loại chim khác nhau trong một hệ sinh thái cụ thể. Tìm kiếm trên internet và xem liệu bạn có thể tìm thấy các tập dữ liệu khác liên quan đến chim. Thực hành xây dựng các biểu đồ và đồ thị xung quanh những loài chim này để khám phá những sự thật mà bạn chưa nhận ra.
+Tập dữ liệu về chim này cung cấp rất nhiều thông tin về các loại chim khác nhau trong một hệ sinh thái cụ thể. Hãy tìm kiếm trên Internet để xem có thể tìm thấy những tập dữ liệu khác về chim hay không. Thực hành tạo biểu đồ về các loài chim này để khám phá những điều bạn chưa biết.
 
-## [Câu hỏi sau bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/17)
+## [Câu đố sau bài học](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
-Bài học đầu tiên này đã cung cấp cho bạn một số thông tin về cách sử dụng Matplotlib để hình dung số lượng. Hãy nghiên cứu thêm về các cách khác để làm việc với tập dữ liệu để hình dung. [Plotly](https://github.com/plotly/plotly.py) là một công cụ mà chúng ta sẽ không đề cập trong các bài học này, vì vậy hãy xem nó có thể cung cấp những gì.
+Bài học đầu tiên này đã cung cấp cho bạn một số thông tin về cách dùng Matplotlib để trực quan hóa số lượng. Hãy tìm hiểu thêm những cách khác để làm việc với tập dữ liệu nhằm trực quan hóa chúng. [Plotly](https://github.com/plotly/plotly.py) là một thư viện chúng ta sẽ không học trong các bài này, vì vậy hãy xem thử những gì thư viện này có thể làm.
 
 ## Bài tập
 
-[Đường, Phân tán, và Cột](assignment.md)  
+[Đường, điểm phân tán và cột](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn tham khảo chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

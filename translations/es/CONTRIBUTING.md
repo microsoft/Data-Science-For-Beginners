@@ -1,63 +1,71 @@
-# Contribuir a Ciencia de Datos para Principiantes
+# Colaborar con Data Science for Beginners
 
-¡Gracias por tu interés en contribuir al currículo de Ciencia de Datos para Principiantes! Apreciamos las contribuciones de la comunidad.
+Gracias por tu interés en contribuir al currículo de Data Science for Beginners! Damos la bienvenida a las contribuciones de la comunidad.
 
-## Tabla de Contenidos
+## Índice
 
-- [Código de Conducta](../..)
-- [¿Cómo puedo contribuir?](../..)
-- [Primeros pasos](../..)
-- [Guías de contribución](../..)
-- [Proceso de Pull Request](../..)
-- [Guías de estilo](../..)
-- [Acuerdo de Licencia para Contribuidores](../..)
+- [Código de conducta](#code-of-conduct)
+- [¿Cómo puedo contribuir?](#how-can-i-contribute)
+- [Primeros pasos](#getting-started)
+- [Pautas para las contribuciones](#contribution-guidelines)
+- [Proceso de solicitudes de incorporación](#pull-request-process)
+- [Pautas de estilo](#style-guidelines)
+- [Acuerdo de licencia del colaborador](#contributor-license-agreement)
 
-## Código de Conducta
+## Código de conducta
 
-Este proyecto ha adoptado el [Código de Conducta de Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/).  
-Para más información, consulta las [Preguntas Frecuentes sobre el Código de Conducta](https://opensource.microsoft.com/codeofconduct/faq/)  
-o contacta a [opencode@microsoft.com](mailto:opencode@microsoft.com) para cualquier pregunta o comentario adicional.
+Este proyecto ha adoptado el [Código de conducta de código abierto de Microsoft](https://opensource.microsoft.com/codeofconduct/).
+Para obtener más información, consulta las [Preguntas frecuentes sobre el Código de conducta](https://opensource.microsoft.com/codeofconduct/faq/)
+o ponte en contacto con [opencode@microsoft.com](mailto:opencode@microsoft.com) si tienes otras preguntas o comentarios.
 
 ## ¿Cómo puedo contribuir?
 
-### Reportar errores
+### Informar de errores
 
-Antes de crear reportes de errores, revisa los problemas existentes para evitar duplicados. Al crear un reporte de error, incluye tantos detalles como sea posible:
+Si tienes preguntas sobre el curso o la configuración, pregunta en el
+[canal dedicado de Discord](https://aka.ms/foundry/discord).
+Si encuentras un error reproducible en una lección o ejemplo, revisa los
+[problemas](https://github.com/microsoft/Data-Science-For-Beginners/issues) existentes para evitar duplicados.
+Si no estás seguro de si se trata de un error, pregunta en Discord y comparte lo que has probado.
+Al crear un informe de error, incluye tantos detalles como sea posible:
 
-- **Usa un título claro y descriptivo**  
-- **Describe los pasos exactos para reproducir el problema**  
-- **Proporciona ejemplos específicos** (fragmentos de código, capturas de pantalla)  
-- **Describe el comportamiento observado y lo que esperabas**  
-- **Incluye detalles de tu entorno** (SO, versión de Python, navegador)
+- **Usa un título claro y descriptivo**
+- **Describe los pasos exactos para reproducir el problema**
+- **Proporciona ejemplos concretos** (fragmentos de código, capturas de pantalla)
+- **Describe el comportamiento que observaste y lo que esperabas**
+- **Incluye los detalles de tu entorno** (sistema operativo, versión de Python, navegador)
+
+No incluyas credenciales ni datos privados en los informes o las capturas de pantalla. Informa de las presuntas
+vulnerabilidades de seguridad de forma privada, tal como se describe en [SECURITY.md](SECURITY.md).
 
 ### Sugerir mejoras
 
-¡Las sugerencias de mejoras son bienvenidas! Al sugerir mejoras:
+Las sugerencias de mejoras son bienvenidas! Al sugerir mejoras:
 
-- **Usa un título claro y descriptivo**  
-- **Proporciona una descripción detallada de la mejora sugerida**  
-- **Explica por qué esta mejora sería útil**  
-- **Enumera características similares en otros proyectos, si aplica**
+- **Usa un título claro y descriptivo**
+- **Proporciona una descripción detallada de la mejora sugerida**
+- **Explica por qué sería útil esta mejora**
+- **Menciona funciones similares en otros proyectos, si corresponde**
 
-### Contribuir a la documentación
+### Colaborar con la documentación
 
-Las mejoras en la documentación siempre son apreciadas:
+Siempre agradecemos las mejoras en la documentación:
 
-- **Corrige errores tipográficos y gramaticales**  
-- **Mejora la claridad de las explicaciones**  
-- **Añade documentación faltante**  
-- **Actualiza información desactualizada**  
-- **Incluye ejemplos o casos de uso**
+- **Corrige errores tipográficos y gramaticales**
+- **Mejora la claridad de las explicaciones**
+- **Añade la documentación que falte**
+- **Actualiza la información obsoleta**
+- **Añade ejemplos o casos de uso**
 
-### Contribuir con código
+### Colaborar con el código
 
-Aceptamos contribuciones de código, incluyendo:
+Damos la bienvenida a contribuciones de código, entre ellas:
 
-- **Nuevas lecciones o ejercicios**  
-- **Corrección de errores**  
-- **Mejoras a notebooks existentes**  
-- **Nuevos conjuntos de datos o ejemplos**  
-- **Mejoras a la aplicación de cuestionarios**
+- **Nuevas lecciones o ejercicios**
+- **Correcciones de errores**
+- **Mejoras en los cuadernos existentes**
+- **Nuevos conjuntos de datos o ejemplos**
+- **Mejoras en la aplicación de cuestionarios**
 
 ## Primeros pasos
 
@@ -65,79 +73,79 @@ Aceptamos contribuciones de código, incluyendo:
 
 Antes de contribuir, asegúrate de tener:
 
-1. Una cuenta de GitHub  
-2. Git instalado en tu sistema  
-3. Python 3.7+ y Jupyter instalados  
-4. Node.js y npm (para contribuciones a la aplicación de cuestionarios)  
-5. Familiaridad con la estructura del currículo  
+1. Una cuenta de GitHub
+2. Git instalado en tu sistema
+3. Python 3.12 o 3.13 y el entorno raíz `requirements.txt` para las lecciones locales de Python
+4. Node.js y npm (para contribuir a la aplicación de cuestionarios)
+5. Familiaridad con la estructura del currículo
 
-Consulta [INSTALLATION.md](INSTALLATION.md) para instrucciones detalladas de configuración.
+Consulta [INSTALLATION.md](INSTALLATION.md) para obtener instrucciones detalladas de configuración.
 
-### Hacer un fork y clonar
+### Bifurcar y clonar
 
-1. **Haz un fork del repositorio** en GitHub  
-2. **Clona tu fork** localmente:  
+1. **Bifurca el repositorio** en GitHub
+2. **Clona tu bifurcación** localmente:
    ```bash
    git clone https://github.com/YOUR-USERNAME/Data-Science-For-Beginners.git
    cd Data-Science-For-Beginners
    ```
-  
-3. **Añade el remoto upstream**:  
+3. **Añade un remoto ascendente**:
    ```bash
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
-  
 
 ### Crear una rama
 
-Crea una nueva rama para tu trabajo:  
+Crea una rama nueva para tu trabajo:
+
 ```bash
 git checkout -b feature/your-feature-name
 # or
 git checkout -b fix/your-bug-fix
 ```
-  
-Convenciones para nombrar ramas:  
-- `feature/` - Nuevas características o lecciones  
-- `fix/` - Corrección de errores  
-- `docs/` - Cambios en la documentación  
-- `refactor/` - Refactorización de código  
 
-## Guías de contribución
+Convenciones para los nombres de las ramas:
 
-### Para contenido de lecciones
+- `feature/` - Funciones o lecciones nuevas
+- `fix/` - Correcciones de errores
+- `docs/` - Cambios en la documentación
+- `refactor/` - Refactorización del código
+
+## Pautas para las contribuciones
+
+### Contenido de las lecciones
 
 Al contribuir con lecciones o modificar las existentes:
 
-1. **Sigue la estructura existente**:  
-   - README.md con el contenido de la lección  
-   - Notebook de Jupyter con ejercicios  
-   - Tarea (si aplica)  
-   - Enlace a cuestionarios previos y posteriores  
+1. **Sigue la estructura existente**:
+   - README.md con el contenido de la lección
+   - Cuaderno de Jupyter con ejercicios
+   - Tarea (si corresponde)
+   - Enlace a los cuestionarios previos y posteriores
 
-2. **Incluye estos elementos**:  
-   - Objetivos de aprendizaje claros  
-   - Explicaciones paso a paso  
-   - Ejemplos de código con comentarios  
-   - Ejercicios para practicar  
-   - Enlaces a recursos adicionales  
+2. **Incluye estos elementos**:
+   - Objetivos de aprendizaje claros
+   - Explicaciones paso a paso
+   - Ejemplos de código con comentarios
+   - Ejercicios para practicar
+   - Enlaces a recursos adicionales
 
-3. **Asegúrate de que sea accesible**:  
-   - Usa lenguaje claro y sencillo  
-   - Proporciona texto alternativo para imágenes  
-   - Incluye comentarios en el código  
-   - Considera diferentes estilos de aprendizaje  
+3. **Asegúrate de que sea accesible**:
+   - Usa un lenguaje claro y sencillo
+   - Proporciona texto alternativo para las imágenes
+   - Incluye comentarios en el código
+   - Ten en cuenta los distintos estilos de aprendizaje
 
-### Para notebooks de Jupyter
+### Cuadernos de Jupyter
 
-1. **Limpia todas las salidas** antes de hacer el commit:  
+1. **Borra todos los resultados** antes de confirmar los cambios:
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
-  
-2. **Incluye celdas de markdown** con explicaciones  
 
-3. **Usa un formato consistente**:  
+2. **Incluye celdas Markdown** con explicaciones
+
+3. **Usa un formato coherente**:
    ```python
    # Import libraries at the top
    import pandas as pd
@@ -148,12 +156,13 @@ Al contribuir con lecciones o modificar las existentes:
    # Add comments for complex operations
    # Follow PEP 8 style guidelines
    ```
-  
-4. **Prueba tu notebook** completamente antes de enviarlo  
 
-### Para código en Python
+4. **Prueba el cuaderno** por completo antes de enviarlo
 
-Sigue las guías de estilo de [PEP 8](https://www.python.org/dev/peps/pep-0008/):  
+### Código Python
+
+Sigue las pautas de estilo de [PEP 8](https://www.python.org/dev/peps/pep-0008/) :
+
 ```python
 # Good practices
 import pandas as pd
@@ -169,191 +178,195 @@ def calculate_mean(data):
     """
     return sum(data) / len(data)
 ```
-  
 
-### Para contribuciones a la aplicación de cuestionarios
+### Contribuciones a la aplicación de cuestionarios
 
 Al modificar la aplicación de cuestionarios:
 
-1. **Prueba localmente**:  
+1. **Haz pruebas localmente**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
-  
-2. **Ejecuta el linter**:  
+
+2. **Ejecuta el linter**:
    ```bash
    npm run lint
    ```
-  
-3. **Construye exitosamente**:  
+
+3. **Asegúrate de que la compilación se realice correctamente**:
    ```bash
    npm run build
    ```
-  
-4. **Sigue la guía de estilo de Vue.js** y los patrones existentes  
 
-### Para traducciones
+4. **Sigue la guía de estilo de Vue.js** y los patrones existentes
+
+### Traducciones
 
 Al añadir o actualizar traducciones:
 
-1. Sigue la estructura en la carpeta `translations/`  
-2. Usa el código de idioma como nombre de carpeta (por ejemplo, `fr` para francés)  
-3. Mantén la misma estructura de archivos que la versión en inglés  
-4. Actualiza los enlaces de los cuestionarios para incluir el parámetro de idioma: `?loc=fr`  
-5. Prueba todos los enlaces y el formato  
+1. Sigue la estructura de la carpeta `translations/` de traducciones
+2. Usa el código del idioma como nombre de la carpeta (por ejemplo, `fr` para francés)
+3. Mantén la misma estructura de archivos que la versión en inglés
+4. Actualiza los enlaces de los cuestionarios para incluir el parámetro de idioma: `?loc=fr`
+5. Prueba todos los enlaces y el formato
 
-## Proceso de Pull Request
+## Proceso de solicitudes de incorporación
 
 ### Antes de enviar
 
-1. **Actualiza tu rama** con los últimos cambios:  
+1. **Actualiza tu rama** con los cambios más recientes:
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
-  
-2. **Prueba tus cambios**:  
-   - Ejecuta todos los notebooks modificados  
-   - Prueba la aplicación de cuestionarios si fue modificada  
-   - Verifica que todos los enlaces funcionen  
-   - Revisa errores ortográficos y gramaticales  
 
-3. **Haz commit de tus cambios**:  
+2. **Prueba tus cambios**:
+   - Ejecuta todos los cuadernos modificados
+   - Prueba la aplicación de cuestionarios si la modificaste
+   - Verifica que todos los enlaces funcionen
+   - Comprueba que no haya errores ortográficos ni gramaticales
+
+3. **Confirma tus cambios**:
    ```bash
    git add .
    git commit -m "Brief description of changes"
    ```
-  
-   Escribe mensajes de commit claros:  
-   - Usa tiempo presente ("Añadir característica" en lugar de "Añadido característica")  
-   - Usa modo imperativo ("Mover cursor a..." en lugar de "Mueve cursor a...")  
-   - Limita la primera línea a 72 caracteres  
-   - Referencia problemas y pull requests cuando sea relevante  
+   
+   Escribe mensajes de confirmación claros:
+   - Usa el tiempo presente («Add feature» y no «Added feature»)
+   - Usa el modo imperativo («Move cursor to...» y no «Moves cursor to...»)
+   - Limita la primera línea a 72 caracteres
+   - Haz referencia a problemas y solicitudes de incorporación cuando sea pertinente
 
-4. **Haz push a tu fork**:  
+4. **Envía los cambios a tu bifurcación**:
    ```bash
    git push origin feature/your-feature-name
    ```
-  
 
-### Crear el Pull Request
+### Crear la solicitud de incorporación
 
-1. Ve al [repositorio](https://github.com/microsoft/Data-Science-For-Beginners)  
-2. Haz clic en "Pull requests" → "New pull request"  
-3. Haz clic en "compare across forks"  
-4. Selecciona tu fork y rama  
-5. Haz clic en "Create pull request"  
+1. Ve al [repositorio](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Haz clic en «Pull requests» → «New pull request»
+3. Haz clic en «compare across forks»
+4. Selecciona tu bifurcación y tu rama
+5. Haz clic en «Create pull request»
 
-### Formato del título del PR
+### Formato del título de la solicitud de incorporación
 
-Usa títulos claros y descriptivos siguiendo este formato:  
-```
+Usa títulos claros y descriptivos que sigan este formato:
+
+```text
 [Component] Brief description
 ```
-  
-Ejemplos:  
-- `[Lesson 7] Fix Python notebook import error`  
-- `[Quiz App] Add German translation`  
-- `[Docs] Update README with new prerequisites`  
-- `[Fix] Correct data path in visualization lesson`  
 
-### Descripción del PR
+Ejemplos:
 
-Incluye en la descripción de tu PR:
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
-- **Qué**: ¿Qué cambios realizaste?  
-- **Por qué**: ¿Por qué son necesarios estos cambios?  
-- **Cómo**: ¿Cómo implementaste los cambios?  
-- **Pruebas**: ¿Cómo probaste los cambios?  
-- **Capturas de pantalla**: Incluye capturas para cambios visuales  
-- **Problemas relacionados**: Enlace a problemas relacionados (por ejemplo, "Fixes #123")  
+### Descripción de la solicitud de incorporación
+
+Incluye en la descripción de tu solicitud de incorporación:
+
+- **Qué**: ¿Qué cambios hiciste?
+- **Por qué**: ¿Por qué son necesarios estos cambios?
+- **Cómo**: ¿Cómo implementaste los cambios?
+- **Pruebas**: ¿Cómo probaste los cambios?
+- **Capturas de pantalla**: Incluye capturas de pantalla si los cambios son visuales
+- **Problemas relacionados**: Enlace a los problemas relacionados (p. ej., «Corrige #123")
 
 ### Proceso de revisión
 
-1. **Se ejecutarán verificaciones automáticas** en tu PR  
-2. **Los mantenedores revisarán** tu contribución  
-3. **Aborda los comentarios** realizando commits adicionales  
-4. Una vez aprobado, un **mantenedor fusionará** tu PR  
+1. **Las comprobaciones automatizadas** se ejecutarán en tu solicitud de incorporación
+2. **Los responsables del mantenimiento revisarán** tu contribución
+3. **Responde a los comentarios** haciendo confirmaciones adicionales
+4. Una vez aprobada, una persona **responsable del mantenimiento combinará** tu solicitud de incorporación
 
-### Después de que tu PR sea fusionado
+### Después de combinar tu solicitud de incorporación
 
-1. Elimina tu rama:  
+1. Elimina tu rama:
    ```bash
    git branch -d feature/your-feature-name
    git push origin --delete feature/your-feature-name
    ```
-  
-2. Actualiza tu fork:  
+
+2. Actualiza tu bifurcación:
    ```bash
    git checkout main
    git pull upstream main
    git push origin main
    ```
-  
 
-## Guías de estilo
+## Pautas de estilo
 
 ### Markdown
 
-- Usa niveles de encabezado consistentes  
-- Incluye líneas en blanco entre secciones  
-- Usa bloques de código con especificadores de lenguaje:  
+- Usa niveles de encabezado coherentes
+- Deja líneas en blanco entre las secciones
+- Usa bloques de código con especificadores de lenguaje:
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-  
-- Añade texto alternativo a las imágenes: `![Texto alternativo](../../translated_images/es/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`  
-- Mantén las líneas con una longitud razonable (alrededor de 80-100 caracteres)  
+- Añade texto alternativo a las imágenes: `![Alt text](image.png)`
+- Procura que las líneas tengan una longitud razonable (de unos 80 a 100 caracteres)
 
 ### Python
 
-- Sigue la guía de estilo PEP 8  
-- Usa nombres de variables significativos  
-- Añade docstrings a las funciones  
-- Incluye sugerencias de tipo cuando sea apropiado:  
+- Sigue la guía de estilo PEP 8
+- Usa nombres de variables significativos
+- Añade docstrings a las funciones
+- Incluye sugerencias de tipos cuando corresponda:
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
       return df
   ```
-  
 
 ### JavaScript/Vue.js
 
-- Sigue la guía de estilo de Vue.js 2  
-- Usa la configuración de ESLint proporcionada  
-- Escribe componentes modulares y reutilizables  
-- Añade comentarios para lógica compleja  
+- Sigue los patrones existentes para componentes de Vue.js 3
+- Usa la configuración de ESLint proporcionada
+- Escribe componentes modulares y reutilizables
+- Añade comentarios para la lógica compleja
 
 ### Organización de archivos
 
-- Mantén los archivos relacionados juntos  
-- Usa nombres de archivo descriptivos  
-- Sigue la estructura de directorios existente  
-- No hagas commit de archivos innecesarios (.DS_Store, .pyc, node_modules, etc.)
+- Mantén juntos los archivos relacionados
+- Usa nombres de archivo descriptivos
+- Sigue la estructura de directorios existente
+- No confirmes archivos innecesarios (.DS_Store, .pyc, node_modules, etc.)
 
-## Acuerdo de Licencia para Contribuidores
+## Acuerdo de licencia del colaborador
 
-Este proyecto acepta contribuciones y sugerencias. La mayoría de las contribuciones requieren que aceptes un Acuerdo de Licencia para Contribuidores (CLA) declarando que tienes el derecho de, y efectivamente, nos otorgas los derechos para usar tu contribución. Para más detalles, visita  
+Este proyecto agradece las contribuciones y sugerencias. La mayoría de las contribuciones requieren que
+aceptes un Acuerdo de licencia del colaborador ((CLA)) en el que declaras que tienes derecho a
+y que, de hecho, nos otorgas los derechos para usar tu contribución. Para obtener más información, visita
 https://cla.microsoft.com.
 
-Cuando envíes un pull request, un bot de CLA determinará automáticamente si necesitas proporcionar un CLA y decorará el PR apropiadamente (por ejemplo, etiqueta, comentario). Simplemente sigue las instrucciones proporcionadas por el bot. Solo necesitarás hacer esto una vez en todos los repositorios que usen nuestro CLA.
+Al enviar una solicitud de incorporación, un bot de CLA determinará automáticamente si necesitas
+proporcionar un CLA y añadirá la información correspondiente a la solicitud (por ejemplo, una etiqueta o un comentario). Solo tienes que seguir las
+instrucciones que proporcione el bot. Solo tendrás que hacerlo una vez para todos los repositorios que usan nuestro CLA.
 
-## ¿Preguntas?
+## ¿Tienes preguntas?
 
-- Consulta nuestro [Canal de Discord #data-science-for-beginners](https://aka.ms/ds4beginners/discord)  
-- Únete a nuestra [comunidad de Discord](https://aka.ms/ds4beginners/discord)  
-- Revisa los [problemas existentes](https://github.com/microsoft/Data-Science-For-Beginners/issues) y [pull requests](https://github.com/microsoft/Data-Science-For-Beginners/pulls)  
+Si necesitas ayuda con el curso o la configuración, pregunta en el
+[canal dedicado de Discord](https://aka.ms/foundry/discord).
+Consulta [SUPPORT.md](SUPPORT.md) para obtener guías de configuración e
+instrucciones para informar de errores reproducibles o solicitar funciones.
 
-## ¡Gracias!
+## ¡Gracias!!
 
-Tus contribuciones hacen que este currículo sea mejor para todos. ¡Gracias por tomarte el tiempo de contribuir!
+¡Tus contribuciones mejoran este currículo para todos! Gracias por dedicar tiempo a contribuir.!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

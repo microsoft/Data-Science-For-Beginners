@@ -1,20 +1,24 @@
-# Wprowadzenie do Data Science
+# Wprowadzenie do nauki o danych
 
-![dane w akcji](../../../translated_images/pl/data.48e22bb7617d8d92.webp)  
-> Zdjęcie autorstwa <a href="https://unsplash.com/@dawson2406?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Stephena Dawsona</a> na <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![dane w działaniu](../../../translated_images/pl/data.48e22bb7617d8d92.webp)
+> Zdjęcie autorstwa <a href="https://unsplash.com/@dawson2406?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Stephen Dawson</a> na <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+  
+W tych lekcjach dowiesz się, jak definiuje się naukę o danych, i poznasz zagadnienia etyczne, które powinien brać pod uwagę specjalista ds. danych. Dowiesz się również, jak definiuje się dane, oraz poznasz podstawy statystyki i prawdopodobieństwa — kluczowych dziedzin akademickich związanych z nauką o danych.
 
-W tych lekcjach odkryjesz, czym jest Data Science, oraz poznasz kwestie etyczne, które musi brać pod uwagę data scientist. Dowiesz się również, jak definiowane są dane, a także zapoznasz się z podstawami statystyki i prawdopodobieństwa, które są kluczowymi dziedzinami akademickimi w Data Science.
+## Tematy
 
-### Tematy
+1. [Definicja nauki o danych](01-defining-data-science/README.md)
+2. [Etyka w nauce o danych](02-ethics/README.md)
+3. [Definiowanie danych](03-defining-data/README.md)
+4. [Wprowadzenie do statystyki i prawdopodobieństwa](04-stats-and-probability/README.md)
 
-1. [Definiowanie Data Science](01-defining-data-science/README.md)  
-2. [Etyka w Data Science](02-ethics/README.md)  
-3. [Definiowanie danych](03-defining-data/README.md)  
-4. [Wprowadzenie do statystyki i prawdopodobieństwa](04-stats-and-probability/README.md)  
+## Podziękowania
 
-### Podziękowania
+Te lekcje zostały napisane z ❤️ przez [Nitya Narasimhan](https://twitter.com/nitya) i [Dmitry Soshnikov](https://twitter.com/shwars).
 
-Te lekcje zostały napisane z ❤️ przez [Nityę Narasimhan](https://twitter.com/nitya) i [Dmitry'ego Soshnikova](https://twitter.com/shwars).
+---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

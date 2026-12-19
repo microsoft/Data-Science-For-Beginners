@@ -1,16 +1,20 @@
-# Čáry, body a sloupce
+# Čárové, bodové a sloupcové grafy
 
 ## Pokyny
 
-V této lekci jste pracovali s čárovými grafy, bodovými grafy a sloupcovými grafy, abyste ukázali zajímavé informace o tomto datasetu. V tomto úkolu se ponořte hlouběji do datasetu a objevte zajímavý fakt o daném druhu ptáka. Například vytvořte skript, který vizualizuje všechny zajímavé údaje, které můžete zjistit o husách sněžních. Použijte tři výše zmíněné grafy k vyprávění příběhu ve svém notebooku.
+V této lekci jste se seznámili s čárovými grafy, bodovými grafy a sloupcovými grafy. Nyní si vyberte skupinu druhů, například husy, a porovnejte jejich zaznamenané hodnoty v R skriptu. Každý řádek představuje jeden druh, takže jediný druh, například husa sněžní, neposkytuje opakovaná pozorování pro rozdělení ani časový trend.
 
-## Hodnocení
+Pomocí tří typů grafů vyprávějte příběh, vysvětlete, co měří jednotlivé osy, a uveďte jednotky. U čárového grafu seřaďte data podle číselné hodnoty a vysvětlete, proč je užitečné spojovat body; nenaznačujte, že abecední pořadí druhů představuje čas. Uveďte jedno omezení datové sady a stručně shrňte svá zjištění v komentářích nebo v doprovodném dokumentu.
 
-Vynikající | Přiměřené | Potřebuje zlepšení
---- | --- | --- |
-Skript je prezentován s dobrými poznámkami, silným příběhem a atraktivními grafy | Skriptu chybí jeden z těchto prvků | Skriptu chybí dva z těchto prvků
+## Hodnoticí kritéria
+
+Vynikající | Dostatečné | Vyžaduje zlepšení
+--- | --- | -- |
+Skript obsahuje kvalitní anotace, působivé vyprávění a přehledné grafy | Ve skriptu chybí jeden z těchto prvků | Ve skriptu chybí dva z těchto prvků
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

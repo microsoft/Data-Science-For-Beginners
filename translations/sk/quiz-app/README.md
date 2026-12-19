@@ -1,13 +1,14 @@
 # Kvízy
 
 Tieto kvízy sú určené pred prednáškami a po nich v rámci učebného programu dátovej vedy na https://aka.ms/datascience-beginners
+
 ## Pridanie sady preložených kvízov
 
-Preklad kvízov pridáte vytvorením zodpovedajúcich štruktúr kvízov v `assets/translations` priečinkoch. Východiskové kvízy sa nachádzajú v `assets/translations/en`. Kvízy sú rozdelené do niekoľkých skupín. Dbajte na to, aby číslovanie zodpovedalo príslušnej časti kvízov. V tomto učebnom programe je celkovo 40 kvízov a číslovanie začína od 0.
+Pridajte preklad kvízu vytvorením zodpovedajúcich štruktúr kvízu v `src/assets/translations` priečinkoch. Pôvodné kvízy sa nachádzajú v `src/assets/translations/en`. Kvízy sú rozdelené do niekoľkých skupín. Číslovanie priraďte k správnej časti kvízu. Tento učebný plán obsahuje celkovo 40 kvízov, pričom číslovanie začína od 0.
 
 Po úprave prekladov upravte súbor index.js v priečinku prekladu tak, aby importoval všetky súbory podľa konvencií v `en`.
 
-Upravte súbor `index.js` v `assets/translations` tak, aby importoval nové preložené súbory.
+Upravte `index.js` súbor v `src/assets/translations` na importovanie nových preložených súborov.
 
 Potom upravte rozbaľovaciu ponuku v `App.vue` v tejto aplikácii a pridajte svoj jazyk. Skratku lokalizácie zosúlaďte s názvom priečinka pre daný jazyk.
 
@@ -17,7 +18,8 @@ Nakoniec upravte všetky odkazy na kvízy v preložených lekciách, ak existuj�
 
 ## Nastavenie projektu
 
-Použite Node.js 22.13.0+ (22.x), 24+ (24.x)alebo 26+ a npm.
+Použite Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), alebo 26+ a npm.
+Kontroly zdieľaného doručovania boli spustené s Node.js 22.24.0.
 Tieto príkazy spustite z `quiz-app`:
 
 ```sh
@@ -26,13 +28,15 @@ npm ci
 
 ### Kompiluje a priebežne obnovuje aplikáciu počas vývoja
 
-```
+```sh
 npm run serve
 ```
 
+Otvorte adresu vypísanú nástrojom Vite, zvyčajne `http://localhost:5173`.
+
 ### Kompiluje a minifikuje aplikáciu na produkčné nasadenie
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Testy pokrývajú smerovanie kvízov, výber jazyka, spätnú väzbu k odpovediam a dokončenie kvízu.
+Testy overujú všetkých 40 ID anglických kvízov a kľúčov odpovedí, ako aj správanie každej otázky pri
+nesprávnej odpovedi,/opakovanom pokuse a/dokončení, obnovu po neplatnom ID, výber jazyka,
+Otázky sa posúvajú podľa údajov každého kvízu, nie podľa pevne zakódovaného počtu otázok.
+Po dokončení sa tlačidlá odpovedí skryjú.
 
 ### Prispôsobenie konfigurácie
 
@@ -62,97 +69,54 @@ ako obyčajný text, nie ako kompilované šablóny správ vue-i18n.
 
 Predvolená verejná základná cesta je `/`. Pri nasadení do podcesty spustite
 `npm run build -- --base=/quizzes/` (alebo `npm run serve -- --base=/quizzes/`
-na lokálny vývoj). História smerovača a URL adries zdrojov používajú tú istú základnú cestu.
-Nakonfigurujte server tak, aby poskytoval `index.html` pre trasy histórie, napríklad `/quiz/0`;
-pri nasadení do podcesty obmedzte aj tento záložný mechanizmus na danú podcestu.
-Existujúci súbor `public/routes.json` a favicon sa skopírujú do `dist` bez zmien.
-Nasaďte `dist`, nie zdrojový priečinok. Sledované súbory `dist` sa znovu generujú
-pomocou `npm run build`; po zmene závislostí alebo zdrojového kódu zostavu znovu vytvorte.
+na lokálny vývoj). História smerovača a adresy URL zdrojov používajú tú istú základnú cestu.
+Nakonfigurujte hostiteľa tak, aby poskytoval `index.html` pre historické trasy, napríklad `/quiz/0`;
+pri nasadení do podcesty obmedzte toto záložné smerovanie aj na danú podcestu.
+`public/staticwebapp.config.json` zabezpečuje pre koreňové nasadenie záložné smerovanie histórie služby Azure Static
+Web Apps; zdroje sú vylúčené, takže chýbajúce súbory vracajú stav 404.
+Pri nasadení do podcesty zmeňte záložné smerovanie hostiteľa na `/quizzes/index.html`.
+Zastaraná `routes.json` konfigurácia sa nepoužíva.
+Nasaďte `dist`, nie zdrojový priečinok. Sledované `dist` súbory sa generujú znova
+pomocou `npm run build`; po zmenách závislostí alebo zdrojového kódu ich znova zostavte.
 
-`?loc=en`, `?loc=es`a existujúci čiastočný `?loc=fr` preklad zostávajú
-podporované. Pri neznámych alebo opakovaných parametroch jazyka sa použije angličtina.
-Odkazy na domovskú stránku a kvízy zachovávajú vybraný jazyk.
+`?loc=en`, `?loc=es`, a existujúci čiastočný `?loc=fr` preklad zostáva
+podporovaný. Neznáme alebo opakované parametre jazyka sa predvolene nastavia na angličtinu.
+Odkazy na domovskú stránku a kvíz zachovávajú vybrané miestne nastavenie.
+Neplatné ID kvízu zobrazujú odkaz na návrat namiesto prázdnej karty kvízu.
+
+Z koreňového adresára repozitára, `npm run test:browser` vytvára izolované produkčné
+kópie pre `/` a `/quizzes/`, testuje priame načítania a opätovné načítania v Chromium a potom
+kontroluje bočný panel Docsify a lokálne obrázky. Odstraňuje svoje zostavené kópie a
+zastaví svoj lokálny server aj pri zlyhaní; nikdy nenahrádza sledované `dist` súbory.
+Časť Docsify vyžaduje prístup k pripnutým zdrojom CDN v `index.html`.
 
 Poďakovanie: Ďakujeme za pôvodnú verziu tejto kvízovej aplikácie: https://github.com/arpan45/simple-quiz-vue
 
 ## Nasadenie do Azure
 
-Tu je podrobný návod, ktorý vám pomôže začať:
+Nasadenie v Azure je voliteľné; učebný plán a lokálne kvízy nevyžadujú
+platený cloudový zdroj. Najprv si prezrite vybratý plán, povolenia a náklady.
 
-1. Vytvorte fork repozitára GitHub
-Uistite sa, že kód vašej statickej webovej aplikácie je vo vašom repozitári GitHub. Vytvorte fork tohto repozitára.
+Postupujte podľa aktuálneho [rýchleho sprievodcu Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+na pripojenie repozitára, ktorý spravujete. Pre túto aplikáciu použite tieto nastavenia zostavenia:
 
-2. Vytvorte Azure Static Web App
-- Vytvorte si [účet Azure](http://azure.microsoft.com)
-- Prejdite na [portál Azure](https://portal.azure.com) 
-- Kliknite na „Create a resource“ a vyhľadajte „Static Web App“.
-- Kliknite na „Create“.
+| Nastavenie | Hodnota |
+| --- | --- |
+| Umiestnenie aplikácie | `quiz-app` |
+| Umiestnenie API | Nechajte prázdne; táto kvízová aplikácia nemá API |
+| Umiestnenie výstupu | `dist` |
+| Príkaz zostavenia | `npm run build` |
 
-3. Nakonfigurujte Static Web App
-- Basics: Subscription: Vyberte svoje predplatné Azure.
-- Resource Group: Vytvorte novú skupinu zdrojov alebo použite existujúcu.
-- Name: Zadajte názov svojej statickej webovej aplikácie.
-- Region: Vyberte oblasť najbližšiu vašim používateľom.
+Skontrolujte pracovný postup vygenerovaný pre vaše nasadenie namiesto kopírovania starej
+šablóny pracovného postupu. Uchovávajte prihlasovacie údaje pre nasadenie v tajných údajoch GitHub Actions, nikdy nie
+v zdrojových súboroch ani vo výstupoch notebookov. Používajte podporovanú verziu Node.js opísanú
+vyššie a nainštalujte závislosti pomocou `npm ci`.
 
-- #### Podrobnosti nasadenia:
-- Source: Vyberte „GitHub“.
-- GitHub Account: Povoľte Azure prístup k svojmu účtu GitHub.
-- Organization: Vyberte svoju organizáciu GitHub.
-- Repository: Vyberte repozitár obsahujúci vašu statickú webovú aplikáciu.
-- Branch: Vyberte vetvu, z ktorej chcete aplikáciu nasadiť.
-
-- #### Podrobnosti zostavenia:
-- Build Presets: Vyberte framework, pomocou ktorého je vaša aplikácia vytvorená (napr. React, Angular, Vue atď.).
-- App Location: Zadajte priečinok obsahujúci kód vašej aplikácie (napr. / ak sa nachádza v koreňovom priečinku).
-- API Location: Ak máte API, zadajte jeho umiestnenie (voliteľné).
-- Output Location: Zadajte priečinok, do ktorého sa generuje výstup zostavenia (napr. build alebo dist).
-
-4. Skontrolujte nastavenia a vytvorte aplikáciu
-Skontrolujte nastavenia a kliknite na „Create“. Azure nastaví potrebné zdroje a vytvorí pracovný postup GitHub Actions vo vašom repozitári.
-
-5. Pracovný postup GitHub Actions
-Azure automaticky vytvorí súbor pracovného postupu GitHub Actions vo vašom repozitári (.github/workflows/azure-static-web-apps-<name>.yml). Tento pracovný postup zabezpečí zostavenie a nasadenie.
-
-6. Sledujte nasadenie
-Prejdite na kartu „Actions“ vo svojom repozitári GitHub.
-Mali by ste vidieť spustený pracovný postup. Ten zostaví a nasadí vašu statickú webovú aplikáciu do Azure.
-Po dokončení pracovného postupu bude vaša aplikácia dostupná na pridelenej URL adrese Azure.
-
-### Príklad súboru pracovného postupu
-
-Tu je príklad toho, ako môže vyzerať súbor pracovného postupu GitHub Actions:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Ďalšie zdroje
-- [Dokumentácia Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [Dokumentácia GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Proces zostavenia skopíruje `public/staticwebapp.config.json` do `dist`. Pozrite si aktuálnu
+[referenciu konfigurácie](https://learn.microsoft.com/azure/static-web-apps/configuration)
+pre záložné riešenie navigácie a nasadenia do podcesty. Po nasadení otvorte a
+znova načítajte priamu URL adresu kvízu, napríklad `/quiz/0?loc=en`; overte, že chýbajúce adresy URL prostriedkov
+vracajú stav 404 namiesto vstupného bodu HTML.
 
 ---
 

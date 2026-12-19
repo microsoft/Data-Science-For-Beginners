@@ -1,144 +1,151 @@
-# Contribuind la Data Science pentru Începători
+# Contribuții la Data Science for Beginners
 
-Mulțumim pentru interesul de a contribui la curriculumul Data Science pentru Începători! Salutăm contribuțiile din partea comunității.
+Vă mulțumim pentru interesul de a contribui la programa Data Science for Beginners! Contribuțiile comunității sunt binevenite.
 
 ## Cuprins
 
-- [Cod de Conduită](../..)
-- [Cum Pot Contribui?](../..)
-- [Începutul](../..)
-- [Ghid de Contribuție](../..)
-- [Procesul de Pull Request](../..)
-- [Ghiduri de Stil](../..)
-- [Acord de Licență pentru Contribuitori](../..)
+- [Cod de conduită](#code-of-conduct)
+- [Cum pot contribui?](#how-can-i-contribute)
+- [Primii pași](#getting-started)
+- [Ghid pentru contribuții](#contribution-guidelines)
+- [Procesul de trimitere a unei solicitări pull](#pull-request-process)
+- [Ghid de stil](#style-guidelines)
+- [Acordul de licență pentru contribuitori](#contributor-license-agreement)
 
-## Cod de Conduită
+## Cod de conduită
 
-Acest proiect a adoptat [Codul de Conduită Open Source Microsoft](https://opensource.microsoft.com/codeofconduct/).  
-Pentru mai multe informații, consultați [FAQ-ul Codului de Conduită](https://opensource.microsoft.com/codeofconduct/faq/)  
-sau contactați [opencode@microsoft.com](mailto:opencode@microsoft.com) pentru întrebări sau comentarii suplimentare.
+Acest proiect a adoptat [Codul de conduită pentru proiectele open source Microsoft](https://opensource.microsoft.com/codeofconduct/).
+Pentru mai multe informații, consultați [Întrebări frecvente despre Codul de conduită](https://opensource.microsoft.com/codeofconduct/faq/)
+sau contactați [opencode@microsoft.com](mailto:opencode@microsoft.com) dacă aveți întrebări sau comentarii suplimentare.
 
-## Cum Pot Contribui?
+## Cum pot contribui?
 
-### Raportarea Bug-urilor
+### Raportarea erorilor
 
-Înainte de a crea rapoarte de bug-uri, verificați problemele existente pentru a evita duplicatele. Când creați un raport de bug, includeți cât mai multe detalii:
+Pentru întrebări despre curs sau configurare, întrebați în
+[canalul Discord dedicat](https://aka.ms/foundry/discord).
+Pentru o eroare reproductibilă dintr-o lecție sau un exemplu, verificați
+[problemele existente](https://github.com/microsoft/Data-Science-For-Beginners/issues) pentru a evita duplicatele.
+Dacă nu sunteți sigur dacă problema este o eroare, întrebați pe Discord și spuneți ce ați încercat.
+Când creați un raport de eroare, includeți cât mai multe detalii posibil:
 
 - **Folosiți un titlu clar și descriptiv**
 - **Descrieți pașii exacți pentru a reproduce problema**
-- **Furnizați exemple specifice** (fragmente de cod, capturi de ecran)
-- **Descrieți comportamentul observat și cel așteptat**
-- **Includeți detalii despre mediul dvs.** (OS, versiunea Python, browser)
+- **Oferiți exemple concrete** (fragmente de cod, capturi de ecran)
+- **Descrieți comportamentul observat și ce vă așteptați să se întâmple**
+- **Includeți detalii despre mediul dvs.** (sistemul de operare, versiunea Python, browserul)
 
-### Sugestii de Îmbunătățiri
+Nu includeți acreditări sau date private în rapoarte ori capturi de ecran. Raportați vulnerabilitățile de
+securitate suspectate în mod privat, conform descrierii din [SECURITY.md](SECURITY.md).
 
-Sugestiile de îmbunătățiri sunt binevenite! Când propuneți îmbunătățiri:
+### Propunerea de îmbunătățiri
+
+Propunerile de îmbunătățire sunt binevenite! Când propuneți îmbunătățiri:
 
 - **Folosiți un titlu clar și descriptiv**
-- **Furnizați o descriere detaliată a îmbunătățirii sugerate**
-- **Explicați de ce această îmbunătățire ar fi utilă**
-- **Listați funcționalități similare din alte proiecte, dacă este cazul**
+- **Oferiți o descriere detaliată a îmbunătățirii propuse**
+- **Explicați de ce ar fi utilă această îmbunătățire**
+- **Enumerați funcții similare din alte proiecte, dacă este cazul**
 
-### Contribuind la Documentație
+### Contribuții la documentație
 
-Îmbunătățirile documentației sunt mereu apreciate:
+Îmbunătățirile documentației sunt întotdeauna apreciate:
 
-- **Corectați greșelile de ortografie și gramatică**
+- **Corectați greșelile de scriere și gramaticale**
 - **Îmbunătățiți claritatea explicațiilor**
-- **Adăugați documentație lipsă**
+- **Adăugați documentația lipsă**
 - **Actualizați informațiile învechite**
 - **Adăugați exemple sau cazuri de utilizare**
 
-### Contribuind Cod
+### Contribuții la cod
 
-Salutăm contribuțiile de cod, inclusiv:
+Contribuțiile la cod sunt binevenite, inclusiv:
 
 - **Lecții sau exerciții noi**
-- **Corectarea bug-urilor**
-- **Îmbunătățiri ale notebook-urilor existente**
+- **Corectări de erori**
+- **Îmbunătățiri ale notebookurilor existente**
 - **Seturi de date sau exemple noi**
-- **Îmbunătățiri ale aplicației de quiz**
+- **Îmbunătățiri ale aplicației de chestionare**
 
-## Începutul
+## Primii pași
 
-### Cerințe Prealabile
+### Cerințe preliminare
 
 Înainte de a contribui, asigurați-vă că aveți:
 
 1. Un cont GitHub
 2. Git instalat pe sistemul dvs.
-3. Python 3.7+ și Jupyter instalat
-4. Node.js și npm (pentru contribuții la aplicația de quiz)
-5. Familiaritate cu structura curriculumului
+3. Python 3.12 sau 3.13 și mediul root `requirements.txt` pentru lecțiile Python locale
+4. Node.js și npm (pentru contribuțiile la aplicația de chestionare)
+5. Familiaritate cu structura programei
 
 Consultați [INSTALLATION.md](INSTALLATION.md) pentru instrucțiuni detaliate de configurare.
 
-### Fork și Clone
+### Creați un fork și clonați depozitul
 
-1. **Fork-uiți repository-ul** pe GitHub  
-2. **Clonați fork-ul** local:  
+1. **Creați un fork al depozitului** pe GitHub
+2. **Clonați fork-ul** local:
    ```bash
    git clone https://github.com/YOUR-USERNAME/Data-Science-For-Beginners.git
    cd Data-Science-For-Beginners
    ```
-  
-3. **Adăugați upstream remote**:  
+3. **Adăugați depozitul remote din amonte**:
    ```bash
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
-  
 
-### Creați un Branch
+### Creați o ramură
 
-Creați un branch nou pentru munca dvs.:
+Creați o ramură nouă pentru lucrul dvs.:
 
 ```bash
 git checkout -b feature/your-feature-name
 # or
 git checkout -b fix/your-bug-fix
 ```
-  
-Convenții pentru denumirea branch-urilor:  
-- `feature/` - Funcționalități sau lecții noi  
-- `fix/` - Corectarea bug-urilor  
-- `docs/` - Modificări ale documentației  
-- `refactor/` - Refactorizarea codului  
 
-## Ghid de Contribuție
+Convenții de denumire a ramurilor:
 
-### Pentru Conținutul Lecțiilor
+- `feature/` - Funcții sau lecții noi
+- `fix/` - Corectări de erori
+- `docs/` - Modificări ale documentației
+- `refactor/` - Refactorizarea codului
 
-Când contribuiți lecții sau modificați lecții existente:
+## Ghid pentru contribuții
 
-1. **Respectați structura existentă**:  
-   - README.md cu conținutul lecției  
-   - Notebook Jupyter cu exerciții  
-   - Temă (dacă este cazul)  
-   - Link către quiz-uri pre și post  
+### Conținutul lecțiilor
 
-2. **Includeți aceste elemente**:  
-   - Obiective clare de învățare  
-   - Explicații pas cu pas  
-   - Exemple de cod cu comentarii  
-   - Exerciții pentru practică  
-   - Link-uri către resurse suplimentare  
+Când contribuiți cu lecții sau le modificați pe cele existente:
 
-3. **Asigurați accesibilitatea**:  
-   - Folosiți un limbaj clar și simplu  
-   - Furnizați text alternativ pentru imagini  
-   - Includeți comentarii în cod  
-   - Luați în considerare stiluri diferite de învățare  
+1. **Respectați structura existentă**:
+   - README.md cu conținutul lecției
+   - Notebook Jupyter cu exerciții
+   - Temă (dacă este cazul)
+   - Link către chestionarele de dinainte și de după lecție
 
-### Pentru Notebook-uri Jupyter
+2. **Includeți următoarele elemente**:
+   - Obiective de învățare clare
+   - Explicații pas cu pas
+   - Exemple de cod cu comentarii
+   - Exerciții de practică
+   - Linkuri către resurse suplimentare
 
-1. **Ștergeți toate output-urile** înainte de a face commit:  
+3. **Asigurați accesibilitatea**:
+   - Folosiți un limbaj clar și simplu
+   - Adăugați text alternativ pentru imagini
+   - Includeți comentarii în cod
+   - Luați în considerare diferite stiluri de învățare
+
+### Pentru notebookurile Jupyter
+
+1. **Ștergeți toate rezultatele** înainte de a face commit:
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
-  
-2. **Includeți celule markdown** cu explicații  
 
-3. **Folosiți un format consistent**:  
+2. **Includeți celule Markdown** cu explicații
+
+3. **Folosiți o formatare consecventă**:
    ```python
    # Import libraries at the top
    import pandas as pd
@@ -149,12 +156,12 @@ Când contribuiți lecții sau modificați lecții existente:
    # Add comments for complex operations
    # Follow PEP 8 style guidelines
    ```
-  
-4. **Testați complet notebook-ul** înainte de a-l trimite  
 
-### Pentru Cod Python
+4. **Testați complet notebookul** înainte de a-l trimite
 
-Respectați ghidul de stil [PEP 8](https://www.python.org/dev/peps/pep-0008/):  
+### Pentru cod Python
+
+Respectați [PEP 8](https://www.python.org/dev/peps/pep-0008/) ghidul de stil:
 
 ```python
 # Good practices
@@ -171,196 +178,195 @@ def calculate_mean(data):
     """
     return sum(data) / len(data)
 ```
-  
 
-### Pentru Contribuții la Aplicația de Quiz
+### Pentru contribuții la aplicația de chestionare
 
-Când modificați aplicația de quiz:
+Când modificați aplicația de chestionare:
 
-1. **Testați local**:  
+1. **Testați local**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
-  
-2. **Rulați linter-ul**:  
+
+2. **Rulați linterul**:
    ```bash
    npm run lint
    ```
-  
-3. **Construiți cu succes**:  
+
+3. **Asigurați-vă că compilarea reușește**:
    ```bash
    npm run build
    ```
-  
-4. **Respectați ghidul de stil Vue.js** și modelele existente  
 
-### Pentru Traduceri
+4. **Respectați ghidul de stil Vue.js** și modelele existente
+
+### Pentru traduceri
 
 Când adăugați sau actualizați traduceri:
 
-1. Respectați structura din folderul `translations/`  
-2. Folosiți codul limbii ca nume de folder (de exemplu, `fr` pentru franceză)  
-3. Mențineți aceeași structură de fișiere ca versiunea în engleză  
-4. Actualizați link-urile quiz-urilor pentru a include parametrul limbii: `?loc=fr`  
-5. Testați toate link-urile și formatările  
+1. Urmați structura din dosarul `translations/` dosar
+2. Folosiți codul limbii ca nume de dosar (de ex., `fr` pentru franceză)
+3. Păstrați aceeași structură de fișiere ca în versiunea în engleză
+4. Actualizați linkurile chestionarelor pentru a include parametrul de limbă: `?loc=fr`
+5. Testați toate linkurile și formatarea
 
-## Procesul de Pull Request
+## Procesul de trimitere a unei solicitări pull
 
-### Înainte de a Trimite
+### Înainte de trimitere
 
-1. **Actualizați branch-ul dvs.** cu cele mai recente modificări:  
+1. **Actualizați ramura** cu cele mai recente modificări:
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
-  
-2. **Testați modificările dvs.**:  
-   - Rulați toate notebook-urile modificate  
-   - Testați aplicația de quiz dacă a fost modificată  
-   - Verificați toate link-urile  
-   - Verificați greșelile de ortografie și gramatică  
 
-3. **Faceți commit modificărilor dvs.**:  
+2. **Testați modificările**:
+   - Rulați toate notebookurile modificate
+   - Testați aplicația de chestionare dacă a fost modificată
+   - Verificați dacă toate linkurile funcționează
+   - Verificați dacă există greșeli de scriere sau gramaticale
+
+3. **Faceți commit la modificări**:
    ```bash
    git add .
    git commit -m "Brief description of changes"
    ```
-  
-   Scrieți mesaje de commit clare:  
-   - Folosiți timpul prezent ("Adaugă funcționalitate" nu "Am adăugat funcționalitate")  
-   - Folosiți modul imperativ ("Mută cursorul la..." nu "Mută cursorul la...")  
-   - Limitați prima linie la 72 de caractere  
-   - Faceți referire la probleme și pull request-uri relevante  
+   
+   Scrieți mesaje de commit clare:
+   - Folosiți timpul prezent („Add feature”, nu „Added feature”)
+   - Folosiți modul imperativ („Move cursor to...”, nu „Moves cursor to...”)
+   - Limitați prima linie la 72 de caractere
+   - Faceți referire la probleme și solicitări pull când este cazul
 
-4. **Faceți push la fork-ul dvs.**:  
+4. **Trimiteți modificările în fork**:
    ```bash
    git push origin feature/your-feature-name
    ```
-  
 
-### Crearea Pull Request-ului
+### Crearea solicitării pull
 
-1. Accesați [repository-ul](https://github.com/microsoft/Data-Science-For-Beginners)  
-2. Click pe "Pull requests" → "New pull request"  
-3. Click pe "compare across forks"  
-4. Selectați fork-ul și branch-ul dvs.  
-5. Click pe "Create pull request"  
+1. Accesați depozitul [depozitul](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Faceți clic pe „Pull requests” → „New pull request”
+3. Faceți clic pe „compare across forks”
+4. Selectați fork-ul și ramura dvs.
+5. Faceți clic pe „Create pull request”
 
-### Formatul Titlului PR
+### Formatul titlului solicitării pull
 
-Folosiți titluri clare și descriptive urmând acest format:
+Folosiți titluri clare și descriptive, respectând acest format:
 
-```
+```text
 [Component] Brief description
 ```
-  
-Exemple:  
-- `[Lesson 7] Fix Python notebook import error`  
-- `[Quiz App] Add German translation`  
-- `[Docs] Update README with new prerequisites`  
-- `[Fix] Correct data path in visualization lesson`  
 
-### Descrierea PR
+Exemple:
 
-Includeți în descrierea PR-ului:
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
-- **Ce**: Ce modificări ați făcut?  
-- **De ce**: De ce sunt necesare aceste modificări?  
-- **Cum**: Cum ați implementat modificările?  
-- **Testare**: Cum ați testat modificările?  
-- **Capturi de ecran**: Includeți capturi de ecran pentru modificările vizuale  
-- **Probleme asociate**: Link către problemele asociate (de exemplu, "Fixes #123")  
+### Descrierea solicitării pull
 
-### Procesul de Revizuire
+Includeți în descrierea solicitării pull:
 
-1. **Verificările automate** vor rula pe PR-ul dvs.  
-2. **Maintainerii vor revizui** contribuția dvs.  
-3. **Adresați feedback-ul** făcând commit-uri suplimentare  
-4. După aprobare, un **maintainer va face merge** PR-ul dvs.  
+- **Ce**: Ce modificări ați făcut?
+- **De ce**: De ce sunt necesare aceste modificări?
+- **Cum**: Cum ați implementat modificările?
+- **Testare**: Cum ați testat modificările?
+- **Capturi de ecran**: Includeți capturi de ecran pentru modificările vizuale
+- **Probleme asociate**: Link către problemele asociate (de ex., „Fixes #123")
 
-### După ce PR-ul dvs. este Fuzionat
+### Procesul de examinare
 
-1. Ștergeți branch-ul dvs.:  
+1. **Verificările automate** vor fi rulate pentru solicitarea pull
+2. **Responsabilii proiectului vă vor examina** contribuția
+3. **Răspundeți la feedback** făcând commituri suplimentare
+4. După aprobare, un **responsabil al proiectului va integra** solicitarea dvs. pull
+
+### După integrarea solicitării pull
+
+1. Ștergeți ramura:
    ```bash
    git branch -d feature/your-feature-name
    git push origin --delete feature/your-feature-name
    ```
-  
-2. Actualizați fork-ul dvs.:  
+
+2. Actualizați fork-ul:
    ```bash
    git checkout main
    git pull upstream main
    git push origin main
    ```
-  
 
-## Ghiduri de Stil
+## Ghid de stil
 
 ### Markdown
 
-- Folosiți niveluri consistente de titluri  
-- Includeți linii goale între secțiuni  
-- Folosiți blocuri de cod cu specificatori de limbaj:  
+- Folosiți niveluri consecvente pentru titluri
+- Lăsați linii goale între secțiuni
+- Folosiți blocuri de cod cu indicarea limbajului:
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-  
-- Adăugați text alternativ la imagini: `![Alt text](../../translated_images/ro/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`  
-- Mențineți lungimea liniilor rezonabilă (aproximativ 80-100 de caractere)  
+- Adăugați text alternativ imaginilor: `![Alt text](image.png)`
+- Păstrați o lungime rezonabilă a liniilor (în jur de 80-100 de caractere)
 
 ### Python
 
-- Respectați ghidul de stil PEP 8  
-- Folosiți nume de variabile semnificative  
-- Adăugați docstrings la funcții  
-- Includeți indicii de tip acolo unde este cazul:  
+- Respectați ghidul de stil PEP 8
+- Folosiți nume descriptive pentru variabile
+- Adăugați docstringuri funcțiilor
+- Includeți adnotări de tip acolo unde este potrivit:
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
       return df
   ```
-  
 
 ### JavaScript/Vue.js
 
-- Respectați ghidul de stil Vue.js 2  
-- Folosiți configurația ESLint furnizată  
-- Scrieți componente modulare, reutilizabile  
-- Adăugați comentarii pentru logica complexă  
+- Respectați modelele existente pentru componentele Vue.js 3
+- Folosiți configurația ESLint furnizată
+- Scrieți componente modulare și reutilizabile
+- Adăugați comentarii pentru logica complexă
 
-### Organizarea Fișierelor
+### Organizarea fișierelor
 
-- Mențineți fișierele asociate împreună  
-- Folosiți nume de fișiere descriptive  
-- Respectați structura existentă a directoarelor  
-- Nu faceți commit fișierelor inutile (.DS_Store, .pyc, node_modules, etc.)  
+- Păstrați fișierele asociate împreună
+- Folosiți nume descriptive pentru fișiere
+- Respectați structura de directoare existentă
+- Nu includeți în commit fișiere inutile (.DS_Store, .pyc, node_modules, etc.)
 
-## Acord de Licență pentru Contribuitori
+## Acordul de licență pentru contribuitori
 
-Acest proiect salută contribuțiile și sugestiile. Majoritatea contribuțiilor necesită să  
-fiți de acord cu un Acord de Licență pentru Contribuitori (CLA) care declară că aveți dreptul de a,  
-și chiar acordați drepturile de utilizare a contribuției dvs. Pentru detalii, vizitați  
-https://cla.microsoft.com.  
+Acest proiect încurajează contribuțiile și sugestiile. Pentru majoritatea contribuțiilor, trebuie să
+acceptați un Acord de licență pentru contribuitori (CLA) prin care declarați că aveți dreptul să
+și că acordați efectiv drepturile de utilizare a contribuției dvs. Pentru detalii, vizitați
+https://cla.microsoft.com.
 
-Când trimiteți un pull request, un bot CLA va determina automat dacă trebuie  
-să furnizați un CLA și va decora PR-ul corespunzător (de exemplu, etichetă, comentariu). Pur și simplu urmați  
-instrucțiunile furnizate de bot. Va trebui să faceți acest lucru o singură dată pentru toate repository-urile care folosesc CLA-ul nostru.
+Când trimiteți o solicitare pull, un bot CLA va stabili automat dacă trebuie să
+furnizați un CLA și va adăuga marcajele corespunzătoare solicitării pull (de ex., etichetă, comentariu). Urmați pur și simplu
+instrucțiunile oferite de bot. Va trebui să faceți acest lucru o singură dată pentru toate depozitele care folosesc CLA-ul nostru.
 
 ## Întrebări?
 
-- Verificați [Canalul nostru Discord #data-science-for-beginners](https://aka.ms/ds4beginners/discord)  
-- Alăturați-vă [comunității noastre Discord](https://aka.ms/ds4beginners/discord)  
-- Revizuiți problemele [existente](https://github.com/microsoft/Data-Science-For-Beginners/issues) și [pull request-urile](https://github.com/microsoft/Data-Science-For-Beginners/pulls)  
+Pentru ajutor cu cursul sau configurarea, întrebați în
+[canalul Discord dedicat](https://aka.ms/foundry/discord).
+Consultați [SUPPORT.md](SUPPORT.md) pentru ghiduri de configurare și
+instrucțiuni pentru raportarea erorilor reproductibile sau solicitarea de funcționalități.
 
-## Mulțumim!
+## Vă mulțumim!
 
-Contribuțiile dvs. fac acest curriculum mai bun pentru toată lumea. Mulțumim că v-ați luat timpul să contribuiți!
+Contribuțiile dvs. îmbunătățesc această programă pentru toată lumea. Vă mulțumim că vă faceți timp să contribuiți!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

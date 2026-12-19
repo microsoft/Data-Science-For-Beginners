@@ -1,213 +1,261 @@
-# Životní cyklus datové vědy: Komunikace
+# Životní cyklus datové vědy: komunikace
 
 |![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/cs/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Životní cyklus datové vědy: Komunikace - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+| Životní cyklus datové vědy: komunikace – _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
 ## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Otestujte si své znalosti pomocí kvízu před lekcí výše!
+Ověřte si své znalosti toho, co vás čeká, v kvízu výše před lekcí!
 
-# Úvod
+## Cíle učení a předpoklady
+
+Navážete na lekce o vizualizaci a na svou analýzu v lekci 15. Budete
+volit publikum, podkládat jasné sdělení důkazy, srozumitelně je prezentovat
+vizuálně/i textovým vysvětlením a sdělovat nejistotu, aniž byste přeceňovali význam
+dat. K zadání postačí editor dokumentů nebo Markdownu.
+
+## Úvod
+
+Příklady s Emersonem v této lekci jsou pouze ilustrativními scénáři komunikace,
+nikoli důkazy o skutečné organizaci. Využijte je k procvičení přizpůsobení sdělení
+publiku, nikoli jako empirická data pro obecné závěry.
+
+Volitelný [pracovní sešit s grafickými prvky prezentace](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+otevřete v Excelu nebo jiném kompatibilním prohlížeči tabulek
+a prohlédněte si jeho listy a rozvržení grafů; makra nejsou potřeba. Popište
+sdělení nejen vizuálně, ale i textem. V zadání použijte datovou sadu, kterou sami vyberete
+a citujete, nikoli neověřené údaje z této ilustrace.
 
 ### Co je komunikace?
-Začněme tuto lekci definicí komunikace. **Komunikovat znamená předávat nebo vyměňovat si informace.** Informace mohou být nápady, myšlenky, pocity, zprávy, skryté signály, data – cokoli, co chce **_odesílatel_** (ten, kdo informace posílá) předat **_příjemci_** (ten, kdo informace přijímá). V této lekci budeme o odesílatelích mluvit jako o komunikátorech a o příjemcích jako o publiku.
+
+Začněme tuto lekci definicí toho, co znamená komunikovat. **Komunikovat znamená předávat nebo vyměňovat informace.** Informacemi mohou být myšlenky, názory, pocity, zprávy, skryté signály, data – cokoli, čemu **_odesílatel_** (někdo, kdo informace odesílá) chce, aby **_příjemce_** (někdo, kdo informace přijímá) porozuměl. V této lekci budeme o odesílatelích mluvit jako o komunikátorech a o příjemcích jako o publiku. 
 
 ### Komunikace dat a vyprávění příběhů
-Chápeme, že cílem komunikace je předávat nebo vyměňovat si informace. Ale při komunikaci dat by vaším cílem nemělo být pouze předat čísla publiku. Vaším cílem by mělo být sdělit příběh, který je podložen vašimi daty – efektivní komunikace dat a vyprávění příběhů jdou ruku v ruce. Vaše publikum si pravděpodobněji zapamatuje příběh, který vyprávíte, než čísla, která uvádíte. Později v této lekci si projdeme několik způsobů, jak můžete pomocí vyprávění příběhů komunikovat svá data efektivněji.
+
+Chápeme, že cílem komunikace je předávat nebo vyměňovat informace. Při komunikaci dat by však vaším cílem nemělo být pouze předat publiku čísla. Měli byste vyprávět příběh, který vychází z vašich dat – účinná komunikace dat a vyprávění příběhů jdou ruku v ruce. Publikum si spíše zapamatuje příběh, který mu povíte, než číslo, které mu sdělíte. Později v této lekci si ukážeme několik způsobů, jak pomocí vyprávění příběhů komunikovat data účinněji. 
 
 ### Typy komunikace
-V průběhu této lekce budou diskutovány dva různé typy komunikace: jednosměrná komunikace a obousměrná komunikace.
 
-**Jednosměrná komunikace** nastává, když odesílatel posílá informace příjemci, aniž by dostal zpětnou vazbu nebo odpověď. Příklady jednosměrné komunikace vidíme každý den – v hromadných e-mailech, když zprávy přinášejí nejnovější události, nebo když se objeví televizní reklama a informuje vás o tom, proč je jejich produkt skvělý. V každém z těchto případů odesílatel neusiluje o výměnu informací, ale pouze o jejich předání.
+V této lekci se budeme zabývat dvěma různými typy komunikace: jednosměrnou a obousměrnou komunikací.
 
-**Obousměrná komunikace** nastává, když všechny zúčastněné strany fungují jako odesílatelé i příjemci. Odesílatel začne komunikovat s příjemcem, který poskytne zpětnou vazbu nebo odpověď. Obousměrná komunikace je to, co si obvykle představujeme, když mluvíme o komunikaci. Obvykle si představujeme lidi zapojené do konverzace – buď osobně, nebo prostřednictvím telefonního hovoru, sociálních médií či textové zprávy.
+**Jednosměrná komunikace** nastává, když odesílatel předá informace příjemci, aniž by dostal zpětnou vazbu nebo odpověď. S příklady jednosměrné komunikace se setkáváme každý den – například v hromadných/e-mailech, při vysílání nejnovějších zpráv nebo třeba v televizní reklamě, která vám vysvětluje, proč je daný produkt skvělý. V žádném z těchto případů odesílatel neusiluje o výměnu informací. Chce pouze informace předat nebo sdělit.
 
-Při komunikaci dat se mohou vyskytnout situace, kdy budete používat jednosměrnou komunikaci (například při prezentaci na konferenci nebo velké skupině, kde se otázky nebudou klást přímo po skončení) a situace, kdy budete používat obousměrnou komunikaci (například při přesvědčování několika zainteresovaných stran, aby podpořily váš návrh, nebo při přesvědčování kolegy, že by se měl věnovat budování něčeho nového).
+**Obousměrná komunikace** nastává, když všechny zúčastněné strany vystupují jako odesílatelé i příjemci. Odesílatel začne komunikovat s příjemcem a ten poskytne zpětnou vazbu nebo odpověď. Obousměrnou komunikaci si obvykle představíme, když mluvíme o komunikaci. Většinou si představíme lidi, kteří spolu vedou rozhovor – osobně, telefonicky, na sociálních sítích nebo prostřednictvím textových zpráv.
 
-# Efektivní komunikace
+Při komunikaci dat budete někdy používat jednosměrnou komunikaci (například při prezentaci na konferenci nebo před velkou skupinou, kde vám nikdo hned poté nebude klást otázky,) a jindy budete používat obousměrnou komunikaci (například když se pomocí dat budete snažit získat podporu několika zainteresovaných stran nebo přesvědčit kolegu, že má smysl věnovat čas a úsilí vytvoření něčeho nového.).
+
+## Účinná komunikace
 
 ### Vaše odpovědnost jako komunikátora
-Při komunikaci je vaší povinností zajistit, aby si příjemci odnesli informace, které jim chcete předat. Při komunikaci dat nechcete, aby si příjemci odnesli pouze čísla, ale příběh, který je podložen vašimi daty. Dobrý komunikátor dat je dobrý vypravěč.
 
-Jak vyprávět příběh pomocí dat? Existuje nekonečně mnoho způsobů – ale níže je uvedeno 6, o kterých budeme mluvit v této lekci:
-1.	Pochopte své publikum, svůj kanál a způsob komunikace
-2.	Začněte s cílem na mysli
-3.	Přistupujte k tomu jako k opravdovému příběhu
-4.	Používejte smysluplná slova a fráze
-5.	Používejte emoce
+Při komunikaci je vaším úkolem zajistit, aby si vaši příjem(ci) odnesli informace, které jim chcete předat. Když komunikujete data, nechcete, aby si příjemci odnesli pouze čísla; chcete, aby si odnesli příběh, který z vašich dat vychází. Dobrý komunikátor dat umí dobře vyprávět příběhy.
 
-Každá z těchto strategií je podrobněji vysvětlena níže.
+Jak vyprávět příběh pomocí dat? Existuje mnoho přístupů; níže uvádíme pět, kterým se v této lekci budeme věnovat.
 
-### 1. Pochopte své publikum, svůj kanál a způsob komunikace
-Způsob, jakým komunikujete s rodinnými příslušníky, se pravděpodobně liší od způsobu, jakým komunikujete s přáteli. Pravděpodobně používáte jiná slova a fráze, které lidé, s nimiž mluvíte, lépe pochopí. Stejný přístup byste měli zvolit při komunikaci dat. Přemýšlejte o tom, komu komunikujete. Přemýšlejte o jejich cílech a kontextu, který mají ohledně situace, kterou jim vysvětlujete.
+1.	Poznejte své publikum, médium a způsob komunikace
+2.	Začněte s jasnou představou o cíli
+3.	Přistupujte k tomu jako ke skutečnému příběhu
+4.	Používejte výstižná slova a fráze
+5.	Zapojte emoce
 
-Vaše publikum můžete pravděpodobně zařadit do jedné z kategorií. V článku _Harvard Business Review_ „[Jak vyprávět příběh pomocí dat](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/)“ identifikuje Dell Executive Strategist Jim Stikeleather pět kategorií publika:
+Každou z těchto strategií podrobněji vysvětlujeme níže. 
 
- - **Začátečník**: první kontakt s tématem, ale nechce přílišné zjednodušení
- - **Obecný uživatel**: povědomí o tématu, hledá přehledné porozumění a hlavní témata
- - **Manažer**: podrobné, akční porozumění složitostem a vzájemným vztahům s přístupem k detailům
- - **Expert**: více zkoumání a objevování, méně vyprávění příběhů, s velkým množstvím detailů
- - **Vedoucí pracovník**: má čas pouze na pochopení významu a závěrů vážených pravděpodobností
+### 1. Poznejte své publikum, komunikační kanál a způsob komunikace
 
-Tyto kategorie mohou ovlivnit způsob, jakým prezentujete data svému publiku.
+S členy rodiny pravděpodobně komunikujete jinak než s přáteli. Nejspíš používáte jiná slova a fráze, kterým lidé, s nimiž mluvíte, lépe rozumějí. Stejně postupujte i při komunikaci dat. Zamyslete se nad tím, s kým komunikujete. Zvažte jeho cíle a souvislosti, které se vztahují k situaci, kterou mu vysvětlujete.
 
-Kromě přemýšlení o kategorii vašeho publika byste měli zvážit i kanál, který používáte k komunikaci. Váš přístup by měl být mírně odlišný, pokud píšete memo nebo e-mail, oproti tomu, když máte schůzku nebo prezentujete na konferenci.
+Publikum můžete často rozdělit do širších kategorií. V článku _Harvard Business Review_ s názvem „[Jak vyprávět příběh pomocí dat](https://hbr.org/2013/04/how-to-tell-a-story-with-data)“ identifikuje výkonný stratég společnosti Dell Jim Stikeleather pět kategorií publika.
 
-Na základě pochopení vašeho publika je také důležité vědět, jakým způsobem s ním budete komunikovat (jednosměrně nebo obousměrně).
+ - **Začátečník**: s tématem se setkává poprvé, ale nechce
+   přílišné zjednodušení
+ - **Všeobecně informovaný**: o tématu ví, ale hledá přehled,
+   porozumění a hlavní témata
+ - **Manažer**: potřebuje podrobné a praktické porozumění nuancím a
+   vzájemným souvislostem a přístup k detailům
+ - **Expert**: chce více zkoumání a objevování a méně vyprávění příběhů s
+   velkým množstvím detailů
+ - **Vedoucí pracovník**: má čas pouze zjistit význam a závěry, které vyplývají z
+   vážených pravděpodobností
 
-Pokud komunikujete s většinou publika, které je začátečníkem, a používáte jednosměrnou komunikaci, musíte nejprve publikum vzdělat a poskytnout mu správný kontext. Poté musíte prezentovat svá data, vysvětlit, co znamenají, a proč jsou důležitá. V tomto případě byste se měli zaměřit na jasnost, protože vaše publikum nebude mít možnost klást přímé otázky.
+Tyto kategorie vám mohou napovědět, jak data publiku prezentovat. 
 
-Pokud komunikujete s většinou publika, které je manažerské, a používáte obousměrnou komunikaci, pravděpodobně nebudete muset své publikum vzdělávat nebo mu poskytovat mnoho kontextu. Můžete se rovnou pustit do diskuse o datech, která jste shromáždili, a proč jsou důležitá. V tomto scénáři byste se však měli zaměřit na načasování a kontrolu své prezentace. Při obousměrné komunikaci (zejména s manažerským publikem, které hledá „akční porozumění složitostem a vzájemným vztahům s přístupem k detailům“) se mohou během interakce objevit otázky, které mohou diskusi odvést od příběhu, který se snažíte vyprávět. Když k tomu dojde, můžete zasáhnout a vrátit diskusi zpět na správnou cestu.
+Kromě kategorie publika byste měli zvážit také komunikační kanál, který k oslovení publika použijete. Váš přístup by měl být trochu jiný, pokud píšete memorandum či e-mail, než když vedete schůzku nebo prezentujete na konferenci. 
 
-### 2. Začněte s cílem na mysli
-Začít s cílem na mysli znamená pochopit, jaké závěry chcete, aby si vaše publikum odneslo, ještě předtím, než s ním začnete komunikovat. Promyšlený přístup k tomu, co chcete, aby si vaše publikum odneslo, vám může pomoci vytvořit příběh, který bude vaše publikum schopno sledovat. Začít s cílem na mysli je vhodné jak pro jednosměrnou, tak pro obousměrnou komunikaci.
+Kromě toho, že rozumíte svému publiku, je důležité vědět, jak s ním budete komunikovat (– jednosměrně, nebo obousměrně –) a také to, jakým způsobem komunikaci povedete.
 
-Jak začít s cílem na mysli? Před komunikací svých dat si napište klíčové závěry. Poté se při každém kroku přípravy příběhu, který chcete vyprávět pomocí svých dat, zeptejte sami sebe: „Jak to zapadá do příběhu, který vyprávím?“
+Pokud komunikujete s publikem, v němž převažují začátečníci, a používáte jednosměrnou komunikaci, musíte publikum nejprve poučit a poskytnout mu potřebný kontext. Pak mu předložte data a vysvětlete, co znamenají a proč jsou důležitá. V takovém případě se zaměřte především na srozumitelnost, protože publikum vám nebude moci klást přímé otázky.
 
-Buďte si vědomi – zatímco začít s cílem na mysli je ideální, nechcete komunikovat pouze data, která podporují vaše zamýšlené závěry. Tomu se říká selektivní výběr, což nastává, když komunikátor sděluje pouze data, která podporují jeho argument, a ignoruje všechna ostatní data.
+Pokud komunikujete s publikem, v němž převažují manažeři, a používáte obousměrnou komunikaci, pravděpodobně nebude nutné publikum poučovat ani mu poskytovat mnoho kontextu. Možná můžete rovnou přejít k diskusi o shromážděných datech a jejich významu. V takovém případě se však zaměřte na načasování a řízení prezentace. Při obousměrné komunikaci (zejména s manažerským publikem, které hledá „praktické porozumění nuancím a vzájemným souvislostem a přístup k detailům“,) mohou během rozhovoru vyvstat otázky, které diskusi nasměrují jinam, než kam potřebujete pro svůj příběh. V takové situaci můžete zasáhnout a vrátit diskusi zpět k příběhu, který vyprávíte.
 
-Pokud všechna data, která jste shromáždili, jasně podporují vaše zamýšlené závěry, skvělé. Ale pokud existují data, která vaše závěry nepodporují, nebo dokonce podporují argument proti vašim klíčovým závěrům, měli byste tato data také komunikovat. Pokud k tomu dojde, buďte vůči svému publiku upřímní a dejte mu vědět, proč se rozhodujete držet svého příběhu, i když všechna data ho nutně nepodporují.
 
-### 3. Přistupujte k tomu jako k opravdovému příběhu
-Tradiční příběh se odehrává v 5 fázích. Možná jste tyto fáze slyšeli vyjádřené jako expozice, stoupající akce, vyvrcholení, klesající akce a rozuzlení. Nebo jednodušší na zapamatování: kontext, konflikt, vyvrcholení, uzavření, závěr. Při komunikaci svých dat a svého příběhu můžete použít podobný přístup.
+### 2. Začněte s jasnou představou o cíli
 
-Můžete začít kontextem, nastavit scénu a zajistit, aby vaše publikum bylo na stejné vlně. Poté představte konflikt. Proč jste potřebovali tato data shromáždit? Jaké problémy jste se snažili vyřešit? Poté přichází vyvrcholení. Jaká jsou data? Co znamenají? Jaká řešení nám data říkají, že potřebujeme? Poté přejdete k uzavření, kde můžete zopakovat problém a navrhovaná řešení. Nakonec přicházíme k závěru, kde můžete shrnout své klíčové závěry a doporučené další kroky.
+Začít s jasnou představou o cíli znamená ještě před zahájením komunikace vědět, co si má vaše publikum odnést. Když si předem promyslíte, co mu chcete předat, můžete připravit příběh, který bude publikum snadno sledovat. Tento přístup se hodí pro jednosměrnou i obousměrnou komunikaci.
 
-### 4. Používejte smysluplná slova a fráze
-Pokud bychom spolu pracovali na produktu a já bych vám řekl: „Naši uživatelé potřebují dlouhou dobu na onboarding na naší platformě,“ jak dlouhou dobu byste odhadli? Hodinu? Týden? Je těžké to vědět. Co kdybych to řekl celému publiku? Každý v publiku by mohl mít jinou představu o tom, jak dlouho onboarding trvá.
+Jak začít s jasnou představou o cíli? Než začnete komunikovat svá data, zapište si hlavní sdělení. Potom se při každém kroku přípravy příběhu, který chcete pomocí dat vyprávět, ptejte: „Jak to zapadá do příběhu, který vyprávím?“
 
-Místo toho, co kdybych řekl: „Naši uživatelé potřebují v průměru 3 minuty na registraci a onboarding na naší platformě.“
+Pozor – Ačkoli je ideální začít s jasnou představou o cíli, neměli byste sdělovat pouze data, která vaše zamýšlená sdělení podporují. Tomu se říká cherry-picking: komunikátor sděluje pouze data, která podporují jeho tvrzení, a všechna ostatní ignoruje.
 
-Toto sdělení je jasnější. Při komunikaci dat může být snadné si myslet, že všichni ve vašem publiku přemýšlejí stejně jako vy. Ale to není vždy pravda. Jasné sdělení vašich dat a jejich významu je jednou z vašich odpovědností jako komunikátora. Pokud data nebo váš příběh nejsou jasné, vaše publikum bude mít problém sledovat a je méně pravděpodobné, že pochopí vaše klíčové závěry.
+Komunikujte jak důkazy, které vaše zamýšlená sdělení podporují, tak ty, které je zpochybňují. Vyžadují-li to důkazy, upravte závěr nebo uveďte jeho omezení a vysvětlete, co zůstává nejisté. Příběh by se měl řídit důkazy, nikoli naopak.
 
-Můžete komunikovat data jasněji, když používáte smysluplná slova a fráze místo vágních. Níže je uvedeno několik příkladů.
 
- - Měli jsme *impozantní* rok!
-	 - Jeden člověk by si mohl myslet, že impozantní rok znamená 2% - 3% nárůst příjmů, a jiný člověk by si mohl myslet, že to znamená 50% - 60% nárůst.
- - Úspěšnost našich uživatelů se *dramaticky* zvýšila.
-	 - Jak velký nárůst je dramatický nárůst?
- - Tento projekt bude vyžadovat *významné* úsilí.
-	 - Kolik úsilí je významné?
+### 3. Přistupujte k tomu jako ke skutečnému příběhu
 
-Používání vágních slov může být užitečné jako úvod k dalším datům, která přicházejí, nebo jako shrnutí příběhu, který jste právě vyprávěli. Ale zvažte, zda zajistit, aby každá část vaší prezentace byla jasná pro vaše publikum.
+Tradiční příběh má pět fází. Možná jste se setkali s názvy expozice, stoupající děj, vrchol, klesající děj a rozuzlení. Nebo se snadněji zapamatovatelnými názvy kontext, konflikt, vrchol, vyústění a závěr. Při komunikaci dat a vyprávění příběhu můžete postupovat podobně. 
 
-### 5. Používejte emoce
-Emoce jsou klíčové při vyprávění příběhů. Jsou ještě důležitější, když vyprávíte příběh pomocí dat. Při komunikaci dat je vše zaměřeno na závěry, které chcete, aby si vaše publikum odneslo. Když u publika vyvoláte emoci, pomáháte mu vcítit se a zvyšujete pravděpodobnost, že podnikne akci. Emoce také zvyšují pravděpodobnost, že si publikum zapamatuje vaše sdělení.
+Můžete začít kontextem, uvést situaci a ujistit se, že publikum vše chápe stejně. Potom představte konflikt. Proč bylo třeba tato data shromáždit? Jaké problémy jste se snažili vyřešit? Poté přijde vrchol. Co data ukazují? Co znamenají? Jaká řešení nám podle nich chybí? Pak následuje vyústění, v němž můžete znovu připomenout problém a navržené řešení(í). Nakonec přichází závěr, ve kterém můžete shrnout hlavní sdělení a další kroky, které týmu doporučujete.
 
-Možná jste se s tím setkali u televizních reklam. Některé reklamy jsou velmi vážné a používají smutnou emoci, aby se spojily se svým publikem a aby data, která prezentují, opravdu vynikla. Nebo některé reklamy jsou velmi optimistické a šťastné, což vás může přimět spojit jejich data s pocitem štěstí.
+### 4. Používejte výstižná slova a fráze
 
-Jak používat emoce při komunikaci dat? Níže je uvedeno několik způsobů.
+Kdybychom spolu pracovali na produktu a já vám řekl: „Našim uživatelům trvá dlouho, než se na naší platformě zorientují,“ jak dlouho byste podle vás to „dlouho“ znamenalo? Hodinu? Týden? Těžko říct. A co kdybych to řekl celému publiku? Každý by si mohl představit jinou dobu, kterou uživatelům trvá zorientovat se na naší platformě. 
 
- - Používejte svědectví a osobní příběhy
-	- Při shromažďování dat se snažte shromažďovat jak kvantitativní, tak kvalitativní data a integrovat oba typy dat při komunikaci. Pokud jsou vaše data převážně kvantitativní, hledejte příběhy od jednotlivců, abyste se dozvěděli více o jejich zkušenostech s tím, co vám vaše data říkají.
- - Používejte vizuály
-	 - Obrázky pomáhají publiku vidět sebe sama v dané situaci. Když používáte obrázky, můžete publikum nasměrovat k emoci, kterou by podle vás mělo mít ohledně vašich dat.
+Co kdybych místo toho řekl: „Naši uživatelé potřebují v průměru 3 minuty, aby se zaregistrovali a začali používat naši platformu.“
+
+Takové sdělení je jasnější. Při komunikaci dat můžeme snadno předpokládat, že všichni v publiku přemýšlejí stejně jako my. Ne vždy tomu tak ale je. Jednou z vašich odpovědností jako komunikátora je zajistit, aby vaše data a jejich význam byly jasné. Pokud nejsou data nebo příběh srozumitelné, publikum je bude obtížně sledovat a je méně pravděpodobné, že pochopí hlavní sdělení. 
+
+Data můžete komunikovat jasněji, když místo vágních výrazů používáte výstižná slova a fráze. Níže uvádíme několik příkladů. 
+
+ - Měli jsme *působivý* rok! 
+	 - Někdo si může působivý rok představit jako nárůst tržeb o 2–3 %, zatímco jiný jako nárůst o 50–60 %. 
+ - Úspěšnost našich uživatelů se zvýšila *dramaticky*.
+	 - Jak velký je dramatický nárůst?
+ - Tento projekt si vyžádá *značné* úsilí.
+	 - Kolik úsilí je značné?
+
+Vágní slova mohou být užitečná jako úvod k dalším datům nebo jako shrnutí právě vyprávěného příběhu. Zvažte ale, zda jsou všechny části prezentace pro publikum jasné. 
+ 
+
+### 5. Zapojte emoce
+
+Emoce jsou při vyprávění příběhů klíčové. Při vyprávění příběhu pomocí dat jsou ještě důležitější. Když komunikujete data, vše se soustředí na sdělení, která si má publikum odnést. Vyvoláte-li v publiku emoce, pomůžete mu vcítit se do situace a zvýšíte pravděpodobnost, že bude jednat. Emoce také zvyšují pravděpodobnost, že si publikum vaše sdělení zapamatuje. 
+
+Možná jste se s tím setkali v televizních reklamách. Některé jsou velmi pochmurné a využívají smutek, aby navázaly spojení s publikem a zdůraznily prezentovaná data. Jiné jsou naopak velmi optimistické a veselé, takže si jejich data můžete spojit s příjemnými pocity. 
+
+Jak při komunikaci dat využít emoce? Níže uvádíme několik možností. 
+
+ - Používejte svědectví a osobní příběhy 
+	- Při shromažďování dat se snažte sbírat kvantitativní i kvalitativní údaje a při komunikaci je kombinovat. Pokud jsou vaše data převážně kvantitativní, vyhledejte příběhy jednotlivců, abyste lépe porozuměli jejich zkušenostem s tím, co vaše data ukazují.
+ - Používejte obrazové prvky
+	 - Obrázky pomáhají publiku představit si sebe sama v určité situaci. Když použijete
+	   obrázky, můžete publikum nasměrovat k emocím, o nichž se domníváte, že
+	   by je vaše data měla vyvolat.
  - Používejte barvy
-	 - Různé barvy vyvolávají různé emoce. Populární barvy a emoce, které vyvolávají, jsou uvedeny níže. Buďte si vědomi, že barvy mohou mít v různých kulturách různé významy.
-		 - Modrá obvykle vyvolává pocity klidu a důvěry
-		 - Zelená je obvykle spojována s přírodou a životním prostředím
-		 - Červená obvykle znamená vášeň a vzrušení
-		 - Žlutá obvykle znamená optimismus a štěstí
+	 - Různé barvy vyvolávají různé emoce. Níže jsou uvedeny oblíbené barvy a emoce, které vyvolávají. Uvědomte si, že v různých kulturách mohou mít barvy odlišný význam. 
+		 - Modrá obvykle vyvolává pocit klidu a důvěry
+		 - Zelená se obvykle pojí s přírodou a životním prostředím
+		 - Červená obvykle vyjadřuje vášeň a vzrušení
+		 - Žlutá obvykle vyvolává optimismus a radost
 
-# Případová studie komunikace
-Emerson je produktový manažer mobilní aplikace. Emerson si všiml, že zákazníci podávají o 42 % více stížností a hlášení chyb o víkendech. Emerson si také všiml, že zákazníci, kteří podají stížnost, která zůstane nevyřízená déle než 48 hodin, mají o 32 % vyšší pravděpodobnost, že aplikaci ohodnotí známkou 1 nebo 2 v obchodě s aplikacemi.
+## Případová studie komunikace
 
-Po provedení výzkumu má Emerson několik řešení, která problém vyřeší. Emerson si naplánuje 30minutovou schůzku se třemi vedoucími společnosti, aby komunikoval data a navrhovaná řešení.
+Emerson je produktový manažer mobilní aplikace a chce zjistit, zda prodlevy v odpovědích o víkendech souvisejí s nižším hodnocením. Pro účely procvičení vyprávění příběhů tento fiktivní scénář předpokládá, že zákazníci, jejichž stížnosti zůstanou bez odpovědi déle než 48 hodin, udělí hodnocení 1 nebo 2 o 32 % častěji než zákazníci, kterým je odpovězeno dříve. Jde o ilustrativní předpoklad, nikoli o výsledek vypočítaný z pracovního sešitu.
 
-Během této schůzky je cílem Emersona, aby vedoucí společnosti pochopili, že následující dvě řešení mohou zlepšit hodnocení aplikace, což pravděpodobně povede k vyšším příjmům.
+První graf v pracovním sešitu porovnává 142 stížností se 100 pochvalami, nikoli víkendy s pracovními dny. Nemůže tedy doložit tvrzení, že o víkendech je stížností o 42 % více. Aby tuto otázku prošetřil, potřeboval by Emerson data o datech podání stížností, době odezvy a hodnocení a vhodné srovnání, například počet stížností za den nebo na jednoho aktivního zákazníka.
 
-**Řešení 1.** Najmout pracovníky zákaznické podpory na víkendy
+Po provedení průzkumu má Emerson několik řešení, která by mohla tento problém vyřešit. Svolá 30minutovou schůzku se třemi vedoucími pracovníky společnosti, aby jim představil data a navrhovaná řešení.
 
-**Řešení 2.** Zakoupit nový systém pro správu zákaznických požadavků, který pracovníkům zákaznické podpory umožní snadno identifikovat, které stížnosti jsou v frontě nejdéle – aby věděli, které řešit nejdříve.
+Cílem Emersona je během této schůzky vysvětlit, jak by obě navrhované změny mohly zkrátit dobu odezvy a zlepšit zákaznickou zkušenost. Jejich vliv na hodnocení a tržby by však bylo ještě třeba otestovat.
 
-Během schůzky Emerson stráví 5 minut vysvětlováním, proč je
-Byl to efektivní způsob, jak Emerson komunikoval během této schůzky?
+**Řešení 1.** Najmout pracovníky zákaznické podpory, kteří budou pracovat o víkendech
 
-Během schůzky se jeden z vedoucích společnosti zaměřil na 10 minut stížností zákazníků, které Emerson probíral. Po schůzce byly tyto stížnosti jedinou věcí, kterou si tento vedoucí zapamatoval. Jiný vedoucí se primárně soustředil na popis výzkumného procesu, který Emerson představil. Třetí vedoucí si sice pamatoval navržená řešení, ale nebyl si jistý, jak by tato řešení mohla být implementována. 
+**Řešení 2.** Zakoupit nový systém pro správu požadavků zákaznické podpory, ve kterém pracovníci snadno poznají, které stížnosti čekají ve frontě nejdéle – a mohou tak určit, které je potřeba vyřešit co nejdříve.
 
-V této situaci je zřejmé, že existoval významný rozdíl mezi tím, co chtěl Emerson, aby si vedoucí týmů ze schůzky odnesli, a tím, co si skutečně odnesli. Níže je uveden jiný přístup, který by Emerson mohl zvážit.
+Během schůzky Emerson věnuje 5 minut vysvětlení, proč je nízké hodnocení v obchodě s aplikacemi nevýhodné, 10 minut popisu průběhu průzkumu a způsobu, jakým byly rozpoznány trendy, 10 minut procházení některých nedávných stížností zákazníků a posledních 5 minut jen zběžnému představení dvou možných řešení.
 
-Jak by mohl Emerson tento přístup zlepšit?  
-Kontext, Konflikt, Vyvrcholení, Uzavření, Závěr  
-**Kontext** – Emerson by mohl strávit prvních 5 minut představením celé situace a ujistit se, že vedoucí týmů chápou, jak problémy ovlivňují metriky, které jsou pro společnost klíčové, například příjmy.  
+Byl to účinný způsob, jakým Emerson na schůzce komunikoval?
 
-Mohlo by to být prezentováno takto: „V současné době má naše aplikace hodnocení 2,5 v obchodě s aplikacemi. Hodnocení v obchodě s aplikacemi je klíčové pro optimalizaci viditelnosti aplikace, což ovlivňuje, kolik uživatelů naši aplikaci najde při vyhledávání, a jak je naše aplikace vnímána potenciálními uživateli. A samozřejmě, počet uživatelů přímo souvisí s příjmy.“
+Během schůzky se jeden z vedoucích pracovníků společnosti soustředil na 10 minut věnovaných stížnostem zákazníků. Po schůzce si tento vedoucí pamatoval už jen tyto stížnosti. Další vedoucí se zaměřil především na Emersonův popis průběhu průzkumu. Třetí vedoucí si sice navrhovaná řešení zapamatoval, ale nebylo mu jasné, jak by je bylo možné zavést. 
 
-**Konflikt** Emerson by pak mohl přejít k popisu konfliktu během dalších 5 minut.  
+Z výše uvedené situace je patrné, že mezi tím, co si Emerson přál, aby si vedoucí pracovníci odnesli, a tím, co si ze schůzky skutečně odnesli, byl značný rozdíl. Níže je uveden jiný postup, který by Emerson mohl zvážit.
 
-Mohlo by to znít takto: „Uživatelé podávají o 42 % více stížností a hlášení chyb o víkendech. Zákazníci, kteří podají stížnost, na kterou není odpovězeno do 48 hodin, mají o 32 % menší pravděpodobnost, že dají naší aplikaci hodnocení vyšší než 2 v obchodě s aplikacemi. Zlepšení hodnocení naší aplikace v obchodě na 4 by zvýšilo naši viditelnost o 20–30 %, což podle mého odhadu zvýší příjmy o 10 %.“ Samozřejmě by měl být Emerson připraven tato čísla obhájit.  
+Jak by mohl Emerson tento postup zlepšit? 
+Kontext, konflikt, vyvrcholení, závěr, shrnutí
+**Kontext** - Emerson by mohl prvních 5 minut věnovat představení celé situace a ověřit si, že vedoucí pracovníci chápou, jak problémy ovlivňují pro společnost zásadní ukazatele, například tržby. 
 
-**Vyvrcholení** Po položení základů by mohl Emerson přejít k vyvrcholení na dalších přibližně 5 minut.  
+Mohlo by to znít například takto: „V současnosti má naše aplikace v obchodě s aplikacemi hodnocení 2,5. Hodnocení v obchodě s aplikacemi je zásadní pro optimalizaci obchodu s aplikacemi (ASO), která ovlivňuje, kolik uživatelů naši aplikaci uvidí ve výsledcích vyhledávání a jak ji budou vnímat potenciální uživatelé. A samozřejmě počet uživatelů přímo souvisí s tržbami.“
 
-Emerson by mohl představit navrhovaná řešení, vysvětlit, jak tato řešení řeší popsané problémy, jak by mohla být implementována do stávajících pracovních postupů, kolik by řešení stála, jaká by byla návratnost investic, a případně ukázat screenshoty nebo návrhy, jak by řešení vypadala po implementaci. Emerson by také mohl sdílet svědectví od uživatelů, jejichž stížnosti nebyly vyřešeny do 48 hodin, a dokonce i svědectví od současného zástupce zákaznické podpory ve společnosti, který by mohl komentovat aktuální systém pro správu tiketů.  
+**Konflikt** Emerson by pak mohl dalších přibližně 5 minut věnovat konfliktu.
 
-**Uzavření** Nyní by mohl Emerson strávit 5 minut zopakováním problémů, kterým společnost čelí, znovu projít navrhovaná řešení a shrnout, proč jsou tato řešení ta správná.  
+Mohlo by to znít takto: „Předpokládáme, že opožděné odpovědi přispívají k nižšímu hodnocení. Tento scénář předpokládá o 32 % vyšší pravděpodobnost hodnocení 1 nebo 2, pokud stížnost zůstane bez odpovědi déle než 48 hodin. Toto srovnání musíme ověřit a prozkoumat dobu odezvy o víkendech, než doporučíme změnu v personálním obsazení.“ Relativní nárůst o 32 % není nárůst o 32 procentních bodů. I případné předpovědi ohledně viditelnosti nebo tržeb by musely být podloženy důkazy a doplněny uvedením míry nejistoty.
 
-**Závěr** Protože se jedná o schůzku s několika zainteresovanými stranami, kde bude probíhat obousměrná komunikace, mohl by Emerson naplánovat 10 minut na otázky, aby se ujistil, že vše, co bylo pro vedoucí týmů nejasné, bude objasněno před koncem schůzky.  
+**Vyvrcholení** Po uvedení potřebného kontextu by Emerson mohl věnovat přibližně 5 minut vyvrcholení. 
 
-Pokud by Emerson použil přístup č. 2, je mnohem pravděpodobnější, že si vedoucí týmů ze schůzky odnesou přesně to, co Emerson zamýšlel – že způsob, jakým jsou řešeny stížnosti a chyby, by mohl být zlepšen, a že existují 2 řešení, která by mohla být zavedena, aby k tomuto zlepšení došlo. Tento přístup by byl mnohem efektivnějším způsobem, jak komunikovat data a příběh, který chce Emerson sdělit.  
+Emerson by mohl představit navrhovaná řešení, vysvětlit, jak vyřeší popsané problémy a jak je lze začlenit do stávajících pracovních postupů, kolik budou stát a jaká bude jejich návratnost investice. Mohl by také ukázat snímky obrazovky nebo drátěné modely toho, jak by řešení po zavedení vypadala. Emerson by mohl sdílet i svědectví uživatelů, jejichž stížnosti byly vyřešeny až po více než 48 hodinách, a také vyjádření současného pracovníka zákaznické podpory ve společnosti, který by se podělil o své názory na stávající systém pro správu požadavků. 
 
-# Závěr  
-### Shrnutí hlavních bodů  
-- Komunikace znamená předávání nebo výměnu informací.  
-- Při komunikaci dat by vaším cílem nemělo být pouze předat čísla publiku. Vaším cílem by mělo být sdělit příběh, který je podložen vašimi daty.  
-- Existují 2 typy komunikace: jednosměrná komunikace (informace jsou sdělovány bez očekávání odpovědi) a obousměrná komunikace (informace jsou sdělovány oběma směry).  
-- Existuje mnoho strategií, jak vyprávět příběh pomocí dat. 5 strategií, které jsme probírali, jsou:  
-  - Pochopte své publikum, médium a způsob komunikace  
-  - Začněte s cílem na mysli  
-  - Přistupujte k tomu jako k opravdovému příběhu  
-  - Používejte smysluplná slova a fráze  
-  - Využívejte emoce  
+**Závěr** Emerson teď může věnovat 5 minut zopakování problémů, kterým společnost čelí, připomenutí navrhovaných řešení a vysvětlení, proč jsou právě tato řešení správnou volbou. 
 
-### Doporučené zdroje pro samostudium  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+**Shrnutí** Protože jde o schůzku s několika zainteresovanými stranami a komunikace bude probíhat oběma směry, mohl by Emerson vyhradit 10 minut na dotazy a zajistit tak, aby si vedoucí pracovníci mohli nejasnosti objasnit ještě před koncem schůzky. 
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+Pokud by Emerson zvolil přístup #2, je mnohem pravděpodobnější, že si vedoucí pracovníci ze schůzky odnesou přesně to, co Emerson zamýšlel: že způsob řešení stížností a chyb lze zlepšit a že existují dvě řešení, která lze zavést, aby k tomuto zlepšení došlo. Tento přístup by byl mnohem účinnějším způsobem, jak sdělit data i příběh, který chce Emerson předat.  
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
+## Závěr
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
+### Shrnutí hlavních bodů
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+ - Komunikovat znamená předávat nebo sdílet informace.
+ - Při komunikaci dat by vaším cílem nemělo být pouze předat publiku čísla. Vaším cílem by mělo být vyprávět příběh, který vychází z vašich dat. 
+ - Existují 2 typy komunikace: jednosměrná komunikace (informace se předávají bez očekávání odpovědi) a obousměrná komunikace (informace se předávají oběma směry.)
+ - Existuje mnoho strategií, které můžete použít k vyprávění příběhu pomocí dat. Probrali jsme těchto 5 strategií:
+	 - Poznejte své publikum, komunikační prostředek a způsob komunikace
+	 - Začněte s jasnou představou o cíli
+	 - Přistupujte k tomu jako ke skutečnému příběhu
+	 - Používejte výstižná slova a fráze
+	 - Zapojte emoce
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+### Doporučené zdroje k samostudiu
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+[Pět C vyprávění příběhů – Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+[1.4 Vaše odpovědnost jako komunikátora – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
+[Jak vyprávět příběh pomocí dat (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+[Obousměrná komunikace: 4 tipy pro angažovanější pracoviště (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
+[6 stručných kroků k působivému vyprávění příběhů pomocí dat – BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+[Jak vyprávět příběh pomocí dat | Blog Lucidchart](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+[6 C účinného vyprávění příběhů na sociálních sítích | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+[Význam emocí při prezentování | Ethos3 – agentura pro školení v prezentování a tvorbu prezentací](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+[Vyprávění příběhů pomocí dat: propojení emocí a racionálního rozhodování (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+[Emocionální reklama: jak značky využívají pocity, aby přiměly lidi k nákupu (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+[Jak vybírat barvy pro snímky prezentace | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+[Jak prezentovat data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
 
-Zopakujte si, co jste se právě naučili, pomocí kvízu po přednášce výše!  
+[Síla příběhu vašich dat (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
 
-## Zadání  
+[Časté chyby při prezentaci dat (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
 
-[Market Research](assignment.md)  
+[Infografika: 15 častých klamů při práci s daty, kterým je třeba se vyhnout (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+
+[Výběrové uvádění důkazů: když lidé ignorují důkazy, které se jim nelíbí – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+
+[Vyprávějte příběhy pomocí dat: komunikace v datové vědě | od Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+
+[1. Komunikace dat – Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Zopakujte si, co jste se právě naučili, pomocí výše uvedeného kvízu po přednášce!
+
+
+## Úkol
+
+[Vyprávějte příběh](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o co největší přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Za autoritativní zdroj by měl být považován původní dokument v jeho původním jazyce. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

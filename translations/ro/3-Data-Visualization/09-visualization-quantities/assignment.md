@@ -1,16 +1,20 @@
-# Linii, Puncte și Bare
+# Grafice liniare, diagrame de dispersie și diagrame cu bare
 
 ## Instrucțiuni
 
-În această lecție, ai lucrat cu grafice liniare, diagrame de dispersie și grafice cu bare pentru a evidenția fapte interesante despre acest set de date. În această temă, aprofundează analiza setului de date pentru a descoperi un fapt despre un anumit tip de pasăre. De exemplu, creează un notebook care să vizualizeze toate datele interesante pe care le poți descoperi despre gâștele de zăpadă. Folosește cele trei tipuri de grafice menționate mai sus pentru a spune o poveste în notebook-ul tău.
+În această lecție, ai explorat grafice liniare, diagrame de dispersie și diagrame cu bare. Acum alege un grup de specii, cum ar fi gâștele, și compară măsurătorile înregistrate pentru acestea într-un notebook. Fiecare rând reprezintă o specie, așadar o singură specie, precum gâsca de zăpadă, nu oferă observații repetate pentru o distribuție sau o tendință în timp.
 
-## Criterii de evaluare
+Folosește cele trei tipuri de grafice pentru a spune o poveste, explicând ce măsoară fiecare axă și incluzând unitățile de măsură. Pentru un grafic liniar, sortează datele după o măsurătoare numerică și explică de ce este utilă conectarea punctelor; nu sugera că ordinea alfabetică a speciilor reprezintă timpul. Menționează o limitare a setului de date și oferă un scurt rezumat textual al concluziilor tale.
 
-Exemplar | Adequat | Necesită îmbunătățiri
---- | --- | --- |
-Un notebook este prezentat cu adnotări bune, o poveste bine construită și grafice atractive | Notebook-ul lipsește de unul dintre aceste elemente | Notebook-ul lipsește de două dintre aceste elemente
+## Grilă de evaluare
+
+Excelent | Satisfăcător | Necesită îmbunătățiri
+--- | --- | -- |
+Notebook-ul este prezentat cu adnotări bune, o narațiune convingătoare și grafice atractive | Notebook-ului îi lipsește unul dintre aceste elemente | Notebook-ului îi lipsesc două dintre aceste elemente
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți de faptul că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

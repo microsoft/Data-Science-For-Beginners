@@ -1,55 +1,58 @@
 # Paigaldusjuhend
 
-See juhend aitab teil seadistada oma keskkonda, et töötada algajatele mõeldud andmeteaduse õppekavaga.
+See juhend aitab sul seadistada keskkonna, et saaksid töötada algajatele mõeldud andmeteaduse õppekavaga.
 
 ## Sisukord
 
-- [Eeltingimused](../..)
-- [Kiire alustamise valikud](../..)
-- [Kohalik paigaldus](../..)
-- [Paigalduse kontrollimine](../..)
+- [Eeltingimused](#prerequisites)
+- [Kiirkäivituse valikud](#quick-start-options)
+- [Kohalik paigaldus](#local-installation)
+- [Paigalduse kontrollimine](#verify-your-installation)
 
 ## Eeltingimused
 
-Enne alustamist peaks teil olema:
+Enne alustamist peaks sul olema:
 
-- Põhiline tuttavus käsurea/terminaliga
+- Põhiteadmised käsurea/terminali kasutamisest
 - GitHubi konto (tasuta)
-- Stabiilne internetiühendus esialgseks seadistamiseks
+- Stabiilne internetiühendus esmaseks seadistamiseks
 
-## Kiire alustamise valikud
+## Kiirkäivituse valikud
 
-### Valik 1: GitHub Codespaces (soovitatav algajatele)
+### 1. valik: GitHub Codespaces
 
-Lihtsaim viis alustamiseks on GitHub Codespaces, mis pakub täielikku arenduskeskkonda otse teie brauseris.
+GitHub Codespaces pakub brauseris kasutatavat arendusmasinat. See hoidla ei sisalda kohandatud Dev Containere'i konfiguratsiooni, seega Codespace'i avamine **ei** paigalda kursuse sõltuvusi.
 
-1. Minge [repositooriumisse](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Klõpsake **Code** rippmenüüd
-3. Valige **Codespaces** vahekaart
-4. Klõpsake **Create codespace on main**
-5. Oodake, kuni keskkond initsialiseeritakse (2-3 minutit)
+1. Mine [hoidlasse](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Klõpsa **Code** rippmenüül
+3. Vali vahekaart **Codespaces** vahekaart
+4. Klõpsa nupul **Create codespace on main**
+5. Oota, kuni keskkond käivitub, ja järgi seejärel selle terminalis allpool toodud samme 3–5.
 
-Teie keskkond on nüüd valmis koos kõigi eelinstallitud sõltuvustega!
+Kontrolli oma konto Codespacese kasutuslimiiti ja peata Codespace, kui oled lõpetanud. Brauseris arendamine on mugav, kuid limiiti ületav arvutusressursside kasutamine võib olla tasuline.
 
-### Valik 2: Kohalik arendus
+### 2. valik: kohalik arendus
 
-Kui soovite töötada oma arvutis, järgige allolevaid üksikasjalikke juhiseid.
+Kui soovid töötada oma arvutis, järgi allpool toodud üksikasjalikke juhiseid.
 
 ## Kohalik paigaldus
 
-### Samm 1: Paigaldage Git
+### 1. samm: Giti paigaldamine
 
-Git on vajalik repositooriumi kloonimiseks ja muudatuste jälgimiseks.
+Git on vajalik hoidla kloonimiseks ja muudatuste jälgimiseks.
 
 **Windows:**
-- Laadige alla [git-scm.com](https://git-scm.com/download/win)
-- Käivitage paigaldaja vaikeseadetega
+
+- Laadi alla aadressilt [git-scm.com](https://git-scm.com/download/win)
+- Käivita paigaldaja vaikesätetega
 
 **macOS:**
-- Paigaldage Homebrew abil: `brew install git`
-- Või laadige alla [git-scm.com](https://git-scm.com/download/mac)
+
+- Paigalda Homebrew abil: `brew install git`
+- Või laadi alla aadressilt [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### Samm 2: Kloonige repositoorium
+### 2. samm: hoidla kloonimine
 
 ```bash
 # Clone the repository
@@ -72,118 +75,143 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### Samm 3: Paigaldage Python ja Jupyter
+### 3. samm: Pythoni ja Jupyteri paigaldamine
 
-Andmeteaduse tundide jaoks on vajalik Python 3.7 või uuem.
+Korratava õppetöö baaskeskkond on **CPython 3.13.5**. Kursuse sõltuvuste
+profiil toetab ka Python 3.12 ja praeguseid Python 3.13 hooldusväljalaskeid;
+CI kontrollib neid koos täpse baaskeskkonnaga Linuxis ja Windowsis.
+
+**Turvamärkus:** 3.13.5 on vanem paigaväljalase, mitte uusim turbe
+väljalase. Ära vii olemasolevat hooldatavat keskkonda õppetükkide järgimiseks vanemale versioonile.
+Uue igapäevase töö jaoks eelista praegust toetatud Python 3.13 paigaväljalaset; täpse õppetöö baaskeskkonna taastamiseks kasuta eraldatud
+3.13.5 keskkonda.
+Ametliku paigaldaja leiad [3.13.5 väljalaske lehelt](https://www.python.org/downloads/release/python-3135/)
+.
+
+Ära ühenda kursuse sõltuvusi vana globaalse Pythoni keskkonnaga.
+Azure Machine Learningu õppetükkidel on eraldi keskkond ja õiguste
+kontrollnimekiri õppetükis [19](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. Laadige Python alla [python.org](https://www.python.org/downloads/)
-2. Paigaldamise ajal märkige "Add Python to PATH"
-3. Kontrollige paigaldust:
+
+1. Laadi toetatud Python 3.13 paigaldaja alla aadressilt [python.org](https://www.python.org/downloads/)või kasuta ülal lingitud täpset baaskeskkonna väljalaset.
+2. Märgi paigaldamise ajal ruut „Add Python to PATH“
+3. Kontrolli paigaldust:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
 
-### Samm 4: Seadistage Pythoni keskkond
+Kui versioon jääb väljapoole toetatud vahemikku 3.12–/3.13, paigalda toetatud interpretaator
+oma distributsiooni juhiste või heakskiidetud versioonihalduri abil.
+Ära asenda operatsioonisüsteemi enda Pythonit. macOS-is ja/Linuxis kasuta
+kontrollitud interpretaatori käsku (näiteks `python3.13`) asemel, et `python`
+luua allpool virtuaalkeskkond.
 
-Soovitatav on kasutada virtuaalset keskkonda, et hoida sõltuvused eraldatud.
+### 4. samm: Pythoni keskkonna seadistamine
+
+Sõltuvuste eraldamiseks on soovitatav kasutada virtuaalkeskkonda.
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Käsuviip:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
-### Samm 5: Paigaldage Pythoni paketid
+Kui sinu organisatsioon piirab PowerShelli aktiveerimist, ära muuda selle poliitikat: kasuta `.\venv\Scripts\python.exe` selle asemel `python` järgnevates käskudes.
 
-Paigaldage vajalikud andmeteaduse teegid:
+### 5. samm: Pythoni pakettide paigaldamine
+
+Paigalda kontrollitud sõltuvusprofiil oma virtuaalkeskkonda:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### Samm 6: Paigaldage Node.js ja npm (viktoriinirakenduse jaoks)
+`requirements.in` loetleb otsesed sõltuvused; `requirements.txt` sisaldab fikseeritud versioone. Hoia oma organisatsiooni paketikonfiguratsioon sellest hoidlast väljaspool. Ära kopeeri projektifailidesse tokeneid ega privaatsete registrite aadresse. R-i õppetükid vajavad eraldi R-i paigaldust ja nende [seadistusjuhendis](3-Data-Visualization/R/README.md)loetletud pakette; Pythoni pakettide paigaldamine ei paigalda R-i.
 
-Viktoriinirakendus vajab Node.js-i ja npm-i.
+### 6. samm: Node.js-i ja npm-i paigaldamine (Viktoriinirakenduse jaoks)
+
+Kasuta **Node.js 22.24 või toetatud uuemat LTS-versiooni, mis vastab iga rakenduse `engines` nõuetele**, koos npm-iga. Node'i on vaja viktoriini, visualiseerimise veebiprojekti ja PDF-i eksportimise jaoks, mitte sissejuhatavate Pythoni skriptide jaoks.
 
 **Windows/macOS:**
-- Laadige alla [nodejs.org](https://nodejs.org/) (soovitatav LTS versioon)
-- Käivitage paigaldaja
+
+- Laadi alla aadressilt [nodejs.org](https://nodejs.org/) (Soovitatav on LTS-versioon)
+- Käivita paigaldaja
 
 **Linux:**
+Järgi [ametlikke Node.js-i paigaldusjuhiseid](https://nodejs.org/en/download)
+oma distributsiooni jaoks või kasuta heakskiidetud versioonihaldurit. Kontrolli, et valitud
+versioon vastaks projekti `engines` nõuetele; distributsiooni vaike
+pakett võib olla vanem. Ära suuna ülevaatamata allalaaditud sisu administraatoriõigustega shelli.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### Samm 7: Paigaldage viktoriinirakenduse sõltuvused
+### 7. samm: viktoriinirakenduse sõltuvuste paigaldamine
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### Samm 8: Paigaldage Docsify (valikuline)
+### 8. samm: Docsify paigaldamine (Valikuline)
 
-Dokumentatsiooni võrguühenduseta kasutamiseks:
+Dokumentatsiooni kohalikuks serveerimiseks:
 
 ```bash
 npm install -g docsify-cli
 ```
 
+Kohalik hostimine ei ole sama mis võrguühenduseta kasutamine: Docsify CDN-i varad, videod, välislingid ja pilveteenused vajavad endiselt võrguühendust.
+
 ## Paigalduse kontrollimine
 
-### Testige Pythonit ja Jupyterit
+### Pythoni ja Jupyteri testimine
 
 ```bash
 # Activate your virtual environment if not already activated
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-Teie brauser peaks avanema Jupyteri liidesega. Nüüd saate liikuda mis tahes tunni `.ipynb` failini.
+Brauseris peaks avanema Jupyteri liides. Ava õppetüki `.ipynb` fail ja vali virtuaalkeskkonna Pythoni kernel. Enne **kõigi lahtrite käivitamist**. järgi õppetüki juhiseid töökataloogi kohta: paljud märkmikud laadivad andmeid oma kataloogi suhtes määratud asukohast.
 
-### Testige viktoriinirakendust
+Kontrolli hoidla juurkataloogis sissejuhatavaid näiteid:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+Vaata faili [VALIDATION.md](VALIDATION.md) ingliskeelse märkmiku, R-i, veebi ja pilve valideerimispiirangute kohta. Edukas kohalik kontroll ei valideeri tasulisi Azure'i toiminguid.
+
+### Viktoriinirakenduse testimine
 
 ```bash
 # Navigate to quiz app
@@ -208,9 +246,9 @@ cd quiz-app
 npm run serve
 ```
 
-Viktoriinirakendus peaks olema saadaval aadressil `http://localhost:8080` (või mõnel muul pordil, kui 8080 on hõivatud).
+Ava Vite'i kuvatud aadress, tavaliselt `http://localhost:5173`. Kui see port on hõivatud, võib Vite valida mõne muu pordi.
 
-### Testige dokumentatsiooniserverit
+### Dokumentatsiooniserveri testimine
 
 ```bash
 # From the root directory of the repository
@@ -219,34 +257,31 @@ docsify serve
 
 Dokumentatsioon peaks olema saadaval aadressil `http://localhost:3000`.
 
-## VS Code Dev Containers kasutamine
+## VS Code'i kasutamine
 
-Kui teil on Docker paigaldatud, saate kasutada VS Code Dev Containers:
+Paigalda VS Code'i Pythoni ja Jupyteri laiendused, ava hoidla ja vali interpretaator, mis asub kaustas `venv`. Võid kasutada samu käske nagu eespool kirjeldatud kohaliku paigalduse korral.
 
-1. Paigaldage [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. Paigaldage [Visual Studio Code](https://code.visualstudio.com/)
-3. Paigaldage [Remote - Containers laiendus](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. Avage repositoorium VS Code'is
-5. Vajutage `F1` ja valige "Remote-Containers: Reopen in Container"
-6. Oodake, kuni konteiner ehitatakse (ainult esimesel korral)
+Selles hoidlas pole kaasas `.devcontainer` konfiguratsiooni. Kui otsustad selle luua, paigalda sama sõltuvusprofiil ja kontrolli seda enne klassiga jagamist; „Reopen in Container“ üksi ei taga kursuse täielikku seadistust.
 
 ## Järgmised sammud
 
-- Uurige [README.md](README.md), et saada ülevaade õppekavast
-- Lugege [USAGE.md](USAGE.md), et tutvuda tavapäraste töövoogude ja näidetega
-- Kontrollige [TROUBLESHOOTING.md](TROUBLESHOOTING.md), kui teil tekib probleeme
-- Vaadake [CONTRIBUTING.md](CONTRIBUTING.md), kui soovite panustada
+- Tutvu [README.md](README.md) õppekava ülevaatega
+- Loe faili [USAGE.md](USAGE.md) levinud töövoogude ja näidete kohta
+- Vaata faili [TROUBLESHOOTING.md](TROUBLESHOOTING.md) kui tekib probleeme
+- Tutvu failiga [CONTRIBUTING.md](CONTRIBUTING.md) kui soovid kaasa aidata
 
 ## Abi saamine
 
-Kui teil tekib probleeme:
+Kui tekib probleeme:
 
-1. Kontrollige [TROUBLESHOOTING.md](TROUBLESHOOTING.md) juhendit
-2. Otsige olemasolevaid [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Liituge meie [Discordi kogukonnaga](https://aka.ms/ds4beginners/discord)
-4. Looge uus probleem koos üksikasjaliku teabega oma probleemi kohta
+1. Vaata [TROUBLESHOOTING.md](TROUBLESHOOTING.md) juhendit
+2. Otsi olemasolevaid [GitHubi probleeme](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Liitu meiega [Discordi kogukonnas](https://aka.ms/ds4beginners/discord)
+4. Loo uus probleemikirjeldus ja lisa oma probleemi kohta üksikasjalik teave
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokumenti selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

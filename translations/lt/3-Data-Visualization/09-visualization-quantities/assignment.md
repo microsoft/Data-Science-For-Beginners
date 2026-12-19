@@ -1,16 +1,20 @@
-# Linijos, sklaidos diagramos ir stulpelinės diagramos
+# Linijinės, sklaidos ir stulpelinės diagramos
 
 ## Instrukcijos
 
-Šioje pamokoje dirbote su linijų diagramomis, sklaidos diagramomis ir stulpelinėmis diagramomis, kad parodytumėte įdomius faktus apie šį duomenų rinkinį. Šioje užduotyje gilinkitės į duomenų rinkinį, kad atrastumėte faktą apie tam tikrą paukščių rūšį. Pavyzdžiui, sukurkite užrašų knygelę, kurioje vizualizuojami visi įdomūs duomenys, kuriuos galite atskleisti apie sniegines žąsis. Naudokite tris aukščiau paminėtas diagramas, kad papasakotumėte istoriją savo užrašų knygelėje.
+Šioje pamokoje nagrinėjote linijines, sklaidos ir stulpelines diagramas. Dabar pasirinkite rūšių grupę, pavyzdžiui, žąsis, ir užrašinėje palyginkite jų užfiksuotus matavimus. Kiekviena eilutė atitinka vieną rūšį, todėl viena rūšis, pavyzdžiui, snieginė žąsis, nesuteikia pasikartojančių stebėjimų, kurių reikia skirstiniui ar laiko tendencijai nustatyti.
+
+Pasitelkite trijų tipų diagramas pasakojimui perteikti: paaiškinkite, ką matuoja kiekviena ašis, ir nurodykite matavimo vienetus. Linijinėje diagramoje išrikiuokite duomenis pagal skaitinį matavimą ir paaiškinkite, kodėl naudinga sujungti taškus; nesudarykite įspūdžio, kad abėcėlinė rūšių tvarka reiškia laiko seką. Nurodykite vieną duomenų rinkinio trūkumą ir trumpai tekstu apibendrinkite savo išvadas.
 
 ## Vertinimo kriterijai
 
 Puikiai | Pakankamai | Reikia tobulinti
 --- | --- | -- |
-Pateikta užrašų knygelė su geromis anotacijomis, stipria istorija ir patraukliomis diagramomis | Užrašų knygelėje trūksta vieno iš šių elementų | Užrašų knygelėje trūksta dviejų iš šių elementų
+Pateikta užrašinė su aiškiomis anotacijomis, įtaigiu pasakojimu ir patraukliomis diagramomis | Užrašinei trūksta vieno iš šių elementų | Užrašinei trūksta dviejų iš šių elementų
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

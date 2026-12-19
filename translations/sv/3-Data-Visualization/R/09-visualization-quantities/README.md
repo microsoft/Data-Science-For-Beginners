@@ -1,69 +1,74 @@
-# Visualisera kvantiteter
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+# Visualisera mängder
+
+|![Sketchnote som sammanfattar sätt att visualisera mängder](../../../../../translated_images/sv/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Visualisera kvantiteter - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+| Visualisera mängder – _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 
-I denna lektion kommer du att utforska hur du kan använda några av de många tillgängliga R-paketen för att lära dig att skapa intressanta visualiseringar kring konceptet kvantitet. Med hjälp av en rensad dataset om fåglar i Minnesota kan du lära dig många intressanta fakta om det lokala djurlivet.  
-## [Quiz före föreläsningen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+I den här lektionen använder du R för att jämföra mätvärden och räkna kategorier i en datauppsättning med fågelarter från Minnesota. Var och en av de 443 raderna beskriver en art, inte en enskild fågel eller en populationsundersökning. Du undersöker också misstänkta mätvärden i stället för att utgå från att en förberedd datauppsättning är felfri.
 
-## Observera vingbredd med ggplot2
-Ett utmärkt bibliotek för att skapa både enkla och avancerade diagram och grafer av olika slag är [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Generellt sett inkluderar processen för att plotta data med dessa bibliotek att identifiera de delar av din dataframe som du vill rikta in dig på, utföra nödvändiga transformationer på datan, tilldela dess x- och y-axelvärden, bestämma vilken typ av diagram som ska visas och sedan visa diagrammet.
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-`ggplot2` är ett system för att deklarativt skapa grafik, baserat på The Grammar of Graphics. [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2) är ett generellt schema för datavisualisering som bryter ner grafer i semantiska komponenter som skalor och lager. Med andra ord gör enkelheten att skapa grafer och diagram för univariat eller multivariat data med lite kod `ggplot2` till det mest populära paketet för visualiseringar i R. Användaren berättar för `ggplot2` hur variabler ska mappas till estetik, vilka grafiska primitiva som ska användas, och `ggplot2` tar hand om resten.
+## Undersök vingbredd med ggplot2
 
-> ✅ Diagram = Data + Estetik + Geometri  
-> - Data hänvisar till datasetet  
-> - Estetik indikerar variablerna som ska studeras (x- och y-variabler)  
-> - Geometri hänvisar till typen av diagram (linjediagram, stapeldiagram, etc.)  
+Ett utmärkt bibliotek för att skapa både enkla och avancerade diagram och grafer av olika slag är [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Generellt sett innefattar processen att rita upp data med dessa bibliotek att identifiera de delar av din dataframe som du vill fokusera på, utföra nödvändiga omvandlingar av dessa data, tilldela värden till x- och y-axeln, bestämma vilken typ av diagram som ska visas och sedan visa diagrammet.
 
-Välj den bästa geometrin (typen av diagram) baserat på din data och berättelsen du vill förmedla genom diagrammet.  
+`ggplot2` följer [grafikens grammatik](https://en.wikipedia.org/wiki/Ggplot2): ett sätt att beskriva ett diagram som data, visuella mappningar och lager. En **estetisk mappning** kopplar en kolumn till en visuell egenskap, till exempel horisontell position eller färg. En **geometri** anger vilka markeringar som ska ritas, till exempel punkter, linjer eller staplar.
 
-> - För att analysera trender: linje, kolumn  
-> - För att jämföra värden: stapel, kolumn, cirkel, spridningsdiagram  
-> - För att visa hur delar relaterar till helheten: cirkeldiagram  
-> - För att visa datadistribution: spridningsdiagram, stapel  
-> - För att visa relationer mellan värden: linje, spridningsdiagram, bubbeldiagram  
+> ✅ Diagram = Data + Estetik + Geometri
+>
+> - Data avser datauppsättningen
+> - Estetik anger vilka variabler som ska undersökas (x- och y-variabler)
+> - Geometri avser diagramtypen (linjediagram, stapeldiagram osv.)
 
-✅ Du kan också kolla in detta beskrivande [fusklapp](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) för ggplot2.
+Välj den bästa geometrin (diagramtyp) utifrån dina data och den berättelse du vill förmedla med diagrammet. 
 
-## Skapa ett linjediagram över fåglars vingbreddsvärden
+> - Analysera trender över tid: linje
+> - Jämföra kategorivärden: stapel eller kolumn
+> - Visa hur delar förhåller sig till helheten: cirkel
+> - Visa en numerisk fördelning: histogram eller låddiagram
+> - Visa samband mellan två mätvärden: spridningsdiagram
 
-Öppna R-konsolen och importera datasetet.  
-> Obs: Datasetet finns i roten av detta repo i `/data`-mappen.
+✅ Du kan också ta en titt på det här beskrivande [fusklapp](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) för ggplot2.
 
-Låt oss importera datasetet och observera de första raderna (topp 5 rader) av datan.
+## Skapa ett linjediagram över fåglarnas vingbredd
+
+Öppna R-konsolen med den här lektionskatalogen som arbetskatalog och importera datauppsättningen. Förbered R genom att använda `ggplot2` och `dplyr` från en paketkälla som din institution har godkänt. Inget exempel installerar paket; se [R-valideringsanvisningarna](../README.md).
+> Obs! Datauppsättningen ligger i roten av det här `/data` arkivet.
+
+Låt oss importera datauppsättningen och granska de första raderna. R:s `head()` visar som standard sex rader; tabellen nedan är ett utdrag med fem rader.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-De första raderna av datan innehåller en blandning av text och siffror:
+```
 
-|      | Namn                          | VetenskapligtNamn      | Kategori              | Ordning      | Familj   | Släkte      | Bevarandestatus     | MinLängd | MaxLängd | MinKroppsmassa | MaxKroppsmassa | MinVingbredd | MaxVingbredd |
-| ---: | :---------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Svartbukig visslande anka     | Dendrocygna autumnalis | Ankor/Gäss/Vattenfåglar | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Färgad visslande anka         | Dendrocygna bicolor    | Ankor/Gäss/Vattenfåglar | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snögås                        | Anser caerulescens     | Ankor/Gäss/Vattenfåglar | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross' gås                     | Anser rossii           | Ankor/Gäss/Vattenfåglar | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Större vitkindad gås          | Anser albifrons        | Ankor/Gäss/Vattenfåglar | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+De första raderna i datauppsättningen innehåller både text och tal:
 
-Låt oss börja med att plotta några av de numeriska data med ett grundläggande linjediagram. Anta att du vill ha en översikt över den maximala vingbredden för dessa intressanta fåglar.
+|      | Namn                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Låt oss rita upp de maximala vingbreddsvärdena. Längder och vingbredder anges i centimeter (cm)och kroppsmassa i gram (g), och misstänkta värden undersöks nedan.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Här installerar du `ggplot2`-paketet och importerar det sedan till arbetsytan med kommandot `library("ggplot2")`. För att plotta ett diagram i ggplot används funktionen `ggplot()` och du specificerar datasetet, x- och y-variabler som attribut. I detta fall använder vi funktionen `geom_line()` eftersom vi vill plotta ett linjediagram.
+```
 
-![MaxVingbredd-linjediagram](../../../../../translated_images/sv/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
+Här läser du in det redan installerade paketet `ggplot2` med `library("ggplot2")`. `ggplot()` anger datauppsättningen och axelvariablerna; `geom_line()` lägger till en linje. Fågelnamn är ingen tidsserie, så den här första linjen utforskar värdena och visar inte på en trend.
 
-Vad märker du direkt? Det verkar finnas åtminstone en avvikelse - det är en ganska imponerande vingbredd! En vingbredd på över 2000 centimeter motsvarar mer än 20 meter - finns det Pterodactyler som strövar omkring i Minnesota? Låt oss undersöka.
+![MaxWingspan-lineplot](../../../../../translated_images/sv/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Även om du kan göra en snabb sortering i Excel för att hitta dessa avvikelser, som förmodligen är skrivfel, fortsätt visualiseringsprocessen genom att arbeta från diagrammet.
+Vad lägger du märke till direkt? Det verkar finnas minst en avvikare – det är en rejäl vingbredd! En vingbredd på över 2 000 centimeter är mer än 20 meter – strövar pterodaktyler omkring i Minnesota? Låt oss undersöka saken.
 
-Lägg till etiketter på x-axeln för att visa vilka fåglar det handlar om:
+Du skulle kunna sortera mätvärdena i Excel för att hitta de ovanliga värdena. Fortsätt här att undersöka dem direkt i diagrammet; korrigera dem inte utan att kontrollera källan och enheterna.
+
+Lägg till etiketter på x-axeln som visar vilka fåglar det gäller:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Vi specificerar vinkeln i `theme` och anger x- och y-axelns etiketter i `xlab()` och `ylab()` respektive. `ggtitle()` ger diagrammet/plotten ett namn.
+```
 
-![MaxVingbredd-linjediagram-förbättrat](../../../../../translated_images/sv/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+Vi anger vinkeln i `theme` och anger x- och y-axelns etiketter i `xlab()` respektive `ylab()` . `ggtitle()` ger diagrammet ett namn/diagram.
 
-Även med rotationen av etiketterna inställd på 45 grader är det för många för att läsa. Låt oss prova en annan strategi: märk endast avvikelserna och placera etiketterna inom diagrammet. Du kan använda ett spridningsdiagram för att skapa mer utrymme för märkningen:
+![MaxWingspan-lineplot-improved](../../../../../translated_images/sv/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+
+Även med etiketterna roterade 45 grader är de för många för att kunna läsas. Låt oss prova en annan strategi: märk bara ut avvikarna och placera etiketterna i diagrammet. Du kan använda ett spridningsdiagram för att få mer plats för etiketterna:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Vad händer här? Du använde funktionen `geom_point()` för att plotta spridningspunkter. Med detta lade du till etiketter för fåglar som hade `MaxWingspan > 500` och dolde också etiketterna på x-axeln för att avlasta diagrammet.
+  ggtitle("Max Wingspan in Centimeters")
+```
+
+Vad händer här? Du använde funktionen `geom_point()` för att rita spridningspunkter. Med den lade du till etiketter för fåglar vars `MaxWingspan > 500` och dolde även etiketterna på x-axeln för att göra diagrammet mindre plottrigt. 
 
 Vad upptäcker du?
 
-![MaxVingbredd-spridningsdiagram](../../../../../translated_images/sv/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
+![MaxWingspan-scatterplot](../../../../../translated_images/sv/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
-## Filtrera din data
+## Filtrera dina data
 
-Både den vithövdade örnen och präriefalken, som förmodligen är mycket stora fåglar, verkar vara felmärkta, med en extra nolla tillagd till deras maximala vingbredd. Det är osannolikt att du möter en vithövdad örn med en vingbredd på 25 meter, men om så är fallet, låt oss veta! Låt oss skapa en ny dataframe utan dessa två avvikelser:
+Vithövdad havsörn och präriefalk har ovanligt stora registrerade vingbredder. En **avvikare** är ett värde som skiljer sig mycket från de flesta andra värden; det kan bero på en enhetsförväxling, ett registreringsfel eller en genuin observation. Diagrammet kan inte ensamt avgöra vilket. Skapa en separat dataframe med vingbredder under 500 cm för att jämföra de återstående värdena:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,116 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Vi skapade en ny dataframe `birds_filtered` och plottade sedan ett spridningsdiagram. Genom att filtrera bort avvikelser är din data nu mer sammanhängande och begriplig.
+```
 
-![MaxVingbredd-spridningsdiagram-förbättrat](../../../../../translated_images/sv/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
+Vi skapade en separat dataframe `birds_filtered` för den här illustrationen av vingbredd. Behåll de ursprungliga `birds` data för antal och andra mätvärden: en misstänkt vingbredd gör inte fågelns kategori eller massa ogiltig. Undersök enheterna mot källan innan du korrigerar eller tar bort en observation.
 
-Nu när vi har ett renare dataset åtminstone när det gäller vingbredd, låt oss upptäcka mer om dessa fåglar.
+![MaxWingspan-scatterplot-improved](../../../../../translated_images/sv/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Medan linje- och spridningsdiagram kan visa information om datavärden och deras distributioner, vill vi tänka på värdena som är inneboende i detta dataset. Du kan skapa visualiseringar för att besvara följande frågor om kvantitet:
+Nu när det är lättare att jämföra de återstående vingbredderna kan du gå tillbaka till hela datauppsättningen för att undersöka andra frågor.
 
-> Hur många kategorier av fåglar finns det, och vad är deras antal?  
-> Hur många fåglar är utdöda, hotade, sällsynta eller vanliga?  
-> Hur många finns det av de olika släkten och ordningar enligt Linnés terminologi?  
+Linjediagram och spridningsdiagram kan visa information om datavärden och deras fördelningar, men vi vill fundera över värdena som finns i den här datauppsättningen. Du kan skapa visualiseringar för att besvara följande frågor om antal:
+
+> - Hur många listade arter tillhör varje fågelkategori?
+> - Hur många listade arter har varje registrerad bevarandestatus?
+> - Hur många listade arter tillhör varje släkte eller ordning (biologiska klassificeringsgrupper)?
 
 ## Utforska stapeldiagram
 
-Stapeldiagram är praktiska när du behöver visa grupperingar av data. Låt oss utforska kategorierna av fåglar som finns i detta dataset för att se vilken som är den vanligaste baserat på antal.  
-Låt oss skapa ett stapeldiagram på filtrerad data.
+Stapeldiagram är praktiska när du behöver visa grupperingar av data. Låt oss utforska fågelkategorierna i den här datauppsättningen och se vilken som är vanligast räknat i antal.
+Låt oss räkna arterna i den ursprungliga datauppsättningen. Stapla inte längder, massor och vingbredder tillsammans: deras olika enheter kan inte adderas på ett meningsfullt sätt.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+Funktionen [dplyr `count()` funktionen](https://dplyr.tidyverse.org/reference/count.html) returnerar en rad per kategori. `geom_col()` använder dessa antal som stapelhöjder. Summan är 443 arter.
 
-```  
-I följande kodsnutt installerar vi paketen [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) och [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) för att hjälpa till att manipulera och gruppera data för att plotta ett staplat stapeldiagram. Först grupperar du datan efter fåglarnas `Category` och summerar sedan kolumnerna `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan`. Sedan plotter du stapeldiagrammet med `ggplot2`-paketet och specificerar färgerna för de olika kategorierna och etiketterna.
+Kategorinamnen trängs på den vågräta axeln. Vi kan göra dem lättare att läsa utan att ändra antalen.
 
-![Staplat stapeldiagram](../../../../../translated_images/sv/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Detta stapeldiagram är dock oläsligt eftersom det finns för mycket icke-grupperad data. Du behöver välja endast den data du vill plotta, så låt oss titta på fåglarnas längd baserat på deras kategori.
-
-Filtrera din data för att endast inkludera fåglarnas kategori.
-
-Eftersom det finns många kategorier kan du visa detta diagram vertikalt och justera dess höjd för att rymma all data:
+Eftersom det finns många kategorier kan vi placera etiketterna på den lodräta axeln och använda vågräta staplar:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Du räknar först unika värden i kolumnen `Category` och sorterar dem sedan i en ny dataframe `birds_count`. Denna sorterade data faktoreras sedan på samma nivå så att den plottas på ett sorterat sätt. Med `ggplot2` plotter du sedan datan i ett stapeldiagram. `coord_flip()` plotter horisontella staplar.
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
 
-![kategori-längd](../../../../../translated_images/sv/category-length.7e34c296690e85d6.webp)
+`count()` räknar rader för varje kategori, och `sort = TRUE` sorterar antalen från störst till minst. Genom att ange faktornivåerna behålls kategoriernas ordning i diagrammet. `coord_flip()` byter plats på axlarna för att skapa vågräta staplar.
 
-Detta stapeldiagram ger en bra översikt över antalet fåglar i varje kategori. Vid en snabb blick ser du att det största antalet fåglar i denna region tillhör kategorin Ankor/Gäss/Vattenfåglar. Minnesota är "landet med 10 000 sjöar", så detta är inte förvånande!
+![category-length](../../../../../translated_images/sv/category-length.7e34c296690e85d6.webp)
 
-✅ Prova några andra räkningar på detta dataset. Är det något som förvånar dig?
+Kategorin Ducks/Geese/Waterfowl har flest listade arter: 45. Det betyder inte att den omfattar flest enskilda fåglar i Minnesota; datauppsättningen mäter inte förekomst. Inkludera `birds_count` som en tabell bredvid diagrammet så att läsarna kan se exakta värden utan att förlita sig på bilden.
+
+✅ Prova att räkna andra saker i den här datauppsättningen. Är det något som överraskar dig?
 
 ## Jämföra data
 
-Du kan prova olika jämförelser av grupperad data genom att skapa nya axlar. Prova en jämförelse av fåglarnas MaxLängd baserat på deras kategori:
+Du kan prova olika jämförelser av grupperade data genom att skapa nya axlar. Prova att jämföra MaxLength för en fågel utifrån dess kategori:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Vi grupperar `birds_filtered`-datan efter `Category` och plotter sedan ett stapeldiagram.
+```
+
+Vi sammanfattar de ursprungliga `birds` data utifrån `Category`: den största maximala längden och den minsta minimilängden i varje kategori, i centimeter. Dessa två ytterligheter kan tillhöra olika arter; de är inte en och samma fågels längdintervall.
 
 ![jämföra data](../../../../../translated_images/sv/comparingdata.f486a450d61c7ca5.webp)
 
-Inget är förvånande här: kolibrier har den minsta MaxLängden jämfört med pelikaner eller gäss. Det är bra när data är logisk!
+Jämför värdena med vad du förväntar dig av de här fåglarna, men kontrollera tabellen innan du godtar resultatet. Ett diagram som verkar rimligt är inget bevis för att de underliggande mätvärdena stämmer.
 
-Du kan skapa mer intressanta visualiseringar av stapeldiagram genom att överlagra data. Låt oss överlagra Minsta och Maximala Längd på en given fågelkategori:
+Du kan skapa mer intressanta stapeldiagram genom att lägga data ovanpå varandra. Låt oss lägga Minimum Length och Maximum Length ovanpå varandra för en viss fågelkategori:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![överlagrade värden](../../../../../translated_images/sv/superimposed-values.5363f0705a1da416.webp)
+```
+
+![överlappande värden](../../../../../translated_images/sv/superimposed-values.5363f0705a1da416.webp)
+
+Den blå stapeln visar kategorins största registrerade maximala längd; den orange stapeln visar dess minsta registrerade minimilängd. De ligger ovanpå varandra, de adderas inte. Ange värdena i en tabell och förklara färgerna så att läsarna inte behöver gissa vad de två staplarna betyder.
 
 ## 🚀 Utmaning
 
-Detta fågeldataset erbjuder en mängd information om olika typer av fåglar inom ett specifikt ekosystem. Sök runt på internet och se om du kan hitta andra dataset om fåglar. Öva på att skapa diagram och grafer kring dessa fåglar för att upptäcka fakta du inte kände till.  
-## [Quiz efter föreläsningen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+Den här fågeldatauppsättningen innehåller en mängd information om olika fågeltyper i ett visst ekosystem. Leta på internet efter andra fågelrelaterade datauppsättningar. Öva på att skapa diagram och grafer utifrån dessa fåglar för att upptäcka fakta som du inte kände till.
 
-## Granskning & Självstudier
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-Denna första lektion har gett dig viss information om hur du kan använda `ggplot2` för att visualisera kvantiteter. Gör lite forskning kring andra sätt att arbeta med dataset för visualisering. Undersök och leta efter dataset som du kan visualisera med andra paket som [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) och [Plotly](https://github.com/plotly/plotly.R#readme).
+## Repetition och självstudier
 
-## Uppgift  
-[Linjer, Spridningar och Staplar](assignment.md)  
+Du har använt `ggplot2` för att visualisera mängder. Som frivillig övning kan du utforska ett annat visualiseringsbibliotek, till exempel [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) eller [Plotly](https://github.com/plotly/plotly.R#readme), och jämföra hur det visar samma data.
+
+## Uppgift
+
+[Linjer, spridningsdiagram och staplar](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

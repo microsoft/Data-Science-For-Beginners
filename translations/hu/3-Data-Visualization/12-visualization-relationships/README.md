@@ -1,22 +1,22 @@
-# Kapcsolatok vizualizálása: Minden a mézről 🍯
+# Kapcsolatok vizualizálása: minden a mézről 🍯
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Vázlatrajz: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Kapcsolatok vizualizálása - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Kapcsolatok vizualizálása – _Vázlatrajz: [@nitya](https://twitter.com/nitya)_ |
 
-Folytatva kutatásunk természetközpontú fókuszát, fedezzünk fel érdekes vizualizációkat, amelyek bemutatják a különböző mézfajták közötti kapcsolatokat egy, az [Amerikai Mezőgazdasági Minisztérium](https://www.nass.usda.gov/About_NASS/index.php) által összeállított adatbázis alapján.
+A természet témájú példáinkat folytatva vizsgáljuk meg a méztermelés, a méhcsaládok száma, a hozam és az ár közötti kapcsolatokat egy olyan adathalmaz segítségével, amely a következő szervezet adataiból származik: [Egyesült Államok Mezőgazdasági Minisztériuma](https://www.nass.usda.gov/About_NASS/index.php). A sorok államokat és éveket írnak le, nem mézfajtákat.
 
-Ez az adatbázis körülbelül 600 tételt tartalmaz, és az Egyesült Államok különböző államaiban történő méztermelést mutatja be. Például megvizsgálhatjuk az államok méhcsaládjainak számát, a családonkénti hozamot, a teljes termelést, a készleteket, az árakat fontonként, valamint a termelt méz értékét 1998 és 2012 között, évente egy sorral minden államra vonatkozóan.
+Ez a történeti adathalmaz 626 megfigyelést tartalmaz 44 amerikai államból, 1998 és 2012 között, minden jelentő állam/évére egy-egy sorral. Az adatok lefedettsége évenként változik. Az árak nominális, fontonkénti amerikai dollárban vannak megadva (az inflációval nem korrigálva); a termelés mértékegysége a font, a hozamé pedig a méhcsaládonkénti font. Ezek a megfigyelések összefüggéseket mutathatnak, de nem állapíthatják meg, mi okozta a méhek egészségi állapotának változásait, és a mai állapotokról sem adnak képet.
 
-Érdekes lehet vizualizálni egy adott állam éves termelése és például az adott állam mézének ára közötti kapcsolatot. Alternatívaként megvizsgálhatjuk az államok családonkénti mézhozamának kapcsolatát. Ez az időszak magában foglalja a pusztító 'CCD' vagy 'Colony Collapse Disorder' (méhcsalád összeomlási rendellenesség) első megjelenését 2006-ban (http://npic.orst.edu/envir/ccd.html), így ez egy különösen érdekes adatbázis a tanulmányozáshoz. 🐝
+Megvizsgálhatod, hogyan változik az államon belül a termelés és az ár, vagy összehasonlíthatod az államok méhcsaládonkénti hozamát. Az időszak egybeesik a következőről szóló jelentésekkel: [méhcsalád-összeomlási zavar](https://npic.orst.edu/envir/ccd.html), de ez az adathalmaz nem tartalmaz közvetlen méréseket a zavarról, a betegségekről vagy az egyes méhek egészségi állapotáról.
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-Ebben a leckében használhatod a Seaborn könyvtárat, amelyet korábban már használtál, hogy vizualizáld a változók közötti kapcsolatokat. Különösen érdekes a Seaborn `relplot` függvénye, amely lehetővé teszi szórásdiagramok és vonaldiagramok gyors létrehozását a '[statisztikai kapcsolatok](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)' vizualizálására, amelyek segítenek az adatelemzőnek jobban megérteni, hogyan viszonyulnak egymáshoz a változók.
+Ebben a leckében a korábban már használt Seaborn könyvtárat használhatod arra, hogy jól szemléltess változók közötti kapcsolatokat. Különösen érdekes a Seaborn olyan `relplot` függvényének használata, amellyel gyorsan vizualizálhatók a „[statisztikai kapcsolatok](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)” pontdiagramok és vonaldiagramok segítségével, így az adatelemző jobban megértheti, hogyan viszonyulnak egymáshoz a változók.
 
-## Szórásdiagramok
+## Pontdiagramok
 
-Használj szórásdiagramot annak bemutatására, hogyan változott a méz ára évről évre, államonként. A Seaborn `relplot` függvényével kényelmesen csoportosíthatod az államok adatait, és megjelenítheted az adatpontokat mind kategóriák, mind numerikus adatok esetében.
+Pontdiagrammal szemléltesd, hogyan változott a méz ára évről évre, államonként. A Seaborn a `relplot`segítségével kényelmesen csoportosítja az államok adatait, és kategorikus, illetve numerikus adatokhoz is megjeleníti az adatpontokat. 
 
 Kezdjük az adatok és a Seaborn importálásával:
 
@@ -27,9 +27,10 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-Láthatod, hogy a mézadatok számos érdekes oszlopot tartalmaznak, például az évet és az árakat fontonként. Fedezzük fel ezeket az adatokat, csoportosítva az Egyesült Államok államai szerint:
 
-| állam | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | év   |
+Láthatod, hogy a mézadatok több érdekes oszlopot tartalmaznak, köztük az évet és a fontonkénti árat. Vizsgáljuk meg ezeket az adatokat az Egyesült Államok államai szerint csoportosítva:
+
+| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -37,25 +38,28 @@ Láthatod, hogy a mézadatok számos érdekes oszlopot tartalmaznak, például a
 | CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 
-Készíts egy alap szórásdiagramot, amely bemutatja a méz fontonkénti ára és az Egyesült Államok államai közötti kapcsolatot. Állítsd be az `y` tengelyt elég magasra, hogy minden állam látható legyen:
+
+Készíts egy alap pontdiagramot, amely megmutatja a méz fontonkénti ára és az Egyesült Államokban található származási állama közötti kapcsolatot. Állítsd az `y` tengelyt olyan magasra, hogy az összes állam elférjen rajta:
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
-![szórásdiagram 1](../../../../translated_images/hu/scatter1.5e1aa5fd6706c5d1.webp)
 
-Most mutasd meg ugyanazt az adatot méz színvilággal, hogy bemutasd, hogyan változik az ár az évek során. Ezt úgy teheted meg, hogy hozzáadsz egy 'hue' paramétert, amely az évről évre történő változást mutatja:
+![1. pontdiagram](../../../../translated_images/hu/scatter1.5e1aa5fd6706c5d1.webp)
 
-> ✅ Tudj meg többet a [Seaborn színpalettáiról](https://seaborn.pydata.org/tutorial/color_palettes.html) - próbálj ki egy gyönyörű szivárvány színvilágot!
+Most jelenítsd meg ugyanezeket az adatokat mézszínű színpalettával, hogy szemléltesd, hogyan változott az ár az évek során. Ehhez add meg a „hue” paramétert, amely megmutatja az évenkénti változást:
+
+> ✅ Az olyan rendezett értékekhez, mint az év, válassz egymást követő színpalettát, amelyen világostól sötétig egyértelmű az átmenet. Lásd a [Seaborn színpalettákról szóló útmutatóját](https://seaborn.pydata.org/tutorial/color_palettes.html). Hagyd meg a jelmagyarázatot, és adj táblázatos alternatívát is; a szín önmagában nem minden olvasó számára hozzáférhető.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
-![szórásdiagram 2](../../../../translated_images/hu/scatter2.c0041a58621ca702.webp)
 
-Ezzel a színvilág változtatással egyértelműen látható az évek során a méz fontonkénti árának erős növekedése. Valóban, ha az adatok egy mintáját megvizsgálod (például Arizona államot), láthatod az árak évről évre történő növekedésének mintázatát, néhány kivétellel:
+![2. pontdiagram](../../../../translated_images/hu/scatter2.c0041a58621ca702.webp)
 
-| állam | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | év   |
+Ellenőrizd egy állam tényleges értékeit, ne csak a színekre hagyatkozz. Arizona nominális ára az időszak végén magasabb, mint a kezdetén, de nem emelkedik minden évben:
+
+| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -73,51 +77,56 @@ Ezzel a színvilág változtatással egyértelműen látható az évek során a 
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Egy másik módja ennek a növekedésnek a vizualizálására a méret használata a szín helyett. Színvak felhasználók számára ez jobb opció lehet. Módosítsd a vizualizációt úgy, hogy az ár növekedését a pontok körméretének növekedésével mutasd:
+
+Az évet másképp is kódolhatjuk: szín helyett a pontok méretével. A nagyobb pontok későbbi éveket jelölnek, nem magasabb árakat; a vízszintes pozíció továbbra is az árat mutatja. A méretjelmagyarázat segít megkülönböztetni a két kódolást:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
-Láthatod, hogy a pontok mérete fokozatosan növekszik.
 
-![szórásdiagram 3](../../../../translated_images/hu/scatter3.3c160a3d1dcb36b3.webp)
+Láthatod, ahogy a pontok fokozatosan nagyobbá válnak.
 
-Ez egyszerűen a kereslet és kínálat esete? Az olyan tényezők, mint az éghajlatváltozás és a méhcsalád összeomlása miatt kevesebb méz áll rendelkezésre évről évre, és ezért nő az ára?
+![3. pontdiagram](../../../../translated_images/hu/scatter3.3c160a3d1dcb36b3.webp)
 
-Ahhoz, hogy felfedezzük az adatokban lévő változók közötti korrelációt, nézzünk meg néhány vonaldiagramot.
+Segíthetnek a termelés változásai az ár alakulásának magyarázatában? Ezt vizsgálni kell, nem pedig következtetésként kijelenteni. Ezekből a rekordokból önmagukban nem különíthetők el a kínálat, a kereslet, az infláció, a jelentési változások és a környezeti hatások. Kezdd az éves összesítések összehasonlításával.
 
 ## Vonaldiagramok
 
-Kérdés: Van-e egyértelmű növekedés a méz fontonkénti árának évről évre? Ezt legegyszerűbben egyetlen vonaldiagrammal fedezheted fel:
+Kérdés: Egyértelműen emelkedik a méz fontonkénti ára évről évre? Ezt legegyszerűbben egyetlen vonaldiagram elkészítésével derítheted ki:
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
-Válasz: Igen, néhány kivétellel 2003 körül:
 
-![vonaldiagram 1](../../../../translated_images/hu/line1.f36eb465229a3b1f.webp)
+Az államok átlagára általában emelkedik az egész időszakban, de nem minden évben. Például körülbelül $1.37/fontonkénti árról 2002-ben $1.49/fontonkénti árra emelkedik 2003-ban, majd $1.28/fontonkénti árra esik vissza 2004-ben. A jelentő államok száma is 44-ről 41-re változik 2004-ben.
 
-✅ Mivel a Seaborn egyetlen vonal köré aggregálja az adatokat, "az x értékeknél lévő többszörös méréseket az átlag és az átlag körüli 95%-os konfidencia intervallum megjelenítésével ábrázolja". [Forrás](https://seaborn.pydata.org/tutorial/relational.html). Ez az időigényes viselkedés kikapcsolható a `ci=None` hozzáadásával.
+![1. vonaldiagram](../../../../translated_images/hu/line1.f36eb465229a3b1f.webp)
 
-Kérdés: Nos, 2003-ban láthatunk-e egy ugrást a mézkínálatban? Mi történik, ha megnézzük a teljes termelést évről évre?
+✅ Az összesítést kifejezetten az ábrázolás előtt végezzük el: `mean_price` a jelentő államok árainak súlyozatlan átlaga, nem pedig termelés szerint súlyozott országos ár. `totalprod` és `numcol` a jelentő államokra vonatkozó összesített értékek. `yieldpercol` az össztermelés osztva az összes méhcsalád számával (méhcsaládok számával súlyozott hozam). `estimator=None, errorbar=None` megakadályozza a második aggregálást vagy a bootstrap konfidenciasáv megjelenítését. Az államok átlagára körüli intervallum nem fejezné ki az országos összérték bizonytalanságát. Lásd a [Seaborn kapcsolati diagramokról szóló oktatóanyagát](https://seaborn.pydata.org/tutorial/relational.html).
+
+Nőtt vagy csökkent a méztermelés a jelentő államokban 2002-ről 2003-ra? Hasonlítsd össze az éves összesített értékeket:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
-![vonaldiagram 2](../../../../translated_images/hu/line2.a5b3493dc01058af.webp)
+![2. vonaldiagram](../../../../translated_images/hu/line2.a5b3493dc01058af.webp)
 
-Válasz: Nem igazán. Ha megnézzük a teljes termelést, úgy tűnik, hogy az adott évben valójában növekedett, bár általánosságban a méztermelés csökkenő tendenciát mutat ezekben az években.
+A termelés a 2002-es 171 265 000 fontról 2003-ra 181 372 000 fontra nőtt; mindkét évben 44 állam szolgáltatott adatot. Ebben az időszakban a termelés és az államok átlagára is emelkedett; az az egyszerű magyarázat, hogy „a kisebb termelés magasabb árat jelent”, nem írja le ezt az összehasonlítást.
 
-Kérdés: Ebben az esetben mi okozhatta a méz árának ugrását 2003 körül?
+Ez az összehasonlítás nem tárja fel az árváltozás okát. Ezután vizsgáld meg az állami szintű megfigyeléseket, hogy lásd, milyen mintákat rejtenek el az éves összesítések.
 
-Ennek felfedezéséhez használhatunk egy facet gridet.
+## Rácsos ábrák
 
-## Facet grid-ek
+A **rácsos ábra** ugyanazt az ábrát ismétli meg külön panelekben, az adatok csoportjai szerint. Itt minden panel egy évet mutat azonos tengelyváltozókkal és skálákkal, ami megkönnyíti az összehasonlítást. Tizenöt éves panel már önmagában is sok: ne bontsd tovább az adatokat állam és év szerint is, hacsak az olvasók így is könnyen követni tudják az eredményt.
 
-A facet grid-ek az adatbázis egy aspektusát veszik alapul (esetünkben választhatjuk az 'évet', hogy elkerüljük a túl sok grid létrehozását). A Seaborn ezután egy-egy diagramot készít az általad választott x és y koordináták alapján, megkönnyítve az összehasonlítást. Kitűnik-e 2003 ebben a típusú összehasonlításban?
-
-Készíts egy facet gridet a Seaborn dokumentációja által ajánlott `relplot` használatával ([Forrás](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid)).
+Hozz létre rácsos ábrát a `relplot` használatával, ahogyan azt [a Seaborn dokumentációja ajánlja](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,55 +134,58 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-Ebben a vizualizációban összehasonlíthatod a családonkénti hozamot és a méhcsaládok számát évről évre, egymás mellett, 3 oszlopos elrendezéssel:
 
-![facet grid](../../../../translated_images/hu/facet.6a34851dcd540050.webp)
+Minden pont egy állam/év megfigyelése. Ne kösd össze a különböző államokat vonallal: ezen a tengelyen nincs természetes sorrendjük. Hasonlítsd össze a hozamot és a méhcsaládok számát az egyes években, soronként három panellel:
 
-Ebben az adatbázisban semmi különös nem tűnik ki a méhcsaládok számával és hozamával kapcsolatban évről évre és államonként. Van-e más módja annak, hogy korrelációt találjunk e két változó között?
+![rácsos ábra](../../../../translated_images/hu/facet.6a34851dcd540050.webp)
 
-## Kettős vonaldiagramok
+Keresd azokat az államokat, ahol szokatlanul magas a méhcsaládok száma vagy a hozam, és az érdekesnek tűnő pontokat ellenőrizd a táblázatban. A hasonló megjelenésű panelek nem bizonyítják, hogy a körülmények változatlanok maradtak.
 
-Próbálj ki egy többsoros diagramot, amely két vonaldiagramot helyez egymásra, a Seaborn 'despine' funkciójával eltávolítva a felső és jobb oldali kereteket, valamint az `ax.twinx` használatával [Matplotlibből származó funkció](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). A Twinx lehetővé teszi, hogy egy diagram megossza az x tengelyt, és két y tengelyt jelenítsen meg. Tehát ábrázold a családonkénti hozamot és a méhcsaládok számát egymásra helyezve:
+## Kéttengelyes vonaldiagramok
+
+A **kéttengelyes vonaldiagram** közös vízszintes tengelyt használ, de minden adatsorhoz külön függőleges skálát rendel. A Matplotlib [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) lehetővé teszi a méhcsaládok összesített számának és a méhcsaládonkénti hozamnak az összehasonlítását, amelyek mértékegysége eltérő. Mindkét vonalat a saját, feliratozott tengelye szerint olvasd le:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
-![egymásra helyezett diagramok](../../../../translated_images/hu/dual-line.a4c28ce659603fab.webp)
 
-Bár semmi különös nem tűnik ki 2003 körül, ez lehetőséget ad arra, hogy egy kicsit pozitívabb hangvétellel zárjuk a leckét: bár a méhcsaládok száma általánosságban csökken, a méhcsaládok száma stabilizálódik, még ha a családonkénti hozam csökken is.
+![egymásra vetített diagramok](../../../../translated_images/hu/dual-line.a4c28ce659603fab.webp)
 
-Hajrá, méhek, hajrá!
+A két tengely skáláját egymástól függetlenül választjuk meg: a vonalak kereszteződése nem jelent egyenlő értékeket vagy ok-okozati kapcsolatot. Próbálj ki alternatívaként egymáshoz igazított, különálló ábrákat, amelyek kevésbé félreérthetők. A fenti történeti képek a korábbi változatokat mutatják; a futtatható példák most kifejezetten a jelentő államok összesített értékeit, a súlyozott hozamot és a pontok szerinti facet-ábrákat jelenítik meg. Az értelmezés csak az 1998–2012 közötti időszakra vonatkozik; ellenőrizd az `annual['states']` adatlefedettség változásait.
+
+Hajrá, méhek!!
 
 🐝❤️
+
 ## 🚀 Kihívás
 
-Ebben a leckében többet tanultál a szórásdiagramok és vonalhálók, köztük a facet grid-ek használatáról. Kihívásként készíts egy facet gridet egy másik adatbázis alapján, talán olyat, amelyet korábban használtál ezekben a leckékben. Jegyezd meg, mennyi időbe telik elkészíteni, és légy óvatos, hogy hány gridet kell rajzolnod ezekkel a technikákkal.
+Ebben a leckében többet megtudtál a pontdiagramok és vonalrácsok egyéb felhasználási módjairól, többek között a facet-ábrákról. Tűzd ki magad elé a kihívást, és készíts facet-ábrát egy másik adathalmaz felhasználásával, esetleg olyannal, amelyet a leckék előtt már használtál. Figyeld meg, mennyi idő alatt készülnek el, és ügyelj arra, hány rácsot kell rajzolnod ezekkel a technikákkal.
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-A vonaldiagramok lehetnek egyszerűek vagy meglehetősen összetettek. Olvass egy kicsit a [Seaborn dokumentációjában](https://seaborn.pydata.org/generated/seaborn.lineplot.html) a különböző módokról, ahogyan ezeket felépítheted. Próbáld meg továbbfejleszteni az ebben a leckében készített vonaldiagramokat a dokumentációban felsorolt egyéb módszerekkel.
+A vonaldiagramok lehetnek egyszerűek vagy meglehetősen összetettek. Olvass utána a [Seaborn dokumentációjában](https://seaborn.pydata.org/generated/seaborn.lineplot.html) a létrehozásuk különféle módjainak. Próbáld meg a dokumentációban felsorolt más módszerekkel továbbfejleszteni az ebben a leckében készített vonaldiagramokat.
+
 ## Feladat
 
 [Merülj el a méhkasban](assignment.md)
 
 ---
 
-**Felelősségkizárás**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével készült. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt a professzionális, emberi fordítás igénybevétele. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

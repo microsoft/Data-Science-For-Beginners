@@ -1,91 +1,118 @@
-# 雲端中的資料科學介紹
+# 雲端資料科學導論 the Cloud
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-TW/17-DataScience-Cloud.0df76ac874805c14.webp)|
+|![ Sketchnote 作者： [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/zh-TW/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| 雲端中的資料科學：介紹 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| 雲端資料科學：導論 - _圖解筆記由 [@nitya](https://twitter.com/nitya)_ |
 
-在本課程中，您將學習雲端的基本原則，了解使用雲端服務來執行資料科學項目的好處，並探索一些在雲端中運行的資料科學項目範例。
+
+在本課程中，你將學習雲端的基本原則，接著了解使用雲端服務執行資料科學專案的好處，並看看一些在雲端執行的資料科學專案範例。 
+
 
 ## [課前測驗](https://ff-quizzes.netlify.app/en/ds/quiz/32)
 
+
 ## 什麼是雲端？
 
-雲端，或稱雲端運算，是透過網際網路提供一系列按需付費的運算服務，這些服務基於一個基礎架構上運行。服務包括存儲、資料庫、網路、軟體、分析以及智能服務等解決方案。
+雲端或雲端運算，是透過網際網路提供各式各樣的隨用隨付運算服務，這些服務由基礎架構託管。服務包括儲存空間、資料庫、網路、軟體、分析和智慧型服務等解決方案。 
 
-我們通常將公有雲、私有雲和混合雲區分如下：
+我們通常將雲端區分為公用、私人和混合雲，定義如下： 
 
-* 公有雲：公有雲由第三方雲端服務提供商擁有和運營，並透過網際網路向公眾提供其運算資源。
-* 私有雲：私有雲指的是專門由單一企業或組織使用的雲端運算資源，服務和基礎架構維護在私人網路上。
-* 混合雲：混合雲是一種結合公有雲和私有雲的系統。使用者可以選擇本地數據中心，同時允許數據和應用程式在一個或多個公有雲上運行。
+* 公用雲：公用雲由第三方雲端服務提供者擁有並營運，並透過網際網路向大眾提供運算資源。 
+* 私人雲：指由單一企業或組織專用的雲端運算資源，其服務和基礎架構維護於私人網路上。 
+* 混合雲：將私人雲端或內部部署基礎架構與公用雲端服務連結，讓組織能選擇不同工作負載和資料的存放位置。
 
-大多數雲端運算服務分為三類：基礎架構即服務 (IaaS)、平台即服務 (PaaS) 和軟體即服務 (SaaS)。
+大多數雲端運算服務可分為三種類別：基礎架構即服務 (IaaS)、平台即服務 (PaaS) 和軟體即服務 (SaaS).
 
-* 基礎架構即服務 (IaaS)：使用者租用 IT 基礎架構，例如伺服器和虛擬機 (VM)、存儲、網路、操作系統。
-* 平台即服務 (PaaS)：使用者租用一個開發、測試、交付和管理軟體應用程式的環境。使用者不需要擔心設置或管理伺服器、存儲、網路和資料庫等基礎架構。
-* 軟體即服務 (SaaS)：使用者透過網際網路按需訪問軟體應用程式，通常以訂閱方式提供。使用者不需要擔心托管和管理軟體應用程式、基礎架構或維護，例如軟體升級和安全修補。
+* 基礎架構即服務 (IaaS)：使用者租用伺服器和虛擬機器等 IT 基礎架構 (VM)、儲存空間、網路、作業系統 
+* 平台即服務 (PaaS)：使用者租用用於開發、測試、交付和管理軟體應用程式的環境。使用者不必擔心設定或管理開發所需的底層伺服器、儲存空間、網路和資料庫基礎架構。 
+* 軟體即服務 (SaaS)：使用者可透過網際網路依需求存取軟體應用程式，通常採用訂閱制。使用者不必擔心託管和管理軟體應用程式、底層基礎架構或維護工作，例如軟體升級和安全性修補。 
 
-一些最大的雲端提供商包括 Amazon Web Services、Google Cloud Platform 和 Microsoft Azure。
+規模最大的雲端服務提供者包括 Amazon Web Services、Google Cloud Platform 和 Microsoft Azure。
 
-## 為什麼選擇雲端進行資料科學？
+責任由雙方共同承擔：即使服務提供者負責管理伺服器和軟體
+更新，您仍須妥善設定資料權限、存取控制、
+組態和資料保留方式。隨用隨付並不代表設有支出上限。
+即使沒有執行訓練
+工作，儲存空間和已佈建的推論端點仍可能持續產生費用。
 
-開發者和 IT 專業人士選擇使用雲端的原因有很多，包括以下幾點：
+## 為什麼要為資料科學選擇雲端？ 
 
-* 創新：您可以透過將雲端提供商創建的創新服務直接整合到您的應用程式中來提升應用程式的功能。
-* 靈活性：您只需支付所需的服務費用，並可從多種服務中選擇。通常採用按需付費模式，並根據需求調整服務。
-* 預算：您不需要進行初期投資來購買硬體和軟體，設置和運行本地數據中心，僅需支付使用的費用。
-* 可擴展性：您的資源可以根據項目需求進行擴展，這意味著您的應用程式可以根據外部因素在任何時間點使用更多或更少的運算能力、存儲和頻寬。
-* 生產力：您可以專注於業務，而不是花時間處理可以由其他人管理的任務，例如管理數據中心。
-* 可靠性：雲端運算提供多種方式來持續備份您的數據，並可設置災難恢復計劃，即使在危機時期也能保持業務和服務運行。
-* 安全性：您可以受益於加強項目安全性的政策、技術和控制措施。
+開發人員和 IT 專業人員選擇使用雲端有許多原因，包括：
 
-以上是人們選擇使用雲端服務的一些常見原因。現在我們對雲端及其主要優勢有了更好的理解，接下來我們將更具體地探討資料科學家和處理數據的開發者的工作，以及雲端如何幫助他們應對可能面臨的多種挑戰：
+* 創新：您可以將雲端服務提供者打造的創新服務整合至應用程式，為應用程式注入強大功能。
+* 彈性：您只需為所需的服務付費，並可從各式各樣的服務中進行選擇。通常採用隨用隨付模式，並依照不斷變化的需求調整服務。 
+* 預算：您無須預先投資購買硬體和軟體，也不必設定和營運內部資料中心，只需為實際使用的資源付費。 
+* 可擴充性：資源可依專案需求調整規模，讓應用程式隨時根據外部因素增加或減少運算能力、儲存空間和頻寬。 
+* 生產力：您可以專注於業務，而不必花時間處理可交由他人管理的工作，例如管理資料中心。 
+* 可靠性：雲端運算提供多種方式，可持續備份資料；您也可以設定災害復原計畫，讓業務和服務即使在危機時期也能持續運作。
+* 安全性：您可以運用各種原則、技術和控制措施，強化專案的安全性。 
 
-* 存儲大量數據：與其購買、管理和保護大型伺服器，您可以直接將數據存儲在雲端，例如使用 Azure Cosmos DB、Azure SQL Database 和 Azure Data Lake Storage。
-* 執行數據整合：數據整合是資料科學的重要部分，讓您從數據收集過渡到採取行動。透過雲端提供的數據整合服務，您可以從多個來源收集、轉換和整合數據到單一數據倉庫，例如使用 Data Factory。
-* 處理數據：處理大量數據需要大量運算能力，而並非每個人都能擁有足夠強大的機器，因此許多人選擇直接利用雲端的巨大運算能力來運行和部署解決方案。
-* 使用數據分析服務：雲端服務如 Azure Synapse Analytics、Azure Stream Analytics 和 Azure Databricks，幫助您將數據轉化為可行的洞察。
-* 使用機器學習和數據智能服務：與其從零開始，您可以使用雲端提供商提供的機器學習算法，例如 AzureML。您還可以使用認知服務，例如語音轉文字、文字轉語音、電腦視覺等。
+ 以上是人們選擇使用雲端服務的一些常見原因。現在我們對雲端及其主要優點有了更深入的了解，接著更具體地看看資料科學家和資料開發人員的工作，以及雲端如何協助他們克服可能遇到的各種挑戰： 
 
-## 雲端中的資料科學範例
+* 儲存大量資料：您不必購買、管理和保護大型伺服器，而是可以直接將資料儲存在雲端，並使用 Azure Cosmos DB、Azure SQL Database 和 Azure Data Lake Storage 等解決方案。
+* 執行資料整合：資料整合是資料科學不可或缺的一環，可協助您從收集資料進一步採取行動。利用雲端提供的資料整合服務，您可以透過 Data Factory 從各種來源收集、轉換和整合資料，並存入單一資料倉儲。 
+* 處理資料：處理大量資料需要強大的運算能力，而不是每個人都能使用足夠強大的電腦，因此許多人選擇直接運用雲端龐大的運算能力來執行和部署解決方案。 
+* 使用資料分析服務：Azure Synapse Analytics、Azure Stream Analytics 和 Azure Databricks 等雲端服務，可協助您將資料轉化為可付諸行動的深入解析。 
+* 使用機器學習和資料智慧服務：您不必從頭開始，可以使用雲端服務提供者提供的機器學習演算法，例如 AzureML。您也可以使用語音轉文字、文字轉語音、電腦視覺等認知服務。
 
-讓我們透過幾個場景來更具體地了解。
+## 學習目標與先備知識
 
-### 即時社交媒體情緒分析
-我們從一個常見的機器學習入門場景開始：即時社交媒體情緒分析。
+以資料生命週期為基礎，說明何時適合使用遠端運算/與儲存空間，
+比較雲端服務的責任與成本，並判斷何時本機
+分析已足夠。這是一堂閱讀/與研究課程：不需要帳戶、部署
+或付費資源。接下來兩堂課將繼續使用 Azure Machine
+Learning 探討傳統表格式機器學習。
 
-假設您運營一個新聞媒體網站，並希望利用即時數據來了解讀者可能感興趣的內容。為了更深入了解，您可以建立一個程序，對 Twitter 上與讀者相關的主題進行即時情緒分析。
+## 雲端資料科學範例 
 
-您需要關注的關鍵指標是特定主題（標籤）的推文數量和情緒，情緒是透過分析工具對指定主題進行情緒分析得出的。
+讓我們看看幾個情境，讓這些概念更具體。 
+ 
+### 即時社群媒體情緒分析
 
-建立此項目所需的步驟如下：
+這是歷史架構示意圖，並非可執行的練習。截至
+本課程審查日期 (2026 年 12 月 11 日)，即時 X/Twitter 資料需要另行取得經
+核准的 API 存取權、遵守服務條款，並作出隱私權、/同意和定價方面的決策。Azure 串流
+資源也可能產生費用。請勿為本課程的研究
+作業佈建這些資源；請使用授權適當的靜態範例來討論此設計。
 
-* 創建一個事件中心以收集 Twitter 的輸入數據流
-* 配置並啟動 Twitter 客戶端應用程式，調用 Twitter Streaming APIs
-* 創建一個 Stream Analytics 作業
-* 指定作業輸入和查詢
-* 創建輸出接收器並指定作業輸出
-* 啟動作業
+我們先從一個機器學習初學者常研究的情境開始：即時分析社群媒體情緒。 
 
-查看完整過程，請參考[文件](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099)。
+假設您經營一個新聞媒體網站，想運用即時資料了解讀者可能感興趣的內容。您可以建立一個程式，針對與讀者相關的主題，對 Twitter 貼文資料執行即時情緒分析。 
+
+您會查看的關鍵指標包括特定主題的推文數量 (主題標籤) 和情緒；情緒是透過針對指定主題執行情緒分析的分析工具判定。 
+
+建立此專案所需的步驟如下： 
+
+* 建立事件中樞以串流輸入，收集來自 Twitter 的資料 
+* 設定並啟動 Twitter 用戶端應用程式，以呼叫 Twitter Streaming API 
+* 建立 Stream Analytics 作業 
+* 指定作業輸入和查詢 
+* 建立輸出接收端並指定作業輸出 
+* 啟動作業 
+
+若要查看完整流程，請參閱 [文件](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
 ### 科學論文分析
-讓我們看另一個由本課程作者之一 [Dmitry Soshnikov](http://soshnikov.com) 創建的項目範例。
 
-Dmitry 創建了一個分析 COVID 論文的工具。透過審視此項目，您將了解如何創建一個工具，從科學論文中提取知識，獲得洞察，並幫助研究人員高效地瀏覽大量論文。
+再來看看由本課程作者之一 [Dmitry Soshnikov](http://soshnikov.com)建立的另一個專案。 
 
-以下是使用的不同步驟：
-* 使用 [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) 提取和預處理信息
-* 使用 [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) 進行並行處理
-* 使用 [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) 存儲和查詢信息
-* 使用 Power BI 創建交互式儀表板進行數據探索和可視化
+Dmitry 建立了一項分析 COVID 論文的工具。透過檢視此專案，您將了解如何建立工具，從科學論文中擷取知識、獲得深入解析，並協助研究人員有效瀏覽大量論文。
 
-查看完整過程，請訪問 [Dmitry 的博客](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/)。
+以下是使用的各個步驟： 
 
-如您所見，我們可以以多種方式利用雲端服務來進行資料科學。
+* 使用 [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* 擷取並預先處理資訊 [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) 以平行處理方式加速處理
+* 使用 [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* 建立互動式儀表板，使用 Power BI 探索和視覺化資料
 
-## 備註
+若要查看完整流程，請造訪 [Dmitry 的部落格](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+如您所見，我們可以運用雲端服務，以多種方式執行資料科學。 
+
+## 註腳
 
 來源：
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
@@ -100,5 +127,7 @@ Dmitry 創建了一個分析 COVID 論文的工具。透過審視此項目，您
 
 ---
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或錯誤解讀概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,24 @@
-# Vizualizácia proporcií
+# Vizualizácia podielov
 
 |![ Sketchnote od [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sk/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Vizualizácia proporcií - _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
+|Vizualizácia podielov – _Sketchnote od [@nitya](https://twitter.com/nitya)_ |
 
-V tejto lekcii použijete dataset zameraný na prírodu na vizualizáciu proporcií, napríklad koľko rôznych druhov húb sa nachádza v danom datasete o hubách. Preskúmajme tieto fascinujúce huby pomocou datasetu od Audubon, ktorý obsahuje podrobnosti o 23 druhoch húb s lupeňmi z rodov Agaricus a Lepiota. Budete experimentovať s chutnými vizualizáciami, ako sú:
+V tejto lekcii si znázorníte **podiely**: počty kategórií vydelené celkovým počtom pozorovaní. Súbor údajov o hubách Agaricus/Lepiota obsahuje 8 124 hypotetických vzoriek s 23 stĺpcami. Počet riadkov nepredstavuje počet rôznych druhov ani odhad ich hojnosti v prírode.
+
+Tieto vzorky slúžia na výučbu analýzy údajov, nie na rozhodovanie o tom, či je skutočná huba bezpečná na konzumáciu. Porovnáte tri spôsoby znázornenia častí celku:
 
 - Koláčové grafy 🥧
-- Donutové grafy 🍩
-- Waflové grafy 🧇
+- Prstencové grafy 🍩
+- Vafľové grafy 🧇
 
-> 💡 Veľmi zaujímavý projekt s názvom [Charticulator](https://charticulator.com) od Microsoft Research ponúka bezplatné rozhranie na vizualizáciu dát pomocou drag and drop. V jednom z ich tutoriálov používajú aj tento dataset o hubách! Takže môžete preskúmať dáta a zároveň sa naučiť pracovať s knižnicou: [Charticulator tutoriál](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Pomocou príkladov s Matplotlib a PyWaffle v tejto lekcii preskúmajte súbor údajov o hubách. Repozitár Microsoftu [Charticulator](https://github.com/microsoft/charticulator) je archivovaný; jeho staršie návody nie sú povinnou ani udržiavanou súčasťou vzdelávacej cesty.
 
-## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ds/quiz/20)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## Spoznajte svoje huby 🍄
 
-Huby sú veľmi zaujímavé. Importujme dataset na ich štúdium:
+Huby sú veľmi zaujímavé. Naštudujme si ich pomocou importovaného súboru údajov:
 
 ```python
 import pandas as pd
@@ -24,17 +26,18 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
-Vytlačí sa tabuľka s výbornými dátami na analýzu:
+
+Vytlačí sa tabuľka so skvelými údajmi na analýzu:
 
 
-| trieda    | tvar klobúka | povrch klobúka | farba klobúka | modriny | vôňa    | pripojenie lupeňov | rozostup lupeňov | veľkosť lupeňov | farba lupeňov | tvar stonky | koreň stonky | povrch stonky nad prsteňom | povrch stonky pod prsteňom | farba stonky nad prsteňom | farba stonky pod prsteňom | typ závoja | farba závoja | počet prsteňov | typ prsteňa | farba výtrusov | populácia | biotop |
-| --------- | ------------ | -------------- | ------------- | ------- | ------- | ------------------ | ---------------- | --------------- | ------------- | ----------- | ----------- | -------------------------- | -------------------------- | ------------------------ | ------------------------ | --------- | ----------- | -------------- | ----------- | ------------- | --------- | ------ |
-| Jedovaté  | Konvexné     | Hladké         | Hnedé         | Modriny | Štipľavá | Voľné              | Tesné            | Úzke            | Čierne        | Rozširujúce | Rovné       | Hladké                     | Hladké                     | Biele                    | Biele                    | Čiastočné | Biele       | Jeden          | Závesné     | Čierne         | Roztrúsené | Mestské |
-| Jedlé     | Konvexné     | Hladké         | Žlté          | Modriny | Mandľová | Voľné              | Tesné            | Široké          | Čierne        | Rozširujúce | Kyjakovité  | Hladké                     | Hladké                     | Biele                    | Biele                    | Čiastočné | Biele       | Jeden          | Závesné     | Hnedé          | Početné    | Trávnaté |
-| Jedlé     | Zvoncovité   | Hladké         | Biele         | Modriny | Anízová  | Voľné              | Tesné            | Široké          | Hnedé         | Rozširujúce | Kyjakovité  | Hladké                     | Hladké                     | Biele                    | Biele                    | Čiastočné | Biele       | Jeden          | Závesné     | Hnedé          | Početné    | Lúky    |
-| Jedovaté  | Konvexné     | Šupinaté       | Biele         | Modriny | Štipľavá | Voľné              | Tesné            | Úzke            | Hnedé         | Rozširujúce | Rovné       | Hladké                     | Hladké                     | Biele                    | Biele                    | Čiastočné | Biele       | Jeden          | Závesné     | Čierne         | Roztrúsené | Mestské |
+| trieda     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Jedovatá | Vypuklý    | Hladký      | Hnedý     | Po otlačení mení farbu | Štipľavý | Voľné            | Tesné        | Úzke    | Čierny      | Zväčšujúci sa   | Rovnaký      | Hladký                   | Hladký                   | Biely                  | Biely                  | Čiastočný   | Biely      | Jeden         | Závesný   | Čierny             | Rozptýlené  | Mestské prostredie   |
+| Jedlá    | Vypuklý    | Hladký      | Žltý    | Po otlačení mení farbu | Mandľový  | Voľné            | Tesné        | Široké     | Čierny      | Zväčšujúci sa   | Kyjakovitý       | Hladký                   | Hladký                   | Biely                  | Biely                  | Čiastočný   | Biely      | Jeden         | Závesný   | Hnedý             | Početné   | Trávy |
+| Jedlá    | Zvončekovitý      | Hladký      | Biely     | Po otlačení mení farbu | Anízový   | Voľné            | Tesné        | Široké     | Hnedý      | Zväčšujúci sa   | Kyjakovitý       | Hladký                   | Hladký                   | Biely                  | Biely                  | Čiastočný   | Biely      | Jeden         | Závesný   | Hnedý             | Početné   | Lúky |
+| Jedovatá | Vypuklý    | Šupinatý       | Biely     | Po otlačení mení farbu | Štipľavý | Voľné            | Tesné        | Úzke    | Hnedý      | Zväčšujúci sa   | Rovnaký      | Hladký                   | Hladký                   | Biely                  | Biely                  | Čiastočný   | Biely      | Jeden         | Závesný   | Čierny             | Rozptýlené  | Mestské prostredie   |
 
-Hneď si všimnete, že všetky dáta sú textové. Budete musieť tieto dáta konvertovať, aby ste ich mohli použiť v grafe. Väčšina dát je reprezentovaná ako objekt:
+Stĺpce opisujú kategórie textom. Ak chcete vykresliť podiely, spočítajte riadky v každej kategórii; názvom kategórií nemusíte priraďovať ľubovoľné čísla. Vo výučbovom profile pandas 2.3 v kurze majú tieto textové stĺpce typ `object` dtype (typ údajov):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
@@ -51,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-Vezmite tieto dáta a konvertujte stĺpec 'trieda' na kategóriu:
+
+Novšie verzie pandas môžu namiesto toho odvodiť vyhradený typ string, takže zoznam uvedený vyššie sa môže líšiť. Nasledujúca voliteľná konverzia zmení zistené textové stĺpce na typ pandas `category` dtype; počítanie funguje rovnako pri textových aj kategorických stĺpcoch.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -59,47 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-Teraz, keď vytlačíte dáta o hubách, môžete vidieť, že boli rozdelené do kategórií podľa triedy jedovaté/jedlé:
+`edibleclass` je nový súhrn zoskupený podľa triedy jedlých a/jedovatých húb; pôvodné riadky v `mushrooms` zostávajú k dispozícii. `count()` počíta neprázdne položky v každom stĺpci. Tu sa tieto počty zhodujú, pretože stĺpce použité v týchto grafoch neobsahujú chýbajúce hodnoty.
 
 
-|           | tvar klobúka | povrch klobúka | farba klobúka | modriny | vôňa | pripojenie lupeňov | rozostup lupeňov | veľkosť lupeňov | farba lupeňov | tvar stonky | ... | povrch stonky pod prsteňom | farba stonky nad prsteňom | farba stonky pod prsteňom | typ závoja | farba závoja | počet prsteňov | typ prsteňa | farba výtrusov | populácia | biotop |
-| --------- | ------------ | -------------- | ------------- | ------- | ---- | ------------------ | ---------------- | --------------- | ------------- | ----------- | --- | -------------------------- | ------------------------ | ------------------------ | --------- | ----------- | -------------- | ----------- | ------------- | --------- | ------ |
-| trieda    |              |                |               |         |      |                    |                  |                 |               |             |     |                          |                        |                        |           |             |              |           |               |           |        |
-| Jedlé     | 4208         | 4208           | 4208          | 4208    | 4208 | 4208              | 4208             | 4208            | 4208          | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208          | 4208      | 4208          | 4208      | 4208   |
-| Jedovaté  | 3916         | 3916           | 3916          | 3916    | 3916 | 3916              | 3916             | 3916            | 3916          | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916          | 3916      | 3916          | 3916      | 3916   |
+| Trieda | Počet vzoriek | Podiel z 8 124 vzoriek |
+| --- | ---: | ---: |
+| Jedlé | 4,208 | 51.8% |
+| Jedovaté | 3,916 | 48.2% |
 
-Ak budete postupovať podľa poradia uvedeného v tejto tabuľke na vytvorenie kategórií triedy, môžete vytvoriť koláčový graf:
+Táto stručná tabuľka sumarizuje počty použité nižšie. Zdrojový stĺpec `population` obsahuje označenia kategórií, napríklad „Rozptýlené“; `edibleclass['population']` obsahuje **počet neprázdnych položiek**, nejde o nameranú populáciu húb.
 
-## Koláč!
+Ak pri vytváraní označení kategórií tried použijete poradie uvedené v tejto tabuľke, môžete zostaviť koláčový graf:
+
+## Koláčové grafy!
+
+Koláčový **graf** rozdeľuje kruh na výseky úmerné počtom. Používajte kategórie, ktoré sa navzájom vylučujú a spolu tvoria uvedený celok. Vedľa grafu ponechajte tabuľku s počtami, aby čitatelia nemuseli odhadovať hodnoty podľa uhlov výsekov.
 
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
-Voila, koláčový graf zobrazujúci proporcie týchto dát podľa dvoch tried húb. Je veľmi dôležité správne nastaviť poradie štítkov, najmä tu, takže si overte poradie, v akom je pole štítkov vytvorené!
 
-![koláčový graf](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+A je to, koláčový graf znázorňujúci podiely týchto údajov podľa dvoch tried húb. Správne poradie označení je veľmi dôležité, najmä v tomto prípade, preto si overte poradie, v akom sa zostavuje pole označení!
 
-## Donuty!
+![koláčový graf](../../../../translated_images/sk/pie1-wb.e201f2fcc3354131.webp)
 
-Trochu vizuálne zaujímavejší koláčový graf je donutový graf, čo je koláčový graf s dierou uprostred. Pozrime sa na naše dáta pomocou tejto metódy.
+## Prstencové grafy!
 
-Pozrite sa na rôzne biotopy, kde rastú huby:
+O niečo vizuálne zaujímavejší koláčový graf je prstencový graf, ktorý má v strede otvor. Pozrime sa na naše údaje pomocou tejto metódy.
+
+Pozrite sa na rôzne biotopy, v ktorých huby rastú:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
-Tu zoskupujete svoje dáta podľa biotopu. Je ich uvedených 7, takže ich použite ako štítky pre váš donutový graf:
+
+Tu zoskupujete údaje podľa biotopu. Je ich uvedených 7, použite ich teda ako označenia prstencového grafu:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -114,67 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![donutový graf](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![prstencový graf](../../../../translated_images/sk/donut-wb.be3c12a22712302b.webp)
 
-Tento kód nakreslí graf a stredový kruh, potom pridá tento stredový kruh do grafu. Upraviť šírku stredového kruhu môžete zmenou hodnoty `0.40` na inú hodnotu.
+Tento kód pridá nad stred koláčového grafu biely kruh. Zmeňte `0.40` a upravte tak polomer otvoru, nie podiely v grafe. Pri siedmich kategóriách sa označený vodorovný stĺpcový graf často porovnáva ľahšie než výseky.
 
-Donutové grafy je možné upraviť rôznymi spôsobmi, aby sa zmenili štítky. Štítky môžu byť zvýraznené pre lepšiu čitateľnosť. Viac sa dozviete v [dokumentácii](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+Prstencové grafy možno rôznymi spôsobmi upraviť tak, aby sa zmenili označenia. Zvýraznenie označení môže zlepšiť ich čitateľnosť. Viac sa dozviete v [dokumentácii](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-Teraz, keď viete, ako zoskupiť svoje dáta a potom ich zobraziť ako koláč alebo donut, môžete preskúmať iné typy grafov. Skúste waflový graf, ktorý je len iným spôsobom skúmania množstva.
-## Wafle!
+Teraz už viete, ako zoskupiť údaje a zobraziť ich pomocou koláčového alebo prstencového grafu. Môžete preskúmať aj iné typy grafov. Vyskúšajte vafľový graf, ktorý predstavuje iný spôsob skúmania množstiev.
 
-Waflový graf je iný spôsob vizualizácie množstiev ako 2D pole štvorcov. Skúste vizualizovať rôzne množstvá farieb klobúkov húb v tomto datasete. Na to potrebujete nainštalovať pomocnú knižnicu s názvom [PyWaffle](https://pypi.org/project/pywaffle/) a použiť Matplotlib:
+## Vafľové grafy!
 
-```python
-pip install pywaffle
-```
+Vafľový graf znázorňuje podiely ako mriežku štvorčekov. Použite [PyWaffle](https://pywaffle.readthedocs.io/) zo [zdieľaného prostredia kurzu](../../INSTALLATION.md); pripravte ho pred otvorením notebooku, namiesto inštalovania balíkov v bunkách analýzy.
 
-Vyberte segment svojich dát na zoskupenie:
+Vyberte časť údajov, ktorú chcete zoskupiť:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-Vytvorte waflový graf vytvorením štítkov a následným zoskupením svojich dát:
+Vytvorte vafľový graf tak, že pripravíte označenia a potom zoskupíte údaje:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-Pomocou waflového grafu môžete jasne vidieť proporcie farieb klobúkov v tomto datasete húb. Zaujímavé je, že existuje veľa húb so zelenými klobúkmi!
+Každá z 1 000 dlaždíc predstavuje približne 0,1 % pozorovaní. Zaokrúhlením presných kvót nadol a pridelením zostávajúcich dlaždíc kategóriám s najväčšími zlomkovými zvyškami dosiahnete celkový počet presne 1 000; podiel každej kategórie sa od jej presného podielu líši o menej než jednu dlaždicu. Označenia a farby používajú rovnaký index kategórie, takže sa nemôžu nepozorovane rozísť. Tieto hypotetické vzorky slúžia na analýzu, nikdy nie ako návod na určenie jedlosti húb.
 
-![waflový graf](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![vafľový graf](../../../../translated_images/sk/waffle.5455dbae4ccf17d5.webp)
 
-✅ PyWaffle podporuje ikony v grafoch, ktoré používajú akúkoľvek ikonu dostupnú v [Font Awesome](https://fontawesome.com/). Urobte experimenty na vytvorenie ešte zaujímavejšieho waflového grafu pomocou ikon namiesto štvorcov.
+✅ PyWaffle podporuje aj ikony z priložených zdrojov Font Awesome; dostupné ikony závisia od nainštalovanej verzie. Ak ikony vyskúšate, zachovajte ich jednotnú veľkosť a uveďte počty alebo percentá v texte, namiesto toho, aby ste sa spoliehali iba na farby.
 
-V tejto lekcii ste sa naučili tri spôsoby vizualizácie proporcií. Najprv musíte zoskupiť svoje dáta do kategórií a potom rozhodnúť, ktorý spôsob zobrazenia dát je najlepší - koláč, donut alebo wafle. Všetky sú chutné a poskytujú používateľovi okamžitý prehľad o datasete.
+Vyskúšali ste si tri spôsoby znázornenia častí celku. Pred výberom jedného z nich skontrolujte, či sa kategórie neprekrývajú a či ich počty dávajú uvedený celkový počet. Uvádzajte aj presné počty a ak sú dôležitejšie presné porovnania než pohľad na časti celku, použite stĺpcový graf.
 
 ## 🚀 Výzva
 
-Skúste znovu vytvoriť tieto chutné grafy v [Charticulator](https://charticulator.com).
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ds/quiz/21)
+Pomocou Matplotlib porovnajte počty tej istej kategórie v koláčovom a stĺpcovom grafe. Zachovajte rovnaké označenia a farby kategórií a vysvetlite, ktorý graf uľahčuje porovnávanie malých rozdielov.
 
-## Prehľad a samostatné štúdium
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Niekedy nie je zrejmé, kedy použiť koláčový, donutový alebo waflový graf. Tu sú niektoré články na túto tému:
+## Opakovanie a samoštúdium
+
+Niekedy nie je jasné, kedy použiť koláčový, prstencový alebo vafľový graf. Prečítajte si niektoré z týchto článkov o tejto téme:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -184,12 +190,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Urobte si výskum, aby ste našli viac informácií o tomto náročnom rozhodnutí.
+Preskúmajte túto zložitú otázku a nájdite ďalšie informácie.
+
 ## Zadanie
 
-[Skúste to v Exceli](assignment.md)
+[Vyskúšajte si to v Exceli](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,32 +1,39 @@
 # Vaaralliset suhteet -tiedon visualisointiprojekti
 
-Aloita asentamalla npm ja Node.js **20.19+ tai 22.12+**. Asenna riippuvuudet (`npm ci`) ja käynnistä sitten projekti paikallisesti (`npm run serve`).
+Käytä tuettua Node.js-versiota, joka on määritetty repositorionlaajuisessa profiilissa tiedostossa [INSTALLATION.md](../../../INSTALLATION.md), ja joka täyttää myös tämän sovelluksen moottorivaatimuksen. npm sisältyy Node.js:ään. Suorita seuraavat komennot tästä `starter` hakemistosta.
 
 ## Projektin määritys
-```
+
+```shell
 npm ci
 ```
 
 ### Kääntää ja lataa muutokset kuumasti kehitystä varten
-```
+
+```shell
 npm run serve
 ```
 
 ### Kääntää ja minimoi tuotantokäyttöä varten
-```
+
+```shell
 npm run build
 ```
 
 ### Tarkistaa koodin ESLintillä
-```
+
+```shell
 npm run lint
 ```
 
 ### Mukauta määrityksiä
+
 Katso [Viten määritysopas](https://vite.dev/config/).
 Kehityspalvelin kuuntelee vain localhostissa. Tuotantotiedostot kirjoitetaan kohteeseen `dist`.
 Vuen yhteensopivuuskoontiversio pitää oppitunnin `vue-d3-network`-komponentin toiminnassa
 ilman vanhentunutta Vue CLI -riippuvuusketjua.
+
+`createLinks()` tiedostossa `src/components/Nodes.vue` on tarkoituksella keskeneräinen: aloituspohja näyttää 15 erillistä merkkisolmua, kunnes toteutat sen. Noudata [oppitunnin identiteetin säilyttävää algoritmia](../README.md); viiteratkaisussa on 176 linkkiä. Katso [ratkaisun validointiohjeet](../solution/README.md#validate-the-graph) molemmille sovelluksille yhteisiä aineisto- ja selainpohjaisia tarkistuksia varten.
 
 ---
 

@@ -1,305 +1,380 @@
-# Sayansi ya Takwimu katika Wingu: Njia ya "Azure ML SDK"
+# Sayansi ya Data kwenye Wingu: Azure Machine Learning SDK v2
 
-|![ Sketchnote na [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sw/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Sayansi ya Takwimu Katika Wingu: Azure ML SDK - _Sketchnote na [@nitya](https://twitter.com/nitya)_ |
+## Utangulizi
 
-Orodha ya yaliyomo:
+Katika somo la 18 ulitumia Azure Machine Learning Studio kueleza
+jaribio la mafunzo. Hapa unaeleza kazi ileile ya kawaida ya uainishaji wa data za jedwali kwa
+Python. Jukwaa bado ni **Azure Machine Learning**, si huduma tofauti ya
+AI.
 
-- [Sayansi ya Takwimu katika Wingu: Njia ya "Azure ML SDK"](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Maswali ya awali ya somo](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Utangulizi](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Azure ML SDK ni nini?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Utangulizi wa mradi wa utabiri wa kushindwa kwa moyo na seti ya data](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Kufundisha modeli kwa Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Kuunda eneo la kazi la Azure ML](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Kuunda mfano wa kompyuta](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 Kupakia seti ya data](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Kuunda Notebooks](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Kufundisha modeli](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Kuweka Eneo la Kazi, jaribio, klasta ya kompyuta na seti ya data](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 Usanidi wa AutoML na mafunzo](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Uwekaji wa modeli na matumizi ya endpoint kwa Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 Kuhifadhi modeli bora](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Uwekaji wa modeli](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Matumizi ya endpoint](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Changamoto](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Maswali ya baada ya somo](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Mapitio na Kujisomea](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Kazi ya nyumbani](../../../../5-Data-Science-In-Cloud/19-Azure)
+Anza kwenye mashine ya ndani: unaweza kuthibitisha data na kuunda vipengee vya SDK bila kuingia
+au kutumia pesa. Mafunzo na usambazaji wa hiari ni hatua tofauti, zinazohitaji
+idhini ya wazi. **Ukaguzi wa nje ya mtandao hauthibitishi kuwa kazi au endpoint ya wingu
+inafanya kazi.**
 
-## [Maswali ya awali ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Utangulizi
+## Malengo ya Kujifunza
 
-### 1.1 Azure ML SDK ni nini?
+Utaunganisha hatua za kunasa, kuchanganua na kudumisha katika mzunguko wa maisha na
+vipengee vya Azure ML vilivyo na matoleo. Toleo ni picha ya hali iliyotajwa kwa jina, inayowezesha
+kutambua ingizo zilizozalisha matokeo.
 
-Wanasayansi wa takwimu na watengenezaji wa AI hutumia Azure Machine Learning SDK kujenga na kuendesha mchakato wa mafunzo ya mashine kwa kutumia huduma ya Azure Machine Learning. Unaweza kuingiliana na huduma hii katika mazingira yoyote ya Python, ikiwa ni pamoja na Jupyter Notebooks, Visual Studio Code, au IDE yako unayoipenda ya Python.
+Mwishoni, utaweza kuandaa mgawanyo unaozingatia uvujaji wa data, kueleza kazi ya AutoML yenye mipaka,
+kufuatilia data/ya kazi/na mazingira, pamoja na/nasaba ya modeli, na kueleza jinsi ya kujaribu na
+kuondoa endpoint ya hiari inayosimamiwa na inayohitaji uthibitishaji.
 
-Sehemu kuu za SDK ni:
+## Msingi wa Dhana
 
-- Kuchunguza, kuandaa na kusimamia mzunguko wa maisha wa seti za data zinazotumika katika majaribio ya mafunzo ya mashine.
-- Kusimamia rasilimali za wingu kwa ufuatiliaji, kuandika kumbukumbu, na kupanga majaribio ya mafunzo ya mashine.
-- Kufundisha modeli ama kwa ndani au kwa kutumia rasilimali za wingu, ikiwa ni pamoja na mafunzo ya modeli yanayoharakishwa na GPU.
-- Kutumia mafunzo ya mashine yaliyojiendesha, ambayo yanakubali vigezo vya usanidi na data ya mafunzo. Inarudia kiotomatiki kupitia algorithimu na mipangilio ya hyperparameter ili kupata modeli bora kwa utabiri.
-- Kuweka huduma za wavuti ili kubadilisha modeli zako zilizofundishwa kuwa huduma za RESTful zinazoweza kutumika katika programu yoyote.
+Lengo `DEATH_EVENT` linamaanisha **kifo wakati wa ufuatiliaji miongoni mwa wagonjwa wenye
+moyo kushindwa kufanya kazi**. Halimaanishi mshtuko wa moyo au mwanzo wa moyo kushindwa kufanya kazi. Seti hii
+ndogo ya kihistoria ya data ni kwa ajili ya elimu, si utambuzi, upangaji wa huduma au matibabu.
+Vipindi vyake vya ufuatiliaji vinavyotofautiana na idadi ya watu iliyochaguliwa hupunguza uwezo wa kujumlisha matokeo.
 
-[Jifunze zaidi kuhusu Azure Machine Learning SDK](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+Tunaacha `time` (muda wa ufuatiliaji) nje ya viashiria kwa sababu haujulikani wakati wa
+muda unaopendekezwa wa utabiri wa msingi. Kuiondoa hakugeuzi zoezi hili
+kuwa modeli ya kliniki iliyothibitishwa. Tazama [somo la 18](../18-Low-Code/README.md) kwa
+maana za vipengele, uhusishaji wa chanzo na mipangilio inayolingana ya Studio.
 
-Katika [somo lililopita](../18-Low-Code/README.md), tuliona jinsi ya kufundisha, kuweka na kutumia modeli kwa njia ya Low code/No code. Tulitumia seti ya data ya Kushindwa kwa Moyo kuunda modeli ya utabiri wa kushindwa kwa moyo. Katika somo hili, tutafanya jambo lile lile lakini kwa kutumia Azure Machine Learning SDK.
-
-![project-schema](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Utangulizi wa mradi wa utabiri wa kushindwa kwa moyo na seti ya data
-
-Angalia [hapa](../18-Low-Code/README.md) utangulizi wa mradi wa utabiri wa kushindwa kwa moyo na seti ya data.
-
-## 2. Kufundisha modeli kwa Azure ML SDK
-### 2.1 Kuunda eneo la kazi la Azure ML
-
-Kwa urahisi, tutafanya kazi kwenye jupyter notebook. Hii ina maana kwamba tayari una Eneo la Kazi na mfano wa kompyuta. Ikiwa tayari una Eneo la Kazi, unaweza kuruka moja kwa moja kwenye sehemu ya 2.3 Kuunda Notebook.
-
-Ikiwa huna, tafadhali fuata maelekezo katika sehemu **2.1 Kuunda eneo la kazi la Azure ML** katika [somo lililopita](../18-Low-Code/README.md) kuunda eneo la kazi.
-
-### 2.2 Kuunda mfano wa kompyuta
-
-Katika [Eneo la Kazi la Azure ML](https://ml.azure.com/) ambalo tulilunda awali, nenda kwenye menyu ya kompyuta na utaona rasilimali tofauti za kompyuta zinazopatikana.
-
-![compute-instance-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-Hebu tuunde mfano wa kompyuta ili kuandaa jupyter notebook.  
-1. Bonyeza kitufe cha + New.  
-2. Peana jina kwa mfano wako wa kompyuta.  
-3. Chagua chaguo zako: CPU au GPU, ukubwa wa VM na idadi ya cores.  
-4. Bonyeza kitufe cha Create.  
-
-Hongera, umekamilisha kuunda mfano wa kompyuta! Tutatumia mfano huu wa kompyuta kuunda Notebook katika sehemu ya [Kuunda Notebooks](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-### 2.3 Kupakia seti ya data
-Rejelea [somo lililopita](../18-Low-Code/README.md) katika sehemu **2.3 Kupakia seti ya data** ikiwa bado hujapakia seti ya data.
-
-### 2.4 Kuunda Notebooks
-
-> **_NOTE:_** Kwa hatua inayofuata unaweza kuunda notebook mpya kutoka mwanzo, au unaweza kupakia [notebook tuliyounda](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) katika Azure ML Studio yako. Ili kuipakia, bonyeza tu kwenye menyu ya "Notebook" na upakie notebook.
-
-Notebook ni sehemu muhimu sana ya mchakato wa sayansi ya takwimu. Zinatumika kufanya Uchambuzi wa Takwimu wa Kichunguzi (EDA), kuwasiliana na klasta ya kompyuta kufundisha modeli, au kuwasiliana na klasta ya utabiri kuweka endpoint.
-
-Ili kuunda Notebook, tunahitaji nodi ya kompyuta inayotoa huduma ya jupyter notebook. Rudi kwenye [Eneo la Kazi la Azure ML](https://ml.azure.com/) na bonyeza kwenye Compute instances. Katika orodha ya compute instances unapaswa kuona [mfano wa kompyuta tuliounda awali](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-1. Katika sehemu ya Applications, bonyeza chaguo la Jupyter.  
-2. Weka alama kwenye kisanduku cha "Yes, I understand" na bonyeza kitufe cha Continue.  
-![notebook-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)  
-3. Hii itafungua tabo mpya ya kivinjari na mfano wako wa jupyter notebook kama inavyoonekana. Bonyeza kitufe cha "New" kuunda notebook.  
-
-![notebook-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Sasa kwamba tuna Notebook, tunaweza kuanza kufundisha modeli kwa Azure ML SDK.
-
-### 2.5 Kufundisha modeli
-
-Kwanza kabisa, ikiwa una shaka yoyote, rejelea [dokumentesheni ya Azure ML SDK](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Inayo taarifa zote muhimu za kuelewa moduli tutakazoziona katika somo hili.
-
-#### 2.5.1 Kuweka Eneo la Kazi, jaribio, klasta ya kompyuta na seti ya data
-
-Unahitaji kupakia `workspace` kutoka faili ya usanidi kwa kutumia msimbo ufuatao:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Hii inarudisha kitu cha aina ya `Workspace` kinachowakilisha eneo la kazi. Kisha unahitaji kuunda `experiment` kwa kutumia msimbo ufuatao:
+## 1. Andaa mazingira yako ya ndani
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```  
-Ili kupata au kuunda jaribio kutoka eneo la kazi, unahitaji jina la jaribio. Jina la jaribio lazima liwe na herufi 3-36, lianze na herufi au namba, na linaweza kuwa na herufi, namba, underscores, na dashes pekee. Ikiwa jaribio halipatikani katika eneo la kazi, jaribio jipya linaundwa.
+Tumia mazingira ya Python ya kozi kwa daftari za msimbo. Sakinisha kifurushi cha ziada cha
+[wasifu wa wingu](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) kwenye mazingira yaliyotengwa, si
+mazingira yanayoendesha programu ya uzalishaji. Python 3.10–3.13 inakidhi mahitaji haya ya
+kifurushi cha mteja; mazingira ya mafunzo ya AutoML yanayosimamiwa kwa mbali
+ni mazingira tofauti.
 
-Sasa unahitaji kuunda klasta ya kompyuta kwa mafunzo kwa kutumia msimbo ufuatao. Kumbuka kwamba hatua hii inaweza kuchukua dakika chache.
+Matoleo thabiti ya umma yaliyokaguliwa tarehe **11 Desemba 2026** ni
+`azure-ai-ml==1.35.2` na `azure-identity==1.27.1`. “SDK v2” ni kizazi cha API;
+toleo la kifurushi `1.x` halifanyi **kuwa** SDK v1. Njia iliyoondolewa
+`azureml.core`/`azureml-sdk` haitumiki. Usinakili mifano yake ya `AutoMLConfig`,
+`AciWebservice` au `Model.deploy` kwenye daftari hili.
 
-```python
-from azureml.core.compute import AmlCompute
+Kutoka `5-Data-Science-In-Cloud/19-Azure`:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Unaweza kupata seti ya data kutoka eneo la kazi kwa kutumia jina la seti ya data kwa njia ifuatayo:
+Majaribio haya huunda na kusimba vipengee halisi vya SDK huku mawasiliano ya mtandao yakiwa yamezuiwa.
+Pia hukataa ingizo batili za utabiri. Hayathibitishi utambulisho, hayawasilishi
+kazi wala kuthibitisha ruhusa za huduma.
+
+### Pata na uandae data
+
+Pakua [faili la ZIP la UCI Heart Failure Clinical Records](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+na utoe `heart_failure_clinical_records_dataset.csv` kwenye `artifacts/source`.
+Vinginevyo, pata baiti zilezile kutoka [kioo cha Kaggle cha kozi](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+Usipakie data binafsi za wagonjwa. Baiti za chanzo zililinganishwa na SHA-256 hii:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Hati ya [maandalizi](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) hukagua checksum hii, safu 13 za chanzo,
+thamani za nambari zenye kikomo, mistari 299 na idadi za lengwa (sifuri 203, moja 96).
+Upakuaji tofauti lazima uchunguzwe, usikubaliwe kimyakimya kama toleo la 1.
+
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
+```
+
+Huandika mistari 239 ya mafunzo na 60 ya iliyotengwa kwa majaribio, faili ya `MLTable` karibu na kila CSV,
+`request.json` na `data-manifest.json`. MLTable hueleza jinsi ya kusoma jedwali.
+Kila faili hubadilisha waziwazi `DEATH_EVENT` kuwa nambari kamili: maandishi ya CSV hayatangazi aina za safu, na Studio hukataa lengwa za desimali zilizokisiwa kwa
+uainishaji.
+Maelekezo haya ya usomaji hayabadili thamani za CSV.
+SDK hupakia folda tu unaposajili data waziwazi.
+
+Mgawanyo hutumia seed 42 ndani ya kila darasa lengwa, ukiwa na kesi 19 chanya kwenye seti ya majaribio.
+Usitumie seti hiyo ya majaribio katika kuchagua modeli. CSV zilizoandaliwa zina viashiria 11 vya msingi
+pamoja na lengwa; hakuna mojawapo iliyo na `time`.
+
+### Fungua daftari za msimbo
+
+Endesha [daftari la mwongozo](notebook.ipynb) kutoka saraka ya somo hili. Linaanza
+na ingizo sintetiki kwa madhumuni ya kujaribu tu muundo wa ombi, si kuiga ushahidi wa kliniki.
+Endesha [daftari la marejeleo](solution/notebook.ipynb) kutoka `solution`;
+linapata kisaidizi na vizalia vya msingi moja kwa moja.
+
+Swichi zote za wingu katika marejeleo zimezimwa kwa chaguomsingi. `False`. Ziache zimezimwa hadi kigezo cha
+hatua inayofuata kitimizwe. Usitumie “Run all” baada ya kuwezesha shughuli za wingu.
+
+## 2. Idhinisha uendeshaji mdogo wa mafunzo
+
+Tumia workspace iliyopo ya Azure ML iliyoidhinishwa waziwazi. Kubaliana kuhusu usajili wake,
+kikundi cha rasilimali, eneo, ruhusa zilizoidhinishwa na msimamizi, kiwango cha CPU na
+bajeti ya fedha kabla ya kuingia. Daftari halitengenezi workspace wala
+kugawa majukumu. Mwombe msimamizi ruhusa zinazohitajika tu za data ya workspace,/kazi,
+kompyuta na (ikihitajika) shughuli za endpoint, si ufikiaji wa Owner katika usajili mzima.
+
+Baada ya kupata idhini, thibitisha utambulisho kwa kutumia Azure CLI kwenye kompyuta yako na uchague
+usajili ulioidhinishwa. Marejeleo hutumia `AzureCliCredential` ili
+utumia kuingia huko kwa makusudi badala ya kujaribu vitambulisho vingine visivyohusiana. Weka
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` na
+`AZUREML_TRAINING_SKU` kwenye ganda lako la ndani. Vitambulishi hivi ni usanidi,
+si siri; usiweke tokeni au vitambulisho kwenye daftari.
+
+SKU ni chaguo la makusudi baada ya kuangalia upatikanaji wa eneo, kumbukumbu,
+bei na kiwango. Ukubwa wa CPU kama vile `Standard_DS3_v2` ni mfano, si
+ahadi ya uwezo au bei maalum.
+
+| Mpangilio | Chaguomsingi ya kozi | Sababu |
+| --- | --- | --- |
+| Nodi za mafunzo | Kima cha chini 0, cha juu 1 | Punguza kompyuta ya mafunzo isiyotumika hadi sifuri. |
+| Kupunguza ukubwa bila shughuli | sekunde 120 | Epuka nodi ya chini inayowashwa kila wakati. |
+| Ushindani wa majaribio | 1 | Weka kikomo cha mafunzo yanayoendeshwa kwa wakati mmoja. |
+| Muda wa AutoML / muda wa jaribio | 20 / dakika 5 | Weka kikomo cha utafutaji; modeli yenye manufaa haihakikishwi. |
+| Majaribio / mikunjazo ya uthibitishaji | 3 / 3 | Utafutaji mdogo wenye uthibitishaji mtambuka unaotumia data ya mafunzo pekee. |
+| Muunganisho wa modeli / kazi za ufafanuzi | Zimezimwa mwanzoni | Epuka kazi ya ziada nje ya muda mkuu. |
+| Nakala ya kompyuta ya daftari | Haihitajiki | Panga shughuli ndani ya kompyuta badala ya kukodisha VM nyingine. |
+| Usambazaji wa mtandaoni | Umezimwa | Huduma ya utabiri iliyotolewa inaweza kutoza hata ikiwa haitumiki. |
+
+Muda uliowekwa si kikomo cha fedha: kupanga foleni,/kutoa rasilimali, hifadhi na usafishaji vinaweza
+kuongeza muda uliopita. Marejeleo pia hughairi kazi ya mafunzo ambayo haijakamilika
+baada ya dirisha la ufuatiliaji la ndani la dakika 30. Fuatilia Cost Management na
+kazi katika Studio; kukata muunganisho wa daftari **hakufuti** kazi ya mbali.
+
+## 3. Jenga, kagua na fuatilia kazi
+
+Kisaidizi hujenga kazi bila kuituma Azure. Anza na kipengee kidogo:
 
 ```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
-```  
-#### 2.5.2 Usanidi wa AutoML na mafunzo
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
+```
 
-Ili kuweka usanidi wa AutoML, tumia [AutoMLConfig class](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Marejeleo husajili folda iliyoandaliwa kama MLTable yenye toleo lililowekwa waziwazi,
+kisha huwasilisha kitambulishi cha kipengee kilichorejeshwa kwenye kitendakazi hiki. Hutumia uainishaji,
+`AUC_weighted` na uthibitishaji mtambuka wa mikunjo mitatu. AUC hupima upangaji katika
+vizingiti; si uwezekano binafsi uliosawazishwa wala idhini ya kliniki.
+Kagua pia recall mahususi kwa darasa, matriksi ya mkanganyiko na mipaka ya idadi ya watu.
 
-Kama ilivyoelezwa katika dokumentesheni, kuna vigezo vingi ambavyo unaweza kucheza navyo. Kwa mradi huu, tutatumia vigezo vifuatavyo:
+Baada ya kazi kuu **Kukamilika** tumia **Models + child jobs** ya Studio kukagua
+jaribio lililochaguliwa. Rekodi jina halisi la kazi yake ndogo na kipimo cha msingi chenye kikomo
+kati ya 0 na 1. Usichague kwa kuangalia matokeo ya seti iliyotengwa ya majaribio.
+Marejeleo yanakuomba kimakusudi ukague kazi hiyo ndogo badala ya kuanzisha
+mazingira ya pili ya ndani ya AutoML/ya MLflow.
 
-- `experiment_timeout_minutes`: Muda wa juu (kwa dakika) ambao jaribio linaruhusiwa kuendelea kabla ya kusimamishwa kiotomatiki na matokeo kupatikana kiotomatiki.  
-- `max_concurrent_iterations`: Idadi ya juu ya majaribio ya mafunzo yanayoruhusiwa kuendelea kwa wakati mmoja.  
-- `primary_metric`: Kipimo kikuu kinachotumika kuamua hali ya jaribio.  
-- `compute_target`: Lengo la kompyuta la Azure Machine Learning la kuendesha jaribio la Mafunzo ya Mashine yaliyojiendesha.  
-- `task`: Aina ya kazi ya kuendesha. Thamani zinaweza kuwa 'classification', 'regression', au 'forecasting' kulingana na aina ya tatizo la ML.  
-- `training_data`: Data ya mafunzo itakayotumika ndani ya jaribio. Inapaswa kuwa na vipengele vya mafunzo na safu ya lebo (kwa hiari safu ya uzito wa sampuli).  
-- `label_column_name`: Jina la safu ya lebo.  
-- `path`: Njia kamili ya folda ya mradi wa Azure Machine Learning.  
-- `enable_early_stopping`: Ikiwa kuwezesha kusimamisha mapema ikiwa alama haibadiliki kwa muda mfupi.  
-- `featurization`: Kiashiria cha ikiwa hatua ya featurization inapaswa kufanywa kiotomatiki au la, au ikiwa featurization iliyobinafsishwa inapaswa kutumika.  
-- `debug_log`: Faili ya logi ya kuandika taarifa za utatuzi.  
+Katika **Outputs + logs**, thibitisha kuwa folda ya `outputs/mlflow-model` matokeo ina
+`MLmodel`, saini ya modeli na yake `conda.yaml`Daftari husajili
+folda hiyo, si faili ya pickle iliyokisiwa, kwa kutumia jina na toleo la modeli lililowekwa waziwazi.
+Kisha hupakua modeli iliyosajiliwa kupitia API ya kipengee cha modeli na kukagua
+saini ya vipengele, mahali pa faili ya utegemezi na heshi za faili bila
+kuondoa usanifishaji wa pickle wa modeli. Hii pia huepuka `jobs.download()`, ambayo kwa ndani huita
+uchukuaji wa kazi ndogo usiotumika kwa baadhi ya uendeshaji wa AutoML.
+Hukagua kuwa kazi iliyochaguliwa ni kazi ndogo iliyokamilika iliyoorodheshwa chini ya kazi hii kuu.
+Baadhi ya kazi ndogo za AutoML zinaweza kuorodheshwa kupitia SDK lakini haziwezi kurejeshwa kwa kutumia
+`jobs.get(child_name)`. Marejeleo hutumia uorodheshaji, si
+uchukuaji huo usiotumika. Ikiwa uorodheshaji hauonyeshi mazingira, nakili rejeleo la
+toleo lililotatuliwa la **Environment** ya kazi iliyochaguliwa kutoka Studio hadi `REVIEWED_ENVIRONMENT_ID`.
+Usibadilishe kwa toleo lililokisiwa au `latest` lebo.
 
-```python
-from azureml.train.automl import AutoMLConfig
+Marejeleo hutafuta toleo hilo halisi la mazingira katika sajili yake au
+workspace ya sasa; kitambulishi kilichoandikwa vizuri lakini kisichokuwepo hakitoshi.
+Huhifadhi kitambulishi cha mazingira kilichotatuliwa na chanzo chake pamoja na vitambulishi vya data,
+kazi kuu, kazi ndogo na modeli katika `lineage.json`. Hifadhi ufafanuzi wa mazingira
+na msimbo wa mafunzo uliotengenezwa pamoja na faili za utegemezi wa modeli kama ushahidi wa uendeshaji wako.
+Haidaiwi kuwa rejeleo la mazingira lililokaguliwa kwa mikono
+lilidokezwa kiotomatiki kutoka SDK.
 
-project_folder = './aml-project'
+Marejeleo hukataa kubatilisha `lineage.json`iliyopo. Kabla ya kuanza
+uendeshaji mwingine, kamilisha na thibitisha usafishaji, kisha hifadhi risiti hiyo chini ya kitambulishi chake cha uendeshaji
+kwenye saraka yako ya ushahidi. Usiondoe kamwe risiti ya kazi ambayo haijakamilika ili tu kukwepa
+ukaguzi huu; ndiyo njia ya kupata rasilimali baada ya kipindi cha daftari kushindwa.
 
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
+AutoML huchagua mazingira yake ya mafunzo yanayosimamiwa; SDK iliyowekewa toleo maalum ndani ya kompyuta
+haiweki toleo maalum la mazingira hayo ya mbali. Usilibadilishe kwa picha ya “latest” iliyobuniwa.
+Kwa ajili ya uzalishaji upya unaoweza kurudiwa kwa ukali, kagua msimbo wa mafunzo uliotolewa na
+mazingira yaliyotatuliwa kabla ya kujenga kazi tofauti ya amri.
 
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```  
-Sasa kwamba umeseti usanidi wako, unaweza kufundisha modeli kwa kutumia msimbo ufuatao. Hatua hii inaweza kuchukua hadi saa moja kulingana na ukubwa wa klasta yako.
+## 4. Utabiri wa hiari wa HTTPS unaosimamiwa na usafishaji
 
-```python
-remote_run = experiment.submit(automl_config)
-```  
-Unaweza kuendesha widget ya RunDetails kuonyesha majaribio tofauti.  
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```  
+Marejeleo huoanisha modeli ya MLflow iliyosajiliwa `python_function` na
+[kibadilishaji wazi cha utabiri](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) pamoja na mazingira ya mafunzo yaliyotatuliwa. Kwa mfano huu wa AutoML, tumia mazingira ya Microsoft yaliyosanifiwa
+yanayolingana na uthibitishe kwamba yanaunga mkono modeli iliyotolewa na seva ya
+utabiri. Usibuni lebo ya picha au kusakinisha vifurushi kwenye
+ujenzi wa kontena ambao haujakaguliwa.
+kontena.
 
-## 3. Uwekaji wa modeli na matumizi ya endpoint kwa Azure ML SDK
+Hii ndiyo njia iliyoandikwa ya uwekaji alama maalum, si utengenezaji wa kiotomatiki wa mazingira bila msimbo.
+Kibadilishaji hupakia modeli iliyothibitishwa mara moja, husoma majina ya vipengele
+kutoka kwenye saini ya modeli, hukagua maombi na kurejesha lebo za darasa za nambari.
+Hakisakinishi vifurushi. Kutoa mazingira ya mafunzo pekee
+hakuthibitishi kuwa kontena la utabiri linalotengenezwa kiotomatiki litaanza.
 
-### 3.1 Kuhifadhi modeli bora
+Kagua [kiasi kilichohifadhiwa cha endpoint inayosimamiwa](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+si idadi ya kiini za VM moja tu. Kwa SKU zinazotegemea hifadhi ya mfano ya 20%,
+endpoint ya mfano mmoja huhitaji kiwango cha matumizi cha mbili baada ya kuzungusha juu. Kwa hiyo DS3_v2
+DS3_v2 ilihitaji kiini nane za familia zilizokuwa zinapatikana wakati wa uthibitishaji, si sita. Chagua
+SKU iliyoidhinishwa inayokidhi mahitaji ya kumbukumbu ya wakati wa utekelezaji na kiwango halisi cha matumizi;
+usikwepe ukaguzi huu wala kudhani kuwa mfano mdogo utafanya kazi kila wakati.
 
-`remote_run` ni kitu cha aina ya [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Kitu hiki kina njia ya `get_output()` ambayo inarudisha jaribio bora na modeli iliyofaa.
+Kisaidizi hukagua tena heshi za vizalia vilivyopakuliwa kabla ya usambazaji. Kagua
+saini ya modeli kabla ya kutuma `input_data` JSON iliyoandaliwa. Bahasha ya
+hati ya utabiri `Inputs` ni **mkataba tofauti** .
 
-```python
-best_run, fitted_model = remote_run.get_output()
-```  
-Unaweza kuona vigezo vilivyotumika kwa modeli bora kwa kuchapisha tu `fitted_model` na kuona mali za modeli bora kwa kutumia njia ya [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Kwa kiasi cha matumizi ya huduma kilichoidhinishwa tofauti/na bajeti, weka `AZUREML_SERVING_SKU` na
+uwezeshe usambazaji. Endpoint inayosimamiwa hutumia uthibitishaji wa Microsoft Entra
+(`aad_token`), mfano mmoja na HTTPS. Utambulisho unaoita pia unahitaji ruhusa
+mwafaka ya utabiri wa endpoint. Usizime uthibitishaji wa TLS wala
+kuchapisha tokeni za bearer. Daftari hukagua URI ya utabiri ya HTTPS, huita
+deployment mahususi na hukagua matokeo moja ya 0/au 1 kwa kila ingizo. Haihakikishi
+lebo maalum. Maombi yenye safu zinazokosekana lazima yashindwe ukaguzi; Azure inaweza
+kurejesha HTTP 400/au 422 moja kwa moja, au HTTP 424 yenye kichwa cha hitilafu ya modeli kinachobainisha
+400/422. Hitilafu za uthibitishaji si majaribio yaliyofaulu ya ingizo batili.
+Usambazaji unaposhindwa, kisaidizi hujaribu kuhifadhi kumbukumbu za uchunguzi ndani ya kompyuta
+kabla ya usafishaji. Ziweke kwa faragha. Kushindwa kwa kontena kuanza kunahitaji uchunguzi wa muda wa utekelezaji,
+si uthibitishaji dhaifu au dhana kwamba kiwango cha matumizi ndicho chanzo.
 
-```python
-best_run.get_properties()
-```  
+Tumia lebo zilizotengwa za majaribio mara moja kuripoti usahihi na recall mahususi kwa darasa,
+pamoja na msingi wa darasa lenye wengi na ukubwa mdogo wa seti ya majaribio. Kurekebisha modeli
+mara kwa mara kwa kutumia seti hii ya majaribio kungeifanya kuwa seti nyingine ya uthibitishaji. Ufafanuzi wa modeli wa hiari
+huongeza kazi na hueleza modeli iliyofitishwa, si sababu na matokeo.
 
-Sasa sajili modeli kwa kutumia njia ya [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).  
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
-```  
+Endesha usafishaji wa marejeleo uliothibitishwa waziwazi hata baada ya kushindwa. Hufuta
+endpoint na klasta ya mafunzo pekee zenye majina ya kipekee ya uendeshaji huu
+na lebo za umiliki. Kufuta endpoint huondoa deployments zake. Thibitisha ufutaji
+na kagua Studio kwa kazi zinazoendelea, nodi na kompyuta zozote zilizoundwa kando
+na data za/vipengee, blob zilizopakiwa, picha za sajili na kumbukumbu zinaweza
+kubaki na kusababisha gharama. Kuhifadhi kipengee kwenye kumbukumbu hakufuti baiti zake zilizohifadhiwa.
+Futa kikundi kizima cha rasilimali kupitia tu mchakato tofauti ulioidhinishwa wa
+usafishaji wa rasilimali maalum—si kupitia daftari hili.
 
-### 3.2 Uwekaji wa modeli
+Azure ML [ufutaji laini wa workspace](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+unaweza kuhifadhi metadata na kuweka jina la workspace iliyofutwa likiwa limezuiwa kwa siku 14. Kuondoa
+kikundi cha rasilimali hakumaanishi kuwa jina litatumika tena mara moja. Kwa workspace
+ya muda inayoweza kutupwa iliyoidhinishwa tofauti, kagua ufutaji wa kudumu **kabla ya** kuondoa
+kikundi chake cha rasilimali; usifute kamwe workspace/inayotumiwa pamoja ili kukwepa
+mgongano wa majina.
 
-Baada ya modeli bora kuhifadhiwa, tunaweza kuiweka kwa kutumia darasa la [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109). InferenceConfig inawakilisha mipangilio ya usanidi kwa mazingira maalum yanayotumika kwa uwekaji. Darasa la [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py) linawakilisha modeli ya mafunzo ya mashine iliyowekwa kama endpoint ya huduma ya wavuti kwenye Azure Container Instances. Huduma ya wavuti iliyowekwa ni endpoint ya HTTP yenye mzigo wa usawa na API ya REST. Unaweza kutuma data kwa API hii na kupokea utabiri uliorudishwa na modeli.
+## Kuunganisha Yote
 
-Modeli inawekwa kwa kutumia njia ya [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Sasa una aina mbili tofauti za ushahidi: ukaguzi wa schema wa ndani/wa API na,
+matokeo ya huduma ya moja kwa moja, baada tu ya utekelezaji ulioidhinishwa. Yaandike kando.
+Hifadhi pamoja heshi ya chanzo, heshi za sehemu zilizotokana, mali halisi/mazingira/vitambulisho vya kazi,
+kipimo, sahihi ya modeli, muundo wa majibu na uthibitisho wa usafishaji.
 
-```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
+Mnamo 11 Desemba 2026, ukaguzi wa kawaida wa Azure ML uliotengwa ulikamilisha usajili wa data,
+majaribio yote matatu ya AutoML yenye mipaka, usajili wa modeli na uthibitishaji wa faili tano za modeli
+zilizopakuliwa. Adapta ya wazi ya utoaji alama ilitumwa kwenye DS2_v2
+tukio lenye mazingira yaliyotatuliwa na Microsoft na ikarejesha utabiri 60
+wa nambari kupitia kiolesura cha HTTPS kilichothibitishwa.
 
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
+Usahihi kwenye data ya tathmini iliyotengwa ulikuwa **70%**, ukilinganishwa na **68.3%** msingi wa darasa lenye idadi kubwa zaidi.
+Ukumbukaji wa darasa la vifo ulikuwa asilimia 36.8 tu; **36.8%**; ukumbukaji wa darasa la wasiofariki ulikuwa
+**85.4%**. AUC ya uthibitishaji mtambuka ya mafunzo ya **0.7738** ni kipimo tofauti
+kwenye safu tofauti. Matokeo haya ya kundi dogo si uthibitishaji wa kimatibabu.
 
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
+Jaribio la kwanza la ombi lililoharibika lilifichua hitilafu ya SDK katika kuchanganua makosa kwa sababu
+adapta ilirejesha mfuatano wa hitilafu badala ya kitu chenye msimbo na
+ujumbe. Baada ya marekebisho hayo, ufuatiliaji wa moja kwa moja wenye mipaka ulithibitisha matumizi ya SDK
+na HTTPS ya moja kwa moja iliyothibitishwa. Kila moja ilirejesha utabiri 60 zilezile
+kwa ingizo halali. Maombi yenye safu wima inayokosekana na nambari kamili kubwa kupita kiasi yalirejesha kila moja
+HTTP 424 pamoja na hali ya modeli 400 na hitilafu yenye muundo `InvalidRequest` maalum. Hapa,
+424 inaonyesha kuwa modeli ilikataa ingizo; haya ni majaribio yanayotarajiwa ya kukataa
+maombi, si utabiri uliofanikiwa wala hitilafu za uthibitishaji.
 
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
-```  
-Hatua hii inapaswa kuchukua dakika chache.
+Ufuatiliaji huu ulitumia tena modeli iliyothibitishwa na mazingira halisi yaliyoundwa awali bila
+mafunzo mapya, na heshi ya chanzo cha utoaji alama ililingana na adapta iliyochapishwa. Sehemu ya mwisho
+ya kufikia na nafasi maalumu ya kazi viliondolewa, na kutokuwepo kwa kikundi cha rasilimali
+kulithibitishwa kivyake. Hitilafu za awali za kuanzisha kontena na za mgao wa huduma ya utoaji
+zinasalia kuwa hitilafu halisi za kihistoria, si majaribio hasi yanayotarajiwa.
 
-### 3.3 Matumizi ya endpoint
+Baadaye, mwongozo tofauti kamili wa kivinjari uliunda mali ya mafunzo yenye toleo,
+ulikamilisha kazi yenye mipaka iliyowasilishwa kupitia Studio na kukagua vipimo vyake,
+matrixi ya mkanganyiko, faili tano za MLflow na metadata ya wakati wa utekelezaji. Modeli yake iliyoshinda,
+VotingEnsemble, ilisajiliwa kupitia Studio. AUC yake ya uthibitishaji mtambuka ilikuwa
+**0.7644**; usichanganye utekelezaji huo na modeli iliyofunzwa kwa SDK iliyotathminiwa hapo juu.
+Tazama [mwongozo wa somo la 18](../18-Low-Code/README.md#putting-it-together)
+kwa usanidi wa kiolesura na ufafanuzi.
 
-Unatumia endpoint yako kwa kuunda ingizo la sampuli:
+Mchawi wa kina wa sehemu za mwisho ulionyesha uthibitishaji wa Entra na utoaji alama maalumu,
+lakini kiteuzi chake cha mazingira yaliyohifadhiwa hakikuorodhesha toleo lililotatuliwa la modeli.
+Ukurasa wa sajili wenye matoleo uliendelea kupatikana. Njia mbadala iliyoidhinishwa ya SDK
+ilituma mazingira hayo halisi na adapta isiyobadilishwa pamoja na modeli iliyosajiliwa kupitia
+Studio. Matumizi ya SDK na HTTPS iliyothibitishwa yalirejesha tena utabiri 60 unaolingana,
+na hali zote mbili za ingizo lililoharibika zilirejesha HTTP 424 pamoja na
+hali ya modeli 400 na `InvalidRequest`.
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+Kwa modeli hii iliyofunzwa kupitia Studio, usahihi kwenye data ya tathmini iliyotengwa ulikuwa **71.67%** ikilinganishwa na
+msingi uleule wa **68.33%** ukumbukaji wa darasa la vifo ulikuwa **26.32%** na ukumbukaji wa darasa la wasiofariki
+ulikuwa **92.68%**. Usahihi wa juu zaidi haukumaanisha utambuzi bora wa
+darasa la vifo. Matokeo haya ni ya utekelezaji tofauti wa VotingEnsemble,
+si RandomForest iliyofunzwa awali kwa SDK. Hakuna AUC ya data iliyotengwa ya tathmini iliyokokotolewa kutoka
+lebo za madarasa zilizokusanywa.
 
-test_sample = str.encode(json.dumps(data))
-```  
-Kisha unaweza kutuma ingizo hili kwa modeli yako kwa utabiri:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```  
-Hii inapaswa kutoa `'{"result": [false]}'`. Hii inamaanisha kwamba data ya mgonjwa tuliyotuma kwa endpoint ilizalisha utabiri `false` ambayo inamaanisha mtu huyu hana uwezekano wa kupata shambulio la moyo.  
+Kichupo cha asili cha Studio cha **Jaribio** kilionekana baada ya utumaji kukamilika. Ombi lake la safu moja lililoanzishwa na
+mtumiaji lilionyesha **Imeshindwa kujaribu modeli: Hitilafu ya Mtandao**,
+ingawa ombi hilo hilo lilifaulu kupitia HTTPS iliyothibitishwa. Kwa hiyo, uhitimishaji
+wa modeli kwenye kivinjari haujathibitishwa; mafanikio ya huduma hayafuti hitilafu ya kiolesura.
+Usibadilishe mazingira ya utekelezaji kimyakimya, kuzima uthibitishaji au kudhoofisha
+ulinzi wa kivinjari. Hifadhi stakabadhi za usafishaji wenye upeo maalumu kwa kila utekelezaji;
+bili ya mwisho ya wingu bado haijathibitishwa.
 
-Hongera! Umetumia kwa mafanikio modeli iliyowekwa na kufundishwa kwenye Azure ML kwa kutumia Azure ML SDK!  
+## Wakati wa Mazoezi
 
-> **_NOTE:_** Ukimaliza mradi, usisahau kufuta rasilimali zote.  
+Kamilisha [kazi](assignment.md). Bila ufikiaji wa Azure, wasilisha ukaguzi wa ndani
+na vipimo vya kazi vilivyokaguliwa, huku ukiweka wazi kwamba hatua za moja kwa moja zimezuiwa.
+Huo ni ushahidi muhimu, si dai kwamba modeli imetumwa.
 
-## 🚀 Changamoto  
+Linganisha maelezo yako ya uainishaji na tathmini na masomo ya Microsoft ya
+[uainishaji katika ML for Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Nyenzo hii ya ziada kuhusu ML ya kawaida haichukui nafasi ya jukwaa la Azure ML.
 
-Kuna mambo mengine mengi unayoweza kufanya kupitia SDK, kwa bahati mbaya, hatuwezi kuyapitia yote katika somo hili. Lakini habari njema ni kwamba kujifunza jinsi ya kupitia haraka nyaraka za SDK kunaweza kukusaidia sana peke yako. Angalia nyaraka za Azure ML SDK na tafuta darasa la `Pipeline` ambalo linakuruhusu kuunda mifumo ya kazi. Pipeline ni mkusanyiko wa hatua ambazo zinaweza kutekelezwa kama mtiririko wa kazi.  
+Ikiwa baadaye ungependa kuunda programu za AI zalishi,
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+ya Microsoft ni njia ya hiari na tofauti ya kujifunza. Modeli na mtiririko wake wa kazi za programu
+si mbadala wa jaribio la kawaida la Azure ML SDK v2 katika somo hili.
 
-**HINT:** Nenda kwenye [nyaraka za SDK](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) na andika maneno muhimu kwenye sehemu ya utafutaji kama "Pipeline". Unapaswa kuona darasa la `azureml.pipeline.core.Pipeline` katika matokeo ya utafutaji.  
+## Mwongozo wa Suluhisho
 
-## [Jaribio baada ya somo](https://ff-quizzes.netlify.app/en/ds/quiz/37)  
+Daftari la [marejeo](solution/notebook.ipynb) linatenganisha maandalizi, mafunzo,
+uteuzi,/usajili, utumaji na usafishaji. Soma seli ya maelezo
+kabla ya kuwezesha kila hatua. Kisaidizi kinashirikiwa na daftari lenye mwongozo, kwa hiyo
+schema ya data zao na mipangilio salama ya kazi haziwezi kutofautiana kivyake.
 
-## Mapitio na Kujifunza Mwenyewe  
+Matokeo ya ndani yanayotarajiwa ni safu 239 za/mafunzo na 60 za/majaribio, bila safu wima za lengo/za ufuatiliaji
+kwenye maombi, na majaribio ya nje ya mtandao yanayofaulu. Washindi wa moja kwa moja, vipimo na lebo za utabiri
+hutegemea utekelezaji; hitilafu na mgao wa rasilimali usiopatikana lazima ziripotiwe.
 
-Katika somo hili, umejifunza jinsi ya kufundisha, kuweka na kutumia modeli kutabiri hatari ya kushindwa kwa moyo kwa kutumia Azure ML SDK kwenye wingu. Angalia [nyaraka hizi](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) kwa maelezo zaidi kuhusu Azure ML SDK. Jaribu kuunda modeli yako mwenyewe kwa kutumia Azure ML SDK.  
+## Jaribio la Maarifa
 
-## Kazi  
+1. Kwa nini kuondoa `time` hupunguza kuvuja kwa taarifa wakati wa utabiri bila kuthibitisha uhalali wa kimatibabu?
+2. Ni gharama zipi zinaweza kubaki baada ya klasta ya mafunzo yenye kiwango cha chini cha sifuri kutofanya kazi?
 
-[Mradi wa Sayansi ya Data kwa kutumia Azure ML SDK](assignment.md)  
+## Muhtasari wa Sura
+
+Uliunganisha mkataba wa data na mtiririko wa kazi wa AutoML wenye mipaka na matoleo, na kujifunza
+mahali ushahidi wa ndani unapoishia. Kisha, somo la 20 linachunguza jinsi ya kuhoji ushahidi
+katika programu za ulimwengu halisi.
+
+[Jaribio la baada ya mhadhara](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Vyanzo na ukaguzi wa matoleo
+
+Imekaguliwa tarehe 11 Desemba 2026:
+
+- [Historia ya matoleo ya Azure ML](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) na [Historia ya matoleo ya Azure Identity](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md): matoleo thabiti ya sasa ya kiteja yamebainishwa hapo juu; matoleo ambayo bado hayajatolewa si lengwa za usakinishaji.
+- [Matoleo ya PyYAML](https://github.com/yaml/pyyaml/releases): kichanganuzi kilichobandikwa husoma metadata ya modeli iliyosafirishwa kwa kutumia `safe_load`; wasifu huu si faili kamili ya kufunga matoleo ya vitegemezi vyote.
+- [Sanidi AutoML kwa SDK v2](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2): MLTable, uainishaji na vikomo.
+- [Mfano rasmi wa AutoML ya jedwali](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing): kazi za watoto na vizalia vinavyozalishwa; seti yake ya data inatofautiana na yetu.
+- [Mwongozo wa sehemu ya mwisho inayosimamiwa ya MLflow](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2): modeli zilizosajiliwa, utoaji alama bila msimbo na utoaji alama maalumu uliofafanuliwa, na `input_data`.
+- [Uthibitishaji wa sehemu ya mwisho](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) na [ruhusa za nafasi ya kazi](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [Taarifa ya usaidizi wa SDK v1](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1): usaidizi uliisha tarehe 30 Juni 2026; hili halimaanishi kwamba kila kazi iliyopo ya v1 iliacha kufanya kazi.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

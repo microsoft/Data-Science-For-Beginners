@@ -1,26 +1,38 @@
-# Asignación para Procesamiento de Datos en Python
+# Tarea de procesamiento de datos en Python
 
-En esta asignación, te pediremos que desarrolles el código que hemos comenzado a crear en nuestros desafíos. La asignación consta de dos partes:
+En esta tarea, te pediremos que amplíes el código que empezamos a desarrollar en nuestros desafíos. La tarea consta de dos partes:
 
-## Modelado de la Propagación del COVID-19
+## Modelado de la propagación de la COVID-19
 
- - [ ] Graficar *R* para 5-6 países diferentes en un solo gráfico para comparación, o utilizando varios gráficos lado a lado.
- - [ ] Analizar cómo el número de muertes y recuperaciones se correlaciona con el número de casos infectados.
- - [ ] Determinar cuánto dura típicamente una enfermedad correlacionando visualmente la tasa de infección y la tasa de muertes, buscando algunas anomalías. Es posible que necesites observar diferentes países para descubrir esto.
- - [ ] Calcular la tasa de mortalidad y cómo cambia con el tiempo. *Es posible que desees tener en cuenta la duración de la enfermedad en días para desplazar una serie temporal antes de realizar los cálculos.*
+ - [ ] Representa la razón de crecimiento de casos notificados en cuatro días del cuaderno para entre 5 y 6 países, en fechas coincidentes; indícala como un indicador indirecto, no como una estimación validada de Rₜ
+ - [ ] Observa cómo se correlacionan el número de muertes y recuperaciones con el número de casos de infección.
+ - [ ] Compara las curvas de casos/y muertes desplazadas, y analiza los retrasos en la notificación y las anomalías. Explica por qué las curvas agregadas no permiten determinar la duración de la enfermedad de una persona.
+ - [ ] Calcula una razón descriptiva de muertes notificadas/y casos notificados, con un tratamiento explícito de ceros y/valores ausentes. Explica por qué no es una tasa de letalidad por infección y cómo afectan a esta la detección incompleta de casos y el seguimiento.
 
-## Análisis de Artículos sobre COVID-19
+## Análisis de artículos sobre la COVID-19
 
-- [ ] Construir una matriz de co-ocurrencia de diferentes medicamentos y observar qué medicamentos suelen aparecer juntos (es decir, mencionados en un mismo resumen). Puedes modificar el código para construir la matriz de co-ocurrencia de medicamentos y diagnósticos.
-- [ ] Visualizar esta matriz utilizando un mapa de calor.
-- [ ] Como objetivo adicional, visualizar la co-ocurrencia de medicamentos utilizando un [diagrama de cuerdas](https://en.wikipedia.org/wiki/Chord_diagram). [Esta biblioteca](https://pypi.org/project/chord/) puede ayudarte a dibujar un diagrama de cuerdas.
-- [ ] Como otro objetivo adicional, extraer las dosis de diferentes medicamentos (como **400mg** en *tomar 400mg de cloroquina diariamente*) utilizando expresiones regulares, y construir un dataframe que muestre diferentes dosis para diferentes medicamentos. **Nota**: considera valores numéricos que estén en proximidad textual cercana al nombre del medicamento.
+- [ ] Crea una matriz de coocurrencia de distintos medicamentos y observa cuáles aparecen juntos con frecuencia (es decir, se mencionan en un mismo resumen). Puedes modificar el código para crear matrices de coocurrencia de medicamentos y diagnósticos.
+- [ ] Visualiza esta matriz con un mapa de calor.
+- [ ] Como objetivo adicional, visualiza la coocurrencia de medicamentos mediante un [diagrama de cuerdas](https://en.wikipedia.org/wiki/Chord_diagram). [Esta biblioteca](https://pypi.org/project/chord/) puede ayudarte a dibujar un diagrama de cuerdas.
+- [ ] Como otro objetivo adicional, extrae las dosis de distintos medicamentos (como **400 mg** en *toma 400 mg de cloroquina a diario*) mediante expresiones regulares y crea un dataframe que muestre las distintas dosis de cada medicamento. **Nota:**: ten en cuenta los valores numéricos que aparecen muy cerca del nombre del medicamento en el texto.
 
-## Rúbrica
+## Criterios de evaluación
 
-Excepcional | Adecuado | Necesita Mejorar
+Excelente | Adecuado | Necesita mejorar
 --- | --- | -- |
-Todas las tareas están completas, ilustradas gráficamente y explicadas, incluyendo al menos uno de los dos objetivos adicionales | Más de 5 tareas están completas, no se intentaron objetivos adicionales, o los resultados no son claros | Menos de 5 (pero más de 3) tareas están completas, las visualizaciones no ayudan a demostrar el punto
+Completa las cuatro tareas de series temporales y el mapa de calor de coocurrencia de medicamentos/; informa sobre la procedencia y las limitaciones de los datos de entrada, y comprueba invariantes significativos | Completa al menos cuatro tareas principales con gráficos legibles y algunas limitaciones | Menos de cuatro tareas principales o conclusiones médicas/causales que no están respaldadas por estos datos |
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+Los objetivos adicionales son opcionales y no son necesarios para obtener la nota máxima. Trabaja con los resúmenes sintéticos predeterminados o con una versión real de CORD-19 claramente identificada; nunca presentes resultados sintéticos como hallazgos biomédicos.
+
+## Comprobaciones de referencia
+
+Para la coocurrencia de medicamentos,/forma una matriz binaria de presencia `present = df[medications].gt(0).to_numpy(dtype=int)` y calcula `present.T @ present`. El resultado es de 11 × 11, simétrico y no negativo, y su diagonal es igual al número de resúmenes que mencionan cada medicamento. Las menciones repetidas en un mismo resumen se cuentan una sola vez.
+
+Para la COVID-19, cada agregado por país/y fecha debe ser igual a la suma de sus filas por provincia. Mantén como ausentes las ventanas de la razón de crecimiento cuando los denominadores sean cero o las correcciones de las notificaciones sean negativas. Indica las fechas reales de las instantáneas y distingue los recuentos históricos notificados de las condiciones actuales. Una buena explicación de la incertidumbre es más importante que una curva visualmente uniforme.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

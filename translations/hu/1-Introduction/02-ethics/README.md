@@ -1,261 +1,285 @@
-# Bevezetés az Adatetikába
+# Bevezetés az adatetikai kérdésekbe
 
-|![ Vázlatkép [(@sketchthedocs)](https://sketchthedocs.dev) készítésében ](../../../../translated_images/hu/02-Ethics.728d166895302ab0.webp)|
+|![ Sketchnote készítője: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/02-Ethics.728d166895302ab0.webp)|
 |:---:|
-| Adattudomány etikája - _Vázlatkép készítette [@nitya](https://twitter.com/nitya)_ |
+| A data science etikája – _Sketchnote készítője: [@nitya](https://twitter.com/nitya)_ |
 
 ---
 
-Mindannyian adatpolgárok vagyunk egy adatfürdő világban.
+Mindannyian adatokkal körülvett világban élő adatpolgárok vagyunk.
 
-A piaci trendek azt jelzik, hogy 2022-re három nagy szervezetből egy online [piactereken és tőzsdéken](https://www.gartner.com/smarterwithgartner/gartner-top-10-trends-in-data-and-analytics-for-2020/) fogja megvásárolni és értékesíteni az adatait. Mint **alkalmazásfejlesztők**, könnyebbnek és olcsóbbnak fogjuk találni az adatvezérelt betekintések és algoritmusvezérelt automatizációk integrálását a napi felhasználói élményekbe. De amint az MI általánossá válik, értenünk kell a potenciális károkat is, amelyeket az ilyen algoritmusok [fegyverkezése](https://www.youtube.com/watch?v=TQHs8SA1qpk) okozhat nagyszabásban.
+Az adatpiacok lehetővé teszik a szervezetek számára az adatkészletek cseréjét. Ahogy az **alkalmazásfejlesztők**, adatalapú elemzéseket és algoritmusokkal vezérelt automatizálást építhetünk be a felhasználói élményekbe, de az adatok elérhetősége önmagában nem jelent engedélyt, megfelelő minőséget vagy alkalmasságot. Azt is mérlegelnünk kell, milyen károkkal járhat az algoritmusok széles körű alkalmazása.
 
-A trendek szerint 2025-re több mint [180 zettabájt](https://www.statista.com/statistics/871513/worldwide-data-created/) adatot fogunk generálni és fogyasztani. A **data scientist-ek** számára ez az információrobbanás páratlan hozzáférést biztosít személyes és viselkedési adatokhoz. Ez a hatalom lehetővé teszi részletes felhasználói profilok létrehozását és a döntéshozatal finom befolyásolását – gyakran olyan módokon, amelyek az [önkéntes választás illúzióját](https://www.datasciencecentral.com/the-pareto-set-and-the-paradox-of-choice/) keltik. Bár ez használható arra, hogy a felhasználókat preferált eredmények felé tereljük, kritikus kérdéseket vet fel az adatvédelem, az autonómia és az algoritmikus befolyás etikai határai kapcsán.
+A **adattudósok**, számára a személyes és viselkedési adatok nagy gyűjteményei részletes profilalkotást tesznek lehetővé. Ezek a profilok úgy befolyásolhatják a döntéseket, hogy az emberek nem értik, hogyan történik ez. Ez kérdéseket vet fel az adatvédelemről, az önrendelkezésről, a tájékozott beleegyezésről, valamint arról, hogy egyáltalán szükséges-e az adatok gyűjtése. Az itt bemutatott elvek nem függenek a világ adatainak várható mennyiségére vonatkozó konkrét előrejelzéstől.
 
-Az adatetika most már _szükséges védősánc_ az adattudomány és mérnökség számára, amelyek segítenek minimalizálni a lehetséges károkat és a nem szándékolt következményeket adatvezérelt cselekedeteinkből. A [Gartner Hype Cycle az MI-ről](https://www.gartner.com/smarterwithgartner/2-megatrends-dominate-the-gartner-hype-cycle-for-artificial-intelligence-2020/) olyan releváns trendeket azonosít, amelyek a digitális etika, a felelős MI és az MI-kormányzás területén kulcsfontosságúak az MI _demokratizálásának_ és _iparosításának_ nagyobb megatrendjeiben.
+Az adatetika _szükséges korlátokat_ jelent az adattudomány és a mérnöki munka számára, és segít minimalizálni a lehetséges károkat és nem szándékolt következményeket. Az alábbi, 2020-as Gartner-ábra történelmi példa arra, hogy az iparág érdeklődött e kérdések iránt; nem aktuális előrejelzés.
 
-![Gartner Hype Cycle az MI-hez - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
+![A Gartner MI-vel kapcsolatos hype-ciklusa – 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
 
-Ebben a leckében megvizsgáljuk az adatetika lenyűgöző területét - az alapfogalmaktól és kihívásoktól kezdve esettanulmányokon és alkalmazott MI-konceptusokon át, mint a kormányzás - amelyek segítenek etikai kultúrát kialakítani azokban a csapatokban és szervezetekben, amelyek adattal és MI-vel dolgoznak.
-
-
+Ebben a leckében az adatetika izgalmas területét vizsgáljuk meg – az alapfogalmaktól és kihívásoktól az esettanulmányokig, valamint az olyan alkalmazott MI-fogalmakig, mint az irányítás –, amelyek segítenek etikus kultúrát kialakítani az adatokkal és MI-vel foglalkozó csapatokban és szervezetekben.
 
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
-
-## Alapfogalmak
-
-Kezdjük az alapvető terminológia megértésével.
-
-Az "etika" szó a [görög "ethikos"](https://en.wikipedia.org/wiki/Ethics) (és annak "ethos" gyökere) szóból ered, ami _jellemet vagy erkölcsi természetet_ jelent.
-
-Az **etika** a közösen elfogadott értékekről és erkölcsi elvekről szól, amelyek a társadalomban viselkedésünket irányítják. Az etika nem törvényeken alapul, hanem a széles körben elfogadott normákon, hogy mi a „helyes és helytelen”. Azonban az etikai megfontolások befolyásolhatják a vállalati kormányzási kezdeményezéseket és a kormányzati szabályozásokat, amelyek erősebb ösztönzőket hoznak létre a megfelelésre.
-
-Az **adatetika** egy [az etika új ága](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1), amely „tanulmányozza és értékeli az adatokat, algoritmusokat és kapcsolódó gyakorlatokat érintő erkölcsi problémákat”. Itt az **„adat”** az adatok keletkezésével, rögzítésével, kurátori munkával, feldolgozással, terjesztéssel, megosztással és használattal kapcsolatos cselekvésekre fókuszál, az **„algoritmusok”** az MI-re, ágensekre, gépi tanulásra és robotokra koncentrálnak, míg a **„gyakorlatok”** felelősségteljes innováció, programozás, hackelés és etikai kódexek témáit foglalják magukban.
-
-Az **alkalmazott etika** az [erkölcsi megfontolások gyakorlati alkalmazása](https://en.wikipedia.org/wiki/Applied_ethics). Ez aktívan vizsgálja az etikai kérdéseket a _valós cselekvések, termékek és folyamatok_ kontextusában, és korrigáló intézkedéseket hoz annak érdekében, hogy ezek összhangban maradjanak a meghatározott etikai értékekkel.
-
-Az **etikai kultúra** az [_alkalmazott etika operacionalizálásáról_](https://hbr.org/2019/05/how-to-design-an-ethical-organization) szól, hogy etikai elveinket és gyakorlatainkat következetes és skálázható módon alkalmazzuk az egész szervezeten belül. A sikeres etikai kultúrák meghatározzák a szervezet egészére kiterjedő etikai elveket, jelentős ösztönzőket nyújtanak a megfelelésre, és erősítik az etikai normákat azáltal, hogy minden szinten bátorítják és erősítik a kívánatos viselkedést.
 
 
-## Etikai Fogalmak
+## Tanulási célok és előfeltételek
 
-Ebben a részben megvitatjuk a **közös értékek** (elvek) és az **etikai kihívások** (problémák) fogalmait az adatetika kapcsán – továbbá megvizsgálunk **esettanulmányokat**, amelyek segítenek megérteni ezeket a fogalmakat a valós helyzetekben.
+Az 01. lecke adattudományi folyamatára építve azonosítsd az érintetteket, különböztesd meg az etikai aggályokat a jogi megállapításoktól, és javasolj gyakorlati biztosítékokat. Programozásra és fiókra nincs szükség. A történelmi példák az alapelveket szemléltetik; nem minősülnek aktuális jogi tanácsnak.
 
-### 1. Etikai Elvek
+## [Lecke előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
 
-Minden adatetikai stratégia azzal kezdődik, hogy meghatározzuk az _etikai elveket_ – azokat a „közös értékeket”, amelyek leírják az elfogadható viselkedést és irányítják a megfeleléshez szükséges cselekvéseket adat- és MI-projektjeinkben. Ezeket egyéni vagy csapatszinten is meg lehet határozni. A legtöbb nagy szervezet azonban egy _etikus MI_ küldetésnyilatkozatban vagy keretrendszerben fogalmazza meg ezeket, amelyet vállalati szinten definiálnak és következetesen betartanak minden csapatban.
+## Alapvető meghatározások
 
-**Példa:** A Microsoft [Felelős MI](https://www.microsoft.com/en-us/ai/responsible-ai) küldetésnyilatkozata így szól: _„Elkötelezettek vagyunk az etikai elveket szem előtt tartó, embereket első helyre tevő MI-fejlesztés iránt”_ – az alábbi 6 etikai elvet azonosítva a keretrendszerben:
+Kezdjük az alapvető terminológia megismerésével.
+
+Az „etika” szó a [görög „ethikos” szóból](https://en.wikipedia.org/wiki/Ethics) (és annak gyökeréből, az „ethos” szóból) származik, amelynek jelentése: _jellem vagy erkölcsi természet_. 
+
+**Az etika** a társadalmi viselkedésünket szabályozó közös értékekkel és erkölcsi alapelvekkel foglalkozik. Az etika nem törvényeken, hanem
+a „helyes és helytelen” széles körben elfogadott normáin alapul. Az etikai megfontolások azonban hatással lehetnek azokra a vállalatirányítási kezdeményezésekre és kormányzati szabályozásokra, amelyek nagyobb megfelelési ösztönzőket teremtenek.
+
+**Az adatetika** az etika [új ága](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) amely „az adatokkal, algoritmusokkal és a hozzájuk kapcsolódó gyakorlatokkal összefüggő erkölcsi problémákat vizsgálja és értékeli. _adatokkal, algoritmusokkal és a hozzájuk kapcsolódó gyakorlatokkal_". Itt az **"adat"** az adatok létrehozásával, rögzítésével, gondozásával, feldolgozásával, terjesztésével, megosztásával és felhasználásával kapcsolatos tevékenységekre utal, az **"algoritmus"** a mesterséges intelligenciára, az ágensekre, a gépi tanulásra és a robotokra, a **"gyakorlatok"** pedig olyan témákra, mint a felelős innováció, a programozás, a hackelés és az etikai kódexek.
+
+**Az alkalmazott etika** az erkölcsi megfontolások [gyakorlati alkalmazása](https://en.wikipedia.org/wiki/Applied_ethics). Ez az etikai kérdések vizsgálatának folyamata _a valós tevékenységekben, termékekben és folyamatokban_, majd korrekciós intézkedések meghozatala, hogy ezek összhangban maradjanak etikai értékeinkkel.
+
+**Az etikai kultúra** azt jelenti, hogy [_működési gyakorlattá tesszük_ az alkalmazott etikát](https://hbr.org/2019/05/how-to-design-an-ethical-organization) annak érdekében, hogy etikai alapelveinket és gyakorlatainkat következetesen és nagy léptékben alkalmazzuk az egész szervezetben. A sikeres etikai kultúrák szervezeti szintű etikai alapelveket határoznak meg, érdemi ösztönzőket biztosítanak a megfeleléshez, és a kívánatos viselkedés minden szervezeti szinten történő ösztönzésével és megerősítésével szilárdítják meg az etikai normákat.
+
+
+## Etikai fogalmak
+
+Ebben a részben olyan fogalmakról lesz szó, mint a **közös értékek** (alapelvek) és **etikai kihívások** (problémái) az adatetika területén, és olyan **esettanulmányokat** is megvizsgálunk, amelyek segítenek megérteni ezeket a fogalmakat valós élethelyzetekben.
+
+### 1. Etikai alapelvek
+
+Minden adatetikai stratégia azzal kezdődik, hogy meghatározzuk _az etikai alapelveket_ – azokat a „közös értékeket”, amelyek leírják az elfogadható viselkedést, és irányt mutatnak az adat- és MI-projektjeinkben követendő, szabályoknak megfelelő cselekvéshez. Ezeket egyéni vagy csapatszinten is meghatározhatjuk. A legtöbb nagy szervezet azonban egy _etikus MI-re vonatkozó_ küldetésnyilatkozatban vagy keretrendszerben rögzíti őket, amelyet vállalati szinten határoznak meg, és minden csapatban következetesen érvényesítenek.
+
+**Példa:** A Microsoft [Felelős MI-re vonatkozó](https://www.microsoft.com/en-us/ai/responsible-ai) küldetésnyilatkozata így szól: _"Elkötelezettek vagyunk az olyan etikai alapelvek által vezérelt MI fejlesztése mellett, amely az embereket helyezi előtérbe"_ – az alábbi keretrendszerben meghatározott 6 etikai alapelv mentén:
 
 ![Felelős MI a Microsoftnál](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
 
-Nézzük át röviden ezeket az elveket. A _transzparencia_ és _elszámoltathatóság_ alapvető értékek, amelyekre a többi elv épül, ezért kezdjük ezekkel:
+Röviden tekintsük át ezeket az alapelveket. _Az átláthatóság_ és az _elszámoltathatóság_ olyan alapvető értékek, amelyekre a többi alapelv épül – kezdjük tehát ezekkel:
 
-* [**Elszámoltathatóság**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) biztosítja, hogy az adat- és MI-műveletek gyakorlói _felelősek_ legyenek ezekért és az etikai elvek betartásáért.
-* [**Átláthatóság**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) biztosítja, hogy az adat- és MI-cselekvések _érthetőek_ (értelmezhetőek) legyenek a felhasználók számára, magyarázva a döntések „mit” és „miért” aspektusait.
-* [**Méltányosság**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) arra fókuszál, hogy az MI _mindenkit_ igazságosan kezeljen, foglalkozva az adat- és rendszerszintű vagy implicit társadalmi-technikai torzításokkal.
-* [**Megbízhatóság és Biztonság**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) gondoskodik arról, hogy az MI _következetesen_ viselkedjen a meghatározott értékekkel összhangban, minimalizálva a lehetséges károkat vagy nem kívánt következményeket.
-* [**Adatvédelem és Biztonság**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) az adatvonaliság megértéséről, valamint a felhasználók számára nyújtott _adatvédelmi és kapcsolódó védelmi intézkedésekről_ szól.
-* [**Befogadás**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) az MI-megoldások szándékos megtervezéséről szól, hogy azok alkalmazkodjanak egy _széles emberi szükséglet- és képesség-spektrumhoz_.
+* [**Az elszámoltathatóság**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) a szakembereket _felelőssé teszi_ az adat- és MI-műveleteikért, valamint ezen etikai alapelvek betartásáért.
+* [**Az átláthatóság**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) biztosítja, hogy az adatokkal és az MI-vel kapcsolatos tevékenységek _érthetők_ (és értelmezhetők) legyenek a felhasználók számára, megmagyarázva a döntések hátterét és indokait.
+* [**A méltányosság**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) – arra összpontosít, hogy az MI _minden emberrel_ méltányosan bánjon, és kezelje az adatokban és rendszerekben jelen lévő rendszerszintű vagy implicit társadalmi-technikai torzításokat.
+* [**A megbízhatóság és a biztonság**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – biztosítja, hogy az MI _következetesen_ a meghatározott értékeknek megfelelően működjön, minimalizálva a lehetséges károkat és a nem szándékolt következményeket.
+* [**Adatvédelem és biztonság**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – az adatok eredetének megértéséről és arról szól, hogy _az adatvédelmet és az ehhez kapcsolódó védelmet_ biztosítsuk a felhasználóknak.
+* [**A befogadás**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – azt jelenti, hogy tudatosan tervezünk MI-megoldásokat, és úgy alakítjuk őket, hogy megfeleljenek _az emberi igények és képességek széles körének_ .
 
-> 🚨 Gondold át, milyen lehet a te adatetikai küldetésnyilatkozatod. Vizsgáld meg más szervezetek etikus MI-keretrendszereit – itt van néhány példa az [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles) és [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/) oldalairól. Milyen közös értékek vannak bennük? Hogyan kapcsolódnak ezek az elvek az MI-termékükhöz vagy az iparághoz, amelyben működnek?
+> 🚨 Gondold át, milyen lehetne a saját adatetikai küldetésnyilatkozatod. Ismerj meg más szervezetek etikus MI-re vonatkozó keretrendszereit – íme néhány példa: [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles), valamint a [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/)keretrendszere. Milyen közös értékek jelennek meg mindegyikben? Hogyan kapcsolódnak ezek az alapelvek az általuk működtetett MI-termékhez vagy iparághoz?
 
-### 2. Etikai Kihívások
+### 2. Etikai kihívások
 
-Miután meghatároztuk az etikai elveket, a következő lépés az, hogy értékeljük adat és MI-cselekvéseinket, hogy megfelelnek-e ezeknek a közös értékeknek. Két kategóriában gondolkodjunk: _adatgyűjtés_ és _algoritmustervezés_.
+Miután meghatároztuk az etikai alapelveket, a következő lépés adatainkkal és MI-vel kapcsolatos tevékenységeink értékelése, annak megállapítására, hogy összhangban vannak-e ezekkel a közös értékekkel. Gondold át tevékenységeidet két kategóriában: _adatgyűjtés_ és _algoritmustervezés_. 
 
-Az adatgyűjtés esetén cselekvéseink nagy valószínűséggel személyes adatokat, illetve személy szerint azonosítható információkat (PII) érintenek. Ide tartozik [számos nem személyes adat](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en), amelyek _együttesen_ képesek az egyén azonosítására. Az etikai kihívások érinthetik az _adatvédelmet_, az _adatbirtoklást_ és kapcsolódó témákat, mint az _értelmes beleegyezés_ és az _intellektuális tulajdonjogok_.
+Az adatgyűjtés során a tevékenységek valószínűleg **személyes adatokat** vagy személyazonosításra alkalmas adatokat ((PII)) érintenek, amelyek élő személyek azonosítására alkalmasak. Ide tartoznak [különféle nem személyes adatok](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) is, amelyek _együttesen_ azonosíthatnak egy személyt. Az etikai kihívások kapcsolódhatnak az _adatvédelemhez_, _az adatok tulajdonjogához_, és olyan kapcsolódó témákhoz, mint a _tájékozott beleegyezés_ és a _szellemi tulajdonhoz fűződő jogok_ a felhasználók esetében.
 
-Az algoritmustervezés esetében cselekvéseink adatgyűjtéssel és adatkurátorlással foglalkoznak, majd ezeket a **készleteket** használják fel **adati modellek** tréningjéhez és alkalmazásához, amelyek előrejelzik az eredményeket vagy automatizálják a döntéseket valós kontextusokban. Etikai kihívások merülhetnek fel az _adatkészlet torzítás_ , _adatminőség_ problémák, _igazságtalanság_ és _hamis ábrázolás_ formájában az algoritmusokban – ideértve néhány rendszerszintű problémát is.
+Az algoritmustervezés során az adatok gyűjtése és rendszerezése **adathalmazokba**, történik, amelyeket aztán **adatmodellek** tanítására és bevezetésére használnak, hogy valós környezetben kimeneteleket jelezzenek előre vagy döntéseket automatizáljanak. Etikai kihívásokat okozhatnak az _adathalmazok torzításai_, _az adatminőségi_ problémák, _a méltánytalanság_ , valamint a _félrevezető ábrázolás_ az algoritmusokban – beleértve a rendszerszintű problémákat is.
 
-Mindkét esetben az etikai kihívások kiemelik azokat a területeket, ahol cselekvéseink összeütközhetnek közös értékeinkkel. E kérdések felismerésére, mérséklésére, minimalizálására vagy megszüntetésére erkölcsi „igen/nem” kérdéseket kell feltennünk, majd szükség szerint helyesbítenünk kell. Nézzünk meg néhány etikai kihívást és az ezekből fakadó erkölcsi kérdéseket:
+Mindkét esetben az etikai kihívások olyan területekre hívják fel a figyelmet, ahol tevékenységeink ütközhetnek közös értékeinkkel. Ezen aggályok észleléséhez, enyhítéséhez, minimalizálásához vagy megszüntetéséhez erkölcsi „igen/vagy nem” kérdéseket kell feltennünk a tevékenységeinkkel kapcsolatban, majd szükség szerint korrekciós intézkedéseket kell hoznunk. Tekintsünk át néhány etikai kihívást és az általuk felvetett erkölcsi kérdéseket:
 
 
-#### 2.1 Adatbirtoklás
+#### 2.1 Az adatok tulajdonjoga
 
-Az adatgyűjtés gyakran személyes adatokat tartalmaz, amelyek az adat alanyokat azonosítják. Az [adatbirtoklás](https://permission.io/blog/data-ownership) a _kontrollról_ és a [_felhasználói jogokról_](https://permission.io/blog/data-ownership) szól az adatok létrehozásának, feldolgozásának és terjesztésének vonatkozásában.
+Az adatgyűjtés gyakran olyan személyes adatokat érint, amelyek alapján azonosíthatók az érintettek. [Az adatok tulajdonjoga](https://permission.io/blog/data-ownership) a _ellenőrzésről_ és a [_felhasználói jogokról_](https://permission.io/blog/data-ownership) szól, amelyek az adatok létrehozásához, feldolgozásához és terjesztéséhez kapcsolódnak. 
 
-Az erkölcsi kérdések, amelyeket fel kell tennünk:
- * Ki birtokolja az adatokat? (felhasználó vagy szervezet)
- * Milyen jogai vannak az adat alanyoknak? (pl. hozzáférés, törlés, hordozhatóság)
- * Milyen jogai vannak a szervezeteknek? (pl. rosszindulatú felhasználói vélemények javítása)
+A következő erkölcsi kérdéseket kell feltennünk: 
 
-#### 2.2 Értelmes Beleegyezés
+ * Kié az adat? (a felhasználóé vagy a szervezeté)
+ * Milyen jogai vannak az érintetteknek? (pl.: hozzáférés, törlés, hordozhatóság)
+ * Milyen jogai vannak a szervezeteknek? (pl.: rosszindulatú felhasználói értékelések helyesbítése)
 
-Az [értelmes beleegyezés](https://legaldictionary.net/informed-consent/) azt jelenti, hogy a felhasználók elismerik egy cselekvést (például adatgyűjtést) úgy, hogy _teljes körűen megértik_ az érintett tényeket, beleértve a célt, a potenciális kockázatokat és az alternatívákat.
+#### 2.2 Tájékozott beleegyezés
 
-Végiggondolandó kérdések:
- * Adott-e a felhasználó (adat alany) engedélyt az adatok rögzítésére és használatára?
- * Értette a felhasználó, milyen célból gyűjtötték az adatokat?
- * Tudatában volt a kockázatoknak, amelyek a részvételéből fakadnak?
+[A tájékozott beleegyezés](https://legaldictionary.net/informed-consent/) azt jelenti, hogy a felhasználók beleegyeznek egy tevékenységbe, (például az adatgyűjtésbe,) annak _teljes ismeretében,_ hogy tisztában vannak a releváns tényekkel, többek között a céllal, a lehetséges kockázatokkal és az alternatívákkal. 
 
-#### 2.3 Szellemi Tulajdon
+Itt a következő kérdéseket érdemes megvizsgálni:
 
-A [szellemi tulajdon](https://en.wikipedia.org/wiki/Intellectual_property) az emberi kezdeményezésből származó immateriális alkotásokra utal, amelyek _gazdasági értékkel bírhatnak_ egyének vagy vállalkozások számára.
+ * A felhasználó, (az érintett) engedélyezte az adatok rögzítését és felhasználását?
+ * A felhasználó tisztában volt azzal, hogy milyen célból gyűjtötték az adatokat?
+ * A felhasználó tisztában volt a részvételéből eredő lehetséges kockázatokkal?
 
-Itt vizsgálandó kérdések:
- * Van-e a begyűjtött adatnak gazdasági értéke egy felhasználó vagy vállalkozás számára?
- * Rendelkezik a **felhasználó** itt szellemi tulajdonnal?
- * Rendelkezik a **szervezet** itt szellemi tulajdonnal?
- * Ha ezek a jogok léteznek, hogyan védjük őket?
+#### 2.3 Szellemi tulajdon
+
+[A szellemi tulajdon](https://en.wikipedia.org/wiki/Intellectual_property) emberi alkotótevékenységből származó, nem tárgyi alkotásokat jelent, amelyek _gazdasági értékkel bírhatnak_ magánszemélyek vagy vállalkozások számára. 
+
+Itt a következő kérdéseket érdemes megvizsgálni:
+
+ * Volt-e gazdasági értéke a gyűjtött adatoknak egy felhasználó vagy vállalkozás számára?
+ * Van-e a **felhasználónak** szellemi tulajdonjoga ezekhez?
+ * Van-e a **szervezetnek** szellemi tulajdonjoga ezekhez?
+ * Ha léteznek ilyen jogok, hogyan védjük őket?
 
 #### 2.4 Adatvédelem
 
-Az [adatvédelem](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) vagy információvédelem a felhasználói adatvédelmet és személyazonosság védelmét jelenti a személy szerint azonosítható információk esetén.
+[Az adatvédelem](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) vagy információvédelem a felhasználók magánszférájának megőrzését és személyazonosságuk védelmét jelenti a személyazonosításra alkalmas adatok tekintetében. 
 
-Vizsgálandó kérdések:
- * Védettek-e a felhasználók (személyes) adatai a hackelés és adatlopás ellen?
- * Érhető-e el a felhasználói adat csak jogosult felhasználók és kontextusok számára?
- * Megőrződik-e a felhasználók anonimitása, amikor az adat megosztásra vagy terjesztésre kerül?
- * Az anonimított adatállományból azonosítható-e egy felhasználó?
+Itt a következő kérdéseket érdemes megvizsgálni:
 
-#### 2.5 Elfeledtetéshez Való Jog
+ * Biztonságban vannak a felhasználók (személyes) adatai a feltörésekkel és adatszivárgásokkal szemben?
+ * Csak az arra jogosult felhasználók és környezetek férhetnek hozzá a felhasználók adataihoz?
+ * Megőrizzük a felhasználók anonimitását az adatok megosztásakor vagy terjesztésekor?
+ * Újraazonosítható-e valaki, ha ezt az adathalmazt más információkkal kapcsolják össze?
 
-Az [Elfeledtetéshez Való Jog](https://en.wikipedia.org/wiki/Right_to_be_forgotten) vagy [Törléshez Való Jog](https://www.gdpreu.org/right-to-be-forgotten/) további személyes adatvédelmet biztosít a felhasználóknak. Kifejezetten arra jogosítja a felhasználókat, hogy kérhessék személyes adatok törlését vagy eltávolítását az internetes keresésekből és más helyekről, _meghatározott körülmények között_ – engedve nekik egy újrakezdést online anélkül, hogy múltbeli cselekvéseik ellenük szólnának.
 
-Vizsgálandó kérdések:
- * Lehetővé teszi-e a rendszer az adat alanyoknak, hogy törlést kérjenek?
- * Kell-e a felhasználói hozzájárulás visszavonásának automatikus törlést kiváltania?
- * Gyűjtöttek-e adatot beleegyezés nélkül vagy törvénytelen eszközökkel?
- * Megfelelünk-e az adatvédelmi kormányzati szabályozásoknak?
+#### 2.5 A feledéshez való jog
 
-#### 2.6 Adatkészlet-torzítás
+A [feledéshez való jog](https://en.wikipedia.org/wiki/Right_to_be_forgotten) vagy a [törléshez való jog](https://www.gdpreu.org/right-to-be-forgotten/) további védelmet biztosít a felhasználók személyes adatai számára. Konkrétan jogot ad a felhasználóknak arra, hogy kérjék személyes adataik törlését vagy eltávolítását az internetes keresésekből és más helyekről, _bizonyos körülmények között_ – így újrakezdhetik online, anélkül hogy korábbi tetteiket felróhatnák nekik.
 
-Az adatkészleti vagy [gyűjtési torzítás](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) arról szól, hogy egy _nem reprezentatív_ adatmintát választanak az algoritmusfejlesztéshez, ami potenciális igazságtalanságot eredményez a különböző csoportok eredményeiben. A torzítási típusok közé tartozik a kiválasztási vagy mintavételi torzítás, önkéntes torzítás és műszaki eszközökkel kapcsolatos torzítás.
+Itt a következő kérdéseket érdemes megvizsgálni:
 
-Kérdések, amelyeket érdemes feltenni:
- * Reprezentatív adatokat gyűjtöttünk az adat alanyokról?
- * Teszteltük az összegyűjtött vagy kurált adatállományt különféle torzításokra?
- * Tudjuk mérsékelni vagy eltávolítani a feltárt torzításokat?
+ * Lehetővé teszi a rendszer, hogy az érintettek kérjék adataik törlését?
+ * A felhasználói beleegyezés visszavonása automatikus adattörlést kellene, hogy kiváltson?
+ * Beleegyezés nélkül vagy jogellenes módon gyűjtötték az adatokat?
+ * Megfelelünk az adatvédelemre vonatkozó kormányzati szabályozásoknak?
+
+
+#### 2.6 Adathalmaz-torzítás
+
+Az adathalmaz- vagy [gyűjtési torzítás](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) azt jelenti, hogy az algoritmus fejlesztéséhez az adatok _nem reprezentatív_ részhalmazát választják ki, ami különböző csoportok esetében méltánytalan eredményekhez vezethet. A torzítás típusai közé tartozik a kiválasztási vagy mintavételi torzítás, az önkéntességi torzítás és a mérőeszközökből eredő torzítás. 
+
+Itt a következő kérdéseket érdemes megvizsgálni:
+
+ * Reprezentatív érintetti kört vontunk be?
+ * Megvizsgáltuk az összegyűjtött vagy rendszerezett adathalmazt különböző torzítások szempontjából?
+ * Enyhíthetjük vagy megszüntethetjük a feltárt torzításokat?
 
 #### 2.7 Adatminőség
 
-Az [adatminőség](https://lakefs.io/data-quality-testing/) azt vizsgálja, hogy az algoritmusaink fejlesztésére használt adatállomány mennyire érvényes, ellenőrizve, hogy a jellemzők és rekordok megfelelnek-e a pontosság és következetesség szintjének, amely az MI célnak szükséges.
+[Az adatminőség](https://lakefs.io/data-quality-testing/) az algoritmusaink fejlesztésére használt, rendszerezett adathalmaz érvényességét vizsgálja, és ellenőrzi, hogy a jellemzők és rekordok megfelelnek-e az MI-célunkhoz szükséges pontossági és következetességi követelményeknek.
 
-Vizsgálandó kérdések:
- * Rögzítettünk érvényes _jellemzőket_ az esettanulmányunkhoz?
- * Az adatokat _következetesen_ gyűjtöttük különböző forrásokból?
- * Az adatállomány _teljes_ a különböző körülmények vagy forgatókönyvek esetén?
- * Az információkat _pontos_ módon rögzítettük a valóság tükrözésére?
-#### 2.8 Az algoritmusok méltányossága
+Itt a következő kérdéseket érdemes megvizsgálni:
 
-Az [algoritmusok méltányossága](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) azt vizsgálja, hogy az algoritmus-tervezés rendszerszinten diszkriminál-e bizonyos adat-alanyok alcsoportjai ellen, ami [potenciális károkat](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) eredményezhet az _elosztásban_ (ahol erőforrásokat tagadnak meg vagy vonnak vissza az adott csoporttól) és a _szolgáltatás minőségében_ (ahol az MI nem olyan pontos egyes alcsoportok számára, mint másoknak).
+ * Érvényes _jellemzőket_ rögzítettünk az adott felhasználási esethez?
+ * Az adatrögzítés _következetesen_ történt a különböző adatforrásokban?
+ * Az adathalmaz _teljes_ a különböző feltételek és forgatókönyvek esetében?
+ * Az információkat _pontosan_ rögzítettük, a valóságot tükrözve?
 
-Itt megvizsgálandó kérdések:
- * Értékeltük-e a modell pontosságát különböző alcsoportok és feltételek esetén?
- * Átvizsgáltuk-e a rendszert a potenciális károk (pl. sztereotipizálás) szempontjából?
- * Felülvizsgálhatjuk-e az adatokat vagy újrataníthatjuk-e a modelleket a feltárt károk mérséklése érdekében?
+#### 2.8 Algoritmikus méltányosság
 
-További információkhoz böngésszen olyan forrásokat, mint az [MI méltányossági ellenőrzőlisták](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA).
+[Az algoritmikus méltányosság](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) azt vizsgálja, hogy az algoritmus tervezése szisztematikusan hátrányosan különböztet-e meg bizonyos érintetti alcsoportokat, ami [lehetséges károkat](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) okozhat az _erőforrások elosztásában,_ (amikor az adott csoporttól megtagadnak vagy visszatartanak erőforrásokat,) illetve a _szolgáltatás minőségében,_ (amikor az MI egyes alcsoportok esetében kevésbé pontos, mint másoknál.). 
 
-#### 2.9 Félrevezetés
+Itt a következő kérdéseket érdemes megvizsgálni:
 
-Az [adatok félrevezetése](https://www.sciencedirect.com/topics/computer-science/misrepresentation) arra vonatkozik, hogy vajon őszintén jelentett adatokról származó betekintéseket megtévesztő módon kommunikálunk-e a kívánt narratíva támogatása érdekében.
+ * Értékeltük a modell pontosságát különböző alcsoportok és körülmények esetében?
+ * Megvizsgáltuk a rendszert a lehetséges károk szempontjából, (például a sztereotipizálás miatt?)?
+ * Módosíthatjuk az adatokat vagy újrataníthatjuk a modelleket a feltárt károk enyhítésére?
 
-Itt megvizsgálandó kérdések:
- * Jelentünk-e hiányos vagy pontatlan adatokat?
- * Olyan módon vizualizáljuk-e az adatokat, hogy félrevezető következtetésekre jusson a közönség?
- * Szelektív statisztikai módszereket használunk-e az eredmények manipulálására?
- * Vannak-e alternatív magyarázatok, amelyek más következtetéshez vezethetnek?
+További információért tekintsd meg az olyan forrásokat, mint az [MI-méltányossági ellenőrzőlisták](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) .
 
-#### 2.10 Szabad választás illúziója
-A [szabad választás illúziója](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) akkor fordul elő, amikor a rendszer "választási architektúrái" döntéshozatali algoritmusokat használnak arra, hogy az embereket egy előnyben részesített eredmény felé tereljék, miközben úgy tűnik, hogy választási lehetőségeket és kontrollt adnak nekik. Ezek a [sötét mintázatok](https://www.darkpatterns.org/) társadalmi és gazdasági károkat okozhatnak a felhasználóknak. Mivel a felhasználói döntések befolyásolják a viselkedési profilokat, ezek a lépések potenciálisan alakíthatják a jövőbeli döntéseket, amelyek erősíthetik vagy meghosszabbíthatják ezen károk hatását.
+#### 2.9 Félrevezető ábrázolás
 
-Itt megvizsgálandó kérdések:
- * Értette-e a felhasználó a választás következményeit?
- * Tudott-e a felhasználó (alternatív) választási lehetőségekről és azok előnyeiről, hátrányairól?
- * Meg tudja-e a felhasználó később fordítani az automatikus vagy befolyásolt döntést?
+[Az adatok félrevezető ábrázolása](https://www.sciencedirect.com/topics/computer-science/misrepresentation) annak vizsgálatát jelenti, hogy a kívánt narratíva alátámasztásához megtévesztő módon közvetítjük-e az őszintén jelentett adatokból származó elemzéseket. 
+
+Itt a következő kérdéseket érdemes megvizsgálni:
+
+ * Hiányos vagy pontatlan adatokat közlünk?
+ * Úgy jelenítjük meg az adatokat, hogy azok félrevezető következtetésekhez vezessenek?
+ * Szelektív statisztikai módszereket alkalmazunk az eredmények manipulálására?
+ * Léteznek-e olyan alternatív magyarázatok, amelyek más következtetésre vezethetnek?
+
+#### 2.10 Szabad választás
+
+A [szabad választás illúziója](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) akkor jön létre, amikor a rendszerek „választási architektúrái” döntéshozó algoritmusokat használnak arra, hogy az embereket egy előnyben részesített kimenetel felé tereljék, miközben úgy tűnik, hogy választási lehetőségeket és irányítást biztosítanak számukra. Ezek a [sötét mintázatok](https://www.darkpatterns.org/) társadalmi és gazdasági károkat okozhatnak a felhasználóknak. Mivel a felhasználói döntések hatással vannak a viselkedési profilokra, ezek a tevékenységek befolyásolhatják a későbbi választásokat, és felerősíthetik vagy kiterjeszthetik az említett károk hatását.
+
+Itt a következő kérdéseket érdemes megvizsgálni:
+
+ * Megértette a felhasználó a választás következményeit?
+ * Tisztában volt a felhasználó az (alternatív) választási lehetőségekkel, valamint azok előnyeivel és hátrányaival?
+ * Visszavonhatja-e a felhasználó később az automatizált vagy befolyásolt választását?
 
 ### 3. Esettanulmányok
 
-Ahhoz, hogy ezeket az etikai kihívásokat valós világban értelmezzük, hasznos megnézni olyan esettanulmányokat, amelyek kiemelik az egyénekre és a társadalomra gyakorolt potenciális károkat és következményeket, amikor ezen etikai megsértések figyelmen kívül maradnak.
+Ahhoz, hogy ezeket az etikai kihívásokat valós kontextusba helyezzük, érdemes olyan esettanulmányokat megvizsgálni, amelyek rávilágítanak az egyénekre és a társadalomra leselkedő lehetséges veszélyekre és következményekre, ha figyelmen kívül hagyják az etikai szabályok megsértését. 
 
 Íme néhány példa:
 
 | Etikai kihívás | Esettanulmány  | 
 |--- |--- |
-| **Tájékozott beleegyezés** | 1972 - [Tuskegee szifilisz tanulmány](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - A tanulmányban résztvevő afroamerikai férfiaknak ingyenes orvosi ellátást ígértek, _de megtévesztették_ őket a kutatók, akik nem tájékoztatták őket diagnózisukról vagy a kezelés elérhetőségéről. Sok alany meghalt, partnerük vagy gyermekeik érintettek voltak; a tanulmány 40 évig tartott. | 
-| **Adatvédelem** | 2007 - A [Netflix adatversenye](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) 10 millió anonimizált filmértékelést biztosított 50 ezer ügyféltől a kutatók számára a ajánlóalgoritmusok fejlesztéséhez. Azonban a kutatók képesek voltak összekapcsolni az anonimizált adatokat személyazonosításra alkalmas külső adatkészletekkel (pl. IMDb hozzászólások) – lényegében "de-anonimizálva" bizonyos Netflix előfizetőket.|
-| **Gyűjtési torzítás**  | 2013 - Boston városa kifejlesztette a [Street Bump](https://www.boston.gov/transportation/street-bump) nevű alkalmazást, amely lehetővé tette az állampolgároknak, hogy kátyúkat jelentsenek, ezzel jobb úti adatokat adva a városnak a problémák felderítéséhez és javításához. Azonban [az alacsonyabb jövedelmű csoportoknak kevesebb hozzáférésük volt autókhoz és telefonokhoz](https://hbr.org/2013/04/the-hidden-biases-in-big-data), így az ő útproblémáik láthatatlanok maradtak ebben az appban. A fejlesztők együttműködtek akadémikusokkal az _egyenlő hozzáférés_ és a digitális szakadék kérdéseinek kezelésére a méltányosság érdekében. |
-| **Algoritmikus méltányosság**  | 2018 - Az MIT [Gender Shades tanulmány](http://gendershades.org/overview.html) azonosító AI termékek nemi osztályozási pontosságát értékelte, feltárva a nők és színes bőrűek pontossági hiányosságait. Egy [2019-es Apple Card](https://www.wired.com/story/the-apple-card-didnt-see-genderand-thats-the-problem/) kevesebb hitelt kínált nőknek, mint férfiaknak. Mindkettő az algoritmikus torzításból eredő társadalmi-gazdasági károkat példáz.|
-| **Adathamisítás** | 2020 - A [Georgia Köztársaság Egészségügyi Minisztériuma COVID-19 grafikonokat tett közzé](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening), amelyek látszólag megtévesztették a polgárokat a megerősített esetek trendjeiről az x-tengely nem kronologikus sorrendjével. Ez a vizualizációs trükkök által megvalósított félrevezetést mutatja be. |
-| **Szabad választás illúziója** | 2020 - Az ABCmouse tanulóalkalmazás [10 millió dollárt fizetett az FTC panasz rendezésére](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/), mivel a szülőket csapdába ejtették, fizetésre kényszerítve olyan előfizetésekért, amelyeket nem tudtak lemondani. Ez a választási architektúrák sötét mintáit illusztrálja, ahol a felhasználókat potenciálisan káros döntések felé terelték. |
-| **Adatvédelem és felhasználói jogok** | 2021 - A Facebook [adatvédelmi incidens](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) 530 millió felhasználó adatait tette hozzáférhetővé, aminek következtében 5 milliárd dolláros kártérítést fizettek az FTC-nek. Azonban megtagadta a felhasználók értesítését az incidensről, megsértve a felhasználói jogokat az adatátláthatóság és hozzáférés terén. |
+| **Tájékozott beleegyezés** | 1972 - [Tuskegee-i szifiliszkísérlet](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - A vizsgálatban részt vevő afroamerikai férfiaknak ingyenes orvosi ellátást ígértek, _de megtévesztették őket_ azok a kutatók, akik nem tájékoztatták a résztvevőket a diagnózisukról és az elérhető kezelésekről. Sok résztvevő meghalt, partnereikre vagy gyermekeikre is hatással volt a vizsgálat; a kutatás 40 évig tartott. | 
+| **Adatvédelem** |  2007 – A [Netflix adatszolgáltatási versenye](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) a kutatók rendelkezésére bocsátott _10 millió anonimizált filmértékelést 50 ezer ügyféltől,_ hogy segítsenek javítani az ajánlóalgoritmusokon. A kutatók azonban képesek voltak összekapcsolni az anonimizált adatokat a személyazonosításra alkalmas adatokkal a _külső adatkészletekben,_ (például az IMDb-kommentekben,) így gyakorlatilag „visszafejtették” egyes Netflix-előfizetők anonimitását.|
+| **Mintavételi torzítás**  | 2013-ban Boston városa [kifejlesztette a Street Bump alkalmazást,](https://www.boston.gov/transportation/street-bump)amellyel a lakosok bejelenthették az úthibákat, így a város jobb úthálózati adatokhoz jutott a problémák felderítéséhez és kijavításához. Azonban [az alacsonyabb jövedelmű csoportok tagjai kevésbé fértek hozzá autókhoz és telefonokhoz,](https://hbr.org/2013/04/the-hidden-biases-in-big-data)így az ő úthálózati problémáik láthatatlanok maradtak az alkalmazás számára. A fejlesztők tudományos szakemberekkel együtt dolgoztak azon, hogy foglalkozzanak az _méltányos hozzáférés és a digitális szakadék_ által felvetett méltányossági kérdésekkel. |
+| **Algoritmikus méltányosság** | 2018-ban a [Gender Shades tanulmány](http://gendershades.org/overview.html) a kereskedelmi osztályozók hibaarányának eltéréseit mérte a vizsgált bőrtónus- és bináris nemi csoportok között. Az Apple Carddal kapcsolatos, 2019-es külön panaszok méltányossági aggályokat vetettek fel; a [New York-i szabályozó hatóság 2021-es vizsgálata](https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231) nem **talált** bizonyítékot jogellenes megkülönböztetésre, de átláthatósági és ügyfélszolgálati hiányosságokat állapított meg. Különítsük el egymástól a vádat, a mért eltérést és a jogi megállapítást. |
+| **Az adatok félrevezető bemutatása** | 2020-ban a [Georgia állam közegészségügyi minisztériuma COVID-19-diagramokat tett közzé,](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) amelyek a megerősített esetek alakulásáról félrevezető képet adhattak, mivel a vízszintes tengelyen nem időrendi sorrendben szerepeltek az adatok. Ez jól példázza, hogyan lehet vizualizációs trükkökkel félrevezetni. |
+| **A szabad választás illúziója** | 2020-ban a tanulási alkalmazás, a [ABCmouse 10 millió dolláros $egyezséget kötött az FTC panaszának rendezésére,](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) amely szerint a szülőket olyan előfizetések fizetésére kényszerítették, amelyeket nem tudtak lemondani. Ez a választási helyzetekben alkalmazott sötét mintákat példázza: a felhasználókat potenciálisan káros döntések felé terelték. |
+| **Adatvédelem és felhasználói jogok** | 2021-ben arról számoltak be, hogy [több mint 530 millió Facebook-felhasználó adatai kerültek nyilvánosságra,](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) ami kérdéseket vetett fel az értesítéssel és az átláthatósággal kapcsolatban. Ez nem azonos a különálló, [2019 $5 milliárd dolláros FTC-adatvédelmi egyezséggel.](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook)Különítsük el egymástól a dokumentált eseményeket, a jogi megállapításokat és a saját etikai értékelésünket. |
 
-Szeretne még több esettanulmányt felfedezni? Tekintse meg ezeket a forrásokat:
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - etikai dilemmák különböző iparágakban.
-* [Adattudomány etika kurzus](https://www.coursera.org/learn/data-science-ethics#syllabus) - mérföldkő esettanulmányok bemutatása.
-* [Hol mentek félre a dolgok](https://deon.drivendata.org/examples/) - deon ellenőrzőlista példákkal.
+Szeretnél további esettanulmányokat megismerni? Nézd meg ezeket a forrásokat:
 
-> 🚨 Gondolkodjon el az Ön által látott esettanulmányokon – tapasztalt vagy érintett volt-e hasonló etikai kihívásban az életében? Tud-e legalább egy másik olyan esettanulmányt megnevezni, amely az ebben a fejezetben tárgyalt etikai kihívások egyikét illusztrálja?
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) – etikai dilemmák különböző iparágakban. 
+* [Adattudományi etika kurzus](https://www.coursera.org/learn/data-science-ethics#syllabus) – jelentős esettanulmányok bemutatása.
+* [Ahol félresiklottak a dolgok](https://deon.drivendata.org/examples/) – Deon ellenőrzőlista példákkal
+
+> 🚨 Gondolj az általad megismert esettanulmányokra – találkoztál már hasonló etikai kihívással az életedben, vagy érintett voltál benne? Eszedbe jut legalább egy másik esettanulmány, amely szemlélteti az ebben a fejezetben tárgyalt etikai kihívások egyikét?
 
 ## Alkalmazott etika
 
-Beszéltünk etikai fogalmakról, kihívásokról és esettanulmányokról valós környezetben. De hogyan kezdjünk neki az etikai alapelvek és gyakorlatok _alkalmazásának_ a projektjeinkben? És hogyan _operacionalizáljuk_ ezeket a gyakorlatokat a jobb irányítás érdekében? Vizsgáljunk meg néhány valós megoldást:
+Beszéltünk az etikai fogalmakról és kihívásokról, valamint valós környezetben játszódó esettanulmányokról. De hogyan kezdjünk hozzá az _alkalmazásukhoz_ az etikai alapelveknek és gyakorlatoknak a projektjeinkben? És hogyan _ültethetjük át a gyakorlatba_ ezeket a gyakorlatokat a jobb irányítás érdekében? Nézzünk meg néhány valós megoldást: 
 
-### 1. Szakmai kódexek
+### 1. Szakmai etikai kódexek
 
-A szakmai kódexek egy lehetőség arra, hogy a szervezetek „ösztönözzék” tagjaikat etikai alapelveik és küldetésük támogatására. A kódexek _erkölcsi irányelvek_ a szakmai viselkedéshez, segítve az alkalmazottakat vagy tagokat olyan döntések meghozatalában, amelyek összehangban vannak a szervezetük elveivel. Csak annyira hatékonyak, amennyire a tagok önkéntes betartása, azonban sok szervezet további jutalmakat és büntetéseket is kínál a betartás motiválására.
+A szakmai etikai kódexek lehetőséget kínálnak arra, hogy a szervezetek „ösztönözzék” tagjaikat etikai alapelveik és küldetésnyilatkozatuk követésére. A kódexek _erkölcsi iránymutatások_ a szakmai magatartáshoz: segítenek az alkalmazottaknak vagy a tagoknak olyan döntéseket hozni, amelyek összhangban állnak a szervezet alapelveivel. Hatékonyságuk azonban a tagok önkéntes betartásától függ; sok szervezet további jutalmakkal és büntetésekkel ösztönzi a szabályok betartását.
 
 Példák:
 
- * [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) etikai kódex
- * [Data Science Association](http://datascienceassn.org/code-of-conduct.html) magatartási kódex (2013-ban létrehozva)
- * [ACM Etikai és szakmai magatartási kódex](https://www.acm.org/code-of-ethics) (1993 óta)
+ * [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Etikai kódex
+ * [Data Science Association](http://datascienceassn.org/code-of-conduct.html) Magatartási kódex (2013-ban készült)
+ * [Az ACM etikai és szakmai magatartási kódexe](https://www.acm.org/code-of-ethics) (1993 óta)
 
-> 🚨 Tagja Ön valamilyen mérnöki vagy adattudományi szervezetnek? Nézze meg honlapjukat, hogy van-e professzionális etikai kódexük. Mit mond ez az etikai elveikről? Hogyan „ösztönzik” a tagokat a kódex követésére?
+> 🚨 Tagja vagy valamely mérnöki vagy adattudományi szakmai szervezetnek? Nézd meg a weboldalukat, hogy meghatároznak-e szakmai etikai kódexet. Mit árul el ez az etikai alapelveikről? Hogyan „ösztönzik” a tagjaikat a kódex betartására?
 
 ### 2. Etikai ellenőrzőlisták
 
-Míg a szakmai kódexek a gyakorlók részéről megkövetelt _etikus viselkedést_ határozzák meg, [ismert korlátozásaik vannak](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) a végrehajtásban, különösen nagyszabású projektek esetén. Ehelyett sok adattudományi szakértő az ellenőrzőlistákat [ajanlja](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), amelyek képesek **összekapcsolni az elveket a gyakorlatokkal** determinisztikusabb és cselekvésre alkalmas módon.
+Míg a szakmai kódexek meghatározzák a szakemberektől elvárt _etikus magatartást,_ a betartatásuknak [ismert korlátai vannak,](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) különösen nagy léptékű projektek esetén. Ehelyett számos adattudományi szakértő [ellenőrzőlisták használatát javasolja,](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md)amelyek **az alapelveket a gyakorlatba ültetik át,** átláthatóbb és végrehajthatóbb módon. 
 
-Az ellenőrzőlisták kérdéseket „igen/nem” feladatokká alakítanak, amelyeket működtetni lehet, lehetővé téve, hogy nyomon kövessék őket a szokásos termékkiadási munkafolyamat részeként.
+Az ellenőrzőlisták a kérdéseket „igen/vagy nem” típusú feladatokká alakítják, amelyek a gyakorlatba ültethetők, és a szokásos termékkiadási munkafolyamatok részeként nyomon követhetők. 
 
 Példák:
- * [Deon](https://deon.drivendata.org/) – általános célú adat-etikai ellenőrzőlista, amelyet ipari ajánlásokból hoztak létre, parancssori eszközzel a könnyű integrációhoz.
- * [Adatvédelmi Audit Ellenőrzőlista](https://cyber.harvard.edu/ecommerce/privacyaudit.html) – általános útmutatást nyújt az információkezelési gyakorlatokra jogi és társadalmi kockázatok szempontjából.
- * [MI Méltányossági Ellenőrzőlista](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) – MI szakemberek készítették az igazságossági ellenőrzések integrálás támogatására az MI fejlesztési ciklusába.
- * [22 kérdés az adat- és MI etikában](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) – nyíltabb keretrendszer, elsősorban az etikai kérdések kezdeti feltérképezésére tervezve a tervezés, kivitelezés és szervezeti környezetekben.
 
-### 3. Etikai szabályozások
+ * [Deon](https://deon.drivendata.org/) – általános célú adattudományi etikai ellenőrzőlista, amelyet az [iparági ajánlások alapján](https://deon.drivendata.org/#checklist-citations) készítettek, és a könnyű integrációhoz parancssori eszköz is tartozik hozzá.
+ * [Adatvédelmi audit ellenőrzőlistája](https://cyber.harvard.edu/ecommerce/privacyaudit.html) – általános útmutatást nyújt az információkezelési gyakorlatokhoz, figyelembe véve a jogi és társadalmi kockázatokat.
+ * [MI-méltányossági ellenőrzőlista](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) – MI-szakemberek készítették, hogy segítsék a méltányossági ellenőrzések bevezetését és integrálását az MI-fejlesztési ciklusokba.
+ * [22 etikai kérdés az adatokkal és a mesterséges intelligenciával kapcsolatban](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) – nyitottabb keretrendszer, amely a tervezés, a megvalósítás és a szervezeti környezet etikai kérdéseinek kezdeti feltárását segíti.
 
-Az etika a megosztott értékek definiálásáról és a helyes cselekvések _önkéntes_ végrehajtásáról szól. A **megfelelés** a törvény betartását jelenti, ha és ahol ez előírt. Az **irányítás** tágabb értelemben minden olyan tevékenységet lefed, ahogyan a szervezetek működnek az etikai elvek érvényesítésére és a jogszabályok betartására.
+### 3. Etikai szabályozás
 
-Ma az irányítás két formában valósul meg a szervezetekben. Először is, az **etikus MI** elveinek meghatározásáról és az alkalmazás operatív gyakorlatairól van szó minden MI-hez kapcsolódó projektben. Másodszor, a működési területein kötelező érvényű **adatvédelmi szabályozások** betartásáról van szó.
+Az etika közös értékek meghatározásáról és a helyes cselekvésről szól, _önkéntesen._. **A megfelelés** ezzel szemben azt jelenti, hogy _betartjuk a törvényeket,_ amennyiben és ahol ilyenek meghatározásra kerültek. **Az irányítás** tágabb értelemben magában foglal minden olyan szervezeti működési módot, amely az etikai alapelvek érvényesítését és a hatályos törvények betartását szolgálja.
 
-Adatvédelmi és privát szféra szabályozások példái:
+Napjainkban a szervezeti irányításnak két formája van. Egyrészt az **etikus MI** alapelveinek meghatározását és olyan gyakorlatok kialakítását jelenti, amelyek lehetővé teszik ezek alkalmazását a szervezet minden MI-hez kapcsolódó projektjében. Másrészt a működési területeken érvényes, kormányzati előírásoknak való megfelelést jelenti, beleértve az összes **adatvédelmi szabályozást** .
 
- * `1974`, az [USA adatvédelmi törvénye](https://www.justice.gov/opcl/privacy-act-1974) - szabályozza a _szövetségi kormány_ személyes adatok gyűjtését, használatát és közzétételét.
- * `1996`, az [USA egészségbiztosítási felelősség és hordozhatóság törvénye (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) - védi a személyes egészségügyi adatokat.
- * `1998`, az [USA gyermekek online adatvédelmi törvénye (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - védi a 13 év alatti gyermekek adatvédelmét.
- * `2018`, az [Általános adatvédelmi rendelet (GDPR)](https://gdpr-info.eu/) - felhasználói jogokat, adatvédelmet és privát szférát biztosít.
- * `2018`, a [Kaliforniai fogyasztói adatvédelem törvénye (CCPA)](https://www.oag.ca.gov/privacy/ccpa) - több felhasználói _jogot_ ad a személyes adatok kezelésére.
- * `2021`, Kína új [személyes adatok védelméről szóló törvénye](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) amely az egyik legerősebb online adatvédelmi szabályozást hozta létre világszerte.
+Példák az adatvédelmi szabályozásokra:
 
-> 🚨 Az Európai Unió által meghatározott GDPR (Általános Adatvédelmi Rendelet) továbbra is az egyik legbefolyásosabb adatvédelmi szabályozás. Tudta, hogy 8 különböző [felhasználói jogot](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) is meghatároz a digitális adatvédelem és az egyéni személyes adatok védelmére? Ismerje meg ezeket és hogy miért fontosak.
+ * `1974`, [Az Egyesült Államok adatvédelmi törvénye](https://www.justice.gov/opcl/privacy-act-1974) – szabályozza a _szövetségi kormány._ személyes adatok gyűjtését, felhasználását és nyilvánosságra hozatalát.
+ * `1996`, [Az Egyesült Államok egészségbiztosítási adatok hordozhatóságáról és elszámoltathatóságáról szóló törvénye (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) – védi a személyes egészségügyi adatokat.
+ * `1998`, [Az Egyesült Államok gyermekek online adatvédelméről szóló törvénye (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) – védi a 13 év alatti gyermekek adatainak bizalmasságát.
+ * `2018`, [Általános adatvédelmi rendelet (GDPR)](https://gdpr-info.eu/) – felhasználói jogokat, adatvédelmet és a személyes adatok bizalmasságát biztosítja.
+ * `2018`, [Kaliforniai fogyasztói adatvédelmi törvény (CCPA)](https://www.oag.ca.gov/privacy/ccpa) nagyobb mértékű _jogokat_ biztosít a fogyasztóknak a (személyes) adataik felett.
+ * `2021`, Kína [személyes adatok védelméről szóló törvénye](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) 2021. november 1-jén lépett hatályba. Ez történelmi mérföldkő, nem pedig az összes jelenlegi kötelezettség összefoglalása. Ellenőrizd az adott joghatóságban és időpontban érvényes törvényt és hatósági iránymutatásokat.
+
+> 🚨 Az Európai Unió alkotta meg a GDPR-t, azaz az (általános adatvédelmi rendeletet,) amely ma is az egyik legnagyobb hatású adatvédelmi szabályozás. Tudtad, hogy [8 felhasználói jogot](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) is meghatároz a polgárok digitális adatainak és személyes adatainak védelmére? Ismerd meg ezeket, és azt is, miért fontosak.
+
 
 ### 4. Etikai kultúra
 
-Fontos megjegyezni, hogy továbbra is van egy kézzelfoghatatlan szakadék a _megfelelés_ (azaz a „jog betűje” szerinti megfelelő cselekvés) és a [rendszerszintű problémák kezelése](https://www.coursera.org/learn/data-science-ethics/home/week/4) között (például kicsontosodás, információs aszimmetria, elosztási igazságtalanságok), amelyek felgyorsíthatják az MI fegyverként való használatát.
+Fontos megjegyezni, hogy továbbra is fennáll egy nehezen megragadható szakadék a _megfelelés,_ (vagyis a „törvény betűjének” teljesítéséhez szükséges lépések megtétele,) és a következők kezelése között: [rendszerszintű problémák,](https://www.coursera.org/learn/data-science-ethics/home/week/4) (például a megmerevedés, az információs aszimmetria és az elosztási igazságtalanság,) amelyek felgyorsíthatják a mesterséges intelligencia fegyverként való felhasználását. 
 
-Utóbbiak megkövetelik az [etikai kultúrák közös megalkotását](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f), amelyek érzelmi kapcsolatokat és egységes, megosztott értékeket építenek ki _a szervezetek között_ az iparágban. Ez igényli a szervezetekben az [etikai adatkezelési kultúrák formalizálását](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture), amely lehetővé teszi, hogy _bárki_ [meghúzza az Andon zsinórt](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (hogy korán etikai kérdéseket vethessen fel a folyamatban) és hogy az _etikai értékelések_ (pl. toborzásnál) alapvető kritériummá váljanak az MI projektek csapatainak alakításakor.
+Ez utóbbihoz [az etikai kultúra közös kialakítását célzó együttműködő megközelítésekre van szükség,](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) amelyek érzelmi kötődést és egységes, közös értékeket alakítanak ki _a szervezetekben_ és az iparágban. Ehhez több [formalizált adattudományi etikai kultúrára](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) van szükség a szervezetekben, hogy _bárki_ meghúzhassa [az Andon-zsinórt,](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (és már korán felhívhassa a figyelmet az etikai aggályokra,) valamint hogy az _etikai értékelések_ (– például a felvételi folyamatokban –) az MI-projektek csapatainak összeállításakor alapvető kritériummá váljanak.
 
 ---
+
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
-## Áttekintés és önálló tanulás
 
-Tanfolyamok és könyvek segítenek megérteni az alapvető etikai fogalmakat és kihívásokat, míg esettanulmányok és eszközök támogatják az alkalmazott etika gyakorlatát a valós környezetben. Íme néhány erőforrás a kezdéshez.
+## Áttekintés és önálló tanulás 
 
-* [Gépi tanulás kezdőknek](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - leckéje a méltányosságról, a Microsofttól.
-* [A felelős MI alapelvei](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) – ingyenes tanulási útvonal a Microsoft Learn-től.
-* [Etika és adattudomány](https://resources.oreilly.com/examples/0636920203964) – O'Reilly E-könyv (M. Loukides, H. Mason és társai)
-* [Adattudomány etika](https://www.coursera.org/learn/data-science-ethics#syllabus) – online tanfolyam a Michigan Egyetemtől.
-* [Etika kibontva](https://ethicsunwrapped.utexas.edu/case-studies) – esettanulmányok a Texas Egyetemről.
+A kurzusok és könyvek segítenek megérteni az etika alapvető fogalmait és kihívásait, míg az esettanulmányok és eszközök a valós környezetben alkalmazott etikai gyakorlatokat mutatják be. Íme néhány forrás, amely jó kiindulópont lehet.
 
-# Feladat 
+* [Gépi tanulás kezdőknek](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) – lecke a méltányosságról a Microsofttól.
+* [A felelős MI alapelvei](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) – ingyenes tanulási útvonal a Microsoft Learntől.
+* [Etika és adattudomány](https://resources.oreilly.com/examples/0636920203964) – O'Reilly e-könyv (M. Loukides, H. Mason és mások)
+* [Adattudományi etika](https://www.coursera.org/learn/data-science-ethics#syllabus) – online kurzus a Michigani Egyetemtől.
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) – esettanulmányok a Texasi Egyetemtől.
 
-[Írj egy adatetikai esettanulmányt](assignment.md)
+## Feladat
+
+[Írj egy esettanulmányt az adattudomány etikájáról](assignment.md)
 
 ---
 

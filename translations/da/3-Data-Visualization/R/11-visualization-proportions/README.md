@@ -2,45 +2,48 @@
 
 |![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/da/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Visualisering af proportioner - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
+|Visualisering af proportioner – _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 
-I denne lektion vil du bruge et naturfokuseret datasæt til at visualisere proportioner, såsom hvor mange forskellige typer svampe der findes i et givet datasæt om champignoner. Lad os udforske disse fascinerende svampe ved hjælp af et datasæt fra Audubon, der indeholder detaljer om 23 arter af lamelsvampe i Agaricus- og Lepiota-familierne. Du vil eksperimentere med lækre visualiseringer som:
+I denne lektion skal du visualisere **proportioner**: kategoritællinger divideret med det samlede antal observationer. Svampedatasættet Agaricus/Lepiota indeholder 8.124 hypotetiske prøver med 23 kolonner. Antallet af rækker er ikke et antal forskellige arter eller et estimat af deres forekomst i naturen.
+
+Disse prøver er til læring af dataanalyse, ikke til at afgøre, om en rigtig svamp er sikker at spise. Du skal sammenligne tre måder at vise dele af en helhed på:
 
 - Cirkeldiagrammer 🥧
-- Donutdiagrammer 🍩
+- Ringdiagrammer 🍩
 - Vaffeldiagrammer 🧇
 
-> 💡 Et meget interessant projekt kaldet [Charticulator](https://charticulator.com) fra Microsoft Research tilbyder en gratis drag-and-drop-grænseflade til datavisualiseringer. I en af deres tutorials bruger de også dette champignondatasæt! Så du kan udforske dataene og lære biblioteket samtidig: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Brug ggplot2-eksemplerne i denne lektion til at udforske svampedatasættet. Microsofts [Charticulator-repository](https://github.com/microsoft/charticulator) er arkiveret; dets historiske vejledninger er ikke en påkrævet eller vedligeholdt læringssti.
 
-## [Quiz før lektionen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-## Lær dine champignoner at kende 🍄
+## Lær dine svampe at kende 🍄
 
-Champignoner er meget interessante. Lad os importere et datasæt for at studere dem:
+Start R i denne lektionsmappe med `ggplot2` og `dplyr` allerede installeret; se [vejledningen til opsætning og validering af R](../README.md). Disse hypotetiske svampeprøver lærer dig analyse, ikke sikker identifikation eller spiselighed. Lad os importere dem:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-En tabel bliver printet med nogle fantastiske data til analyse:
+
+Der udskrives en tabel med nogle gode data til analyse:
 
 
-| klasse    | hat-form  | hat-overflade | hat-farve | blå mærker | lugt     | lamel-tilknytning | lamel-afstand | lamel-størrelse | lamel-farve | stilk-form  | stilk-rod  | stilk-overflade-over-ring | stilk-overflade-under-ring | stilk-farve-over-ring | stilk-farve-under-ring | slør-type | slør-farve | ring-antal  | ring-type | spore-print-farve | population | habitat |
-| --------- | --------- | ------------- | --------- | ---------- | -------- | ----------------- | ------------- | --------------- | ----------- | ----------- | ---------- | ------------------------ | ------------------------ | --------------------- | --------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Giftig    | Konveks   | Glat          | Brun      | Blå mærker | Stikkende| Fri              | Tæt           | Smal            | Sort        | Udvidende   | Lige       | Glat                     | Glat                     | Hvid                  | Hvid                  | Delvis    | Hvid       | En          | Hængende | Sort              | Spredt     | Urban   |
-| Spiselig  | Konveks   | Glat          | Gul       | Blå mærker | Mandel   | Fri              | Tæt           | Bred            | Sort        | Udvidende   | Klub       | Glat                     | Glat                     | Hvid                  | Hvid                  | Delvis    | Hvid       | En          | Hængende | Brun              | Talrig     | Græsarealer |
-| Spiselig  | Klokke    | Glat          | Hvid      | Blå mærker | Anis     | Fri              | Tæt           | Bred            | Brun        | Udvidende   | Klub       | Glat                     | Glat                     | Hvid                  | Hvid                  | Delvis    | Hvid       | En          | Hængende | Brun              | Talrig     | Enge |
-| Giftig    | Konveks   | Skællet       | Hvid      | Blå mærker | Stikkende| Fri              | Tæt           | Smal            | Brun        | Udvidende   | Lige       | Glat                     | Glat                     | Hvid                  | Hvid                  | Delvis    | Hvid       | En          | Hængende | Sort              | Spredt     | Urban 
-| Spiselig  | Konveks   | Glat          | Grøn      | Ingen blå mærker | Ingen | Fri              | Overfyldt     | Bred            | Sort        | Taperende   | Lige       | Glat                     | Glat                     | Hvid                  | Hvid                  | Delvis    | Hvid       | En          | Flygtig  | Brun              | Rigelig    | Græsarealer |
-| Spiselig  | Konveks   | Skællet       | Gul       | Blå mærker | Mandel   | Fri              | Tæt           | Bred            | Brun        | Udvidende   | Klub       | Glat                     | Glat                     | Hvid                  | Hvid                  | Delvis    | Hvid       | En          | Hængende | Sort              | Talrig     | Græsarealer |
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
       
-Med det samme bemærker du, at alle data er tekstuelle. Du skal konvertere disse data for at kunne bruge dem i et diagram. Faktisk er de fleste af dataene repræsenteret som et objekt:
+Kolonnerne beskriver kategorier med tekst. Hvis du vil afbilde proportioner, skal du tælle rækkerne i hver kategori; du behøver ikke tildele kategorinavnene vilkårlige tal. `names()` viser kolonnenavnene, ikke deres datatyper. Som standard `read.csv()` erstatter bindestreger i kolonnenavne med punktummer, og derfor bruger koden `cap.color` i stedet for `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-Outputtet er:
+Resultatet er:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ Outputtet er:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Tag disse data og konverter 'klasse'-kolonnen til en kategori:
+
+Gruppér rækker efter kolonnen `class` og brug derefter `n()` til at tælle prøverne i hver gruppe:
 
 ```r
 library(dplyr)
@@ -66,112 +70,129 @@ grouped=mushrooms %>%
 ```
 
 
-Nu, hvis du printer champignondataene, kan du se, at de er blevet grupperet i kategorier baseret på den giftige/spiselige klasse:
+Udskriv det nye resumé `grouped`; de oprindelige rækker i `mushrooms` er stadig tilgængelige:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
 
-| klasse | antal |
+| class | count |
 | --------- | --------- |
-| Spiselig | 4208 |
-| Giftig   | 3916 |
+| Edible | 4208 |
+| Poisonous| 3916 |
 
 
 
-Hvis du følger rækkefølgen præsenteret i denne tabel for at oprette dine klassekategorilabels, kan du lave et cirkeldiagram. 
+Hvis du følger rækkefølgen i denne tabel, når du opretter dine klasseetiketter, kan du lave et cirkeldiagram. 
 
-## Cirkeldiagram!
+## Cirkeldiagrammer!
+
+Et **cirkeldiagram** opdeler en cirkel i udsnit, der er proportionale med antallene. De to klasser udgør tilsammen alle 8.124 prøver: 51,8 % spiselige og 48,2 % giftige. Placer tabellen ved siden af diagrammet, så læserne ikke behøver at anslå værdier ud fra udsnittenes vinkler.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, et cirkeldiagram, der viser proportionerne af disse data baseret på de to klasser af champignoner. Det er ret vigtigt at få rækkefølgen af labels korrekt, især her, så sørg for at verificere rækkefølgen, som label-arrayet er bygget med!
+
+Voilà, et cirkeldiagram, der viser proportionerne i disse data fordelt på de to svampeklasser. Det er meget vigtigt at angive etiketterne i den rigtige rækkefølge, især her, så sørg for at kontrollere den rækkefølge, som etiketlisten oprettes i!
 
 ![cirkeldiagram](../../../../../translated_images/da/pie1-wb.685df063673751f4.webp)
 
-## Donuts!
+## Ringdiagrammer!
 
-Et lidt mere visuelt interessant cirkeldiagram er et donutdiagram, som er et cirkeldiagram med et hul i midten. Lad os se på vores data ved hjælp af denne metode.
+Et lidt mere visuelt interessant cirkeldiagram er et ringdiagram, som er et cirkeldiagram med et hul i midten. Lad os se på vores data med denne metode.
 
-Tag et kig på de forskellige habitater, hvor champignoner vokser:
+Se på de forskellige levesteder, hvor svampe vokser:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Outputtet er:
-| habitat| antal |
+
+Resultatet er:
+
+| habitat| count |
 | --------- | --------- |
-| Græsarealer | 2148 |
-| Blade       | 832 |
-| Enge        | 292 |
-| Stier       | 1144 |
-| Urban       | 368 |
-| Affald      | 192 |
-| Skov        | 3148 |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
 
 
-Her grupperer du dine data efter habitat. Der er 7 listede, så brug dem som labels til dit donutdiagram:
+Her grupperer du dine data efter levested. Der er syv angivet, så brug dem som etiketter til dit ringdiagram:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![donutdiagram](../../../../../translated_images/da/donut-wb.34e6fb275da9d834.webp)
+![ringdiagram](../../../../../translated_images/da/donut-wb.34e6fb275da9d834.webp)
 
-Denne kode bruger de to biblioteker - ggplot2 og webr. Ved at bruge PieDonut-funktionen fra webr-biblioteket kan vi nemt oprette et donutdiagram!
+Denne kode bruger kun ggplot2: En stablet søjle bliver til en ring i polære koordinater. Etiketterne kommer fra den samme kolonne for levested som antallene.
 
-Donutdiagrammer i R kan også laves ved kun at bruge ggplot2-biblioteket. Du kan lære mere om det [her](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) og prøve det selv.
+For syv kategorier er et mærket vandret søjlediagram ofte lettere at sammenligne end udsnit. Behold tabellen med antallene for levesteder ved siden af et af diagrammerne, så værdierne fortsat er tilgængelige uden at skulle støtte sig til farverne.
 
-Nu hvor du ved, hvordan du grupperer dine data og derefter viser dem som cirkel- eller donutdiagrammer, kan du udforske andre typer diagrammer. Prøv et vaffeldiagram, som er en anderledes måde at udforske mængder på.
+Nu hvor du ved, hvordan du grupperer dine data og viser dem som et cirkel- eller ringdiagram, kan du udforske andre diagramtyper. Prøv et vaffeldiagram, som blot er en anden måde at udforske mængder på.
+
 ## Vaffeldiagrammer!
 
-Et 'vaffel'-type diagram er en anderledes måde at visualisere mængder som et 2D-array af firkanter. Prøv at visualisere de forskellige mængder af champignonhatfarver i dette datasæt. For at gøre dette skal du installere et hjælpebibliotek kaldet [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) og bruge det til at generere din visualisering:
+Et vaffeldiagram viser proportioner som et gitter af firkanter. Vi kan lave det med ggplot2, som allerede er indlæst, uden at installere en anden pakke under analysen.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-Vælg et segment af dine data til gruppering:
+Vælg et udsnit af dine data, som du vil gruppere:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Opret et vaffeldiagram ved at oprette labels og derefter gruppere dine data:
+Lav et vaffeldiagram ved at oprette etiketter og derefter gruppere dine data:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Ved hjælp af et vaffeldiagram kan du tydeligt se proportionerne af hatfarver i dette champignondatasæt. Interessant nok er der mange champignoner med grønne hatte!
+Metoden med største rest starter med hele felter og fordeler derefter de resterende felter til de største brøkdele. De 1.000 felter udgør tilsammen 100 %; hver kategori afviger fra sin præcise andel med mindre end ét felt. Farvenavnene er knyttet til kategorierne, ikke til en antaget sorteringsrækkefølge.
 
 ![vaffeldiagram](../../../../../translated_images/da/waffle.aaa75c5337735a6e.webp)
 
-I denne lektion lærte du tre måder at visualisere proportioner på. Først skal du gruppere dine data i kategorier og derefter beslutte, hvilken der er den bedste måde at vise dataene på - cirkel, donut eller vaffel. Alle er lækre og giver brugeren et øjeblikkeligt overblik over et datasæt.
+Du har øvet dig i tre måder at vise dele af en helhed på. Før du vælger en af dem, skal du kontrollere, at kategorierne ikke overlapper, og at deres antal summerer til det angivne totalantal. Sørg for, at de nøjagtige antal er tilgængelige, og brug et søjlediagram, når præcise sammenligninger er vigtigere end at vise dele af en helhed.
 
 ## 🚀 Udfordring
 
-Prøv at genskabe disse lækre diagrammer i [Charticulator](https://charticulator.com).
-## [Quiz efter lektionen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Brug ggplot2 til at sammenligne antallene for de samme kategorier i et cirkeldiagram og et søjlediagram. Sørg for, at kategorietiketter og farver er ens, og forklar, hvilket diagram der gør små forskelle lettere at sammenligne.
 
-## Gennemgang & Selvstudie
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Nogle gange er det ikke indlysende, hvornår man skal bruge et cirkel-, donut- eller vaffeldiagram. Her er nogle artikler, du kan læse om emnet:
+## Gennemgang og selvstudium
+
+Det er ikke altid oplagt, hvornår man skal bruge et cirkel-, ring- eller vaffeldiagram. Her er nogle artikler om emnet:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -181,12 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Lav lidt research for at finde mere information om denne vanskelige beslutning.
+Undersøg emnet for at finde flere oplysninger om denne vanskelige beslutning.
+
 ## Opgave
 
-[Prøv det i Excel](assignment.md)
+[Prøv det i Excel](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

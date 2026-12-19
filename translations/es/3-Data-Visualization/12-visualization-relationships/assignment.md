@@ -1,14 +1,22 @@
-# Sumérgete en la colmena
+# Adéntrate en la colmena
 
 ## Instrucciones
 
-En esta lección comenzaste a explorar un conjunto de datos sobre las abejas y su producción de miel a lo largo de un período de tiempo que registró pérdidas en la población de colonias de abejas en general. Profundiza en este conjunto de datos y crea un cuaderno que pueda contar la historia de la salud de la población de abejas, estado por estado y año por año. ¿Descubres algo interesante en este conjunto de datos?
+En esta lección, exploraste datos sobre la producción de miel y el número de colonias entre 1998 y 2012. Crea un cuaderno que compare estados y años con al menos tres tipos de gráficos diferentes. Quienes sigan el itinerario de R pueden usar un script de R comentado con los mismos gráficos y explicaciones.
 
-## Criterios de evaluación
+Elige preguntas que los datos puedan responder: ¿cómo cambiaron la producción, el rendimiento por colonia o el precio nominal de un estado? Indica las unidades y explica si un resumen es un total, una media no ponderada o un rendimiento ponderado por número de colonias. Comprueba si falta cobertura por estado/y año antes de comparar los totales.
 
-| Ejemplar                                                                                                                                                 | Adecuado                                 | Necesita Mejorar                         |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| Se presenta un cuaderno con una historia anotada con al menos tres gráficos diferentes que muestran aspectos del conjunto de datos, estado por estado y año por año | Al cuaderno le falta uno de estos elementos | Al cuaderno le faltan dos de estos elementos |
+Incluye un hallazgo y una limitación. El número de colonias y el rendimiento de miel no son mediciones directas de la salud de las abejas individuales, las enfermedades ni el trastorno de colapso de las colonias. No describas una asociación como prueba de una causa ni extrapoles estos registros históricos al presente.
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+## Rúbrica
+
+| Sobresaliente                                                                                                                                               | Adecuado                                 | Necesita mejorar                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| Se presenta un cuaderno con una historia comentada y al menos tres gráficos diferentes que muestran distintos aspectos del conjunto de datos, comparando estados entre sí y años entre sí | Al cuaderno le falta uno de estos elementos | Al cuaderno le faltan dos de estos elementos |
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -4,42 +4,55 @@
 |:---:|
 |Datan määrittely - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-Data on faktoja, tietoa, havaintoja ja mittauksia, joita käytetään löytöjen tekemiseen ja perusteltujen päätösten tukemiseen. Datan piste on yksittäinen datapiste tietoaineistossa, joka on datapisteiden kokoelma. Tietoaineistot voivat olla eri muodoissa ja rakenteissa, ja ne perustuvat yleensä lähteeseensä eli mistä data on peräisin. Esimerkiksi yrityksen kuukausitulo saattaa olla taulukkolaskentaohjelmassa, mutta älykellon tuntikohtainen syketieto voi olla [JSON](https://stackoverflow.com/a/383699) -muodossa. On yleistä, että datatieteilijät työskentelevät erilaisten datatyyppien kanssa samassa tietoaineistossa.
+Data koostuu tosiasioista, havainnoista ja mittauksista, joita käytetään kysymysten tutkimiseen ja tietoon perustuvien päätösten tukemiseen. Yksi **datapiste** on yksittäinen havainto tai arvo **tietojoukossa**, toisiinsa liittyvien tietojen kokoelma. Tietojoukkojen muodot ja rakenteet vaihtelevat niiden lähteen ja käyttötarkoituksen mukaan. Esimerkiksi kuukausiansiot voivat olla taulukkolaskentatiedostossa, kun taas älykello voi tallentaa sykemittauksia JavaScript Object Notation -muodossa (**JSON**), joka on nimettyjä arvoja ja sisäkkäisiä objekteja sisältävä tekstimuoto. Yksi tietojoukko voi sisältää useita tietotyyppejä.
 
 Tämä oppitunti keskittyy datan tunnistamiseen ja luokitteluun sen ominaisuuksien ja lähteiden mukaan.
 
+## Oppimistavoitteet ja ennakkovaatimukset
+
+Johdantotuntien jälkeen luokittelet esitystapoja, erotat määrälliset arvot luokkakoodeista ja selität tutkijan näkökulmasta ensi- ja toissijaisen aineiston eron. Ohjelmointia ei tarvita. Harjoittele luokituksen perustelemista tiedostotunnisteiden ulkoa opettelun sijaan.
+
 ## [Ennakkotehtävä](https://ff-quizzes.netlify.app/en/ds/quiz/4)
+
 ## Kuinka dataa kuvataan
 
 ### Raakadatan
-Raadata on dataa, joka on tullut lähteestään alkuperäisessä muodossaan eikä sitä ole analysoitu tai järjestetty. Jotta tiedostoista voisi saada merkityksen, se on järjestettävä ihmisten ja teknologian ymmärtämään muotoon, jota voidaan analysoida edelleen. Tietoaineiston rakenne kuvaa, miten se on järjestetty, ja se voidaan luokitella rakenteelliseksi, rakenteettomaksi tai puolistrukturoiduksi. Näiden rakennetyyppien muoto vaihtelee lähteen mukaan, mutta ne sopivat yleensä näihin kolmeen luokkaan.
+
+Raakadata on dataa, joka säilytetään siinä muodossa, jossa se kerättiin, ennen analyysissä käytettäviä muunnoksia. Sillä voi jo olla rakenne: anturin alkuperäinen CSV-vienti on silti raakadataa. Tarkista lähdemuoto, yksiköt ja puuttuvat arvot ennen tietojen muuttamista ja säilytä alkuperäinen kopio. Rakenteinen, puolirakenteinen ja rakenteeton kuvaavat tietojen järjestystä, eivät sitä, onko dataa analysoitu.
 
 ### Kvantitatiivinen Data
+
 Kvantitatiivinen data koostuu numeerisista havainnoista tietoaineistossa, joita voidaan tyypillisesti analysoida, mitata ja käyttää matemaattisesti. Esimerkkejä kvantitatiivisesta datasta ovat: maan väestö, henkilön pituus tai yrityksen neljännesvuositulokset. Jatkoanalyysin avulla kvantitatiivista dataa voidaan käyttää esimerkiksi ilmanlaatuindeksin (AQI) kausivaihteluiden tutkimiseen tai ruuhka-aikojen todennäköisyyden arvioimiseen tyypillisenä arkipäivänä.
 
 ### Kvalitatiivinen Data
-Kvalitatiivinen data, joka tunnetaan myös kategorisena datana, on dataa, jota ei voida mitata objektiivisesti kuten kvantitatiivista dataa. Se koostuu yleensä erilaisista subjektiivisista tiedoista, jotka kuvaavat jonkin asian laatua, kuten tuotetta tai prosessia. Joissakin tapauksissa kvalitatiivinen data on numeerista, mutta sitä ei normaalisti käytetä matemaattisesti, kuten puhelinnumerot tai aikaleimat. Esimerkkejä kvalitatiivisesta datasta ovat: videokommentit, auton merkki ja malli tai lähimpien ystäviesi lempiväri. Kvalitatiivista dataa voidaan käyttää esimerkiksi selvittämään, mitkä tuotteet kuluttajat pitävät parhaimpina tai tunnistamaan suosittuja hakusanoja työhakemuksissa.
+
+Laadullinen data kuvaa luokkia tai ominaisuuksia määrien sijaan. Luokat voidaan kirjata objektiivisesti (auton malli) tai subjektiivisesti (henkilön mielipide). Puhelinnumero on tunniste, ei suure: puhelinnumeroiden keskiarvon laskemisella ei ole mielekästä merkitystä. Tallenna tunnisteet merkkijonoina, jotta etunollat ja kansainväliset etuliitteet säilyvät. Aikaleimat ovat ajallista dataa: aikaleimojen välisillä eroilla voidaan mitata kestoja. Vapaamuotoiset kommentit ovat laadullista sisältöä, mutta eivät välttämättä kuulu kiinteään luokkajoukkoon.
 
 ### Rakenteellinen Data
-Rakenteellinen data on dataa, joka on järjestetty riveihin ja sarakkeisiin siten, että jokaisella rivillä on sama sarjallinen sarakkeita. Sarakkeet edustavat tietyn tyyppistä arvoa ja niillä on nimi, joka kuvaa, mitä arvo tarkoittaa, kun taas rivit sisältävät varsinaiset arvot. Sarakkeilla on usein tiettyjen arvojen säännöt tai rajoitukset, jotka varmistavat, että arvot kuvaavat saraketta tarkasti. Kuvittele esimerkiksi asiakastietojen taulukko, jossa jokaisella rivillä on oltava puhelinnumero, eikä puhelinnumerot saa sisältää kirjaimia. Puhelinnumerosarakkeeseen voi olla sovellettuna sääntöjä, jotka varmistavat, että se ei ole koskaan tyhjä ja sisältää vain numeroita.
+
+Rakenteinen data noudattaa määriteltyä skeemaa, joka koostuu yleensä riveistä ja sarakkeista. Jokaisella sarakkeella on nimetty merkitys ja odotettu tyyppi. Validointisäännöt auttavat varmistamaan arvojen käyttökelpoisuuden: puhelinnumerokenttä voi edellyttää kansainvälistä etuliitettä ja oikeaa numeromerkkien määrää, ja arvo tallennetaan tekstinä, jotta se säilyttää `+` ja alkunollat. Säännön tulisi sopia tarkoitukseen ja ihmisiin, joita tiedot kuvaavat, eikä olettaa, että kaikkien maiden muoto on sama.
 
 Rakenteellisen datan etuna on, että sitä voidaan järjestää siten, että sitä voidaan yhdistää muuhun rakenteelliseen dataan. Koska data on suunniteltu tiettyyn rakenteeseen, rakenteen muuttaminen voi kuitenkin vaatia paljon työtä. Esimerkiksi sähköpostisarakkeen lisääminen asiakastietojen taulukkoon, joka ei saa olla tyhjä, tarkoittaa, että sinun on päätettävä, miten lisäät nämä arvot olemassa oleviin asiakasriveihin datassa.
 
-Esimerkkejä rakenteellisesta datasta: taulukkolaskelmat, relaatiotietokannat, puhelinnumerot, pankkitilitiedot
+Esimerkkejä rakenteisesta datasta: johdonmukaisesti taulukkomuotoinen laskentataulukko, relaatiotaulu tai kiinteän skeeman mukaisesti viedyt pankkitapahtumat. Puhelinnumero on kentän arvo, ei aineiston rakenne; skannattu tiliote on kuva eikä taulukko, ennen kuin sen sisältö on poimittu.
 
 ### Rakenteeton Data
-Rakenteetonta dataa ei tyypillisesti voi luokitella riveihin tai sarakkeisiin, eikä sillä ole selkeää muotoa tai sääntöjä. Koska rakenteettomalla datalla on vähemmän rakenteellisia rajoitteita, uuden tiedon lisääminen on helpompaa verrattuna rakenteelliseen aineistoon. Jos anturi, joka mittaa barometripainetta kahden minuutin välein, saa päivityksen, joka antaa sen mitata ja tallentaa myös lämpötilaa, tämä ei vaadi olemassa olevan datan muuttamista, jos se on rakenteetonta. Tämä voi kuitenkin pidentää tämän tyyppisen datan analysointi- tai tutkimusaikaa. Esimerkiksi tutkija, joka haluaa löytää anturidatan perusteella keskimääräisen lämpötilan edelliseltä kuukaudelta, voi huomata, että anturi on merkinnyt osaan tallennettua dataa kirjain "e" osoittamaan, että se oli rikki, ei normaalia lukua, jolloin data on epätäydellistä.
+
+Jäsentämätön sisältö ei sovi suoraan kiinteään kenttätaulukkoon. Esimerkkejä ovat asiakkaan kommentin teksti, äänitallenne tai valokuva. Näillä tiedostoilla on silti tekniset muodot ja koodaussäännöt; ”jäsentämätön” ei tarkoita ”rakenteetonta”.
+
+Analysoidaksesi tätä sisältöä taulukkona voit ensin poimia ominaisuuksia, kuten sanamääriä tai kuvien mittoja. Säilytä alkuperäinen sisältö ja dokumentoi, miten nämä ominaisuudet on johdettu. Anturitietue, jossa on nimetyt lämpötila- ja painekentät, on yleensä rakenteinen tai puolirakenteinen, vaikka jotkin arvot puuttuisivat tai olisivat virheellisiä.
 
 Esimerkkejä rakenteettomasta datasta: tekstitiedostot, tekstiviestit, videotiedostot
 
 ### Puolistrukturoitu Data
+
 Puolistrukturoitu data sisältää piirteitä, jotka yhdistävät rakenteellisen ja rakenteettoman datan ominaisuuksia. Se ei tyypillisesti noudata sarakkeiden ja rivien muotoa, mutta on järjestetty rakenteellisesti ja saattaa noudattaa kiinteää muotoa tai sääntöjä. Rakenne vaihtelee lähteittäin, kuten tarkkaan määritelty hierarkia tai joustavampi rakenne, joka mahdollistaa uuden tiedon helpon integroinnin. Metadata ovat indikaattoreita, jotka auttavat päättämään, miten data on järjestetty ja tallennettu, ja niitä kutsutaan eri nimillä datan tyypistä riippuen. Yleisiä metadatan nimiä ovat tagit, elementit, entiteetit ja attribuutit. Esimerkiksi tyypillisellä sähköpostiviestillä on otsikko, runko ja vastaanottajalista, ja sitä voidaan järjestää lähettäjän tai lähetysajan mukaan.
 
-Esimerkkejä puolistrukturoidusta datasta: HTML, CSV-tiedostot, JavaScript Object Notation (JSON)
+Esimerkkejä puolistrukturoidusta datasta: HTML ja sisäkkäinen JavaScript Object Notation (JSON). Sarakkeiltaan yhdenmukainen CSV on yleensä rakenteista taulukkomuotoista dataa; JSON-asiakirja voi myös noudattaa tiukkaa skeemaa. Luokittele todellinen esitysmuoto ja kentät, älä pelkkää tiedostopäätettä. Yksi tietojoukko voi sisältää samanaikaisesti määrällisiä arvoja, kategorisia tunnisteita ja jäsentämättömiä kommentteja.
 
 ## Datan Lähteet
 
-Datalähde on paikka, jossa data on alun perin generoitu tai jossa se "asuu", ja se vaihtelee sen mukaan, miten ja milloin data on kerätty. Käyttäjän tai käyttäjien generoima data tunnetaan ensisijaisena datana, kun taas toissijainen data tulee lähteestä, joka on kerännyt dataa yleistä käyttöä varten. Esimerkiksi ryhmä tutkijoita, jotka keräävät havaintoja sademetsästä, edustaa ensisijaista dataa, ja jos he päättävät jakaa sen muiden tutkijoiden kanssa, se on toissijaista niille, jotka käyttävät sitä.
+Tietolähde on paikka, jossa data tuotettiin tai hankittiin. **Ensisijainen data** kerätään suoraan tutkijan nykyistä tutkimusta varten; **toissijainen data** on kerätty aiemmin tai jonkun muun toimesta ja sitä käytetään uudelleen. Ero riippuu siitä, kuka kysymyksen esittää ja miksi data kerättiin, ei siitä, tuliko se API:n vai tiedoston kautta. Sademetsähavainnot voivat olla ensisijaista dataa kenttätutkimusryhmälle ja toissijaista dataa toiselle ryhmälle, joka käyttää niitä uudelleen.
 
 Tietokannat ovat yleinen lähde, ja ne käyttävät tietokannan hallintajärjestelmää datan ylläpitoon, jossa käyttäjät käyttävät kyselyjä tutkiakseen dataa. Tiedostojen datalähteet voivat olla ääni-, kuva- ja videotiedostoja sekä taulukkolaskentatiedostoja, kuten Excel. Internet-lähteet ovat yleinen paikka datan ylläpitoon, jossa sekä tietokannat että tiedostot löytyvät. Sovellusrajapinnat eli API:t antavat kehittäjille keinon jakaa dataa ulkoisille käyttäjille internetin kautta, kun taas verkkosivujen tietojen poiminta eli web scraping kerää dataa verkkosivulta. [Työskentely datan kanssa](../../../../../../../../../2-Working-With-Data) -oppitunnit keskittyvät eri datalähteiden käyttöön.
 
@@ -54,10 +67,10 @@ Tässä oppitunnissa olemme oppineet:
 
 ## 🚀 Haaste
 
-Kaggle on erinomainen avoimen datan lähde. Käytä [dataset search tool](https://www.kaggle.com/datasets) -työkalua löytääksesi mielenkiintoisia datakokoelmia ja luokittele 3-5 dataset:iä seuraavien kriteerien mukaan:
+Käytä Kaggle-sivuston [aineistohakutyökalua](https://www.kaggle.com/datasets) löytääksesi 3–5 aineistoa. Tarkista kunkin aineiston lisenssi ja käyttövaatimukset ja luokittele sitten sen todellinen sisältö:
 
-- Onko data kvantitatiivista vai kvalitatiivista?
-- Onko data rakenteellista, rakenteetonta vai puolistrukturoitua?
+- Mitkä kentät ovat määrällisiä, laadullisia tai ajallisia? Tietojoukko voi sisältää kaikkia kolmea.
+- Onko data rakenteista, rakenteetonta vai puolirakenteista?
 
 ## [Luentotehtävä](https://ff-quizzes.netlify.app/en/ds/quiz/5)
 

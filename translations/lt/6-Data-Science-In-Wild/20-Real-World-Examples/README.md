@@ -2,141 +2,179 @@
 
 | ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
-|               Duomenų mokslas realiame pasaulyje - _Sketchnote by [@nitya](https://twitter.com/nitya)_               |
+|               Duomenų mokslas realiame pasaulyje – _Sketchnote sukūrė [@nitya](https://twitter.com/nitya)_               |
 
-Mes beveik pasiekėme šios mokymosi kelionės pabaigą!
+Jau beveik baigiame šią mokymosi kelionę!
 
-Pradėjome nuo duomenų mokslo ir etikos apibrėžimų, tyrinėjome įvairius duomenų analizės ir vizualizacijos įrankius bei technikas, peržiūrėjome duomenų mokslo gyvavimo ciklą ir nagrinėjome, kaip mastelį ir automatizaciją galima pasiekti naudojant debesų kompiuterijos paslaugas. Taigi, tikriausiai klausiate savęs: _"Kaip tiksliai pritaikyti visus šiuos mokymus realiame pasaulyje?"_
+Pradėjome nuo duomenų mokslo ir etikos apibrėžimų, nagrinėjome įvairius duomenų analizės ir vizualizavimo įrankius bei metodus, aptarėme duomenų mokslo gyvavimo ciklą ir sužinojome, kaip debesijos paslaugomis galima išplėsti ir automatizuoti duomenų mokslo darbo eigą. Tikriausiai jums kyla klausimas: _"Kaip visą tai, ką išmokau, pritaikyti realiame kontekste?"_
 
-Šioje pamokoje nagrinėsime duomenų mokslo taikymą įvairiose pramonės srityse ir gilinsimės į konkrečius pavyzdžius tyrimų, skaitmeninių humanitarinių mokslų ir tvarumo kontekstuose. Aptarsime studentų projektų galimybes ir užbaigsime naudingais ištekliais, kurie padės tęsti mokymosi kelionę!
+Šioje pamokoje nagrinėsime duomenų mokslo taikymą įvairiose pramonės šakose ir aptarsime konkrečius pavyzdžius iš mokslinių tyrimų, skaitmeninių humanitarinių mokslų ir tvarumo sričių. Susipažinsime su studentų projektų galimybėmis ir pabaigoje pateiksime naudingų išteklių, kurie padės tęsti mokymosi kelionę!
 
-## Prieš paskaitą: testas
+## Viktorina prieš paskaitą
 
-## [Prieš paskaitą: testas](https://ff-quizzes.netlify.app/en/ds/quiz/38)
+## [Viktorina prieš paskaitą](https://ff-quizzes.netlify.app/en/ds/quiz/38)
 
-## Duomenų mokslas + Pramonė
+## Duomenų mokslas + pramonė
 
-Dėl AI demokratizacijos kūrėjams dabar lengviau kurti ir integruoti AI pagrįstus sprendimus bei duomenimis pagrįstas įžvalgas į vartotojų patirtis ir kūrimo procesus. Štai keletas pavyzdžių, kaip duomenų mokslas "taikomas" realiame pasaulyje įvairiose pramonės srityse:
+Dirbtiniam intelektui tapus prieinamesniam, kūrėjams tapo lengviau kurti ir integruoti DI pagrįstą sprendimų priėmimą bei duomenimis pagrįstas įžvalgas į naudotojų patirtis ir kūrimo darbo eigą. Štai keletas pavyzdžių, kaip duomenų mokslas „taikomas“ realaus pasaulio pramonėje:
 
- * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) naudojo duomenų mokslą, kad susietų paieškos terminus su gripo tendencijomis. Nors metodas turėjo trūkumų, jis atkreipė dėmesį į galimybes (ir iššūkius) prognozuojant sveikatos būklę remiantis duomenimis.
+ * [„Google Flu Trends“](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) naudojo duomenų mokslą, kad susietų paieškos terminus su gripo tendencijomis. Nors šis metodas turėjo trūkumų, jis atkreipė dėmesį į duomenimis pagrįstų sveikatos priežiūros prognozių galimybes (ir iššūkius) sveikatos priežiūros prognozėse, paremtose duomenimis.
 
- * [UPS maršrutų prognozės](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - paaiškina, kaip UPS naudoja duomenų mokslą ir mašininį mokymąsi, kad numatytų optimaliausius pristatymo maršrutus, atsižvelgiant į oro sąlygas, eismo modelius, pristatymo terminus ir kt.
+ * [UPS maršrutų prognozės](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) – paaiškinama, kaip UPS naudoja duomenų mokslą ir mašininį mokymąsi, kad numatytų optimalius pristatymo maršrutus, atsižvelgdama į oro sąlygas, eismo srautus, pristatymo terminus ir kitus veiksnius.
 
- * [NYC taksi maršrutų vizualizacija](http://chriswhong.github.io/nyctaxi/) - duomenys, surinkti naudojant [Informacijos laisvės įstatymus](https://chriswhong.com/open-data/foil_nyc_taxi/), padėjo vizualizuoti vieną dieną NYC taksi gyvenime, padėdami suprasti, kaip jie naviguoja užimtame mieste, kiek uždirba ir kiek trunka kelionės per 24 valandas.
+ * [Niujorko taksi maršrutų vizualizacija](http://chriswhong.github.io/nyctaxi/) – duomenys, surinkti pasinaudojant [Informacijos laisvės įstatymais](https://chriswhong.com/open-data/foil_nyc_taxi/) padėjo vizualizuoti Niujorko taksi kasdienybę ir geriau suprasti, kaip jie važinėja judriame mieste, kiek uždirba ir kiek trunka kelionės per kiekvieną parą.
 
- * [Uber duomenų mokslo darbo aplinka](https://eng.uber.com/dsw/) - naudoja duomenis (apie paėmimo ir išlaipinimo vietas, kelionės trukmę, pageidaujamus maršrutus ir kt.), surinktus iš milijonų Uber kelionių *kasdien*, kad sukurtų duomenų analizės įrankį, padedantį nustatyti kainas, saugumą, sukčiavimo aptikimą ir navigacijos sprendimus.
+ * [„Uber“ duomenų mokslo darbo aplinka](https://eng.uber.com/dsw/) – naudojami duomenys (apie paėmimo ir išlaipinimo vietas, kelionių trukmę, pageidaujamus maršrutus ir kt.) surinkti iš milijonų „Uber“ kelionių *kasdien* analitiniam įrankiui kurti, kuris padėtų priimti sprendimus dėl kainodaros, saugumo, sukčiavimo aptikimo ir navigacijos.
 
- * [Sporto analizė](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - orientuojasi į _prognozavimo analizę_ (komandų ir žaidėjų analizė - pagalvokite apie [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - ir fanų valdymą) bei _duomenų vizualizaciją_ (komandų ir fanų prietaisų skydeliai, žaidimai ir kt.) su taikymu, pvz., talentų paieška, sporto lažybos ir inventoriaus/vietos valdymas.
+ * [Sporto analitika](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) – dėmesys skiriamas _prognozuojamajai analitikai_ (komandų ir žaidėjų analizei – pavyzdžiui, [„Moneyball“](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) – ir sirgalių valdymui) bei _duomenų vizualizavimui_ (komandų ir sirgalių skydeliuose, žaidimuose ir kt.) taikant tokioms sritims kaip talentų paieška, sporto lažybos ir inventoriaus/bei arenų valdymas.
 
- * [Duomenų mokslas bankininkystėje](https://data-flair.training/blogs/data-science-in-banking/) - pabrėžia duomenų mokslo vertę finansų pramonėje, taikant rizikos modeliavimą, sukčiavimo aptikimą, klientų segmentavimą, realaus laiko prognozes ir rekomendacijų sistemas. Prognozavimo analizė taip pat skatina svarbias priemones, tokias kaip [kredito reitingai](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
+ * [Duomenų mokslas bankininkystėje](https://data-flair.training/blogs/data-science-in-banking/) – parodoma duomenų mokslo vertė finansų sektoriuje: nuo rizikos modeliavimo ir sukčiavimo aptikimo iki klientų segmentavimo, prognozių realiuoju laiku ir rekomendavimo sistemų. Prognozuojamoji analitika taip pat padeda nustatyti svarbius rodiklius, pavyzdžiui, [kredito reitingus](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
 
- * [Duomenų mokslas sveikatos apsaugoje](https://data-flair.training/blogs/data-science-in-healthcare/) - pabrėžia taikymą, pvz., medicininį vaizdavimą (pvz., MRT, rentgenas, KT skenavimas), genomiką (DNR sekos nustatymas), vaistų kūrimą (rizikos vertinimas, sėkmės prognozė), prognozavimo analizę (pacientų priežiūra ir tiekimo logistika), ligų stebėjimą ir prevenciją ir kt.
+ * [Duomenų mokslas sveikatos priežiūroje](https://data-flair.training/blogs/data-science-in-healthcare/) – apžvelgiami tokie taikymo atvejai kaip medicininių vaizdų analizė (pvz., magnetinio rezonanso tomografija, rentgeno ir kompiuterinės tomografijos tyrimai), genomika (DNR sekoskaita), vaistų kūrimas (rizikos vertinimas, sėkmės prognozavimas), prognozuojamoji analitika (pacientų priežiūra ir tiekimo logistika), ligų stebėsena ir prevencija ir kt.
 
-![Duomenų mokslo taikymas realiame pasaulyje](../../../../translated_images/lt/data-science-applications.4e5019cd8790ebac.webp) Vaizdo kreditas: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
+![Duomenų mokslo taikymas realiame pasaulyje](../../../../translated_images/lt/data-science-applications.4e5019cd8790ebac.webp) Paveikslėlio šaltinis: [„Data Flair“: 6 nuostabūs duomenų mokslo taikymo pavyzdžiai ](https://data-flair.training/blogs/data-science-applications/)
 
-Paveikslėlyje parodytos kitos sritys ir pavyzdžiai, kaip taikyti duomenų mokslo technikas. Norite tyrinėti kitus taikymus? Peržiūrėkite [Peržiūra ir savarankiškas mokymasis](../../../../6-Data-Science-In-Wild/20-Real-World-Examples) skyrių žemiau.
+Paveikslėlyje pateikiamos kitos sritys ir duomenų mokslo metodų taikymo pavyzdžiai. Norite sužinoti apie kitus taikymo būdus? Peržiūrėkite toliau esantį skyrių [Apžvalga ir savarankiškas mokymasis](?id=review-amp-self-study) .
 
-## Duomenų mokslas + Tyrimai
+## Duomenų mokslas + moksliniai tyrimai
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/20-DataScience-Research.da434814c51b4ef8.webp) |
+| ![ Sketchnote sukūrė [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Duomenų mokslas ir tyrimai - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Duomenų mokslas ir moksliniai tyrimai – _Sketchnote sukūrė [@nitya](https://twitter.com/nitya)_              |
 
-Nors realaus pasaulio taikymas dažnai orientuojasi į pramonės naudojimo atvejus mastu, _tyrimų_ taikymas ir projektai gali būti naudingi iš dviejų perspektyvų:
+Nors realaus pasaulio taikymo pavyzdžiuose dažnai daugiausia dėmesio skiriama plataus masto pramonės atvejams, _mokslinių tyrimų_ projektai ir taikymas gali būti naudingi dviem aspektais:
 
-* _inovacijų galimybės_ - tirti pažangių koncepcijų greitą prototipavimą ir vartotojų patirties testavimą kitų kartų taikymams.
-* _diegimo iššūkiai_ - tirti galimus žalingus ar netikėtus duomenų mokslo technologijų padarinius realiame pasaulyje.
+* _inovacijų galimybės_ – išbandyti pažangių koncepcijų greitą prototipų kūrimą ir naujos kartos programų naudotojų patirtį.
+* _diegimo iššūkiai_ – nagrinėti galimą duomenų mokslo technologijų žalą ar nenumatytas pasekmes realiame pasaulyje.
 
-Studentams šie tyrimų projektai gali suteikti tiek mokymosi, tiek bendradarbiavimo galimybių, kurios gali pagerinti jūsų supratimą apie temą ir praplėsti jūsų sąmoningumą bei įsitraukimą su atitinkamais žmonėmis ar komandomis, dirbančiomis dominančiose srityse. Taigi, kaip atrodo tyrimų projektai ir kaip jie gali turėti įtakos?
+Studentams šie mokslinių tyrimų projektai gali suteikti mokymosi ir bendradarbiavimo galimybių, kurios padės geriau suprasti temą, plėsti žinias ir įsitraukti į dominančiose srityse dirbančių žmonių ar komandų veiklą. Kaip atrodo mokslinių tyrimų projektai ir kokį poveikį jie gali turėti?
 
-Pažvelkime į vieną pavyzdį - [MIT Gender Shades Study](http://gendershades.org/overview.html) iš Joy Buolamwini (MIT Media Labs) su [reikšmingu tyrimų straipsniu](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf), kurį kartu parašė Timnit Gebru (tuomet Microsoft Research), kuris buvo orientuotas į:
+Panagrinėkime vieną pavyzdį – [MIT tyrimą „Gender Shades“](http://gendershades.org/overview.html) kurį atliko Joy Buolamwini iš (MIT Media Labs) ir kartu su ja parengė [pagrindinį mokslinį straipsnį](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) su Timnit Gebru (kuri tuo metu dirbo „Microsoft Research“) ir kuriame daugiausia dėmesio skirta 
 
- * **Kas:** Tyrimo projekto tikslas buvo _įvertinti šališkumą automatizuotų veido analizės algoritmų ir duomenų rinkinių_ pagrindu pagal lytį ir odos tipą.
- * **Kodėl:** Veido analizė naudojama tokiose srityse kaip teisėsauga, oro uostų saugumas, įdarbinimo sistemos ir kt. - kontekstuose, kur netikslūs klasifikavimai (pvz., dėl šališkumo) gali sukelti ekonominę ir socialinę žalą paveiktiems asmenims ar grupėms. Šališkumo supratimas (ir jo pašalinimas arba mažinimas) yra raktas į teisingumą naudojime.
- * **Kaip:** Tyrėjai pripažino, kad esami etalonai daugiausia naudojo šviesesnės odos subjektus, ir sukūrė naują duomenų rinkinį (1000+ vaizdų), kuris buvo _labiau subalansuotas_ pagal lytį ir odos tipą. Duomenų rinkinys buvo naudojamas trijų lyties klasifikavimo produktų (Microsoft, IBM ir Face++) tikslumui įvertinti.
+ * **Kas:** Šio mokslinių tyrimų projekto tikslas buvo _įvertinti automatizuotų veido analizės algoritmų ir duomenų rinkinių šališkumą_ pagal lytį ir odos atspalvį. 
+ * **Kodėl:** Veido analizė naudojama tokiose srityse kaip teisėsauga, oro uostų saugumas, darbuotojų atrankos sistemos ir kt. Tai sritys, kuriose netikslus klasifikavimas (pavyzdžiui, dėl šališkumo) gali padaryti ekonominės ir socialinės žalos paveiktiems asmenims ar grupėms. Suprasti (ir pašalinti arba sumažinti) šališkumą yra labai svarbu, kad technologijos būtų naudojamos sąžiningai.
+ * **Kaip:** Tyrėjai pastebėjo, kad esamuose etaloniniuose duomenų rinkiniuose daugiausia buvo šviesesnės odos atspalvių žmonių, todėl sukūrė naują duomenų rinkinį (daugiau nei 1 000 vaizdų) kuris buvo _labiau subalansuotas_ pagal lytį ir odos atspalvį. Šis duomenų rinkinys buvo naudojamas trijų lyties klasifikavimo produktų tikslumui įvertinti („Microsoft“, IBM ir „Face++“). 
 
-Rezultatai parodė, kad nors bendras klasifikavimo tikslumas buvo geras, buvo pastebimas skirtumas klaidų rodikliuose tarp įvairių pogrupių - su **neteisingu lyties priskyrimu**, kuris buvo didesnis moterims arba asmenims su tamsesnės odos tipais, rodantis šališkumą.
+Rezultatai parodė, kad nors bendras klasifikavimo tikslumas buvo geras, skirtingų pogrupių klaidų rodikliai akivaizdžiai skyrėsi – **klaidingas lyties priskyrimas** dažniau pasitaikė moterims ir tamsesnio odos atspalvio žmonėms, o tai rodė šališkumą.
 
-**Pagrindiniai rezultatai:** Atkreiptas dėmesys, kad duomenų mokslui reikia daugiau _reprezentatyvių duomenų rinkinių_ (subalansuotų pogrupių) ir daugiau _įtraukių komandų_ (įvairių kilmės), kad būtų galima anksčiau atpažinti ir pašalinti arba sumažinti tokius šališkumus AI sprendimuose. Tokie tyrimų pastangos taip pat yra svarbios daugeliui organizacijų, apibrėžiančių principus ir praktikas _atsakingam AI_, siekiant pagerinti teisingumą jų AI produktuose ir procesuose.
+**Pagrindinės išvados:** Atkreiptas dėmesys, kad duomenų mokslui reikia daugiau _reprezentatyvių duomenų rinkinių_ (su subalansuotais pogrupiais) ir daugiau _įtraukiančių komandų_ (iš įvairios aplinkos) kad toks šališkumas būtų pastebėtas ir pašalintas arba sumažintas dar anksčiau, kuriant DI sprendimus. Tokie moksliniai tyrimai taip pat padeda daugeliui organizacijų apibrėžti principus ir praktiką, skirtus _atsakingam DI_ ir sąžiningumui jų DI produktuose bei procesuose didinti.
 
-**Norite sužinoti apie atitinkamus tyrimų pastangas Microsoft?**
 
-* Peržiūrėkite [Microsoft tyrimų projektus](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) apie dirbtinį intelektą.
-* Tyrinėkite studentų projektus iš [Microsoft Research Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
-* Peržiūrėkite [Fairlearn](https://fairlearn.org/) projektą ir [Atsakingo AI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) iniciatyvas.
+**Norite sužinoti apie susijusius „Microsoft“ mokslinius tyrimus?** 
 
-## Duomenų mokslas + Humanitariniai mokslai
+* Peržiūrėkite [„Microsoft Research“ projektus](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) dirbtinio intelekto srityje.
+* Susipažinkite su studentų projektais iš [Microsoft Research Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
+* Peržiūrėkite [Fairlearn](https://fairlearn.org/) projektą ir [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) iniciatyvas.
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
+
+
+## Duomenų mokslas ir humanitariniai mokslai
+
+| ![ Vizualųjį užrašą sukūrė [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Duomenų mokslas ir skaitmeniniai humanitariniai mokslai - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Duomenų mokslas ir skaitmeniniai humanitariniai mokslai – _Vizualųjį užrašą sukūrė [@nitya](https://twitter.com/nitya)_              |
 
-Skaitmeniniai humanitariniai mokslai [yra apibrėžti](https://digitalhumanities.stanford.edu/about-dh-stanford) kaip "praktikų ir metodų rinkinys, derinantis skaičiavimo metodus su humanitariniais tyrimais". [Stanfordo projektai](https://digitalhumanities.stanford.edu/projects), tokie kaip _"istorijos perkrovimas"_ ir _"poetinis mąstymas"_, iliustruoja ryšį tarp [Skaitmeninių humanitarinių mokslų ir duomenų mokslo](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) - pabrėžiant tokias technikas kaip tinklų analizė, informacijos vizualizacija, erdvinė ir tekstinė analizė, kurios gali padėti mums iš naujo peržiūrėti istorinius ir literatūrinius duomenų rinkinius, kad gautume naujų įžvalgų ir perspektyvų.
 
-*Norite tyrinėti ir plėsti projektą šioje srityje?*
+Skaitmeniniai humanitariniai mokslai [apibrėžiami](https://digitalhumanities.stanford.edu/about-dh-stanford) kaip „praktikų ir metodų visuma, jungianti skaičiavimo metodus su humanitariniais tyrimais“. [Stanford projektai,](https://digitalhumanities.stanford.edu/projects) tokie kaip _"istorijos perkrovimas"_ ir _"poetinis mąstymas"_ iliustruoja ryšį tarp [skaitmeninių humanitarinių mokslų ir duomenų mokslo](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) – juose pabrėžiami tokie metodai kaip tinklų analizė, informacijos vizualizavimas, erdvinė ir teksto analizė, galintys padėti iš naujo pažvelgti į istorinių ir literatūrinių duomenų rinkinius bei atrasti naujų įžvalgų ir perspektyvų.
 
-Peržiūrėkite ["Emily Dickinson ir nuotaikos metras"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - puikus pavyzdys iš [Jen Looper](https://twitter.com/jenlooper), kuris klausia, kaip galime naudoti duomenų mokslą, kad iš naujo peržiūrėtume pažįstamą poeziją ir iš naujo įvertintume jos prasmę bei autoriaus indėlį naujuose kontekstuose. Pavyzdžiui, _ar galime prognozuoti sezoną, kuriame buvo sukurtas eilėraštis, analizuodami jo toną ar nuotaiką_ - ir ką tai pasakoja apie autoriaus būseną per atitinkamą laikotarpį?
+*Norėtumėte panagrinėti ir išplėtoti šios srities projektą?*
 
-Norėdami atsakyti į šį klausimą, sekame duomenų mokslo gyvavimo ciklo žingsnius:
- * [`Duomenų gavimas`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - surinkti atitinkamą duomenų rinkinį analizei. Galimybės apima API naudojimą (pvz., [Poetry DB API](https://poetrydb.org/index.html)) arba tinklalapių nuskaitymą (pvz., [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) naudojant įrankius, tokius kaip [Scrapy](https://scrapy.org/).
- * [`Duomenų valymas`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - paaiškina, kaip tekstas gali būti formatuojamas, valomas ir supaprastinamas naudojant pagrindinius įrankius, tokius kaip Visual Studio Code ir Microsoft Excel.
- * [`Duomenų analizė`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - paaiškina, kaip dabar galime importuoti duomenų rinkinį į "Notebooks" analizei naudojant Python paketus (pvz., pandas, numpy ir matplotlib), kad organizuotume ir vizualizuotume duomenis.
- * [`Nuotaikos analizė`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - paaiškina, kaip galime integruoti debesų paslaugas, tokias kaip Teksto analizė, naudojant mažo kodo įrankius, pvz., [Power Automate](https://flow.microsoft.com/en-us/) automatizuotoms duomenų apdorojimo darbo eigoms.
+Peržiūrėkite [„Emily Dickinson ir nuotaikos metras“](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671)– istorinę apžvalgą, kurią parengė [Jen Looper](https://twitter.com/jenlooper). Joje nagrinėjama, kaip teksto analizė gali padėti kelti naujus klausimus apie pažįstamą poeziją, pavyzdžiui, ar skiriasi eilėraščių, siejamų su skirtingais metų laikais, sentimentų balai. Sentimento balas apibūdina modelio pateiktą teksto interpretaciją: jis nenustato autoriaus psichinės būsenos ir neįrodo, kad metų laikas lėmė tono pokytį.
 
-Naudodami šį darbo eigą, galime tyrinėti sezoninius poveikius eilėraščių nuotaikai ir padėti mums suformuoti savo perspektyvas apie autorių. Išbandykite patys - tada išplėskite užrašų knygelę, kad užduotumėte kitus klausimus arba vizualizuotumėte duomenis naujais būdais!
+Remdamiesi šia apžvalga aptarkite toliau nurodytus gyvavimo ciklo etapus, o ne laikykite joje aprašytą senesnę paslaugos sąranką šiuolaikinėmis diegimo instrukcijomis:
 
-> Galite naudoti kai kuriuos įrankius iš [Skaitmeninių humanitarinių mokslų įrankių rinkinio](https://github.com/Digital-Humanities-Toolkit), kad tęstumėte šias tyrimų kryptis.
+ * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) – surinkti analizei tinkamą duomenų rinkinį. Galima naudoti API ( pvz., [Poetry DB API](https://poetrydb.org/index.html)) arba rinkti duomenis iš tinklalapių  (pvz., [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) naudojant tokius įrankius kaip [Scrapy](https://scrapy.org/).
+ * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) – paaiškinama, kaip galima formatuoti, išvalyti ir supaprastinti tekstą naudojant pagrindinius įrankius, tokius kaip Visual Studio Code ir Microsoft Excel.
+ * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) – paaiškinama, kaip dabar galime importuoti duomenų rinkinį į „Notebooks“ analizei, naudodami Python paketus (tokius kaip pandas, numpy ir matplotlib) duomenims tvarkyti ir vizualizuoti.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) – pristatoma istorinė Text Analytics integracija. Palyginkite jos rezultatus su žmonių atliekamomis eilėraščių interpretacijomis ir apsvarstykite, kaip perkeltinė kalba, istorinis kontekstas ir atrankos šališkumas veikia interpretaciją.
 
-## Duomenų mokslas + Tvarumas
+Azure Language sentimentų analizę ir nuomonių gavybą [numatoma nutraukti 2029 m. kovo 31 d.](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview)Paslaugos gairėse naujiems projektams rekomenduojama naudoti Microsoft Foundry. Jei norite papildomai susipažinti su šia atskira tema, žr. [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners); šio kurso debesijos pamokose ir toliau naudojamas klasikinis Azure Machine Learning.
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/20-DataScience-Sustainability.d4097bc684431da6.webp) |
+Naudodami ankstesnių pamokų vietinės analizės ir vizualizavimo metodus palyginkite tekstų dėsningumus, užfiksuokite neapibrėžtumą ir pasiūlykite dar vieną klausimą. Šiai diskusijai diegti debesijoje nereikia.
+
+> Šioms tyrimų kryptims nagrinėti galite naudoti kai kuriuos [skaitmeninių humanitarinių mokslų įrankių rinkinio](https://github.com/Digital-Humanities-Toolkit) įrankius
+
+
+## Duomenų mokslas ir tvarumas
+
+Atlikdami šią užduotį, remkitės gyvavimo ciklo ir vizualizavimo pamokomis, kad įvertintumėte
+viešą geoduomenų pavyzdį. Užfiksuosite apibrėžtos apimties užklausą, interpretuosite
+vizualizaciją ir paaiškinsite jos ribotumus. Pakanka naršyklės; užduotyje
+taip pat siūloma neprisijungus atliekama kritinė analizė, jei viešąja paslauga naudotis negalima.
+
+| ![ Vizualųjį užrašą sukūrė [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/lt/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Duomenų mokslas ir tvarumas - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Duomenų mokslas ir tvarumas – _Vizualųjį užrašą sukūrė [@nitya](https://twitter.com/nitya)_              |
 
-[2030 m. Darbotvarkė tvariam vystymuisi](https://sdgs.un.org/2030agenda) - priimta visų Jungtinių Tautų narių 2015 m. - identifikuoja 17 tikslų, įskaitant tuos, kurie orientuojasi į **Planetos apsaugą** nuo degradacijos ir klimato kaitos poveikio. [Microsoft tvarumo](https://www.microsoft.com/en-us/sustainability) iniciatyva palaiko šiuos tikslus, tyrinėdama, kaip technologiniai sprendimai gali padėti kurti tvaresnę ateitį, orientuojantis į [4 tikslus](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - būti anglies neigiamais, vandens teigiamais, be atliekų ir bioįvairiais iki 2030 m.
+Visų Jungtinių Tautų narių 2015 m. priimtoje [Darnaus vystymosi darbotvarkėje iki 2030 m.](https://sdgs.un.org/2030agenda) nustatyta 17 tikslų, įskaitant tikslus, kuriais siekiama **apsaugoti planetą** nuo degradacijos ir klimato kaitos poveikio. Iniciatyva [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) remia šiuos tikslus, ieškodama būdų, kaip technologiniai sprendimai galėtų padėti kurti tvaresnę ateitį, [daugiausia dėmesio skirdama 4 tikslams](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) – iki 2030 m. pasiekti neigiamą anglies dioksido balansą, teigiamą vandens balansą, nulinį atliekų kiekį ir išsaugoti biologinę įvairovę.
 
-Sprendžiant
-**Planetary Computer projektas šiuo metu yra peržiūros stadijoje (nuo 2021 m. rugsėjo)** - štai kaip galite pradėti prisidėti prie tvarumo sprendimų naudodami duomenų mokslą.
+Sprendžiant šiuos iššūkius reikia atidžiai rinktis mastą ir vertinti įrodymus.
+Pradėkite nuo viešo [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+ir [Explorer](https://planetarycomputer.microsoft.com/explore), o ne nuo mokamos
+skaičiavimo aplinkos. [STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+leidžia ieškoti metaduomenų pagal vietą ir datą. STAC reiškia SpatioTemporal Asset
+Catalog – tai standartinis būdas aprašyti, kur ir kada yra geoduomenų stebėjimų.
 
-* [Prašyti prieigos](https://planetarycomputer.microsoft.com/account/request), kad galėtumėte pradėti tyrinėti ir bendrauti su bendraminčiais.
-* [Naršyti dokumentaciją](https://planetarycomputer.microsoft.com/docs/overview/about), kad suprastumėte palaikomus duomenų rinkinius ir API.
-* Naršykite tokias programas kaip [Ekosistemos stebėjimas](https://analytics-lab.org/ecosystemmonitoring/), kad gautumėte idėjų programų kūrimui.
+Kaip ribotos apimties pavyzdį, išnagrinėkite
+[Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+pasirinkite nedidelę vietovę aplink Sietlą ir 2023 m. liepos datų intervalą bei atvaizduokite vieną
+sceną. Užfiksuokite rinkinio/elemento ID, vietovę, datas, spektrines juostas ir atvaizdavimo parinktis.
+Debesuotumas, jutiklio skiriamoji geba, metų laikas ir pasirinkta spalvų skalė gali paveikti
+jūsų išvadas. Vienas vaizdas neįrodo klimato tendencijos.
 
-Pagalvokite, kaip galite naudoti duomenų vizualizaciją, kad atskleistumėte ar sustiprintumėte svarbias įžvalgas tokiose srityse kaip klimato kaita ir miškų naikinimas. Arba apsvarstykite, kaip įžvalgos gali būti panaudotos kuriant naujas vartotojų patirtis, kurios motyvuotų elgesio pokyčius siekiant tvaresnio gyvenimo.
+Šioje [užduotyje](assignment.md) pateikiama vieša vieno elemento metaduomenų užklausa ir
+atsarginė vietinė iliustracija. Nei vienai, nei kitai nereikia Azure prenumeratos ar Hub
+paskyros. Prieš kopijuodami išteklius, perskaitykite kiekvieno rinkinio licenciją ir nurodykite teikėją;
+vieša prieiga nereiškia, kad visų duomenų rinkinių pakartotinio naudojimo sąlygos yra vienodos.
+Didelių rastrinių duomenų atsisiuntimas, apdorojimas ir išsiuntimas vis tiek gali kainuoti.
 
-## Duomenų mokslas + studentai
+2026 m. gruodžio 11 d. viešojo katalogo API grąžino ribotos apimties pavyzdžio
+metaduomenis, o jo `rendered_preview` PNG buvo gautas ir vizualiai patikrintas.
+Tai patvirtina vienos scenos viešosios API/peržiūros kelią, bet ne kiekvieną rinkinį ar
+interaktyvią Explorer sąsają. Catalog/Explorer puslapiai grąžino savo JavaScript
+programos karkasą; vien tai **ne** patvirtina sąveikos naršyklėje. Paslauga
+[Planetary Computer Hub buvo nutraukta 2024 m. birželio 6 d.](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+pranešime apie nutraukimą ši prieglobos skaičiavimo paslauga atskiriama nuo viešųjų
+duomenų ir API. Ankstesnės Hub instrukcijos nėra būtina šios pamokos sąlyga.
+  
+Pagalvokite, kaip galite pasitelkti duomenų vizualizavimą, kad atskleistumėte arba išryškintumėte svarbias įžvalgas tokiose srityse kaip klimato kaita ir miškų naikinimas. Arba pagalvokite, kaip įžvalgas galima panaudoti kuriant naujas naudotojų patirtis, skatinančias keisti elgesį ir gyventi tvariau. 
 
-Mes kalbėjome apie realaus pasaulio pritaikymą pramonėje ir tyrimuose, taip pat nagrinėjome duomenų mokslo taikymo pavyzdžius skaitmeninėse humanitarinėse mokslų srityse ir tvarume. Taigi, kaip galite ugdyti savo įgūdžius ir dalintis savo žiniomis kaip pradedantieji duomenų mokslininkai?
+## Duomenų mokslas ir studentai
 
-Štai keletas duomenų mokslo studentų projektų pavyzdžių, kurie gali jus įkvėpti:
+Aptarėme duomenų mokslo taikymą pramonėje ir moksliniuose tyrimuose, nagrinėjome jo taikymo skaitmeniniuose humanitariniuose moksluose ir tvarumo srityje pavyzdžius. Tad kaip pradedantieji duomenų mokslo srityje galite ugdyti savo įgūdžius ir dalytis savo patirtimi?
 
-* [MSR Duomenų mokslo vasaros mokykla](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) su GitHub [projektais](https://github.com/msr-ds3), nagrinėjančiais tokias temas kaip:
-    - [Rasinis šališkumas policijos jėgos naudojime](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
-    - [Niujorko metro sistemos patikimumas](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
-* [Materialinės kultūros skaitmenizavimas: socioekonominių pasiskirstymų tyrimas Sirkape](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc) - nuo [Ornella Altunyan](https://twitter.com/ornelladotcom) ir komandos Claremont, naudojant [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
+Štai keletas duomenų mokslo studentų projektų pavyzdžių, kurie gali jus įkvėpti.
+
+ * [MSR duomenų mokslo vasaros mokykla](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) su GitHub [projektus](https://github.com/msr-ds3) nagrinėjančius tokias temas kaip:
+    - [Rasinis šališkumas policijai naudojant jėgą](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [GitHub](https://github.com/msr-ds3/stop-question-frisk)
+    - [Niujorko metro sistemos patikimumas](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [GitHub](https://github.com/msr-ds3/nyctransit)
+ * [Materialinės kultūros skaitmeninimas: socioekonominių pasiskirstymų Sirkape tyrinėjimas](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc)– sukūrė [Ornella Altunyan](https://twitter.com/ornelladotcom) ir Claremont komanda, naudodama [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
 
 ## 🚀 Iššūkis
 
-Ieškokite straipsnių, kurie rekomenduoja pradedantiesiems tinkamus duomenų mokslo projektus - pavyzdžiui, [šias 50 temų sritis](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) arba [šias 21 projekto idėją](https://www.intellspot.com/data-science-project-ideas) arba [šiuos 16 projektų su šaltinio kodu](https://data-flair.training/blogs/data-science-project-ideas/), kuriuos galite išskaidyti ir perkurti. Nepamirškite rašyti tinklaraščio apie savo mokymosi keliones ir dalintis savo įžvalgomis su visais.
+Ieškokite straipsnių, kuriuose rekomenduojami pradedantiesiems tinkami duomenų mokslo projektai, pavyzdžiui, [šios 50 temų sričių](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) arba [šios 21 projekto idėjos](https://www.intellspot.com/data-science-project-ideas) arba [šie 16 projektų su pradiniu kodu](https://data-flair.training/blogs/data-science-project-ideas/) kuriuos galite išnagrinėti ir perdaryti. Nepamirškite rašyti tinklaraštyje apie savo mokymosi patirtį ir dalytis įžvalgomis su mumis visais.
 
-## Po paskaitos testas
+## Paskaitos pabaigos testas
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ds/quiz/39)
+## [Paskaitos pabaigos testas](https://ff-quizzes.netlify.app/en/ds/quiz/39)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Norite tyrinėti daugiau pritaikymo atvejų? Štai keletas susijusių straipsnių:
-* [17 Duomenų mokslo taikymo pavyzdžių](https://builtin.com/data-science/data-science-applications-examples) - 2021 m. liepa
-* [11 Stulbinančių duomenų mokslo taikymo pavyzdžių realiame pasaulyje](https://myblindbird.com/data-science-applications-real-world/) - 2021 m. gegužė
-* [Duomenų mokslas realiame pasaulyje](https://towardsdatascience.com/data-science-in-the-real-world/home) - straipsnių kolekcija
-* [12 Duomenų mokslo taikymo pavyzdžių su realiais pavyzdžiais](https://www.scaler.com/blog/data-science-applications/) - 2024 m. gegužė
-* Duomenų mokslas: [Švietime](https://data-flair.training/blogs/data-science-in-education/), [Žemės ūkyje](https://data-flair.training/blogs/data-science-in-agriculture/), [Finansuose](https://data-flair.training/blogs/data-science-in-finance/), [Filmuose](https://data-flair.training/blogs/data-science-at-movies/), [Sveikatos priežiūroje](https://onlinedegrees.sandiego.edu/data-science-health-care/) ir daugiau.
+Norite sužinoti daugiau apie praktinius taikymo atvejus? Štai keli aktualūs straipsniai:
+
+ * [17 duomenų mokslo taikymo sričių ir pavyzdžių](https://builtin.com/data-science/data-science-applications-examples) – 2021 m. liepos mėn.
+ * [11 stulbinančių duomenų mokslo taikymo realiame pasaulyje pavyzdžių](https://myblindbird.com/data-science-applications-real-world/) – 2021 m. gegužės mėn.
+ * [Duomenų mokslas realiame pasaulyje](https://towardsdatascience.com/data-science-in-the-real-world/home) – straipsnių rinkinys
+ * [12 duomenų mokslo taikymo realiame pasaulyje pavyzdžių](https://www.scaler.com/blog/data-science-applications/) – 2024 m. gegužės mėn.
+ * Duomenų mokslas: [švietime](https://data-flair.training/blogs/data-science-in-education/), [žemės ūkyje](https://data-flair.training/blogs/data-science-in-agriculture/), [finansuose](https://data-flair.training/blogs/data-science-in-finance/), [filmuose](https://data-flair.training/blogs/data-science-at-movies/), [sveikatos priežiūroje](https://onlinedegrees.sandiego.edu/data-science-health-care/) ir kitur.
 
 ## Užduotis
 
-[Naršykite Planetary Computer duomenų rinkinį](assignment.md)
+[Tyrinėkite Planetary Computer duomenų rinkinį](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

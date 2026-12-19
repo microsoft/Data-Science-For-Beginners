@@ -1,16 +1,43 @@
-# Projekt Data Science s nízkym alebo žiadnym kódom na Azure ML
+# Naplánujte a vyhodnoťte experiment klasifikácie s minimom kódu
 
 ## Pokyny
 
-Ukázali sme si, ako používať platformu Azure ML na trénovanie, nasadenie a používanie modelu spôsobom s nízkym alebo žiadnym kódom. Teraz sa poobzerajte po nejakých dátach, ktoré by ste mohli použiť na trénovanie iného modelu, jeho nasadenie a používanie. Môžete hľadať datasety na [Kaggle](https://kaggle.com) a [Azure Open Datasets](https://azure.microsoft.com/services/open-datasets/catalog?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Použite dátovú množinu z lekcie alebo navrhnite licencovanú tabuľkovú dátovú množinu, ktorá neobsahuje súkromné údaje.
+Opíšte cieľovú premennú, čas predikcie, zdroj/licenciu, typy stĺpcov a riziká úniku
+údajov. Pripravte oddelené tréningové údaje a údaje na záverečné testovanie a zdôvodnite hodnotiacu
+metriky a jednoduchý základný model.
+
+Nakonfigurujte (alebo ak nemáte prístup, zdokumentujte) ohraničenú úlohu AutoML v Azure ML Studio:
+verzované údaje, minimálne nula a maximálne/jeden tréningový uzol, jeden súbežný pokus a
+výslovné časové/limity počtu pokusov. Spustenie v reálnom prostredí si vyžaduje schválený pracovný priestor, roly,
+kvótu a rozpočet. Zaznamenajte skutočné ID údajov/modelu/prostredia/a úlohy a metriky iba
+ak ste ju spustili; inak označte tieto kroky ako **zablokované**.
+
+Nasadenie spravované cez HTTPS je voliteľné a má samostatný rozpočet. Ak ho vykonáte,
+skontrolujte tvar autentifikovanej požiadavky a/odpovede a spracovanie nesprávne formátovaných vstupov, vyhodnoťte
+záverečnú kontrolnú množinu bez opätovného ladenia a overte vyčistenie v určenom rozsahu. Vysvetlite, prečo
+model nie je klinický nástroj. Netvrďte, že konkrétny algoritmus alebo označenie je
+zaručené.
 
 ## Hodnotiace kritériá
 
-| Vynikajúce | Dostatočné | Potrebuje zlepšenie |
-|------------|------------|---------------------|
-|Pri nahrávaní dát ste sa postarali o zmenu typu vlastností, ak to bolo potrebné. Taktiež ste dáta vyčistili, ak to bolo potrebné. Spustili ste trénovanie na datasete pomocou AutoML a skontrolovali ste vysvetlenia modelu. Nasadili ste najlepší model a dokázali ste ho používať. | Pri nahrávaní dát ste sa postarali o zmenu typu vlastností, ak to bolo potrebné. Spustili ste trénovanie na datasete pomocou AutoML, nasadili ste najlepší model a dokázali ste ho používať. | Nasadili ste najlepší model vytrénovaný pomocou AutoML a dokázali ste ho používať. |
+| Kritérium | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
+| --- | --- | --- | --- |
+| Dátová špecifikácia | Uvádza licenciu/a zdroj, kontroluje schému a verzie, vysvetľuje čas predikcie a vylúčenie úniku údajov. | Definuje cieľ a kontroluje väčšinu stĺpcov. | Chýba pôvod údajov alebo zahŕňa budúci/únik cieľovej premennej. |
+| Experiment | Reprodukovateľné obmedzené nastavenia, zdôvodnená validácia/kontrolnej množiny a základného modelu; zaznamenáva dôkazy zo spustenia alebo výslovné prekážky. | Opisuje základné nastavenia, ale vynecháva niektoré limity alebo dôkazy. | Používa nekontrolované predvolené nastavenia alebo si vymýšľa úspešné spustenie. |
+| Interpretácia | Vysvetľuje metriku, nevyváženosť, neistotu a nekauzálne vysvetlenia. | Uvádza výsledky a jedno obmedzenie. | Považuje víťaza rebríčka za dôkaz bezpečnosti v reálnom svete. |
+| Prevádzka | Voliteľné poskytovanie je autorizované; vyčistenie v určenom rozsahu a zostávajúce náklady sú zaznamenané, prípadne je otvorene uvedené, že sú naplánované, ale nevykonané. | Zahŕňa vyčistenie, ale prehliada niektoré zdroje. | Ponecháva spustené zdroje bez vyúčtovania alebo navrhuje rozsiahle odstránenie. |
+
+## Voliteľné ďalšie vzdelávanie
+
+Prečítajte si od Microsoftu [Generatívna AI pre začiatočníkov](https://github.com/microsoft/generative-ai-for-beginners)
+a porovnajte generovanie obsahu s predikciou cieľa klasifikácie tabuľkových údajov.
+Táto samostatná téma sa tu nehodnotí a nevyžaduje ďalšie nasadenie;
+túto úlohu zamerajte na klasické Azure ML Studio.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

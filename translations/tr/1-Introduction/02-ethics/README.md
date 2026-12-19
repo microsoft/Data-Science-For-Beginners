@@ -2,256 +2,288 @@
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tr/02-Ethics.728d166895302ab0.webp)|
 |:---:|
-| Veri Bilimi Etiği - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Veri Bilimi Etiği - _Görsel not: [@nitya](https://twitter.com/nitya)_ |
 
 ---
 
-Hepimiz veriyle dolu bir dünyada yaşayan veri vatandaşlarıyız.
+Hepimiz verileştirilmiş bir dünyada yaşayan veri vatandaşlarıyız.
 
-Pazar trendleri, 2022 yılı itibarıyla büyük organizasyonların üçte birinin verilerini çevrimiçi [Pazar Yerleri ve Borsalar](https://www.gartner.com/smarterwithgartner/gartner-top-10-trends-in-data-and-analytics-for-2020/) aracılığıyla alıp satacağını gösteriyor. **Uygulama Geliştiricileri** olarak, veri odaklı içgörüleri ve algoritma tabanlı otomasyonu günlük kullanıcı deneyimlerine entegre etmenin daha kolay ve ucuz hale geldiğini göreceğiz. Ancak yapay zeka yaygınlaştıkça, bu tür algoritmaların [silah haline getirilmesi](https://www.youtube.com/watch?v=TQHs8SA1qpk) durumunda ortaya çıkabilecek zararları da anlamamız gerekecek.
+Veri pazar yerleri, kuruluşların veri kümelerini takas etmesine olanak tanır. **Uygulama Geliştiricileri**, olarak, veriye dayalı içgörüleri ve algoritma tabanlı otomasyonu kullanıcı deneyimlerine entegre edebiliriz; ancak verilerin mevcut olması, kullanım izni, kalitesi veya amaca uygunluğu olduğu anlamına gelmez. Algoritmaların büyük ölçekte kullanılması durumunda ortaya çıkabilecek olası zararları da dikkate almalıyız.
 
-Trendler, 2025 yılına kadar [180 zettabayt](https://www.statista.com/statistics/871513/worldwide-data-created/) veri üreteceğimizi ve tüketeceğimizi öngörüyor. **Veri Bilimcileri** için bu bilgi patlaması, kişisel ve davranışsal verilere benzeri görülmemiş bir erişim sağlıyor. Bu durum, ayrıntılı kullanıcı profilleri oluşturma ve karar verme süreçlerini ince bir şekilde etkileme gücünü beraberinde getiriyor—çoğu zaman [özgür seçim yanılsaması](https://www.datasciencecentral.com/the-pareto-set-and-the-paradox-of-choice/) yaratacak şekilde. Bu, kullanıcıları tercih edilen sonuçlara yönlendirmek için kullanılabilirken, aynı zamanda veri gizliliği, özerklik ve algoritmik etkilerin etik sınırları hakkında kritik soruları gündeme getiriyor.
+için **Veri Bilimcileri**, kişisel ve davranışsal verilerden oluşan büyük koleksiyonlar, ayrıntılı profilleme yapılmasını mümkün kılar. Bu profiller, insanlar bunun nasıl gerçekleştiğini anlamadan kararları etkileyebilir. Bu durum; gizlilik, özerklik, bilgilendirilmiş rıza ve verilerin toplanmasının gerçekten gerekli olup olmadığı konusunda sorular doğurur. Buradaki ilkeler, dünya genelindeki veri hacmine ilişkin belirli bir tahmine bağlı değildir.
 
-Veri etiği, veri bilimi ve mühendisliği için artık _gerekli koruma önlemleri_ haline geldi ve veri odaklı eylemlerimizden kaynaklanabilecek potansiyel zararları ve istenmeyen sonuçları en aza indirmemize yardımcı oluyor. [Gartner'ın Yapay Zeka Hype Döngüsü](https://www.gartner.com/smarterwithgartner/2-megatrends-dominate-the-gartner-hype-cycle-for-artificial-intelligence-2020/), dijital etik, sorumlu yapay zeka ve yapay zeka yönetimi gibi ilgili trendleri, yapay zekanın _demokratikleşmesi_ ve _endüstrileşmesi_ gibi daha büyük megatrendlerin anahtar itici güçleri olarak tanımlıyor.
+Veri etiği, _gerekli koruyucu çerçevelerdir_ ve olası zararları ve istenmeyen sonuçları en aza indirmemize yardımcı olur. Aşağıdaki 2020 Gartner görseli, sektörün bu konulara gösterdiği ilgiye dair tarihsel bir örnektir; güncel bir tahmin değildir.
 
-![Gartner'ın Yapay Zeka Hype Döngüsü - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
+![Gartner'ın Yapay Zekâ için Hype Cycle'ı - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
 
-Bu derste, veri etiği alanını keşfedeceğiz—temel kavramlardan ve zorluklardan, vaka çalışmalarına ve yönetişim gibi uygulamalı yapay zeka kavramlarına kadar—veri ve yapay zeka ile çalışan ekiplerde ve organizasyonlarda bir etik kültürü oluşturmayı destekleyen unsurları inceleyeceğiz.
+Bu derste, veri etiğinin büyüleyici alanını; temel kavramlardan ve zorluklardan vaka çalışmalarına ve yönetişim gibi uygulamalı yapay zekâ kavramlarına kadar inceleyeceğiz. Bunlar, veri ve yapay zekâyla çalışan ekiplerde ve kuruluşlarda bir etik kültürü oluşturmaya yardımcı olur.
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
+
+
+
+## Öğrenme hedefleri ve ön koşullar
+
+Etkilenen kişileri belirlemek, etik kaygıları hukuki tespitlerden ayırmak ve pratik koruma önlemleri önermek için 01. dersteki veri bilimi sürecinden yararlanın. Programlama veya hesap gerekmez. Tarihsel örnekler ilkeleri açıklar; güncel hukuki tavsiye niteliğinde değildir.
+
+## [Ders öncesi sınav](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
 
 ## Temel Tanımlar
 
-Öncelikle temel terminolojiyi anlamakla başlayalım.
+Temel terminolojiyi anlayarak başlayalım.
 
-"Etik" kelimesi, [Yunanca "ethikos"](https://en.wikipedia.org/wiki/Ethics) (ve kökü "ethos") kelimesinden gelir ve _karakter veya ahlaki doğa_ anlamına gelir.
+“Etik” sözcüğü, [Yunanca “ethikos” sözcüğünden](https://en.wikipedia.org/wiki/Ethics) (ve onun kökü olan “ethos”tan) gelir; _karakter veya ahlaki doğa_. 
 
-**Etik**, toplumdaki davranışlarımızı yöneten ortak değerler ve ahlaki prensiplerle ilgilidir. Etik, yasalara değil, "doğru ve yanlış" olarak kabul edilen normlara dayanır. Ancak etik düşünceler, kurumsal yönetim girişimlerini ve uyum için daha fazla teşvik yaratan hükümet düzenlemelerini etkileyebilir.
+**Etik,** toplumdaki davranışlarımızı yöneten ortak değerler ve ahlaki ilkelerle ilgilidir. Etik, yasalara değil,
+“doğru ve yanlış” konusunda yaygın biçimde kabul gören normlara dayanır. Bununla birlikte, etik değerlendirmeler uyumu teşvik eden kurumsal yönetişim girişimlerini ve devlet düzenlemelerini etkileyebilir.
 
-**Veri Etiği**, "_veri, algoritmalar ve ilgili uygulamalarla_ ilgili ahlaki sorunları inceleyen ve değerlendiren" [yeni bir etik dalıdır](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1). Burada, **"veri"**, üretim, kayıt, kürasyon, işleme, yayma, paylaşım ve kullanım ile ilgili eylemlere odaklanır; **"algoritmalar"**, yapay zeka, ajanlar, makine öğrenimi ve robotlara odaklanır; ve **"uygulamalar"**, sorumlu yenilik, programlama, hackleme ve etik kodlar gibi konulara odaklanır.
+**Veri Etiği,** etiğin [yeni bir dalıdır](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) ve “veriler, algoritmalar ve bunlarla ilişkili _uygulamalarla ilgili ahlaki sorunları inceler ve değerlendirir”._". Burada, **"veri"** üretme, kaydetme, düzenleme, işleme, yayma, paylaşma ve kullanmayla ilgili eylemlere odaklanır; **"algoritmalar"** yapay zekâya, aracılara, makine öğrenmesine ve robotlara odaklanır; **"uygulamalar"** ise sorumlu yenilik, programlama, bilgisayar korsanlığı ve etik kuralları gibi konulara odaklanır.
 
-**Uygulamalı Etik**, [ahlaki düşüncelerin pratik uygulamasıdır](https://en.wikipedia.org/wiki/Applied_ethics). Gerçek dünya eylemleri, ürünleri ve süreçleri bağlamında etik sorunları aktif olarak araştırma ve bu sorunların tanımlı etik değerlerimizle uyumlu kalmasını sağlamak için düzeltici önlemler alma sürecidir.
+**Uygulamalı Etik,** ahlaki değerlendirmelerin [pratikte uygulanmasıdır](https://en.wikipedia.org/wiki/Applied_ethics). Etik sorunları _gerçek dünyadaki eylemler, ürünler ve süreçler içinde_, inceleme, ardından bunları etik değerlerimizle uyumlu tutmak için düzeltici önlemler alma sürecidir.
 
-**Etik Kültürü**, [_uygulamalı etiği_ operasyonelleştirmek](https://hbr.org/2019/05/how-to-design-an-ethical-organization) ile ilgilidir; böylece etik prensiplerimizin ve uygulamalarımızın organizasyon genelinde tutarlı ve ölçeklenebilir bir şekilde benimsenmesini sağlar. Başarılı etik kültürleri, organizasyon genelinde etik prensipler tanımlar, uyum için anlamlı teşvikler sunar ve istenen davranışları her seviyede teşvik ederek ve güçlendirerek etik normları pekiştirir.
+**Etik Kültür,** uygulamalı etiği [_işleyişe geçirmeyi_ ifade eder](https://hbr.org/2019/05/how-to-design-an-ethical-organization) ve etik ilkelerimizin ve uygulamalarımızın kuruluşun tamamında tutarlı ve ölçeklenebilir biçimde benimsenmesini sağlamayı amaçlar. Başarılı etik kültürleri, kuruluş genelinde geçerli etik ilkeler tanımlar, uyum için anlamlı teşvikler sağlar ve kuruluşun her düzeyinde arzu edilen davranışları teşvik edip yaygınlaştırarak etik normları pekiştirir.
+
 
 ## Etik Kavramları
 
-Bu bölümde, veri etiği için **ortak değerler** (prensipler) ve **etik zorluklar** (sorunlar) gibi kavramları tartışacağız ve bu kavramları gerçek dünya bağlamlarında anlamanıza yardımcı olacak **vaka çalışmaları** inceleyeceğiz.
+Bu bölümde, **ortak değerler** (ilkeler) ve **etik zorluklar** (sorunlar) gibi veri etiği kavramlarını ele alacak ve **vaka çalışmalarını** inceleyerek bu kavramları gerçek dünya bağlamlarında anlamanıza yardımcı olacağız.
 
-### 1. Etik Prensipler
+### 1. Etik İlkeler
 
-Her veri etiği stratejisi, _etik prensipleri_ tanımlayarak başlar—veri ve yapay zeka projelerimizde kabul edilebilir davranışları tanımlayan ve uyumlu eylemleri yönlendiren "ortak değerler". Bunları bireysel veya ekip düzeyinde tanımlayabilirsiniz. Ancak, çoğu büyük organizasyon, bunları kurumsal düzeyde tanımlanan ve tüm ekiplerde tutarlı bir şekilde uygulanan bir _etik yapay zeka_ misyon bildirimi veya çerçevesinde belirtir.
+Her veri etiği stratejisi, _etik ilkeleri_ tanımlamakla başlar: Bunlar, veri ve yapay zekâ projelerimizde kabul edilebilir davranışları açıklayan ve uyumlu eylemlere yön veren “ortak değerlerdir”. Bu ilkeleri birey veya ekip düzeyinde tanımlayabilirsiniz. Ancak çoğu büyük kuruluş, bunları kurumsal düzeyde belirlenen ve tüm ekiplerde tutarlı biçimde uygulanan bir _etik yapay zekâ_ misyon beyanında veya çerçevesinde ortaya koyar.
 
-**Örnek:** Microsoft'un [Sorumlu Yapay Zeka](https://www.microsoft.com/en-us/ai/responsible-ai) misyon bildirimi şu şekilde ifade edilir: _"İnsanları önceliklendiren etik prensiplerle yönlendirilen yapay zekanın ilerlemesine bağlıyız"_—aşağıdaki çerçevede 6 etik prensip tanımlanmıştır:
+**Örnek:** Microsoft'un [Sorumlu Yapay Zekâ](https://www.microsoft.com/en-us/ai/responsible-ai) misyon beyanı şöyledir: _"İnsanları ön planda tutan etik ilkeler doğrultusunda yapay zekânın ilerlemesine bağlıyız"_ - aşağıdaki çerçevede 6 etik ilke belirlenmiştir:
 
-![Microsoft'ta Sorumlu Yapay Zeka](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
+![Microsoft'ta Sorumlu Yapay Zekâ](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
 
-Bu prensipleri kısaca inceleyelim. _Şeffaflık_ ve _hesap verebilirlik_, diğer prensiplerin üzerine inşa edildiği temel değerlerdir—bu yüzden buradan başlayalım:
+Bu ilkeleri kısaca inceleyelim. _Şeffaflık_ ve _hesap verebilirlik_ diğer ilkelerin üzerine inşa edildiği temel değerlerdir; bu nedenle buradan başlayalım:
 
-* [**Hesap Verebilirlik**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6), uygulayıcıları veri ve yapay zeka operasyonlarından ve bu etik prensiplere uyumdan _sorumlu_ kılar.
-* [**Şeffaflık**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6), veri ve yapay zeka eylemlerinin kullanıcılar tarafından _anlaşılabilir_ (yorumlanabilir) olmasını sağlar ve kararların arkasındaki ne ve nedenleri açıklar.
-* [**Adalet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6), yapay zekanın _tüm insanlara_ adil davranmasını sağlar ve veri ve sistemlerdeki sistematik veya örtük sosyo-teknik önyargıları ele alır.
-* [**Güvenilirlik ve Güvenlik**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6), yapay zekanın tanımlı değerlere _tutarlı_ bir şekilde davranmasını sağlar ve potansiyel zararları veya istenmeyen sonuçları en aza indirir.
-* [**Gizlilik ve Güvenlik**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6), veri kökenini anlamak ve kullanıcılara _veri gizliliği ve ilgili korumalar_ sağlamakla ilgilidir.
-* [**Kapsayıcılık**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6), yapay zeka çözümlerini niyetle tasarlamak ve onları _geniş bir insan ihtiyaçları ve yetenekleri yelpazesine_ uyarlamakla ilgilidir.
+* [**Hesap verebilirlik,**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) uygulayıcıları _sorumlu kılar_ ve veri ve yapay zekâ faaliyetlerinin bu etik ilkelere uygun olmasını gerektirir.
+* [**Şeffaflık,**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) veri ve yapay zekâ eylemlerinin kullanıcılar için _anlaşılır_ (ve yorumlanabilir) olmasını sağlar; kararların ne olduğunu ve neden alındığını açıklar.
+* [**Adalet,**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) yapay zekânın _herkese_ adil davranmasını sağlamaya, veri ve sistemlerdeki sistemik veya örtük sosyo-teknik önyargıları ele almaya odaklanır.
+* [**Güvenilirlik ve Emniyet,**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) yapay zekânın tanımlanan değerlere _tutarlı biçimde_ uygun davranmasını sağlayarak olası zararları veya istenmeyen sonuçları en aza indirir.
+* [**Gizlilik ve Güvenlik,**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) veri kökenini anlamayı ve kullanıcılara _veri gizliliği ile ilgili korumalar_ sunmayı kapsar.
+* [**Kapsayıcılık,**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) yapay zekâ çözümlerini bilinçli biçimde tasarlamayı ve bunları _geniş bir yelpazedeki insan gereksinimlerine_ ve yeteneklerine uyarlamayı kapsar.
 
-> 🚨 Veri etiği misyon bildiriminizin ne olabileceğini düşünün. Diğer organizasyonların etik yapay zeka çerçevelerini keşfedin—işte [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles) ve [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/) örnekleri. Ortak değerleri nelerdir? Bu prensipler, çalıştıkları yapay zeka ürünü veya endüstri ile nasıl ilişkilidir?
+> 🚨 Veri etiği misyon beyanınızın ne olabileceğini düşünün. Diğer kuruluşların etik yapay zekâ çerçevelerini inceleyin. İşte şu kuruluşlardan örnekler: [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles)ve [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Hangi ortak değerleri paylaşıyorlar? Bu ilkeler, faaliyet gösterdikleri yapay zekâ ürünü veya sektörüyle nasıl bağlantılı?
 
 ### 2. Etik Zorluklar
 
-Etik prensipler tanımlandıktan sonra, bir sonraki adım, veri ve yapay zeka eylemlerimizin bu ortak değerlerle uyumlu olup olmadığını değerlendirmektir. Eylemlerinizi iki kategoriye ayırarak düşünün: _veri toplama_ ve _algoritma tasarımı_.
+Etik ilkeleri tanımladıktan sonraki adım, veri ve yapay zekâ eylemlerimizin bu ortak değerlerle uyumlu olup olmadığını değerlendirmektir. Eylemlerinizi iki kategoride düşünün: _veri toplama_ ve _algoritma tasarımı_. 
 
-Veri toplama ile ilgili eylemler, büyük olasılıkla **kişisel veri** veya yaşayan bireyleri tanımlanabilir kılan kişisel olarak tanımlanabilir bilgiler (PII) içerecektir. Bu, [çeşitli kişisel olmayan veri öğelerini](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) içerir ve _birlikte_ bir bireyi tanımlar. Etik zorluklar, _veri gizliliği_, _veri sahipliği_ ve _bilgilendirilmiş onay_ ve kullanıcılar için _fikri mülkiyet hakları_ gibi ilgili konularla ilgili olabilir.
+Veri toplama eylemleri muhtemelen **kişisel verileri** veya kişiyi tanımlayabilir bilgileri ((PII)) yaşayan ve kimliği belirlenebilir kişiler hakkında içerecektir. Buna, [kişisel olmayan çeşitli veri öğeleri](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) de dahildir; bu veriler _bir araya geldiklerinde_ bir kişiyi tanımlar. Etik zorluklar; _veri gizliliğiyle_, _veri sahipliğiyle_, ve _bilgilendirilmiş rıza_ ve _fikri mülkiyet hakları_ gibi kullanıcılarla ilgili konularla bağlantılı olabilir.
 
-Algoritma tasarımı ile ilgili eylemler, **veri setleri** toplama ve düzenleme, ardından bunları gerçek dünya bağlamlarında sonuçları tahmin eden veya kararları otomatikleştiren **veri modelleri** oluşturmak ve dağıtmak için kullanmayı içerecektir. Etik zorluklar, _veri seti önyargısı_, _veri kalitesi_ sorunları, _adaletsizlik_ ve algoritmalardaki _yanlış temsil_ gibi konulardan kaynaklanabilir—bunlar arasında bazıları sistematik olabilir.
+Algoritma tasarımında, **veri kümeleri**, toplanıp düzenlenir, ardından bunlar gerçek dünya bağlamlarında sonuçları tahmin eden veya kararları otomatikleştiren **veri modellerini** eğitmek ve devreye almak için kullanılır. Etik zorluklar; _veri kümesi önyargısı_, _veri kalitesi_ sorunları, _adaletsizlik_ ve _yanlış temsilden_ kaynaklanabilir; bunların bazıları algoritmalardaki sistemik sorunlardır.
 
-Her iki durumda da, etik zorluklar, eylemlerimizin ortak değerlerle çatışabileceği alanları vurgular. Bu endişeleri tespit etmek, hafifletmek, en aza indirmek veya ortadan kaldırmak için, eylemlerimizle ilgili ahlaki "evet/hayır" soruları sormamız ve gerektiğinde düzeltici eylemler almamız gerekir. İşte bazı etik zorluklar ve bunların ortaya çıkardığı ahlaki sorular:
+Her iki durumda da etik zorluklar, eylemlerimizin ortak değerlerimizle çatışabileceği alanları gösterir. Bu kaygıları saptamak, azaltmak, en aza indirmek veya ortadan kaldırmak için eylemlerimize ilişkin ahlaki “evet/hayır” soruları sormalı ve gerektiğinde düzeltici önlemler almalıyız. Bazı etik zorluklara ve bunların ortaya çıkardığı ahlaki sorulara bakalım:
+
 
 #### 2.1 Veri Sahipliği
 
-Veri toplama genellikle veri konularını tanımlayabilen kişisel verileri içerir. [Veri sahipliği](https://permission.io/blog/data-ownership), verilerin oluşturulması, işlenmesi ve yayılması ile ilgili _kontrol_ ve [_kullanıcı hakları_](https://permission.io/blog/data-ownership) ile ilgilidir.
+Veri toplama, genellikle veri öznelerinin kimliğini belirleyebilecek kişisel verileri içerir. [Veri sahipliği,](https://permission.io/blog/data-ownership) verilerin oluşturulması, işlenmesi ve yayılmasıyla ilgili _denetim_ ve [_kullanıcı haklarıyla_](https://permission.io/blog/data-ownership) ilgilidir. 
 
-Sormamız gereken ahlaki sorular:
- * Verinin sahibi kimdir? (kullanıcı mı organizasyon mu)
- * Veri konularının hangi hakları vardır? (örneğin: erişim, silme, taşınabilirlik)
- * Organizasyonların hangi hakları vardır? (örneğin: kötü niyetli kullanıcı yorumlarını düzeltme)
+Sormamız gereken ahlaki sorular şunlardır: 
 
-#### 2.2 Bilgilendirilmiş Onay
+ * Verilerin sahibi kim? (kullanıcı mı, kuruluş mu)
+ * Veri öznelerinin hangi hakları var? (ör. erişim, silme, taşınabilirlik)
+ * Kuruluşların hangi hakları var? (ör. kötü niyetli kullanıcı yorumlarını düzeltme)
 
-[Bilgilendirilmiş onay](https://legaldictionary.net/informed-consent/), kullanıcıların (veri toplama gibi) bir eylemi, amacını, potansiyel risklerini ve alternatiflerini içeren _ilgili gerçeklerin tam bir anlayışıyla_ kabul etmesini tanımlar.
+#### 2.2 Bilgilendirilmiş Rıza
 
-Burada keşfedilecek sorular:
- * Kullanıcı (veri konusu) veri toplama ve kullanım için izin verdi mi?
- * Kullanıcı, bu verinin toplandığı amacı anladı mı?
- * Kullanıcı, katılımından kaynaklanabilecek potansiyel riskleri anladı mı?
+[Bilgilendirilmiş rıza,](https://legaldictionary.net/informed-consent/) kullanıcıların bir eylemi kabul etmesini ifade eder; (örneğin veri toplanmasını,) ilgili gerçekleri, _tam olarak anlayarak_ kabul etmelerini. Bu gerçekler, amaç, olası riskler ve alternatifleri içerir. 
+
+Burada ele alınabilecek sorular şunlardır:
+
+ * Kullanıcı, (veri öznesi,) verilerin toplanması ve kullanılması için izin verdi mi?
+ * Kullanıcı, verilerin hangi amaçla toplandığını anladı mı?
+ * Kullanıcı, katılımının olası risklerini anladı mı?
 
 #### 2.3 Fikri Mülkiyet
 
-[Fikri mülkiyet](https://en.wikipedia.org/wiki/Intellectual_property), insan girişiminden kaynaklanan ve bireyler veya işletmeler için _ekonomik değeri_ olabilecek soyut yaratımları ifade eder.
+[Fikri mülkiyet,](https://en.wikipedia.org/wiki/Intellectual_property) insanların girişimleri sonucunda ortaya çıkan ve _ekonomik değeri olabilecek_ maddi olmayan yaratımları ifade eder. 
 
-Burada keşfedilecek sorular:
- * Toplanan veriler bir kullanıcı veya işletme için ekonomik değere sahip miydi?
- * Burada **kullanıcının** fikri mülkiyeti var mı?
- * Burada **organizasyonun** fikri mülkiyeti var mı?
- * Bu haklar varsa, onları nasıl koruyoruz?
+Burada ele alınabilecek sorular şunlardır:
+
+ * Toplanan verilerin kullanıcı veya işletme açısından ekonomik değeri var mı?
+ * Kullanıcının **burada** fikri mülkiyet hakkı var mı?
+ * Kuruluşun **burada** fikri mülkiyet hakkı var mı?
+ * Bu haklar varsa onları nasıl koruyoruz?
 
 #### 2.4 Veri Gizliliği
 
-[Veri gizliliği](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) veya bilgi gizliliği, kullanıcı gizliliğinin korunması ve kullanıcı kimliğinin kişisel olarak tanımlanabilir bilgilerle ilgili olarak korunması anlamına gelir.
+[Veri gizliliği](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) veya bilgi gizliliği, kişiyi tanımlayabilir bilgiler söz konusu olduğunda kullanıcı gizliliğinin korunmasını ve kullanıcı kimliğinin güvence altına alınmasını ifade eder. 
 
-Burada keşfedilecek sorular:
- * Kullanıcıların (kişisel) verileri hacklere ve sızıntılara karşı güvenli mi?
- * Kullanıcıların verileri yalnızca yetkili kullanıcılar ve bağlamlar tarafından erişilebilir mi?
- * Veri paylaşıldığında veya yayıldığında kullanıcıların anonimliği korunuyor mu?
- * Kullanıcı anonimleştirilmiş veri setlerinden kimliksizleştirilebilir mi?
+Burada ele alınabilecek sorular şunlardır:
+
+ * Kullanıcıların (kişisel) verileri saldırılara ve sızıntılara karşı güvende mi?
+ * Kullanıcıların verilerine yalnızca yetkili kullanıcılar ve bağlamlar erişebiliyor mu?
+ * Veriler paylaşıldığında veya yayımlandığında kullanıcıların anonimliği korunuyor mu?
+ * Bu veri kümesi başka bilgilerle ilişkilendirilerek birinin kimliği yeniden belirlenebilir mi?
+
 
 #### 2.5 Unutulma Hakkı
 
-[Unutulma Hakkı](https://en.wikipedia.org/wiki/Right_to_be_forgotten) veya [Silme Hakkı](https://www.gdpreu.org/right-to-be-forgotten/), kullanıcılara ek kişisel veri koruması sağlar. Özellikle, kullanıcılara İnternet aramalarından ve diğer yerlerden kişisel verilerin silinmesini veya kaldırılmasını talep etme hakkı verir, _belirli koşullar altında_—onlara geçmiş eylemlerinin kendilerine karşı kullanılmadığı çevrimiçi yeni bir başlangıç sağlar.
+“ [Unutulma Hakkı](https://en.wikipedia.org/wiki/Right_to_be_forgotten) ” veya [Silme Hakkı](https://www.gdpreu.org/right-to-be-forgotten/) kullanıcılara ek kişisel veri koruması sağlar. Özellikle kullanıcılara, belirli koşullar altında kişisel verilerinin internet aramalarından ve başka konumlardan silinmesini veya kaldırılmasını talep etme hakkı verir; _bu sayede_ geçmişteki eylemlerinin aleyhlerine kullanılmadığı yeni bir çevrimiçi başlangıç yapabilirler.
 
-Burada keşfedilecek sorular:
- * Sistem, veri konularının silme talebinde bulunmasına izin veriyor mu?
- * Kullanıcı onayının geri çekilmesi otomatik silmeyi tetiklemeli mi?
- * Veri, kullanıcı onayı olmadan veya yasa dışı yollarla mı toplandı?
- * Veri gizliliği için hükümet düzenlemelerine uyuyor muyuz?
+Burada ele alınabilecek sorular şunlardır:
 
-#### 2.6 Veri Seti Önyargısı
+ * Sistem, veri öznelerinin silme talep etmesine izin veriyor mu?
+ * Kullanıcının rızasını geri çekmesi, otomatik silme işlemini tetiklemeli mi?
+ * Veriler rıza olmadan veya yasa dışı yollarla mı toplandı?
+ * Veri gizliliğine ilişkin devlet düzenlemelerine uyuyor muyuz?
 
-Veri seti veya [Toplama Önyargısı](http://researcharticles.com/index.php/bias-in-data-collection-in-research/), algoritma geliştirme için _temsil edici olmayan_ bir veri alt kümesi seçmekle ilgilidir ve çeşitli gruplar için sonuçlarda potansiyel adaletsizlik yaratır. Önyargı türleri arasında seçim veya örnekleme önyargısı, gönüllü önyargı ve araç önyargısı bulunur.
 
-Burada keşfedilecek sorular:
- * Temsil edici bir veri konusu seti mi topladık?
- * Toplanan veya düzenlenen veri setimizi çeşitli önyargılar açısından test ettik mi?
- * Bulunan önyargıları hafifletebilir veya ortadan kaldırabilir miyiz?
+#### 2.6 Veri Kümesi Önyargısı
+
+Veri kümesi veya [Toplama Önyargısı,](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) algoritma geliştirme için verilerin _temsil gücü olmayan_ bir alt kümesinin seçilmesiyle ilgilidir; bu da farklı gruplar için sonuçlarda olası adaletsizlik yaratır. Önyargı türleri arasında seçim veya örnekleme önyargısı, gönüllü önyargısı ve ölçüm aracı önyargısı bulunur. 
+
+Burada ele alınabilecek sorular şunlardır:
+
+ * Temsil gücü olan bir veri öznesi grubu oluşturduk mu?
+ * Topladığımız veya düzenlediğimiz veri kümesini çeşitli önyargılar açısından test ettik mi?
+ * Tespit edilen önyargıları azaltabilir veya ortadan kaldırabilir miyiz?
 
 #### 2.7 Veri Kalitesi
 
-[Veri Kalitesi](https://lakefs.io/data-quality-testing/), algoritmalarımızı geliştirmek için kullanılan düzenlenmiş veri setinin geçerliliğine bakar ve özelliklerin ve kayıtların yapay zeka amacımız için gereken doğruluk ve tutarlılık düzeyini karşılayıp karşılamadığını kontrol eder.
+[Veri Kalitesi,](https://lakefs.io/data-quality-testing/) algoritmalarımızı geliştirmek için kullanılan düzenlenmiş veri kümesinin geçerliliğini inceler; özelliklerin ve kayıtların, yapay zekâ amacımız için gereken doğruluk ve tutarlılık düzeyini karşılayıp karşılamadığını denetler.
 
-Burada keşfedilecek sorular:
- * Kullanım senaryomuz için geçerli _özellikler_ yakaladık mı?
- * Çeşitli veri kaynakları arasında veri _tutarlı_ bir şekilde mi toplandı?
- * Veri seti, çeşitli koşullar veya senaryolar için _tam_ mı?
-* Bilgiler _gerçekliği doğru bir şekilde_ yansıtıyor mu?
+Burada ele alınabilecek sorular şunlardır:
 
-#### 2.8 Algoritma Adaleti
+ * Kullanım senaryomuz için geçerli _özellikleri_ yakaladık mı?
+ * Veriler farklı veri kaynaklarında _tutarlı biçimde_ mi toplandı?
+ * Veri kümesi, çeşitli koşullar veya senaryolar için _eksiksiz_ mi?
+ * Bilgiler gerçekliği yansıtacak şekilde _doğru_ biçimde mi kaydedildi?
 
-[Algoritma Adaleti](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f), algoritma tasarımının belirli veri gruplarına sistematik olarak ayrımcılık yapıp yapmadığını ve bunun sonucunda _kaynak tahsisi_ (kaynakların o gruptan esirgenmesi veya geri çekilmesi) ve _hizmet kalitesi_ (AI'nin bazı gruplar için diğerlerine göre daha az doğru olması) gibi [potansiyel zararlar](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) oluşturup oluşturmadığını kontrol eder.
+#### 2.8 Algoritmik Adalet
 
-Burada sorulması gereken sorular şunlardır:
-* Model doğruluğunu farklı gruplar ve koşullar için değerlendirdik mi?
-* Sistemi potansiyel zararlar (örneğin, stereotipleme) açısından inceledik mi?
-* Belirlenen zararları azaltmak için verileri revize edebilir veya modelleri yeniden eğitebilir miyiz?
+[Algoritmik Adalet,](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) algoritma tasarımının veri öznelerinin belirli alt gruplarına sistematik olarak ayrımcılık yapıp yapmadığını inceler; bu da [olası zararlara](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) yol açabilir: _kaynak tahsisi_ (söz konusu olduğunda, kaynaklar bu gruba verilmeyebilir veya bu gruptan esirgenebilir;) ve _hizmet kalitesi_ (söz konusu olduğunda, yapay zekâ bazı alt gruplar için diğerlerine kıyasla daha az doğru olabilir.). 
 
-Daha fazla bilgi edinmek için [AI Adalet kontrol listeleri](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) gibi kaynakları inceleyin.
+Burada ele alınabilecek sorular şunlardır:
 
-#### 2.9 Yanıltıcı Bilgi
+ * Model doğruluğunu farklı alt gruplar ve koşullar için değerlendirdik mi?
+ * Sistemi olası zararlar açısından titizlikle inceledik mi (ör. kalıp yargılar)?
+ * Belirlenen zararları azaltmak için verileri gözden geçirebilir veya modelleri yeniden eğitebilir miyiz?
 
-[Veri Yanıltıcılığı](https://www.sciencedirect.com/topics/computer-science/misrepresentation), dürüstçe raporlanmış verilerden elde edilen içgörülerin, istenen bir anlatıyı desteklemek için aldatıcı bir şekilde iletilip iletilmediğini sorgular.
+Daha fazla bilgi edinmek için [Yapay Zekâ Adaleti kontrol listeleri](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) gibi kaynakları inceleyin.
 
-Burada sorulması gereken sorular şunlardır:
-* Eksik veya yanlış verileri mi raporluyoruz?
-* Verileri yanıltıcı sonuçlar çıkaracak şekilde mi görselleştiriyoruz?
-* Sonuçları manipüle etmek için seçici istatistiksel teknikler mi kullanıyoruz?
-* Farklı bir sonuca yol açabilecek alternatif açıklamalar var mı?
+#### 2.9 Yanlış Temsil
+
+[Verilerin Yanlış Temsili,](https://www.sciencedirect.com/topics/computer-science/misrepresentation) istenen bir anlatıyı desteklemek için dürüstçe raporlanan verilerden elde edilen içgörüleri yanıltıcı biçimde aktarıp aktarmadığımızı sorgulamayı ifade eder. 
+
+Burada ele alınabilecek sorular şunlardır:
+
+ * Eksik veya hatalı veri mi raporluyoruz?
+ * Verileri yanıltıcı sonuçlara yöneltecek şekilde mi görselleştiriyoruz?
+ * Sonuçları manipüle etmek için seçici istatistik teknikleri mi kullanıyoruz?
+ * Farklı bir sonuca varılmasını sağlayabilecek alternatif açıklamalar var mı?
 
 #### 2.10 Özgür Seçim
 
-[Özgür Seçim İllüzyonu](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice), sistem "seçim mimarilerinin" insanları tercih edilen bir sonuca yönlendirmek için karar verme algoritmalarını kullanırken onlara seçenek ve kontrol sunuyormuş gibi görünmesi durumunda ortaya çıkar. Bu [karanlık desenler](https://www.darkpatterns.org/) kullanıcılar için sosyal ve ekonomik zararlara yol açabilir. Kullanıcı kararları davranış profillerini etkilediğinden, bu eylemler gelecekteki seçimleri yönlendirebilir ve bu zararların etkisini artırabilir veya genişletebilir.
+“ [Özgür Seçim Yanılsaması,](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) sistemlerdeki “seçim mimarileri”, insanlara seçenekler ve denetim sunuyormuş gibi görünürken karar verme algoritmalarıyla onları tercih edilen bir sonuca yönelttiğinde ortaya çıkar. Bu [karanlık tasarım örüntüleri](https://www.darkpatterns.org/) kullanıcılara toplumsal ve ekonomik zarar verebilir. Kullanıcı kararları davranış profillerini etkilediğinden, bu eylemler gelecekteki seçimleri yönlendirerek zararların etkisini artırabilir veya genişletebilir.
 
-Burada sorulması gereken sorular şunlardır:
-* Kullanıcı, o seçimi yapmanın sonuçlarını anladı mı?
-* Kullanıcı, (alternatif) seçeneklerin ve her birinin artıları ve eksilerinin farkında mıydı?
-* Kullanıcı, otomatik veya etkilenmiş bir seçimi daha sonra geri alabilir mi?
+Burada ele alınabilecek sorular şunlardır:
+
+ * Kullanıcı bu seçimi yapmanın sonuçlarını anladı mı?
+ * Kullanıcı (alternatif) seçeneklerin ve her birinin artı ve eksilerinin farkında mıydı?
+ * Kullanıcı daha sonra otomatikleştirilmiş veya etkilenmiş bir seçimi geri alabilir mi?
 
 ### 3. Vaka Çalışmaları
 
-Bu etik zorlukları gerçek dünya bağlamlarında ele almak için, bu tür etik ihlallerin göz ardı edildiğinde bireyler ve toplum üzerindeki potansiyel zararları ve sonuçlarını vurgulayan vaka çalışmalarına bakmak faydalı olur.
+Bu etik zorlukları gerçek dünya bağlamında ele almak için, bu tür etik ihlalleri göz ardı edildiğinde bireyler ve toplum üzerindeki olası zararları ve sonuçları vurgulayan vaka çalışmalarına bakmak faydalıdır. 
 
 İşte birkaç örnek:
 
-| Etik Zorluk | Vaka Çalışması | 
+| Etik Zorluk | Vaka Çalışması  | 
 |--- |--- |
-| **Bilgilendirilmiş Onay** | 1972 - [Tuskegee Frengi Çalışması](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - Çalışmaya katılan Afrikalı Amerikalı erkeklere ücretsiz tıbbi bakım vaat edildi, ancak araştırmacılar teşhislerini veya tedavi seçeneklerini açıklamayarak onları _aldattı_. Birçok katılımcı öldü ve eşleri veya çocukları etkilendi; çalışma 40 yıl sürdü. | 
-| **Veri Gizliliği** | 2007 - [Netflix veri ödülü](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) araştırmacılara _50K müşteriden 10M anonimleştirilmiş film derecelendirmesi_ sağladı. Ancak, araştırmacılar anonimleştirilmiş verileri _harici veri setlerindeki_ (örneğin, IMDb yorumları) kişisel olarak tanımlanabilir verilerle ilişkilendirebildi - bazı Netflix abonelerini "de-anonimleştirdi".|
-| **Toplama Yanlılığı** | 2013 - Boston Şehri [Street Bump uygulamasını geliştirdi](https://www.boston.gov/transportation/street-bump), vatandaşların çukurları bildirmesine olanak tanıyarak şehre yol sorunlarını bulmak ve düzeltmek için daha iyi veriler sağladı. Ancak, [düşük gelir gruplarındaki insanların araba ve telefon erişimi daha azdı](https://hbr.org/2013/04/the-hidden-biases-in-big-data), bu da onların yol sorunlarını bu uygulamada görünmez hale getirdi. Geliştiriciler, adalet için _eşit erişim ve dijital bölünmeler_ sorunları üzerinde akademisyenlerle çalıştı. |
-| **Algoritmik Adalet** | 2018 - MIT [Gender Shades Çalışması](http://gendershades.org/overview.html), cinsiyet sınıflandırma AI ürünlerinin doğruluğunu değerlendirdi ve kadınlar ve renkli kişiler için doğrulukta boşluklar olduğunu ortaya çıkardı. Bir [2019 Apple Card](https://www.wired.com/story/the-apple-card-didnt-see-genderand-thats-the-problem/) kadınlara erkeklere göre daha az kredi sunmuş gibi göründü. Her ikisi de algoritmik yanlılığın sosyo-ekonomik zararlara yol açtığını gösterdi.|
-| **Veri Yanıltıcılığı** | 2020 - [Georgia Halk Sağlığı Departmanı COVID-19 grafiklerini](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) yayınladı ve x ekseninde kronolojik olmayan sıralama ile vatandaşları doğrulanmış vakalardaki eğilimler hakkında yanıltmış gibi göründü. Bu, görselleştirme hileleriyle yanıltmayı gösterir. |
-| **Özgür Seçim İllüzyonu** | 2020 - Öğrenme uygulaması [ABCmouse, FTC şikayetini çözmek için 10M$ ödedi](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) ve ebeveynlerin iptal edemedikleri abonelikler için ödeme yapmaya zorlandığı bir durum ortaya çıktı. Bu, kullanıcıların potansiyel olarak zararlı seçimlere yönlendirildiği seçim mimarilerindeki karanlık desenleri gösterir. |
-| **Veri Gizliliği ve Kullanıcı Hakları** | 2021 - Facebook [Veri İhlali](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) 530M kullanıcının verilerini ifşa etti ve FTC'ye 5B$ ödeme yaptı. Ancak, ihlal hakkında kullanıcıları bilgilendirmeyi reddetti ve veri şeffaflığı ve erişimi ile ilgili kullanıcı haklarını ihlal etti. |
+| **Bilgilendirilmiş Onam** | 1972 - [Tuskegee Frengi Araştırması](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) Araştırmaya katılan Afrikalı Amerikalı erkeklere ücretsiz tıbbi bakım sözü verilmişti _ancak yanıltılmışlardı_ araştırmacılar deneklere teşhislerini veya tedavi seçeneklerinin mevcut olduğunu bildirmemişti. Çok sayıda denek öldü; eşleri veya çocukları da etkilendi. Araştırma 40 yıl sürdü. | 
+| **Veri Gizliliği** |  2007 - [Netflix veri ödülü](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) araştırmacılara _50 bin müşterinin 10 milyon anonimleştirilmiş film puanını_ öneri algoritmalarını geliştirmeye yardımcı olmak için sağladı. Ancak araştırmacılar anonimleştirilmiş verileri, _harici veri kümelerindeki_ (ör. IMDb yorumlarındaki) kişiyi tanımlayabilecek verilerle eşleştirebildi ve böylece bazı Netflix abonelerinin kimliğini fiilen ortaya çıkardı.|
+| **Veri Toplama Yanlılığı**  | 2013 - Boston Şehri [Street Bump uygulamasını geliştirdi](https://www.boston.gov/transportation/street-bump), vatandaşların çukurları bildirmesine olanak tanıyan bu uygulama şehre yol sorunlarını bulup çözmek için daha iyi veriler sağlıyordu. Ancak, [düşük gelir grubundaki kişilerin otomobil ve telefonlara erişimi daha kısıtlıydı](https://hbr.org/2013/04/the-hidden-biases-in-big-data), bu nedenle yollarındaki sorunlar uygulamada görünmez kalıyordu. Geliştiriciler akademisyenlerle birlikte çalışarak _eşit erişim ve dijital uçurum_ sorunlarını adalet adına ele aldı. |
+| **Algoritmik Adalet** | 2018 - [Gender Shades araştırması](http://gendershades.org/overview.html) ticari sınıflandırıcılarda değerlendirilen cilt tonu ve ikili cinsiyet grupları arasındaki hata oranı farklılıklarını ölçtü. 2019'da Apple Card hakkında yapılan ayrı şikâyetler adalet konusunda kaygılar doğurdu; [New York düzenleyicisinin 2021](https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231) incelemesi ise **hukuka aykırı ayrımcılığa dair kanıt** bulmadı, ancak şeffaflık ve müşteri hizmetleriyle ilgili eksiklikler belirledi. Bir iddia, ölçülen bir eşitsizlik ve hukuki bir tespiti birbirinden ayırın. |
+| **Verilerin Yanlış Sunulması** | 2020 - [Georgia Halk Sağlığı Departmanı COVID-19 grafiklerini yayımladı](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) ve x eksenindeki kronolojik olmayan sıralama, doğrulanmış vaka eğilimleri hakkında vatandaşları yanıltıyor gibi görünüyordu. Bu, görselleştirme hileleriyle yanlış sunuma örnek teşkil eder. |
+| **Özgür Seçim Yanılsaması** | 2020 - Öğrenme uygulaması [ABCmouse ödeme yaptı $FTC'nin şikâyetini sonuçlandırmak için 10 milyon dolar](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) ; şikâyette, ebeveynlerin iptal edemedikleri abonelikler için ödeme yapmaya mecbur bırakıldıkları belirtiliyordu. Bu, kullanıcıların potansiyel olarak zararlı seçimlere yönlendirildiği tercih mimarilerindeki karanlık tasarımlara örnektir. |
+| **Veri Gizliliği ve Kullanıcı Hakları** | 2021'de yayımlanan ve [530 milyondan fazla kullanıcının Facebook verilerinin açığa çıktığını bildiren haberler](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) bildirim ve şeffaflık hakkında sorular doğurdu. Bu olay, ayrı bir [2019 $FTC'nin 5 milyar dolarlık gizlilik uzlaşmasının](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook)nedeni değildi. Belgelenmiş olayları, hukuki tespitleri ve kendi etik değerlendirmenizi birbirinden ayırın. |
 
-Daha fazla vaka çalışması mı incelemek istiyorsunuz? Bu kaynaklara göz atın:
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - çeşitli endüstrilerde etik ikilemler.
-* [Data Science Ethics kursu](https://www.coursera.org/learn/data-science-ethics#syllabus) - önemli vaka çalışmaları inceleniyor.
-* [Nerede yanlış yapıldı](https://deon.drivendata.org/examples/) - deon kontrol listesi ve örnekler.
+Daha fazla vaka çalışmasını incelemek ister misiniz? Şu kaynaklara göz atın:
 
-> 🚨 Gördüğünüz vaka çalışmalarını düşünün - hayatınızda benzer bir etik zorlukla karşılaştınız mı veya etkilendiniz mi? Bu bölümde tartıştığımız etik zorluklardan birini gösteren en az bir başka vaka çalışması düşünebilir misiniz?
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - farklı sektörlerden etik ikilemler. 
+* [Veri Bilimi Etiği dersi](https://www.coursera.org/learn/data-science-ethics#syllabus) - dönüm noktası niteliğindeki vaka çalışmaları ele alınıyor.
+* [İşlerin ters gittiği örnekler](https://deon.drivendata.org/examples/) - örneklerle Deon kontrol listesi
+
+> 🚨 Gördüğünüz vaka çalışmalarını düşünün: Hayatınızda benzer bir etik zorlukla karşılaştınız mı veya bundan etkilendiniz mi? Bu bölümde ele aldığımız etik zorluklardan birini örnekleyen başka en az bir vaka çalışması düşünebilir misiniz?
 
 ## Uygulamalı Etik
 
-Etik kavramları, zorlukları ve gerçek dünya bağlamlarında vaka çalışmalarını ele aldık. Peki projelerimizde etik ilkeleri ve uygulamaları _uygulamaya_ nasıl başlayabiliriz? Ve bu uygulamaları daha iyi yönetim için nasıl _operasyonelleştirebiliriz_? Gerçek dünya çözümlerini inceleyelim:
+Etik kavramlarını, zorlukları ve gerçek dünya bağlamındaki vaka çalışmalarını ele aldık. Peki projelerimizde etik ilkeleri ve uygulamaları _hayata_ geçirmeye nasıl başlarız? Daha iyi yönetişim için bu uygulamaları nasıl _işler hale_ getiririz? Gerçek dünyadan bazı çözümleri inceleyelim: 
 
-### 1. Mesleki Kodlar
+### 1. Meslek Kuralları
 
-Mesleki Kodlar, kuruluşların etik ilkelerini ve misyon bildirimlerini desteklemek için üyelerini "teşvik etmesi" için bir seçenek sunar. Kodlar, profesyonel davranış için _ahlaki yönergeler_ olup, çalışanların veya üyelerin kuruluşlarının ilkelerine uygun kararlar almasına yardımcı olur. Üyelerin gönüllü uyumu kadar iyidirler; ancak birçok kuruluş, üyelerin uyumunu teşvik etmek için ek ödüller ve cezalar sunar.
+Meslek kuralları, kuruluşların üyelerini etik ilkelerini ve misyon bildirilerini desteklemeye "teşvik etmesi" için bir seçenektir. Kurallar, profesyonel davranışa yönelik _ahlaki yönergelerdir_ ve çalışanların ya da üyelerin kuruluşlarının ilkeleriyle uyumlu kararlar almasına yardımcı olur. Ancak bunların başarısı üyelerin gönüllü uyumuna bağlıdır; yine de birçok kuruluş üyelerin uyumunu teşvik etmek için ek ödüller ve yaptırımlar sunar.
 
 Örnekler:
-* [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Etik Kodları
-* [Data Science Association](http://datascienceassn.org/code-of-conduct.html) Davranış Kuralları (2013'te oluşturuldu)
-* [ACM Etik ve Profesyonel Davranış Kuralları](https://www.acm.org/code-of-ethics) (1993'ten beri)
 
-> 🚨 Bir profesyonel mühendislik veya veri bilimi organizasyonuna üye misiniz? Web sitelerini inceleyerek bir mesleki etik kodu tanımlayıp tanımlamadıklarını öğrenin. Bu, etik ilkeleri hakkında ne söylüyor? Üyeleri kodu takip etmeye nasıl "teşvik ediyorlar"?
+ * [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Etik Kuralları
+ * [Data Science Association](http://datascienceassn.org/code-of-conduct.html) Davranış Kuralları (2013'te oluşturuldu)
+ * [ACM Etik ve Mesleki Davranış Kuralları](https://www.acm.org/code-of-ethics) (1993'ten beri)
+
+> 🚨 Profesyonel bir mühendislik veya veri bilimi kuruluşuna üye misiniz? Profesyonel etik kuralları tanımlayıp tanımlamadıklarını görmek için sitelerini inceleyin. Bu, etik ilkeleri hakkında ne söylüyor? Üyeleri kurallara uymaya nasıl "teşvik ediyorlar"?
 
 ### 2. Etik Kontrol Listeleri
 
-Mesleki kodlar, uygulayıcılardan beklenen _etik davranışı_ tanımlarken, [bilinen sınırlamaları](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) vardır, özellikle büyük ölçekli projelerde. Bunun yerine, birçok veri bilimi uzmanı [kontrol listelerini](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) savunur, bu da **ilkeleri uygulamalara** daha belirleyici ve uygulanabilir yollarla bağlayabilir.
+Meslek kuralları uygulayıcıların uyması gereken _etik davranışı_ tanımlasa da, bu kuralların [bilinen sınırlamaları vardır](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) ve özellikle büyük ölçekli projelerde uygulanmaları güçtür. Bunun yerine birçok veri bilimi uzmanı [kontrol listelerini savunur](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md); bunlar **ilkeleri uygulamalara bağlayabilir** ve bunu daha belirli, uygulanabilir yollarla yapabilir. 
 
-Kontrol listeleri, soruları "evet/hayır" görevlerine dönüştürerek operasyonelleştirilebilir ve standart ürün sürüm iş akışlarının bir parçası olarak izlenebilir hale getirir.
+Kontrol listeleri soruları "evet/hayır" görevlerine dönüştürür; böylece bu görevler işler hale getirilebilir ve standart ürün yayımlama süreçlerinin parçası olarak izlenebilir. 
 
 Örnekler:
-* [Deon](https://deon.drivendata.org/) - [endüstri önerilerinden](https://deon.drivendata.org/#checklist-citations) oluşturulmuş genel amaçlı bir veri etik kontrol listesi ve kolay entegrasyon için bir komut satırı aracı.
-* [Gizlilik Denetim Kontrol Listesi](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - yasal ve sosyal maruz kalma perspektiflerinden bilgi işleme uygulamaları için genel rehberlik sağlar.
-* [AI Adalet Kontrol Listesi](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - AI geliştirme döngülerine adalet kontrollerinin benimsenmesini ve entegrasyonunu desteklemek için AI uygulayıcıları tarafından oluşturulmuştur.
-* [Veri ve AI'da etik için 22 soru](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) - tasarım, uygulama ve organizasyonel bağlamlarda etik sorunların ilk keşfi için yapılandırılmış daha açık uçlu bir çerçeve.
+
+ * [Deon](https://deon.drivendata.org/) - kolay entegrasyon için bir komut satırı aracıyla birlikte sunulan ve [sektör önerilerinden](https://deon.drivendata.org/#checklist-citations) oluşturulmuş, genel amaçlı bir veri etiği kontrol listesi.
+ * [Gizlilik Denetimi Kontrol Listesi](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - hukuki ve toplumsal riskler açısından bilgi işleme uygulamalarına yönelik genel rehberlik sunar.
+ * [Yapay Zekâ Adaleti Kontrol Listesi](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - adalet kontrollerinin yapay zekâ geliştirme döngülerine benimsenmesini ve entegre edilmesini desteklemek üzere yapay zekâ uygulayıcıları tarafından oluşturulmuştur.
+ * [Veri ve yapay zekâ etiğine ilişkin 22 soru](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) - tasarım, uygulama ve kurumsal bağlamlardaki etik sorunları ilk aşamada incelemek üzere yapılandırılmış, daha açık uçlu bir çerçeve.
 
 ### 3. Etik Düzenlemeler
 
-Etik, ortak değerleri tanımlamak ve _gönüllü olarak_ doğru olanı yapmakla ilgilidir. **Uyum**, tanımlanmışsa ve nerede tanımlanmışsa _yasalara uymak_ ile ilgilidir. **Yönetim**, kuruluşların etik ilkeleri uygulamak ve belirlenmiş yasalara uymak için çalıştığı tüm yolları kapsar.
+Etik, ortak değerleri tanımlamak ve doğru olanı yapmaktır _gönüllü olarak_. **Uyum** ise _yasaya uymakla_ ve yasanın tanımlandığı durumlarla ilgilidir. **Yönetişim** kuruluşların etik ilkeleri uygulamak ve yürürlükteki yasalara uymak için işleyişlerini düzenleme biçimlerinin tümünü kapsar.
 
-Bugün, yönetim kuruluşlar içinde iki şekilde gerçekleşir. İlk olarak, **etik AI** ilkelerini tanımlamak ve kuruluş içindeki tüm AI ile ilgili projelerde benimsenmeyi operasyonelleştirmekle ilgilidir. İkincisi, faaliyet gösterdiği bölgeler için tüm hükümet tarafından belirlenmiş **veri koruma düzenlemelerine** uymakla ilgilidir.
+Günümüzde kuruluşlarda yönetişim iki biçimde görülür. İlk olarak, **etik yapay zekâ** ilkelerini tanımlamak ve kuruluşun yapay zekâyla ilgili tüm projelerinde bu ilkelerin benimsenmesini uygulamaya koyacak yöntemler oluşturmakla ilgilidir. İkinci olarak, kuruluşun faaliyet gösterdiği bölgelerde hükümetlerin zorunlu kıldığı tüm **veri koruma düzenlemelerine** uymakla ilgilidir.
 
-Veri koruma ve gizlilik düzenlemeleri örnekleri:
-* `1974`, [ABD Gizlilik Yasası](https://www.justice.gov/opcl/privacy-act-1974) - _federal hükümetin_ kişisel bilgileri toplamasını, kullanmasını ve ifşa etmesini düzenler.
-* `1996`, [ABD Sağlık Sigortası Taşınabilirlik ve Hesap Verebilirlik Yasası (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) - kişisel sağlık verilerini korur.
-* `1998`, [ABD Çocukların Çevrimiçi Gizliliğini Koruma Yasası (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - 13 yaş altındaki çocukların veri gizliliğini korur.
-* `2018`, [Genel Veri Koruma Yönetmeliği (GDPR)](https://gdpr-info.eu/) - kullanıcı hakları, veri koruma ve gizlilik sağlar.
-* `2018`, [California Tüketici Gizliliği Yasası (CCPA)](https://www.oag.ca.gov/privacy/ccpa) tüketicilere (kişisel) verileri üzerinde daha fazla _hak_ verir.
-* `2021`, Çin'in [Kişisel Bilgi Koruma Yasası](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) yeni geçti ve dünya çapında en güçlü çevrimiçi veri gizliliği düzenlemelerinden birini oluşturdu.
+Veri koruma ve gizlilik düzenlemelerine örnekler:
 
-> 🚨 Avrupa Birliği tarafından tanımlanan GDPR (Genel Veri Koruma Yönetmeliği), bugün en etkili veri gizliliği düzenlemelerinden biri olmaya devam ediyor. Ayrıca vatandaşların dijital gizliliğini ve kişisel verilerini korumak için [8 kullanıcı hakkı](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) tanımladığını biliyor muydunuz? Bunların ne olduğunu ve neden önemli olduklarını öğrenin.
+ * `1974`, [ABD Gizlilik Yasası](https://www.justice.gov/opcl/privacy-act-1974) kişisel bilgilerin _federal hükümet tarafından._ toplanmasını, kullanılmasını ve açıklanmasını düzenler.
+ * `1996`, [ABD Sağlık Sigortası Taşınabilirliği ve Sorumluluğu Yasası (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) kişisel sağlık verilerini korur.
+ * `1998`, [ABD Çocukların Çevrimiçi Gizliliğini Koruma Yasası (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) 13 yaşın altındaki çocukların verilerinin gizliliğini korur.
+ * `2018`, [Genel Veri Koruma Tüzüğü (GDPR)](https://gdpr-info.eu/) kullanıcı hakları ile veri koruması ve gizliliği sağlar.
+ * `2018`, [California Tüketici Gizliliği Yasası (CCPA)](https://www.oag.ca.gov/privacy/ccpa) tüketicilere verileri üzerinde daha fazla _hak_ tanır; bu veriler (kişisel) verilerdir.
+ * `2021`, Çin'in [Kişisel Bilgilerin Korunması Yasası](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) kabul edildi ve 1 Kasım 2021'de yürürlüğe girdi. Bu, tarihsel bir dönüm noktasıdır; günümüzdeki tüm yükümlülüklerin özeti değildir. Yetki alanınız ve tarih itibarıyla geçerli olan yasayı ve düzenleyici kurumun rehberliğini kontrol edin.
+
+> 🚨 Avrupa Birliği'nin tanımladığı GDPR, yani (Genel Veri Koruma Tüzüğü) günümüzde veri gizliliği alanındaki en etkili düzenlemelerden biri olmaya devam ediyor. Bu düzenlemenin vatandaşların dijital gizliliğini ve kişisel verilerini korumak için [8 kullanıcı hakkı](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) tanımladığını biliyor muydunuz? Bunların neler olduğunu ve neden önemli olduklarını öğrenin.
+
 
 ### 4. Etik Kültürü
 
-Uyum (yasanın "harfini" yerine getirmek için yeterince yapmak) ile [sistemik sorunları](https://www.coursera.org/learn/data-science-ethics/home/week/4) ele almak (örneğin, katılaşma, bilgi asimetrisi ve dağıtımsal adaletsizlik) arasında hala elle tutulamayan bir boşluk olduğunu unutmayın. 
+Arada hâlâ elle tutulamayan bir uçurum bulunduğunu unutmayın: _uyum_ ("yasanın lafzını" karşılayacak kadarını yapmak) ile [sistemik sorunları](https://www.coursera.org/learn/data-science-ethics/home/week/4) (kurumsallaşma, bilgi asimetrisi ve dağıtımsal adaletsizlik gibi sorunları ele almak) yapay zekânın bir silaha dönüştürülmesini hızlandırabilir. 
 
-İkincisi, [etik kültürleri tanımlamak için işbirlikçi yaklaşımlar](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) gerektirir ve bu, endüstride _kuruluşlar arasında_ duygusal bağlar ve tutarlı ortak değerler oluşturur. Bu, kuruluşlarda daha [resmileştirilmiş veri etik kültürleri](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) çağrısı yapar - _herkesin_ (sürecin erken aşamalarında etik endişeleri dile getirmek için) [Andon ipini çekmesine](https://en.wikipedia.org/wiki/Andon_(manufacturing)) olanak tanır ve AI projelerinde ekip oluşturma için _etik değerlendirmeleri_ (örneğin, işe alımda) temel bir kriter haline getirir.
+İkincisi, [etik kültürleri tanımlamaya yönelik işbirlikçi yaklaşımlar](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) gerektirir; bu yaklaşımlar duygusal bağlar ve tutarlı, ortak değerler oluşturur _kuruluşlar_ genelinde. Bu da sektörde daha fazla [resmî veri etiği kültürüne](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) ihtiyaç duyulduğu anlamına gelir; böylece _herkes_ etik kaygıları süreç başında dile getirmek için [Andon ipini çekebilir](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (ve) etik değerlendirmelerini _ör. işe alımda_ (yapmayı) yapay zekâ projelerinde ekip oluşturmanın temel ölçütlerinden biri haline getirebilir.
 
 ---
-## [Ders sonrası test](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
-## Gözden Geçirme ve Kendi Kendine Çalışma
 
-Kurslar ve kitaplar, temel etik kavramlarını ve zorluklarını anlamaya yardımcı olurken, vaka çalışmaları ve araçlar gerçek dünya bağlamlarında uygulamalı etik uygulamalarına yardımcı olur. İşte başlamak için birkaç kaynak.
-* [Makine Öğrenimi için Başlangıç Rehberi](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - Microsoft'tan Adalet üzerine bir ders.
-* [Sorumlu Yapay Zeka İlkeleri](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) - Microsoft Learn'den ücretsiz bir öğrenim yolu.
-* [Etik ve Veri Bilimi](https://resources.oreilly.com/examples/0636920203964) - O'Reilly EKitabı (M. Loukides, H. Mason ve diğerleri)
-* [Veri Bilimi Etiği](https://www.coursera.org/learn/data-science-ethics#syllabus) - Michigan Üniversitesi'nden çevrimiçi bir kurs.
-* [Etik Açıklanıyor](https://ethicsunwrapped.utexas.edu/case-studies) - Teksas Üniversitesi'nden vaka çalışmaları.
+## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
 
-# Ödev 
+## Gözden Geçirme ve Bireysel Çalışma 
+
+Dersler ve kitaplar temel etik kavramlarını ve zorluklarını anlamaya yardımcı olurken, vaka çalışmaları ve araçlar gerçek dünya bağlamında uygulamalı etik pratiklerine yardımcı olur. Başlamak için birkaç kaynak:
+
+* [Yeni Başlayanlar için Makine Öğrenmesi](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - Microsoft'tan Adalet üzerine ders.
+* [Sorumlu Yapay Zekâ İlkeleri](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) - Microsoft Learn'den ücretsiz öğrenme programı.
+* [Etik ve Veri Bilimi](https://resources.oreilly.com/examples/0636920203964) - O'Reilly e-kitabı (M. Loukides, H. Mason ve diğerleri)
+* [Veri Bilimi Etiği](https://www.coursera.org/learn/data-science-ethics#syllabus) - Michigan Üniversitesi'nden çevrimiçi ders.
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - Texas Üniversitesi'nden vaka çalışmaları.
+
+## Ödev
 
 [Bir Veri Etiği Vaka Çalışması Yazın](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul edilmemektedir.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

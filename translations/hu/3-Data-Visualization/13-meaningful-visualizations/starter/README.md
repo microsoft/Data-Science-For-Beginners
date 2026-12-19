@@ -1,32 +1,39 @@
 # Veszélyes kapcsolatok adatvizualizációs projekt
 
-A kezdéshez telepítsd az npm-et és a Node.js **20.19+ or 22.12+** verzióját. Telepítsd a függőségeket (`npm ci`), majd futtasd helyben a projektet (`npm run serve`).
+Használjon támogatott Node.js-kiadást az adattár egészére érvényes profilból, amelyet az [INSTALLATION.md](../../../INSTALLATION.md)fájlban talál; ez a kiadás az alkalmazás Node.js-verziókövetelményének is megfelel. Az npm a Node.js része. Futtassa a következő parancsokat ebből a `starter` könyvtárból.
 
 ## Projekt beállítása
-```
+
+```shell
 npm ci
 ```
 
 ### Fordítás és hot reload fejlesztéshez
-```
+
+```shell
 npm run serve
 ```
 
 ### Fordítás és minifikálás éles környezethez
-```
+
+```shell
 npm run build
 ```
 
 ### Kódellenőrzés ESLinttel
-```
+
+```shell
 npm run lint
 ```
 
 ### Konfiguráció testreszabása
+
 Lásd a [Vite konfigurációs hivatkozását](https://vite.dev/config/).
 A fejlesztői szerver csak a localhoston figyel. Az éles fájlok ide kerülnek: `dist`.
 A Vue kompatibilitási buildje működőképesen tartja a lecke `vue-d3-network` komponensét
 anélkül, hogy megtartaná az elavult Vue CLI-függőségi láncot.
+
+`createLinks()` a `src/components/Nodes.vue` szándékosan befejezetlen: a kezdőváltozat 15 elszigetelt karaktercsomópontot jelenít meg, amíg meg nem valósítod. Kövesd a [lecke identitásbiztos algoritmusát](../README.md); a referenciamegoldásban 176 hivatkozás van. Lásd a [megoldás-ellenőrzési útmutatót](../solution/README.md#validate-the-graph) az adatkészlet- és böngészőellenőrzésekhez, amelyek mindkét alkalmazásban közösek.
 
 ---
 

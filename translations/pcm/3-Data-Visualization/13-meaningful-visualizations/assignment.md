@@ -2,7 +2,9 @@
 
 ## Instructions
 
-Use di code sample wey dey dis project to create one social network, mock up data wey show your own social interactions. You fit map how you dey use social media or draw diagram of your family members. Create one web app wey go show one unique visualization of social network.
+Change the project code make e show social network wey dey use fictional characters or synthetic interactions. You fit model familiar kind network, like study group, without publishing real names, private messages, or personal relationships.
+
+Explain wetin node and link dey represent, give every character one unique identity, and no accept links to characters wey no dey known. Add text summary and table of connections beside the visualization. Describe the graph layout as how things arrange visually, no be measured level of friendship or influence.
 
 ## Rubric
 
@@ -13,6 +15,6 @@ GitHub repo dey available wit code wey dey run well (try deploy am as static web
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say machine transleshion fit get mistake or no correct well. Di original dokyument wey dey for im native language na di main source wey you go fit trust. For important informashon, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong meaning wey fit happen because you use dis transleshion.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

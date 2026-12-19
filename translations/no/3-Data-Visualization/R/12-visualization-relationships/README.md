@@ -1,30 +1,33 @@
-# Visualisering av relasjoner: Alt om honning 🍯
+# Visualisering av sammenhenger: Alt om honning 🍯
 
 |![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/no/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Visualisering av relasjoner - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+|Visualisering av sammenhenger – _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 
-Vi fortsetter med naturfokuset i vår forskning og utforsker interessante visualiseringer for å vise relasjoner mellom ulike typer honning, basert på et datasett fra [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php).
+Fortsett med eksemplene våre med fokus på naturen, og utforsk sammenhenger mellom honningproduksjon, antall bifolk, avkastning og pris ved hjelp av et datasett basert på [USAs landbruksdepartement](https://www.nass.usda.gov/About_NASS/index.php). Radene beskriver delstater og år, ikke honningvarianter.
 
-Dette datasettet, som inneholder rundt 600 elementer, viser honningproduksjon i mange amerikanske stater. For eksempel kan du se på antall kolonier, avkastning per koloni, total produksjon, lagerbeholdning, pris per pund og verdien av honningen produsert i en gitt stat fra 1998-2012, med én rad per år for hver stat.
+Datasettet inneholder 626 observasjoner av rapporterende delstat/år fra 1998–2012. Kolonnene registrerer antall bifolk, avkastning per bifolk, totalproduksjon, lagerbeholdning, pris per pund og produksjonsverdi. Ikke alle delstater er representert hvert år.
 
-Det vil være interessant å visualisere relasjonen mellom en gitt stats produksjon per år og for eksempel prisen på honning i den staten. Alternativt kan du visualisere relasjonen mellom statenes honningavkastning per koloni. Denne tidsperioden dekker den ødeleggende 'CCD' eller 'Colony Collapse Disorder', som først ble observert i 2006 (http://npic.orst.edu/envir/ccd.html), så det er et tankevekkende datasett å studere. 🐝
+Du kan undersøke hvordan produksjon og pris varierer innenfor en delstat, eller sammenligne avkastning per bifolk mellom delstater. Perioden overlapper med rapporter om [kolonikollapsforstyrrelse](https://npic.orst.edu/envir/ccd.html), men dette datasettet inneholder ingen direkte mål på denne forstyrrelsen, sykdom eller helsetilstanden til individuelle bier.
 
-## [Quiz før forelesning](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [Quiz før forelesningen](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-I denne leksjonen kan du bruke ggplot2, som du har brukt tidligere, som et godt bibliotek for å visualisere relasjoner mellom variabler. Spesielt interessant er bruken av ggplot2s `geom_point` og `qplot`-funksjon, som lar deg lage spredningsdiagrammer og linjediagrammer for raskt å visualisere '[statistiske relasjoner](https://ggplot2.tidyverse.org/)', som hjelper dataforskeren med å forstå hvordan variabler henger sammen.
+Bruk `geom_point()` og `geom_line()` fra ggplot2 til å utforske [statistiske sammenhenger](https://ggplot2.tidyverse.org/). Begynn med enkeltobservasjoner, og oppsummer deretter verdiene som trengs for en årlig linje, uttrykkelig.
 
 ## Spredningsdiagrammer
 
-Bruk et spredningsdiagram for å vise hvordan prisen på honning har utviklet seg år for år, per stat. ggplot2, ved bruk av `ggplot` og `geom_point`, grupperer praktisk statens data og viser datapunkter for både kategoriske og numeriske data.
+Bruk et spredningsdiagram til å vise hvordan honningprisen har utviklet seg fra år til år, per delstat. ggplot2 bruker `ggplot` og `geom_point`til å gruppere delstatsdataene på en praktisk måte og vise datapunkter for både kategoriske og numeriske data. 
 
-La oss starte med å importere dataene og Seaborn:
+La oss begynne med å importere dataene:
+
+Start R i denne leksjonskatalogen med `ggplot2` allerede installert; se [veiledningen for oppsett og validering av R](../README.md). De 626 observasjonene dekker 44 rapporterende delstater i perioden 1998–2012, med varierende dekning fra år til år. Produksjon måles i pund, avkastning i pund per bifolk og priser i nominelle amerikanske dollar per pund (ikke inflasjonsjustert). Dette historiske datasettet kan ikke fastslå årsaker til endringer i bienes helse eller beskrive dagens forhold.
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
-Du legger merke til at honningdataene har flere interessante kolonner, inkludert år og pris per pund. La oss utforske disse dataene, gruppert etter amerikansk stat:
+
+Du legger merke til at honningdataene har flere interessante kolonner, blant annet år og pris per pund. La oss utforske disse dataene gruppert etter delstat i USA:
 
 | state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
@@ -35,26 +38,29 @@ Du legger merke til at honningdataene har flere interessante kolonner, inkludert
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 | FL    | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
 
-Lag et enkelt spredningsdiagram for å vise relasjonen mellom prisen per pund honning og dens opprinnelsesstat i USA. Gjør `y`-aksen høy nok til å vise alle statene:
+
+Lag et enkelt spredningsdiagram for å vise sammenhengen mellom prisen per pund honning og opprinnelsesdelstaten i USA. Gjør `y` aksen høy nok til å vise alle delstatene:
 
 ```r
 library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
+
 ![spredningsdiagram 1](../../../../../translated_images/no/scatter1.86b8900674d88b26.webp)
 
-Vis nå de samme dataene med et honningfarget fargeskjema for å vise hvordan prisen utvikler seg over årene. Du kan gjøre dette ved å legge til en 'scale_color_gradientn'-parameter for å vise endringen år for år:
+La oss nå knytte år til en kontinuerlig fargeskala for å vise når hver observasjon ble registrert:
 
-> ✅ Lær mer om [scale_color_gradientn](https://www.rdocumentation.org/packages/ggplot2/versions/0.9.1/topics/scale_colour_gradientn) - prøv et vakkert regnbuefargeskjema!
+> ✅ Lær om de perseptuelt ensartede [viridis-fargeskalaene](https://ggplot2.tidyverse.org/reference/scale_viridis.html), som er laget for å fungere godt ved vanlige former for fargesynssvikt.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
-  geom_point()+scale_color_gradientn(colours = colorspace::heat_hcl(7))
+  geom_point()+scale_color_viridis_c(name="Year")
 ```
+
 ![spredningsdiagram 2](../../../../../translated_images/no/scatter2.4d1cbc693bad20e2.webp)
 
-Med denne fargeendringen kan du tydelig se en sterk progresjon over årene når det gjelder honningpris per pund. Faktisk, hvis du ser på et utvalg i dataene for å verifisere (velg en gitt stat, for eksempel Arizona), kan du se et mønster med prisøkninger år for år, med få unntak:
+Se på de faktiske verdiene for en delstat i stedet for å stole bare på fargene. Arizonas nominelle pris er høyere mot slutten av perioden enn i begynnelsen, men den øker ikke hvert år. Behold tabellen ved siden av diagrammet som en tilgjengelig måte å finne de nøyaktige verdiene på:
 
 | state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
@@ -74,95 +80,114 @@ Med denne fargeendringen kan du tydelig se en sterk progresjon over årene når 
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-En annen måte å visualisere denne progresjonen på er å bruke størrelse i stedet for farge. For fargeblinde brukere kan dette være et bedre alternativ. Rediger visualiseringen din for å vise en økning i pris ved en økning i prikkens omkrets:
+
+En annen måte å kode år på er med prikkstørrelse. Større prikker representerer senere år, ikke høyere priser; den horisontale plasseringen viser fortsatt prisen. Behold størrelsesforklaringen slik at du kan skille mellom disse kodingene.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
-Du kan se at størrelsen på prikkene gradvis øker.
+
+Du kan se at prikkene gradvis blir større.
 
 ![spredningsdiagram 3](../../../../../translated_images/no/scatter3.722d21e6f20b3ea2.webp)
 
-Er dette et enkelt tilfelle av tilbud og etterspørsel? På grunn av faktorer som klimaendringer og kollaps av kolonier, er det mindre honning tilgjengelig for kjøp år for år, og dermed øker prisen?
-
-For å oppdage en korrelasjon mellom noen av variablene i dette datasettet, la oss utforske noen linjediagrammer.
+Kan endringer i produksjonen bidra til å forklare prismønstrene? Dette er et spørsmål som bør undersøkes, ikke en konklusjon. Disse registreringene alene kan ikke skille mellom tilbud, etterspørsel, inflasjon, endringer i rapporteringen eller miljøpåvirkning. Begynn med å sammenligne årlige sammendrag.
 
 ## Linjediagrammer
 
-Spørsmål: Er det en klar økning i prisen på honning per pund år for år? Du kan enklest oppdage dette ved å lage et enkelt linjediagram:
+Spørsmål: Har prisen på honning per pund økt tydelig fra år til år? Dette finner du enklest ut ved å lage et enkelt linjediagram:
 
 ```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
+annual <- aggregate(cbind(totalprod, numcol) ~ year, honey, sum)
+prices <- aggregate(priceperlb ~ year, honey, mean)
+annual <- merge(annual, prices, by="year")
+annual$yieldpercol <- annual$totalprod / annual$numcol
+ggplot(annual, aes(year, priceperlb)) +
+  geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
-Svar: Ja, med noen unntak rundt året 2003:
+
+`priceperlb` er det uvektede gjennomsnittet av prisene i rapporterende delstater, ikke en nasjonal pris vektet etter produksjon. `totalprod` og `numcol` er totaler for rapporterende delstater; `yieldpercol` er total produksjon delt på totalt antall bifolk. `geom_line()` kobler sammen disse eksplisitte årlige sammendragene uten glatting eller konfidensbånd. Et intervall rundt delstatsgjennomsnitt sier ikke noe om usikkerheten i en nasjonal total.
+
+Gjennomsnittsprisen i delstatene stiger generelt gjennom hele perioden, men ikke hvert år. Den øker for eksempel fra omtrent $1.37/per pund i 2002 til $1.49/per pund i 2003, før den faller til $1.28/per pund i 2004. Antallet rapporterende delstater endres også fra 44 til 41 i 2004.
 
 ![linjediagram 1](../../../../../translated_images/no/line1.299b576fbb2a59e6.webp)
 
-Spørsmål: Vel, i 2003 kan vi også se en topp i honningforsyningen? Hva om du ser på total produksjon år for år?
+Økte eller sank honningproduksjonen i rapporterende delstater fra 2002 til 2003? Sammenlign årstotalene:
 
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
+```r
+ggplot(annual, aes(year, totalprod)) +
+  geom_line() + labs(x="Year", y="Reporting-state production (lb)")
 ```
 
 ![linjediagram 2](../../../../../translated_images/no/line2.3b18fcda7176ceba.webp)
 
-Svar: Ikke egentlig. Hvis du ser på total produksjon, ser det faktisk ut til å ha økt det året, selv om mengden honning som produseres generelt sett er i nedgang i disse årene.
+Produksjonen øker fra 171 265 000 pund i 2002 til 181 372 000 pund i 2003, med 44 rapporterende delstater begge årene. Både produksjonen og gjennomsnittsprisen i delstatene steg i dette tidsrommet; en enkel forklaring om at «mindre produksjon betyr høyere pris» beskriver ikke denne sammenligningen.
 
-Spørsmål: I så fall, hva kan ha forårsaket den toppen i prisen på honning rundt 2003?
+Denne sammenligningen fastslår ikke årsaken til prisendringen. Deretter kan du se på observasjonene på delstatsnivå for å undersøke hvilke mønstre som skjules av årstotalene.
 
-For å oppdage dette kan du utforske et facet grid.
+## Fasettinndelte rutenett
 
-## Facet grids
+Et **fasettinndelt rutenett** gjentar det samme diagrammet i separate paneler for grupper av observasjoner (her, ett år per panel). Bruk de samme aksevariablene og skalaene for å gjøre sammenligningen enklere. ggplot2 tegner hver/årsobservasjon for en delstat som et punkt; ikke koble sammen ulike delstater med en linje, siden de ikke har noen naturlig rekkefølge langs denne aksen.
 
-Facet grids tar én fasett av datasettet ditt (i vårt tilfelle kan du velge 'år' for å unngå å produsere for mange fasetter). Seaborn kan deretter lage et diagram for hver av disse fasettene av dine valgte x- og y-koordinater for enklere visuell sammenligning. Skiller 2003 seg ut i denne typen sammenligning?
-
-Lag et facet grid ved å bruke `facet_wrap` som anbefalt av [ggplot2s dokumentasjon](https://ggplot2.tidyverse.org/reference/facet_wrap.html).
+Lag et fasettinndelt rutenett ved å bruke `facet_wrap` slik det anbefales i [dokumentasjonen for ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
 
 ```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
+ggplot(honey, aes(x=yieldpercol, y=numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol=3) +
+  labs(x="Yield per colony (lb)", y="Number of colonies")
 ```
-I denne visualiseringen kan du sammenligne avkastning per koloni og antall kolonier år for år, side om side med en wrap satt til 3 for kolonnene:
 
-![facet grid](../../../../../translated_images/no/facet.491ad90d61c2a7cc.webp)
+I denne visualiseringen kan du sammenligne avkastning per bifolk og antall bifolk fra år til år, side om side, med kolonnene ordnet i rader på 3:
 
-For dette datasettet skiller ingenting seg spesielt ut når det gjelder antall kolonier og deres avkastning, år for år og stat for stat. Er det en annen måte å finne en korrelasjon mellom disse to variablene?
+![fasettinndelt rutenett](../../../../../translated_images/no/facet.491ad90d61c2a7cc.webp)
 
-## Dual-line Plots
+Se etter delstater med uvanlig høyt antall bifolk eller høy avkastning, og kontroller interessante punkter mot tabellen. Paneler som ser like ut, beviser ikke at forholdene var uendret.
 
-Prøv et multiline diagram ved å legge to linjediagrammer oppå hverandre, ved bruk av Rs `par` og `plot`-funksjon. Vi vil plotte året på x-aksen og vise to y-akser. Så, vis avkastning per koloni og antall kolonier, superimponert:
+## Diagrammer med to linjer
+
+Et **linjediagram med to y-akser** bruker én felles horisontal akse, men gir hver dataserie sin egen vertikale skala. R-funksjonene `par()` og `plot()` lar deg sammenligne totalt antall bifolk med avkastning per bifolk, som har ulike måleenheter. Les hver linje mot sin egen merkede akse:
+
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
-par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
-     axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
-mtext("colony yield", side = 4, line = 3)   
+old_par <- par(mar=c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, col="blue", type="l",
+     xlab="Year", ylab="Reporting-state colonies")
+par(new=TRUE)
+plot(annual$year, annual$yieldpercol, col="red", type="l",
+     axes=FALSE, xlab="", ylab="")
+axis(side=4, at=pretty(range(annual$yieldpercol)))
+mtext("Colony-weighted yield (lb)", side=4, line=3)
+legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
+par(old_par)
 ```
-![superimponerte diagrammer](../../../../../translated_images/no/dual-line.fc4665f360a54018.webp)
 
-Selv om ingenting skiller seg ut rundt året 2003, lar det oss avslutte denne leksjonen på en litt lykkeligere tone: selv om det generelt er et synkende antall kolonier, stabiliserer antallet kolonier seg, selv om deres avkastning per koloni avtar.
+![overlagrede diagrammer](../../../../../translated_images/no/dual-line.fc4665f360a54018.webp)
 
-Heia, bier, heia!
+Akser med to skalaer bruker uavhengig valgte skalaer; krysningspunktene innebærer verken like verdier eller årsakssammenheng. Prøv separate, vertikalt justerte diagrammer som et alternativ. De historiske bildene ovenfor er fra før de eksplisitte totalene og fasetterte spredningsdiagrammene: Tolk den gjeldende koden, perioden 1998–2012 og den varierende dekningen av rapporterende delstater, ikke bienes helse i dag.
+
+Heia, bier!!
 
 🐝❤️
+
 ## 🚀 Utfordring
 
-I denne leksjonen lærte du litt mer om andre bruksområder for spredningsdiagrammer og linjenett, inkludert facet grids. Utfordre deg selv til å lage et facet grid ved hjelp av et annet datasett, kanskje et du brukte tidligere i disse leksjonene. Legg merke til hvor lang tid det tar å lage og hvor forsiktig du må være med hvor mange grids du trenger å tegne ved hjelp av disse teknikkene.
-## [Quiz etter forelesning](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+I denne leksjonen lærte du litt mer om andre bruksområder for spredningsdiagrammer og linjerutenett, blant annet fasettinndelte rutenett. Utfordre deg selv til å lage et fasettinndelt rutenett med et annet datasett, kanskje et du brukte før disse leksjonene. Legg merke til hvor lang tid det tar å lage, og hvor nøye du må være med hvor mange rutenett du må tegne med disse teknikkene.
 
-## Gjennomgang & Selvstudium
+## [Quiz etter forelesningen](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-Linjediagrammer kan være enkle eller ganske komplekse. Les litt i [ggplot2-dokumentasjonen](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) om de ulike måtene du kan bygge dem på. Prøv å forbedre linjediagrammene du bygde i denne leksjonen med andre metoder som er oppført i dokumentasjonen.
+## Repetisjon og selvstudium
+
+Linjediagrammer kan være enkle eller ganske komplekse. Les litt i [dokumentasjonen for ggplot2](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) om de ulike måtene du kan lage dem på. Prøv å forbedre linjediagrammene du laget i denne leksjonen ved hjelp av andre metoder som er oppført i dokumentasjonen.
+
 ## Oppgave
 
-[Dykk inn i bikuben](assignment.md)
+[Dykk ned i bikuben](../../12-visualization-relationships/assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

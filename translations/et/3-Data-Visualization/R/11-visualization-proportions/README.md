@@ -1,46 +1,49 @@
 # Proportsioonide visualiseerimine
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/et/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketšmärkme autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/et/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Proportsioonide visualiseerimine - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Proportsioonide visualiseerimine – _Sketšmärkme autor [@nitya](https://twitter.com/nitya)_ |
 
-Selles õppetükis kasutad looduskeskkonnale keskenduvat andmestikku, et visualiseerida proportsioone, näiteks kui palju erinevaid seeneliike esineb antud andmestikus seente kohta. Uurime neid põnevaid seeni, kasutades Auduboni andmestikku, mis sisaldab üksikasju 23 liigi kohta, mis kuuluvad Agaricus ja Lepiota perekondadesse. Katsetad maitsvaid visualiseerimismeetodeid, nagu:
+Selles õppetunnis visualiseerite **proportsioone**: kategooriate arvude suhet vaatluste koguarvu. Seente Agaricus/Lepiota andmestik sisaldab 8124 hüpoteetilist näidist ja 23 veergu. Ridade arv ei näita eri liikide arvu ega hinda nende arvukust looduses.
 
-- Pirukadiagrammid 🥧
-- Sõõrikdiagrammid 🍩
-- Vahvlidiagrammid 🧇
+Need näidised on mõeldud andmeanalüüsi õppimiseks, mitte selle otsustamiseks, kas päris seent on ohutu süüa. Võrdlete kolme viisi terviku osade kuvamiseks:
 
-> 💡 Microsoft Researchi väga huvitav projekt nimega [Charticulator](https://charticulator.com) pakub tasuta lohistamisliidest andmete visualiseerimiseks. Ühes nende õpetuses kasutatakse samuti seda seente andmestikku! Nii saad andmeid uurida ja samal ajal raamatukogu tundma õppida: [Charticulator õpetus](https://charticulator.com/tutorials/tutorial4.html).
+- Sektordiagrammid 🥧
+- Rõngasdiagrammid 🍩
+- Ruutdiagrammid 🧇
 
-## [Eelloengu viktoriin](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+> 💡 Kasutage selle õppetunni ggplot2 näiteid seente andmestiku uurimiseks. Microsofti [Charticulatori hoidla](https://github.com/microsoft/charticulator) on arhiveeritud; selle ajaloolised õppematerjalid ei ole nõutav ega hooldatav õpitee.
 
-## Tutvu oma seentega 🍄
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-Seened on väga huvitavad. Impordime andmestiku, et neid uurida:
+## Tutvume seentega 🍄
+
+Käivitage R selles õppetunni kataloogis, kasutades `ggplot2` ja `dplyr` juba installitud; vt [R-i seadistamise ja valideerimise juhendit](../README.md). Need hüpoteetilised seenenäidised õpetavad andmeanalüüsi, mitte seente ohutut tuvastamist ega söödavust. Impordime need:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Tabelis kuvatakse suurepärased andmed analüüsimiseks:
+
+Väljastatakse tabel, milles on analüüsi jaoks palju huvitavaid andmeid:
 
 
-| klass     | kübara kuju | kübara pind | kübara värv | muljumisjäljed | lõhn    | eoslehe kinnitus | eoslehe vahe | eoslehe suurus | eoslehe värv | jala kuju | jala alus | jala pind rõnga kohal | jala pind rõnga all | jala värv rõnga kohal | jala värv rõnga all | loor tüüp | loor värv | rõngaste arv | rõnga tüüp | eospulbri värv | populatsioon | elupaik |
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Mürgine | Kumer    | Sile      | Pruun     | Muljumisjäljed | Torkav | Vaba            | Tihe        | Kitsas    | Must      | Suurenev   | Võrdne      | Sile                   | Sile                   | Valge                  | Valge                  | Osaline   | Valge      | Üks         | Rippuv   | Must             | Hajutatud  | Linn   |
-| Söödav    | Kumer    | Sile      | Kollane    | Muljumisjäljed | Mandli | Vaba            | Tihe        | Lai     | Must      | Suurenev   | Klubikujuline       | Sile                   | Sile                   | Valge                  | Valge                  | Osaline   | Valge      | Üks         | Rippuv   | Pruun             | Arvukas   | Rohumaa |
-| Söödav    | Kellukakujuline      | Sile      | Valge     | Muljumisjäljed | Aniisi   | Vaba            | Tihe        | Lai     | Pruun      | Suurenev   | Klubikujuline       | Sile                   | Sile                   | Valge                  | Valge                  | Osaline   | Valge      | Üks         | Rippuv   | Pruun             | Arvukas   | Niidud |
-| Mürgine | Kumer    | Kaaluline       | Valge     | Muljumisjäljed | Torkav | Vaba            | Tihe        | Kitsas    | Pruun      | Suurenev   | Võrdne      | Sile                   | Sile                   | Valge                  | Valge                  | Osaline   | Valge      | Üks         | Rippuv   | Must             | Hajutatud  | Linn 
-| Söödav | Kumer       |Sile       | Roheline     | Ei muljumisjälgi| Puudub   |Vaba            | Tihe       | Lai     | Must      | Kitsenev   | Võrdne      |  Sile | Sile                    | Valge                 | Valge                  | Osaline    | Valge     | Üks         | Kaduv | Pruun             | Rohke | Rohumaa
-|Söödav  |  Kumer      | Kaaluline   | Kollane         | Muljumisjäljed  | Mandli  | Vaba | Tihe  |   Lai   |   Pruun  | Suurenev   |   Klubikujuline                      | Sile                  | Sile    | Valge                 |  Valge                | Osaline      | Valge    |  Üks  |  Rippuv | Must   | Arvukas | Rohumaa
+| Mürgine | Kumer    | Sile      | Pruun     | Muljutised | Terav | Vaba            | Tihe        | Kitsas    | Must      | Laienev   | Võrdne      | Sile                   | Sile                   | Valge                  | Valge                  | Osaline   | Valge      | Üks         | Rippuv   | Must             | Hajus  | Linnaline   |
+| Söödav    | Kumer    | Sile      | Kollane    | Muljutised | Mandli lõhnaga  | Vaba            | Tihe        | Lai     | Must      | Laienev   | Nuiakujuline       | Sile                   | Sile                   | Valge                  | Valge                  | Osaline   | Valge      | Üks         | Rippuv   | Pruun             | Arvukas   | Kõrrelised |
+| Söödav    | Kellukakujuline      | Sile      | Valge     | Muljutised | Aniisilõhnaline   | Vaba            | Tihe        | Lai     | Pruun      | Laienev   | Nuiakujuline       | Sile                   | Sile                   | Valge                  | Valge                  | Osaline   | Valge      | Üks         | Rippuv   | Pruun             | Arvukas   | Niidud |
+| Mürgine | Kumer | Soomuseline | Valge | Muljutised | Terav | Vaba | Tihe | Kitsas | Pruun | Laienev | Võrdne | Sile | Sile | Valge | Valge | Osaline | Valge | Üks | Rippuv | Must | Hajus | Linnaline |
+| Söödav | Kumer | Sile | Roheline | Muljutisteta | Puudub | Vaba | Tihe | Lai | Must | Ahenev | Võrdne | Sile | Sile | Valge | Valge | Osaline | Valge | Üks | Kaduv | Pruun | Arvukas | Kõrrelised |
+| Söödav | Kumer | Soomuseline | Kollane | Muljutised | Mandli lõhnaga | Vaba | Tihe | Lai | Pruun | Laienev | Nuiakujuline | Sile | Sile | Valge | Valge | Osaline | Valge | Üks | Rippuv | Must | Arvukas | Kõrrelised |
       
-Kohe märkad, et kõik andmed on tekstilised. Pead need andmed teisendama, et neid diagrammil kasutada. Enamik andmetest on tegelikult esitatud objektina:
+Veergudes kirjeldatakse kategooriaid tekstina. Proportsioonide joonistamiseks loendage iga kategooria read; kategooriate nimetustele pole vaja suvalisi arve omistada. `names()` loetleb veergude nimed, mitte nende andmetüübid. Vaikimisi `read.csv()` asendab veergude nimedes sidekriipsud punktidega, mistõttu kood kasutab `cap.color` asemel `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-Väljund on:
+Väljund on järgmine:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ Väljund on:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Võta need andmed ja teisenda 'klass' veerg kategooriaks:
+
+Rühmitage read veeru `class` järgi ja loendage seejärel igas rühmas olevad näidised käsuga `n()` :
 
 ```r
 library(dplyr)
@@ -66,112 +70,129 @@ grouped=mushrooms %>%
 ```
 
 
-Kui prindid seente andmed välja, näed, et need on rühmitatud kategooriatesse vastavalt mürgise/söödava klassile:
+Väljastage uus kokkuvõte `grouped`; algsed read `mushrooms` jäävad alles:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
 
-| klass | arv |
+| class | count |
 | --------- | --------- |
 | Söödav | 4208 |
 | Mürgine| 3916 |
 
 
 
-Kui järgida tabelis esitatud järjekorda klassi kategooria siltide loomiseks, saad koostada pirukadiagrammi. 
+Kui järjestate klassikategooria sildid selle tabeli järjestuse järgi, saate koostada sektordiagrammi. 
 
-## Pirukas!
+## Sektordiagrammid!
+
+Üks **sektordiagramm** jagab ringi arvudega võrdelisteks sektoriteks. Kaks klassi moodustavad kõigi 8124 näidise terviku: 51,8% on söödavad ja 48,2% mürgised. Hoidke tabel diagrammi kõrval, et lugejad ei peaks väärtusi sektorite nurkade järgi hindama.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, pirukadiagramm, mis näitab nende kahe seeneklassi andmete proportsioone. On üsna oluline saada siltide järjekord õigeks, eriti siin, seega kontrolli kindlasti, kuidas siltide massiiv on koostatud!
 
-![pirukadiagramm](../../../../../translated_images/et/pie1-wb.685df063673751f4.webp)
+Voilà, siin on sektordiagramm, mis näitab nende andmete proportsioone kahe seeneklassi järgi. Eriti siin on väga oluline siltide õige järjestus, seega kontrollige kindlasti, millises järjekorras siltide massiiv koostatakse!
 
-## Sõõrikud!
+![sektordiagramm](../../../../../translated_images/et/pie1-wb.685df063673751f4.webp)
 
-Visuaalselt veidi huvitavam pirukadiagramm on sõõrikdiagramm, mis on pirukadiagramm, mille keskel on auk. Vaatame meie andmeid selle meetodi abil.
+## Rõngasdiagrammid!
 
-Vaata erinevaid elupaiku, kus seened kasvavad:
+Visuaalselt veidi huvitavam sektordiagramm on rõngasdiagramm, mille keskel on auk. Vaatame oma andmeid selle meetodi abil.
+
+Vaadake erinevaid kasvukohti, kus seened kasvavad:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Väljund on:
-| elupaik| arv |
+
+Väljund on järgmine:
+
+| habitat| count |
 | --------- | --------- |
-| Rohumaa    | 2148 |
+| Kõrrelised    | 2148 |
 | Lehed| 832 |
 | Niidud    | 292 |
 | Rajad| 1144 |
-| Linn    | 368 |
+| Linnaline    | 368 |
 | Jäätmed| 192 |
 | Mets| 3148 |
 
 
-Siin rühmitad oma andmed elupaikade järgi. Neid on loetletud 7, seega kasuta neid sõõrikdiagrammi siltidena:
+Siin rühmitate andmed kasvukoha järgi. Loendis on seitse kasvukohta, seega kasutage neid oma rõngasdiagrammi siltidena:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![sõõrikdiagramm](../../../../../translated_images/et/donut-wb.34e6fb275da9d834.webp)
+![rõngasdiagramm](../../../../../translated_images/et/donut-wb.34e6fb275da9d834.webp)
 
-See kood kasutab kahte teeki - ggplot2 ja webr. Kasutades webr teegi PieDonut funktsiooni, saame hõlpsasti luua sõõrikdiagrammi!
+See kood kasutab ainult ggplot2-teeki: virnastatud tulp muutub polaarkoordinaatides rõngaks. Sildid pärinevad samast kasvukoha veerust kui arvud.
 
-Sõõrikdiagramme saab R-is koostada ka ainult ggplot2 teegi abil. Saad sellest rohkem teada [siin](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) ja proovida ise.
+Seitsme kategooria puhul on siltidega horisontaalset tulpdiagrammi sageli lihtsam võrrelda kui sektoreid. Hoidke kasvukohtade arvude tabel kummagi diagrammi kõrval, et väärtused oleksid kättesaadavad ka värvidele toetumata.
 
-Nüüd, kui tead, kuidas oma andmeid rühmitada ja seejärel kuvada piruka või sõõrikuna, saad uurida teisi diagrammitüüpe. Proovi vahvlidiagrammi, mis on lihtsalt teistsugune viis koguste uurimiseks.
-## Vahvlid!
+Nüüd, kui teate, kuidas andmeid rühmitada ja seejärel sektordiagrammi või rõngasdiagrammina kuvada, saate uurida ka teist tüüpi diagramme. Proovige ruutdiagrammi, mis on lihtsalt teistsugune viis koguste uurimiseks.
 
-'Vahvli' tüüpi diagramm on teistsugune viis koguste visualiseerimiseks 2D ruutude massiivina. Proovi visualiseerida erinevaid seente kübara värve selles andmestikus. Selleks pead installima abiteegi nimega [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) ja kasutama seda oma visualiseerimise loomiseks:
+## Ruutdiagrammid!
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
+Ruutdiagramm näitab proportsioone ruutude ruudustikuna. Saame selle koostada juba laaditud ggplot2 abil, ilma et peaksime analüüsi käigus mõnd muud paketti installima.
 
-Vali oma andmetest segment, mida rühmitada:
+Valige rühmaks osa oma andmetest:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Loo vahvlidiagramm, luues sildid ja rühmitades oma andmed:
+Koostage ruutdiagramm, luues sildid ja rühmitades seejärel oma andmed:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Vahvlidiagrammi abil näed selgelt seente kübara värvide proportsioone selles andmestikus. Huvitaval kombel on palju rohelise kübaraga seeni!
+Suurimate jääkide meetod alustab tervetest ruutudest ja jaotab seejärel ülejäänud ruudud suurimate murdosade järgi. Tuhat ruutu annab kokku 100%; iga kategooria erineb oma täpsest osakaalust vähem kui ühe ruudu võrra. Värvinimed on seotud kategooriatega, mitte eeldatava sortimisjärjestusega.
 
-![vahvlidiagramm](../../../../../translated_images/et/waffle.aaa75c5337735a6e.webp)
+![ruutdiagramm](../../../../../translated_images/et/waffle.aaa75c5337735a6e.webp)
 
-Selles õppetükis õppisid kolme viisi proportsioonide visualiseerimiseks. Kõigepealt pead oma andmed rühmitama kategooriatesse ja seejärel otsustama, milline on parim viis andmete kuvamiseks - pirukas, sõõrik või vahvel. Kõik on maitsvad ja pakuvad kasutajale kohest ülevaadet andmestikust.
+Olete harjutanud kolme viisi terviku osade kuvamiseks. Enne ühe valimist kontrollige, et kategooriad ei kattuks ja nende arvud annaksid kokku märgitud koguarvu. Hoidke täpsed arvud kättesaadavana ning kasutage tulpdiagrammi, kui täpsed võrdlused on olulisemad kui terviku osade kuvamine.
 
 ## 🚀 Väljakutse
 
-Proovi neid maitsvaid diagramme uuesti luua [Charticulatoris](https://charticulator.com).
-## [Järelloengu viktoriin](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Võrrelge ggplot2 abil samu kategooriate arve sektordiagrammil ja tulpdiagrammil. Hoidke kategooriasildid ja värvid ühtsed ning selgitage, kummal diagrammil on väikseid erinevusi lihtsam võrrelda.
 
-## Ülevaade ja iseseisev õppimine
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Mõnikord pole ilmne, millal kasutada piruka-, sõõriku- või vahvlidiagrammi. Siin on mõned artiklid, mida sellel teemal lugeda:
+## Kordamine ja iseseisev õpe
+
+Mõnikord pole selge, millal kasutada sektordiagrammi, rõngasdiagrammi või ruutdiagrammi. Siin on mõned selleteemalised artiklid:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -181,12 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Tee veidi uurimistööd, et leida rohkem teavet selle keerulise otsuse kohta.
+Uurige teemat, et leida selle keerulise valiku kohta lisateavet.
+
 ## Ülesanne
 
-[Proovi Excelis](assignment.md)
+[Proovige Excelis](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

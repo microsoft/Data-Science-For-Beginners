@@ -11,6 +11,7 @@
 ## [Quiz preliminare alla lezione](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Che cosa sono i dati?
+
 Nella vita quotidiana siamo costantemente circondati dai dati. Il testo che stai leggendo è costituito da dati. Anche l'elenco dei numeri di telefono dei tuoi amici nello smartphone è costituito da dati, così come l'ora visualizzata sul tuo orologio. Come esseri umani, operiamo naturalmente con i dati quando contiamo il denaro che abbiamo o scriviamo lettere ai nostri amici.
 
 Tuttavia, i dati sono diventati molto più importanti con la creazione dei computer. Il ruolo principale dei computer è eseguire calcoli, ma per farlo hanno bisogno di dati. Dobbiamo quindi capire come i computer memorizzano ed elaborano i dati.
@@ -33,6 +34,7 @@ Questa definizione mette in evidenza i seguenti aspetti importanti della Data Sc
 > Un altro aspetto importante della Data Science è che studia come raccogliere, memorizzare ed elaborare i dati con i computer. Mentre la statistica fornisce le basi matematiche, la Data Science applica concetti matematici per ricavare effettivamente informazioni dai dati.
 
 Uno dei modi (attribuito a [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) di vedere la Data Science è considerarla un paradigma scientifico a sé:
+
 * **Empirico**, in cui ci si basa principalmente su osservazioni e risultati di esperimenti
 * **Teorico**, in cui nuovi concetti emergono dalle conoscenze scientifiche esistenti
 * **Computazionale**, in cui si scoprono nuovi principi sulla base di esperimenti computazionali
@@ -45,51 +47,50 @@ Poiché i dati sono onnipresenti, anche la Data Science è un campo ampio che to
 <dl>
 <dt>Database</dt>
 <dd>
-Una considerazione fondamentale riguarda <b>come memorizzare</b> i dati, cioè come strutturarli in modo da consentirne un'elaborazione più rapida. Esistono diversi tipi di database che memorizzano dati strutturati e non strutturati, che <a href="../../2-Working-With-Data/README.md">esamineremo nel nostro corso</a>.
+Una considerazione fondamentale è <b>come archiviare</b> i dati, ovvero come strutturarli in modo da consentire un'elaborazione più rapida. Esistono diversi tipi di database che archiviano dati strutturati e non strutturati, che <a href="../../2-Working-With-Data/README.md">esamineremo nel nostro corso</a>.
 </dd>
 <dt>Big Data</dt>
 <dd>
-Spesso dobbiamo memorizzare ed elaborare quantità molto grandi di dati con una struttura relativamente semplice. Esistono approcci e strumenti specifici per memorizzare tali dati in modo distribuito su un cluster di computer ed elaborarli efficientemente.
+Spesso è necessario archiviare ed elaborare quantità molto grandi di dati con una struttura relativamente semplice. Esistono approcci e strumenti specifici per archiviare questi dati in modo distribuito su un cluster di computer ed elaborarli in modo efficiente.
 </dd>
-<dt>Machine Learning</dt>
+<dt>Apprendimento automatico</dt>
 <dd>
-Un modo per comprendere i dati è <b>costruire un modello</b> che sia in grado di prevedere un risultato desiderato. Lo sviluppo di modelli a partire dai dati è chiamato <b>machine learning</b>. Per saperne di più, puoi consultare il nostro <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> , un percorso formativo dedicato all'argomento.
+Un modo per comprendere i dati è <b>costruire un modello</b> in grado di prevedere un risultato desiderato. Lo sviluppo di modelli a partire dai dati è chiamato <b>apprendimento automatico</b>. Potresti dare un'occhiata al nostro <a href="https://aka.ms/ml-beginners">Percorso di apprendimento automatico per principianti</a> per saperne di più.
 </dd>
 <dt>Intelligenza artificiale</dt>
 <dd>
-L'intelligenza artificiale (AI) si basa anch'essa sui dati e comporta la costruzione di modelli molto complessi che imitano i processi di pensiero umani. Il machine learning è un settore dell'AI. I metodi di AI spesso ci permettono di trasformare dati non strutturati (ad esempio il linguaggio naturale) in informazioni strutturate.
+L'intelligenza artificiale (IA) sviluppa sistemi che svolgono compiti come il ragionamento, la percezione e l'elaborazione del linguaggio. Alcuni approcci utilizzano modelli appresi; altri utilizzano regole esplicite. L'apprendimento automatico è un'area dell'IA. Questi sistemi possono aiutare a estrarre informazioni strutturate da testi o immagini, ma le loro previsioni non dimostrano una comprensione simile a quella umana.
 </dd>
 <dt>Visualizzazione</dt>
 <dd>
-Grandi quantità di dati sono incomprensibili per un essere umano, ma creando visualizzazioni utili possiamo interpretarli meglio e trarre conclusioni. È quindi importante conoscere diversi modi di visualizzare le informazioni: un argomento che tratteremo nella <a href="../../3-Data-Visualization/README.md">Sezione 3</a> del nostro corso. Tra i campi correlati rientrano anche <b>l'infografica</b>e <b>l'interazione uomo-computer</b> in generale. 
+Grandi quantità di dati sono incomprensibili per una persona, ma, una volta create visualizzazioni utili usando quei dati, possiamo comprenderli meglio e trarre alcune conclusioni. Perciò è importante conoscere molti modi per visualizzare le informazioni: un argomento che tratteremo nella <a href="../../3-Data-Visualization/README.md">Sezione 3</a> del nostro corso. Tra i campi correlati figurano anche <b>l'infografica</b>, e <b>l'interazione uomo-computer</b> in generale. 
 </dd>
 </dl>
 
 ## Tipi di dati
 
-Come abbiamo già detto, i dati sono ovunque. Dobbiamo solo acquisirli nel modo giusto!  È utile distinguere tra dati **strutturati** e **non strutturati** . I primi sono solitamente rappresentati in una forma ben strutturata, spesso come una o più tabelle, mentre i secondi sono semplicemente una raccolta di file. A volte possiamo parlare anche di dati **semi-strutturati** , che presentano una qualche forma di struttura, la quale può variare notevolmente.
+Come abbiamo già accennato, i dati sono ovunque. È utile distinguere tra tipologie **strutturate** e **non strutturate** di dati. I dati strutturati seguono uno schema definito, spesso sotto forma di tabella o raccolta di tabelle. I contenuti non strutturati, come un testo o un'immagine, non seguono direttamente uno schema tabellare. **Di tipo semi-strutturato,** i dati utilizzano caratteristiche come campi denominati o tag senza necessariamente condividere un unico layout tabellare fisso. Un file può contenere una qualsiasi di queste rappresentazioni.
 
 | Strutturati                                                                   | Semi-strutturati                                                                                | Non strutturati                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Elenco di persone con i relativi numeri di telefono                                      | Pagine di Wikipedia con collegamenti                                                                     | Testo dell'Encyclopedia Britannica        |
-| Temperatura di tutte le stanze di un edificio, rilevata ogni minuto negli ultimi 20 anni | Raccolta di articoli scientifici in formato JSON con autori, data di pubblicazione e abstract | Condivisione di file con documenti aziendali     |
-| Dati sull'età e sul genere di tutte le persone che entrano nell'edificio                  | Pagine Internet                                                                                 | Flusso video grezzo di una telecamera di sorveglianza |
+| Elenco di persone con i relativi numeri di telefono                                      | Pagine di Wikipedia con link                                                                     | Testo dell’Enciclopedia Britannica        |
+| Temperatura in tutte le stanze di un edificio, rilevata ogni minuto negli ultimi 20 anni | Raccolta di articoli scientifici in formato JSON con autori, data di pubblicazione e abstract | Condivisione di file con documenti aziendali     |
+| Numero di visitatori che entrano in un edificio, suddiviso per ora                              | Pagine Internet                                                                                 | Immagini utilizzate con autorizzazione             |
 
 ## Dove trovare i dati
 
 Esistono molte possibili fonti di dati e sarebbe impossibile elencarle tutte! Citiamo però alcune delle fonti più comuni da cui si possono ottenere dati:
 
 * **Strutturati**
-  - **Internet of Things** (IoT), che comprende i dati provenienti da diversi sensori, come quelli di temperatura o pressione, fornisce molti dati utili. Ad esempio, se un edificio per uffici è dotato di sensori IoT, possiamo controllare automaticamente il riscaldamento e l'illuminazione per ridurre al minimo i costi. 
+  - **Internet delle cose** (IoT), compresi i dati provenienti da diversi sensori, come quelli di temperatura o pressione, che forniscono molti dati utili. Ad esempio, se un edificio adibito a uffici è dotato di sensori IoT, possiamo controllare automaticamente il riscaldamento e l’illuminazione per ridurre al minimo i costi. 
   - **Sondaggi** che chiediamo agli utenti di compilare dopo un acquisto o dopo aver visitato un sito web.
-  - **L'analisi del comportamento** può, ad esempio, aiutarci a capire quanto un utente esplori un sito e quale sia il motivo tipico per cui lo abbandona.
+  - **Analisi del comportamento** può, ad esempio, aiutarci a capire fino a che punto un utente esplora un sito e qual è il motivo tipico per cui lo abbandona.
 * **Non strutturati**
-  - **I testi** possono essere una ricca fonte di informazioni, come un **punteggio complessivo del sentiment**, , oppure si possono estrarre parole chiave e significati semantici.
-  - **Immagini** o **video**. Il video di una telecamera di sorveglianza può essere utilizzato per stimare il traffico stradale e informare le persone di potenziali ingorghi.
-  - Del server web, i **log** possono essere utilizzati per capire quali pagine del nostro sito vengono visitate più spesso e per quanto tempo.
-* Semi-strutturati
-  - **I grafi dei social network** possono essere ottime fonti di dati sulla personalità degli utenti e sulla loro potenziale efficacia nel diffondere informazioni.
-  - Quando abbiamo un insieme di fotografie di una festa, possiamo provare a estrarre dati sulle **dinamiche di gruppo** costruendo un grafo delle persone che si fotografano insieme.
+  - **Testi** possono essere una ricca fonte di informazioni, come un punteggio complessivo di **sentiment**, oppure l’estrazione di parole chiave e del significato semantico.
+  - **Immagini** o **video**. Un video di una telecamera di sorveglianza può essere usato per stimare il traffico sulla strada e avvisare le persone di potenziali ingorghi.
+* **Semi-strutturati**
+  - Server web **log**, come i record JSON, possono aiutare a contare le richieste alle diverse pagine. La sola data e ora di una richiesta non ci dice per quanto tempo qualcuno ha letto una pagina.
+  - **Record dei social network** possono descrivere connessioni e interazioni. Non permettono di stabilire la personalità o le intenzioni di una persona. Raccogliete e analizzate dati personali solo per uno scopo appropriato e con il consenso necessario.
 
 Conoscendo le diverse possibili fonti di dati, puoi provare a immaginare scenari in cui applicare le tecniche della Data Science per comprendere meglio la situazione e migliorare i processi aziendali. 
 
@@ -100,28 +101,28 @@ Nella Data Science ci concentriamo sulle seguenti fasi del percorso dei dati:
 <dl>
 <dt>1) Acquisizione dei dati</dt>
 <dd>
-Il primo passo è raccogliere i dati. Sebbene in molti casi possa essere un processo semplice, come quando i dati arrivano a un database da un'applicazione web, a volte è necessario utilizzare tecniche particolari. Ad esempio, i dati provenienti dai sensori IoT possono essere presenti in quantità eccessiva ed è buona norma utilizzare endpoint di buffering come IoT Hub per raccoglierli tutti prima di procedere all'elaborazione.
+Il primo passo consiste nel raccogliere i dati. In molti casi può essere un processo semplice, come quando i dati arrivano a un database da un'applicazione web, ma a volte è necessario ricorrere a tecniche speciali. Per esempio, i dati provenienti dai sensori IoT possono essere travolgenti ed è buona prassi usare endpoint di buffering, come IoT Hub, per raccogliere tutti i dati prima di elaborarli ulteriormente.
 </dd>
 <dt>2) Archiviazione dei dati</dt>
 <dd>
-Archiviare i dati può essere impegnativo, soprattutto quando si parla di big data. Nel decidere come memorizzarli, è opportuno prevedere in che modo si vorranno interrogare in futuro. Esistono diversi modi per archiviare i dati:
+Archiviare i dati può essere difficile, soprattutto quando si parla di big data. Per decidere come archiviare i dati, è opportuno prevedere in che modo si vorrà interrogarli in futuro. Esistono diversi modi per archiviare i dati:
 <ul>
-<li>Un database relazionale memorizza un insieme di tabelle e utilizza un linguaggio specifico chiamato SQL per interrogarle. In genere le tabelle sono organizzate in gruppi diversi chiamati schemi. In molti casi dobbiamo convertire i dati dalla loro forma originale per adattarli allo schema.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Un NoSQL</a> database, come <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, non impone schemi ai dati e consente di memorizzare dati più complessi, ad esempio documenti JSON gerarchici o grafi. Tuttavia, i database NoSQL non dispongono delle ampie funzionalità di interrogazione di SQL e non possono imporre l'integrità referenziale, cioè le regole che definiscono come i dati sono strutturati nelle tabelle e ne regolano le relazioni.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> è un sistema di archiviazione usato per grandi raccolte di dati grezzi e non strutturati. I data lake vengono spesso utilizzati con i big data, quando tutti i dati non possono risiedere su una sola macchina e devono essere memorizzati ed elaborati da un cluster di server. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> è il formato di dati spesso utilizzato insieme ai big data.</li> 
+<li>Un database relazionale archivia una raccolta di tabelle e usa un linguaggio speciale, chiamato SQL, per interrogarle. In genere, le tabelle sono organizzate in gruppi diversi, chiamati schemi. Spesso è necessario convertire i dati dal formato originale affinché corrispondano allo schema.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> I sistemi possono archiviare documenti, coppie chiave-valore, grafi o altri modelli. Per esempio, Azure Cosmos DB for NoSQL archivia documenti JSON e supporta query simili a SQL. La convalida degli schemi, i join e i vincoli sulle relazioni variano a seconda del prodotto; uno schema flessibile non elimina la necessità di convalidare i dati.</li>
+<li>Un <a href="https://en.wikipedia.org/wiki/Data_lake">lago di dati</a> può contenere dati strutturati, semi-strutturati e non strutturati, in forma originale o elaborata. Le raccolte di grandi dimensioni possono richiedere un'elaborazione distribuita. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, per esempio, è un formato orientato alle colonne per dati tabellari strutturati, spesso archiviati in un lago di dati.</li>
 </ul>
 </dd>
 <dt>3) Elaborazione dei dati</dt>
 <dd>
-Questa è la parte più entusiasmante del percorso dei dati: consiste nel convertirli dalla forma originale a una forma utilizzabile per la visualizzazione/l'addestramento di modelli. Quando si trattano dati non strutturati come testi o immagini, può essere necessario utilizzare alcune tecniche di AI per estrarre <b>caratteristiche</b> dai dati, convertendoli così in forma strutturata.
+Questa è la parte più entusiasmante del percorso dei dati: consiste nel convertire i dati dal formato originale a un formato utilizzabile per la visualizzazione/l'addestramento del modello. Quando si ha a che fare con dati non strutturati, come testo o immagini, potrebbe essere necessario ricorrere a tecniche di intelligenza artificiale per estrarre <b>caratteristiche</b> dai dati, convertendoli così in una forma strutturata.
 </dd>
-<dt>4) Visualizzazione / Interpretazione umana</dt>
+<dt>4) Visualizzazione / Approfondimenti umani</dt>
 <dd>
-Spesso, per comprendere i dati, dobbiamo visualizzarli. Avendo a disposizione diverse tecniche di visualizzazione, possiamo trovare la rappresentazione giusta per ricavare informazioni. Spesso un data scientist deve «giocare con i dati», visualizzandoli più volte e cercando possibili relazioni. Possiamo anche usare tecniche statistiche per verificare un'ipotesi o dimostrare una correlazione tra diversi elementi dei dati.   
+Spesso, per comprendere i dati, è necessario visualizzarli. Visualizzazioni diverse possono rivelare schemi, lacune o valori sorprendenti. Le tecniche statistiche aiutano a valutare ipotesi e quantificare associazioni, ma una correlazione osservata non dimostra un rapporto di causa-effetto.
 </dd>
 <dt>5) Addestramento di un modello predittivo</dt>
 <dd>
-Poiché l'obiettivo finale della Data Science è poter prendere decisioni basate sui dati, possiamo utilizzare le tecniche di <a href="http://github.com/microsoft/ml-for-beginners">Machine Learning</a> per costruire un modello predittivo. Possiamo poi usarlo per effettuare previsioni su nuovi set di dati con strutture simili.
+Poiché l'obiettivo ultimo della scienza dei dati è poter prendere decisioni basate sui dati, si può ricorrere alle tecniche di <a href="http://github.com/microsoft/ml-for-beginners">apprendimento automatico</a> per creare un modello predittivo. In seguito, lo si può usare per fare previsioni su nuovi insiemi di dati con strutture simili.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Possiamo iniziare chiedendoci: «Che cosa si può digitalizzare?». Il modo più
 
 Quando iniziamo ad analizzare i risultati dei test a scelta multipla, possiamo provare a determinare quali concetti gli studenti hanno difficoltà a comprendere e usare queste informazioni per migliorare i contenuti. Per farlo, dobbiamo progettare i test in modo che ogni domanda corrisponda a un determinato concetto o blocco di conoscenze.
 
-Se vogliamo approfondire ulteriormente, possiamo rappresentare il tempo impiegato per ciascun modulo in funzione della fascia d’età degli studenti. Potremmo scoprire che per alcune fasce d’età occorre un tempo eccessivamente lungo per completare il modulo, oppure che gli studenti lo abbandonano prima di averlo completato. Questo può aiutarci a fornire raccomandazioni sull’età più adatta per il modulo e a ridurre l’insoddisfazione delle persone dovuta ad aspettative errate.
+Potremmo anche confrontare le modalità di completamento nelle diverse condizioni di apprendimento, ad esempio in base al tipo di dispositivo o alla disponibilità di uno spazio tranquillo per studiare, quando queste informazioni possono essere raccolte in modo appropriato. Il solo tempo di completamento non misura le capacità: l’esperienza pregressa, l’accessibilità, le interruzioni e la connettività possono influire. Prima di modificare il corso, abbinate queste misurazioni ai riscontri volontari degli studenti, invece di escluderli in base all’età o a un’altra categoria demografica.
+
+## Obiettivi di apprendimento e prerequisiti
+
+Descriverai il processo di data science, distinguerai un’osservazione da una conclusione giustificata e seguirai un esempio testuale dall’acquisizione alla visualizzazione. Non sono richieste conoscenze pregresse di statistica; una conoscenza di base di Python è utile per il notebook facoltativo. Usa la [guida di installazione principale](../../INSTALLATION.md).
+
+Prima di raccogliere i dati, identifica uno scopo, le autorizzazioni e il periodo di conservazione. Un’analisi utile può concludersi con una visualizzazione chiara o una decisione; non è sempre necessario addestrare un modello predittivo.
 
 ## 🚀 Sfida
+
+### Configurazione e risultato previsto
+
+Segui la principale [guida di installazione](../../INSTALLATION.md) e installa i relativi requisiti prima di selezionare il kernel del notebook. Esegui ogni notebook dalla propria directory. Per impostazione predefinita è necessario accedere a Wikipedia in tempo reale; il notebook spiega come fornire un articolo HTML salvato con `WIKIPEDIA_HTML` quando non sei connesso. Un articolo non disponibile è un passaggio di acquisizione bloccato, non un’analisi completata con successo ma vuota.
+
+Il notebook genera testo non vuoto dell'articolo, punteggi delle parole chiave, un grafico a barre e una nuvola di parole in `outputs` (oppure `COURSE_OUTPUT_DIR`). Non sovrascrive mai l'illustrazione tracciata. Il [notebook di riferimento](solution/notebook.ipynb) analizza l'apprendimento automatico; le classifiche dipendono dall'articolo recuperato. Confronta almeno tre frasi e spiega perché un punteggio delle parole chiave non è una conclusione scientifica.
 
 In questa sfida, cercheremo concetti pertinenti al campo della Data Science analizzando dei testi. Prenderemo un articolo di Wikipedia sulla Data Science, scaricheremo ed elaboreremo il testo, quindi creeremo una nuvola di parole come questa:
 

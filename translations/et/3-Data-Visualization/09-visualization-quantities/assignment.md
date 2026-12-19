@@ -1,16 +1,20 @@
-# Jooned, hajusdiagrammid ja tulpdiagrammid
+# Joondiagrammid, hajuvusdiagrammid ja tulpdiagrammid
 
 ## Juhised
 
-Selles õppetükis töötasid sa joondiagrammide, hajusdiagrammide ja tulpdiagrammidega, et näidata huvitavaid fakte selle andmekogu kohta. Selle ülesande raames süvene andmekogusse, et avastada fakt konkreetse linnuliigi kohta. Näiteks loo märkmik, mis visualiseerib kõiki huvitavaid andmeid, mida saad Lumelindude kohta leida. Kasuta ülalmainitud kolme diagrammitüüpi, et oma märkmikus lugu jutustada.
+Selles õppetunnis uurisid joondiagramme, hajuvusdiagramme ja tulpdiagramme. Nüüd vali liikide rühm, näiteks haned, ja võrdle märkmikus nende kohta registreeritud mõõtmisi. Iga rida tähistab liiki, seega ei anna üks liik, näiteks lumihani, korduvaid vaatlusi jaotuse ega ajalise trendi uurimiseks.
+
+Kasuta kolme diagrammitüüpi, et jutustada lugu, selgitades, mida kumbki telg mõõdab, ja lisades ühikud. Joondiagrammi puhul sorteeri andmed arvulise mõõtmise järgi ja selgita, miks on punktide ühendamisest kasu; ära jäta muljet, et liikide tähestikuline järjestus kujutab aega. Nimeta andmestiku üks piirang ja võta oma tulemused lühidalt tekstis kokku.
 
 ## Hindamiskriteeriumid
 
-Silmapaistev | Piisav | Vajab parandamist
+Suurepärane | Piisav | Vajab parandamist
 --- | --- | -- |
-Märkmik on esitatud koos heade kommentaaridega, tugeva loo jutustamisega ja atraktiivsete diagrammidega | Märkmikust puudub üks neist elementidest | Märkmikust puudub kaks neist elementidest
+Märkmikus on head selgitavad märkused, sisukas jutustus ja atraktiivsed graafikud | Märkmikus puudub üks neist elementidest | Märkmikus puudub kaks neist elementidest
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

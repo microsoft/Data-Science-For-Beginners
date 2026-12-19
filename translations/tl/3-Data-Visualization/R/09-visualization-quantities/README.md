@@ -1,72 +1,74 @@
-# Pagpapakita ng Dami
+# Paglalarawan ng mga Dami
 
-|![Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev)](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+|![Sketchnote na nagbubuod ng mga paraan para ilarawan ang mga dami](../../../../../translated_images/tl/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Pagpapakita ng Dami - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+| Paglalarawan ng mga Dami - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-Sa araling ito, matutuklasan mo kung paano gamitin ang ilan sa maraming magagamit na mga library ng R packages upang matutunan kung paano lumikha ng mga kawili-wiling visualisasyon na nakatuon sa konsepto ng dami. Gamit ang isang nalinis na dataset tungkol sa mga ibon ng Minnesota, maaari kang matuto ng maraming kawili-wiling impormasyon tungkol sa lokal na wildlife.
+Sa araling ito, gagamit ka ng R para paghambingin ang mga sukat at bilangin ang mga kategorya sa isang dataset ng mga species ng ibon sa Minnesota. Bawat isa sa 443 row ay naglalarawan ng isang species, hindi ng isang indibidwal na ibon o ng isang survey ng populasyon. Sisiyasatin mo rin ang mga kahina-hinalang sukat sa halip na ipalagay na walang mali ang isang inihandang dataset.
 
-## [Pre-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+## [Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-## Obserbahan ang wingspan gamit ang ggplot2
+## Suriin ang haba ng pakpak gamit ang ggplot2
 
-Isang mahusay na library para sa paggawa ng parehong simple at sopistikadong mga plot at chart ng iba't ibang uri ay ang [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Sa pangkalahatang termino, ang proseso ng pag-plot ng data gamit ang mga library na ito ay kinabibilangan ng pagtukoy sa mga bahagi ng iyong dataframe na nais mong i-target, pagsasagawa ng anumang transformasyon sa data na kinakailangan, pag-assign ng mga x at y axis na halaga, pagpapasya kung anong uri ng plot ang ipapakita, at pagkatapos ay ipakita ang plot.
+Isang mahusay na library para gumawa ng simple at masalimuot na iba’t ibang plot at chart ay ang [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Sa pangkalahatan, kabilang sa proseso ng pag-plot ng datos gamit ang mga library na ito ang pagtukoy sa mga bahagi ng iyong dataframe na gusto mong pagtuunan, pagsasagawa ng anumang kailangang pagbabago sa datos, pagtatalaga ng mga halaga sa x at y axis, pagpapasya kung anong uri ng plot ang ipapakita, at pagkatapos ay pagpapakita nito.
 
-Ang `ggplot2` ay isang sistema para sa deklaratibong paglikha ng mga graphics, batay sa The Grammar of Graphics. Ang [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2) ay isang pangkalahatang scheme para sa data visualization na naghahati sa mga graph sa semantic components tulad ng scales at layers. Sa madaling salita, ang kadalian ng paglikha ng mga plot at graph para sa univariate o multivariate na data gamit ang kaunting code ay ginagawang `ggplot2` ang pinakasikat na package na ginagamit para sa visualisasyon sa R. Sinasabi ng user sa `ggplot2` kung paano i-map ang mga variable sa aesthetics, ang mga graphical primitives na gagamitin, at ang `ggplot2` ang bahala sa natitira.
+`ggplot2` sumusunod sa [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2): isang paraan ng paglalarawan sa chart bilang datos, mga biswal na pagmamapa, at mga layer. Ang **aesthetic mapping** ay nag-uugnay ng column sa isang biswal na katangian, gaya ng pahalang na posisyon o kulay. Ang **geometry** ang tumutukoy sa mga markang iguguhit, gaya ng mga punto, linya, o bar.
 
-> ✅ Plot = Data + Aesthetics + Geometry  
-> - Ang Data ay tumutukoy sa dataset  
-> - Ang Aesthetics ay nagpapahiwatig ng mga variable na pag-aaralan (x at y variables)  
-> - Ang Geometry ay tumutukoy sa uri ng plot (line plot, bar plot, atbp.)  
+> ✅ Plot = Datos + Mga Aesthetics + Geometry
+>
+> - Tumutukoy ang datos sa dataset
+> - Ipinapakita ng mga aesthetics ang mga variable na susuriin (mga variable na x at y)
+> - Tumutukoy ang geometry sa uri ng plot (line plot, bar plot, atbp.)
 
-Piliin ang pinakamahusay na geometry (uri ng plot) ayon sa iyong data at sa kwento na nais mong ipakita sa pamamagitan ng plot.
+Piliin ang pinakaangkop na geometry (uri ng plot) batay sa iyong datos at sa kuwentong nais mong ipahayag sa pamamagitan ng plot. 
 
-> - Para sa pagsusuri ng mga trend: line, column  
-> - Para sa paghahambing ng mga halaga: bar, column, pie, scatterplot  
-> - Para ipakita kung paano nauugnay ang mga bahagi sa kabuuan: pie  
-> - Para ipakita ang distribusyon ng data: scatterplot, bar  
-> - Para ipakita ang relasyon sa pagitan ng mga halaga: line, scatterplot, bubble  
+> - Para suriin ang mga trend sa paglipas ng panahon: line
+> - Para paghambingin ang mga halaga ng kategorya: bar o column
+> - Para ipakita kung paano bumubuo ng kabuuan ang mga bahagi: pie
+> - Para ipakita ang distribusyon ng mga numerikal na halaga: histogram o box plot
+> - Para ipakita ang ugnayan ng dalawang sukat: scatterplot
 
-✅ Maaari mo ring tingnan ang detalyadong [cheatsheet](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) para sa ggplot2.
+✅ Maaari mo ring tingnan ang mapaglarawang [cheatsheet](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) na ito para sa ggplot2.
 
-## Gumawa ng line plot tungkol sa mga halaga ng wingspan ng ibon
+## Gumawa ng line plot tungkol sa haba ng pakpak ng mga ibon
 
-Buksan ang R console at i-import ang dataset.  
-> Note: Ang dataset ay naka-imbak sa root ng repo na ito sa `/data` folder.
+Buksan ang R console habang nakatakda ang direktoryo ng araling ito bilang iyong working directory, at i-import ang dataset. Bago magsimula, ihanda ang R gamit ang `ggplot2` at `dplyr` mula sa aprubadong source ng package ng iyong institusyon. Walang package na ini-install ang mga halimbawa; tingnan ang [mga tagubilin sa validation ng R](../README.md).
+> Tandaan: Nakaimbak ang dataset sa root ng repo na ito, sa `/data` folder.
 
-I-import natin ang dataset at obserbahan ang head (nangungunang 5 rows) ng data.
+I-import natin ang dataset at tingnan ang mga unang row nito. Bilang default, anim na row ang ipinapakita ng R `head()` ; sipi ng limang row ang nasa talahanayan sa ibaba.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-Ang head ng data ay may halo ng text at mga numero:
+```
 
-|      | Pangalan                      | ScientificName         | Kategorya             | Order        | Pamilya  | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
-| ---: | :---------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+May halong teksto at numero ang mga unang row ng datos:
+
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
 |    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
 |    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
 |    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
 |    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
 |    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Simulan natin sa pag-plot ng ilang numeric na data gamit ang isang basic line plot. Halimbawa, gusto mong makita ang maximum wingspan ng mga kawili-wiling ibon na ito.
+I-plot natin ang pinakamahabang naitalang haba ng pakpak. Itinuturing na sentimetro ang mga haba at haba ng pakpak (cm), at gramo naman ang bigat ng katawan (g), at susuriin sa ibaba ang mga kahina-hinalang halaga.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Dito, ini-install mo ang `ggplot2` package at pagkatapos ay ini-import ito sa workspace gamit ang `library("ggplot2")` command. Para mag-plot ng anumang plot sa ggplot, ginagamit ang `ggplot()` function at tinutukoy mo ang dataset, x at y variables bilang attributes. Sa kasong ito, ginagamit natin ang `geom_line()` function dahil layunin nating mag-plot ng line plot.
+```
+
+Dito, ilo-load mo ang naka-install na `ggplot2` package gamit ang `library("ggplot2")`. `ggplot()` ang tumutukoy sa dataset at mga variable ng axis; `geom_line()` nagdagdag naman ng linya. Hindi serye ng panahon ang mga pangalan ng ibon, kaya pagsisiyasat lamang ito sa mga halaga, hindi patunay ng trend.
 
 ![MaxWingspan-lineplot](../../../../../translated_images/tl/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Ano ang napansin mo agad? Mukhang mayroong hindi bababa sa isang outlier - napakalaki ng wingspan! Ang wingspan na higit sa 2000 sentimetro ay katumbas ng higit sa 20 metro - may mga Pterodactyl ba sa Minnesota? Suriin natin.
+Ano agad ang napapansin mo? Mukhang may kahit isang outlier—napakahaba naman ng pakpak na iyon! Ang haba ng pakpak na lampas 2000 sentimetro ay mahigit 20 metro—may mga Pterodactyl ba na gumagala sa Minnesota? Siyasatin natin ito.
 
-Bagama't maaari kang gumawa ng mabilis na sort sa Excel upang mahanap ang mga outlier na ito, na malamang na mga typo, ipagpatuloy ang proseso ng visualisasyon sa pamamagitan ng pagtatrabaho mula sa loob ng plot.
+Maaari mong ayusin ang mga sukat sa Excel para makita ang mga di-pangkaraniwang halagang ito. Dito, ipagpatuloy ang pagsisiyasat sa mga ito nang direkta sa plot; huwag itama ang mga ito nang hindi muna tinitingnan ang pinagmulan at mga yunit.
 
-Magdagdag ng mga label sa x-axis upang ipakita kung anong uri ng mga ibon ang pinag-uusapan:
+Magdagdag ng mga label sa x-axis para ipakita kung anong mga ibon ang tinutukoy:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -75,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Tinutukoy natin ang anggulo sa `theme` at tinutukoy ang mga label ng x at y axis sa `xlab()` at `ylab()` ayon sa pagkakabanggit. Ang `ggtitle()` ay nagbibigay ng pangalan sa graph/plot.
+```
+
+Tinutukoy natin ang anggulo sa `theme` at tinutukoy ang mga label ng x at y axis sa `xlab()` at `ylab()` ayon sa pagkakasunod-sunod. Ang `ggtitle()` ang nagbibigay ng pangalan sa graph/plot.
 
 ![MaxWingspan-lineplot-improved](../../../../../translated_images/tl/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
 
-Kahit na may rotation ng mga label na nakatakda sa 45 degrees, masyadong marami ang mga ito para basahin. Subukan natin ang ibang estratehiya: lagyan lamang ng label ang mga outlier at itakda ang mga label sa loob ng chart. Maaari kang gumamit ng scatter chart upang magkaroon ng mas maraming espasyo para sa paglalagay ng label:
+Kahit nakatagilid nang 45 degree ang mga label, napakarami pa rin para mabasa. Subukan natin ang ibang paraan: lagyan lang ng label ang mga outlier at ilagay ang mga label sa loob ng chart. Maaari kang gumamit ng scatter chart para magkaroon ng mas maraming puwang para sa mga label:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Ano ang nangyayari dito? Ginamit mo ang `geom_point()` function upang mag-plot ng scatter points. Sa ganito, nagdagdag ka ng mga label para sa mga ibon na may `MaxWingspan > 500` at itinago rin ang mga label sa x axis upang mabawasan ang kalat sa plot.
+  ggtitle("Max Wingspan in Centimeters")
+```
+
+Ano ang nangyayari rito? Ginamit mo ang `geom_point()` function para i-plot ang mga scatter point. Gamit nito, nagdagdag ka ng mga label para sa mga ibong may `MaxWingspan > 500` at itinago rin ang mga label sa x axis para hindi masyadong magulo ang plot. 
 
 Ano ang natuklasan mo?
 
 ![MaxWingspan-scatterplot](../../../../../translated_images/tl/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
-## I-filter ang iyong data
+## I-filter ang iyong datos
 
-Ang Bald Eagle at Prairie Falcon, bagama't malamang na napakalaking mga ibon, ay mukhang maling na-label, na may dagdag na 0 na idinagdag sa kanilang maximum wingspan. Hindi malamang na makakita ka ng Bald Eagle na may 25 metrong wingspan, ngunit kung sakali, ipaalam sa amin! Gumawa tayo ng bagong dataframe na walang dalawang outlier na ito:
+May di-pangkaraniwang habang naitala sa pakpak ang Bald eagle at Prairie falcon. Ang **outlier** ay halagang malayo sa karamihan ng iba pang halaga; maaaring sanhi ito ng hindi pagtutugma ng mga yunit, pagkakamali sa pagtatala, o tunay na obserbasyon. Hindi masasabi ng chart lamang kung alin dito. Gumawa ng hiwalay na dataframe na may mga haba ng pakpak na mas mababa sa 500 cm para maihambing ang natitirang mga halaga:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -110,117 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Gumawa tayo ng bagong dataframe `birds_filtered` at pagkatapos ay nag-plot ng scatter plot. Sa pamamagitan ng pag-filter ng mga outlier, ang iyong data ay mas cohesive at mas madaling maunawaan.
+```
+
+Gumawa tayo ng hiwalay na dataframe `birds_filtered` para sa halimbawang ito ng haba ng pakpak. Panatilihin ang orihinal na `birds` datos para sa mga bilang at iba pang sukat: hindi nangangahulugang walang bisa ang kategorya o bigat ng ibon dahil lang kahina-hinala ang haba ng pakpak nito. Suriin ang mga yunit batay sa pinagmulan bago itama o alisin ang isang obserbasyon.
 
 ![MaxWingspan-scatterplot-improved](../../../../../translated_images/tl/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Ngayon na mayroon tayong mas malinis na dataset, hindi bababa sa mga tuntunin ng wingspan, tuklasin natin ang higit pa tungkol sa mga ibon na ito.
+Ngayong mas madaling paghambingin ang natitirang mga haba ng pakpak, bumalik sa buong dataset para sa iba pang mga tanong.
 
-Bagama't ang mga line at scatter plots ay maaaring magpakita ng impormasyon tungkol sa mga halaga ng data at kanilang distribusyon, nais nating pag-isipan ang mga halaga na likas sa dataset na ito. Maaari kang lumikha ng mga visualisasyon upang sagutin ang mga sumusunod na tanong tungkol sa dami:
+Bagama't naipapakita ng mga line at scatter plot ang impormasyon tungkol sa mga halaga ng datos at sa mga distribusyon ng mga ito, nais nating pag-isipan ang mga halagang likas na nasa dataset na ito. Maaari kang gumawa ng mga biswalisasyon para sagutin ang mga sumusunod na tanong tungkol sa dami:
 
-> Ilan ang mga kategorya ng ibon, at ano ang kanilang bilang?  
-> Ilan ang mga ibon na extinct, endangered, rare, o common?  
-> Ilan ang mayroon sa iba't ibang genus at orders sa terminolohiya ni Linnaeus?  
+> - Ilang nakalistang species ang kabilang sa bawat kategorya ng ibon?
+> - Ilang nakalistang species ang may bawat naitalang katayuan sa konserbasyon?
+> - Ilang nakalistang species ang kabilang sa bawat genus o order (mga pangkat sa biyolohikal na klasipikasyon)?
 
-## Tuklasin ang mga bar chart
+## Siyasatin ang mga bar chart
 
-Ang mga bar chart ay praktikal kapag kailangan mong ipakita ang mga grupo ng data. Tuklasin natin ang mga kategorya ng ibon na umiiral sa dataset na ito upang makita kung alin ang pinakakaraniwan batay sa bilang.  
-Gumawa tayo ng bar chart sa filtered data.
+Praktikal ang mga bar chart kapag kailangan mong ipakita ang mga pagpapangkat ng datos. Siyasatin natin ang mga kategorya ng ibon sa dataset na ito para malaman kung alin ang pinakakaraniwan batay sa bilang.
+Bilangin natin ang mga species sa orihinal na dataset. Huwag pagsama-samahin sa isang kabuuan ang haba, bigat at haba ng pakpak: hindi makabuluhang pagsamahin ang mga ito dahil magkaiba ang mga yunit.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+Ang [dplyr `count()` function](https://dplyr.tidyverse.org/reference/count.html) ay nagbabalik ng isang row para sa bawat kategorya. `geom_col()` ginagamit ang mga bilang na ito bilang taas ng mga bar. Ang kabuuan ng mga ito ay 443 species.
 
-```  
-Sa sumusunod na snippet, ini-install natin ang [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) at [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) packages upang makatulong sa pag-manipula at pag-group ng data upang mag-plot ng stacked bar chart. Una, i-group mo ang data batay sa `Category` ng ibon at pagkatapos ay i-summarize ang `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan` columns. Pagkatapos, i-plot ang bar chart gamit ang `ggplot2` package at tukuyin ang mga kulay para sa iba't ibang kategorya at mga label.
+Siksikan ang mga pangalan ng kategorya sa pahalang na axis. Mapapadali natin ang pagbasa sa mga ito nang hindi binabago ang mga bilang.
 
-![Stacked bar chart](../../../../../translated_images/tl/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Gayunpaman, ang bar chart na ito ay hindi mababasa dahil masyadong maraming hindi naka-group na data. Kailangan mong piliin lamang ang data na nais mong i-plot, kaya't tingnan natin ang haba ng mga ibon batay sa kanilang kategorya.
-
-I-filter ang iyong data upang isama lamang ang kategorya ng ibon.
-
-Dahil maraming kategorya, maaari mong ipakita ang chart na ito nang patayo at i-tweak ang taas nito upang ma-accommodate ang lahat ng data:
+Dahil maraming kategorya, ilagay ang mga label ng mga ito sa patayong axis at gumamit ng mga pahalang na bar:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Una mong binibilang ang mga unique na halaga sa `Category` column at pagkatapos ay inaayos ang mga ito sa isang bagong dataframe `birds_count`. Ang sorted data na ito ay pagkatapos ay factored sa parehong level upang ito ay ma-plot sa sorted na paraan. Gamit ang `ggplot2` ay i-plot mo ang data sa isang bar chart. Ang `coord_flip()` ay nag-plot ng horizontal bars.
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
+
+`count()` binibilang ang mga row para sa bawat kategorya, at `sort = TRUE` inaayos ang mga bilang mula pinakamalaki hanggang pinakamaliit. Napapanatili ng pagtatakda ng mga antas ng factor ang pagkakasunod-sunod ng mga kategoryang ito sa chart. `coord_flip()` pinagpapalit ang mga axis para makagawa ng mga pahalang na bar.
 
 ![category-length](../../../../../translated_images/tl/category-length.7e34c296690e85d6.webp)
 
-Ang bar chart na ito ay nagpapakita ng magandang view ng bilang ng mga ibon sa bawat kategorya. Sa isang sulyap, makikita mo na ang pinakamalaking bilang ng mga ibon sa rehiyong ito ay nasa kategoryang Ducks/Geese/Waterfowl. Ang Minnesota ay ang 'land of 10,000 lakes' kaya't hindi ito nakakagulat!
+Ang kategoryang Ducks/Geese/Waterfowl ang may pinakamaraming nakalistang species: 45. Hindi ito nangangahulugang ito ang may pinakamaraming indibidwal na ibon sa Minnesota; hindi sinusukat ng dataset ang dami ng mga ibon. Isama ang `birds_count` bilang talahanayan kasabay ng chart para makita ng mga mambabasa ang eksaktong mga halaga nang hindi umaasa sa larawan.
 
-✅ Subukan ang ilang iba pang bilang sa dataset na ito. Mayroon bang bagay na ikinagulat mo?
+✅ Subukan ang iba pang mga bilang sa dataset na ito. May nakakagulat ba sa iyo?
 
-## Paghahambing ng data
+## Paghahambing ng datos
 
-Maaari kang mag-eksperimento sa iba't ibang paghahambing ng grouped data sa pamamagitan ng paglikha ng mga bagong axes. Subukan ang paghahambing ng MaxLength ng isang ibon, batay sa kanyang kategorya:
+Maaari mong subukan ang iba’t ibang paghahambing ng mga nakapangkat na datos sa pamamagitan ng paggawa ng mga bagong axis. Subukang paghambingin ang MaxLength ng isang ibon batay sa kategorya nito:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-I-group natin ang `birds_filtered` data batay sa `Category` at pagkatapos ay mag-plot ng bar graph.
+```
 
-![comparing data](../../../../../translated_images/tl/comparingdata.f486a450d61c7ca5.webp)
+Binubuod natin ang orihinal na `birds` datos ayon sa `Category`: ang pinakamahabang maximum na haba at pinakamaikling minimum na haba sa bawat kategorya, na nasa sentimetro. Maaaring magmula sa magkaibang species ang dalawang sukdulang halagang ito; hindi ito ang saklaw ng haba ng iisang ibon.
 
-Walang nakakagulat dito: ang mga hummingbird ay may pinakamaliit na MaxLength kumpara sa Pelicans o Geese. Maganda kapag ang data ay may lohikal na kahulugan!
+![paghahambing ng datos](../../../../../translated_images/tl/comparingdata.f486a450d61c7ca5.webp)
 
-Maaari kang lumikha ng mas kawili-wiling visualisasyon ng mga bar chart sa pamamagitan ng pag-superimpose ng data. I-superimpose natin ang Minimum at Maximum Length sa isang ibinigay na kategorya ng ibon:
+Ihambing ang mga halaga sa inaasahan mo tungkol sa mga ibong ito, pero tingnan muna ang talahanayan bago tanggapin ang resulta. Hindi patunay na tama ang mga sukat sa pinagbabatayang datos ang isang chart na mukhang kapani-paniwala.
+
+Maaari kang gumawa ng mas kawili-wiling mga bar chart sa pamamagitan ng pagpapatong ng datos. Patungan natin ang Minimum at Maximum Length sa isang kategorya ng ibon:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![super-imposed values](../../../../../translated_images/tl/superimposed-values.5363f0705a1da416.webp)
+```
+
+![mga halagang pinagpatong](../../../../../translated_images/tl/superimposed-values.5363f0705a1da416.webp)
+
+Ipinapakita ng asul na bar ang pinakamahabang naitalang maximum na haba sa kategorya; ipinapakita naman ng kahel ang pinakamaikling naitalang minimum na haba. Pinagpatong ang mga ito, hindi pinag-add. Ilahad ang mga halagang ito sa isang talahanayan at ipaliwanag ang mga kulay para hindi na kailangang hulaan ng mga mambabasa ang kahulugan ng dalawang bar.
 
 ## 🚀 Hamon
 
-Ang dataset ng ibon na ito ay nag-aalok ng maraming impormasyon tungkol sa iba't ibang uri ng ibon sa loob ng isang partikular na ecosystem. Maghanap sa internet at tingnan kung makakahanap ka ng iba pang mga dataset na nakatuon sa ibon. Magpraktis sa paggawa ng mga chart at graph tungkol sa mga ibon na ito upang matuklasan ang mga bagay na hindi mo inaasahan.
+Maraming impormasyong makukuha sa dataset ng mga ibon na ito tungkol sa iba’t ibang uri ng ibon sa isang partikular na ecosystem. Maghanap sa internet ng iba pang mga dataset tungkol sa mga ibon. Magsanay gumawa ng mga chart at graph tungkol sa mga ibong ito para makatuklas ng mga bagay na hindi mo pa alam.
 
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+## [Pagsusulit pagkatapos ng leksiyon](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Review at Pag-aaral ng Sarili
+## Pagbabalik-aral at sariling pag-aaral
 
-Ang unang araling ito ay nagbigay sa iyo ng ilang impormasyon tungkol sa kung paano gamitin ang `ggplot2` upang mag-visualize ng dami. Mag-research tungkol sa iba pang paraan upang magtrabaho sa mga dataset para sa visualisasyon. Maghanap at mag-research ng mga dataset na maaari mong i-visualize gamit ang iba pang mga package tulad ng [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) at [Plotly](https://github.com/plotly/plotly.R#readme).
+Nagamit mo ang `ggplot2` para ilarawan ang mga dami. Para sa opsyonal na pagsasanay, sumubok ng ibang library para sa biswalisasyon, gaya ng [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) o [Plotly](https://github.com/plotly/plotly.R#readme), at paghambingin kung paano ipinapakita ng mga ito ang parehong datos.
 
-## Takdang-Aralin  
-[Lines, Scatters, and Bars](assignment.md)
+## Takdang-aralin
+
+[Mga Linya, Scatter at Bar](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang orihinal na wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

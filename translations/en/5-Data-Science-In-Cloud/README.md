@@ -1,26 +1,49 @@
 # Data Science in the Cloud
 
-![cloud-picture](../../../5-Data-Science-In-Cloud/images/cloud-picture.jpg)
+![cloud-picture](../../../translated_images/en/cloud-picture.f5526de3c6c6387b.webp)
 
 > Photo by [Jelleke Vanooteghem](https://unsplash.com/@ilumire) from [Unsplash](https://unsplash.com/s/photos/cloud?orientation=landscape)
 
-When working with big data in data science, the cloud can be a game changer. In the next three lessons, we will explore what the cloud is and why it can be incredibly useful. We will also analyze a heart failure dataset and build a model to estimate the likelihood of someone experiencing heart failure. Using the cloud's capabilities, we will train, deploy, and utilize the model in two different ways: one using only the user interface in a Low code/No code approach, and the other using the Azure Machine Learning Software Developer Kit (Azure ML SDK).
+When data or training workloads outgrow a laptop, cloud resources can help.
+These three lessons introduce the cloud, then explore classical tabular
+classification with Azure Machine Learning Studio and the supported Python SDK
+v2 (`azure-ai-ml`). The historical heart-failure dataset records **death during
+follow-up among patients with heart failure**, not heart attacks or the onset of
+heart failure. This is an educational example, not a clinical decision tool.
 
-![project-schema](../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
+Both paths share a data/schema contract and optional managed HTTPS deployment.
+Local preparation and SDK-object checks require no Azure account. Live training
+and deployment require explicit workspace, permissions, quota and budget
+approval; they have **not** been validated by the offline checks.
 
-### Topics
+![project-schema](../../../translated_images/en/project-schema.420e56d495624541.webp)
+
+## Topics
 
 1. [Why use Cloud for Data Science?](17-Introduction/README.md)
-2. [Data Science in the Cloud: The "Low code/No code" way](18-Low-Code/README.md)
-3. [Data Science in the Cloud: The "Azure ML SDK" way](19-Azure/README.md)
+2. [Data Science in the Cloud: The "Low code/No code" way ](18-Low-Code/README.md)
+3. [Data Science in the Cloud: The "Azure ML SDK" way ](19-Azure/README.md)
 
-### Credits
-These lessons were created with ☁️ and 💕 by [Maud Levy](https://twitter.com/maudstweets) and [Tiffany Souterre](https://twitter.com/TiffanySouterre).
+## Optional further learning
 
-The data for the Heart Failure Prediction project comes from [
-Larxel](https://www.kaggle.com/andrewmvd) on [Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data). It is licensed under the [Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+Microsoft's [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+explores building generative-AI applications. It is a separate, optional learning
+path—not a prerequisite or replacement for this module's classical tabular ML
+with Azure Machine Learning Studio and SDK v2.
+
+## Credits
+
+These lessons were written with ☁️ and 💕 by [Maud Levy](https://twitter.com/maudstweets) and [Tiffany Souterre](https://twitter.com/TiffanySouterre)
+
+The cloud examples use the [UCI Heart failure clinical records dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records),
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Lesson 19 identifies the exact source file and checksum used by both cloud
+lessons. The dataset also has a [Kaggle mirror shared by Larxel](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data);
+do not silently substitute a mirror's bytes for the checked source.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,46 +1,49 @@
 # Wizualizacja proporcji
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/pl/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/pl/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Wizualizacja proporcji - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
+|Wizualizacja proporcji — _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 
-W tej lekcji użyjesz innego zestawu danych związanych z naturą, aby zwizualizować proporcje, na przykład ile różnych rodzajów grzybów występuje w danym zestawie danych o pieczarkach. Zbadajmy te fascynujące grzyby, korzystając z zestawu danych pochodzącego od Audubon, zawierającego szczegóły dotyczące 23 gatunków grzybów blaszkowych z rodzin Agaricus i Lepiota. Będziesz eksperymentować z apetycznymi wizualizacjami, takimi jak:
+W tej lekcji zobaczysz, jak wizualizować **proporcje**: liczby obserwacji w poszczególnych kategoriach podzielone przez łączną liczbę obserwacji. Zbiór danych dotyczący grzybów Agaricus/Lepiota zawiera 8124 hipotetyczne próbki i 23 kolumny. Liczba wierszy nie oznacza liczby różnych gatunków ani nie szacuje ich liczebności w przyrodzie.
+
+Te próbki służą do nauki analizy danych, a nie do ustalania, czy prawdziwy grzyb jest bezpieczny do spożycia. Porównasz trzy sposoby przedstawiania części całości:
 
 - Wykresy kołowe 🥧
 - Wykresy pierścieniowe 🍩
-- Wykresy gofrowe 🧇
+- Wykresy wafelkowe 🧇
 
-> 💡 Bardzo interesujący projekt [Charticulator](https://charticulator.com) od Microsoft Research oferuje darmowy interfejs typu "przeciągnij i upuść" do wizualizacji danych. W jednym z ich tutoriali również używają tego zestawu danych o grzybach! Możesz więc eksplorować dane i jednocześnie uczyć się biblioteki: [Tutorial Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Skorzystaj z przykładów ggplot2 w tej lekcji, aby poznać zbiór danych o grzybach. Repozytorium Microsoftu [Charticulator](https://github.com/microsoft/charticulator) zostało zarchiwizowane; jego historyczne samouczki nie są wymagane ani nie stanowią aktualizowanej ścieżki nauki.
 
-## [Quiz przed lekcją](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## Poznaj swoje grzyby 🍄
 
-Grzyby są bardzo interesujące. Zaimportujmy zestaw danych, aby je zbadać:
+Uruchom R w katalogu tej lekcji za pomocą `ggplot2` oraz `dplyr` już zainstalowanymi; zobacz [przewodnik konfiguracji i weryfikacji R](../README.md). Te hipotetyczne próbki grzybów służą do nauki analizy, a nie bezpiecznego rozpoznawania grzybów ani oceny ich jadalności. Zaimportujmy je:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Tabela zostaje wyświetlona z ciekawymi danymi do analizy:
+
+Wyświetlona zostanie tabela zawierająca ciekawe dane do analizy:
 
 
-| klasa     | kształt kapelusza | powierzchnia kapelusza | kolor kapelusza | siniaki | zapach    | przyczepność blaszek | odstępy między blaszkami | rozmiar blaszek | kolor blaszek | kształt trzonu | korzeń trzonu | powierzchnia trzonu nad pierścieniem | powierzchnia trzonu pod pierścieniem | kolor trzonu nad pierścieniem | kolor trzonu pod pierścieniem | typ osłony | kolor osłony | liczba pierścieni | typ pierścienia | kolor zarodników | populacja | siedlisko |
-| --------- | ----------------- | ---------------------- | --------------- | ------- | --------- | -------------------- | ----------------------- | --------------- | ------------- | -------------- | ------------- | ------------------------------- | ------------------------------- | ---------------------------- | ---------------------------- | ---------- | ----------- | ---------------- | --------------- | ---------------- | ---------- | -------- |
-| Trujące   | Wypukły           | Gładki                | Brązowy         | Siniaki | Ostry     | Wolne                | Bliskie                 | Wąskie          | Czarny        | Powiększający  | Równy         | Gładki                          | Gładki                          | Biały                       | Biały                       | Częściowa  | Biały       | Jeden            | Wiszący         | Czarny            | Rozproszona | Miejska  |
-| Jadalne   | Wypukły           | Gładki                | Żółty           | Siniaki | Migdałowy | Wolne                | Bliskie                 | Szerokie        | Czarny        | Powiększający  | Maczugowaty   | Gładki                          | Gładki                          | Biały                       | Biały                       | Częściowa  | Biały       | Jeden            | Wiszący         | Brązowy           | Liczna     | Trawy    |
-| Jadalne   | Dzwonkowaty       | Gładki                | Biały           | Siniaki | Anyżowy   | Wolne                | Bliskie                 | Szerokie        | Brązowy       | Powiększający  | Maczugowaty   | Gładki                          | Gładki                          | Biały                       | Biały                       | Częściowa  | Biały       | Jeden            | Wiszący         | Brązowy           | Liczna     | Łąki     |
-| Trujące   | Wypukły           | Łuskowaty             | Biały           | Siniaki | Ostry     | Wolne                | Bliskie                 | Wąskie          | Brązowy       | Powiększający  | Równy         | Gładki                          | Gładki                          | Biały                       | Biały                       | Częściowa  | Biały       | Jeden            | Wiszący         | Czarny            | Rozproszona | Miejska  |
-| Jadalne   | Wypukły           | Gładki                | Zielony         | Bez siniaków | Brak   | Wolne                | Zatłoczone             | Szerokie        | Czarny        | Zwężający      | Równy         | Gładki                          | Gładki                          | Biały                       | Biały                       | Częściowa  | Biały       | Jeden            | Zanikający      | Brązowy           | Obfita     | Trawy    |
-| Jadalne   | Wypukły           | Łuskowaty             | Żółty           | Siniaki | Migdałowy | Wolne                | Bliskie                 | Szerokie        | Brązowy       | Powiększający  | Maczugowaty   | Gładki                          | Gładki                          | Biały                       | Biały                       | Częściowa  | Biały       | Jeden            | Wiszący         | Czarny            | Liczna     | Trawy    |
-
-Od razu zauważasz, że wszystkie dane są tekstowe. Musisz je przekonwertować, aby móc użyć ich w wykresie. Większość danych jest w rzeczywistości reprezentowana jako obiekt:
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
+      
+Kolumny zawierają kategorie opisane tekstem. Aby utworzyć wykres proporcji, policz wiersze w każdej kategorii; nie musisz przypisywać arbitralnych liczb nazwom kategorii. `names()` wyświetla nazwy kolumn, a nie ich typy danych. Domyślnie `read.csv()` zamienia łączniki w nazwach kolumn na kropki, dlatego w kodzie użyto `cap.color` zamiast `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-Wynik to:
+Wynik:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ Wynik to:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Weź te dane i przekonwertuj kolumnę 'klasa' na kategorię:
+
+Pogrupuj wiersze według kolumny `class` , a następnie użyj `n()` do policzenia próbek w każdej grupie:
 
 ```r
 library(dplyr)
@@ -65,109 +69,130 @@ grouped=mushrooms %>%
   summarise(count=n())
 ```
 
-Teraz, jeśli wydrukujesz dane o grzybach, zobaczysz, że zostały pogrupowane w kategorie według klasy trujące/jadalne:
+
+Wyświetl nowe podsumowanie `grouped`; oryginalne wiersze w `mushrooms` pozostają dostępne:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
-| klasa | liczba |
+
+| class | count |
 | --------- | --------- |
-| Jadalne | 4208 |
-| Trujące | 3916 |
+| Edible | 4208 |
+| Poisonous| 3916 |
 
-Jeśli zastosujesz kolejność przedstawioną w tej tabeli do tworzenia etykiet kategorii klasy, możesz zbudować wykres kołowy.
 
-## Koło!
+
+Jeśli utworzysz etykiety kategorii class w kolejności przedstawionej w tej tabeli, możesz zbudować wykres kołowy. 
+
+## Wykres kołowy!
+
+Wykres **kołowy** dzieli okrąg na wycinki proporcjonalne do liczebności. Obie klasy składają się na całość obejmującą 8124 próbki: 51,8% jest jadalnych, a 48,2% trujących. Umieść tabelę obok wykresu, aby czytelnicy nie musieli szacować wartości na podstawie kątów wycinków.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, wykres kołowy pokazujący proporcje tych danych według dwóch klas grzybów. Bardzo ważne jest, aby kolejność etykiet była poprawna, szczególnie tutaj, więc upewnij się, że weryfikujesz kolejność, w jakiej budowana jest tablica etykiet!
+
+Oto wykres kołowy przedstawiający proporcje danych w podziale na te dwie klasy grzybów. Poprawna kolejność etykiet jest bardzo ważna, szczególnie w tym przypadku, dlatego sprawdź kolejność, w jakiej zbudowano tablicę etykiet!
 
 ![wykres kołowy](../../../../../translated_images/pl/pie1-wb.685df063673751f4.webp)
 
-## Pierścienie!
+## Wykresy pierścieniowe!
 
-Nieco bardziej interesującym wizualnie wykresem kołowym jest wykres pierścieniowy, czyli wykres kołowy z dziurą w środku. Przyjrzyjmy się naszym danym za pomocą tej metody.
+Nieco ciekawszą wizualnie wersją wykresu kołowego jest wykres pierścieniowy, czyli wykres kołowy z otworem pośrodku. Przyjrzyjmy się naszym danym w ten sposób.
 
-Spójrz na różne siedliska, w których rosną grzyby:
+Przyjrzyj się różnym siedliskom, w których rosną grzyby:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Wynik to:
-| siedlisko | liczba |
-| --------- | --------- |
-| Trawy     | 2148 |
-| Liście    | 832 |
-| Łąki      | 292 |
-| Ścieżki   | 1144 |
-| Miejskie  | 368 |
-| Odpady    | 192 |
-| Drewno    | 3148 |
 
-Tutaj grupujesz swoje dane według siedliska. Jest ich 7, więc użyj ich jako etykiet dla wykresu pierścieniowego:
+Wynik:
+
+| habitat| count |
+| --------- | --------- |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
+
+
+Tutaj grupujesz dane według siedliska. Wymieniono 7 kategorii, więc użyj ich jako etykiet wykresu pierścieniowego:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
 ![wykres pierścieniowy](../../../../../translated_images/pl/donut-wb.34e6fb275da9d834.webp)
 
-Ten kod używa dwóch bibliotek - ggplot2 i webr. Korzystając z funkcji PieDonut z biblioteki webr, możemy łatwo stworzyć wykres pierścieniowy!
+Ten kod korzysta wyłącznie z ggplot2: słupek skumulowany staje się pierścieniem we współrzędnych biegunowych. Etykiety pochodzą z tej samej kolumny habitat co liczebności.
 
-Wykresy pierścieniowe w R można również tworzyć, używając tylko biblioteki ggplot2. Możesz dowiedzieć się więcej na ten temat [tutaj](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) i spróbować samodzielnie.
+W przypadku siedmiu kategorii etykietowany poziomy wykres słupkowy często ułatwia porównanie bardziej niż wycinki. Dołącz tabelę liczebności siedlisk do jednego z wykresów, aby wartości były dostępne bez polegania na kolorach.
 
-Teraz, gdy wiesz, jak grupować dane i wyświetlać je jako koło lub pierścień, możesz eksplorować inne typy wykresów. Spróbuj wykresu gofrowego, który jest po prostu innym sposobem eksplorowania ilości.
+Skoro wiesz już, jak grupować dane, a następnie przedstawiać je na wykresie kołowym lub pierścieniowym, możesz poznać inne typy wykresów. Wypróbuj wykres wafelkowy, który stanowi inny sposób przedstawiania wielkości.
 
-## Gofry!
+## Wykresy wafelkowe!
 
-Wykres typu 'gofrowy' to inny sposób wizualizacji ilości jako 2D tablicy kwadratów. Spróbuj zwizualizować różne ilości kolorów kapeluszy grzybów w tym zestawie danych. Aby to zrobić, musisz zainstalować pomocniczą bibliotekę [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) i użyć jej do wygenerowania wizualizacji:
+Wykres wafelkowy przedstawia proporcje w postaci siatki kwadratów. Możemy go utworzyć za pomocą już załadowanego pakietu ggplot2, bez instalowania kolejnego pakietu w trakcie analizy.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-Wybierz segment swoich danych do grupowania:
+Wybierz fragment danych do pogrupowania:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Stwórz wykres gofrowy, tworząc etykiety, a następnie grupując swoje dane:
+Utwórz wykres wafelkowy, tworząc etykiety, a następnie grupując dane:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Korzystając z wykresu gofrowego, możesz wyraźnie zobaczyć proporcje kolorów kapeluszy w tym zestawie danych o grzybach. Co ciekawe, jest wiele grzybów z zielonymi kapeluszami!
+Metoda największych reszt zaczyna od pełnych kafelków, a następnie przydziela pozostałe kafelki kategoriom z największymi częściami ułamkowymi. Łącznie 1000 kafelków stanowi 100%; udział każdej kategorii różni się od jej dokładnego udziału o mniej niż jeden kafelek. Nazwy kolorów są przypisane do kategorii, a nie do założonej kolejności sortowania.
 
-![wykres gofrowy](../../../../../translated_images/pl/waffle.aaa75c5337735a6e.webp)
+![wykres wafelkowy](../../../../../translated_images/pl/waffle.aaa75c5337735a6e.webp)
 
-W tej lekcji nauczyłeś się trzech sposobów wizualizacji proporcji. Najpierw musisz pogrupować swoje dane w kategorie, a następnie zdecydować, który sposób ich wyświetlania jest najlepszy - koło, pierścień czy gofr. Wszystkie są apetyczne i dają użytkownikowi natychmiastowy wgląd w zestaw danych.
+Poznałeś trzy sposoby przedstawiania części całości. Zanim wybierzesz jeden z nich, sprawdź, czy kategorie się nie nakładają i czy ich liczebności sumują się do podanej wartości całkowitej. Udostępnij dokładne liczebności; jeśli najważniejsze są precyzyjne porównania, a nie przedstawienie części całości, użyj wykresu słupkowego.
 
 ## 🚀 Wyzwanie
 
-Spróbuj odtworzyć te apetyczne wykresy w [Charticulator](https://charticulator.com).
-## [Quiz po lekcji](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Użyj ggplot2, aby porównać te same liczebności kategorii na wykresie kołowym i słupkowym. Zachowaj spójne etykiety i kolory kategorii, a następnie wyjaśnij, na którym wykresie łatwiej porównać niewielkie różnice.
 
-## Przegląd i samodzielna nauka
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Czasami nie jest oczywiste, kiedy użyć wykresu kołowego, pierścieniowego czy gofrowego. Oto kilka artykułów do przeczytania na ten temat:
+## Powtórka i samodzielna nauka
+
+Czasem trudno zdecydować, kiedy użyć wykresu kołowego, pierścieniowego lub wafelkowego. Oto kilka artykułów na ten temat:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -177,11 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Poszukaj więcej informacji na temat tej trudnej decyzji.
+Poszukaj dodatkowych informacji na temat tej trudnej decyzji.
 
 ## Zadanie
 
-[Spróbuj w Excelu](assignment.md)
+[Wypróbuj w Excelu](../../11-visualization-proportions/assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,42 +1,47 @@
 # Visualizing Quantities
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
-|:---:|
-| Visualizing Quantities - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-For dis lesson, you go learn how to use some R package libraries wey dey available to create better visualizations wey dey focus on quantity. Using clean dataset about birds wey dey Minnesota, you fit learn plenty interesting tins about di local wildlife. 
-## [Pre-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+|![Sketchnote wey dey summarize different ways to show quantities](../../../../../translated_images/pcm/09-Visualizing-Quantities.5c846edd805a5238.webp)|
+|:---:|
+| How to Show Quantities - _Sketchnote wey [@nitya](https://twitter.com/nitya)_ |
+
+For dis lesson, you go use R compare measurements and count categories for one dataset of bird species for Minnesota. Each of di 443 rows dey describe one species, no be one individual bird or population survey. You go also investigate measurements wey look suspicious, instead of assuming say dem don prepare di dataset without any error.
+
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
 ## Observe wingspan with ggplot2
+
 One better library wey fit help you create simple and complex plots and charts na [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Di general process to plot data using dis libraries na to first identify di part of your dataframe wey you wan target, do any transform wey di data need, assign di x and y axis values, decide di kind plot wey you wan show, and then show di plot.
 
-`ggplot2` na system wey dey use di Grammar of Graphics to create graphics. Di [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2) na general way to break graphs into semantic components like scales and layers. In short, di way wey `ggplot2` dey make am easy to create plots and graphs for univariate or multivariate data with small code na why e popular pass for R visualizations. Di user go just tell `ggplot2` how to map di variables to aesthetics, di graphical primitives to use, and `ggplot2` go handle di rest.
+`ggplot2` dey follow di [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2): na way to describe chart as data, visual mappings, and layers. One **aesthetic mapping** dey connect one column to one visual property, like horizontal position or color. One **geometry** dey specify di marks to draw, like points, lines, or bars.
 
-> ✅ Plot = Data + Aesthetics + Geometry
-> - Data na di dataset
-> - Aesthetics na di variables wey you wan study (x and y variables)
-> - Geometry na di type of plot (line plot, bar plot, etc.)
+> ✅ Plot na Data + Aesthetics + Geometry
+>
+> - Data mean the dataset
+> - Aesthetics show the variables wey dem wan study (x and y variables)
+> - Geometry mean the kind plot (line plot, bar plot, and so on)
 
 Choose di best geometry (type of plot) wey go fit your data and di story wey you wan tell through di plot. 
 
-> - To analyze trends: line, column
-> - To compare values: bar, column, pie, scatterplot
-> - To show how parts relate to a whole: pie
-> - To show distribution of data: scatterplot, bar
-> - To show relationships between values: line, scatterplot, bubble
+> - To check how trends dey change over time: line
+> - To compare values for different categories: bar or column
+> - To show how different parts join to make one whole: pie
+> - To show how numbers dey spread: histogram or box plot
+> - To show how two measurements relate to each other: scatterplot
 
 ✅ You fit also check dis descriptive [cheatsheet](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) for ggplot2.
 
 ## Build a line plot about bird wingspan values
 
-Open di R console and import di dataset. 
+Open di R console make dis lesson directory be your working directory, then import di dataset. Before you start, prepare R with `ggplot2` and `dplyr` wey you fit get from your institution’s approved package source. No example dey install packages; check di [instructions for validating R](../README.md).
 > Note: Di dataset dey inside di root of dis repo for di `/data` folder.
 
-Make we import di dataset and look di head (top 5 rows) of di data.
+Make we import the dataset and check im first rows. R get `head()` wey dey show six rows by default; di table wey dey below na excerpt wey get five rows.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
 ```
+
 Di head of di data get mix of text and numbers:
 
 |      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
@@ -47,21 +52,21 @@ Di head of di data get mix of text and numbers:
 |    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
 |    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Make we start to dey plot some of di numeric data using basic line plot. Suppose you wan see di maximum wingspan for dis birds.
+Make we plot the highest wingspan values. We dey treat lengths and wingspans as centimeters (cm), and body mass as grams (g), and we go check suspicious values down below.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
 ```
-Here, you go install di `ggplot2` package and then import am into di workspace using di `library("ggplot2")` command. To plot any plot for ggplot, di `ggplot()` function dey used and you go specify di dataset, x and y variables as attributes. For dis case, we dey use di `geom_line()` function because we wan plot line plot.
+
+For here, you load the one wey don already install `ggplot2` package wit `library("ggplot2")`. `ggplot()` e dey specify the dataset and axis variables; `geom_line()` e add one line. Name of birds no be time series, so this first line na to explore values, e no be proof say trend dey.
 
 ![MaxWingspan-lineplot](../../../../../translated_images/pcm/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
 Wetin you notice immediately? E be like say one outlier dey - di wingspan big well well! Wingspan wey pass 2000 centimeters na more than 20 meters - Pterodactyl dey waka for Minnesota? Make we check am.
 
-Even though you fit do quick sort for Excel to find di outliers, we go continue di visualization process from di plot.
+You fit sort the measurements for Excel to find these unusual values. For here, continue to investigate them directly for the plot; no correct them without checking the source and units.
 
 Add labels to di x-axis to show di kind birds wey dey di question:
 
@@ -73,6 +78,7 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
 ```
+
 We dey specify di angle for di `theme` and di x and y axis labels for `xlab()` and `ylab()` respectively. Di `ggtitle()` dey give name to di graph/plot.
 
 ![MaxWingspan-lineplot-improved](../../../../../translated_images/pcm/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
@@ -83,10 +89,11 @@ Even as we rotate di labels to 45 degrees, e still too much to read. Make we try
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
+  ggtitle("Max Wingspan in Centimeters")
 ```
+
 Wetindey happen here? You use di `geom_point()` function to plot scatter points. With dis, you add labels for birds wey get `MaxWingspan > 500` and also hide di labels for di x axis to make di plot clean.
 
 Wetin you discover?
@@ -95,7 +102,7 @@ Wetin you discover?
 
 ## Filter your data
 
-Di Bald Eagle and di Prairie Falcon, even though dem be big birds, e be like say dem get typo, wey add extra 0 to their maximum wingspan. E no dey likely say you go see Bald Eagle wey get 25 meter wingspan, but if e happen, abeg tell us! Make we create new dataframe wey no go include di two outliers:
+Bald eagle and Prairie falcon get recorded wingspans wey unusually big. One **outlier** na value wey dey far from most other values; e fit mean say units no match, person record am wrongly, or na true observation. The chart by itself no fit tell us which one. Make another dataframe with wingspans wey dey below 500 cm to compare the values wey remain:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -108,67 +115,48 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
 ```
-We create new dataframe `birds_filtered` and then plot scatter plot. By removing di outliers, your data go dey more clean and easy to understand.
+
+We make one separate dataframe `birds_filtered` for dis wingspan example. Keep di original `birds` data for counts and oda measurements: wingspan wey look suspicious no mean say bird category or mass no valid. Check di units against di source before you correct or remove any observation.
 
 ![MaxWingspan-scatterplot-improved](../../../../../translated_images/pcm/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Now wey we don clean di dataset for wingspan, make we learn more about dis birds.
+Nau wey di wing spans wey remain don dey easier to compare, go back to di complete dataset make you ask oda questions.
 
 Even though line and scatter plots fit show information about data values and their distributions, we wan think about di values wey dey di dataset. You fit create visualizations to answer di following questions about quantity:
 
-> How many categories of birds dey, and wetin be their numbers?
-> How many birds dey extinct, endangered, rare, or common?
-> How many dey for di various genus and orders for Linnaeus's terminology?
+> - How many species wey dem list dey for each bird category?
+> - How many species wey dem list get each conservation status wey dem record?
+> - How many species wey dem list belong to each genus or order (groups wey dem use classify living things)?
+
 ## Explore bar charts
 
-Bar charts dey useful when you wan show groupings of data. Make we explore di categories of birds wey dey dis dataset to see which one dey common pass by number.
-Make we create bar chart for di filtered data.
+Bar chart dey useful when you need show how data dey grouped. Make we look at the different kinds of birds wey dey this dataset, to see which one plenty pass by number.
+Make we count species for the original dataset. No stack lengths, masses and wingspans together: their units dey different, so e no make sense to add them.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
-
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
-
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
 ```
-For di following snippet, we dey install di [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) and [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) packages to help manipulate and group data to plot stacked bar chart. First, you go group di data by di `Category` of bird and then summarise di `MinLength`, `MaxLength`, `MinBodyMass`,`MaxdyMass`,`MinWingspan`,`MaxWingspan` columns. Then, plot di bar chart using `ggplot2` package and specify di colours for di different category and di labels. 
 
-![Stacked bar chart](../../../../../translated_images/pcm/stacked-bar-chart.0c92264e89da7b39.webp)
+Di [dplyr `count()` function](https://dplyr.tidyverse.org/reference/count.html) e dey return one row for each category. `geom_col()` E dey use these counts as bar heights. Dem add up to all 443 species.
 
-Dis bar chart, however, no dey readable because di data no dey grouped well. You need select only di data wey you wan plot, so make we look di length of birds based on their category.
+Naim category dey too much for the horizontal axis. We fit make dem easier to read without changing the counts.
 
-Filter your data to include only di bird's category.
-
-Since di categories plenty, you fit display dis chart vertically and adjust di height to fit all di data:
+Sins say plenty kategori dey, put dia labels for vertical axis and use horizontal bars:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
 ```
-You first count unique values for di `Category` column and then sort dem into new dataframe `birds_count`. Dis sorted data go then dey factored for di same level so e go plot in di sorted way. Using `ggplot2` you go then plot di data for bar chart. Di `coord_flip()` go plot horizontal bars. 
+
+`count()` e count rows for each category, and `sort = TRUE` e arrange the counts from biggest to smallest. Setting the factor levels go preserve this category order for the chart. `coord_flip()` e swap the axes to make the bars horizontal.
 
 ![category-length](../../../../../translated_images/pcm/category-length.7e34c296690e85d6.webp)
 
-Dis bar chart dey show better view of di number of birds for each category. You go quickly see say di largest number of birds for dis area dey for Ducks/Geese/Waterfowl category. Minnesota na 'land of 10,000 lakes' so e no dey surprising!
+Di Ducks/Geese/Di Waterfowl category get di highest number of listed species: 45. This no mean say e get di highest number of individual birds for Minnesota; di dataset no dey measure how plenty dem be. Include `birds_count` as table beside di chart so readers fit get di exact values without depending on di image.
 
 ✅ Try some other counts for dis dataset. Wetin surprise you?
 
@@ -177,21 +165,23 @@ Dis bar chart dey show better view of di number of birds for each category. You 
 You fit try different comparisons of grouped data by creating new axes. Try compare di MaxLength of bird, based on di category:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
 ```
-We group di `birds_filtered` data by `Category` and then plot bar graph. 
+
+We dey summarize di original `birds` data according to `Category`: di longest maximum and shortest minimum length for each category, for centimeters. These two extremes fit belong to different species; dem no be one bird’s range.
 
 ![comparing data](../../../../../translated_images/pcm/comparingdata.f486a450d61c7ca5.webp)
 
-Nothing dey surprising here: hummingbirds get di least MaxLength compared to Pelicans or Geese. E dey good when data make sense!
+Compare di values wit wetin you expect about dese birds, but check di table before you accept di result. Chart wey look like e make sense no be proof say di measurements wey dey underneath am correct.
 
 You fit create more interesting visualizations of bar charts by superimposing data. Make we superimpose Minimum and Maximum Length for given bird category:
 
@@ -201,23 +191,28 @@ ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
 ```
+
 ![super-imposed values](../../../../../translated_images/pcm/superimposed-values.5363f0705a1da416.webp)
+
+Blue bar dey show the longest maximum length wey dem record for the category; orange dey show the shortest minimum length. Dem overlap; dem no dey add together. Put these values for table and explain wetin the colours mean so readers no go need guess wetin the two bars mean.
 
 ## 🚀 Challenge
 
 Dis bird dataset get plenty information about different types of birds wey dey one ecosystem. Search online and see if you fit find other bird-oriented datasets. Practice how to build charts and graphs about dis birds to discover facts wey you no know before.
-## [Post-lecture quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+
+## [Quiz afta lecture](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
 ## Review & Self Study
 
-Dis first lesson don show you small information about how to use `ggplot2` to visualize quantities. Do research about other ways to work with datasets for visualization. Look for datasets wey you fit visualize using other packages like [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) and [Plotly](https://github.com/plotly/plotly.R#readme)
+You don use `ggplot2` to show quantities. If you want do extra practice, try another visualization library, like [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) or [Plotly](https://github.com/plotly/plotly.R#readme), and compare how e dey show the same data.
 
 ## Assignment
+
 [Lines, Scatters, and Bars](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleshion service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transleshion. Even as we dey try make am accurate, abeg make you sabi say transleshion wey machine do fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di correct source. For important informashon, e good make you use professional human transleshion. We no go fit take blame for any misunderstanding or wrong way person take understand di transleshion wey dis dokyument get.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

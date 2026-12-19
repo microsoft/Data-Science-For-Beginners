@@ -1,99 +1,125 @@
-# Sissejuhatus andmeteadusesse pilves
+# Andmeteaduse sissejuhatus pilves
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/17-DataScience-Cloud.0df76ac874805c14.webp)|
+|![ Visuaalmärkme autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Andmeteadus pilves: Sissejuhatus - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Andmeteadus pilves: sissejuhatus – _Visuaalmärkme autor [@nitya](https://twitter.com/nitya)_ |
 
-Selles õppetükis õpid pilveteenuste põhimõtteid, saad teada, miks võib olla huvitav kasutada pilveteenuseid oma andmeteaduse projektide käitamiseks, ning vaatame mõningaid näiteid andmeteaduse projektidest, mis on pilves teostatud.
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+Selles õppetükis õpid tundma pilve põhiprintsiipe, seejärel saad teada, miks võiksid kasutada pilveteenuseid oma andmeteaduse projektide käitamiseks, ning vaatame mõnda näidet pilves teostatud andmeteaduse projektidest. 
+
+
+## [Eeltest](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+
 
 ## Mis on pilv?
 
-Pilv, või pilvearvutus, tähendab mitmesuguste tasuliste arvutiteenuste pakkumist interneti kaudu. Teenused hõlmavad lahendusi nagu salvestusruum, andmebaasid, võrgundus, tarkvara, analüütika ja intelligentsed teenused.
+Pilv ehk pilvandmetöötlus tähendab laia valiku kasutuspõhise hinnastusega arvutusteenuste pakkumist interneti kaudu majutatud taristus. Teenuste hulka kuuluvad näiteks salvestusruum, andmebaasid, võrgundus, tarkvara, analüütika ja intelligentsed teenused. 
 
-Tavaliselt eristatakse avalikku, privaatset ja hübriidpilve järgmiselt:
+Tavaliselt eristame avalikke, privaatseid ja hübriidpilvi järgmiselt: 
 
-* Avalik pilv: avalik pilv kuulub ja seda haldab kolmanda osapoole pilveteenuse pakkuja, kes pakub oma arvutusressursse interneti kaudu avalikkusele.
-* Privaatne pilv: viitab pilvearvutuse ressurssidele, mida kasutab ainult üks ettevõte või organisatsioon, kus teenused ja infrastruktuur on hallatud privaatvõrgus.
-* Hübriidpilv: hübriidpilv on süsteem, mis ühendab avaliku ja privaatse pilve. Kasutajad valivad kohapealse andmekeskuse, võimaldades samal ajal andmete ja rakenduste käitamist ühes või mitmes avalikus pilves.
+* Avalik pilv: avalik pilv kuulub kolmanda osapoole pilveteenuse pakkujale, kes haldab seda ja pakub oma arvutusressursse interneti kaudu avalikkusele. 
+* Privaatpilv: pilvandmetöötluse ressursid, mida kasutab üksnes üks ettevõte või organisatsioon ning mille teenuseid ja taristut hallatakse privaatses võrgus. 
+* Hübriidpilv: ühendab privaatpilve või kohapealse taristu avaliku pilve teenustega, võimaldades organisatsioonidel valida, kus eri töökoormusi ja andmeid hoida.
 
-Enamik pilvearvutuse teenuseid jaguneb kolme kategooriasse: infrastruktuur kui teenus (IaaS), platvorm kui teenus (PaaS) ja tarkvara kui teenus (SaaS).
+Enamik pilvandmetöötluse teenuseid kuulub kolme kategooriasse: taristu teenusena (IaaS), platvorm teenusena (PaaS) ja tarkvara teenusena (SaaS).
 
-* Infrastruktuur kui teenus (IaaS): kasutajad rendivad IT-infrastruktuuri, nagu serverid ja virtuaalmasinad (VM-id), salvestusruumid, võrgud, operatsioonisüsteemid.
-* Platvorm kui teenus (PaaS): kasutajad rendivad keskkonna tarkvararakenduste arendamiseks, testimiseks, tarnimiseks ja haldamiseks. Kasutajad ei pea muretsema serverite, salvestusruumide, võrkude ja andmebaaside infrastruktuuri seadistamise või haldamise pärast.
-* Tarkvara kui teenus (SaaS): kasutajad saavad tarkvararakendustele interneti kaudu juurdepääsu nõudmisel ja tavaliselt tellimuse alusel. Kasutajad ei pea muretsema tarkvararakenduse majutamise ja haldamise, infrastruktuuri ega hoolduse, nagu tarkvarauuenduste ja turvaparanduste pärast.
+* Taristu teenusena (IaaS): kasutajad rendivad IT-taristut, näiteks servereid ja virtuaalmasinaid (VM-e), salvestusruumi, võrke ja operatsioonisüsteeme 
+* Platvorm teenusena (PaaS): kasutajad rendivad keskkonna tarkvararakenduste arendamiseks, testimiseks, tarnimiseks ja haldamiseks. Kasutajad ei pea muretsema arenduseks vajaliku aluseks oleva serverite, salvestusruumi, võrgu ja andmebaaside taristu seadistamise ega haldamise pärast. 
+* Tarkvara teenusena (SaaS): kasutajad saavad interneti kaudu nõudmisel ja tavaliselt tellimuse alusel tarkvararakendusi kasutada. Kasutajad ei pea muretsema tarkvararakenduse majutamise ja haldamise, aluseks oleva taristu ega hoolduse, näiteks tarkvarauuenduste ja turvapaikade paigaldamise pärast. 
 
 Mõned suurimad pilveteenuste pakkujad on Amazon Web Services, Google Cloud Platform ja Microsoft Azure.
 
-## Miks valida pilv andmeteaduseks?
+Vastutus on jagatud: isegi kui teenusepakkuja haldab servereid ja tarkvara
+uuendusi, vajad endiselt sobivaid andmeõigusi, juurdepääsu kontrolle,
+konfiguratsiooni- ja säilitamisotsuseid. Kasutuspõhine hind ei piira kulutusi.
+Salvestusruum ja ettevalmistatud järelduspunkt võivad jätkuvalt tasu tekitada ka siis, kui ükski treeningu
+töö ei käi.
 
-Arendajad ja IT-spetsialistid valivad pilve kasutamise mitmel põhjusel, sealhulgas:
+## Miks valida andmeteaduseks pilv? 
 
-* Innovatsioon: saate oma rakendusi täiustada, integreerides pilveteenuse pakkujate loodud innovaatilisi teenuseid otse oma rakendustesse.
-* Paindlikkus: maksate ainult nende teenuste eest, mida vajate, ja saate valida laia valiku teenuste hulgast. Tavaliselt maksate vastavalt kasutusele ja kohandate teenuseid vastavalt oma muutuvatele vajadustele.
-* Eelarve: te ei pea tegema esialgseid investeeringuid riistvara ja tarkvara ostmiseks, kohapealsete andmekeskuste seadistamiseks ja haldamiseks; maksate ainult selle eest, mida kasutate.
-* Mastaapsus: teie ressursid võivad vastavalt projekti vajadustele mastaapselt kasvada või kahaneda, mis tähendab, et teie rakendused saavad kasutada rohkem või vähem arvutusvõimsust, salvestusruumi ja ribalaiust, kohandudes igal ajahetkel väliste teguritega.
-* Tootlikkus: saate keskenduda oma ärile, selle asemel et kulutada aega ülesannetele, mida saab hallata keegi teine, näiteks andmekeskuste haldamine.
-* Usaldusväärsus: pilvearvutus pakub mitmeid viise oma andmete pidevaks varundamiseks ja saate luua katastroofide taastamise plaanid, et hoida oma äri ja teenused käimas ka kriisi ajal.
-* Turvalisus: saate kasu poliitikast, tehnoloogiatest ja kontrollidest, mis tugevdavad teie projekti turvalisust.
+Arendajad ja IT-spetsialistid otsustavad pilve kasutada mitmel põhjusel, sealhulgas järgmistel:
 
-Need on mõned kõige levinumad põhjused, miks inimesed valivad pilveteenuste kasutamise. Nüüd, kui meil on parem arusaam sellest, mis on pilv ja millised on selle peamised eelised, vaatame lähemalt andmeteadlaste ja arendajate tööd, kes töötavad andmetega, ning kuidas pilv saab aidata neil lahendada mitmeid väljakutseid:
+* Innovatsioon: saad oma rakendusi täiustada, integreerides pilveteenuse pakkujate loodud uuenduslikud teenused otse rakendustesse.
+* Paindlikkus: maksad ainult vajalike teenuste eest ja saad valida laia teenustevaliku hulgast. Tavaliselt maksad kasutuse järgi ning kohandad teenuseid vastavalt muutuvatele vajadustele. 
+* Eelarve: sul pole vaja teha esialgseid investeeringuid riistvara ja tarkvara ostmiseks ega kohapealsete andmekeskuste rajamiseks ja käitamiseks; saad lihtsalt maksta selle eest, mida kasutad. 
+* Skaleeritavus: ressursse saab kohandada vastavalt projekti vajadustele. See tähendab, et rakendused saavad igal ajal väliste teguritega kohanedes kasutada rohkem või vähem arvutusvõimsust, salvestusruumi ja ribalaiust. 
+* Tootlikkus: saad keskenduda oma põhitegevusele, selle asemel et kulutada aega ülesannetele, mida saab hallata keegi teine, näiteks andmekeskuste haldamisele. 
+* Töökindlus: pilvandmetöötlus pakub andmete pidevaks varundamiseks mitut võimalust ning saad koostada taasteplaane, mis aitavad ka kriisi ajal ettevõttel ja teenustel töös püsida.
+* Turvalisus: saad kasutada põhimõtteid, tehnoloogiaid ja kontrolle, mis tugevdavad sinu projekti turvalisust. 
 
-* Suurte andmemahtude salvestamine: selle asemel, et osta, hallata ja kaitsta suuri servereid, saate oma andmeid otse pilves salvestada, kasutades lahendusi nagu Azure Cosmos DB, Azure SQL Database ja Azure Data Lake Storage.
-* Andmete integreerimine: andmete integreerimine on andmeteaduse oluline osa, mis võimaldab teil liikuda andmete kogumisest tegevuste tegemiseni. Pilves pakutavate andmete integreerimise teenustega saate koguda, teisendada ja integreerida andmeid erinevatest allikatest ühte andmelattu, kasutades Data Factoryt.
-* Andmete töötlemine: suurte andmemahtude töötlemine nõuab palju arvutusvõimsust ja mitte kõigil pole juurdepääsu piisavalt võimsatele masinatele, mistõttu paljud inimesed otsustavad kasutada pilve suurt arvutusvõimsust oma lahenduste käitamiseks ja juurutamiseks.
-* Andmeanalüütika teenuste kasutamine: pilveteenused nagu Azure Synapse Analytics, Azure Stream Analytics ja Azure Databricks aitavad teil muuta oma andmed praktilisteks teadmisteks.
-* Masinõppe ja andmeteaduse teenuste kasutamine: selle asemel, et alustada nullist, saate kasutada pilveteenuse pakkuja pakutavaid masinõppe algoritme, näiteks AzureML. Samuti saate kasutada kognitiivseid teenuseid, nagu kõne tekstiks, tekst kõneks, arvutinägemine ja palju muud.
+ Need on mõned levinumad põhjused, miks inimesed pilveteenuseid kasutavad. Nüüd, kui mõistame paremini, mis on pilv ja millised on selle peamised eelised, vaatame lähemalt andmeteadlaste ning andmetega töötavate arendajate ülesandeid ja seda, kuidas pilv saab aidata neil lahendada mitmesuguseid probleeme: 
 
-## Näited andmeteadusest pilves
+* Suure andmemahu talletamine: suurte serverite ostmise, haldamise ja kaitsmise asemel saad talletada andmed otse pilves, kasutades näiteks Azure Cosmos DB-d, Azure SQL Database'i ja Azure Data Lake Storage'i.
+* Andmete integreerimine: andmete integreerimine on andmeteaduse oluline osa, mis aitab liikuda andmete kogumiselt tegudeni. Pilves pakutavate andmeintegratsiooni teenustega saad koguda, teisendada ja ühendada eri allikatest pärit andmeid ühte andmelattu, kasutades Data Factoryt. 
+* Andmete töötlemine: suurte andmemahtude töötlemine nõuab palju arvutusvõimsust ja kõigil pole piisavalt võimsaid masinaid. Seetõttu kasutavad paljud inimesed oma lahenduste käitamiseks ja juurutamiseks otse pilve tohutut arvutusvõimsust. 
+* Andmeanalüüsi teenuste kasutamine: pilveteenused, nagu Azure Synapse Analytics, Azure Stream Analytics ja Azure Databricks, aitavad muuta andmed rakendatavateks teadmisteks. 
+* Masinõppe ja andmeanalüüsi teenuste kasutamine: nullist alustamise asemel saad kasutada pilveteenuse pakkuja pakutavaid masinõppe algoritme ja teenuseid, näiteks AzureML-i. Samuti saad kasutada kognitiivteenuseid, nagu kõne tekstiks teisendamine, teksti kõneks teisendamine, arvutinägemine ja palju muud.
 
-Teeme selle konkreetsemaks, vaadates mõningaid stsenaariume.
+## Õpieesmärgid ja eeldused
 
-### Reaalajas sotsiaalmeedia sentimentide analüüs
-Alustame stsenaariumiga, mida sageli uurivad inimesed, kes alustavad masinõppega: reaalajas sotsiaalmeedia sentimentide analüüs.
+Selgitage andmete elutsükli põhjal, millal on kaugandmetöötlus ja/salvestusruum kasulikud,
+võrrelge pilveteenuste vastutust ja kulusid ning tehke kindlaks, millal piisab kohalikust
+analüüsist. See on lugemis- ja/uurimisülesanne: kontot, juurutust
+ega tasulisi ressursse pole vaja. Järgmised kaks õppetükki käsitlevad Azure Machine
+Learningut ja klassikalist tabelandmete masinõpet.
 
-Oletame, et haldate uudiste veebisaiti ja soovite kasutada reaalajas andmeid, et mõista, milline sisu võiks teie lugejatele huvi pakkuda. Selleks saate luua programmi, mis analüüsib reaalajas Twitteri postituste sentimenti teemadel, mis on teie lugejatele olulised.
+## Andmeteaduse näited pilves 
 
-Peamised näitajad, mida te jälgite, on konkreetsete teemade (hashtagide) kohta tehtud säutsude maht ja sentiment, mis määratakse analüütikavahendite abil, mis teostavad sentimentide analüüsi määratud teemade ümber.
+Vaatame mõnda stsenaariumi, et muuta see konkreetsemaks. 
+ 
+### Sotsiaalmeedia meelsuse reaalajas analüüs
 
-Selle projekti loomiseks vajalikud sammud on järgmised:
+See on ajaloolise arhitektuuri näide, mitte käivitatav harjutus. Selle kursuse
+ülevaatuse seisuga (11. detsember 2026), nõuab reaalajas X-i/Twitteri andmete kasutamine eraldi
+kinnitatud API-juurdepääsu, kasutustingimuste, privaatsus- ja/nõusolekuotsuseid ning tasu maksmist. Azure'i vooandmetöötluse
+ressursid võivad samuti kulusid tekitada. Ära loo neid selle õppetüki uurimisülesande jaoks; kasuta kujunduse arutamiseks sobiva litsentsiga staatilist näidisandmestikku.
+kasuta kujunduse arutamiseks sobiva litsentsiga staatilist näidisandmestikku.
 
-* Looge sündmuste keskus voogesituse sisendi jaoks, mis kogub andmeid Twitterist.
-* Konfigureerige ja käivitage Twitteri kliendirakendus, mis kutsub Twitteri voogesituse API-sid.
-* Looge voogesituse analüütika töö.
-* Määrake töö sisend ja päring.
-* Looge väljund ja määrake töö väljund.
-* Käivitage töö.
+Alustame stsenaariumist, mida uurivad sageli inimesed, kes alustavad masinõppega: sotsiaalmeedia meelsuse reaalajas analüüs. 
 
-Täieliku protsessi vaatamiseks vaadake [dokumentatsiooni](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+Oletame, et haldad uudistemeedia veebisaiti ja tahad kasutada reaalajas andmeid, et mõista, milline sisu võiks lugejatele huvi pakkuda. Selle väljaselgitamiseks saad luua programmi, mis analüüsib reaalajas Twitteri postituste meelsust sinu lugejatele olulistel teemadel. 
 
-### Teaduslike artiklite analüüs
-Vaatame teist näidet projektist, mille on loonud [Dmitry Soshnikov](http://soshnikov.com), üks selle õppekava autoritest.
+Peamised näitajad, mida vaatled, on säutsude arv kindlatel teemadel (räsimärgid) ja meelsus, mida määratakse analüüsitööriistade abil, mis analüüsivad kindlate teemadega seotud meelsust. 
 
-Dmitry lõi tööriista, mis analüüsib COVID-teemalisi artikleid. Selle projekti ülevaatamisel näete, kuidas saate luua tööriista, mis eraldab teadusartiklitest teadmisi, kogub teadmisi ja aitab teadlastel tõhusalt navigeerida suurtes artiklikogudes.
+Selle projekti loomiseks vajalikud sammud on järgmised: 
 
-Vaatame selle projekti erinevaid samme:
+* Loo voosisendi jaoks sündmuskeskus, mis kogub Twitterist andmeid 
+* Seadista ja käivita Twitteri klientrakendus, mis kasutab Twitteri voogedastusliideseid 
+* Loo Stream Analyticsi töö 
+* Määra töö sisend ja päring 
+* Loo väljundsihtkoht ja määra töö väljund 
+* Käivita töö 
 
-* Informatsiooni eraldamine ja eeltöötlemine [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) abil.
-* [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) kasutamine töötlemise paralleelseks teostamiseks.
-* Informatsiooni salvestamine ja päringute tegemine [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) abil.
-* Interaktiivse armatuurlaua loomine andmete uurimiseks ja visualiseerimiseks Power BI abil.
+Kogu protsessi vaatamiseks tutvu [dokumentatsiooniga](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
-Täieliku protsessi vaatamiseks külastage [Dmitry blogi](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+### Teadusartiklite analüüs
 
-Nagu näete, saame pilveteenuseid mitmel viisil kasutada andmeteaduse teostamiseks.
+Vaatame veel üht projekti, mille lõi [Dmitri Soshnikov](http://soshnikov.com), üks selle õppekava autoritest. 
 
-## Lõppsõna
+Dmitri lõi tööriista COVID-teemaliste artiklite analüüsimiseks. Projekti uurides näed, kuidas luua tööriist, mis eraldab teadusartiklitest teadmisi, leiab kasulikke teadmisi ja aitab teadlastel suuri artiklikogusid tõhusalt läbi töötada.
+
+Vaatame, milliseid samme selleks kasutati: 
+
+* Teabe eraldamine ja eeltöötlemine teenusega [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Kasutades [Azure ML-i](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) töötlemise paralleelseks muutmiseks
+* Teabe talletamine ja päringute tegemine teenusega [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Loo interaktiivne töölaud andmete uurimiseks ja visualiseerimiseks Power BI abil
+
+Kogu protsessi vaatamiseks külasta [Dmitri blogi](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Nagu näed, saame pilveteenuseid andmeteaduses kasutada mitmel viisil. 
+
+## Joonealune märkus
 
 Allikad:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Järelloengu viktoriin
+## Järelt test
 
-## [Järelloengu viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/33)
+## [Järeltest](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
 ## Ülesanne
 
@@ -101,5 +127,7 @@ Allikad:
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

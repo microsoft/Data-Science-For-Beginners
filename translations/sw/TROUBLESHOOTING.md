@@ -1,22 +1,22 @@
 # Mwongozo wa Kutatua Matatizo
 
-Mwongozo huu unatoa suluhisho kwa matatizo ya kawaida unayoweza kukutana nayo unapotumia mtaala wa Data Science for Beginners.
+Mwongozo huu unatoa suluhisho kwa matatizo ya kawaida unayoweza kukumbana nayo unapotumia mtaala wa Data Science for Beginners.
 
-## Jedwali la Maudhui
+## Yaliyomo
 
-- [Matatizo ya Python na Jupyter](../..)
-- [Matatizo ya Pakiti na Utegemezi](../..)
-- [Matatizo ya Jupyter Notebook](../..)
-- [Matatizo ya Programu ya Maswali](../..)
-- [Matatizo ya Git na GitHub](../..)
-- [Matatizo ya Nyaraka za Docsify](../..)
-- [Matatizo ya Data na Faili](../..)
-- [Matatizo ya Utendaji](../..)
-- [Kupata Msaada Zaidi](../..)
+- [Matatizo ya Python na Jupyter](#python-and-jupyter-issues)
+- [Matatizo ya Vifurushi na Mahitaji Tegemezi](#package-and-dependency-issues)
+- [Matatizo ya Daftari la Jupyter](#jupyter-notebook-issues)
+- [Matatizo ya Programu ya Maswali](#quiz-application-issues)
+- [Matatizo ya Git na GitHub](#git-and-github-issues)
+- [Matatizo ya Nyaraka za Docsify](#docsify-documentation-issues)
+- [Matatizo ya Data na Faili](#data-and-file-issues)
+- [Matatizo ya Utendaji](#performance-issues)
+- [Kupata Usaidizi wa Ziada](#getting-additional-help)
 
 ## Matatizo ya Python na Jupyter
 
-### Python Haipatikani au Toleo Lisilo Sahihi
+### Python Haipatikani au Toleo Si Sahihi
 
 **Tatizo:** `python: command not found` au toleo lisilo sahihi la Python
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Suluhisho la Windows:**
-1. Sakinisha tena Python kutoka [python.org](https://www.python.org/)
-2. Wakati wa usakinishaji, hakikisha umechagua "Add Python to PATH"
-3. Anzisha upya terminal/command prompt yako
 
-### Matatizo ya Kuamsha Mazingira ya Virtual
+1. Sakinisha upya Python kutoka [python.org](https://www.python.org/)
+2. Wakati wa usakinishaji, chagua "Add Python to PATH"
+3. Washa upya terminal yako/au kidokezo cha amri
 
-**Tatizo:** Mazingira ya virtual hayataamsha
+### Matatizo ya Kuwasha Mazingira Pepe
+
+**Tatizo:** Mazingira pepe hayawashwi
 
 **Suluhisho:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Thibitisha uamsho:**
+**Thibitisha kuwa yamewashwa:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Matatizo ya Kernel ya Jupyter
 
-**Tatizo:** "Kernel not found" au "Kernel keeps dying"
+**Tatizo:** "Kernel haijapatikana" au "Kernel huacha kufanya kazi mara kwa mara"
 
 **Suluhisho:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Tatizo:** Toleo lisilo sahihi la Python kwenye Jupyter
+**Tatizo:** Toleo lisilo sahihi la Python katika Jupyter
 
 **Suluhisho:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,11 +105,11 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Matatizo ya Pakiti na Utegemezi
+## Matatizo ya Vifurushi na Mahitaji Tegemezi
 
-### Makosa ya Uingizaji
+### Hitilafu za Uingizaji
 
-**Tatizo:** `ModuleNotFoundError: No module named 'pandas'` (au pakiti nyingine)
+**Tatizo:** `ModuleNotFoundError: No module named 'pandas'` (au vifurushi vingine)
 
 **Suluhisho:**
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Kushindwa kwa Usakinishaji wa Pip
+### Hitilafu za Usakinishaji wa Pip
 
-**Tatizo:** `pip install` inashindwa na makosa ya ruhusa
+**Tatizo:** `pip install` inafeli kwa sababu ya hitilafu za ruhusa
 
 **Suluhisho:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Tatizo:** `pip install` inashindwa na makosa ya cheti cha SSL
+**Tatizo:** `pip install` inafeli kwa sababu ya hitilafu za cheti cha SSL
 
 **Suluhisho:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Angalia saa ya mfumo, mipangilio ya proksi na msururu wa vyeti. Kwenye mtandao unaosimamiwa, muulize msimamizi wako kuhusu usanidi wa vifurushi na cheti cha CA kilichoidhinishwa. Acha uthibitishaji wa vyeti ukiwa umewashwa; usitumie `--trusted-host` ili kukwepa ukaguzi wa uaminifu unaofeli. Usiweke anwani za mipasho binafsi au vitambulisho kwenye faili za kozi.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### Migongano ya Toleo la Kifurushi
 
-### Migongano ya Toleo la Pakiti
-
-**Tatizo:** Matoleo yasiyolingana ya pakiti
+**Tatizo:** Matoleo ya vifurushi yasiyooana
 
 **Suluhisho:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Matatizo ya Jupyter Notebook
+## Matatizo ya Daftari la Jupyter
 
 ### Jupyter Haianzi
 
-**Tatizo:** Amri `jupyter notebook` haipatikani
+**Tatizo:** `jupyter lab` amri haipatikani
 
 **Suluhisho:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook Haifunguki au Haisave
+### Daftari Halipakii au Kuhifadhi
 
-**Tatizo:** "Notebook failed to load" au makosa ya kuhifadhi
+**Tatizo:** "Daftari limeshindwa kupakiwa" au hitilafu za kuhifadhi
 
 **Suluhisho:**
 
 1. Angalia ruhusa za faili
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Angalia uharibifu wa faili
+2. Angalia kama faili imeharibika
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Futa cache ya Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. Funga na ufungue tena JupyterLab baada ya kuhifadhi nakala ya kazi yako. Ikiwa faili yenyewe si JSON halali, kufuta akiba ya kivinjari hakutarekebisha tatizo; ilinganishe na toleo asili la hazina bila kubatilisha kazi ambayo bado hujahifadhi.
 
-### Seli Haisogei
+### Seli Haitekelezwi
 
-**Tatizo:** Seli imekwama kwenye "In [*]" au inachukua muda mrefu
+**Tatizo:** Seli imekwama kwenye "In [*]" au inachukua muda mrefu sana
 
 **Suluhisho:**
 
-1. **Katiza kernel**: Bonyeza kitufe cha "Interrupt" au bonyeza `I, I`
+1. **Sitisha kernel**: Bofya kitufe cha "Interrupt" au bonyeza `I, I`
 2. **Anzisha upya kernel**: Menyu ya Kernel → Restart
-3. **Angalia loops zisizo na mwisho** kwenye msimbo wako
-4. **Futa matokeo**: Cell → All Output → Clear
+3. **Angalia kama kuna mizunguko isiyoisha** kwenye msimbo wako
+4. **Futa matokeo**: Seli → Matokeo Yote → Futa
 
-### Michoro Haionyeshi
+### Michoro Haionekani
 
-**Tatizo:** Michoro ya `matplotlib` haionekani kwenye notebook
+**Tatizo:** `matplotlib` michoro haionekani kwenye daftari
 
 **Suluhisho:**
 
@@ -244,84 +233,70 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Njia mbadala kwa michoro ya maingiliano:**
+**Michoro shirikishi ya hiari:** sakinisha kifurushi kinachooana cha `ipympl` backend katika mazingira yako kabla ya kutumia amri ya magic ifuatayo, ambayo ni ya daftari pekee. Ukaguzi wa kawaida wa kozi hutumia michoro tuli na hauhitaji kifurushi hicho.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## Matatizo ya Programu ya Maswali
 
-### npm install Inashindwa
+### npm ci Inafeli
 
-**Tatizo:** Makosa wakati wa `npm install`
+**Tatizo:** Hitilafu wakati wa `npm ci`
 
 **Suluhisho:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
+
+Hifadhi faili ya lock iliyojumuishwa kwenye hazina. Usiifute wala kutumia `--legacy-peer-deps` kuficha mgongano wa vitegemezi. Ikiwa hitilafu inahusu uthibitishaji au mtandao, tumia usanidi wa vifurushi ulioidhinishwa na shirika lako. Jumuisha ujumbe kamili wa hitilafu na matoleo ya mazingira ya utekelezaji unapoomba usaidizi, lakini ondoa tokeni na maelezo ya wapangishaji binafsi.
 
 ### Programu ya Maswali Haianzi
 
-**Tatizo:** `npm run serve` inashindwa
+**Tatizo:** `npm run serve` inafeli
 
 **Suluhisho:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Bandari Tayari Inatumika
+### Lango Tayari Linatumika
 
-**Tatizo:** "Port 8080 is already in use"
+**Tatizo:** Lango chaguomsingi la programu ya maswali, 5173, tayari linatumika.
 
-**Suluhisho:**
+**Suluhisho:** Tumia anwani iliyoonyeshwa na Vite, ambayo inaweza kuchagua lango jingine, au uchague mwenyewe lango lisilotumika. Usizime programu isiyohusiana ili tu kuachia lango.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Maswali Hayapaki au Ukurasa Mweupe
+### Maswali Hayapaki au Ukurasa Ni Tupu
 
-**Tatizo:** Programu ya maswali inapakia lakini inaonyesha ukurasa mweupe
+**Tatizo:** Programu ya maswali inapakia lakini inaonyesha ukurasa tupu
 
 **Suluhisho:**
 
-1. Angalia makosa kwenye console ya kivinjari (F12)
-2. Futa cache na cookies za kivinjari
-3. Jaribu kivinjari tofauti
-4. Hakikisha JavaScript imewezeshwa
-5. Angalia kama vizuizi vya matangazo vinazuia
+1. Angalia hitilafu kwenye dashibodi ya kivinjari (F12)
+2. Futa akiba na vidakuzi vya kivinjari
+3. Jaribu kivinjari kingine
+4. Hakikisha JavaScript imewashwa
+5. Angalia kama vizuia matangazo vinasababisha hitilafu
 
 ```bash
 # Rebuild the app
@@ -331,19 +306,21 @@ npm run serve
 
 ## Matatizo ya Git na GitHub
 
-### Git Haijatambulika
+### Git Haitambuliki
 
 **Tatizo:** `git: command not found`
 
 **Suluhisho:**
 
 **Windows:**
+
 - Sakinisha Git kutoka [git-scm.com](https://git-scm.com/)
-- Anzisha upya terminal baada ya usakinishaji
+- Washa upya terminal baada ya usakinishaji
 
 **macOS:**
 
-> **Kumbuka:** Ikiwa huna Homebrew iliyosakinishwa, fuata maelekezo kwenye [https://brew.sh/](https://brew.sh/) ili kuisakinisha kwanza.
+> **Dokezo:** Ikiwa huna Homebrew iliyosakinishwa, fuata maagizo kwenye [https://brew.sh/](https://brew.sh/) ili uisakinishe kwanza.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Clone Inashindwa
+### Kushindwa Kufanya Clone
 
-**Tatizo:** `git clone` inashindwa na makosa ya uthibitisho
+**Tatizo:** `git clone` inafeli kwa hitilafu za uthibitishaji
 
 **Suluhisho:**
 
@@ -375,7 +353,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 
 ### Ruhusa Imekataliwa (publickey)
 
-**Tatizo:** Uthibitisho wa SSH key unashindwa
+**Tatizo:** Uthibitishaji wa funguo za SSH unafeli
 
 **Suluhisho:**
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### Nyaraka Hazipaki
+### Nyaraka Hazipakii
 
-**Tatizo:** Docsify inahudumu lakini maudhui hayapaki
+**Tatizo:** Docsify inaendesha lakini maudhui hayapaki
 
 **Suluhisho:**
 
@@ -443,14 +421,14 @@ docsify serve --port 3000
 
 **Suluhisho:**
 
-1. Hakikisha njia za picha ni za jamaa
-2. Hakikisha faili za picha zipo kwenye hifadhi
-3. Futa cache ya kivinjari
-4. Thibitisha viendelezi vya faili vinavyolingana (case-sensitive kwenye mifumo mingine)
+1. Hakikisha njia za picha ni za kulingana
+2. Hakikisha faili za picha zipo kwenye hazina
+3. Futa akiba ya kivinjari
+4. Thibitisha kuwa viendelezi vya faili vinafanana (huathiriwa na herufi kubwa na ndogo kwenye baadhi ya mifumo)
 
 ## Matatizo ya Data na Faili
 
-### Makosa ya Faili Haipatikani
+### Hitilafu za Faili Kutopatikana
 
 **Tatizo:** `FileNotFoundError` wakati wa kupakia data
 
@@ -473,9 +451,9 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### Makosa ya Kusoma CSV
+### Hitilafu za Kusoma CSV
 
-**Tatizo:** Makosa ya kusoma faili za CSV
+**Tatizo:** Hitilafu za kusoma faili za CSV
 
 **Suluhisho:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Makosa ya Kumbukumbu na Dataset Kubwa
+### Hitilafu za Kumbukumbu zenye Seti Kubwa za Data
 
 **Tatizo:** `MemoryError` wakati wa kupakia faili kubwa
 
 **Suluhisho:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Matatizo ya Utendaji
 
-### Utendaji wa Notebook Polepole
+### Utendaji Polepole wa Daftari
 
-**Tatizo:** Notebook zinafanya kazi polepole sana
+**Tatizo:** Madaftari yanafanya kazi polepole sana
 
 **Suluhisho:**
 
-1. **Anzisha upya kernel na futa matokeo**
-   - Kernel → Restart & Clear Output
+1. **Anzisha upya kernel na ufute matokeo**
+   - Kernel → Anzisha Upya na Futa Matokeo
 
-2. **Funga notebook zisizotumika**
+2. **Funga madaftari usiyotumia**
 
 3. **Boresha msimbo:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Sampuli dataset kubwa:**
+4. **Chukua sampuli za seti kubwa za data:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Kivinjari Kinakwama
+### Kivinjari Kuacha Kufanya Kazi
 
-**Tatizo:** Kivinjari kinakwama au hakijibu
+**Tatizo:** Kivinjari huacha kufanya kazi au hakijibu
 
 **Suluhisho:**
 
-1. Funga tabo zisizotumika
-2. Futa cache ya kivinjari
+1. Funga vichupo usivyotumia
+2. Futa akiba ya kivinjari
 3. Ongeza kumbukumbu ya kivinjari (Chrome: `chrome://settings/system`)
 4. Tumia JupyterLab badala yake:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## Kupata Msaada Zaidi
+## Kupata Usaidizi wa Ziada
 
-### Kabla ya Kuomba Msaada
+### Kabla ya Kuomba Usaidizi
 
-1. Angalia mwongozo huu wa kutatua matatizo
-2. Tafuta [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Soma [INSTALLATION.md](INSTALLATION.md) na [USAGE.md](USAGE.md)
-4. Jaribu kutafuta ujumbe wa kosa mtandaoni
+1. Angalia mwongozo huu wa utatuzi wa matatizo
+2. Tafuta katika [Masuala ya GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Kagua [INSTALLATION.md](INSTALLATION.md) na [USAGE.md](USAGE.md)
+4. Jaribu kutafuta ujumbe wa hitilafu mtandaoni
 
-### Jinsi ya Kuomba Msaada
+### Jinsi ya Kuomba Usaidizi
 
-Unapounda suala au kuomba msaada, jumuisha:
+Unapowasilisha suala au kuomba usaidizi, jumuisha:
 
-1. **Mfumo wa Uendeshaji**: Windows, macOS, au Linux (usambazaji gani)
+1. **Mfumo wa Uendeshaji**: Windows, macOS, au Linux (na usambazaji wake)
 2. **Toleo la Python**: Endesha `python --version`
-3. **Ujumbe wa Kosa**: Nakili ujumbe kamili wa kosa
-4. **Hatua za Kuzalisha Tatizo**: Ulichofanya kabla ya kosa kutokea
-5. **Ulichojaribu**: Suluhisho ulizojaribu tayari
+3. **Ujumbe wa Hitilafu**: Nakili ujumbe kamili wa hitilafu
+4. **Hatua za Kurudia Tatizo**: Ulichofanya kabla ya kutokea kwa hitilafu
+5. **Ulichokwisha Jaribu**: Suluhisho ambazo tayari umejaribu
 
 **Mfano:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Unapounda suala au kuomba msaada, jumuisha:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Rasilimali za Jamii
+### Rasilimali za Jumuiya
 
-- **GitHub Issues**: [Unda suala](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Jiunge na jamii yetu](https://aka.ms/ds4beginners/discord)
-- **Majadiliano**: [Majadiliano ya GitHub](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Mabaraza ya Maswali na Majibu](https://docs.microsoft.com/answers/)
+- **Masuala ya GitHub**: [Ripoti hitilafu inayoweza kurudiwa katika somo au sampuli](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Uliza maswali kuhusu kozi au usanidi kwenye chaneli maalum](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Mijadala ya Maswali na Majibu](https://docs.microsoft.com/answers/)
 
 ### Nyaraka Zinazohusiana
 
-- [INSTALLATION.md](INSTALLATION.md) - Maelekezo ya usakinishaji
+- [INSTALLATION.md](INSTALLATION.md) - Maagizo ya usanidi
 - [USAGE.md](USAGE.md) - Jinsi ya kutumia mtaala
 - [CONTRIBUTING.md](CONTRIBUTING.md) - Jinsi ya kuchangia
 - [README.md](README.md) - Muhtasari wa mradi
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

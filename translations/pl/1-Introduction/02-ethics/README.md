@@ -1,254 +1,289 @@
 # Wprowadzenie do etyki danych
 
-|![ Sketchnote autorstwa [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/02-Ethics.728d166895302ab0.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/pl/02-Ethics.728d166895302ab0.webp)|
 |:---:|
-| Etyka danych - _Sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
+| Etyka w nauce o danych – _sketchnote autorstwa [@nitya](https://twitter.com/nitya)_ |
 
 ---
 
-Wszyscy jesteśmy obywatelami danych, żyjącymi w świecie zdominowanym przez dane.
+Wszyscy jesteśmy obywatelami świata, w którym dane są wszechobecne.
 
-Trendy rynkowe wskazują, że do 2022 roku 1 na 3 duże organizacje będzie kupować i sprzedawać swoje dane za pośrednictwem internetowych [rynków i giełd](https://www.gartner.com/smarterwithgartner/gartner-top-10-trends-in-data-and-analytics-for-2020/). Jako **twórcy aplikacji**, będziemy mieli łatwiejszy i tańszy dostęp do integracji wniosków opartych na danych oraz automatyzacji sterowanej algorytmami w codziennych doświadczeniach użytkowników. Jednak wraz z coraz większym rozpowszechnieniem AI, musimy również zrozumieć potencjalne szkody wynikające z [uzbrojenia](https://www.youtube.com/watch?v=TQHs8SA1qpk) takich algorytmów na dużą skalę.
+Rynki danych umożliwiają organizacjom wymianę zbiorów danych. Jako **twórcy aplikacji**, możemy integrować oparte na danych wnioski i automatyzację opartą na algorytmach z doświadczeniami użytkowników, ale dostępność nie oznacza pozwolenia, jakości ani przydatności. Musimy także rozważyć potencjalne szkody, gdy algorytmy są wykorzystywane na dużą skalę.
 
-Prognozy wskazują, że do 2025 roku będziemy generować i konsumować ponad [180 zettabajtów](https://www.statista.com/statistics/871513/worldwide-data-created/) danych. Dla **naukowców zajmujących się danymi** ten wybuch informacji oznacza bezprecedensowy dostęp do danych osobowych i behawioralnych. Dzięki temu możliwe jest tworzenie szczegółowych profili użytkowników i subtelne wpływanie na podejmowanie decyzji — często w sposób, który tworzy [iluzję wolnego wyboru](https://www.datasciencecentral.com/the-pareto-set-and-the-paradox-of-choice/). Choć można to wykorzystać do nakłaniania użytkowników do preferowanych wyników, rodzi to również istotne pytania dotyczące prywatności danych, autonomii i granic etycznych wpływu algorytmicznego.
+W przypadku **specjalistów ds. danych**, duże zbiory danych osobowych i behawioralnych umożliwiają szczegółowe profilowanie. Takie profile mogą wpływać na decyzje, a ludzie mogą nie rozumieć, w jaki sposób. Rodzi to pytania dotyczące prywatności, autonomii, świadomej zgody oraz tego, czy gromadzenie tych danych jest w ogóle konieczne. Przedstawione tu zasady nie zależą od konkretnej prognozy globalnej ilości danych.
 
-Etyka danych staje się teraz _niezbędnymi barierami ochronnymi_ dla nauki o danych i inżynierii, pomagając minimalizować potencjalne szkody i niezamierzone konsekwencje wynikające z działań opartych na danych. [Cykl Hype Gartnera dla AI](https://www.gartner.com/smarterwithgartner/2-megatrends-dominate-the-gartner-hype-cycle-for-artificial-intelligence-2020/) identyfikuje istotne trendy w cyfrowej etyce, odpowiedzialnej AI i zarządzaniu AI jako kluczowe czynniki napędzające większe megatrendy wokół _demokratyzacji_ i _industrializacji_ AI.
+Etyka danych stanowi _niezbędne zabezpieczenia_ dla nauki o danych i inżynierii, pomagając nam minimalizować potencjalne szkody i niezamierzone konsekwencje. Poniższa ilustracja firmy Gartner z 2020 roku to historyczny przykład zainteresowania branży tymi zagadnieniami, a nie aktualna prognoza.
 
-![Cykl Hype Gartnera dla AI - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
+![Cykl hype’u Gartnera dla AI – 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
 
-W tej lekcji zgłębimy fascynujący obszar etyki danych — od podstawowych pojęć i wyzwań, przez studia przypadków, aż po zastosowane koncepcje AI, takie jak zarządzanie, które pomagają ustanowić kulturę etyki w zespołach i organizacjach pracujących z danymi i AI.
+W tej lekcji przyjrzymy się fascynującej dziedzinie etyki danych – od podstawowych pojęć i wyzwań po studia przypadków oraz stosowane koncepcje AI, takie jak zarządzanie – które pomagają budować kulturę etyczną w zespołach i organizacjach pracujących z danymi i AI.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
+
+
+
+## Cele nauczania i wymagania wstępne
+
+Korzystając z procesu nauki o danych omówionego w lekcji 01, zidentyfikuj osoby, których to dotyczy, odróżnij kwestie etyczne od ustaleń prawnych i zaproponuj praktyczne zabezpieczenia. Nie jest wymagane programowanie ani konto. Przykłady historyczne ilustrują zasady; nie stanowią aktualnej porady prawnej.
+
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
 
 ## Podstawowe definicje
 
-Zacznijmy od zrozumienia podstawowej terminologii.
+Zacznijmy od poznania podstawowej terminologii.
 
-Słowo "etyka" pochodzi od [greckiego słowa "ethikos"](https://en.wikipedia.org/wiki/Ethics) (i jego korzenia "ethos"), które oznacza _charakter lub moralną naturę_.
+Słowo „etyka” pochodzi od [greckiego słowa „ethikos”](https://en.wikipedia.org/wiki/Ethics) (i jego rdzenia „ethos”) oznaczającego _charakter lub naturę moralną_. 
 
-**Etyka** dotyczy wspólnych wartości i zasad moralnych, które regulują nasze zachowanie w społeczeństwie. Etyka opiera się nie na prawach, ale na powszechnie akceptowanych normach tego, co jest "dobre vs. złe". Jednak rozważania etyczne mogą wpływać na inicjatywy w zakresie ładu korporacyjnego oraz regulacje rządowe, które tworzą większe zachęty do przestrzegania zasad.
+**Etyka** dotyczy wspólnych wartości i zasad moralnych, które regulują nasze zachowanie w społeczeństwie. Etyka nie opiera się na prawach, lecz na
+powszechnie akceptowanych normach tego, co jest „dobre, a co złe”. Względy etyczne mogą jednak wpływać na inicjatywy z zakresu ładu korporacyjnego i regulacje rządowe, które zwiększają motywację do przestrzegania zasad.
 
-**Etyka danych** to [nowa gałąź etyki](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1), która "bada i ocenia problemy moralne związane z _danymi, algorytmami i odpowiadającymi im praktykami_". Tutaj **"dane"** koncentrują się na działaniach związanych z generowaniem, rejestrowaniem, kuracją, przetwarzaniem, rozpowszechnianiem, udostępnianiem i użytkowaniem, **"algorytmy"** skupiają się na AI, agentach, uczeniu maszynowym i robotach, a **"praktyki"** dotyczą takich tematów jak odpowiedzialna innowacja, programowanie, hacking i kodeksy etyczne.
+**Etyka danych** to [nowa gałąź etyki](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) która „bada i ocenia problemy moralne związane z _danymi, algorytmami i powiązanymi praktykami_". Tutaj **"dane"** odnoszą się do działań związanych z generowaniem, rejestrowaniem, selekcją, przetwarzaniem, rozpowszechnianiem, udostępnianiem i wykorzystywaniem danych, **"algorytmy"** odnoszą się do AI, agentów, uczenia maszynowego i robotów, a **"praktyki"** odnoszą się do takich zagadnień, jak odpowiedzialne innowacje, programowanie, hakowanie i kodeksy etyczne.
 
-**Etyka stosowana** to [praktyczne zastosowanie rozważań moralnych](https://en.wikipedia.org/wiki/Applied_ethics). Jest to proces aktywnego badania kwestii etycznych w kontekście _działań, produktów i procesów w rzeczywistym świecie_ oraz podejmowania działań naprawczych, aby zapewnić, że pozostają one zgodne z określonymi wartościami etycznymi.
+**Etyka stosowana** to [praktyczne zastosowanie rozważań moralnych](https://en.wikipedia.org/wiki/Applied_ethics). Jest to proces badania kwestii etycznych w kontekście _działań, produktów i procesów w rzeczywistym świecie_, a następnie podejmowania działań naprawczych, aby były zgodne z naszymi wartościami etycznymi.
 
-**Kultura etyczna** dotyczy [_operacjonalizacji_ etyki stosowanej](https://hbr.org/2019/05/how-to-design-an-ethical-organization), aby upewnić się, że nasze zasady i praktyki etyczne są przyjmowane w sposób spójny i skalowalny w całej organizacji. Udane kultury etyczne definiują ogólnofirmowe zasady etyczne, zapewniają znaczące zachęty do przestrzegania zasad i wzmacniają normy etyczne, zachęcając i amplifikując pożądane zachowania na każdym poziomie organizacji.
+**Kultura etyczna** dotyczy [_wdrażania_ etyki stosowanej](https://hbr.org/2019/05/how-to-design-an-ethical-organization) w celu zapewnienia, że nasze zasady i praktyki etyczne są konsekwentnie i na dużą skalę stosowane w całej organizacji. Skuteczne kultury etyczne określają zasady etyczne obowiązujące w całej organizacji, zapewniają znaczące zachęty do ich przestrzegania i wzmacniają normy etyczne, zachęcając do pożądanych zachowań na każdym szczeblu organizacji oraz je upowszechniając.
 
-## Koncepcje etyczne
 
-W tej sekcji omówimy takie pojęcia jak **wspólne wartości** (zasady) i **wyzwania etyczne** (problemy) w etyce danych — oraz przeanalizujemy **studia przypadków**, które pomogą zrozumieć te koncepcje w kontekście rzeczywistego świata.
+## Pojęcia etyczne
+
+W tej sekcji omówimy takie pojęcia jak **wspólne wartości** (zasady) oraz **wyzwania etyczne** (problemy) związane z etyką danych – i przyjrzymy się **studium przypadków** które pomogą zrozumieć te pojęcia w kontekście rzeczywistych sytuacji.
 
 ### 1. Zasady etyczne
 
-Każda strategia etyki danych zaczyna się od zdefiniowania _zasad etycznych_ — "wspólnych wartości", które opisują akceptowalne zachowania i kierują zgodnymi działaniami w naszych projektach związanych z danymi i AI. Można je definiować na poziomie indywidualnym lub zespołowym. Jednak większość dużych organizacji określa je w _misji etycznej AI_ lub ramach, które są definiowane na poziomie korporacyjnym i konsekwentnie egzekwowane we wszystkich zespołach.
+Każda strategia etyki danych zaczyna się od określenia _zasad etycznych_ – „wspólnych wartości”, które opisują akceptowalne zachowania i wskazują zgodne z zasadami działania w naszych projektach związanych z danymi i AI. Można je określić na poziomie jednostki lub zespołu. Większość dużych organizacji przedstawia je jednak w _misji lub ramach odpowiedzialnej AI_ określanych na poziomie korporacyjnym i konsekwentnie stosowanych we wszystkich zespołach.
 
-**Przykład:** Misja [Odpowiedzialnej AI](https://www.microsoft.com/en-us/ai/responsible-ai) Microsoftu brzmi: _"Jesteśmy zaangażowani w rozwój AI kierowany przez zasady etyczne, które stawiają ludzi na pierwszym miejscu"_ — identyfikując 6 zasad etycznych w poniższym frameworku:
+**Przykład:** Misja firmy Microsoft dotycząca [odpowiedzialnej AI](https://www.microsoft.com/en-us/ai/responsible-ai) brzmi: _"Zobowiązujemy się rozwijać AI w oparciu o zasady etyczne, które stawiają ludzi na pierwszym miejscu"_ – w poniższych ramach określono 6 zasad etycznych:
 
-![Odpowiedzialna AI w Microsoft](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
+![Odpowiedzialna AI w firmie Microsoft](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
 
-Przyjrzyjmy się krótko tym zasadom. _Przejrzystość_ i _odpowiedzialność_ są wartościami podstawowymi, na których opierają się inne zasady — zacznijmy więc od nich:
+Przyjrzyjmy się krótko tym zasadom. _Przejrzystość_ i _odpowiedzialność_ to podstawowe wartości, na których opierają się pozostałe zasady – zacznijmy więc od nich:
 
-* [**Odpowiedzialność**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) sprawia, że praktycy są _odpowiedzialni_ za swoje operacje związane z danymi i AI oraz za zgodność z tymi zasadami etycznymi.
-* [**Przejrzystość**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) zapewnia, że działania związane z danymi i AI są _zrozumiałe_ (interpretowalne) dla użytkowników, wyjaśniając co i dlaczego stoi za decyzjami.
-* [**Sprawiedliwość**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) — koncentruje się na zapewnieniu, że AI traktuje _wszystkich ludzi_ sprawiedliwie, rozwiązując wszelkie systemowe lub ukryte techniczno-społeczne uprzedzenia w danych i systemach.
-* [**Niezawodność i bezpieczeństwo**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) — zapewnia, że AI działa _spójnie_ z określonymi wartościami, minimalizując potencjalne szkody lub niezamierzone konsekwencje.
-* [**Prywatność i bezpieczeństwo**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) — dotyczy zrozumienia pochodzenia danych i zapewnienia _prywatności danych oraz związanych z tym ochron_ użytkownikom.
-* [**Inkluzywność**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) — dotyczy projektowania rozwiązań AI z zamysłem, dostosowując je do _szerokiego zakresu ludzkich potrzeb_ i możliwości.
+* [**Odpowiedzialność**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) sprawia, że osoby pracujące z danymi i AI są _odpowiedzialne_ za swoje działania związane z danymi i AI oraz za przestrzeganie tych zasad etycznych.
+* [**Przejrzystość**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) gwarantuje, że działania związane z danymi i AI są _zrozumiałe_ (interpretowalne) dla użytkowników, a także wyjaśnia, co i dlaczego kryje się za podejmowanymi decyzjami.
+* [**Sprawiedliwość**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) – polega na zapewnieniu, że AI traktuje _wszystkich ludzi_ sprawiedliwie, uwzględniając wszelkie systemowe lub ukryte uprzedzenia społeczno-techniczne w danych i systemach.
+* [**Niezawodność i bezpieczeństwo**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – zapewniają, że AI działa _konsekwentnie_ zgodnie z określonymi wartościami, minimalizując potencjalne szkody i niezamierzone konsekwencje.
+* [**Prywatność i bezpieczeństwo**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – dotyczą zrozumienia pochodzenia danych i zapewniania użytkownikom _ochrony prywatności danych i powiązanych zabezpieczeń_ .
+* [**Inkluzywność**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – polega na celowym projektowaniu rozwiązań AI i dostosowywaniu ich do _szerokiego zakresu ludzkich potrzeb_ i możliwości.
 
-> 🚨 Zastanów się, jaka mogłaby być misja etyki danych w Twoim przypadku. Przeanalizuj ramy etyczne AI innych organizacji — oto przykłady od [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles) i [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Jakie wspólne wartości mają? Jak te zasady odnoszą się do produktów AI lub branży, w której działają?
+> 🚨 Zastanów się, jak mogłaby brzmieć misja dotycząca etyki danych. Zapoznaj się z ramami odpowiedzialnej AI innych organizacji – oto przykłady: [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles), oraz [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Jakie wspólne wartości mają? W jaki sposób zasady te wiążą się z produktem AI lub branżą, w której działają?
 
 ### 2. Wyzwania etyczne
 
-Gdy mamy zdefiniowane zasady etyczne, kolejnym krokiem jest ocena naszych działań związanych z danymi i AI, aby sprawdzić, czy są zgodne z tymi wspólnymi wartościami. Zastanów się nad swoimi działaniami w dwóch kategoriach: _zbieranie danych_ i _projektowanie algorytmów_.
+Po określeniu zasad etycznych kolejnym krokiem jest ocena naszych działań związanych z danymi i AI, aby sprawdzić, czy są zgodne ze wspólnymi wartościami. Rozważ swoje działania w dwóch kategoriach: _gromadzenie danych_ oraz _projektowanie algorytmów_. 
 
-W przypadku zbierania danych działania będą prawdopodobnie dotyczyć **danych osobowych** lub danych umożliwiających identyfikację (PII) żyjących osób. Obejmuje to [różnorodne elementy danych nieosobowych](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en), które _łącznie_ identyfikują osobę. Wyzwania etyczne mogą dotyczyć _prywatności danych_, _własności danych_ oraz powiązanych tematów, takich jak _świadoma zgoda_ i _prawa własności intelektualnej_ użytkowników.
+W przypadku gromadzenia danych działania będą prawdopodobnie obejmować **dane osobowe** lub informacje umożliwiające identyfikację osoby (PII) dotyczące możliwych do zidentyfikowania żyjących osób. Obejmuje to [różne rodzaje danych nieosobowych](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) które _łącznie_ umożliwiają identyfikację osoby. Wyzwania etyczne mogą dotyczyć _prywatności danych_, _własności danych_, oraz powiązanych zagadnień, takich jak _świadoma zgoda_ i _prawa własności intelektualnej_ użytkowników.
 
-W przypadku projektowania algorytmów działania będą obejmować zbieranie i kurację **zbiorów danych**, a następnie ich wykorzystanie do trenowania i wdrażania **modeli danych**, które przewidują wyniki lub automatyzują decyzje w rzeczywistych kontekstach. Wyzwania etyczne mogą wynikać z _uprzedzeń w zbiorach danych_, problemów z _jakością danych_, _niesprawiedliwości_ i _fałszywego przedstawienia_ w algorytmach — w tym niektórych problemów o charakterze systemowym.
+Projektowanie algorytmów będzie obejmować gromadzenie i selekcję **zbiorów danych**, a następnie wykorzystywanie ich do trenowania i wdrażania **modeli danych** które przewidują wyniki lub automatyzują podejmowanie decyzji w rzeczywistych sytuacjach. Wyzwania etyczne mogą wynikać z _stronniczości zbiorów danych_, _jakości danych_ i jej problemów, _niesprawiedliwości_ , a także _błędnego przedstawiania_ w algorytmach – w tym problemów o charakterze systemowym.
 
-W obu przypadkach wyzwania etyczne wskazują obszary, w których nasze działania mogą być sprzeczne z naszymi wspólnymi wartościami. Aby wykryć, złagodzić, zminimalizować lub wyeliminować te obawy, musimy zadawać moralne pytania "tak/nie" dotyczące naszych działań, a następnie podejmować odpowiednie działania naprawcze. Przyjrzyjmy się niektórym wyzwaniom etycznym i moralnym pytaniom, które się z nimi wiążą:
+W obu przypadkach wyzwania etyczne wskazują obszary, w których nasze działania mogą być sprzeczne ze wspólnymi wartościami. Aby wykryć, ograniczyć, zminimalizować lub wyeliminować te problemy, musimy zadawać dotyczące naszych działań pytania moralne, na które można odpowiedzieć „/tak” lub „nie”, a następnie w razie potrzeby podejmować działania naprawcze. Przyjrzyjmy się niektórym wyzwaniom etycznym i pytaniom moralnym, które rodzą:
+
 
 #### 2.1 Własność danych
 
-Zbieranie danych często obejmuje dane osobowe, które mogą identyfikować podmioty danych. [Własność danych](https://permission.io/blog/data-ownership) dotyczy _kontroli_ i [_praw użytkowników_](https://permission.io/blog/data-ownership) związanych z tworzeniem, przetwarzaniem i rozpowszechnianiem danych.
+Gromadzenie danych często obejmuje dane osobowe umożliwiające identyfikację osób, których dane dotyczą. [Własność danych](https://permission.io/blog/data-ownership) dotyczy _kontroli_ i [_praw użytkowników_](https://permission.io/blog/data-ownership) związanych z tworzeniem, przetwarzaniem i rozpowszechnianiem danych. 
 
-Moralne pytania, które należy zadać:
+Oto pytania moralne, które należy zadać: 
+
  * Kto jest właścicielem danych? (użytkownik czy organizacja)
- * Jakie prawa mają podmioty danych? (np. dostęp, usunięcie, przenoszenie)
- * Jakie prawa mają organizacje? (np. poprawa złośliwych recenzji użytkowników)
+ * Jakie prawa mają osoby, których dane dotyczą? (np. dostęp, usunięcie, przenoszenie)
+ * Jakie prawa mają organizacje? (np. poprawianie złośliwych opinii użytkowników)
 
 #### 2.2 Świadoma zgoda
 
-[Świadoma zgoda](https://legaldictionary.net/informed-consent/) definiuje akt zgody użytkowników na działanie (np. zbieranie danych) z _pełnym zrozumieniem_ istotnych faktów, w tym celu, potencjalnych ryzyk i alternatyw.
+[Świadoma zgoda](https://legaldictionary.net/informed-consent/) oznacza, że użytkownicy zgadzają się na określone działanie, (takie jak gromadzenie danych,) w _pełni świadomi_ istotnych faktów, w tym celu, potencjalnych zagrożeń i alternatyw. 
 
-Pytania do rozważenia:
- * Czy użytkownik (podmiot danych) wyraził zgodę na przechwytywanie i wykorzystanie danych?
- * Czy użytkownik rozumiał cel, dla którego dane zostały przechwycone?
- * Czy użytkownik rozumiał potencjalne ryzyka wynikające z uczestnictwa?
+Warto rozważyć następujące pytania:
+
+ * Czy użytkownik, (czyli osoba, której dane dotyczą,) wyraził zgodę na przechwytywanie i wykorzystywanie danych?
+ * Czy użytkownik rozumiał cel, w jakim dane zostały przechwycone?
+ * Czy użytkownik rozumiał potencjalne zagrożenia związane ze swoim udziałem?
 
 #### 2.3 Własność intelektualna
 
-[Własność intelektualna](https://en.wikipedia.org/wiki/Intellectual_property) odnosi się do niematerialnych wytworów wynikających z ludzkiej inicjatywy, które mogą _mieć wartość ekonomiczną_ dla osób lub firm.
+[Własność intelektualna](https://en.wikipedia.org/wiki/Intellectual_property) odnosi się do niematerialnych wytworów będących rezultatem działalności człowieka, które mogą _mieć wartość ekonomiczną_ dla osób fizycznych lub firm. 
 
-Pytania do rozważenia:
- * Czy zebrane dane miały wartość ekonomiczną dla użytkownika lub firmy?
- * Czy **użytkownik** ma tutaj własność intelektualną?
- * Czy **organizacja** ma tutaj własność intelektualną?
- * Jeśli te prawa istnieją, jak je chronimy?
+Warto rozważyć następujące pytania:
+
+ * Czy zgromadzone dane miały wartość ekonomiczną dla użytkownika lub firmy?
+ * Czy **użytkownikowi** przysługują tu prawa własności intelektualnej?
+ * Czy **organizacji** przysługują tu prawa własności intelektualnej?
+ * Jeśli takie prawa istnieją, jak je chronimy?
 
 #### 2.4 Prywatność danych
 
-[Prywatność danych](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) lub prywatność informacji odnosi się do zachowania prywatności użytkownika i ochrony jego tożsamości w odniesieniu do danych umożliwiających identyfikację.
+[Prywatność danych](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) lub prywatność informacji oznacza zachowanie prywatności użytkowników i ochronę ich tożsamości w odniesieniu do informacji umożliwiających identyfikację osoby. 
 
-Pytania do rozważenia:
- * Czy dane użytkowników (osobowe) są zabezpieczone przed atakami i wyciekami?
- * Czy dane użytkowników są dostępne tylko dla autoryzowanych użytkowników i kontekstów?
- * Czy anonimowość użytkowników jest zachowana podczas udostępniania lub rozpowszechniania danych?
- * Czy użytkownik może zostać zdeidentyfikowany z anonimowych zbiorów danych?
+Warto rozważyć następujące pytania:
+
+ * Czy (dane osobowe) użytkowników są zabezpieczone przed włamaniami i wyciekami?
+ * Czy dostęp do danych użytkowników mają wyłącznie upoważnione osoby i czy jest on ograniczony do określonych kontekstów?
+ * Czy anonimowość użytkowników jest zachowana, gdy dane są udostępniane lub rozpowszechniane?
+ * Czy można ponownie zidentyfikować osobę, łącząc ten zbiór danych z innymi informacjami?
+
 
 #### 2.5 Prawo do bycia zapomnianym
 
-[Prawo do bycia zapomnianym](https://en.wikipedia.org/wiki/Right_to_be_forgotten) lub [Prawo do usunięcia](https://www.gdpreu.org/right-to-be-forgotten/) zapewnia użytkownikom dodatkową ochronę danych osobowych. W szczególności daje użytkownikom prawo do żądania usunięcia lub wymazania danych osobowych z wyszukiwarek internetowych i innych miejsc, _w określonych okolicznościach_ — pozwalając im na nowy start online bez obciążenia przeszłymi działaniami.
+Prawo do [bycia zapomnianym](https://en.wikipedia.org/wiki/Right_to_be_forgotten) lub [prawo do usunięcia danych](https://www.gdpreu.org/right-to-be-forgotten/) zapewnia użytkownikom dodatkową ochronę danych osobowych. W szczególności daje im prawo do żądania usunięcia danych osobowych z wyników wyszukiwania w Internecie i innych miejsc, _w określonych okolicznościach_ – umożliwiając im nowy początek w sieci bez obciążania ich konsekwencjami przeszłych działań.
 
-Pytania do rozważenia:
- * Czy system pozwala podmiotom danych na żądanie usunięcia?
- * Czy wycofanie zgody użytkownika powinno automatycznie uruchamiać usunięcie danych?
- * Czy dane zostały zebrane bez zgody lub w sposób niezgodny z prawem?
- * Czy jesteśmy zgodni z regulacjami rządowymi dotyczącymi prywatności danych?
+Warto rozważyć następujące pytania:
 
-#### 2.6 Uprzedzenia w zbiorach danych
+ * Czy system umożliwia osobom, których dane dotyczą, zażądanie ich usunięcia?
+ * Czy wycofanie zgody użytkownika powinno uruchamiać automatyczne usunięcie danych?
+ * Czy dane zostały zgromadzone bez zgody lub w sposób niezgodny z prawem?
+ * Czy przestrzegamy przepisów rządowych dotyczących prywatności danych?
 
-Uprzedzenia w zbiorach danych lub [uprzedzenia w zbieraniu danych](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) dotyczą wyboru _niereprezentatywnego_ podzbioru danych do rozwoju algorytmów, co może prowadzić do potencjalnej niesprawiedliwości w wynikach dla różnych grup. Rodzaje uprzedzeń obejmują uprzedzenia w wyborze lub próbkowaniu, uprzedzenia ochotników i uprzedzenia narzędzi.
 
-Pytania do rozważenia:
- * Czy zrekrutowaliśmy reprezentatywny zestaw podmiotów danych?
- * Czy przetestowaliśmy nasz zebrany lub kuratowany zbiór danych pod kątem różnych uprzedzeń?
- * Czy możemy złagodzić lub usunąć odkryte uprzedzenia?
+#### 2.6 Stronniczość zbioru danych
+
+Stronniczość zbioru danych lub [stronniczość doboru danych](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) dotyczy wyboru _niereprezentatywnego_ podzbioru danych do opracowania algorytmu, co może prowadzić do niesprawiedliwych wyników dla różnych grup. Rodzaje stronniczości obejmują stronniczość doboru lub próbkowania, stronniczość ochotników i stronniczość narzędzia pomiarowego. 
+
+Warto rozważyć następujące pytania:
+
+ * Czy zrekrutowaliśmy reprezentatywną grupę osób, których dane dotyczą?
+ * Czy zbadaliśmy zgromadzony lub wyselekcjonowany zbiór danych pod kątem różnych rodzajów stronniczości?
+ * Czy możemy ograniczyć lub usunąć wykryte uprzedzenia?
 
 #### 2.7 Jakość danych
 
-[Jakość danych](https://lakefs.io/data-quality-testing/) odnosi się do ważności kuratowanego zbioru danych używanego do rozwoju naszych algorytmów, sprawdzając, czy cechy i rekordy spełniają wymagania dotyczące poziomu dokładności i spójności potrzebnego dla naszego celu AI.
+[Jakość danych](https://lakefs.io/data-quality-testing/) dotyczy poprawności wyselekcjonowanego zbioru danych wykorzystywanego do opracowania naszych algorytmów. Sprawdza się, czy cechy i rekordy spełniają wymagania dotyczące dokładności i spójności niezbędnych do realizacji celu AI.
 
+Warto rozważyć następujące pytania:
 
-* Czy informacje są rejestrowane _dokładnie_ i odzwierciedlają rzeczywistość?
+ * Czy zgromadziliśmy prawidłowe _cechy_ odpowiednie do naszego przypadku użycia?
+ * Czy dane były gromadzone _w sposób spójny_ z różnych źródeł?
+ * Czy zbiór danych jest _kompletny_ dla różnych warunków lub scenariuszy?
+ * Czy informacje są rejestrowane _dokładnie_ i odzwierciedlają rzeczywistość?
 
 #### 2.8 Sprawiedliwość algorytmów
 
-[Sprawiedliwość algorytmów](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) polega na sprawdzeniu, czy projekt algorytmu systematycznie dyskryminuje określone podgrupy osób, co prowadzi do [potencjalnych szkód](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) w _alokacji_ (gdzie zasoby są odmawiane lub wstrzymywane dla tej grupy) oraz _jakości usług_ (gdzie AI jest mniej dokładne dla niektórych podgrup niż dla innych).
+[Sprawiedliwość algorytmów](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) polega na sprawdzeniu, czy projekt algorytmu systematycznie dyskryminuje określone podgrupy osób, których dane dotyczą, prowadząc do [potencjalnych szkód](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) w zakresie _alokacji_ (gdy tej grupie odmawia się zasobów lub się je przed nią wstrzymuje,) oraz _jakości usług_ (gdy AI działa mniej dokładnie w przypadku niektórych podgrup niż innych.). 
 
-Pytania do rozważenia:
-* Czy oceniliśmy dokładność modelu dla różnych podgrup i warunków?
-* Czy przeanalizowaliśmy system pod kątem potencjalnych szkód (np. stereotypizacji)?
-* Czy możemy zmodyfikować dane lub ponownie wytrenować modele, aby zminimalizować zidentyfikowane szkody?
+Warto rozważyć następujące pytania:
 
-Zapoznaj się z zasobami, takimi jak [listy kontrolne sprawiedliwości AI](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA), aby dowiedzieć się więcej.
+ * Czy oceniliśmy dokładność modelu dla różnych podgrup i warunków?
+ * Czy przeanalizowaliśmy system pod kątem potencjalnych szkód, (np. stereotypizacji?)?
+ * Czy możemy zmienić dane lub ponownie wytrenować modele, aby ograniczyć wykryte szkody?
 
-#### 2.9 Fałszywe przedstawienie danych
+Zapoznaj się z materiałami takimi jak [listy kontrolne dotyczące sprawiedliwości AI](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) aby dowiedzieć się więcej.
 
-[Fałszywe przedstawienie danych](https://www.sciencedirect.com/topics/computer-science/misrepresentation) dotyczy pytania, czy komunikujemy wnioski z uczciwie zgromadzonych danych w sposób wprowadzający w błąd, aby wspierać pożądany narracyjny przekaz.
+#### 2.9 Błędne przedstawianie danych
 
-Pytania do rozważenia:
-* Czy raportujemy niekompletne lub niedokładne dane?
-* Czy wizualizujemy dane w sposób prowadzący do mylących wniosków?
-* Czy stosujemy selektywne techniki statystyczne, aby manipulować wynikami?
-* Czy istnieją alternatywne wyjaśnienia, które mogą prowadzić do innych wniosków?
+[Błędne przedstawianie danych](https://www.sciencedirect.com/topics/computer-science/misrepresentation) polega na zadaniu pytania, czy w celu poparcia pożądanej narracji nie przedstawiamy w sposób wprowadzający w błąd wniosków wynikających z rzetelnie raportowanych danych. 
 
-#### 2.10 Wolny wybór
+Warto rozważyć następujące pytania:
 
-[Iluzja wolnego wyboru](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) pojawia się, gdy "architektury wyboru" systemu wykorzystują algorytmy decyzyjne, aby nakłonić ludzi do podjęcia preferowanego działania, jednocześnie dając im pozorną kontrolę i opcje. Te [ciemne wzorce](https://www.darkpatterns.org/) mogą powodować społeczne i ekonomiczne szkody dla użytkowników. Ponieważ decyzje użytkowników wpływają na profile zachowań, działania te mogą potencjalnie napędzać przyszłe wybory, które mogą wzmacniać lub rozszerzać wpływ tych szkód.
+ * Czy raportujemy niekompletne lub niedokładne dane?
+ * Czy wizualizujemy dane w sposób prowadzący do mylących wniosków?
+ * Czy stosujemy wybiórcze metody statystyczne, aby manipulować wynikami?
+ * Czy istnieją alternatywne wyjaśnienia, które mogą prowadzić do innego wniosku?
 
-Pytania do rozważenia:
-* Czy użytkownik rozumiał konsekwencje podjęcia tej decyzji?
-* Czy użytkownik był świadomy (alternatywnych) opcji oraz ich zalet i wad?
-* Czy użytkownik może później cofnąć automatyczną lub wpłyniętą decyzję?
+#### 2.10 Swoboda wyboru
+
+Iluzja [swobodnego wyboru](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) pojawia się, gdy „architektury wyboru” systemów wykorzystują algorytmy podejmowania decyzji, aby skłaniać ludzi do preferowanego wyniku, pozornie dając im wybór i kontrolę. Te [zwodnicze wzorce projektowe](https://www.darkpatterns.org/) mogą powodować szkody społeczne i ekonomiczne dla użytkowników. Ponieważ decyzje użytkowników wpływają na profile behawioralne, działania te mogą kształtować przyszłe wybory, wzmacniając lub rozszerzając wpływ tych szkód.
+
+Warto rozważyć następujące pytania:
+
+ * Czy użytkownik rozumiał konsekwencje dokonania tego wyboru?
+ * Czy użytkownik wiedział o (alternatywnych) możliwościach wyboru oraz zaletach i wadach każdej z nich?
+ * Czy użytkownik może później cofnąć zautomatyzowany wybór lub wybór, na który ktoś wpłynął?
 
 ### 3. Studia przypadków
 
-Aby umieścić te wyzwania etyczne w kontekście rzeczywistym, warto przyjrzeć się studiom przypadków, które pokazują potencjalne szkody i konsekwencje dla jednostek i społeczeństwa, gdy naruszenia etyki są ignorowane.
+Aby umieścić te wyzwania etyczne w realnym kontekście, warto przyjrzeć się studiom przypadków, które pokazują potencjalne szkody i konsekwencje dla jednostek i społeczeństwa, gdy takie naruszenia zasad etycznych są ignorowane. 
 
 Oto kilka przykładów:
 
-| Wyzwanie etyczne | Studium przypadku | 
+| Wyzwanie etyczne | Studium przypadku  | 
 |--- |--- |
-| **Świadoma zgoda** | 1972 - [Badanie kiły w Tuskegee](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - Afroamerykańscy mężczyźni, którzy uczestniczyli w badaniu, zostali obiecani darmową opieką medyczną, _ale zostali oszukani_ przez badaczy, którzy nie poinformowali ich o diagnozie ani o dostępności leczenia. Wielu uczestników zmarło, a ich partnerzy lub dzieci zostały dotknięte; badanie trwało 40 lat. | 
-| **Prywatność danych** | 2007 - [Nagroda Netflix za dane](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) udostępniła badaczom _10M zanonimizowanych ocen filmów od 50K klientów_, aby pomóc w ulepszaniu algorytmów rekomendacji. Jednak badacze byli w stanie powiązać zanonimizowane dane z danymi osobowymi w _zewnętrznych zbiorach danych_ (np. komentarze IMDb), skutecznie "deanonimizując" niektórych subskrybentów Netflix. |
-| **Stronniczość w zbieraniu danych** | 2013 - Miasto Boston [opracowało Street Bump](https://www.boston.gov/transportation/street-bump), aplikację pozwalającą obywatelom zgłaszać dziury w drogach, dostarczając miastu lepszych danych o drogach. Jednak [osoby z niższych grup dochodowych miały mniejszy dostęp do samochodów i telefonów](https://hbr.org/2013/04/the-hidden-biases-in-big-data), co sprawiało, że ich problemy z drogami były niewidoczne w tej aplikacji. Twórcy współpracowali z akademikami, aby rozwiązać problemy _równego dostępu i cyfrowych podziałów_ dla sprawiedliwości. |
-| **Sprawiedliwość algorytmów** | 2018 - MIT [Gender Shades Study](http://gendershades.org/overview.html) oceniło dokładność produktów AI klasyfikujących płeć, ujawniając luki w dokładności dla kobiet i osób o ciemniejszym kolorze skóry. [Apple Card z 2019 roku](https://www.wired.com/story/the-apple-card-didnt-see-genderand-thats-the-problem/) wydawała się oferować mniej kredytu kobietom niż mężczyznom. Oba przypadki ilustrują problemy z uprzedzeniami algorytmicznymi prowadzącymi do szkód społeczno-ekonomicznych. |
-| **Fałszywe przedstawienie danych** | 2020 - [Departament Zdrowia Publicznego Georgii opublikował wykresy COVID-19](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening), które wydawały się wprowadzać obywateli w błąd co do trendów w potwierdzonych przypadkach poprzez niechronologiczne uporządkowanie osi x. To ilustruje fałszywe przedstawienie danych za pomocą trików wizualizacyjnych. |
-| **Iluzja wolnego wyboru** | 2020 - Aplikacja edukacyjna [ABCmouse zapłaciła 10M USD w ramach ugody z FTC](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/), gdzie rodzice zostali zmuszeni do płacenia za subskrypcje, których nie mogli anulować. To ilustruje ciemne wzorce w architekturach wyboru, gdzie użytkownicy byli nakłaniani do potencjalnie szkodliwych decyzji. |
-| **Prywatność danych i prawa użytkowników** | 2021 - [Wycieki danych Facebooka](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) ujawniły dane 530M użytkowników, co skutkowało ugodą w wysokości 5B USD z FTC. Jednak Facebook odmówił powiadomienia użytkowników o wycieku, naruszając prawa użytkowników dotyczące przejrzystości danych i dostępu. |
+| **Świadoma zgoda** | 1972 - [Badanie kiły w Tuskegee](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) — Afroamerykańskim mężczyznom biorącym udział w badaniu obiecano bezpłatną opiekę medyczną, _ale zostali wprowadzeni w błąd_ przez badaczy, którzy nie poinformowali uczestników o diagnozie ani o dostępności leczenia. Wielu uczestników zmarło, a ucierpieli także ich partnerzy lub dzieci; badanie trwało 40 lat. | 
+| **Prywatność danych** |  2007 r. — [konkurs Netflix Prize dotyczący danych](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) udostępnił badaczom _10 mln zanonimizowanych ocen filmów wystawionych przez 50 tys. klientów_ w celu ulepszenia algorytmów rekomendacji. Badaczom udało się jednak powiązać zanonimizowane dane z danymi umożliwiającymi identyfikację osób w _zewnętrznych zbiorach danych_ (np. w komentarzach na IMDb) — skutecznie „deanonimizując” część subskrybentów Netflixa.|
+| **Stronniczość w gromadzeniu danych**  | 2013 r. — miasto Boston [opracowało aplikację Street Bump](https://www.boston.gov/transportation/street-bump), która umożliwiała mieszkańcom zgłaszanie dziur w jezdni, dostarczając miastu lepszych danych o drogach, by można było znaleźć i naprawić usterki. Jednak [osoby o niższych dochodach miały mniejszy dostęp do samochodów i telefonów](https://hbr.org/2013/04/the-hidden-biases-in-big-data), przez co problemy drogowe w ich okolicy pozostawały niewidoczne w tej aplikacji. Twórcy współpracowali z naukowcami, aby rozwiązać problemy związane z _równym dostępem i wykluczeniem cyfrowym_ oraz zapewnić sprawiedliwe traktowanie. |
+| **Sprawiedliwość algorytmiczna** | 2018 r. — badanie [Gender Shades](http://gendershades.org/overview.html) zmierzyło różnice w odsetku błędów między grupami o różnym odcieniu skóry i różnej płci w komercyjnych klasyfikatorach. Osobne skargi z 2019 r. dotyczące Apple Card wzbudziły obawy o sprawiedliwe traktowanie; [dochodzenie nowojorskiego organu nadzoru z 2021 r.](https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231) nie **wykazało** dowodów na bezprawną dyskryminację, ale ujawniło niedociągnięcia w zakresie przejrzystości i obsługi klienta. Należy odróżniać zarzut, zmierzoną rozbieżność i ustalenie prawne. |
+| **Nieprawdziwe przedstawianie danych** | 2020 r. — [Departament Zdrowia Publicznego stanu Georgia opublikował wykresy dotyczące COVID-19](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) które zdawały się wprowadzać mieszkańców w błąd co do trendów w liczbie potwierdzonych przypadków, ponieważ dane na osi X nie były uporządkowane chronologicznie. To przykład fałszywego przedstawiania danych za pomocą sztuczek wizualizacyjnych. |
+| **Iluzja wolnego wyboru** | 2020 r. — aplikacja edukacyjna [ABCmouse zapłaciło $10 mln dolarów, aby zawrzeć ugodę w sprawie skargi FTC](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) w związku z pułapkami, w które wpadali rodzice, płacąc za subskrypcje, z których nie mogli zrezygnować. To przykład manipulacyjnych wzorców projektowych w architekturze wyboru, które skłaniają użytkowników do potencjalnie szkodliwych decyzji. |
+| **Prywatność danych i prawa użytkowników** | 2021 r. — doniesienia o tym, że [ujawniono dane ponad 530 mln użytkowników Facebooka](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) wzbudziły pytania o powiadamianie użytkowników i przejrzystość. Nie było to przyczyną odrębnej [2019 $ugody FTC w sprawie prywatności na kwotę 5 mld dolarów](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook). Należy odróżniać udokumentowane zdarzenia, ustalenia prawne i własną ocenę etyczną. |
 
-Chcesz poznać więcej studiów przypadków? Sprawdź te zasoby:
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - dylematy etyczne w różnych branżach. 
-* [Kurs etyki w nauce o danych](https://www.coursera.org/learn/data-science-ethics#syllabus) - omówione przełomowe studia przypadków.
-* [Gdzie popełniono błędy](https://deon.drivendata.org/examples/) - lista kontrolna Deon z przykładami.
+Chcesz poznać więcej studiów przypadków? Zajrzyj do tych materiałów:
 
-> 🚨 Pomyśl o studiach przypadków, które widziałeś - czy doświadczyłeś lub byłeś dotknięty podobnym wyzwaniem etycznym w swoim życiu? Czy możesz wymyślić co najmniej jedno inne studium przypadku, które ilustruje jedno z wyzwań etycznych omówionych w tej sekcji?
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) — dylematy etyczne w różnych branżach. 
+* [Kurs Etyka w nauce o danych](https://www.coursera.org/learn/data-science-ethics#syllabus) — omówienie przełomowych studiów przypadków.
+* [Przykłady niepowodzeń](https://deon.drivendata.org/examples/) — lista kontrolna Deon z przykładami
 
-## Zastosowanie etyki
+> 🚨 Pomyśl o poznanych studiach przypadków — czy zdarzyło Ci się doświadczyć podobnego wyzwania etycznego lub odczuć jego skutki? Czy przychodzi Ci do głowy choć jedno inne studium przypadku ilustrujące jedno z wyzwań etycznych omówionych w tej części?
 
-Omówiliśmy koncepcje etyczne, wyzwania i studia przypadków w kontekstach rzeczywistych. Ale jak zacząć _stosować_ zasady i praktyki etyczne w naszych projektach? I jak _operacjonalizować_ te praktyki dla lepszego zarządzania? Przyjrzyjmy się kilku rozwiązaniom w rzeczywistym świecie:
+## Etyka w praktyce
+
+Omówiliśmy pojęcia i wyzwania etyczne oraz studia przypadków osadzone w realnym świecie. Ale jak zacząć _stosować_ zasady i praktyki etyczne w naszych projektach? I jak możemy _wdrażać_ te praktyki, by poprawić zarządzanie? Przyjrzyjmy się rozwiązaniom stosowanym w praktyce: 
 
 ### 1. Kodeksy zawodowe
 
-Kodeksy zawodowe oferują jedną z opcji dla organizacji, aby "zachęcić" członków do wspierania ich zasad etycznych i misji. Kodeksy są _wytycznymi moralnymi_ dla zachowań zawodowych, pomagając pracownikom lub członkom podejmować decyzje zgodne z zasadami organizacji. Są skuteczne tylko w przypadku dobrowolnego przestrzegania przez członków; jednak wiele organizacji oferuje dodatkowe nagrody i kary, aby motywować członków do przestrzegania kodeksu.
+Kodeksy zawodowe to jeden ze sposobów, w jaki organizacje mogą „zachęcać” swoich członków do przestrzegania zasad etycznych i realizowania misji organizacji. Kodeksy to _wytyczne moralne_ dotyczące postępowania zawodowego, które pomagają pracownikom lub członkom organizacji podejmować decyzje zgodne z jej zasadami. Ich skuteczność zależy od dobrowolnego przestrzegania przez członków; wiele organizacji oferuje jednak dodatkowe nagrody i kary, by motywować ich do stosowania się do kodeksu.
 
 Przykłady:
-* [Kodeks etyki Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/)
-* [Kodeks postępowania Stowarzyszenia Nauki o Danych](http://datascienceassn.org/code-of-conduct.html) (utworzony w 2013 r.)
-* [Kodeks etyki i postępowania zawodowego ACM](https://www.acm.org/code-of-ethics) (od 1993 r.)
 
-> 🚨 Czy należysz do organizacji zawodowej inżynierii lub nauki o danych? Przejrzyj ich stronę, aby sprawdzić, czy definiują kodeks etyki zawodowej. Co mówi to o ich zasadach etycznych? Jak "zachęcają" członków do przestrzegania kodeksu?
+ * [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Kodeks etyki
+ * [Data Science Association](http://datascienceassn.org/code-of-conduct.html) Kodeks postępowania (utworzony w 2013 r.)
+ * [Kodeks etyki i postępowania zawodowego ACM](https://www.acm.org/code-of-ethics) (obowiązuje od 1993 r.)
 
-### 2. Listy kontrolne etyki
+> 🚨 Czy należysz do zawodowej organizacji inżynierów lub specjalistów ds. nauki o danych? Zajrzyj na jej stronę i sprawdź, czy określa zawodowy kodeks etyczny. Co mówi on o jej zasadach etycznych? Jak organizacja „zachęca” członków do przestrzegania kodeksu?
 
-Podczas gdy kodeksy zawodowe definiują wymagane _zachowania etyczne_ od praktyków, mają [znane ograniczenia](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) w egzekwowaniu, szczególnie w projektach na dużą skalę. Zamiast tego wielu ekspertów nauki o danych [zaleca listy kontrolne](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), które mogą **połączyć zasady z praktykami** w bardziej deterministyczny i wykonalny sposób.
+### 2. Listy kontrolne dotyczące etyki
 
-Listy kontrolne przekształcają pytania w zadania "tak/nie", które można operacjonalizować, umożliwiając ich śledzenie jako część standardowych przepływów pracy przy wydawaniu produktów.
+Kodeksy zawodowe określają wymagane _etyczne zachowanie_ specjalistów, ale [mają znane ograniczenia](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) w zakresie egzekwowania zasad, zwłaszcza w dużych projektach. Zamiast tego wielu ekspertów w dziedzinie nauki o danych [opowiada się za listami kontrolnymi](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), które mogą **łączyć zasady z praktyką** w bardziej jednoznaczny i praktyczny sposób. 
+
+Listy kontrolne przekształcają pytania w zadania typu „tak/lub nie”, które można wdrożyć i śledzić w ramach standardowych procesów publikowania produktów. 
 
 Przykłady:
-* [Deon](https://deon.drivendata.org/) - ogólna lista kontrolna etyki danych stworzona na podstawie [rekomendacji branżowych](https://deon.drivendata.org/#checklist-citations) z narzędziem wiersza poleceń do łatwej integracji.
-* [Lista kontrolna audytu prywatności](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - zapewnia ogólne wskazówki dotyczące praktyk zarządzania informacjami z perspektywy prawnej i społecznej.
-* [Lista kontrolna sprawiedliwości AI](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - stworzona przez praktyków AI, aby wspierać przyjęcie i integrację kontroli sprawiedliwości w cyklach rozwoju AI.
-* [22 pytania dotyczące etyki w danych i AI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) - bardziej otwarta struktura, zaprojektowana do wstępnego badania problemów etycznych w projektowaniu, wdrażaniu i kontekstach organizacyjnych.
 
-### 3. Regulacje etyczne
+ * [Deon](https://deon.drivendata.org/) — uniwersalna lista kontrolna etyki danych opracowana na podstawie [zaleceń branżowych](https://deon.drivendata.org/#checklist-citations) i wyposażona w narzędzie wiersza poleceń ułatwiające integrację.
+ * [Lista kontrolna audytu prywatności](https://cyber.harvard.edu/ecommerce/privacyaudit.html) — zawiera ogólne wskazówki dotyczące postępowania z informacjami z punktu widzenia ryzyka prawnego i społecznego.
+ * [Lista kontrolna sprawiedliwości AI](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) — opracowana przez specjalistów AI, by wspierać przyjmowanie i wdrażanie kontroli sprawiedliwości na kolejnych etapach tworzenia AI.
+ * [22 pytania o etykę w danych i AI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) — bardziej otwarte ramy, przygotowane do wstępnego rozpoznawania problemów etycznych związanych z projektowaniem, wdrażaniem i organizacją.
 
-Etyka dotyczy definiowania wspólnych wartości i robienia właściwych rzeczy _dobrowolnie_. **Zgodność** dotyczy _przestrzegania prawa_, jeśli jest ono zdefiniowane. **Zarządzanie** obejmuje szeroko wszystkie sposoby, w jakie organizacje działają, aby egzekwować zasady etyczne i przestrzegać ustanowionych przepisów.
+### 3. Regulacje dotyczące etyki
 
-Obecnie zarządzanie przyjmuje dwie formy w organizacjach. Po pierwsze, chodzi o definiowanie zasad **etycznego AI** i ustanawianie praktyk, które operacjonalizują ich przyjęcie we wszystkich projektach związanych z AI w organizacji. Po drugie, chodzi o przestrzeganie wszystkich rządowych **regulacji ochrony danych** dla regionów, w których działa.
+Etyka polega na określaniu wspólnych wartości i dobrowolnym postępowaniu właściwie, _z własnej woli_. **Zgodność** polega na _przestrzeganiu prawa_ tam, gdzie zostało ono ustanowione. **Zarządzanie** obejmuje szeroko rozumiane sposoby działania organizacji, które służą egzekwowaniu zasad etycznych i przestrzeganiu obowiązujących przepisów.
 
-Przykłady regulacji ochrony danych i prywatności:
-* `1974`, [US Privacy Act](https://www.justice.gov/opcl/privacy-act-1974) - reguluje _federalne_ zbieranie, użycie i ujawnianie danych osobowych.
-* `1996`, [US Health Insurance Portability & Accountability Act (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) - chroni dane osobowe dotyczące zdrowia.
-* `1998`, [US Children's Online Privacy Protection Act (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - chroni prywatność danych dzieci poniżej 13 roku życia.
-* `2018`, [General Data Protection Regulation (GDPR)](https://gdpr-info.eu/) - zapewnia prawa użytkowników, ochronę danych i prywatność.
-* `2018`, [California Consumer Privacy Act (CCPA)](https://www.oag.ca.gov/privacy/ccpa) - daje konsumentom więcej _praw_ dotyczących ich (osobowych) danych.
-* `2021`, [Chińska ustawa o ochronie danych osobowych](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) - właśnie uchwalona, tworzy jedne z najsilniejszych regulacji ochrony danych online na świecie.
+Obecnie zarządzanie w organizacjach przybiera dwie formy. Po pierwsze, polega na określaniu zasad **etycznej AI** i ustanawianiu praktyk, które wdrażają je we wszystkich projektach związanych z AI w organizacji. Po drugie, polega na przestrzeganiu wszystkich narzuconych przez rządy **przepisów o ochronie danych** obowiązujących w regionach, w których organizacja działa.
 
-> 🚨 Unia Europejska zdefiniowała GDPR (General Data Protection Regulation), które pozostaje jednym z najbardziej wpływowych regulacji dotyczących prywatności danych. Czy wiesz, że definiuje również [8 praw użytkowników](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr), aby chronić cyfrową prywatność i dane osobowe obywateli? Dowiedz się, czym są te prawa i dlaczego są ważne.
+Przykłady przepisów o ochronie danych i prywatności:
 
-### 4. Kultura etyki
+ * `1974`, [Ustawa o prywatności Stanów Zjednoczonych](https://www.justice.gov/opcl/privacy-act-1974) — reguluje _gromadzenie, wykorzystywanie i ujawnianie przez rząd federalny._ danych osobowych.
+ * `1996`, [Ustawa Stanów Zjednoczonych o przenośności i odpowiedzialności w ubezpieczeniach zdrowotnych (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) — chroni dane dotyczące zdrowia.
+ * `1998`, [Ustawa Stanów Zjednoczonych o ochronie prywatności dzieci w internecie (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) — chroni prywatność danych dzieci poniżej 13. roku życia.
+ * `2018`, [Ogólne rozporządzenie o ochronie danych (RODO)](https://gdpr-info.eu/) — zapewnia użytkownikom prawa oraz ochronę danych i prywatności.
+ * `2018`, [Kalifornijska ustawa o ochronie prywatności konsumentów (CCPA)](https://www.oag.ca.gov/privacy/ccpa) przyznaje konsumentom więcej _praw_ dotyczących ich (danych osobowych) .
+ * `2021`, a chińska [Ustawa o ochronie danych osobowych](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) została uchwalona i weszła w życie 1 listopada 2021 r. To ważny moment w historii, a nie podsumowanie wszystkich aktualnych obowiązków. Sprawdź przepisy i wytyczne organów nadzorczych właściwe dla Twojej jurysdykcji i danego okresu.
 
-Należy zauważyć, że istnieje niematerialna luka między _zgodnością_ (robieniem wystarczająco dużo, aby spełnić "literę prawa") a rozwiązywaniem [systemowych problemów](https://www.coursera.org/learn/data-science-ethics/home/week/4) (takich jak ossyfikacja, asymetria informacji i niesprawiedliwość dystrybucyjna), które mogą przyspieszyć uzbrojenie AI.
+> 🚨 Unia Europejska ustanowiła RODO — (Ogólne rozporządzenie o ochronie danych) — które do dziś pozostaje jednym z najbardziej wpływowych przepisów dotyczących prywatności danych. Czy wiesz, że określa ono również [8 praw użytkowników](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) chroniących prywatność cyfrową i dane osobowe obywateli? Dowiedz się, jakie to prawa i dlaczego są ważne.
 
-To drugie wymaga [współpracy w definiowaniu kultur etycznych](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f), które budują emocjonalne więzi i spójne wspólne wartości _w organizacjach_ w branży. To wymaga bardziej [sformalizowanych kultur etyki danych](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) w organizacjach - pozwalając _każdemu_ [pociągnąć za sznur Andon](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (aby zgłosić obawy etyczne na wczesnym etapie procesu) i uczynić _oceny etyczne_ (np. przy zatrudnianiu) kluczowym kryterium formowania zespołów w projektach AI.
+
+### 4. Kultura etyczna
+
+Zwróć uwagę, że istnieje trudna do uchwycenia przepaść między _zgodnością_ (— zrobieniem wystarczająco dużo, by spełnić „literę prawa” —) a rozwiązywaniem [problemów systemowych](https://www.coursera.org/learn/data-science-ethics/home/week/4) (takich jak skostnienie, asymetria informacji i nierówności w podziale zasobów,) które mogą przyspieszać wykorzystywanie AI jako broni. 
+
+To drugie wymaga [wspólnego kształtowania kultury etycznej](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) budującego więzi emocjonalne i trwałe, wspólne wartości _w organizacjach z branży. Wymaga to silniejszego zakorzenienia_ bardziej sformalizowanych kultur etyki danych [w organizacjach, tak aby](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) każdy _mógł_ pociągnąć za linkę Andon [i zgłosić wątpliwości etyczne na wczesnym etapie](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (procesu) oraz uznać _oceny etyczne_ (np. podczas rekrutacji) za podstawowe kryterium tworzenia zespołów w projektach AI.
 
 ---
+
 ## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
-## Przegląd i samodzielna nauka
 
-Kursy i książki pomagają w zrozumieniu podstawowych koncepcji etycznych i wyzwań, podczas gdy studia przypadków i narzędzia pomagają w stosowaniu praktyk etycznych w rzeczywistych kontekstach. Oto kilka zasobów na początek.
-* [Machine Learning For Beginners](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - lekcja o sprawiedliwości od Microsoft.
-* [Zasady Odpowiedzialnej AI](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) - darmowa ścieżka edukacyjna od Microsoft Learn.
-* [Etyka i Data Science](https://resources.oreilly.com/examples/0636920203964) - eBook od O'Reilly (M. Loukides, H. Mason i in.)
-* [Etyka w Data Science](https://www.coursera.org/learn/data-science-ethics#syllabus) - kurs online od Uniwersytetu Michigan.
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - studia przypadków od Uniwersytetu Teksasu.
+## Powtórka i samodzielna nauka 
 
-# Zadanie
+Kursy i książki pomagają zrozumieć podstawowe pojęcia i wyzwania etyczne, a studia przypadków i narzędzia — praktyczne zastosowanie etyki w realnym świecie. Oto kilka materiałów na początek.
+
+* [Uczenie maszynowe dla początkujących](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) — lekcja o sprawiedliwości od Microsoftu.
+* [Zasady odpowiedzialnej AI](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) — bezpłatna ścieżka edukacyjna w Microsoft Learn.
+* [Etyka i nauka o danych](https://resources.oreilly.com/examples/0636920203964) — e-book O’Reilly’ego (M. Loukides, H. Mason i in.)
+* [Etyka w nauce o danych](https://www.coursera.org/learn/data-science-ethics#syllabus) — kurs online Uniwersytetu Michigan.
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) — studia przypadków Uniwersytetu Teksańskiego.
+
+## Zadanie
 
 [Napisz studium przypadku dotyczące etyki danych](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

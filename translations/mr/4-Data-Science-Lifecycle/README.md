@@ -1,21 +1,23 @@
-# डेटा सायन्स जीवनचक्र
+# डेटा विज्ञानाचे जीवनचक्र
 
-![communication](../../../translated_images/mr/communication.06d8e2a88d30d168.webp)
-> फोटो <a href="https://unsplash.com/@headwayio?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">हेडवे</a> यांनी <a href="https://unsplash.com/s/photos/communication?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">अनस्प्लॅश</a> वर घेतला आहे
+![संवाद](../../../translated_images/mr/communication.06d8e2a88d30d168.webp)
+> छायाचित्र <a href="https://unsplash.com/@headwayio?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Headway</a> द्वारे <a href="https://unsplash.com/s/photos/communication?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-या धड्यांमध्ये, तुम्ही डेटा सायन्स जीवनचक्राच्या काही पैलूंवर चर्चा कराल, ज्यामध्ये डेटाचे विश्लेषण आणि संवाद यांचा समावेश आहे.
+या धड्यांमध्ये, तुम्ही डेटा विज्ञानाच्या जीवनचक्रातील काही पैलूंचा अभ्यास कराल, ज्यात डेटाचे विश्लेषण आणि त्यासंबंधी संवाद यांचा समावेश आहे.
 
-### विषय
+## विषय
 
 1. [परिचय](14-Introduction/README.md)
 2. [विश्लेषण](15-analyzing/README.md)
 3. [संवाद](16-communication/README.md)
 
-### श्रेय
+## श्रेय
 
-हे धडे ❤️ सह [जालेन मॅक्गी](https://twitter.com/JalenMCG) आणि [जॅस्मिन ग्रीनवे](https://twitter.com/paladique) यांनी लिहिले आहेत
+हे धडे ❤️ सह लिहिले आहेत: [Jalen McGee](https://twitter.com/JalenMCG) आणि [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**अस्वीकरण**:  
-हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) वापरून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी कृपया लक्षात ठेवा की स्वयंचलित भाषांतरे त्रुटी किंवा अचूकतेच्या अभावाने युक्त असू शकतात. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर करून उद्भवलेल्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

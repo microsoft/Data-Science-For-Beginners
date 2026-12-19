@@ -1,39 +1,20 @@
-# Ülesanne: Andmeteaduse stsenaariumid
+# Viide: andmeteaduse stsenaariumid
 
-Selles esimeses ülesandes palume teil mõelda mõnele päriselulisele protsessile või probleemile erinevates valdkondades ja sellele, kuidas saaksite seda parandada andmeteaduse protsessi abil. Mõelge järgmistele punktidele:
+Need on võimalikud lähenemisviisid, mitte juhised isikuandmete kogumiseks. Kasulik vastus algab küsimusest ja kogub ainult seda, mida sellele vastamiseks vaja on.
 
-1. Milliseid andmeid saab koguda?
-1. Kuidas neid andmeid koguda?
-1. Kuidas andmeid salvestada? Kui suured need andmed tõenäoliselt on?
-1. Milliseid teadmisi võiks nendest andmetest saada? Milliseid otsuseid saaks nende andmete põhjal teha?
+| Valdkond | Küsimus ja minimaalselt vajalikud andmed | Kogumine ja säilitamine | Võimalikud järeldused ja piirangud | Kaitsemeetmed |
+|---|---|---|---|---|
+| Haridus | Millised mõisted vajavad selgemat selgitust? Koguge soovi korral anonüümset tagasisidet ja koondage viktoriiniküsimuste tulemused. | Pakkuge ligipääsetavaid tagasisidevorme; säilitage koondarve piiratud juurdepääsuga tabelis ja kustutage algsed vastused pärast ülevaatamist. | Tehke kindlaks raskesti mõistetavad teemad, mitte „nõrgad õpilased“. Ainuüksi kohaloleku ja hinnete põhjal ei saa põhjust kindlaks teha; osalemist võivad mõjutada töö, puue ja hoolduskohustused. | Ärge kasutage näotuvastust, seadmete jälgimist ega avalikke kohaloleku edetabeleid. Vältige väikseid rühmi, mis võivad isikud tuvastatavaks muuta; pakkuge võimalust vastata ka digivahendeid kasutamata. |
+| Vaktsineerimine | Millised kliinikute vastuvõtuajad on alakasutatud? Kasutage koondandmeid broneeringute, saadavuse ja ooteaegade kohta piisavalt suure piirkonna lõikes. | Kasutage volitatud kliinikute koondandmeid; hoidke töökorralduslikke andmeid eraldi, piiratud juurdepääsuga ja kindlaks määratud säilitustähtajaga. | Kohandage kliinikute lahtiolekuaegu või korraldage ligipääsetav transport; vähene broneeringute arv ei tõenda soovimatust vaktsineerida. | Ärge avaldage üksikisikute terviseandmeid ega karistage inimesi oletatava vaktsineerituse põhjal. Arutage kogukonnaga ligipääsutõkkeid. |
+| Tootlikkus | Millal tunnen, et suudan kõige paremini keskenduda? Märkige vabatahtlikult üles ülesannetele kulunud aeg ja üldine energiatase. | Isiklikus seadmes hoitav arvutustabel, mida vaatan igal nädalal üle ja kustutan, kui sellest enam kasu pole. | Võrrelge enda mustreid, väitmata, et kõigile sobib sama parim ajakava või et täheldatud seos on põhjuslik. | Ärge jälgige töökaaslaste ekraane, sõnumeid ega seadmeid; vältige teiste inimeste andmete talletamist. |
 
-Proovige mõelda kolmele erinevale probleemile/protsessile ja kirjeldage iga valdkonna puhul ülaltoodud punkte.
+## Hindamine
 
-Siin on mõned probleemivaldkonnad ja probleemid, mis aitavad teil mõtteid käivitada:
-
-1. Kuidas saaks andmeid kasutada laste haridusprotsessi parandamiseks koolides?
-1. Kuidas saaks andmeid kasutada vaktsineerimise kontrollimiseks pandeemia ajal?
-1. Kuidas saaks andmeid kasutada selleks, et tagada tööalane produktiivsus?
-
-## Juhised
-
-Täitke järgmine tabel (vajadusel asendage soovitatud probleemivaldkonnad enda omadega):
-
-| Probleemivaldkond | Probleem | Milliseid andmeid koguda | Kuidas andmeid salvestada | Milliseid teadmisi/otsuseid saame teha | 
-|-------------------|----------|--------------------------|---------------------------|----------------------------------------|
-| Haridus | Ülikoolis on loengutel tavaliselt madal osalus ja meil on hüpotees, et loengutel osalevad tudengid teevad eksamitel keskmiselt paremini. Soovime osalust stimuleerida ja hüpoteesi testida. | Saame jälgida osalust turvakaamera klassis tehtud piltide kaudu või jälgida tudengite mobiiltelefonide bluetooth/wifi aadresse klassis. Eksamiandmed on juba ülikooli andmebaasis olemas. | Kui jälgime turvakaamera pilte, peame salvestama mõned (5–10) fotod loengu ajal (struktureerimata andmed) ja seejärel kasutama AI-d tudengite nägude tuvastamiseks (muutes andmed struktureeritud vormiks). | Saame arvutada iga tudengi keskmise osalusprotsendi ja vaadata, kas eksamitulemuste vahel on korrelatsioon. Korrelatsioonist räägime rohkem [tõenäosuse ja statistika](../../04-stats-and-probability/README.md) osas. Tudengite osaluse stimuleerimiseks saame avaldada iganädalase osaluse reitingu kooli portaalis ja loosida auhindu nende seas, kellel on kõrgeim osalus. |
-| Vaktsineerimine | | | | |
-| Produktiivsus | | | | |
-
-> *Pakume ainult ühe vastuse näitena, et saaksite aimu, mida selles ülesandes oodatakse.*
-
-## Hindamiskriteeriumid
-
-Näidiskvaliteet | Piisav | Vajab parandamist
---- | --- | -- |
-Oskas tuvastada mõistlikud andmeallikad, andmete salvestamise viisid ja võimalikud otsused/teadmised kõigi probleemivaldkondade jaoks | Mõned lahenduse aspektid ei ole üksikasjalikud, andmete salvestamist ei ole arutatud, vähemalt 2 probleemivaldkonda on kirjeldatud | Kirjeldatud on ainult osa andmelahendusest, käsitletud on ainult ühte probleemivaldkonda.
+Täielik vastus käsitleb kolme valdkonda, põhjendab andmete kogumist ja säilitamist ning ütleb, mida andmed **ei suuda** kindlaks teha, ning käsitleb nõusolekut, andmete minimeerimist, ligipääsetavust ja säilitamist. Alternatiivsed lahendused on teretulnud, kui nende kompromisse selgitatakse.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

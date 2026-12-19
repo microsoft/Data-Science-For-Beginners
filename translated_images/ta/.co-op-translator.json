@@ -1,1094 +1,1276 @@
 {
   "00-Roadmap.4905d6567dff4753.webp": {
-    "original_hash": "ecf8b739e8b862f9c4dac338bd614aa7",
-    "translation_date": "2026-01-16T22:28:07+00:00",
+    "original_hash": "b470361abe269760e47e5e1d10a4daca1c40e520087e3cef083a0261c41ed48e",
+    "translation_date": "2026-12-18T16:42:40+00:00",
     "source_file": "sketchnotes/00-Roadmap.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "00-Title.8af36cd35da1ac55.webp": {
-    "original_hash": "533863b4c050b07b1d90ecb948237ffc",
-    "translation_date": "2026-01-16T22:31:22+00:00",
+    "original_hash": "32bb9510ea63825c29f8649684e830dd0fcef4ade5dc5e8316d5ec4dd9ee2e42",
+    "translation_date": "2026-12-18T16:50:21+00:00",
     "source_file": "sketchnotes/00-Title.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "01-Definitions.1b14ddc9525dc0d9.webp": {
-    "original_hash": "56648d71e5fb4865d3f621010f220582",
-    "translation_date": "2026-01-16T22:31:16+00:00",
+    "original_hash": "fc62fb0fc311d26861a2c96469fab0c6a5f1bd563afbceb32593e8a5febc8a58",
+    "translation_date": "2026-12-18T16:58:51+00:00",
     "source_file": "sketchnotes/01-Definitions.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "02-Ethics.728d166895302ab0.webp": {
-    "original_hash": "005bd88e9721003310c7b2f17dd0e35a",
-    "translation_date": "2026-01-16T22:35:05+00:00",
+    "original_hash": "d551567543ad3d86af5546ad21fe280632e3d6abfd2150e6dd768eb37a64f120",
+    "translation_date": "2026-12-18T16:57:21+00:00",
     "source_file": "sketchnotes/02-Ethics.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "03-DefiningData.f800817186949e07.webp": {
-    "original_hash": "8c60eda506de75c669370430aa8ecc00",
-    "translation_date": "2026-01-16T22:32:40+00:00",
+    "original_hash": "ee1a493a27f5ebd250a9e011d8fb83cce5653bfb7571047bbda8ac0299ab187e",
+    "translation_date": "2026-12-18T16:54:26+00:00",
     "source_file": "sketchnotes/03-DefiningData.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "04-Statistics-Probability.cfc569d84a9f1867.webp": {
-    "original_hash": "2ee100d33c054ce8a39267530f23377c",
-    "translation_date": "2026-01-16T22:35:14+00:00",
+    "original_hash": "969323278b190944541a9664f6220e542bf427b77aacec088adab4d7f79ae175",
+    "translation_date": "2026-12-18T16:47:09+00:00",
     "source_file": "sketchnotes/04-Statistics-Probability.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "05-RelationalData.af50f5a3e50f7456.webp": {
-    "original_hash": "e4e0576bddd38fe9a4bd941f73d6de3b",
-    "translation_date": "2026-01-16T22:26:31+00:00",
+    "original_hash": "61a0f581066cc313d2d3bda0a5a93f3b404392b002612a53e9e15d839f06df21",
+    "translation_date": "2026-12-18T16:45:44+00:00",
     "source_file": "sketchnotes/05-RelationalData.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "06-NoSQL.42a91ea0cd5769fe.webp": {
-    "original_hash": "f5873c65a3a544e1b1a94417c5ee55c8",
-    "translation_date": "2026-01-16T22:30:45+00:00",
+    "original_hash": "5229e2cfa815d7343f465058b4eb4ba3617b0832bf18fe3cf296bf59a2e82f09",
+    "translation_date": "2026-12-18T16:46:13+00:00",
     "source_file": "sketchnotes/06-NoSQL.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "07-WorkWithPython.8bf4a5013718bef9.webp": {
-    "original_hash": "5cbac0986c16de6e4347ed8e6ae6f9c3",
-    "translation_date": "2026-01-16T22:33:26+00:00",
+    "original_hash": "562e095ba0d49aeb8d41deb114bfcf43de776f0670b086641c0827a2612cdc32",
+    "translation_date": "2026-12-18T16:47:37+00:00",
     "source_file": "sketchnotes/07-WorkWithPython.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "08-DataPreparation.e3b185c37958e964.webp": {
-    "original_hash": "0201767bfac86b208c4c9de0fce95141",
-    "translation_date": "2026-01-16T22:25:55+00:00",
+    "original_hash": "9aea08b1f85fa67c93d9df3b02f88476bdc8cea961576d2f5f34d439e3efcb3b",
+    "translation_date": "2026-12-18T16:51:51+00:00",
     "source_file": "sketchnotes/08-DataPreparation.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "09-Visualizing-Quantities.5c846edd805a5238.webp": {
-    "original_hash": "63def3198fdcbc1a6b9ef585745a82c8",
-    "translation_date": "2026-01-16T22:34:30+00:00",
+    "original_hash": "d9f9a016d286c437f050f48a7f1cfc7acce987c4d8098850ab843b01e73586f5",
+    "translation_date": "2026-12-18T16:41:28+00:00",
     "source_file": "sketchnotes/09-Visualizing-Quantities.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "1.0b520df6a0d9d3c4.webp": {
-    "original_hash": "54586a26505aae6cbcc8962a2852b277",
-    "translation_date": "2026-01-16T22:25:44+00:00",
+    "original_hash": "fe11f50ae28d89ae294a11c948873c8d5a34c08496c65b2be2ee9b5f3e11bf8d",
+    "translation_date": "2026-12-18T16:59:12+00:00",
     "source_file": "images/1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "10-Visualizing-Distributions.8097fd8abd7221a1.webp": {
-    "original_hash": "885512a64dcab7202c5a53cbde907da2",
-    "translation_date": "2026-01-16T22:26:14+00:00",
+    "original_hash": "71729b4d2d3a0c27671f20fe511b508931774993b7ec30a944690b118109e585",
+    "translation_date": "2026-12-18T16:53:53+00:00",
     "source_file": "sketchnotes/10-Visualizing-Distributions.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "11-Visualizing-Proportions.3e82f24af94d206e.webp": {
-    "original_hash": "e7f8f167d209a389c3100d3ac210b69d",
-    "translation_date": "2026-01-16T22:31:56+00:00",
+    "original_hash": "1245ace841c3c5f181258acbb8968e5539efa3a2f29cc05b69d6151a95b7cb77",
+    "translation_date": "2026-12-18T16:56:45+00:00",
     "source_file": "sketchnotes/11-Visualizing-Proportions.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "12-Visualizing-Relationships.4466f9bd260f03dd.webp": {
-    "original_hash": "10d06245ecbdc48880e555f03a62f64c",
-    "translation_date": "2026-01-16T22:30:29+00:00",
+    "original_hash": "4d663b8c21e2e4044bd1bb4e57c7f301e5f2eb20aa0e66d6bd1294e6ebde6cf6",
+    "translation_date": "2026-12-18T16:40:54+00:00",
     "source_file": "sketchnotes/12-Visualizing-Relationships.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "13-MeaningfulViz.4db6f1997e519908.webp": {
-    "original_hash": "6d0db913181bac3b1aebc649e843ddb3",
-    "translation_date": "2026-01-16T22:35:27+00:00",
+    "original_hash": "b2ff40a8f5e0352185940cc677d5198e3e714c55fa7709f0ada1cff607c5f2c1",
+    "translation_date": "2026-12-18T16:44:49+00:00",
     "source_file": "sketchnotes/13-MeaningfulViz.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp": {
-    "original_hash": "96cbd264a85530f5876c353b2e57956d",
-    "translation_date": "2026-01-16T22:31:34+00:00",
+    "original_hash": "c7409e941dd1cd5af9c6035bbd2ee5c35411cb590476f9dbc72b7e3c27f35055",
+    "translation_date": "2026-12-18T16:55:00+00:00",
     "source_file": "sketchnotes/14-DataScience-Lifecycle.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "15-Analyzing.b501f3dbdc958f6f.webp": {
-    "original_hash": "973333ac82d2472591675e2b93afc87e",
-    "translation_date": "2026-01-16T22:35:46+00:00",
+    "original_hash": "c1dd45743329b43afcd7abe6ba8dd366ca12d565eded29d8d0f225adb0a67b6f",
+    "translation_date": "2026-12-18T16:40:15+00:00",
     "source_file": "sketchnotes/15-Analyzing.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "16-Communicating.f1d29cd7984442a4.webp": {
-    "original_hash": "9a65542ddae4e103ab2a665fe65629ce",
-    "translation_date": "2026-01-16T22:26:45+00:00",
+    "original_hash": "f553c2375e9fa6ad80e4ebe010c2e5d962ca350fa37d31266ef30bba33ae65c9",
+    "translation_date": "2026-12-18T16:46:39+00:00",
     "source_file": "sketchnotes/16-Communicating.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "17-DataScience-Cloud.0df76ac874805c14.webp": {
-    "original_hash": "221a9e5d40e6f47fe793f175a8754ae0",
-    "translation_date": "2026-01-16T22:34:48+00:00",
+    "original_hash": "c49877b89a38c6c77fa78206898cea957a851dbb033c97abf939aebdcf2a8d80",
+    "translation_date": "2026-12-18T16:55:48+00:00",
     "source_file": "sketchnotes/17-DataScience-Cloud.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "18-DataScience-Cloud.3a7292e8182b74eb.webp": {
-    "original_hash": "c1094124ae2e325016c6ddcb95599c7a",
-    "translation_date": "2026-01-16T22:34:05+00:00",
+    "original_hash": "25b06cb7c87caaf75aabc8f51abb7d34a73b2acdcad06f9538b283ef250a3f66",
+    "translation_date": "2026-12-18T16:48:21+00:00",
     "source_file": "sketchnotes/18-DataScience-Cloud.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "19-DataScience-Cloud.177b38fb86301fc6.webp": {
-    "original_hash": "78eb918c3512a018c0d99a217bc72038",
-    "translation_date": "2026-01-16T22:33:40+00:00",
+    "original_hash": "0dec1455784fcfaf4bf7abd17e074bcc0666a46812aef8a4d56c37c6fac76050",
+    "translation_date": "2026-12-18T16:49:44+00:00",
     "source_file": "sketchnotes/19-DataScience-Cloud.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "20-DataScience-Humanities.1d1a155f4d12a667.webp": {
-    "original_hash": "1458acca113e1f3c64fb18d6a434fb5c",
-    "translation_date": "2026-01-16T22:32:56+00:00",
+    "original_hash": "245a6bf420274fe4e5f4546f33eb7effa2a5179fdc703dee1bb499ebc455277e",
+    "translation_date": "2026-12-18T16:50:46+00:00",
     "source_file": "sketchnotes/20-DataScience-Humanities.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "20-DataScience-RealWorld.976976229ee11342.webp": {
-    "original_hash": "ff1861c005ea9fe7644777c4069008b9",
-    "translation_date": "2026-01-16T22:31:00+00:00",
+    "original_hash": "2b4017bb37898ddb062ea7cbc47bf7f41067f93883168092847ac91ccc2120da",
+    "translation_date": "2026-12-18T16:57:57+00:00",
     "source_file": "sketchnotes/20-DataScience-RealWorld.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "20-DataScience-Research.da434814c51b4ef8.webp": {
-    "original_hash": "c1d7c67564ad6767200da0cab95eeb52",
-    "translation_date": "2026-01-16T22:32:21+00:00",
+    "original_hash": "64cfe2956d26c751512917c715dff655a7d846a4976e6a38db3c1ac57f56d1ce",
+    "translation_date": "2026-12-18T16:52:49+00:00",
     "source_file": "sketchnotes/20-DataScience-Research.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "20-DataScience-Sustainability.d4097bc684431da6.webp": {
-    "original_hash": "966e2a6eea920d7cb30a343e0bf5c856",
-    "translation_date": "2026-01-16T22:33:12+00:00",
+    "original_hash": "2d98c93315a34be493cef05e1f279c619b4b6d6a0788a244472e607827bd60a3",
+    "translation_date": "2026-12-18T16:44:08+00:00",
     "source_file": "sketchnotes/20-DataScience-Sustainability.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "2D-wb.ae22fdd33936507a.webp": {
-    "original_hash": "621c501b663b89b0739ff0a3d89324d4",
-    "translation_date": "2026-01-16T22:50:30+00:00",
+    "original_hash": "59c4076db65be8b22e028e171a420aaf8a281c8ae56d3f4e829fd82ea3ce6005",
+    "translation_date": "2026-12-18T17:40:28+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/2D-wb.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "2D.b3342157139dd804.webp": {
-    "original_hash": "43f6f9ba817c493c2f38383fb22df3ff",
-    "translation_date": "2026-01-16T22:50:33+00:00",
+    "original_hash": "99150e04663c7c32c75f09dd64414e3a304084c119139da39fbfaa5791517a13",
+    "translation_date": "2026-12-18T17:38:06+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/2D.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "2d-plot.c504786f439bd7eb.webp": {
-    "original_hash": "b5a6251e8480b8dbcf6ca9972efd2a94",
-    "translation_date": "2026-01-16T22:54:11+00:00",
+    "original_hash": "ea3c5b210f3eabe214a76311a60ac063087e9021b3907e64da496b84ce8f01dd",
+    "translation_date": "2026-12-18T17:29:29+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/images/2d-plot.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "3d.0cec12bcc60f0ce7.webp": {
-    "original_hash": "24efe448af156c5520372b9b554a2c89",
-    "translation_date": "2026-01-16T22:53:45+00:00",
+    "original_hash": "0a46b8e145e42b6ec52a9a85568787e96aaea604d97626ab0ecc1e5b3447708d",
+    "translation_date": "2026-12-18T17:23:27+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/images/3d.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "3d.db1734c151eee87d.webp": {
-    "original_hash": "24efe448af156c5520372b9b554a2c89",
-    "translation_date": "2026-01-16T22:59:03+00:00",
+    "original_hash": "0a46b8e145e42b6ec52a9a85568787e96aaea604d97626ab0ecc1e5b3447708d",
+    "translation_date": "2026-12-18T17:32:04+00:00",
     "source_file": "3-Data-Visualization/R/13-meaningful-vizualizations/images/3d.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "CRISP-DM.8bad2b4c66e62aa7.webp": {
-    "original_hash": "eac24034dc4554b1292c0c035a852548",
-    "translation_date": "2026-01-16T22:45:35+00:00",
+    "original_hash": "46d941d56be6a16a1a2d6a5b33968c854ef2a7f9b331f7996ac63cef61c00a3d",
+    "translation_date": "2026-12-18T17:14:42+00:00",
     "source_file": "4-Data-Science-Lifecycle/14-Introduction/images/CRISP-DM.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp": {
-    "original_hash": "25abf3baadac4535fac2aa1c8794f537",
-    "translation_date": "2026-01-16T22:57:04+00:00",
+    "original_hash": "80dfb59ea554cf3a0a502b9fd5e45dd468b20882f53e7283c2a339bdeb0e864c",
+    "translation_date": "2026-12-18T17:28:22+00:00",
     "source_file": "3-Data-Visualization/R/09-visualization-quantities/images/MaxWingspan-lineplot-improved.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "MaxWingspan-lineplot.b12169f99d26fdd2.webp": {
-    "original_hash": "8a0744b5301a1c4dc64b580728b5771a",
-    "translation_date": "2026-01-16T22:56:25+00:00",
+    "original_hash": "56f597bbe18ee033aa2fe56594de76873018317d4356ebaaea28e95bd032ec47",
+    "translation_date": "2026-12-18T17:25:20+00:00",
     "source_file": "3-Data-Visualization/R/09-visualization-quantities/images/MaxWingspan-lineplot.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp": {
-    "original_hash": "c5b4723c8624caa7463c66fd7278854e",
-    "translation_date": "2026-01-16T22:58:11+00:00",
+    "original_hash": "3c9f29fd08f408cc99ad8ad35634919b43d93f52f4c6667e210f086d91c898f8",
+    "translation_date": "2026-12-18T17:28:13+00:00",
     "source_file": "3-Data-Visualization/R/09-visualization-quantities/images/MaxWingspan-scatterplot-improved.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "MaxWingspan-scatterplot.60dc9e0e19d32700.webp": {
-    "original_hash": "58de03db6718a04f8e61e2405ea2b502",
-    "translation_date": "2026-01-16T22:56:30+00:00",
+    "original_hash": "49a84ac989ee8a73974601c08c96a8bc566e8c0503d6a085304b4831eff4c3e0",
+    "translation_date": "2026-12-18T17:27:13+00:00",
     "source_file": "3-Data-Visualization/R/09-visualization-quantities/images/MaxWingspan-scatterplot.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "aml-1.67281a85d3a1e2f3.webp": {
-    "original_hash": "130c64f0112c117a400926da0bbaf090",
-    "translation_date": "2026-01-16T22:44:56+00:00",
+    "original_hash": "272b04d12f1073de83251b9572b763d9d39419538d0c460d578bef69a6c05789",
+    "translation_date": "2026-12-18T17:03:52+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "aml-2.c9fb9cffb39ccbbe.webp": {
-    "original_hash": "703a44252eca61e2b68c1365f4beb179",
-    "translation_date": "2026-01-16T22:39:24+00:00",
+    "original_hash": "900aca5797c266f17fa3569f057029173feac8ccf116a09414fd34e667ff08f4",
+    "translation_date": "2026-12-18T17:01:44+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "aml-3.a7952e4295f38cc6.webp": {
-    "original_hash": "33433e94fe719f0e4104ad809338f91d",
-    "translation_date": "2026-01-16T22:39:08+00:00",
+    "original_hash": "89ae4f9c7083d4424647006f96aa66ace23c566302d60ef38f68cc44e408c4c6",
+    "translation_date": "2026-12-18T17:04:15+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "aml-4.7a627e09cb6f16d0.webp": {
-    "original_hash": "983ad36543a02fffcb8f05fb94e09ef4",
-    "translation_date": "2026-01-16T22:40:45+00:00",
+    "original_hash": "b16c2f5ac29efbb3e526752f4beff54bd08d5c85525e8cd98fa957e9cb71029c",
+    "translation_date": "2026-12-18T17:08:06+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bad-chart-1.596bc93425a8ac30.webp": {
-    "original_hash": "394d6720cc6661b80f93ec4f9ae5188b",
-    "translation_date": "2026-01-16T22:58:20+00:00",
+    "original_hash": "0668591f192457fd72aee45c655f9cdf037ec2fd97ac2574c628d5bca723805f",
+    "translation_date": "2026-12-18T17:31:06+00:00",
     "source_file": "3-Data-Visualization/R/13-meaningful-vizualizations/images/bad-chart-1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bad-chart-1.93130f495b748bed.webp": {
-    "original_hash": "394d6720cc6661b80f93ec4f9ae5188b",
-    "translation_date": "2026-01-16T22:52:58+00:00",
+    "original_hash": "0668591f192457fd72aee45c655f9cdf037ec2fd97ac2574c628d5bca723805f",
+    "translation_date": "2026-12-18T17:22:26+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bad-chart-2.62edf4d2f30f4e51.webp": {
-    "original_hash": "29dbd98b3baae6e5b31bf42b72d9c54c",
-    "translation_date": "2026-01-16T22:58:54+00:00",
+    "original_hash": "270714010e35c3de5bc87746abe5de111a146c1c51048691e526d9ec4126b5a3",
+    "translation_date": "2026-12-18T17:33:12+00:00",
     "source_file": "3-Data-Visualization/R/13-meaningful-vizualizations/images/bad-chart-2.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bad-chart-2.c20e36dd4e6f617c.webp": {
-    "original_hash": "29dbd98b3baae6e5b31bf42b72d9c54c",
-    "translation_date": "2026-01-16T22:53:34+00:00",
+    "original_hash": "270714010e35c3de5bc87746abe5de111a146c1c51048691e526d9ec4126b5a3",
+    "translation_date": "2026-12-18T17:24:35+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-2.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bad-chart-3.6865d0afac4108d7.webp": {
-    "original_hash": "80f955c8f50661e029730e9b06959c0b",
-    "translation_date": "2026-01-16T22:53:06+00:00",
+    "original_hash": "ed100223f199e694f1e113bab19466187ed48923f1af88ba1e8ffc482e397e62",
+    "translation_date": "2026-12-18T17:23:09+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-3.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bad-chart-3.e201e2e915a230bc.webp": {
-    "original_hash": "80f955c8f50661e029730e9b06959c0b",
-    "translation_date": "2026-01-16T22:58:28+00:00",
+    "original_hash": "ed100223f199e694f1e113bab19466187ed48923f1af88ba1e8ffc482e397e62",
+    "translation_date": "2026-12-18T17:31:48+00:00",
     "source_file": "3-Data-Visualization/R/13-meaningful-vizualizations/images/bad-chart-3.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bad-chart-4.68cfdf4011b45447.webp": {
-    "original_hash": "99bbd8d60d515f46157ca3e284b6cbdd",
-    "translation_date": "2026-01-16T22:53:54+00:00",
+    "original_hash": "68b1206c39031668073c5906c8a6962ed0e8a26d4809c17d43757b68b4641f6a",
+    "translation_date": "2026-12-18T17:22:49+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/images/bad-chart-4.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bad-chart-4.8872b2b881ffa96c.webp": {
-    "original_hash": "99bbd8d60d515f46157ca3e284b6cbdd",
-    "translation_date": "2026-01-16T22:59:11+00:00",
+    "original_hash": "68b1206c39031668073c5906c8a6962ed0e8a26d4809c17d43757b68b4641f6a",
+    "translation_date": "2026-12-18T17:31:27+00:00",
     "source_file": "3-Data-Visualization/R/13-meaningful-vizualizations/images/bad-chart-4.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bee.0aa1d91132b12e3a.webp": {
-    "original_hash": "107a59a0fdfa76d213eacf0f46df0292",
-    "translation_date": "2026-01-16T22:49:45+00:00",
+    "original_hash": "06d24295e8f3c17fdc740e9cd1c23e9cd5e7718212df04b64b6d629aed0a2dd5",
+    "translation_date": "2026-12-18T17:14:59+00:00",
     "source_file": "3-Data-Visualization/images/bee.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bodymass-per-order.9d2b065dd931b928.webp": {
-    "original_hash": "b009aeba10679cfeb880d3869e7d1db2",
-    "translation_date": "2026-01-16T22:54:43+00:00",
+    "original_hash": "f1985f03b7ef25596b6815dd45617f2f9dd61d58107ff7da8d6fc3761b8d8e52",
+    "translation_date": "2026-12-18T17:30:50+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/images/bodymass-per-order.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "bodymass-smooth.d31ce526d82b0a1f.webp": {
-    "original_hash": "9e0c8215e2ce2cc7120491a79559a907",
-    "translation_date": "2026-01-16T22:54:24+00:00",
+    "original_hash": "87b198d05ca00bf43d45ffd84ba1d75799c28cc1dd94b635309245c9bdf2a0a1",
+    "translation_date": "2026-12-18T17:30:29+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/images/bodymass-smooth.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "boxplot_byrole.036b27a1c3f52d42.webp": {
-    "original_hash": "1193ef907e122e99637e73ef9f83d2a5",
-    "translation_date": "2026-01-16T22:37:43+00:00",
+    "original_hash": "6d0d16f689d3518b587987462c6038da2dd0dfd90d9edd65419b751ee639afca",
+    "translation_date": "2026-12-18T17:54:45+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/images/boxplot_byrole.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "boxplot_explanation.4039b7de08780fd4.webp": {
-    "original_hash": "18e16e4144706f7e9006fc2ff958e622",
-    "translation_date": "2026-01-16T22:37:01+00:00",
+    "original_hash": "782590a4eed4f82339aa2bbc509bf9f5c82840f7578a318d2822a587b4345767",
+    "translation_date": "2026-12-18T17:54:08+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/images/boxplot_explanation.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "busing.7b9e3b41cd4b981c.webp": {
-    "original_hash": "2140ccbfc39ce661cb76aac08602d9fe",
-    "translation_date": "2026-01-16T22:53:14+00:00",
+    "original_hash": "4d4b04bf0138781b712635e41c030f5c02a7366c90f400bcece74ffb52e51902",
+    "translation_date": "2026-12-18T17:24:54+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/images/busing.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "busing.8157cf1bc89a3f65.webp": {
-    "original_hash": "2140ccbfc39ce661cb76aac08602d9fe",
-    "translation_date": "2026-01-16T22:58:36+00:00",
+    "original_hash": "4d4b04bf0138781b712635e41c030f5c02a7366c90f400bcece74ffb52e51902",
+    "translation_date": "2026-12-18T17:33:29+00:00",
     "source_file": "3-Data-Visualization/R/13-meaningful-vizualizations/images/busing.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "category-counts-02.0b9a0a4de42275ae.webp": {
-    "original_hash": "d0ebdd74049aa407805cb1b28d9d5075",
-    "translation_date": "2026-01-16T23:00:20+00:00",
+    "original_hash": "1d2dcea85915dd3c0d40a81d469547bd311e9cece59c93abedd1744a273d9f49",
+    "translation_date": "2026-12-18T17:20:45+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "category-counts.abee8188c4c9b6f0.webp": {
-    "original_hash": "3b55836da9e8a6b487c6657b01156a99",
-    "translation_date": "2026-01-16T22:59:40+00:00",
+    "original_hash": "5db37ab4c8c694b520309d387db35f09705a42082198d2e0b95cbe33be3d6ea0",
+    "translation_date": "2026-12-18T17:19:53+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/category-counts.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "category-length-02.7304bf519375c980.webp": {
-    "original_hash": "2638d345ceee48d8c40a54f6388c8caa",
-    "translation_date": "2026-01-16T22:59:52+00:00",
+    "original_hash": "5d8147afb43fc31f1f06975bb7bf8fd1c0f3697fcba33f9a7f4bc381e9fb454e",
+    "translation_date": "2026-12-18T17:21:33+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/category-length-02.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "category-length.7e34c296690e85d6.webp": {
-    "original_hash": "f5c753a1fe65d51b8cc15b8b46c6d4e6",
-    "translation_date": "2026-01-16T22:56:46+00:00",
+    "original_hash": "63524e75d7150264f996cfee7f1e3eb8ebf6355c483da611faa760d9efb65bf7",
+    "translation_date": "2026-12-18T17:25:47+00:00",
     "source_file": "3-Data-Visualization/R/09-visualization-quantities/images/category-length.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "category-length.b0d9a0208a7b3713.webp": {
-    "original_hash": "990ba20663dfb1d5bc21e39b9162f412",
-    "translation_date": "2026-01-16T22:59:37+00:00",
+    "original_hash": "4add65941b97cecc2f74685012e07deea4c25148a4c25876e8c9b4c2f72ff0d3",
+    "translation_date": "2026-12-18T17:15:34+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/category-length.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "cloud-picture.f5526de3c6c6387b.webp": {
-    "original_hash": "112d96f85f2037814d2df8b88267a595",
-    "translation_date": "2026-01-16T22:37:51+00:00",
+    "original_hash": "023fcaa255a39b2c6a667284d96559ae52880a90efa42ce8a0e55f8a0a6bf069",
+    "translation_date": "2026-12-18T16:59:42+00:00",
     "source_file": "5-Data-Science-In-Cloud/images/cloud-picture.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "cluster-1.b78cb630bb543729.webp": {
-    "original_hash": "d938d671e7eabf7fbc012cf1987dc43f",
-    "translation_date": "2026-01-16T22:41:47+00:00",
+    "original_hash": "abb5e0fba42eef6217506b1976aba6e36d5ba70dc0b33e969a47c7dd1afa6aa7",
+    "translation_date": "2026-12-18T17:09:13+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "cluster-2.ea30cdbc9f926bb9.webp": {
-    "original_hash": "0486b9eb10e88dc53fc2927c9197cd27",
-    "translation_date": "2026-01-16T22:41:11+00:00",
+    "original_hash": "59d69d9e803c6d21dea4ab5f2ebe20a9b5f5774c8846d27d018b0d5eeef7bde0",
+    "translation_date": "2026-12-18T17:00:50+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "cluster-3.8a334bc070ec173a.webp": {
-    "original_hash": "b440d88eb5ce449ebe780c1edbac221d",
-    "translation_date": "2026-01-16T22:40:07+00:00",
+    "original_hash": "92b09452b1c6537f28830ac7c63039800fbb1f73e02f8b70f7400829f331192b",
+    "translation_date": "2026-12-18T17:02:11+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "columnar-db.ffcfe73c3e9063a8.webp": {
-    "original_hash": "be6caa9571dc877703116566bc1a59d4",
-    "translation_date": "2026-01-16T22:48:07+00:00",
+    "original_hash": "be45107fd927598f05e1d018b97591ad71cec2d1004f8907db27de8af2ef4dad",
+    "translation_date": "2026-12-18T17:49:36+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/columnar-db.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "communication.06d8e2a88d30d168.webp": {
-    "original_hash": "5736c0fd0f68676dbd5b27c5b04f4b48",
-    "translation_date": "2026-01-16T22:45:18+00:00",
+    "original_hash": "86a1ccc5f6d4448946bb1b3a69296951d7b078563b317a68c98c000dc8fa4cec",
+    "translation_date": "2026-12-18T17:12:56+00:00",
     "source_file": "4-Data-Science-Lifecycle/images/communication.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "comparingdata.f486a450d61c7ca5.webp": {
-    "original_hash": "c5f1049b89ea0d7015e420acc0728045",
-    "translation_date": "2026-01-16T22:57:20+00:00",
+    "original_hash": "df6177bca0e1899cfc5c0811df75c4bbb2b38b3e31fe0b56f20d62a702369657",
+    "translation_date": "2026-12-18T17:26:37+00:00",
     "source_file": "3-Data-Visualization/R/09-visualization-quantities/images/comparingdata.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "compute-instance-1.dba347cb199ca499.webp": {
-    "original_hash": "7af64073de557468a0b652e4bcecf2d1",
-    "translation_date": "2026-01-16T22:38:03+00:00",
+    "original_hash": "199e16c49bd8eeb701819d75d9ccec3d52637fe8fd191bce4855b2c0ef9d9cdc",
+    "translation_date": "2026-12-18T17:12:21+00:00",
     "source_file": "5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "consumption-1.700abd196452842a.webp": {
-    "original_hash": "a5ecdcdff30f2d1059763b9ce5abe4eb",
-    "translation_date": "2026-01-16T22:44:10+00:00",
+    "original_hash": "fac795c77c386706a307a8575221b52d38043b801665b2f2b48f40a179b00d2c",
+    "translation_date": "2026-12-18T17:10:25+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "cosmosdb-emulator-explorer.a1c80b1347206fe2.webp": {
-    "original_hash": "cdd5affc23e1edf90e5a1d4d5d0f1f8d",
-    "translation_date": "2026-01-16T22:48:23+00:00",
+    "original_hash": "f9e15f730d8e8f215ee408dd88d10a9dcc0bf0011fbd6d8786e511874934ab74",
+    "translation_date": "2026-12-18T17:50:31+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp": {
-    "original_hash": "4ab74b4d99e8e2a503433a1faf6921be",
-    "translation_date": "2026-01-16T22:47:40+00:00",
+    "original_hash": "565cd27f7138d1316deca7c9d787b94e3a0e3e67e027fa2c7af6ba76b7521fe8",
+    "translation_date": "2026-12-18T17:49:07+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "cosmosdb-emulator-persons.bf640586a7077c89.webp": {
-    "original_hash": "4cf764cdeb46013888dafcd430447f3a",
-    "translation_date": "2026-01-16T22:49:23+00:00",
+    "original_hash": "a8af81fb54abdc3d0bb42070ed32e38e6ca8aaf0324868680a9f4752c5425e86",
+    "translation_date": "2026-12-18T17:49:58+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "covidspread.f3d131c4f1d260ab.webp": {
-    "original_hash": "461f7858f407e9f5b9eb9caf8ca21367",
-    "translation_date": "2026-01-16T22:47:18+00:00",
+    "original_hash": "2a94ffa0c727c10b7c76122b242cf1d7475aed8cfb17d688182bc986c07bf8ab",
+    "translation_date": "2026-12-18T17:47:34+00:00",
     "source_file": "2-Working-With-Data/07-python/images/covidspread.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "covidtreat.b2ba59f57ca45fbc.webp": {
-    "original_hash": "b2b1e40794073c65faa986c5995754c9",
-    "translation_date": "2026-01-16T22:47:07+00:00",
+    "original_hash": "2cf62bdcd26708157f25c9175c4370b1e09f15f8f3f06e49f2155ecaf01fbdc8",
+    "translation_date": "2026-12-18T17:46:33+00:00",
     "source_file": "2-Working-With-Data/07-python/images/covidtreat.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "data-love.a22ef29e6742c852.webp": {
-    "original_hash": "e7fcf82d891c727f86c21960cb63efa6",
-    "translation_date": "2026-01-16T22:46:19+00:00",
+    "original_hash": "150afa4baf9bea6855051022cf409d86eadfbd7dfd67cf6ffc15efaeaf04afad",
+    "translation_date": "2026-12-18T17:45:04+00:00",
     "source_file": "2-Working-With-Data/images/data-love.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "data-science-applications.4e5019cd8790ebac.webp": {
-    "original_hash": "602217d731f1576c21ac91148222cfa1",
-    "translation_date": "2026-01-16T23:01:32+00:00",
+    "original_hash": "57102349fe7bfc27bdc723602d39a83ae7b52460ef4080cf2dbe6c688f8f8232",
+    "translation_date": "2026-12-18T17:44:12+00:00",
     "source_file": "6-Data-Science-In-Wild/20-Real-World-Examples/images/data-science-applications.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "data-science-lifecycle.a1e362637503c4fb.webp": {
-    "original_hash": "594be62e68ef5e92f5447febe91c7794",
-    "translation_date": "2026-01-16T22:45:43+00:00",
+    "original_hash": "5974b250eae4ca0402b8d1e579a18d702359a7a9394f16527ec3b9f60f6f2fcc",
+    "translation_date": "2026-12-18T17:14:19+00:00",
     "source_file": "4-Data-Science-Lifecycle/14-Introduction/images/data-science-lifecycle.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "data.48e22bb7617d8d92.webp": {
-    "original_hash": "1a84026266861a50791b9f952fbab540",
-    "translation_date": "2026-01-16T22:36:00+00:00",
+    "original_hash": "edb49ae56eab95f275ba051701bdd9d57c82165f3abfa1bedde6a0af311bf597",
+    "translation_date": "2026-12-18T17:51:59+00:00",
     "source_file": "1-Introduction/images/data.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dataframe-1.caf409f0c688e84c.webp": {
-    "original_hash": "2ca632a405bd7b501a0e0df0fa55515a",
-    "translation_date": "2026-01-16T22:46:57+00:00",
+    "original_hash": "84ccc53ba29a67b2e3496fe23be5f533cdbd4b251748eb5968412dab9d023bf0",
+    "translation_date": "2026-12-18T17:47:11+00:00",
     "source_file": "2-Working-With-Data/07-python/images/dataframe-1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "datascienceinthecloud.59ffb059a670fb0a.webp": {
-    "original_hash": "d66cf00bfc41a3d1bef7e1d54ac4e03f",
-    "translation_date": "2026-01-16T22:40:30+00:00",
+    "original_hash": "d07ec6f41c0b51b96c29373863ad4a80bdbe1eecfea68608607b631752b249a6",
+    "translation_date": "2026-12-18T17:07:39+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/datascienceinthecloud.jpg",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dataset-1.e86ab4e10907a6e9.webp": {
-    "original_hash": "b742ef1724e601f68a1bdf3f1faa89c6",
-    "translation_date": "2026-01-16T22:41:33+00:00",
+    "original_hash": "98b1aab577ef8d4ab032d38a29d66884096d44c0dda7c24fc2bb96d9728d7063",
+    "translation_date": "2026-12-18T17:06:07+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dataset-2.f58de1c435d5bf9c.webp": {
-    "original_hash": "328c65d45aa937db952093099bc408ce",
-    "translation_date": "2026-01-16T22:43:32+00:00",
+    "original_hash": "d45cca7bcb8a0c2b046b48b8258d08516568e5fa23868a8a182a31ae4abd226a",
+    "translation_date": "2026-12-18T17:00:28+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dataset-3.58db8c0eb783e892.webp": {
-    "original_hash": "cc2177288c2ac7289b614ce41ee68d60",
-    "translation_date": "2026-01-16T22:43:12+00:00",
+    "original_hash": "fdf49b5032f6b31a566c4332cab17408d13c782df7c75ac7c9daec03ba16ca2c",
+    "translation_date": "2026-12-18T17:05:09+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "density-plot.675ccf865b76c690.webp": {
-    "original_hash": "269df7655a489ba893c9a930e54996b4",
-    "translation_date": "2026-01-16T22:54:49+00:00",
+    "original_hash": "dfd0be051faadadc592a5b3634e5142c6e569339b225680dede2755323855ad9",
+    "translation_date": "2026-12-18T17:29:39+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/images/density-plot.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "density1.8801043bd4af2567.webp": {
-    "original_hash": "159abed877f261a34aeefc1c2f7d9f14",
-    "translation_date": "2026-01-16T22:50:38+00:00",
+    "original_hash": "2ffb4bef3591c292c78fb52f6a8a96fcfe1679301e160187abadd05abe945bd2",
+    "translation_date": "2026-12-18T17:38:54+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/density1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "density2.8e7647257060ff54.webp": {
-    "original_hash": "ae4ee53e81dca21c2d475642c9acf970",
-    "translation_date": "2026-01-16T22:50:56+00:00",
+    "original_hash": "0090af58015956d000c2cfe0a689d6a2ba466c279aa0aa0030403b746e6bacab",
+    "translation_date": "2026-12-18T17:39:53+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/density2.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "density3.84ae27da82f31e6b.webp": {
-    "original_hash": "1c4b40707ab63224822854698a26f6ca",
-    "translation_date": "2026-01-16T22:49:54+00:00",
+    "original_hash": "95b91f90c76bcc896f3d420065ed62fe6775d787795b5a5dc3680b5a7e542b87",
+    "translation_date": "2026-12-18T17:37:34+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/density3.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "density4.e9d6c033f15c500f.webp": {
-    "original_hash": "e007401afeb86f57097c31b272c54f59",
-    "translation_date": "2026-01-16T22:50:44+00:00",
+    "original_hash": "b24e257dc49b74f8110df957a1e7f7d55119da58e8cec98d8c17c42e42a69d2b",
+    "translation_date": "2026-12-18T17:37:48+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/density4.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "deploy-1.ddad725acadc84e3.webp": {
-    "original_hash": "d91956f565f29332f32fc85095206456",
-    "translation_date": "2026-01-16T22:39:48+00:00",
+    "original_hash": "fd5339c575eed4a33a021204b4571e45d5035dcbf67d4a5db8ed83bc7fd3a5ea",
+    "translation_date": "2026-12-18T17:02:38+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "deploy-2.94dbb13f23908647.webp": {
-    "original_hash": "cb622a2e6374ccfdb376d3528e2bb9c8",
-    "translation_date": "2026-01-16T22:44:46+00:00",
+    "original_hash": "58eb95d443a291fa36a48040c3c7fede0932c9dc736fcc3f0f745053b841d859",
+    "translation_date": "2026-12-18T17:03:07+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "deploy-3.fecefef070e8ef3b.webp": {
-    "original_hash": "487c6cd79b0232e10e40fdab2e6b929f",
-    "translation_date": "2026-01-16T22:42:16+00:00",
+    "original_hash": "b5b3ac4f93b79767898ffdfcdd3c1018f6d29a041e400340aaf5c8e5b4f7ed90",
+    "translation_date": "2026-12-18T17:09:43+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dist1-wb.0d0cac82e2974fbb.webp": {
-    "original_hash": "2f624fcf08f90cfedf12238e86730517",
-    "translation_date": "2026-01-16T22:50:19+00:00",
+    "original_hash": "e14359bef0d8caa32ee232e3f8dc0bdd6aa2576d6ecf248646acc09452e8b87c",
+    "translation_date": "2026-12-18T17:39:08+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dist1.0010100b00231819.webp": {
-    "original_hash": "637343564b5cc6aa01b966bb3f010c81",
-    "translation_date": "2026-01-16T22:50:53+00:00",
+    "original_hash": "893570fe298307ac5c54f8872e9c6b23a6b3267b5f2421bdb24e74d6bb223aaa",
+    "translation_date": "2026-12-18T17:37:20+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/dist1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dist2-wb.2c0a7a3499b2fbf5.webp": {
-    "original_hash": "f66e1b4cf106774c02ddc8111fb26ea8",
-    "translation_date": "2026-01-16T22:51:01+00:00",
+    "original_hash": "8cd835e2f654ef2e44cb6e07e2287e51ab4353189333aa9eec9482b368c020e2",
+    "translation_date": "2026-12-18T17:40:39+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dist2.c398bfd5320401b9.webp": {
-    "original_hash": "fc0ce2a2e3087e5754770998f75db398",
-    "translation_date": "2026-01-16T22:49:51+00:00",
+    "original_hash": "a24d57332bdf4d5386c2340cef92d6591a460f2014d1ec2bf7bb690e9acaa19b",
+    "translation_date": "2026-12-18T17:38:41+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/dist2.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dist3-wb.64b88db7f9780200.webp": {
-    "original_hash": "b3d78f1f00c6c3d087f161dd74318aff",
-    "translation_date": "2026-01-16T22:49:59+00:00",
+    "original_hash": "6cb33e2a0ccec594b81dab94c3598d0efa7e7cda1764f483935e7b2c2126294e",
+    "translation_date": "2026-12-18T17:41:19+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dist3.ad4d9658559690f5.webp": {
-    "original_hash": "a4f7f50a3cc98d22d6a1321d1df7781b",
-    "translation_date": "2026-01-16T22:50:27+00:00",
+    "original_hash": "38e8bdfed9312e329c89b042bac7dfdf7cc40b96d8ac25433a9310d7492ae2c6",
+    "translation_date": "2026-12-18T17:41:06+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/dist3.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "distribution-30bins.6a3921ea7a421bf7.webp": {
-    "original_hash": "e06c4dfd27b06597b94a75072e9c4bc5",
-    "translation_date": "2026-01-16T22:54:19+00:00",
+    "original_hash": "a551e99e2bb2ad01d60305ad2822939bb657537aef377dcf85fd9700bccd7742",
+    "translation_date": "2026-12-18T17:29:19+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/images/distribution-30bins.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "distribution-over-the-entire-dataset.d22afd3fa96be854.webp": {
-    "original_hash": "338c78ae2ee25ed179e49ec1a4e7923b",
-    "translation_date": "2026-01-16T22:54:28+00:00",
+    "original_hash": "47944eb98552512271b7c923ce41bb08a309036e8e7de60cc8439856b6fd9bd7",
+    "translation_date": "2026-12-18T17:29:50+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/images/distribution-over-the-entire-dataset.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "document-db.ddeec48c6dc9e5fd.webp": {
-    "original_hash": "8cee40487b4a8926c048c397be218e6e",
-    "translation_date": "2026-01-16T22:48:55+00:00",
+    "original_hash": "a3b0bbc8bc25837dcd3d7ae6791798e385f7bebd8fd513f8151514b03b9668f3",
+    "translation_date": "2026-12-18T17:48:05+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/document-db.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "donut-wb.34e6fb275da9d834.webp": {
-    "original_hash": "1fca738bcee99e03430409599cef33f3",
-    "translation_date": "2026-01-16T22:56:12+00:00",
+    "original_hash": "7df01c2bd480c5fbc13216fb3f91dad2bbd52b98f4fdd89a161b2562b0dc51d2",
+    "translation_date": "2026-12-18T17:28:35+00:00",
     "source_file": "3-Data-Visualization/R/11-visualization-proportions/images/donut-wb.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "donut-wb.be3c12a22712302b.webp": {
-    "original_hash": "84f5657fc2c817fe6487993027aeb3e0",
-    "translation_date": "2026-01-16T22:52:26+00:00",
+    "original_hash": "0be54ecef51e288faa5aa2fa5094f2465c8c9b7ff84d33f930ca9484fe2b8d5e",
+    "translation_date": "2026-12-18T17:36:28+00:00",
     "source_file": "3-Data-Visualization/11-visualization-proportions/images/donut-wb.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "donut.f016d7be7f08c8f8.webp": {
-    "original_hash": "055fcaf0a6d93663278eb958137b460c",
-    "translation_date": "2026-01-16T22:52:49+00:00",
+    "original_hash": "6acc05ddde20b6152d9221d1fe048992b849a431eb27bddef331331bdafd256d",
+    "translation_date": "2026-12-18T17:36:11+00:00",
     "source_file": "3-Data-Visualization/11-visualization-proportions/images/donut.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "ds-for-beginners.d01930c9193ef522.webp": {
-    "original_hash": "b84eca5411f4bc0041e671becb05fe48",
-    "translation_date": "2026-01-16T22:25:39+00:00",
+    "original_hash": "498ea475dd52e8788b2746590a4d428503fc0d4567bfc7bec9d06f815cdd4070",
+    "translation_date": "2026-12-18T16:39:52+00:00",
     "source_file": "ds-for-beginners.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "ds_wordcloud.664a7c07dca57de0.webp": {
-    "original_hash": "df525e123083bea87f16bce2c07970c7",
-    "translation_date": "2026-01-16T22:36:18+00:00",
+    "original_hash": "162efa903df118f679ee94106fc86e9f41326e4dfc3860f9921944d2e9f14c90",
+    "translation_date": "2026-12-18T17:52:32+00:00",
     "source_file": "1-Introduction/01-defining-data-science/images/ds_wordcloud.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dual-line.a4c28ce659603fab.webp": {
-    "original_hash": "354c3a3b7493b3ec80eec454e7e1661f",
-    "translation_date": "2026-01-16T22:51:22+00:00",
+    "original_hash": "9ff0b2b1dfa300e85053165cd2f998661eede7d7b4d481e730e5e7ad258c62fa",
+    "translation_date": "2026-12-18T17:43:50+00:00",
     "source_file": "3-Data-Visualization/12-visualization-relationships/images/dual-line.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "dual-line.fc4665f360a54018.webp": {
-    "original_hash": "a80f6d08e4639389726abb5b1c3d5d9f",
-    "translation_date": "2026-01-16T22:55:29+00:00",
+    "original_hash": "038f9a325a0bd43535f4193c61ffe52fc65187efc54f8c5fc5cd33d089ccfdf0",
+    "translation_date": "2026-12-18T17:35:41+00:00",
     "source_file": "3-Data-Visualization/R/12-visualization-relationships/images/dual-line.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "facet.491ad90d61c2a7cc.webp": {
-    "original_hash": "2a0a7fea3ccea24ef9a0d37487f38ba3",
-    "translation_date": "2026-01-16T22:55:18+00:00",
+    "original_hash": "e436f6e4ee83f5414ca5620533701798993319aff0cfaba9a1059e1e4c8057f6",
+    "translation_date": "2026-12-18T17:34:34+00:00",
     "source_file": "3-Data-Visualization/R/12-visualization-relationships/images/facet.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "facet.6a34851dcd540050.webp": {
-    "original_hash": "b1972d34a64eaf50b7f64de8455601d6",
-    "translation_date": "2026-01-16T22:51:09+00:00",
+    "original_hash": "bb3772c85dce4564134fa69bb7674ec6718b311cba4c6ba4c9e2739bbe48e3fc",
+    "translation_date": "2026-12-18T17:42:33+00:00",
     "source_file": "3-Data-Visualization/12-visualization-relationships/images/facet.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "favicon.37b561214b36d454.webp": {
-    "original_hash": "228faa6584f8ba1f7e9a75e3200112e9",
-    "translation_date": "2026-01-16T22:25:41+00:00",
+    "original_hash": "3af52d8dfe0dc4f57dd65f0c4af29e24ff7ca81303d5e2e5fc68e3172e443436",
+    "translation_date": "2026-12-18T16:59:02+00:00",
     "source_file": "images/favicon.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "filtered-histogram.6bf5d2bfd8253322.webp": {
-    "original_hash": "9beae93b6d3063f7afa19070ca9b21f2",
-    "translation_date": "2026-01-16T22:54:32+00:00",
+    "original_hash": "65c859c5f874a88e35a9a61401f9b32115bf346768506d3a6a578161cb168693",
+    "translation_date": "2026-12-18T17:30:39+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/images/filtered-histogram.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "formula-excel.ad1068c220892f5e.webp": {
-    "original_hash": "ffc48a46663588ed68f07739e1c6faec",
-    "translation_date": "2026-01-16T22:48:36+00:00",
+    "original_hash": "3081ffb373fb999b2f11a579def44975ec3442aace7d56a98d4110a5967f12f1",
+    "translation_date": "2026-12-18T17:51:19+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/formula-excel.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "full-data-bar-02.aaa3fda71c63ed56.webp": {
-    "original_hash": "68ced4f3a959790addfa4c361f5abc0f",
-    "translation_date": "2026-01-16T23:01:02+00:00",
+    "original_hash": "e7b586c7740b2ad137aaec38a4cf5f028d97dc9a1d6aa18c7f820cdb1087eefc",
+    "translation_date": "2026-12-18T17:17:42+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "full-data-bar.a0b37da71a6cd236.webp": {
-    "original_hash": "bd639cfebb870669bcf5280302347b15",
-    "translation_date": "2026-01-16T23:01:18+00:00",
+    "original_hash": "ec5521fdb86eb532ce337d9e2ccc400c4db5f30bcd26e5a894f95486f6ae63db",
+    "translation_date": "2026-12-18T17:17:56+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/full-data-bar.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "function-excel.be2ae4feddc10ca0.webp": {
-    "original_hash": "72ab7b76f4fab0df5aa91fa839722a60",
-    "translation_date": "2026-01-16T22:47:57+00:00",
+    "original_hash": "4e143800536dab4c38116a4b584752206d4bd8a5ef3818d0feda5b650aaa182d",
+    "translation_date": "2026-12-18T17:51:40+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/function-excel.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "graph-db.d13629152f79a9da.webp": {
-    "original_hash": "9642744eabff608b20e9241ba5931752",
-    "translation_date": "2026-01-16T22:48:47+00:00",
+    "original_hash": "1ac99219d35734edc7887beb0b90992f23ac6db0cb00442ecde43c44eedae48e",
+    "translation_date": "2026-12-18T17:47:47+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/graph-db.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "height-boxplot.ccb66b2848b5f51c.webp": {
-    "original_hash": "0f3d954cc0e0b9644f64f7bc1c8a5518",
-    "translation_date": "2026-01-16T22:37:27+00:00",
+    "original_hash": "967f4efc5b003ff2faa715151d3af322f2a076f6e8ce9daf56c06ebf167ed026",
+    "translation_date": "2026-12-18T17:53:44+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/images/height-boxplot.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "histogram-conservation-wb.3c40450eb072c14d.webp": {
-    "original_hash": "83ec1d81dea6fabb80c6386edf8eb241",
-    "translation_date": "2026-01-16T22:50:13+00:00",
+    "original_hash": "87d768143bebd9d1831e8012c790cf6387aed5645cf7ac29b456f5cda9ffbd2e",
+    "translation_date": "2026-12-18T17:40:52+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "histogram-conservation.13b3542e7784e415.webp": {
-    "original_hash": "ec86b1d6a476f4cf80f9d2b346525c92",
-    "translation_date": "2026-01-16T22:50:24+00:00",
+    "original_hash": "8e99193ebfa024d49746af5c0fd57e43f5df7c5c947457c5f6a8acf586ed4d06",
+    "translation_date": "2026-12-18T17:39:37+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/histogram-conservation.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "kv-db.e8f2b75686bbdfcb.webp": {
-    "original_hash": "b11fd06948e523a4f05e4fc016b72151",
-    "translation_date": "2026-01-16T22:48:13+00:00",
+    "original_hash": "795cd5d002c98b65febae4881859447594302b969f559b5dc1974422d935122e",
+    "translation_date": "2026-12-18T17:48:48+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/kv-db.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "labeled-wingspan-02.6110e2d2401cd523.webp": {
-    "original_hash": "0f218473d2563c14c8caddecdea3a4c3",
-    "translation_date": "2026-01-16T23:01:09+00:00",
+    "original_hash": "38f92aaa95d2a0a9ef562e768ffdb9abda8ffb152081777d36af690e06305c69",
+    "translation_date": "2026-12-18T17:16:24+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "labeled-wingspan.900ffedd7e3ec6de.webp": {
-    "original_hash": "92a8853541cd37a14b9523a58d655f7f",
-    "translation_date": "2026-01-16T23:01:23+00:00",
+    "original_hash": "af47f29a8d4272ba086f3e7a60b9c04e48e9579099002259bc5815f17d7dba84",
+    "translation_date": "2026-12-18T17:22:10+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "less-smooth-bodymass.10f4db8b683cc17d.webp": {
-    "original_hash": "407ad13c340ab84466724135c99aa8d6",
-    "translation_date": "2026-01-16T22:54:15+00:00",
+    "original_hash": "31fcca0568e1773516e81cb9c2602b2e8486ac2c6d88ce66ac7452e2a888e7b6",
+    "translation_date": "2026-12-18T17:30:01+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/images/less-smooth-bodymass.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "liaisons.7b440b28f6d07ea4.webp": {
-    "original_hash": "6d42370a9c4ee2cea0573912a6300e09",
-    "translation_date": "2026-01-16T22:54:04+00:00",
+    "original_hash": "20227a85dd564fc11db71e6c9b0df6f50ae16e94d429653a255028f44ac159e8",
+    "translation_date": "2026-12-18T17:23:48+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/images/liaisons.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "liaisons.90ce7360bcf84765.webp": {
-    "original_hash": "6d42370a9c4ee2cea0573912a6300e09",
-    "translation_date": "2026-01-16T22:59:23+00:00",
+    "original_hash": "20227a85dd564fc11db71e6c9b0df6f50ae16e94d429653a255028f44ac159e8",
+    "translation_date": "2026-12-18T17:32:26+00:00",
     "source_file": "3-Data-Visualization/R/13-meaningful-vizualizations/images/liaisons.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "line1.299b576fbb2a59e6.webp": {
-    "original_hash": "580b92476ca343c0fce7d5713d0ca5cd",
-    "translation_date": "2026-01-16T22:56:02+00:00",
+    "original_hash": "b66fd2e9cc6dcecc073419fc099380c0287047fb6368ff9f0a5a19232fe75a5e",
+    "translation_date": "2026-12-18T17:33:53+00:00",
     "source_file": "3-Data-Visualization/R/12-visualization-relationships/images/line1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "line1.f36eb465229a3b1f.webp": {
-    "original_hash": "2254eee0864847a0dbbcf3514523b938",
-    "translation_date": "2026-01-16T22:52:13+00:00",
+    "original_hash": "6d9fcfa2baf8071fe67f677174223e2006f068a99990599da95198846cba1d05",
+    "translation_date": "2026-12-18T17:41:45+00:00",
     "source_file": "3-Data-Visualization/12-visualization-relationships/images/line1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "line2.3b18fcda7176ceba.webp": {
-    "original_hash": "0900ae563b525221b628393ec05feaf8",
-    "translation_date": "2026-01-16T22:56:07+00:00",
+    "original_hash": "5b93c18d7102a0688649c5f26adf2bc5dff94707e794b40e1d20e88c1f9c7c68",
+    "translation_date": "2026-12-18T17:33:43+00:00",
     "source_file": "3-Data-Visualization/R/12-visualization-relationships/images/line2.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "line2.a5b3493dc01058af.webp": {
-    "original_hash": "352e8164b0d75c410198bb07822e43cb",
-    "translation_date": "2026-01-16T22:52:17+00:00",
+    "original_hash": "02ef7c895cf400c5570b6c586ade84187ef9334617c175bd664445b6c7f4f0ce",
+    "translation_date": "2026-12-18T17:41:31+00:00",
     "source_file": "3-Data-Visualization/12-visualization-relationships/images/line2.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "max-length-per-order.e5b283d952c78c12.webp": {
-    "original_hash": "3669afd28a61d41ee39429418ee938a0",
-    "translation_date": "2026-01-16T22:54:58+00:00",
+    "original_hash": "a780c3be9f019e9c8dc4f05e01c4b28c96f1c4c325af7dbb8e366f968b79e704",
+    "translation_date": "2026-12-18T17:30:15+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/images/max-length-per-order.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "max-wingspan-02.e79fd847b2640b89.webp": {
-    "original_hash": "424b2d5e92fd7ad1f1651fd34c48a43b",
-    "translation_date": "2026-01-16T23:01:14+00:00",
+    "original_hash": "d25eb0cc373c37dbe3de4a436545645ee86ae64bd8583d49bedfd827060197fe",
+    "translation_date": "2026-12-18T17:15:08+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "max-wingspan-labels-02.aa90e826ca49a9d1.webp": {
-    "original_hash": "b1f49941bbc193409678b7c94bd39822",
-    "translation_date": "2026-01-16T23:00:07+00:00",
+    "original_hash": "195951c3d22919fc34c004d90c9695d6c1ee5d591280e200cba46449ce29b22c",
+    "translation_date": "2026-12-18T17:18:12+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "max-wingspan-labels.46f0cc3c48edd4e0.webp": {
-    "original_hash": "67ad5348aa4963aebb0ae7ec94a7fa26",
-    "translation_date": "2026-01-16T23:01:06+00:00",
+    "original_hash": "f23b0109552e84297e86c83c9a1a2ac944911c911db0e9c1cb4cfc57ca0bb446",
+    "translation_date": "2026-12-18T17:17:28+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "max-wingspan.0b8d0858436414aa.webp": {
-    "original_hash": "020b2994ef28037b86c2e215771a0bf5",
-    "translation_date": "2026-01-16T23:00:10+00:00",
+    "original_hash": "ead7d601454319d7f1f2460a5f6230e0b9ca6c5c42a635d74cbe67ca43938036",
+    "translation_date": "2026-12-18T17:18:23+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/max-wingspan.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "multi.56548caa9eae8d0f.webp": {
-    "original_hash": "f75fa5419bb0d28a74c567876bc99455",
-    "translation_date": "2026-01-16T22:49:48+00:00",
+    "original_hash": "14a05d5bf517890e0c6cd76cdcf43bf2e36b6dacee03d88b678c7fae1c178ec7",
+    "translation_date": "2026-12-18T17:39:20+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/multi.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "new-container.650e10c7a20a5f83.webp": {
-    "original_hash": "ab63b5a8099095333eebe2afa69197e3",
-    "translation_date": "2026-01-16T22:49:08+00:00",
+    "original_hash": "16ce8ccde0c346d25778636b44df12b0696ac44cfb410341dc0e5e905ad19ed2",
+    "translation_date": "2026-12-18T17:50:58+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/new-container.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "normal-histogram.dfae0d67c202137d.webp": {
-    "original_hash": "46ee775d2df1d79815c1aab51bd8d2fe",
-    "translation_date": "2026-01-16T22:37:38+00:00",
+    "original_hash": "41d5678b78699dd46c8ac6da07875f17d4b547a92b07c18f3fa089e8331c5e3a",
+    "translation_date": "2026-12-18T17:54:58+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/images/normal-histogram.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "notebook-1.12998af7b02c83f5.webp": {
-    "original_hash": "08d559b911ecbed212b67e206ae6bcf1",
-    "translation_date": "2026-01-16T22:38:17+00:00",
+    "original_hash": "daba80eb99c0db03f534086ae9eb50ec1ddf17d19fb4ec77c4f89f394dd8c35d",
+    "translation_date": "2026-12-18T17:11:38+00:00",
     "source_file": "5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "notebook-2.9a657c037e34f1cf.webp": {
-    "original_hash": "018309c1ca2ed8e31fd89c3674687979",
-    "translation_date": "2026-01-16T22:38:28+00:00",
+    "original_hash": "52d86dffb26175fb1e60c9cfeff9808bad1b787e4486a1f26e741073f651a16f",
+    "translation_date": "2026-12-18T17:12:02+00:00",
     "source_file": "5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "parts-of-spreadsheet.120711c82aa18a45.webp": {
-    "original_hash": "e744b94c055058c2862aaabe84625b90",
-    "translation_date": "2026-01-16T22:49:38+00:00",
+    "original_hash": "86acf72490719198aa708b83153b5cae5f3622b386394e662ebc00cb7c41c99f",
+    "translation_date": "2026-12-18T17:48:28+00:00",
     "source_file": "2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "pie1-wb.685df063673751f4.webp": {
-    "original_hash": "2b353f34a1a1e444a1d7f2219b78cb83",
-    "translation_date": "2026-01-16T22:56:22+00:00",
+    "original_hash": "a1ec0c044255fdf95af91e94c4389e32f20a18d72313be00cc72e51db2ebd506",
+    "translation_date": "2026-12-18T17:28:47+00:00",
     "source_file": "3-Data-Visualization/R/11-visualization-proportions/images/pie1-wb.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "pie1-wb.e201f2fcc3354131.webp": {
-    "original_hash": "f2dbe68e0228fc6bb76e502dfa88a5c7",
-    "translation_date": "2026-01-16T22:52:53+00:00",
+    "original_hash": "95ac97790d70b616c810f688114d3f33c783ef5dd6461c0f30ebd9bb931c6e99",
+    "translation_date": "2026-12-18T17:36:41+00:00",
     "source_file": "3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "pie1.8f6a8bfac96de60e.webp": {
-    "original_hash": "dc91ddf7490acc8493ca0801370d8fa8",
-    "translation_date": "2026-01-16T22:52:22+00:00",
+    "original_hash": "3555a9a3960af369f7de260c11674a4d2fe7a9edf7d1283f8e6fa7421f81b6e7",
+    "translation_date": "2026-12-18T17:35:56+00:00",
     "source_file": "3-Data-Visualization/11-visualization-proportions/images/pie1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "planetary-computer-explorer.c1e95a9b053167d6.webp": {
-    "original_hash": "1e3bcffe198a9432dfc6232e5f89e2a5",
-    "translation_date": "2026-01-16T23:01:47+00:00",
+    "original_hash": "b448f35f93d6656c90bcd6ac0e3e297a4d2a8eca447ce8157463dfda85d69494",
+    "translation_date": "2026-12-18T17:44:34+00:00",
     "source_file": "6-Data-Science-In-Wild/20-Real-World-Examples/images/planetary-computer-explorer.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "probability-density.a8aad29f17a14afb.webp": {
-    "original_hash": "79ec3e39c1c20e570327ebd8a2737548",
-    "translation_date": "2026-01-16T22:37:19+00:00",
+    "original_hash": "e3157b1e117e55a7a559e13c013878c4fdc016d02ee1961cb90d69f3c6b81b73",
+    "translation_date": "2026-12-18T17:53:34+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/images/probability-density.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "project-schema.420e56d495624541.webp": {
-    "original_hash": "ac50741c7ac13ecfdef9db5564f80bbd",
-    "translation_date": "2026-01-16T22:38:40+00:00",
+    "original_hash": "d0cc8b7f1bc347d585442c90148460ce68ceef6990ca10f8adcd4db30a68deee",
+    "translation_date": "2026-12-18T17:11:06+00:00",
     "source_file": "5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "project-schema.736f6e403f321eb4.webp": {
-    "original_hash": "ac50741c7ac13ecfdef9db5564f80bbd",
-    "translation_date": "2026-01-16T22:42:42+00:00",
+    "original_hash": "d0cc8b7f1bc347d585442c90148460ce68ceef6990ca10f8adcd4db30a68deee",
+    "translation_date": "2026-12-18T17:06:34+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "scatter-wb.9d98b0ed7f0388af.webp": {
-    "original_hash": "20b0f7bb41756f35bdf985a8f5f3a342",
-    "translation_date": "2026-01-16T22:50:05+00:00",
+    "original_hash": "d7cecbe2ece8b54de702ef44cebf3b858b5f9f88c4cda9ddfc07d9721c977a67",
+    "translation_date": "2026-12-18T17:38:22+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "scatter.520a43eceb46dbcb.webp": {
-    "original_hash": "0b08180e497b0df05b452d6e82139280",
-    "translation_date": "2026-01-16T22:50:50+00:00",
+    "original_hash": "c116a51c237cb09dbfe5de92c3796005caf2e6fc816039fda8cd3122dd3c5721",
+    "translation_date": "2026-12-18T17:40:08+00:00",
     "source_file": "3-Data-Visualization/10-visualization-distributions/images/scatter.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "scatter1.5e1aa5fd6706c5d1.webp": {
-    "original_hash": "c02fe2f5fa39f591b4a26308356ed684",
-    "translation_date": "2026-01-16T22:52:02+00:00",
+    "original_hash": "e02b16c3fe3d7ad7b16b41bce9b54dca0964a05d64803e53fd4bf89693a40b88",
+    "translation_date": "2026-12-18T17:43:29+00:00",
     "source_file": "3-Data-Visualization/12-visualization-relationships/images/scatter1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "scatter1.86b8900674d88b26.webp": {
-    "original_hash": "c987462f33600689809531fc3d265f96",
-    "translation_date": "2026-01-16T22:55:54+00:00",
+    "original_hash": "e656970862dbc384a232439dddc0a3592d0fc96c2a3a84495c2f713615b48b11",
+    "translation_date": "2026-12-18T17:35:21+00:00",
     "source_file": "3-Data-Visualization/R/12-visualization-relationships/images/scatter1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "scatter2.4d1cbc693bad20e2.webp": {
-    "original_hash": "770ca46665efad9996e32d596f105ea9",
-    "translation_date": "2026-01-16T22:55:44+00:00",
+    "original_hash": "a63999591bf5ae2a2702849f2d4478ee4ca3c46aa1e16a5a847ac78d9455ec4c",
+    "translation_date": "2026-12-18T17:34:08+00:00",
     "source_file": "3-Data-Visualization/R/12-visualization-relationships/images/scatter2.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "scatter2.c0041a58621ca702.webp": {
-    "original_hash": "0daebd8565f87f5de940b38eb8af1b9d",
-    "translation_date": "2026-01-16T22:51:46+00:00",
+    "original_hash": "d359a74663b57130e276ea77d5b11f70f6bc07bbdccdb8a844404a5c37e09245",
+    "translation_date": "2026-12-18T17:42:02+00:00",
     "source_file": "3-Data-Visualization/12-visualization-relationships/images/scatter2.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "scatter3.3c160a3d1dcb36b3.webp": {
-    "original_hash": "b6dae06624fdb034a906091c859840c8",
-    "translation_date": "2026-01-16T22:51:32+00:00",
+    "original_hash": "e8ad02738c1608f24825b9567ed1a02a117c451e4eaf76281758d16054a8e4f7",
+    "translation_date": "2026-12-18T17:43:04+00:00",
     "source_file": "3-Data-Visualization/12-visualization-relationships/images/scatter3.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "scatter3.722d21e6f20b3ea2.webp": {
-    "original_hash": "e76960bfd5bd7187d9e021796f268d34",
-    "translation_date": "2026-01-16T22:55:36+00:00",
+    "original_hash": "ef5e91731417e87141c2ac93e139511aafb8b8ec0fd49a867f3ad81911d1e855",
+    "translation_date": "2026-12-18T17:34:57+00:00",
     "source_file": "3-Data-Visualization/R/12-visualization-relationships/images/scatter3.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "scatterplot-wingspan-02.1c33790094ce36a7.webp": {
-    "original_hash": "074b877685ae02c92754fb416864f137",
-    "translation_date": "2026-01-16T22:59:29+00:00",
+    "original_hash": "0e735cf547eddec6063413f303b4926bca80934311d859549ca85607f4fe6851",
+    "translation_date": "2026-12-18T17:16:11+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "scatterplot-wingspan.bdab448702939bb3.webp": {
-    "original_hash": "a6265af4af8b135ebb0b1160ac2a85e1",
-    "translation_date": "2026-01-16T22:59:35+00:00",
+    "original_hash": "ac950ef7a30c7790e6faeea941dc0e8a88cda74f94092c37b47c4ccae41d3404",
+    "translation_date": "2026-12-18T17:18:37+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "stacked-bar-chart.0c92264e89da7b39.webp": {
-    "original_hash": "150d1125735f6612e36c8d74d492c664",
-    "translation_date": "2026-01-16T22:57:38+00:00",
+    "original_hash": "384b4e4826a67adfa1be57669e96eeb9146d535538761a5cae971a57c0a5eee3",
+    "translation_date": "2026-12-18T17:25:08+00:00",
     "source_file": "3-Data-Visualization/R/09-visualization-quantities/images/stacked-bar-chart.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "superimposed-02.f03058536baeb2ed.webp": {
-    "original_hash": "06591758ffda43a2ba7a885727209a57",
-    "translation_date": "2026-01-16T23:00:46+00:00",
+    "original_hash": "524120651ad0f90c5fe7a9d339c6622a31ff64d2c0969d22e8750dabfeb58064",
+    "translation_date": "2026-12-18T17:19:04+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "superimposed-values.5363f0705a1da416.webp": {
-    "original_hash": "b41c56cb68dd92f60d7e18eefd963396",
-    "translation_date": "2026-01-16T22:57:53+00:00",
+    "original_hash": "b0cd32286ce6a53555308e831119a6702fc23d603762cf0645c6e1d40761aa66",
+    "translation_date": "2026-12-18T17:27:38+00:00",
     "source_file": "3-Data-Visualization/R/09-visualization-quantities/images/superimposed-values.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "superimposed.8b5bd0e8825d9c5c.webp": {
-    "original_hash": "4af0c94d9d61f1d458023b01c02a247e",
-    "translation_date": "2026-01-16T22:59:33+00:00",
+    "original_hash": "8c5314e0cd2318fd32cf9608c355b3fdd4bd6f5640485556b4fdb217e9094743",
+    "translation_date": "2026-12-18T17:16:52+00:00",
     "source_file": "3-Data-Visualization/09-visualization-quantities/images/superimposed.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "tdsp-lifecycle2.e19029d598e2e73d.webp": {
-    "original_hash": "d1f838b6b0fd588b4ee6cd22cb578569",
-    "translation_date": "2026-01-16T22:45:56+00:00",
+    "original_hash": "1f3b4e90a7624a2bd4944d37ccd6d94a3a226a0b2e20f56f3fd702fce7b5d117",
+    "translation_date": "2026-12-18T17:13:47+00:00",
     "source_file": "4-Data-Science-Lifecycle/14-Introduction/images/tdsp-lifecycle2.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "timeseries-1.80de678ab1cf727e.webp": {
-    "original_hash": "30236ed2474d8d115ab3d51545e0c19e",
-    "translation_date": "2026-01-16T22:47:13+00:00",
+    "original_hash": "2b6148bfe42ae0ad7e4e07757f43c62b0762807da599735abc1b96ba504cfce1",
+    "translation_date": "2026-12-18T17:46:49+00:00",
     "source_file": "2-Working-With-Data/07-python/images/timeseries-1.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "timeseries-2.aae51d575c55181c.webp": {
-    "original_hash": "33bd33349330cb115d729ce80b570501",
-    "translation_date": "2026-01-16T22:47:22+00:00",
+    "original_hash": "a50e5238bc528f96bd76e9b598171df53213edfd532f4811a66affacc71a9ad6",
+    "translation_date": "2026-12-18T17:45:44+00:00",
     "source_file": "2-Working-With-Data/07-python/images/timeseries-2.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "timeseries-3.f3147cbc8c624881.webp": {
-    "original_hash": "aa4b14a21a73d400073a61f37033d465",
-    "translation_date": "2026-01-16T22:47:27+00:00",
+    "original_hash": "07ad641a5d5b6a74017ce85520049aa67f6432441a398fb448d856c4185a283f",
+    "translation_date": "2026-12-18T17:46:19+00:00",
     "source_file": "2-Working-With-Data/07-python/images/timeseries-3.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "tornado.2880ffc7f135f82b.webp": {
-    "original_hash": "aaaeef8f6130caccd3d3a7384fd215cc",
-    "translation_date": "2026-01-16T22:58:44+00:00",
+    "original_hash": "205e5d2657fa4ab33505b887e458b8ee881d473048a855f3b3bd0a33874046dd",
+    "translation_date": "2026-12-18T17:32:46+00:00",
     "source_file": "3-Data-Visualization/R/13-meaningful-vizualizations/images/tornado.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "tornado.9f42168791208f97.webp": {
-    "original_hash": "aaaeef8f6130caccd3d3a7384fd215cc",
-    "translation_date": "2026-01-16T22:53:24+00:00",
+    "original_hash": "205e5d2657fa4ab33505b887e458b8ee881d473048a855f3b3bd0a33874046dd",
+    "translation_date": "2026-12-18T17:24:10+00:00",
     "source_file": "3-Data-Visualization/13-meaningful-visualizations/images/tornado.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "video-def-ds.6623ee2392ef1abf.webp": {
-    "original_hash": "95650b7eed7f176ce8fdee16271a464b",
-    "translation_date": "2026-01-16T22:36:45+00:00",
+    "original_hash": "f764868bea2a8e13ab9e3164bb8de0b302be86b0dd1a9a681f2297a768a765c5",
+    "translation_date": "2026-12-18T17:53:06+00:00",
     "source_file": "1-Introduction/01-defining-data-science/images/video-def-ds.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "video-ds-python.245247dc811db8e4.webp": {
-    "original_hash": "030eca02a7388a1428cf20faa215f2b9",
-    "translation_date": "2026-01-16T22:46:49+00:00",
+    "original_hash": "85f314e55d2c3599ad6140f7c47b7c0ca1c36c88a4d75c038e581874a43c656b",
+    "translation_date": "2026-12-18T17:46:00+00:00",
     "source_file": "2-Working-With-Data/07-python/images/video-ds-python.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "video-prob-and-stats.e4282e5efa2f2543.webp": {
-    "original_hash": "95894d8c6274697246b11c5ddf395c5f",
-    "translation_date": "2026-01-16T22:37:32+00:00",
+    "original_hash": "256ed9e84042590f16daf8f6d5b54cd06485db67b95c25a42ddea6ef2dd32213",
+    "translation_date": "2026-12-18T17:54:24+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/images/video-prob-and-stats.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "waffle.5455dbae4ccf17d5.webp": {
-    "original_hash": "56634c9a9dc24921e012693843466dee",
-    "translation_date": "2026-01-16T22:52:35+00:00",
+    "original_hash": "e92cd73392f696ae7b1c351eb3e6ede05289806bd7acc9918767964142cf8779",
+    "translation_date": "2026-12-18T17:36:56+00:00",
     "source_file": "3-Data-Visualization/11-visualization-proportions/images/waffle.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "waffle.aaa75c5337735a6e.webp": {
-    "original_hash": "b84ca087d578965c31a20087b9215d88",
-    "translation_date": "2026-01-16T22:56:17+00:00",
+    "original_hash": "d12b9946874121793b5fd63f407a7e9c50592510f478991cb7d21df71729f519",
+    "translation_date": "2026-12-18T17:28:56+00:00",
     "source_file": "3-Data-Visualization/R/11-visualization-proportions/images/waffle.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "weight-boxplot.1dbab1c03af26f8a.webp": {
-    "original_hash": "4e39b904d1a4313d66663aa3f7ab9602",
-    "translation_date": "2026-01-16T22:37:11+00:00",
+    "original_hash": "2b6b62d40fedc39523fce690fbd5107def84243b6039c5d118ced67fd806be9e",
+    "translation_date": "2026-12-18T17:55:08+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/images/weight-boxplot.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "weight-height-relationship.3f06bde4ca2aba99.webp": {
-    "original_hash": "2412d31f9c41004d2d0cb80179d6021f",
-    "translation_date": "2026-01-16T22:37:23+00:00",
+    "original_hash": "6c1499339ada6eaaee0b7f6abcf661b00a341d64204445fe357f5d096ec024fa",
+    "translation_date": "2026-12-18T17:53:54+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/images/weight-height-relationship.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "weight-histogram.bfd00caf7fc30b14.webp": {
-    "original_hash": "bef55b4cd03923b2d8674e92bb1757c9",
-    "translation_date": "2026-01-16T22:37:15+00:00",
+    "original_hash": "8b3cd238d04eddaf33f84f89b26f6d6b30cf7913d2d3b061e5b0c499ea22a80f",
+    "translation_date": "2026-12-18T17:53:24+00:00",
     "source_file": "1-Introduction/04-stats-and-probability/images/weight-histogram.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "wingspan-conservation-collation.4024e9aa6910866a.webp": {
-    "original_hash": "898d4cfbbc9bd4723c3ce92f5746a6f8",
-    "translation_date": "2026-01-16T22:54:37+00:00",
+    "original_hash": "b9ff60539a2fef633216402e902a4d0933d10c85017fffc92f0f9d0979281bfc",
+    "translation_date": "2026-12-18T17:29:07+00:00",
     "source_file": "3-Data-Visualization/R/10-visualization-distributions/images/wingspan-conservation-collation.png",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "workspace-1.ac8694d60b073ed1.webp": {
-    "original_hash": "5e9f3153bfd5af7d8b6adcb09c08cabd",
-    "translation_date": "2026-01-16T22:39:36+00:00",
+    "original_hash": "1d5207737e48857bbb66c80dba0baa2fce403be97b85d9c73c6cef942a2ce18c",
+    "translation_date": "2026-12-18T17:01:20+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "workspace-2.ae7c486db8796147.webp": {
-    "original_hash": "9299f5ae459f0a153da6aaae9accc78d",
-    "translation_date": "2026-01-16T22:42:00+00:00",
+    "original_hash": "2ef9c36f2980af5b12fe31b3e557c425eaf75831074ed233ab57cede8dc542f1",
+    "translation_date": "2026-12-18T17:05:45+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "workspace-3.398ca4a5858132cc.webp": {
-    "original_hash": "2ee0b036fbc5fd13a526f26ac9d60347",
-    "translation_date": "2026-01-16T22:45:05+00:00",
+    "original_hash": "d446ec99764011aed4bcd2453943a87f13474f2aa81ad2492b660d943bfcd2e9",
+    "translation_date": "2026-12-18T17:04:41+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "workspace-4.bac87f6599c4df63.webp": {
-    "original_hash": "099e0b18ce11f3966c0b7d954c2eb4fb",
-    "translation_date": "2026-01-16T22:40:21+00:00",
+    "original_hash": "ef28cb1322c029d11351c5755baee8ee13d9c8178e1e36cf2ecd8f52664d5d7b",
+    "translation_date": "2026-12-18T17:08:50+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "workspace-5.a6eb17e0a5e64200.webp": {
-    "original_hash": "01b1c520e46b3fbd6fba0d54bb80bece",
-    "translation_date": "2026-01-16T22:44:34+00:00",
+    "original_hash": "cc0e2efbfe17f0229d5c4f69ff4c6fb9056c75ee190d1294c14583bcc71557f5",
+    "translation_date": "2026-12-18T17:03:27+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   },
   "workspace-6.8dd81fe841797ee1.webp": {
-    "original_hash": "fd0194c1a558063ddb53e5c1ead0a2b0",
-    "translation_date": "2026-01-16T22:43:45+00:00",
+    "original_hash": "8df723e6f558a211e2c4be853a9cb567167bd4add833de6a16ddc26af1359223",
+    "translation_date": "2026-12-18T17:07:10+00:00",
     "source_file": "5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG",
-    "language_code": "ta"
+    "language_code": "ta",
+    "status": "succeeded"
   }
 }

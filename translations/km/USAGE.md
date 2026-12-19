@@ -38,23 +38,23 @@ Each lesson follows a consistent structure to maximize learning:
 ### Example Workflow for a Lesson
 
 ```bash
-# ១. ទៅកាន់ថតមេរៀន
+# 1. Navigate to the lesson directory
 cd 1-Introduction/01-defining-data-science
 
-# ២. អាន README.md
-# បើក README.md នៅក្នុងកម្មវិធីរុករក ឬកម្មវិធីកែសម្រួលរបស់អ្នក
+# 2. Read the README.md
+# Open README.md in your browser or editor
 
-# ៣. ធ្វើការប្រលងមុនមេរៀន
-# ចុចលើតំណភ្ជាប់ការប្រលងនៅក្នុង README
+# 3. Take the pre-lesson quiz
+# Click the quiz link in the README
 
-# ៤. បើកសៀវភៅកំណត់ត្រា Jupyter (បើមាន)
-jupyter notebook
+# 4. Open the Jupyter notebook (if available)
+jupyter lab
 
-# ៥. បញ្ចប់លំហាត់ក្នុងសៀវភៅកំណត់ត្រា
+# 5. Complete the exercises in the notebook
 
-# ៦. ធ្វើការងារផ្នែកដែលបានផ្ដល់
+# 6. Work on the assignment
 
-# ៧. ធ្វើការប្រលងបន្ទាប់ពីមេរៀន
+# 7. Take the post-lesson quiz
 ```
 
 ## Working with Jupyter Notebooks
@@ -62,43 +62,44 @@ jupyter notebook
 ### Starting Jupyter
 
 ```bash
-# បើកប្រព័ន្ធបរិស្ថាននិន្នាការរបស់អ្នក
-source venv/bin/activate  # លើ macOS/Linux
-# ឬ
-venv\Scripts\activate  # លើ Windows
+# Activate your virtual environment
+source venv/bin/activate  # On macOS/Linux
+# OR
+venv\Scripts\activate  # On Windows
 
-# ចាប់ផ្តើម Jupyter ពីឫសសារមន្ទីរ
-jupyter notebook
+# Start Jupyter from the repository root
+jupyter lab
 ```
 
 ### Running Notebook Cells
 
-1. **Execute a cell**: Press `Shift + Enter` or click the "Run" button
-2. **Execute all cells**: Select "Cell" → "Run All" from the menu
-3. **Restart kernel**: Select "Kernel" → "Restart" if you encounter issues
+1. **ប្រតិបត្តិក្រឡាមួយ**: ចុច `Shift + Enter` ឬចុចប៊ូតុង "Run"
+2. **ប្រតិបត្តិក្រឡាទាំងអស់**: នៅក្នុង JupyterLab សូមជ្រើស "Run" → "Run All Cells"
+3. **ចាប់ផ្ដើមខឺណែលឡើងវិញ**: សូមជ្រើស "Kernel" → "Restart" ប្រសិនបើអ្នកជួបបញ្ហា
 
 ### Example: Working with Data in a Notebook
 
 ```python
-# នាំចូលបណ្ណាល័យដែលត្រូវការ
+# Import required libraries
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# ផ្ទុកទិន្នន័យ
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
-# ស្ទង់មើលទិន្នន័យ
+# Explore the data
 df.head()
 df.info()
 df.describe()
 
-# បង្កើតការមើលឃើញ
+# Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
@@ -113,13 +114,13 @@ plt.show()
 ### Running the Quiz App Locally
 
 ```bash
-# ចូលទៅកាន់ថតកម្មវិធីគ្រាប់សំណួរ
+# Navigate to quiz app directory
 cd quiz-app
 
-# ចាប់ផ្ដើមម៉ាស៊ីនមេអភិវឌ្ឍន៍
+# Start the development server
 npm run serve
 
-# ចូលប្រើនៅ http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
 ### Taking Quizzes
@@ -186,13 +187,19 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 ### Workflow 4: Cloud-Based Data Science
 
 ```bash
-# រៀនអំពីវិទ្យាសាស្ត្រទិន្នន័យពពក (មេរៀន ១៧-១៩)
+# Learn about cloud data science (Lessons 17-19)
 cd 5-Data-Science-In-Cloud
 
-# ១៧: ការណែនាំអំពីវិទ្យាសាស្ត្រទិន្នន័យពពក
-# ១៨: ឧបករណ៍ ML កូដទាប
-# ១៩: ស្ទូឌីយោ Azure Machine Learning
+# 17: Introduction to Cloud Data Science
+# 18: Low-Code ML Tools
+# 19: Azure Machine Learning SDK v2
 ```
+
+មេរៀនជាស៊េរីនេះប្រើការរៀនម៉ាស៊ីនបែបបុរាណនៅក្នុង Azure ML Studio និង Azure ML
+SDK v2។ បញ្ញាសិប្បនិម្មិតបង្កើតមាតិកាគឺជាប្រធានបទដាច់ដោយឡែក និងជាជម្រើស៖ សូមប្រើ
+[បញ្ញាសិប្បនិម្មិតបង្កើតមាតិកាសម្រាប់អ្នកចាប់ផ្តើម](https://github.com/microsoft/generative-ai-for-beginners)
+សម្រាប់សេចក្តីណែនាំអំពីបញ្ញាសិប្បនិម្មិតបង្កើតមាតិកា និង Microsoft Foundry។ វាមិនមែនជា
+តម្រូវការជាមុនសម្រាប់ការបញ្ចប់មេរៀនទាំងនេះទេ។
 
 ## Tips for Self-Learners
 
@@ -214,9 +221,8 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### Engage with the Community
 
-- Join the [Discord community](https://aka.ms/ds4beginners/discord)
-- Participate in #Data-Science-for-Beginners Channel in Discord [Discord Discussions](https://aka.ms/ds4beginners/discord)
-- Share your progress and ask questions
+- ចូលរួមក្នុង [ឆានែល Discord ផ្តាច់មុខ](https://aka.ms/foundry/discord)
+- ចែករំលែកវឌ្ឍនភាពរបស់អ្នក និងសួរសំណួរ
 
 ### Build Your Own Projects
 
@@ -240,9 +246,9 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ### Classroom Setup
 
-1. Review [for-teachers.md](for-teachers.md) for detailed guidance
-2. Set up a shared environment (GitHub Classroom or Codespaces)
-3. Establish a communication channel (Discord, Slack, or Teams)
+1. ពិនិត្យមើល [for-teachers.md](for-teachers.md) សម្រាប់ការណែនាំលម្អិត
+2. ជ្រើសរើសបរិស្ថានរួមមួយ ដូចជា Codespaces និងឧបករណ៍គ្រប់គ្រងកិច្ចការដែលគាំទ្រ។ GitHub Classroom ត្រូវបានបញ្ឈប់ការប្រើប្រាស់នៅខែសីហា ឆ្នាំ ២០២៦; សូមមើល [for-teachers.md](for-teachers.md).
+3. បង្កើតបណ្តាញទំនាក់ទំនងមួយ (Discord, Slack ឬ Teams)
 
 ### Lesson Planning
 
@@ -258,11 +264,11 @@ my_data = pd.read_csv('my-project/data.csv')
 ### Running Docsify for Offline Access
 
 ```bash
-# បម្រើឯកសារពិពណ៌នាទៅក្នុងមូលដ្ឋានសម្រាប់ការប្រើប្រាស់ថ្នាក់រៀន
+# Serve documentation locally for classroom use
 docsify serve
 
-# សិស្សអាចចូលប្រើបាននៅ localhost:3000
-# មិនចាំបាច់មានអ៊ីនធឺណិតបន្ទាន់ក្រោយពេលបង្កើតដំបូង
+# Students can access at localhost:3000
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### Assignment Grading
@@ -298,6 +304,8 @@ Deliverables:
 ## Working Offline
 
 ### Download Resources
+
+សំណុំទិន្នន័យមូលដ្ឋានដែលបានដាក់បញ្ចូល និងបណ្ណាល័យ Python ដែលបានដំឡើង អាចប្រើបានដោយមិនចាំបាច់ភ្ជាប់បណ្តាញ។ គេហទំព័រឯកសារនៅតែផ្ទុកធនធាន CDN ហើយសៀវភៅកត់ត្រាពីចម្ងាយ វីដេអូ កម្រងសំណួរដែលបង្ហោះនៅកន្លែងផ្សេង និងលំហាត់ Azure មានតម្រូវការបណ្តាញដាច់ដោយឡែកពីគ្នា។ សាកល្បងសកម្មភាពក្នុងថ្នាក់ដែលអ្នកបានគ្រោងទុកដោយគ្មានបណ្តាញជាមុន ជាជាងសន្មតថា clone មានធនធានទាំងអស់។
 
 ```bash
 # អំពីចម្លងគ្រប់ផ្នែកទាំងអស់នៃឃ្លាំងទិន្នន័យ
@@ -339,11 +347,19 @@ Each translation maintains the same structure as the English version.
 
 ## Additional Resources
 
+### បន្តជាមួយកម្មវិធីសិក្សារបស់ Microsoft
+
+- [ការរៀនម៉ាស៊ីនសម្រាប់អ្នកចាប់ផ្តើម](https://github.com/microsoft/ML-For-Beginners): ស្វែងយល់ឱ្យស៊ីជម្រៅអំពីការតំរែតំរង់បែបបុរាណ ការចាត់ថ្នាក់ ការដាក់ជាក្រុម និងការវាយតម្លៃម៉ូដែល បន្ទាប់ពីមេរៀនរៀបចំទិន្នន័យ។
+- [បញ្ញាសិប្បនិម្មិតសម្រាប់អ្នកចាប់ផ្តើម](https://github.com/microsoft/AI-For-Beginners): ស្វែងយល់អំពីបណ្ដាញសរសៃប្រសាទ ចក្ខុវិស័យកុំព្យូទ័រ និងការដំណើរការភាសា បន្ទាប់ពីអ្នកយល់ពីលំហូរការងារទិន្នន័យជាមូលដ្ឋាន។
+- [ការអភិវឌ្ឍគេហទំព័រសម្រាប់អ្នកចាប់ផ្តើម](https://github.com/microsoft/Web-Dev-For-Beginners): បង្កើនជំនាញ HTML, CSS និង JavaScript មុននឹងពង្រីកការបង្ហាញទិន្នន័យអន្តរកម្មក្នុងមេរៀនទី 13។
+
+ទាំងនេះជាជំហានបន្ទាប់ដែលអាចជ្រើសរើសបាន មិនមែនជាតម្រូវការចាំបាច់សម្រាប់មេរៀនទាំងអស់នោះទេ។ ផ្នែក Cloud ក្នុងវគ្គសិក្សានេះនៅតែជា **Azure Machine Learning** សម្រាប់ ML ទិន្នន័យតារាងបែបបុរាណ ដោយប្រើលំហូរការងារ Studio និង SDK v2 បច្ចុប្បន្ន; វាមិនប្ដូរទៅប្រើវេទិកា AI ផ្សេងទេ។
+
 ### Continue Learning
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Additional learning paths
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - Resources for students
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Community forum
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - ផ្លូវសិក្សាបន្ថែម
+- [មជ្ឈមណ្ឌលសិស្ស](https://docs.microsoft.com/learn/student-hub) - ធនធានសម្រាប់សិស្ស
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - វេទិកាសហគមន៍ AI ជាជម្រើស ដាច់ដោយឡែកពីផ្លូវសិក្សា Azure ML បែបប្រពៃណីរបស់វគ្គសិក្សានេះ
 
 ### Related Curricula
 
@@ -362,6 +378,6 @@ Each translation maintains the same structure as the English version.
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការព្រមាន**៖
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែដោយ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលដែលយើងខិតខំប្រឹងប្រែងសម្រាប់ភាពត្រឹមត្រូវ សូមយល់ឱ្យបានច្បាស់ថា ការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមក្នុងភាសាដើមគួรถูกគេពិចារណាថាជាផ្លូវការនៃព័ត៌មាន។ សម្រាប់ព័ត៌មានសំខាន់ៗ ការបកប្រែដោយអ្នកជំនាញផ្ទាល់ខ្លួនត្រូវបានណែនាំ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសនៃព័ត៌មានដែលបណ្តាលមកពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

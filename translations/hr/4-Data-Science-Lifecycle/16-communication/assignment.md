@@ -2,16 +2,17 @@
 
 ## Upute
 
-Data Science se u velikoj mjeri bavi pričanjem priča. Odaberite bilo koji skup podataka i napišite kratki rad o priči koju biste mogli ispričati o njemu. Što se nadate da će vaš skup podataka otkriti? Što ćete učiniti ako se njegova otkrića pokažu problematičnima? Što ako vaši podaci ne otkriju lako svoje tajne? Razmislite o scenarijima koje bi vaš skup podataka mogao predstaviti i zapišite ih.
+Znanost o podacima uvelike se temelji na pripovijedanju. Odaberite bilo koji skup podataka i napišite kratak tekst o priči koju biste na temelju njega mogli ispričati. Što se nadate otkriti pomoću svojeg skupa podataka? Što ćete učiniti ako se njegova otkrića pokažu problematičnima? Što ako podaci ne otkrivaju lako svoje tajne? Razmislite o mogućim scenarijima koje bi vaš skup podataka mogao prikazati i zapišite ih.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-Izvrsno | Zadovoljavajuće | Potrebno poboljšanje
+Izvrsno | Zadovoljavajuće | Potrebno poboljšati
 --- | --- | -- |
-
-Esej na jednoj stranici predstavljen je u .doc formatu, s objašnjenim, dokumentiranim i pripisanim skupom podataka, te je predstavljena koherentna priča o njemu s detaljnim primjerima iz podataka. | Kraći esej predstavljen je u manje detaljnom formatu | Esej nedostaje u jednom od gore navedenih detalja.
+Priča na jednoj stranici, napisana razumljivim jezikom u Markdownu, HTML-u, PDF-u ili Wordu, navodi svoju publiku, citira skup podataka, koristi dva konkretna opažanja i označeni vizualni prikaz s tekstualnim opisom te objašnjava nesigurnost i ograničenja. | Čitljiva priča citira skup podataka i koristi barem jedno potkrijepljeno opažanje, no potrebno je pojasniti publiku ili ograničenja. | U priči nedostaje navođenje izvora, pristupačno objašnjenje ili dokazi za iznesene tvrdnje.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

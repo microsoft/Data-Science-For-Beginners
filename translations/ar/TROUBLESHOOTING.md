@@ -1,22 +1,22 @@
 # دليل استكشاف الأخطاء وإصلاحها
 
-يوفر هذا الدليل حلولًا للمشكلات الشائعة التي قد تواجهها أثناء العمل مع منهج "علم البيانات للمبتدئين".
+يقدّم هذا الدليل حلولًا للمشكلات الشائعة التي قد تواجهها أثناء العمل على منهج علم البيانات للمبتدئين.
 
 ## جدول المحتويات
 
-- [مشكلات Python وJupyter](../..)
-- [مشكلات الحزم والاعتماديات](../..)
-- [مشكلات Jupyter Notebook](../..)
-- [مشكلات تطبيق الاختبارات](../..)
-- [مشكلات Git وGitHub](../..)
-- [مشكلات توثيق Docsify](../..)
-- [مشكلات البيانات والملفات](../..)
-- [مشكلات الأداء](../..)
-- [الحصول على مساعدة إضافية](../..)
+- [مشكلات Python وJupyter](#python-and-jupyter-issues)
+- [مشكلات الحزم والتبعيات](#package-and-dependency-issues)
+- [مشكلات دفاتر Jupyter](#jupyter-notebook-issues)
+- [مشكلات تطبيق الاختبارات](#quiz-application-issues)
+- [مشكلات Git وGitHub](#git-and-github-issues)
+- [مشكلات توثيق Docsify](#docsify-documentation-issues)
+- [مشكلات البيانات والملفات](#data-and-file-issues)
+- [مشكلات الأداء](#performance-issues)
+- [الحصول على مساعدة إضافية](#getting-additional-help)
 
 ## مشكلات Python وJupyter
 
-### Python غير موجود أو إصدار خاطئ
+### لم يتم العثور على Python أو الإصدار غير صحيح
 
 **المشكلة:** `python: command not found` أو إصدار Python غير صحيح
 
@@ -36,45 +36,46 @@ alias pip=pip3
 python3 -m pip install jupyter
 ```
 
-**الحل لنظام Windows:**
-1. أعد تثبيت Python من [python.org](https://www.python.org/)
-2. أثناء التثبيت، تأكد من تحديد خيار "Add Python to PATH"
-3. أعد تشغيل الطرفية/موجه الأوامر
+**حل Windows:**
+
+1. أعِد تثبيت Python من [python.org](https://www.python.org/)
+2. أثناء التثبيت، حدّد «Add Python to PATH»
+3. أعِد تشغيل الطرفية/موجّه الأوامر
 
 ### مشكلات تفعيل البيئة الافتراضية
 
-**المشكلة:** البيئة الافتراضية لا تعمل
+**المشكلة:** تعذّر تفعيل البيئة الافتراضية
 
 **الحل:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
 **التحقق من التفعيل:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### مشكلات Kernel في Jupyter
+### مشكلات نواة Jupyter
 
-**المشكلة:** "Kernel غير موجود" أو "Kernel يستمر في التوقف"
+**المشكلة:** «لم يتم العثور على النواة» أو «تتوقف النواة عن العمل باستمرار»
 
 **الحل:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
 **المشكلة:** إصدار Python غير صحيح في Jupyter
 
 **الحل:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,7 +105,7 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## مشكلات الحزم والاعتماديات
+## مشكلات الحزم والتبعيات
 
 ### أخطاء الاستيراد
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### فشل تثبيت pip
+### إخفاقات تثبيت pip
 
-**المشكلة:** `pip install` يفشل بسبب أخطاء في الأذونات
+**المشكلة:** `pip install` يفشل بسبب أخطاء الأذونات
 
 **الحل:**
 
@@ -146,17 +148,11 @@ pip install package-name
 
 **الحل:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+تحقّق من ساعة النظام وإعدادات الوكيل وسلسلة الشهادات. إذا كنت تستخدم شبكة مُدارة، فاطلب من المسؤول إعداد الحزم المعتمد وشهادة CA. أبقِ التحقق من الشهادات مفعّلًا، ولا تستخدم `--trusted-host` لتجاوز فشل التحقق من الثقة. لا تنسخ عناوين الخلاصات الخاصة أو بيانات الاعتماد إلى ملفات الدورة التدريبية.
 
 ### تعارض إصدارات الحزم
 
-**المشكلة:** إصدارات الحزم غير متوافقة
+**المشكلة:** إصدارات حزم غير متوافقة
 
 **الحل:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## مشكلات Jupyter Notebook
+## مشكلات دفاتر Jupyter
 
-### Jupyter لا يعمل
+### تعذّر بدء Jupyter
 
-**المشكلة:** الأمر `jupyter notebook` غير موجود
+**المشكلة:** `jupyter lab` الأمر غير موجود
 
 **الحل:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### دفتر الملاحظات لا يتم تحميله أو حفظه
+### تعذّر تحميل الدفتر أو حفظه
 
-**المشكلة:** "Notebook فشل في التحميل" أو أخطاء الحفظ
+**المشكلة:** «فشل تحميل الدفتر» أو أخطاء الحفظ
 
 **الحل:**
 
-1. تحقق من أذونات الملفات
+1. تحقّق من أذونات الملف
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. تحقق من تلف الملفات
+2. تحقّق من تلف الملف
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. قم بمسح ذاكرة التخزين المؤقت لـ Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. أغلِق JupyterLab وأعِد فتحه بعد حفظ نسخة من عملك. إذا كان الملف نفسه بتنسيق JSON غير صالح، فلن يؤدي مسح ذاكرة التخزين المؤقت للمتصفح إلى إصلاحه؛ قارنه بنسخة المستودع الأصلية دون الكتابة فوق عملك غير المحفوظ.
 
-### الخلايا لا تعمل
+### تعذّر تنفيذ الخلية
 
-**المشكلة:** الخلية عالقة على "In [*]" أو تستغرق وقتًا طويلًا
+**المشكلة:** الخلية عالقة عند «In [*]» أو يستغرق تنفيذها وقتًا طويلًا
 
 **الحل:**
 
-1. **إيقاف Kernel:** انقر على زر "Interrupt" أو اضغط `I, I`
-2. **إعادة تشغيل Kernel:** قائمة Kernel → إعادة تشغيل
-3. **تحقق من الحلقات اللانهائية** في الكود الخاص بك
-4. **مسح الإخراج:** قائمة Cell → All Output → Clear
+1. **أوقف النواة**: انقر زر «Interrupt» أو اضغط `I, I`
+2. **أعِد تشغيل النواة**: قائمة Kernel ← Restart
+3. **تحقّق من وجود حلقات لا نهائية** في الشيفرة البرمجية
+4. **امسح المخرجات**: Cell ← All Output ← Clear
 
-### الرسوم البيانية لا تظهر
+### لا تظهر المخططات
 
-**المشكلة:** الرسوم البيانية باستخدام `matplotlib` لا تظهر في دفتر الملاحظات
+**المشكلة:** `matplotlib` لا تظهر المخططات في الدفتر
 
 **الحل:**
 
@@ -244,36 +233,31 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**بديل للرسوم البيانية التفاعلية:**
+**المخططات التفاعلية الاختيارية:** ثبّت `ipympl` الواجهة الخلفية المتوافقة في بيئتك قبل استخدام الأمر السحري التالي المخصص للدفتر. تستخدم الفحوص القياسية للدورة مخططات ثابتة ولا تتطلبها.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## مشكلات تطبيق الاختبارات
 
-### فشل npm install
+### إخفاق npm ci
 
-**المشكلة:** أخطاء أثناء تنفيذ `npm install`
+**المشكلة:** أخطاء أثناء `npm ci`
 
 **الحل:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### تطبيق الاختبارات لا يعمل
+احتفظ بملف القفل المضمّن في المستودع. لا تحذفه ولا تستخدم `--legacy-peer-deps` لإخفاء تعارض في التبعيات. إذا كان الخطأ متعلقًا بالمصادقة أو الشبكة، فاستخدم إعداد الحزم المعتمد في مؤسستك. أدرج الخطأ الدقيق وإصدارات بيئة التشغيل في طلب الدعم، لكن أزل الرموز المميزة وتفاصيل المضيف الخاص.
+
+### تعذّر بدء تطبيق الاختبارات
 
 **المشكلة:** `npm run serve` يفشل
 
@@ -281,47 +265,38 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### المنفذ مستخدم بالفعل
+### المنفذ قيد الاستخدام بالفعل
 
-**المشكلة:** "Port 8080 is already in use"
+**المشكلة:** المنفذ الافتراضي لتطبيق الاختبارات، 5173، قيد الاستخدام بالفعل.
 
-**الحل:**
+**الحل:** استخدم العنوان الذي يعرضه Vite، فقد يختار منفذًا آخر، أو حدّد صراحةً منفذًا غير مستخدم. لا تُنهِ تطبيقًا غير ذي صلة لمجرد إخلاء منفذ.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### الاختبار لا يتم تحميله أو تظهر صفحة فارغة
+### لا يتم تحميل الاختبار أو تظهر صفحة فارغة
 
-**المشكلة:** تطبيق الاختبارات يتم تحميله ولكن تظهر صفحة فارغة
+**المشكلة:** يتم تحميل تطبيق الاختبارات لكن تظهر صفحة فارغة
 
 **الحل:**
 
-1. تحقق من أخطاء وحدة التحكم في المتصفح (F12)
-2. قم بمسح ذاكرة التخزين المؤقت وملفات تعريف الارتباط للمتصفح
-3. جرب متصفحًا مختلفًا
-4. تأكد من تمكين JavaScript
-5. تحقق من وجود أدوات حظر الإعلانات التي قد تتداخل
+1. تحقّق من أخطاء وحدة تحكم المتصفح (F12)
+2. امسح ذاكرة التخزين المؤقت وملفات تعريف الارتباط في المتصفح
+3. جرّب متصفحًا آخر
+4. تأكّد من تفعيل JavaScript
+5. تحقّق مما إذا كانت أدوات حظر الإعلانات تتسبب في المشكلة
 
 ```bash
 # Rebuild the app
@@ -331,19 +306,21 @@ npm run serve
 
 ## مشكلات Git وGitHub
 
-### Git غير معترف به
+### Git غير معروف
 
 **المشكلة:** `git: command not found`
 
 **الحل:**
 
 **Windows:**
-- قم بتثبيت Git من [git-scm.com](https://git-scm.com/)
-- أعد تشغيل الطرفية بعد التثبيت
+
+- ثبّت Git من [git-scm.com](https://git-scm.com/)
+- أعِد تشغيل الطرفية بعد التثبيت
 
 **macOS:**
 
-> **ملاحظة:** إذا لم يكن لديك Homebrew مثبتًا، اتبع التعليمات على [https://brew.sh/](https://brew.sh/) لتثبيته أولاً.
+> **ملاحظة:** إذا لم يكن Homebrew مثبتًا لديك، فاتبع التعليمات على [https://brew.sh/](https://brew.sh/) لتثبيته أولًا.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,6 +330,7 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### رفض الإذن (publickey)
+### تم رفض الإذن (publickey)
 
-**المشكلة:** فشل مصادقة مفتاح SSH
+**المشكلة:** فشلت المصادقة باستخدام مفتاح SSH
 
 **الحل:**
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### التوثيق لا يتم تحميله
+### تعذّر تحميل التوثيق
 
-**المشكلة:** Docsify يعمل ولكن المحتوى لا يتم تحميله
+**المشكلة:** يقدّم Docsify المحتوى لكن لا يتم تحميله
 
 **الحل:**
 
@@ -437,16 +415,16 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### الصور لا تظهر
+### لا تظهر الصور
 
-**المشكلة:** الصور تظهر كرمز رابط مكسور
+**المشكلة:** تظهر أيقونة رابط معطوب بدل الصور
 
 **الحل:**
 
-1. تحقق من أن مسارات الصور نسبية
-2. تأكد من وجود ملفات الصور في المستودع
-3. قم بمسح ذاكرة التخزين المؤقت للمتصفح
-4. تحقق من تطابق امتدادات الملفات (حساسة لحالة الأحرف في بعض الأنظمة)
+1. تحقّق من أن مسارات الصور نسبية
+2. تأكّد من وجود ملفات الصور في المستودع
+3. امسح ذاكرة التخزين المؤقت للمتصفح
+4. تحقّق من تطابق امتدادات الملفات (حسّاسة لحالة الأحرف في بعض الأنظمة)
 
 ## مشكلات البيانات والملفات
 
@@ -475,7 +453,7 @@ print(os.path.exists('data/filename.csv'))
 
 ### أخطاء قراءة CSV
 
-**المشكلة:** أخطاء عند قراءة ملفات CSV
+**المشكلة:** أخطاء في قراءة ملفات CSV
 
 **الحل:**
 
@@ -503,13 +481,14 @@ df = pd.read_csv('file.csv', delimiter=';')
 **الحل:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## مشكلات الأداء
 
-### أداء دفتر الملاحظات بطيء
+### بطء أداء الدفتر
 
-**المشكلة:** دفاتر الملاحظات تعمل ببطء شديد
+**المشكلة:** تعمل الدفاتر ببطء شديد
 
 **الحل:**
 
-1. **إعادة تشغيل Kernel ومسح الإخراج**
-   - Kernel → Restart & Clear Output
+1. **أعِد تشغيل النواة وامسح المخرجات**
+   - Kernel ← Restart & Clear Output
 
-2. **إغلاق دفاتر الملاحظات غير المستخدمة**
+2. **أغلِق الدفاتر غير المستخدمة**
 
-3. **تحسين الكود:**
+3. **حسّن الشيفرة البرمجية:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,22 +523,24 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **أخذ عينات من مجموعات البيانات الكبيرة:**
+4. **استخدم عينات من مجموعات البيانات الكبيرة:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### تعطل المتصفح
+### تعطّل المتصفح
 
-**المشكلة:** المتصفح يتعطل أو يصبح غير مستجيب
+**المشكلة:** يتعطّل المتصفح أو يتوقف عن الاستجابة
 
 **الحل:**
 
-1. أغلق علامات التبويب غير المستخدمة
-2. قم بمسح ذاكرة التخزين المؤقت للمتصفح
-3. زيادة ذاكرة المتصفح (Chrome: `chrome://settings/system`)
-4. استخدم JupyterLab بدلاً من ذلك:
+1. أغلِق علامات التبويب غير المستخدمة
+2. امسح ذاكرة التخزين المؤقت للمتصفح
+3. زِد الذاكرة المتاحة للمتصفح (Chrome: `chrome://settings/system`)
+4. استخدم JupyterLab بدلًا من ذلك:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -568,25 +550,26 @@ jupyter lab
 
 ### قبل طلب المساعدة
 
-1. تحقق من هذا الدليل لاستكشاف الأخطاء وإصلاحها
-2. ابحث في [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. راجع [INSTALLATION.md](INSTALLATION.md) و[USAGE.md](USAGE.md)
-4. حاول البحث عن رسالة الخطأ عبر الإنترنت
+1. راجع دليل استكشاف الأخطاء وإصلاحها هذا
+2. ابحث في [مشكلات GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. راجع [INSTALLATION.md](INSTALLATION.md) و [USAGE.md](USAGE.md)
+4. جرّب البحث عن رسالة الخطأ على الإنترنت
 
 ### كيفية طلب المساعدة
 
-عند إنشاء مشكلة أو طلب المساعدة، قم بتضمين:
+عند إنشاء مشكلة أو طلب المساعدة، أدرج ما يلي:
 
-1. **نظام التشغيل**: Windows، macOS، أو Linux (أي توزيع)
-2. **إصدار Python**: قم بتشغيل `python --version`
-3. **رسالة الخطأ**: انسخ رسالة الخطأ كاملة
-4. **خطوات إعادة الإنتاج**: ما الذي قمت به قبل حدوث الخطأ
-5. **ما الذي جربته بالفعل**: الحلول التي حاولت تطبيقها
+1. **نظام التشغيل**: Windows أو macOS أو Linux (التوزيعة المستخدمة)
+2. **إصدار Python**: شغّل `python --version`
+3. **رسالة الخطأ**: انسخ رسالة الخطأ كاملةً
+4. **خطوات إعادة إنتاج المشكلة**: ما فعلته قبل حدوث الخطأ
+5. **ما جرّبته**: الحلول التي جرّبتها بالفعل
 
 **مثال:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,18 +577,17 @@ jupyter lab
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### موارد المجتمع
+### مصادر المجتمع
 
-- **GitHub Issues**: [إنشاء مشكلة](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [انضم إلى مجتمعنا](https://aka.ms/ds4beginners/discord)
-- **Discussions**: [مناقشات GitHub](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **مشكلات GitHub**: [أبلِغ عن خطأ قابل لإعادة الإنتاج في درس أو عينة](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [اطرح أسئلة الدورة التدريبية أو الإعداد في القناة المخصصة](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [منتديات الأسئلة والأجوبة](https://docs.microsoft.com/answers/)
 
-### الوثائق ذات الصلة
+### وثائق ذات صلة
 
 - [INSTALLATION.md](INSTALLATION.md) - تعليمات الإعداد
 - [USAGE.md](USAGE.md) - كيفية استخدام المنهج
@@ -614,5 +596,7 @@ jupyter lab
 
 ---
 
-**إخلاء المسؤولية**:  
-تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الموثوق. للحصول على معلومات حاسمة، يُوصى بالترجمة البشرية الاحترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة ناتجة عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,20 @@
-# Linjer, Spridningsdiagram och Stapeldiagram
+# Linjediagram, spridningsdiagram och stapeldiagram
 
 ## Instruktioner
 
-I denna lektion arbetade du med linjediagram, spridningsdiagram och stapeldiagram för att visa intressanta fakta om detta dataset. I denna uppgift ska du gräva djupare i datasetet för att upptäcka en fakta om en viss typ av fågel. Till exempel, skapa en notebook som visualiserar all intressant data du kan hitta om Snögäss. Använd de tre nämnda diagramtyperna för att berätta en historia i din notebook.
+I den här lektionen har du utforskat linjediagram, spridningsdiagram och stapeldiagram. Välj nu en grupp arter, till exempel gäss, och jämför deras registrerade mått i en notebook. Varje rad motsvarar en art, så en enskild art som snögås ger inte upprepade observationer för en fördelning eller en tidsutveckling.
 
-## Bedömningskriterier
+Använd de tre diagramtyperna för att berätta en historia. Förklara vad varje axel mäter och ange måttenheter. Sortera efter ett numeriskt mått i linjediagrammet och förklara varför det är användbart att förbinda punkterna. Ge inte intryck av att arternas alfabetiska ordning motsvarar tid. Ange en begränsning i datamängden och sammanfatta dina resultat kort i text.
 
-Utmärkt | Tillräckligt | Behöver förbättras
+## Bedömningsmatris
+
+Utmärkt | Godtagbart | Behöver förbättras
 --- | --- | -- |
-En notebook presenteras med bra kommentarer, stark berättarteknik och attraktiva diagram | Notebooken saknar ett av dessa element | Notebooken saknar två av dessa element
+En notebook presenteras med tydliga kommentarer, ett välberättat händelseförlopp och tilltalande diagram | Notebooken saknar ett av dessa element | Notebooken saknar två av dessa element
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

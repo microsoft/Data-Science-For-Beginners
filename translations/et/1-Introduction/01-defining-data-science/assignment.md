@@ -1,37 +1,42 @@
-# Ülesanne: Andmeteaduse stsenaariumid
+# Ülesanne: andmeteaduse stsenaariumid
 
-Selles esimeses ülesandes palume teil mõelda mõnele päriselulisele protsessile või probleemile erinevates valdkondades ja sellele, kuidas saaksite seda parandada andmeteaduse protsessi abil. Mõelge järgmistele küsimustele:
+Selles esimeses ülesandes palume sul mõelda mõnele päriselulisele protsessile või probleemile eri valdkondades ning sellele, kuidas saaksid seda andmeteaduse protsessi abil täiustada. Mõtle järgmisele:
 
-1. Milliseid andmeid saab koguda?
-1. Kuidas te neid koguksite?
-1. Kuidas te andmeid salvestaksite? Kui suured need andmed tõenäoliselt on?
-1. Milliseid teadmisi võiks nendest andmetest saada? Milliseid otsuseid saaksime andmete põhjal teha?
+1. Milliseid andmeid saad koguda?
+1. Kuidas neid koguksid?
+1. Kuidas andmeid säilitaksid? Kui mahukad need tõenäoliselt on?
+1. Milliseid teadmisi võid nendest andmetest saada? Milliseid otsuseid saaksime nende põhjal teha?
+1. Milliseid andmeid on minimaalselt vaja, kes saab anda nõusoleku, kes pääseb neile ligi ja millal need kustutad? Kuidas võiks kavandatav otsus kedagi ebasoodsasse olukorda seada?
 
-Proovige mõelda kolmele erinevale probleemile/protsessile ja kirjeldage iga punkti ülaltoodud küsimuste kohta iga valdkonna jaoks.
+Püüa mõelda kolmele erinevale probleemile/või protsessile ning kirjelda iga probleemivaldkonna puhul kõiki eespool nimetatud punkte.
 
-Siin on mõned probleemivaldkonnad ja probleemid, mis aitavad teil mõtteid käivitada:
+Siin on mõned probleemivaldkonnad ja probleemid, mis aitavad sul mõtteid koguda:
 
-1. Kuidas saaks andmeid kasutada laste haridusprotsessi parandamiseks koolides?
-1. Kuidas saaks andmeid kasutada vaktsineerimise kontrollimiseks pandeemia ajal?
-1. Kuidas saaks andmeid kasutada selleks, et tagada tööalane produktiivsus?
+1. Kuidas saad kasutada andmeid koolilaste haridusprotsessi täiustamiseks?
+1. Kuidas saad kasutada andmeid pandeemia ajal vaktsineerimise korraldamiseks?
+1. Kuidas saad kasutada andmeid selle tagamiseks, et oleksid tööl produktiivne?
 
 ## Juhised
 
-Täitke järgmine tabel (asendage vajadusel soovitatud probleemivaldkonnad enda omadega):
+Täida järgmine tabel (vajaduse korral asenda soovitatud probleemivaldkonnad enda omadega):
 
-| Probleemivaldkond | Probleem | Milliseid andmeid koguda | Kuidas andmeid salvestada | Milliseid teadmisi/otsuseid saame teha | 
-|-------------------|----------|--------------------------|---------------------------|----------------------------------------|
-| Haridus           |          |                          |                           |                                        |
-| Vaktsineerimine   |          |                          |                           |                                        |
-| Produktiivsus     |          |                          |                           |                                        |
+| Probleemivaldkond | Probleem | Kogutavad andmed | Andmete säilitamise viis | Milliseid teadmisi/ja otsuseid saame teha | 
+|----------------|---------|-----------------------|-----------------------|--------------------------------------|
+| Haridus | | | | |
+| Vaktsineerimine | | | | |
+| Produktiivsus | | | | |
 
 ## Hindamiskriteeriumid
 
-Näidiskvaliteet | Piisav | Vajab parandamist
+Suurepärane | Piisav | Vajab parandamist
 --- | --- | -- |
-On suudetud tuvastada mõistlikud andmeallikad, andmete salvestamise viisid ja võimalikud otsused/teadmised kõigi probleemivaldkondade jaoks | Mõned lahenduse aspektid ei ole üksikasjalikud, andmete salvestamist ei ole arutatud, vähemalt 2 probleemivaldkonda on kirjeldatud | Kirjeldatud on ainult osa andmelahendusest, käsitletud on ainult ühte probleemivaldkonda.
+Kolm valdkonda hõlmavad küsimust, kogumismeetodit ja andmete/säilitamise kava, põhjendatud järeldust, nõusolekut ja kahju leevendamist | Vähemalt kahes valdkonnas on andmed ja otsused teostatavad, kuid privaatsust või andmete tõlgendamist pole piisavalt käsitletud | Käsitletud on ainult üht valdkonda või pole andmete kogumine ja otsused põhjendatud |
+
+Vaata [näidisstsenaariume](solution/assignment.md) pärast enda oma koostamist. Tegelikke isikuandmeid koguda pole vaja.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

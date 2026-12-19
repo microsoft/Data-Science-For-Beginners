@@ -1,176 +1,191 @@
 # Trực quan hóa phân bố
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Sketchnote tóm tắt các phân bố và biểu đồ tần suất](../../../../../translated_images/vi/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
 | Trực quan hóa phân bố - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
 
-Trong bài học trước, bạn đã tìm hiểu một số thông tin thú vị về bộ dữ liệu về các loài chim ở Minnesota. Bạn đã phát hiện một số dữ liệu sai lệch bằng cách trực quan hóa các giá trị ngoại lai và xem xét sự khác biệt giữa các loại chim dựa trên chiều dài tối đa của chúng.
+Trong bài học trước, bạn đã điều tra các giá trị sải cánh đáng ngờ và so sánh các nhóm chim theo chiều dài. Ở đây, bạn sẽ khám phá cách các phép đo phân bố giữa những loài được liệt kê. Một giá trị đáng ngờ cần được điều tra; một giá trị ngoại lệ không tự động là lỗi.
 
-## [Câu hỏi trước bài giảng](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
-## Khám phá bộ dữ liệu về các loài chim
+## [Câu đố trước bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Một cách khác để tìm hiểu dữ liệu là xem xét phân bố của nó, hoặc cách dữ liệu được tổ chức dọc theo một trục. Ví dụ, có thể bạn muốn tìm hiểu về phân bố chung, đối với bộ dữ liệu này, của sải cánh tối đa hoặc khối lượng cơ thể tối đa của các loài chim ở Minnesota.
+## Khám phá tập dữ liệu chim
 
-Hãy khám phá một số thông tin về phân bố dữ liệu trong bộ dữ liệu này. Trong giao diện R của bạn, nhập `ggplot2` và cơ sở dữ liệu. Loại bỏ các giá trị ngoại lai khỏi cơ sở dữ liệu giống như trong chủ đề trước.
+Một cách khác để đào sâu dữ liệu là xem xét phân bố của nó, tức cách dữ liệu được sắp xếp dọc theo một trục. Chẳng hạn, có thể bạn muốn tìm hiểu phân bố tổng thể của sải cánh tối đa hoặc khối lượng cơ thể tối đa của các loài chim ở Minnesota trong tập dữ liệu này. 
+
+Khởi động R trong thư mục bài học này bằng `ggplot2` đã được cài đặt (xem [hướng dẫn thiết lập và xác thực R](../README.md)). Giữ lại tất cả các loài chim khi tạo biểu đồ tần suất khối lượng cơ thể: bộ lọc chỉ giữ các giá trị sải cánh của bài 09 không áp dụng cho khối lượng.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Tên                          | Tên khoa học           | Loại                  | Bộ           | Họ       | Chi         | Tình trạng bảo tồn | Chiều dài tối thiểu | Chiều dài tối đa | Khối lượng cơ thể tối thiểu | Khối lượng cơ thể tối đa | Sải cánh tối thiểu | Sải cánh tối đa |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | ------------------: | ----------------: | --------------------------: | --------------------------: | ------------------: | ------------------: |
-|    0 | Vịt huýt sáo bụng đen        | Dendrocygna autumnalis | Vịt/ngỗng/Chim nước   | Anseriformes | Anatidae | Dendrocygna | LC                 |                  47 |                  56 |                       652 |                       1020 |                  76 |                  94 |
-|    1 | Vịt huýt sáo nâu             | Dendrocygna bicolor    | Vịt/ngỗng/Chim nước   | Anseriformes | Anatidae | Dendrocygna | LC                 |                  45 |                  53 |                       712 |                       1050 |                  85 |                  93 |
-|    2 | Ngỗng tuyết                  | Anser caerulescens     | Vịt/ngỗng/Chim nước   | Anseriformes | Anatidae | Anser       | LC                 |                  64 |                  79 |                      2050 |                      4050 |                 135 |                 165 |
-|    3 | Ngỗng Ross                   | Anser rossii           | Vịt/ngỗng/Chim nước   | Anseriformes | Anatidae | Anser       | LC                 |                57.3 |                  64 |                      1066 |                      1567 |                 113 |                 116 |
-|    4 | Ngỗng trắng lớn              | Anser albifrons        | Vịt/ngỗng/Chim nước   | Anseriformes | Anatidae | Anser       | LC                 |                  64 |                  81 |                      1930 |                      3310 |                 130 |                 165 |
 
-Nhìn chung, bạn có thể nhanh chóng xem cách dữ liệu được phân bố bằng cách sử dụng biểu đồ phân tán như chúng ta đã làm trong bài học trước:
+|      | Tên                         | Tên khoa học         | Nhóm              | Bộ        | Họ   | Chi       | Tình trạng bảo tồn | Chiều dài tối thiểu | Chiều dài tối đa | Khối lượng cơ thể tối thiểu | Khối lượng cơ thể tối đa | Sải cánh tối thiểu | Sải cánh tối đa |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Vịt huýt bụng đen | Dendrocygna autumnalis | Vịt/Ngỗng/Thủy cầm | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Vịt huýt vàng nâu       | Dendrocygna bicolor    | Vịt/Ngỗng/Thủy cầm | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Ngỗng tuyết                   | Anser caerulescens     | Vịt/Ngỗng/Thủy cầm | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ngỗng Ross                 | Anser rossii           | Vịt/Ngỗng/Thủy cầm | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Ngỗng trán trắng lớn  | Anser albifrons        | Vịt/Ngỗng/Thủy cầm | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Nhìn chung, bạn có thể nhanh chóng quan sát cách dữ liệu phân bố bằng biểu đồ phân tán, như đã làm trong bài học trước:
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
+
 ![chiều dài tối đa theo bộ](../../../../../translated_images/vi/max-length-per-order.e5b283d952c78c12.webp)
 
-Điều này cung cấp một cái nhìn tổng quan về phân bố chung của chiều dài cơ thể theo từng bộ chim, nhưng đây không phải là cách tối ưu để hiển thị phân bố thực sự. Nhiệm vụ này thường được thực hiện bằng cách tạo biểu đồ Histogram.
+Mỗi điểm biểu thị chiều dài tối đa tính bằng centimet của một loài, được nhóm theo bộ sinh học. Để xem có bao nhiêu loài nằm trong mỗi khoảng của một phép đo, hãy dùng biểu đồ tần suất.
 
-## Làm việc với biểu đồ Histogram
+## Làm việc với biểu đồ tần suất
 
-`ggplot2` cung cấp các cách rất tốt để trực quan hóa phân bố dữ liệu bằng biểu đồ Histogram. Loại biểu đồ này giống như biểu đồ cột, nơi phân bố có thể được nhìn thấy qua sự tăng giảm của các cột. Để tạo một biểu đồ Histogram, bạn cần dữ liệu dạng số. Để tạo biểu đồ Histogram, bạn có thể vẽ biểu đồ bằng cách định nghĩa loại là 'hist' cho Histogram. Biểu đồ này hiển thị phân bố của MaxBodyMass cho toàn bộ phạm vi dữ liệu số của bộ dữ liệu. Bằng cách chia mảng dữ liệu thành các nhóm nhỏ hơn, nó có thể hiển thị phân bố của các giá trị dữ liệu:
+Một **biểu đồ tần suất** chia các giá trị số thành những khoảng được gọi là **khoảng lớp**, rồi đếm số quan sát trong mỗi khoảng. Không giống biểu đồ cột về các nhóm có tên, trục ngang của biểu đồ này tuân theo thang số. Trong ggplot2, `geom_histogram()` vẽ các cột này. Ở đây, mỗi hàng đếm một loài, không phải một cá thể chim.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
-![phân bố trên toàn bộ bộ dữ liệu](../../../../../translated_images/vi/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-Như bạn có thể thấy, hầu hết hơn 400 loài chim trong bộ dữ liệu này nằm trong phạm vi dưới 2000 cho khối lượng cơ thể tối đa của chúng. Tìm hiểu thêm về dữ liệu bằng cách thay đổi tham số `bins` thành một số lớn hơn, chẳng hạn như 30:
+![phân bố trên toàn bộ tập dữ liệu](../../../../../translated_images/vi/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
+
+Phần lớn các loài được liệt kê có khối lượng cơ thể tối đa dưới 2.000 g. Thử dùng 30 khoảng lớp thay vì 10 để xem chi tiết hơn. Việc chọn khoảng lớp làm thay đổi cách hiển thị, chứ không làm thay đổi các quan sát gốc:
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![phân bố-30bins](../../../../../translated_images/vi/distribution-30bins.6a3921ea7a421bf7.webp)
+![phân bố với 30 khoảng lớp](../../../../../translated_images/vi/distribution-30bins.6a3921ea7a421bf7.webp)
 
-Biểu đồ này hiển thị phân bố một cách chi tiết hơn. Một biểu đồ ít lệch về bên trái hơn có thể được tạo bằng cách đảm bảo rằng bạn chỉ chọn dữ liệu trong một phạm vi nhất định:
+Toàn bộ phân bố **lệch phải**: phần lớn quan sát nằm ở phía giá trị thấp, với phần đuôi dài hướng về khối lượng lớn hơn. Để nghiên cứu các loài nhỏ hơn, hãy chọn một tập con—nhưng mô tả bộ lọc rõ ràng, vì biểu đồ mới không còn đại diện cho tất cả các loài.
 
-Lọc dữ liệu của bạn để chỉ lấy những loài chim có khối lượng cơ thể dưới 60 và hiển thị 30 `bins`:
+Lọc dữ liệu để chỉ lấy những loài chim có khối lượng cơ thể tối đa lớn hơn 1 và nhỏ hơn 60 gam, rồi hiển thị 40 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![biểu đồ histogram đã lọc](../../../../../translated_images/vi/filtered-histogram.6bf5d2bfd8253322.webp)
+![biểu đồ tần suất đã lọc](../../../../../translated_images/vi/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Thử một số bộ lọc và điểm dữ liệu khác. Để xem toàn bộ phân bố của dữ liệu, loại bỏ bộ lọc `['MaxBodyMass']` để hiển thị các phân bố có nhãn.
+✅ Để quay lại toàn bộ 443 loài, hãy dùng `data=birds` thay vì `data=birds_filtered_1`. Giữ nguyên `aes(x=MaxBodyMass)` để chọn cùng một phép đo.
 
-Biểu đồ Histogram cung cấp một số cải tiến về màu sắc và nhãn mà bạn có thể thử:
+Bạn cũng có thể thử thêm một số cải tiến về màu sắc và nhãn cho biểu đồ tần suất:
 
-Tạo biểu đồ Histogram 2D để so sánh mối quan hệ giữa hai phân bố. Hãy so sánh `MaxBodyMass` với `MaxLength`. `ggplot2` cung cấp một cách tích hợp để hiển thị sự hội tụ bằng cách sử dụng màu sắc sáng hơn:
+Biểu đồ tần suất **2D** chia hai trục số thành các khoảng lớp hình chữ nhật. Màu của mỗi hình chữ nhật cho biết số lượng quan sát nằm trong cặp khoảng đó. So sánh khối lượng cơ thể tối đa tính bằng gam với chiều dài tối đa tính bằng centimet:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Có vẻ như có một mối tương quan dự kiến giữa hai yếu tố này dọc theo một trục dự kiến, với một điểm hội tụ đặc biệt mạnh:
 
-![biểu đồ 2d](../../../../../translated_images/vi/2d-plot.c504786f439bd7eb.webp)
+Thang màu biểu thị số lượng loài, không phải độ mạnh của mối tương quan. Hãy xem các quan sát tập trung ở đâu, rồi kiểm tra xem mối quan hệ có vẻ tồn tại đó có còn đúng với các cách chọn khoảng lớp khác nhau hay không.
 
-Biểu đồ Histogram hoạt động tốt theo mặc định cho dữ liệu dạng số. Vậy nếu bạn cần xem phân bố theo dữ liệu dạng văn bản thì sao?
+![biểu đồ 2D](../../../../../translated_images/vi/2d-plot.c504786f439bd7eb.webp)
 
-## Khám phá bộ dữ liệu để tìm phân bố theo dữ liệu dạng văn bản
+Biểu đồ tần suất thường hoạt động tốt với dữ liệu số. Nhưng nếu cần xem phân bố theo dữ liệu dạng văn bản thì sao? 
 
-Bộ dữ liệu này cũng bao gồm thông tin tốt về loại chim và chi, loài, họ của chúng cũng như tình trạng bảo tồn. Hãy tìm hiểu thông tin bảo tồn này. Phân bố của các loài chim theo tình trạng bảo tồn của chúng là gì?
+## Khám phá phân bố bằng dữ liệu dạng văn bản trong tập dữ liệu 
 
-> ✅ Trong bộ dữ liệu, một số từ viết tắt được sử dụng để mô tả tình trạng bảo tồn. Những từ viết tắt này đến từ [Danh mục Đỏ của IUCN](https://www.iucnredlist.org/), một tổ chức chuyên phân loại tình trạng của các loài.
+Tập dữ liệu này cũng có thông tin hữu ích về nhóm chim, chi, loài, họ và tình trạng bảo tồn. Hãy tìm hiểu sâu hơn về thông tin bảo tồn này. Các loài chim phân bố ra sao theo tình trạng bảo tồn?
+
+> ✅ Trong tập dữ liệu, một số từ viết tắt được dùng để mô tả tình trạng bảo tồn. Các từ viết tắt này lấy từ [Các hạng mục trong Sách đỏ IUCN](https://www.iucnredlist.org/), một tổ chức lập danh mục tình trạng của các loài.
 > 
 > - CR: Cực kỳ nguy cấp
 > - EN: Nguy cấp
 > - EX: Tuyệt chủng
 > - LC: Ít quan tâm
-> - NT: Gần bị đe dọa
-> - VU: Dễ bị tổn thương
+> - NT: Sắp bị đe dọa
+> - VU: Sẽ nguy cấp
 
-Đây là các giá trị dạng văn bản, vì vậy bạn sẽ cần thực hiện một chuyển đổi để tạo biểu đồ Histogram. Sử dụng dataframe filteredBirds, hiển thị tình trạng bảo tồn của nó cùng với sải cánh tối thiểu. Bạn thấy gì?
+Nhóm các sải cánh tối thiểu theo tình trạng bảo tồn, dùng chung các ranh giới khoảng lớp. Biểu đồ tần suất xếp chồng cộng số lượng theo chiều dọc; biểu đồ phủ chồng vẽ các cột trong suốt chồng lên nhau mà không cộng chiều cao. Giữ nguyên mã tình trạng gốc và ánh xạ nhãn theo tên, không theo thứ tự ngẫu nhiên của chúng.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
 ![sải cánh và tình trạng bảo tồn](../../../../../translated_images/vi/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Dường như không có mối tương quan tốt giữa sải cánh tối thiểu và tình trạng bảo tồn. Thử nghiệm các yếu tố khác của bộ dữ liệu bằng phương pháp này. Bạn có thể thử các bộ lọc khác nhau. Bạn có tìm thấy mối tương quan nào không?
+Tập con gồm 193 loài có LC=179, NT=10, VU=3 và EN=1. Số lượng thô chủ yếu phản ánh nhóm LC; chúng không chứng minh rằng sải cánh dự đoán tình trạng bảo tồn. Các hình ảnh lịch sử cho thấy những phiên bản trước; hãy dùng nhãn và tổng số theo khoảng lớp chung trong mã hiện tại.
 
 ## Biểu đồ mật độ
 
-Bạn có thể đã nhận thấy rằng các biểu đồ Histogram mà chúng ta đã xem xét cho đến nay có dạng 'bậc thang' và không trôi chảy mượt mà theo một vòng cung. Để hiển thị biểu đồ mật độ mượt mà hơn, bạn có thể thử biểu đồ mật độ.
+Một **ước lượng mật độ hạt nhân (KDE)** vẽ một ước lượng trơn của phân bố số. Trục dọc là mật độ xác suất, không phải số lượng: diện tích dưới đường cong đã chuẩn hóa bằng 1. Điều này không liên quan đến mật độ quần thể chim, vốn cần số lượng cá thể chim trên một đơn vị diện tích.
 
-Hãy làm việc với biểu đồ mật độ ngay bây giờ!
+Dùng `geom_density()` để ước lượng phân bố sải cánh tối thiểu:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
+
 ![biểu đồ mật độ](../../../../../translated_images/vi/density-plot.675ccf865b76c690.webp)
 
-Bạn có thể thấy cách biểu đồ phản ánh biểu đồ trước đó về dữ liệu sải cánh tối thiểu; nó chỉ mượt mà hơn một chút. Nếu bạn muốn xem lại đường gấp khúc của MaxBodyMass trong biểu đồ thứ hai mà bạn đã tạo, bạn có thể làm mượt nó rất tốt bằng cách tạo lại nó bằng phương pháp này:
+Đường cong tóm tắt cùng các quan sát sải cánh tối thiểu như biểu đồ tần suất, nhưng chiều cao của nó không thể so sánh trực tiếp với số lượng trên cột. Việc làm trơn có thể che khuất cấu trúc hoặc kéo dài vượt quá giới hạn đo hợp lệ. Bây giờ hãy ước lượng phân bố khối lượng cơ thể tối đa từ các quan sát:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
+
 ![mật độ khối lượng cơ thể](../../../../../translated_images/vi/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Nếu bạn muốn một đường mượt mà nhưng không quá mượt, hãy chỉnh sửa tham số `adjust`:
+Độ rộng băng **thông số** kiểm soát mức độ làm trơn. Giá trị nhỏ hơn `adjust` cho thấy nhiều biến thiên cục bộ hơn; giá trị lớn hơn làm trơn nhiều hơn. Không thiết lập nào mặc nhiên chính xác hơn:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![khối lượng cơ thể ít mượt hơn](../../../../../translated_images/vi/less-smooth-bodymass.10f4db8b683cc17d.webp)
+
+![khối lượng cơ thể ít được làm trơn hơn](../../../../../translated_images/vi/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
 ✅ Đọc về các tham số có sẵn cho loại biểu đồ này và thử nghiệm!
 
-Loại biểu đồ này cung cấp các hình ảnh trực quan giải thích rất đẹp. Với một vài dòng mã, ví dụ, bạn có thể hiển thị mật độ khối lượng cơ thể tối đa theo từng bộ chim:
+So sánh phân bố khối lượng cơ thể theo bộ sinh học. Đường cong của mỗi nhóm có diện tích bằng 1, vì vậy bạn đang so sánh hình dạng chứ không phải quy mô nhóm. Hãy đặt một bảng đếm cạnh biểu đồ để cho biết mỗi đường cong dựa trên lượng dữ liệu bao nhiêu:
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
+
+Chỉ những nhóm có ít nhất năm quan sát khác nhau mới có đường cong mật độ. Biện pháp bảo vệ trong bài học này giúp tránh khớp đường cong trơn với một quan sát duy nhất; đây không phải là bảo đảm thống kê. Hãy kiểm tra các nhóm nhỏ bằng biểu đồ điểm.
 ![khối lượng cơ thể theo bộ](../../../../../translated_images/vi/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Thử thách
 
-Biểu đồ Histogram là một loại biểu đồ tinh vi hơn so với biểu đồ phân tán, biểu đồ cột, hoặc biểu đồ đường cơ bản. Hãy tìm kiếm trên internet để tìm các ví dụ tốt về việc sử dụng biểu đồ Histogram. Chúng được sử dụng như thế nào, chúng thể hiện điều gì, và trong các lĩnh vực hoặc lĩnh vực nghiên cứu nào chúng thường được sử dụng?
+Tìm ví dụ về biểu đồ tần suất được dùng trong một lĩnh vực khác. Phép đo nào được biểu diễn, mỗi khoảng lớp đếm gì và độ rộng khoảng lớp ảnh hưởng thế nào đến cách diễn giải? Biểu đồ phức tạp hơn không tự động hữu ích hơn.
 
-## [Câu hỏi sau bài giảng](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Câu đố sau bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
-Trong bài học này, bạn đã sử dụng `ggplot2` và bắt đầu làm việc để hiển thị các biểu đồ tinh vi hơn. Hãy nghiên cứu về `geom_density_2d()` một "đường cong mật độ xác suất liên tục trong một hoặc nhiều chiều". Đọc qua [tài liệu](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) để hiểu cách nó hoạt động.
+Bạn đã dùng `ggplot2` để so sánh các phân bố số. Để luyện tập thêm, hãy khám phá `geom_density_2d()`, công cụ vẽ các đường đồng mức của mật độ ước lượng cho hai biến số. Đọc [tài liệu hướng dẫn](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) và so sánh các đường đồng mức với biểu đồ phân tán của cùng các quan sát.
 
 ## Bài tập
 
-[Áp dụng kỹ năng của bạn](assignment.md)
+[Vận dụng kỹ năng của bạn](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn tham khảo chính thức. Đối với các thông tin quan trọng, chúng tôi khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

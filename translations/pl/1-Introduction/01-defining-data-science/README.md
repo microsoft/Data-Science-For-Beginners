@@ -11,6 +11,7 @@
 ## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Czym są dane?
+
 W codziennym życiu nieustannie otaczają nas dane. Tekst, który teraz czytasz, to dane. Lista numerów telefonów znajomych w smartfonie to dane, podobnie jak aktualny czas wyświetlany na zegarku. Jako ludzie naturalnie posługujemy się danymi, licząc posiadane pieniądze lub pisząc listy do znajomych.
 
 Jednak dane stały się znacznie ważniejsze wraz z pojawieniem się komputerów. Podstawową rolą komputerów jest wykonywanie obliczeń, ale potrzebują one danych, na których mogą działać. Musimy więc zrozumieć, jak komputery przechowują i przetwarzają dane.
@@ -33,6 +34,7 @@ Ta definicja podkreśla następujące ważne aspekty analizy danych:
 > Innym ważnym aspektem analizy danych jest badanie sposobów gromadzenia, przechowywania i przetwarzania danych za pomocą komputerów. Statystyka dostarcza nam podstaw matematycznych, natomiast analiza danych stosuje pojęcia matematyczne, aby wyciągać wnioski z danych.
 
 Jeden ze sposobów (przypisywany [Jimowi Grayowi](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) spojrzenia na analizę danych polega na uznaniu jej za odrębny paradygmat nauki:
+
 * **Empiryczny**, w którym opieramy się głównie na obserwacjach i wynikach eksperymentów
 * **Teoretyczny**, w którym nowe koncepcje wynikają z istniejącej wiedzy naukowej
 * **Obliczeniowy**, w którym odkrywamy nowe zasady na podstawie eksperymentów obliczeniowych
@@ -45,51 +47,50 @@ Ponieważ dane są wszechobecne, sama analiza danych jest również szeroką dzi
 <dl>
 <dt>Bazy danych</dt>
 <dd>
-Kluczową kwestią jest <b>sposób przechowywania</b> danych, czyli nadania im struktury umożliwiającej szybsze przetwarzanie. Istnieją różne rodzaje baz danych przechowujących dane ustrukturyzowane i nieustrukturyzowane, które <a href="../../2-Working-With-Data/README.md">omówimy w naszym kursie</a>.
+Kluczową kwestią jest <b>jak przechowywać</b> dane, czyli jak je ustrukturyzować, aby umożliwić ich szybsze przetwarzanie. Istnieją różne typy baz danych, które przechowują dane ustrukturyzowane i nieustrukturyzowane, a które <a href="../../2-Working-With-Data/README.md">omówimy na naszym kursie</a>.
 </dd>
 <dt>Big Data</dt>
 <dd>
-Często musimy przechowywać i przetwarzać bardzo duże ilości danych o stosunkowo prostej strukturze. Istnieją specjalne podejścia i narzędzia do rozproszonego przechowywania takich danych w klastrze komputerów i ich wydajnego przetwarzania.
+Często musimy przechowywać i przetwarzać bardzo duże ilości danych o stosunkowo prostej strukturze. Istnieją specjalne metody i narzędzia do przechowywania takich danych w sposób rozproszony w klastrze komputerów oraz ich wydajnego przetwarzania.
 </dd>
 <dt>Uczenie maszynowe</dt>
 <dd>
-Jednym ze sposobów zrozumienia danych jest <b>zbudowanie modelu</b> który będzie w stanie przewidzieć pożądany wynik. Tworzenie modeli na podstawie danych nazywa się <b>uczeniem maszynowym</b>. Więcej na ten temat można dowiedzieć się z naszego programu <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> poświęconego uczeniu maszynowemu.
+Jednym ze sposobów zrozumienia danych jest <b>zbudowanie modelu</b> który będzie w stanie przewidzieć pożądany wynik. Tworzenie modeli na podstawie danych nazywa się <b>uczeniem maszynowym</b>. Warto zapoznać się z naszym <a href="https://aka.ms/ml-beginners">Programem nauczania „Uczenie maszynowe dla początkujących”</a> aby dowiedzieć się więcej na ten temat.
 </dd>
 <dt>Sztuczna inteligencja</dt>
 <dd>
-Sztuczna inteligencja (AI) również opiera się na danych i obejmuje budowanie bardzo złożonych modeli naśladujących ludzkie procesy myślowe. Uczenie maszynowe jest jednym z obszarów AI. Metody AI często pozwalają przekształcać dane nieustrukturyzowane (np. język naturalny) w ustrukturyzowane wnioski.
+Sztuczna inteligencja (AI) rozwija systemy wykonujące takie zadania jak rozumowanie, percepcja i przetwarzanie języka. Niektóre metody wykorzystują wyuczone modele, inne zaś jawne reguły. Uczenie maszynowe jest jedną z dziedzin AI. Systemy te mogą pomóc w wydobywaniu ustrukturyzowanych informacji z tekstu lub obrazów, ale ich przewidywania nie świadczą o rozumieniu podobnym do ludzkiego.
 </dd>
 <dt>Wizualizacja</dt>
 <dd>
-Ogromne ilości danych są dla człowieka trudne do zrozumienia, ale tworząc przydatne wizualizacje na ich podstawie, możemy lepiej je zrozumieć i wyciągnąć wnioski. Dlatego warto znać wiele sposobów wizualizacji informacji - omówimy je w <a href="../../3-Data-Visualization/README.md">części 3</a> naszego kursu. Powiązane dziedziny obejmują również <b>infografikę</b>, a także <b>interakcję człowiek-komputer</b> w szerszym ujęciu. 
+Ogromne ilości danych są niezrozumiałe dla człowieka, ale kiedy tworzymy na ich podstawie przydatne wizualizacje, możemy lepiej zrozumieć dane i wyciągnąć pewne wnioski. Dlatego warto znać wiele sposobów wizualizacji informacji — zagadnienie to omówimy w <a href="../../3-Data-Visualization/README.md">Sekcji 3</a> naszego kursu. Powiązane dziedziny obejmują również <b>infografiki</b>oraz <b>interakcję człowiek–komputer</b> w ogólności. 
 </dd>
 </dl>
 
 ## Rodzaje danych
 
-Jak już wspomnieliśmy, dane są wszędzie. Musimy tylko odpowiednio je zebrać!  Warto rozróżniać dane **ustrukturyzowane** i **nieustrukturyzowane** Te pierwsze są zwykle przedstawione w uporządkowanej formie, często jako tabela lub zbiór tabel, podczas gdy drugie są po prostu zbiorem plików. Czasami można też mówić o danych **częściowo ustrukturyzowanych** które mają pewną strukturę, ale może się ona znacznie różnić.
+Jak już wspomnieliśmy, dane są wszędzie. Warto rozróżniać **ustrukturyzowane** i **nieustrukturyzowane** reprezentacje. Dane ustrukturyzowane są zgodne z określonym schematem, często mają postać tabeli lub zbioru tabel. Treści nieustrukturyzowane, takie jak proza lub obraz, nie są bezpośrednio zgodne ze schematem tabelarycznym. **Półustrukturyzowane** dane wykorzystują takie elementy jak nazwane pola lub tagi, niekoniecznie mając jeden stały układ tabeli. Plik może zawierać dowolną z tych reprezentacji.
 
 | Ustrukturyzowane                                                                   | Częściowo ustrukturyzowane                                                                                | Nieustrukturyzowane                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Lista osób z ich numerami telefonów                                      | Strony Wikipedii z linkami                                                                     | Tekst Encyclopedia Britannica        |
-| Temperatura we wszystkich pomieszczeniach budynku w każdej minucie przez ostatnie 20 lat | Zbiór artykułów naukowych w formacie JSON z autorami, datą publikacji i streszczeniem | Udostępniony zasób plików z dokumentami firmowymi     |
-| Dane o wieku i płci wszystkich osób wchodzących do budynku                  | Strony internetowe                                                                                 | Surowy obraz z kamery monitoringu |
+| Lista osób wraz z ich numerami telefonów                                      | Strony Wikipedii z linkami                                                                     | Tekst Encyclopedia Britannica        |
+| Temperatura we wszystkich pomieszczeniach budynku co minutę przez ostatnie 20 lat | Zbiór artykułów naukowych w formacie JSON z autorami, datą publikacji i abstraktem | Udostępniony katalog plików z dokumentami firmowymi     |
+| Liczba osób wchodzących do budynku w poszczególnych godzinach                              | Strony internetowe                                                                                 | Obrazy użyte za zgodą             |
 
 ## Skąd pozyskiwać dane
 
 Istnieje wiele możliwych źródeł danych i nie sposób wymienić ich wszystkich! Wspomnijmy jednak o kilku typowych źródłach danych:
 
 * **Ustrukturyzowane**
-  - **Internet rzeczy** (IoT), obejmujący dane z różnych czujników, takich jak czujniki temperatury czy ciśnienia, dostarcza wielu przydatnych danych. Na przykład, jeśli biurowiec jest wyposażony w czujniki IoT, możemy automatycznie sterować ogrzewaniem i oświetleniem, aby zminimalizować koszty. 
-  - **Ankiety** które prosimy użytkowników o wypełnienie po zakupie lub odwiedzeniu strony internetowej.
-  - **Analiza zachowania** może na przykład pomóc nam zrozumieć, jak głęboko użytkownik przegląda witrynę i co zwykle skłania go do jej opuszczenia.
+  - **Internet rzeczy** (IoT), w tym dane z różnych czujników, takich jak czujniki temperatury lub ciśnienia, dostarczają wielu przydatnych informacji. Na przykład, jeśli budynek biurowy jest wyposażony w czujniki IoT, możemy automatycznie sterować ogrzewaniem i oświetleniem, aby zminimalizować koszty. 
+  - **Ankiety** które prosimy użytkowników wypełnić po dokonaniu zakupu lub odwiedzeniu witryny.
+  - **Analiza zachowań** może na przykład pomóc nam zrozumieć, jak daleko użytkownik zagłębia się w witrynę i jaki jest typowy powód jej opuszczenia.
 * **Nieustrukturyzowane**
-  - **Teksty** mogą być bogatym źródłem informacji, takich jak ogólny **wynik analizy sentymentu**, a także słów kluczowych i znaczenia semantycznego.
+  - **Teksty** mogą być bogatym źródłem informacji, takich jak ogólny **wynik analizy sentymentu**, lub wyodrębnienie słów kluczowych i znaczenia semantycznego.
   - **Obrazy** lub **wideo**. Nagranie z kamery monitoringu można wykorzystać do oszacowania natężenia ruchu na drodze i informowania ludzi o potencjalnych korkach.
-  - Dzienniki **serwera WWW** mogą pomóc zrozumieć, które strony naszej witryny są odwiedzane najczęściej i jak długo trwają odwiedziny.
-* Częściowo ustrukturyzowane
-  - **Sieci społecznościowe** przedstawione w postaci grafów mogą być doskonałym źródłem danych o osobowościach użytkowników i potencjalnej skuteczności rozpowszechniania informacji.
-  - Mając zbiór zdjęć z imprezy, możemy spróbować wyodrębnić dane dotyczące **dynamiki grupy** tworząc graf osób fotografujących się nawzajem.
+* **Częściowo ustrukturyzowane**
+  - serwera WWW **dzienniki**, takie jak rekordy JSON, mogą pomóc zliczać żądania kierowane do różnych stron. Sam znacznik czasu żądania nie mówi nam, jak długo ktoś czytał stronę.
+  - **Dane z serwisów społecznościowych** mogą opisywać powiązania i interakcje. Nie określają czyjejś osobowości ani zamiarów. Zbieraj i analizuj dane osobowe wyłącznie w odpowiednim celu i za zgodą.
 
 Znając różne możliwe źródła danych, możesz zastanowić się nad scenariuszami, w których techniki analizy danych pozwolą lepiej zrozumieć sytuację i usprawnić procesy biznesowe. 
 
@@ -100,28 +101,28 @@ W analizie danych skupiamy się na następujących etapach pracy z danymi:
 <dl>
 <dt>1) Pozyskiwanie danych</dt>
 <dd>
-Pierwszym krokiem jest zebranie danych. W wielu przypadkach może to być prosty proces, jak w przypadku danych trafiających do bazy z aplikacji internetowej, ale czasem trzeba zastosować specjalne techniki. Na przykład ilość danych z czujników IoT może być przytłaczająca, dlatego dobrą praktyką jest używanie buforujących punktów końcowych, takich jak IoT Hub, do zebrania wszystkich danych przed dalszym przetwarzaniem.
+Pierwszym krokiem jest zebranie danych. W wielu przypadkach może to być prosty proces, na przykład gdy dane trafiają do bazy danych z aplikacji internetowej, ale czasami musimy zastosować specjalne techniki. Na przykład dane z czujników IoT mogą być przytłaczające, dlatego dobrą praktyką jest używanie punktów końcowych buforujących, takich jak IoT Hub, aby zebrać wszystkie dane przed dalszym przetwarzaniem.
 </dd>
 <dt>2) Przechowywanie danych</dt>
 <dd>
-Przechowywanie danych może stanowić wyzwanie, zwłaszcza w przypadku Big Data. Decydując o sposobie przechowywania danych, warto przewidzieć, jak będziemy chcieli kierować do nich zapytania w przyszłości. Istnieje kilka sposobów przechowywania danych:
+Przechowywanie danych może być trudne, zwłaszcza gdy mówimy o dużych zbiorach danych. Decydując o sposobie przechowywania danych, warto przewidzieć, w jaki sposób chcemy je później odpytywać. Dane można przechowywać na kilka sposobów:
 <ul>
-<li>Relacyjna baza danych przechowuje zbiór tabel i używa specjalnego języka SQL do kierowania do nich zapytań. Tabele są zwykle organizowane w grupy zwane schematami. W wielu przypadkach musimy przekształcić dane z ich pierwotnej postaci, aby pasowały do schematu.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Baza danych NoSQL</a> taka jak <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, nie narzuca danych schematów i pozwala przechowywać bardziej złożone dane, na przykład hierarchiczne dokumenty JSON lub grafy. Bazy NoSQL nie mają jednak rozbudowanych możliwości zapytań dostępnych w SQL i nie mogą wymuszać integralności referencyjnej, czyli reguł określających strukturę danych w tabelach oraz relacje między tabelami.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> to rodzaj magazynu używanego do przechowywania dużych zbiorów danych w surowej, nieustrukturyzowanej postaci. Jeziora danych są często wykorzystywane w przypadku Big Data, gdy wszystkie dane nie mieszczą się na jednej maszynie i muszą być przechowywane oraz przetwarzane przez klaster serwerów. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> to format danych często używany w połączeniu z Big Data.</li> 
+<li>Relacyjna baza danych przechowuje zbiór tabel i używa specjalnego języka o nazwie SQL do ich odpytywania. Zazwyczaj tabele są zorganizowane w różne grupy zwane schematami. W wielu przypadkach musimy przekształcić dane z ich pierwotnej postaci, aby dopasować je do schematu.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> mogą przechowywać dokumenty, pary klucz-wartość, grafy lub inne modele. Na przykład Azure Cosmos DB for NoSQL przechowuje dokumenty JSON i obsługuje zapytania podobne do SQL. Walidacja schematów, złączenia i ograniczenia dotyczące relacji różnią się w zależności od produktu; elastyczny schemat nie eliminuje potrzeby walidowania danych.</li>
+<li>Jezioro <a href="https://en.wikipedia.org/wiki/Data_lake">danych</a> może przechowywać dane ustrukturyzowane, częściowo ustrukturyzowane i nieustrukturyzowane w postaci pierwotnej lub przetworzonej. Duże zbiory mogą wymagać przetwarzania rozproszonego. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, na przykład, jest kolumnowym formatem danych tabelarycznych, często przechowywanym w jeziorze danych.</li>
 </ul>
 </dd>
 <dt>3) Przetwarzanie danych</dt>
 <dd>
-To najbardziej ekscytująca część pracy z danymi, polegająca na przekształcaniu ich z pierwotnej postaci w formę nadającą się do wizualizacji/trenowania modelu. W przypadku danych nieustrukturyzowanych, takich jak tekst lub obrazy, może być konieczne użycie technik AI w celu wyodrębnienia <b>cech</b> z danych, a tym samym przekształcenia ich w postać ustrukturyzowaną.
+To najbardziej ekscytująca część drogi danych, która polega na przekształcaniu danych z ich pierwotnej postaci w postać, którą można wykorzystać do wizualizacji/trenowania modeli. W przypadku pracy z danymi nieustrukturyzowanymi, takimi jak tekst lub obrazy, możemy potrzebować technik AI do wyodrębniania <b>cech</b> z danych, przekształcając je tym samym w postać ustrukturyzowaną.
 </dd>
 <dt>4) Wizualizacja / Wnioski człowieka</dt>
 <dd>
-Aby zrozumieć dane, często musimy je zwizualizować. Dysponując wieloma technikami wizualizacji, możemy znaleźć odpowiedni sposób przedstawienia danych i wyciągnąć wnioski. Osoba zajmująca się analizą danych często musi „bawić się danymi”, wielokrotnie je wizualizując i szukając zależności. Możemy także stosować techniki statystyczne do testowania hipotez lub wykazywania korelacji między różnymi danymi.   
+Często musimy wizualizować dane, aby je zrozumieć. Różne wizualizacje mogą ujawnić wzorce, luki lub zaskakujące wartości. Techniki statystyczne pomagają oceniać hipotezy i określać siłę powiązań, ale zaobserwowana korelacja nie dowodzi związku przyczynowego.
 </dd>
 <dt>5) Trenowanie modelu predykcyjnego</dt>
 <dd>
-Ponieważ ostatecznym celem analizy danych jest umożliwienie podejmowania decyzji na podstawie danych, możemy wykorzystać techniki <a href="http://github.com/microsoft/ml-for-beginners">uczenia maszynowego</a> do zbudowania modelu predykcyjnego. Następnie możemy go użyć do przewidywania wyników na podstawie nowych zbiorów danych o podobnej strukturze.
+Ponieważ ostatecznym celem nauki o danych jest podejmowanie decyzji na podstawie danych, możemy chcieć skorzystać z technik <a href="http://github.com/microsoft/ml-for-beginners">uczenia maszynowego</a> do zbudowania modelu predykcyjnego. Następnie możemy używać go do przewidywania na podstawie nowych zbiorów danych o podobnej strukturze.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Możemy zacząć od pytania: „Co można scyfryzować?”. Najprostszym sposobe
 
 Gdy zaczynamy analizować wyniki testów wielokrotnego wyboru, możemy spróbować ustalić, które pojęcia sprawiają uczniom trudności ze zrozumieniem, i wykorzystać te informacje do ulepszenia treści. Aby to zrobić, musimy zaprojektować testy tak, by każde pytanie odpowiadało określonemu pojęciu lub partii wiedzy.
 
-Jeśli chcemy podejść do tego jeszcze bardziej szczegółowo, możemy zestawić czas potrzebny na ukończenie każdego modułu z kategorią wiekową uczniów. Może się okazać, że w przypadku niektórych kategorii wiekowych ukończenie modułu zajmuje nieodpowiednio dużo czasu lub że uczniowie rezygnują przed jego ukończeniem. Może nam to pomóc w określeniu zaleceń wiekowych dla modułu i ograniczyć niezadowolenie użytkowników wynikające z błędnych oczekiwań.
+Możemy również porównywać wzorce ukończenia kursu w różnych warunkach nauki, takich jak rodzaj urządzenia czy dostęp do cichego miejsca do nauki, o ile informacje te można odpowiednio gromadzić. Sam czas ukończenia nie mierzy umiejętności: mogą na niego wpływać wcześniejsze doświadczenie, potrzeby związane z dostępnością, przerwy i jakość połączenia. Przed wprowadzeniem zmian w kursie połącz te pomiary z dobrowolnymi opiniami osób uczących się, zamiast wykluczać je ze względu na wiek lub inną kategorię demograficzną.
+
+## Cele edukacyjne i wymagania wstępne
+
+Opiszesz proces nauki o danych, odróżnisz obserwację od uzasadnionego wniosku i prześledzisz przykład tekstu od pozyskania do wizualizacji. Nie jest wymagana wcześniejsza znajomość statystyki; podstawowa znajomość Pythona przyda się w opcjonalnym notatniku. Skorzystaj z głównego [przewodnika instalacji](../../INSTALLATION.md).
+
+Przed zebraniem danych określ cel, uprawnienia oraz okres przechowywania. Przydatna analiza może zakończyć się na czytelnej wizualizacji lub podjęciu decyzji; trenowanie modelu predykcyjnego nie zawsze jest konieczne.
 
 ## 🚀 Wyzwanie
+
+### Konfiguracja i oczekiwany rezultat
+
+Postępuj zgodnie z głównym [przewodnikiem instalacji](../../INSTALLATION.md) i zainstaluj wymagane zależności przed wybraniem jądra notatnika. Uruchamiaj każdy notatnik z jego własnego katalogu. Domyślnie wymagany jest dostęp do Wikipedii na żywo; notatnik wyjaśnia, jak dostarczyć zapisany artykuł HTML za pomocą `WIKIPEDIA_HTML` w trybie offline. Niedostępny artykuł oznacza zablokowany etap pozyskiwania danych, a nie pomyślną analizę pustego zbioru.
+
+Notatnik generuje niepusty tekst artykułu, wyniki słów kluczowych, wykres słupkowy i chmurę słów w `outputs` (lub `COURSE_OUTPUT_DIR`). Nigdy nie nadpisuje śledzonej ilustracji. [notatnik referencyjny](solution/notebook.ipynb) analizuje uczenie maszynowe; rankingi zależą od pobranego artykułu. Porównaj co najmniej trzy frazy i wyjaśnij, dlaczego wynik słowa kluczowego nie jest wnioskiem naukowym.
 
 W tym wyzwaniu spróbujemy znaleźć pojęcia związane z dziedziną nauki o danych, analizując teksty. Pobierzemy i przetworzymy artykuł z Wikipedii o nauce o danych, a następnie stworzymy taką chmurę słów:
 

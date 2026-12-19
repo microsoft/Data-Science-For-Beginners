@@ -1,32 +1,39 @@
-# Proyecto de visualización de datos Liaison Peligrosas
+# Proyecto de visualización de datos de Dangerous Liaisons
 
-Para empezar, instala npm y Node.js **20.19+ o 22.12+**. Instala las dependencias (`npm ci`) y luego ejecuta el proyecto localmente (`npm run serve`).
+Usa una versión compatible de Node.js del perfil de todo el repositorio en [INSTALLATION.md](../../../INSTALLATION.md), que también cumple el requisito de versión de Node.js de esta aplicación. npm se incluye con Node.js. Ejecuta los siguientes comandos desde este `starter` directorio.
 
 ## Configuración del proyecto
-```
+
+```shell
 npm ci
 ```
 
-### Compila y recarga en caliente para desarrollo
-```
+### Compila y recarga en caliente para el desarrollo
+
+```shell
 npm run serve
 ```
 
 ### Compila y minimiza para producción
-```
+
+```shell
 npm run build
 ```
 
 ### Comprueba el código con ESLint
-```
+
+```shell
 npm run lint
 ```
 
-### Personaliza la configuración
+### Personalizar la configuración
+
 Consulta la [referencia de configuración de Vite](https://vite.dev/config/).
-El servidor de desarrollo escucha solo en localhost. Los archivos de producción se escriben en `dist`.
-La compilación de compatibilidad de Vue mantiene funcionando el componente `vue-d3-network` de la lección
+El servidor de desarrollo solo escucha en localhost. Los archivos de producción se escriben en `dist`.
+La compilación de compatibilidad de Vue mantiene el `vue-d3-network` componente de la lección en funcionamiento
 sin conservar la obsoleta cadena de dependencias de Vue CLI.
+
+`createLinks()` en `src/components/Nodes.vue` está deliberadamente sin terminar: el proyecto inicial muestra 15 nodos de personaje aislados hasta que lo implementes. Sigue el [algoritmo de la lección que preserva la identidad](../README.md); la solución de referencia tiene 176 enlaces. Consulta las [instrucciones para validar la solución](../solution/README.md#validate-the-graph) para ver las comprobaciones del conjunto de datos y del navegador compartidas por ambas aplicaciones.
 
 ---
 

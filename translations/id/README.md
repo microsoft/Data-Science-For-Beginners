@@ -2,11 +2,11 @@
 
 [![Buka di GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=344191198)
 
-[![Lisensi GitHub](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/master/LICENSE)
+[![Lisensi GitHub](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/LICENSE)
 [![Kontributor GitHub](https://img.shields.io/github/contributors/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/graphs/contributors/)
-[![Masalah GitHub](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
+[![Isu GitHub](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
 [![Permintaan pull GitHub](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
-[![PR dipersilakan](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![Kami menerima PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
 [![Pengamat GitHub](https://img.shields.io/github/watchers/microsoft/Data-Science-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/Data-Science-For-Beginners/watchers/)
 [![Fork GitHub](https://img.shields.io/github/forks/microsoft/Data-Science-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Data-Science-For-Beginners/network/)
@@ -15,29 +15,29 @@
 
 [![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-[![Forum Pengembang Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Forum Developer Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
-Azure Cloud Advocates di Microsoft dengan senang hati menawarkan kurikulum 10 minggu, 20 pelajaran yang membahas Ilmu Data. Setiap pelajaran mencakup kuis sebelum dan sesudah pelajaran, petunjuk tertulis untuk menyelesaikan pelajaran, solusi, dan tugas. Pedagogi berbasis proyek kami memungkinkan Anda belajar sambil membangun, sebuah cara yang terbukti membuat keterampilan baru 'melekat'.
+Azure Cloud Advocates di Microsoft dengan senang hati menawarkan kurikulum 10 minggu yang terdiri dari 20 pelajaran tentang Ilmu Data. Setiap pelajaran mencakup kuis sebelum dan sesudah pelajaran, petunjuk tertulis untuk menyelesaikan pelajaran, solusi, dan tugas. Pendekatan pedagogi berbasis proyek kami memungkinkan Anda belajar sambil membangun, cara yang terbukti membuat keterampilan baru 'melekat'.
 
-**Terima kasih sebesar-besarnya kepada para penulis kami:** [Jasmine Greenaway](https://www.twitter.com/paladique), [Dmitry Soshnikov](http://soshnikov.com), [Nitya Narasimhan](https://twitter.com/nitya), [Jalen McGee](https://twitter.com/JalenMcG), [Jen Looper](https://twitter.com/jenlooper), [Maud Levy](https://twitter.com/maudstweets), [Tiffany Souterre](https://twitter.com/TiffanySouterre), [Christopher Harrison](https://www.twitter.com/geektrainer).
+**Ucapan terima kasih sebesar-besarnya kepada para penulis kami:** [Jasmine Greenaway](https://www.twitter.com/paladique), [Dmitry Soshnikov](http://soshnikov.com), [Nitya Narasimhan](https://twitter.com/nitya), [Jalen McGee](https://twitter.com/JalenMcG), [Jen Looper](https://twitter.com/jenlooper), [Maud Levy](https://twitter.com/maudstweets), [Tiffany Souterre](https://twitter.com/TiffanySouterre), [Christopher Harrison](https://www.twitter.com/geektrainer).
 
-**🙏 Terima kasih khusus 🙏 kepada para penulis, peninjau, dan kontributor konten [Microsoft Student Ambassador](https://studentambassadors.microsoft.com/) kami,** terutama Aaryan Arora, [Aditya Garg](https://github.com/AdityaGarg00), [Alondra Sanchez](https://www.linkedin.com/in/alondra-sanchez-molina/), [Ankita Singh](https://www.linkedin.com/in/ankitasingh007), [Anupam Mishra](https://www.linkedin.com/in/anupam--mishra/), [Arpita Das](https://www.linkedin.com/in/arpitadas01/), ChhailBihari Dubey, [Dibri Nsofor](https://www.linkedin.com/in/dibrinsofor), [Dishita Bhasin](https://www.linkedin.com/in/dishita-bhasin-7065281bb), [Majd Safi](https://www.linkedin.com/in/majd-s/), [Max Blum](https://www.linkedin.com/in/max-blum-6036a1186/), [Miguel Correa](https://www.linkedin.com/in/miguelmque/), [Mohamma Iftekher (Iftu) Ebne Jalal](https://twitter.com/iftu119), [Nawrin Tabassum](https://www.linkedin.com/in/nawrin-tabassum), [Raymond Wangsa Putra](https://www.linkedin.com/in/raymond-wp/), [Rohit Yadav](https://www.linkedin.com/in/rty2423), Samridhi Sharma, [Sanya Sinha](https://www.linkedin.com/mwlite/in/sanya-sinha-13aab1200),
+**🙏 Ucapan terima kasih khusus 🙏 kepada [Microsoft Student Ambassador](https://studentambassadors.microsoft.com/) para penulis, peninjau, dan kontributor konten,** khususnya Aaryan Arora, [Aditya Garg](https://github.com/AdityaGarg00), [Alondra Sanchez](https://www.linkedin.com/in/alondra-sanchez-molina/), [Ankita Singh](https://www.linkedin.com/in/ankitasingh007), [Anupam Mishra](https://www.linkedin.com/in/anupam--mishra/), [Arpita Das](https://www.linkedin.com/in/arpitadas01/), ChhailBihari Dubey, [Dibri Nsofor](https://www.linkedin.com/in/dibrinsofor), [Dishita Bhasin](https://www.linkedin.com/in/dishita-bhasin-7065281bb), [Majd Safi](https://www.linkedin.com/in/majd-s/), [Max Blum](https://www.linkedin.com/in/max-blum-6036a1186/), [Miguel Correa](https://www.linkedin.com/in/miguelmque/), [Mohamma Iftekher (Iftu) Ebne Jalal](https://twitter.com/iftu119), [Nawrin Tabassum](https://www.linkedin.com/in/nawrin-tabassum), [Raymond Wangsa Putra](https://www.linkedin.com/in/raymond-wp/), [Rohit Yadav](https://www.linkedin.com/in/rty2423), Samridhi Sharma, [Sanya Sinha](https://www.linkedin.com/mwlite/in/sanya-sinha-13aab1200),
 [Sheena Narula](https://www.linkedin.com/in/sheena-narua-n/), [Tauqeer Ahmad](https://www.linkedin.com/in/tauqeerahmad5201/), Yogendrasingh Pawar , [Vidushi Gupta](https://www.linkedin.com/in/vidushi-gupta07/), [Jasleen Sondhi](https://www.linkedin.com/in/jasleen-sondhi/)
 
-|![Catatan sketsa oleh @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Title.png)|
+|![Sketchnote oleh @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Title.png)|
 |:---:|
-| Ilmu Data untuk Pemula - _Catatan sketsa oleh [@nitya](https://twitter.com/nitya)_ |
+| Ilmu Data untuk Pemula - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
-### 🌐 Dukungan Multi-Bahasa
+## 🌐 Dukungan Multibahasa
 
-#### Terjemahan dikelola dengan [Co-op Translator](https://github.com/Azure/co-op-translator)
+### Terjemahan dikelola dengan [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arab](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgaria](../bg/README.md) | [Burma (Myanmar)](../my/README.md) | [Tionghoa (Sederhana)](../zh-CN/README.md) | [Tionghoa (Tradisional, Hong Kong)](../zh-HK/README.md) | [Tionghoa (Tradisional, Makau)](../zh-MO/README.md) | [Tionghoa (Tradisional, Taiwan)](../zh-TW/README.md) | [Kroasia](../hr/README.md) | [Ceko](../cs/README.md) | [Denmark](../da/README.md) | [Belanda](../nl/README.md) | [Estonia](../et/README.md) | [Finlandia](../fi/README.md) | [Prancis](../fr/README.md) | [Jerman](../de/README.md) | [Yunani](../el/README.md) | [Ibrani](../he/README.md) | [Hindi](../hi/README.md) | [Hungaria](../hu/README.md) | [Bahasa Indonesia](./README.md) | [Italia](../it/README.md) | [Jepang](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korea](../ko/README.md) | [Lituania](../lt/README.md) | [Melayu](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Pidgin Nigeria](../pcm/README.md) | [Norwegia](../no/README.md) | [Persia (Farsi)](../fa/README.md) | [Polandia](../pl/README.md) | [Portugis (Brasil)](../pt-BR/README.md) | [Portugis (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumania](../ro/README.md) | [Rusia](../ru/README.md) | [Serbia (Sirilik)](../sr/README.md) | [Slovakia](../sk/README.md) | [Slovenia](../sl/README.md) | [Spanyol](../es/README.md) | [Swahili](../sw/README.md) | [Swedia](../sv/README.md) | [Tagalog (Filipina)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turki](../tr/README.md) | [Ukraina](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnam](../vi/README.md)
+[Bahasa Arab](../ar/README.md) | [Bahasa Bengali](../bn/README.md) | [Bahasa Bulgaria](../bg/README.md) | [Bahasa Burma (Myanmar)](../my/README.md) | [Bahasa Mandarin (Sederhana)](../zh-CN/README.md) | [Bahasa Mandarin (Tradisional, Hong Kong)](../zh-HK/README.md) | [Bahasa Mandarin (Tradisional, Makau)](../zh-MO/README.md) | [Bahasa Mandarin (Tradisional, Taiwan)](../zh-TW/README.md) | [Bahasa Kroasia](../hr/README.md) | [Bahasa Ceko](../cs/README.md) | [Bahasa Denmark](../da/README.md) | [Bahasa Belanda](../nl/README.md) | [Bahasa Estonia](../et/README.md) | [Bahasa Finlandia](../fi/README.md) | [Bahasa Prancis](../fr/README.md) | [Bahasa Jerman](../de/README.md) | [Bahasa Yunani](../el/README.md) | [Bahasa Ibrani](../he/README.md) | [Bahasa Hindi](../hi/README.md) | [Bahasa Hungaria](../hu/README.md) | [Bahasa Indonesia](./README.md) | [Bahasa Italia](../it/README.md) | [Bahasa Jepang](../ja/README.md) | [Bahasa Kannada](../kn/README.md) | [Bahasa Khmer](../km/README.md) | [Bahasa Korea](../ko/README.md) | [Bahasa Lituania](../lt/README.md) | [Bahasa Melayu](../ms/README.md) | [Bahasa Malayalam](../ml/README.md) | [Bahasa Marathi](../mr/README.md) | [Bahasa Nepal](../ne/README.md) | [Pidgin Nigeria](../pcm/README.md) | [Bahasa Norwegia](../no/README.md) | [Bahasa Persia (Farsi)](../fa/README.md) | [Bahasa Polandia](../pl/README.md) | [Bahasa Portugis (Brasil)](../pt-BR/README.md) | [Bahasa Portugis (Portugal)](../pt-PT/README.md) | [Bahasa Punjab (Gurmukhi)](../pa/README.md) | [Bahasa Rumania](../ro/README.md) | [Bahasa Rusia](../ru/README.md) | [Bahasa Serbia (Sirilik)](../sr/README.md) | [Bahasa Slowakia](../sk/README.md) | [Bahasa Slovenia](../sl/README.md) | [Bahasa Spanyol](../es/README.md) | [Bahasa Swahili](../sw/README.md) | [Bahasa Swedia](../sv/README.md) | [Bahasa Tagalog (Filipino)](../tl/README.md) | [Bahasa Tamil](../ta/README.md) | [Bahasa Telugu](../te/README.md) | [Bahasa Thai](../th/README.md) | [Bahasa Turki](../tr/README.md) | [Bahasa Ukraina](../uk/README.md) | [Bahasa Urdu](../ur/README.md) | [Bahasa Vietnam](../vi/README.md)
 
-> **Lebih suka mengkloning secara lokal?**
+> **Lebih suka mengkloning secara lokal??**
 >
-> Repositori ini mencakup lebih dari 50 terjemahan bahasa yang secara signifikan meningkatkan ukuran unduhan. Untuk mengkloning tanpa terjemahan, gunakan sparse checkout:
+> Repositori ini menyertakan lebih dari 50 terjemahan bahasa yang secara signifikan meningkatkan ukuran unduhan. Untuk mengkloning tanpa terjemahan, gunakan sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -53,52 +53,56 @@ Azure Cloud Advocates di Microsoft dengan senang hati menawarkan kurikulum 10 mi
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Dengan ini, Anda mendapatkan semua yang dibutuhkan untuk menyelesaikan kursus dengan unduhan yang jauh lebih cepat.
+> Dengan demikian, Anda mendapatkan semua yang diperlukan untuk menyelesaikan kursus dengan unduhan yang jauh lebih cepat.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Jika Anda ingin terjemahan tambahan, bahasa yang didukung tercantum [di sini](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
+**Jika Anda menginginkan terjemahan tambahan, bahasa yang didukung tercantum [di sini](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
 
 #### Bergabunglah dengan Komunitas Kami 
+
 [![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Kami sedang mengadakan seri belajar dengan AI di Discord, pelajari lebih lanjut dan bergabunglah dengan kami di [Seri Belajar dengan AI](https://aka.ms/learnwithai/discord) dari 18 - 30 September 2025. Anda akan mendapatkan kiat dan trik menggunakan GitHub Copilot untuk Ilmu Data.
+Temukan sesi komunitas dan diskusi pembelajaran terbaru melalui [Belajar dengan AI](https://aka.ms/learnwithai/discord). Periksa tanggal dan prasyarat setiap acara sebelum bergabung.
 
-![Seri belajar dengan AI](../../translated_images/id/1.2b28cdc6205e26fe.webp)
-
-# Apakah Anda seorang siswa?
+## Apakah Anda seorang pelajar?
 
 Mulailah dengan sumber daya berikut:
 
-- [Halaman Student Hub](https://docs.microsoft.com/en-gb/learn/student-hub?WT.mc_id=academic-77958-bethanycheum) Di halaman ini, Anda akan menemukan sumber daya untuk pemula, paket pelajar, bahkan cara mendapatkan voucher sertifikasi gratis. Ini adalah halaman yang sebaiknya Anda tandai dan periksa dari waktu ke waktu karena kami mengganti konten setidaknya setiap bulan.
-- [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com?WT.mc_id=academic-77958-bethanycheum) Bergabunglah dengan komunitas global duta pelajar; ini bisa menjadi jalan Anda untuk bergabung dengan Microsoft.
+- [Pusat Microsoft Learn untuk Pelajar](https://learn.microsoft.com/training/student-hub/) menawarkan jalur belajar tingkat pemula dan sumber daya untuk pelajar. Periksa kelayakan dan ketersediaan terbaru dari setiap penawaran untuk pelajar.
+- [Microsoft Learn Student Ambassadors](https://studentambassadors.microsoft.com/) adalah komunitas bagi pelajar untuk mengembangkan keterampilan teknis dan kepemimpinan. Periksa persyaratan program terbaru sebelum mendaftar.
 
-# Memulai
+## Memulai
 
-## 📚 Dokumentasi
+### 📚 Dokumentasi
 
+- **[Panduan Belajar](study_guide.md)** - Rute belajar sepuluh minggu, titik pemeriksaan pembelajaran, dan latihan terpandu
 - **[Panduan Instalasi](INSTALLATION.md)** - Petunjuk penyiapan langkah demi langkah untuk pemula
 - **[Panduan Penggunaan](USAGE.md)** - Contoh dan alur kerja umum
 - **[Pemecahan Masalah](TROUBLESHOOTING.md)** - Solusi untuk masalah umum
 - **[Panduan Kontribusi](CONTRIBUTING.md)** - Cara berkontribusi pada proyek ini
-- **[Untuk Pengajar](for-teachers.md)** - Panduan pengajaran dan sumber daya kelas
+- **[Untuk Pengajar](for-teachers.md)** - Panduan mengajar dan sumber daya kelas
+- **[Panduan Validasi](VALIDATION.md)** - Mengulangi pemeriksaan contoh berbahasa Inggris dan memahami batasan validasi manual/dan cloud
+- **[Log Perubahan](CHANGELOG.md)** - Perubahan pada kurikulum berbahasa Inggris dan validasinya
 
-## 👨‍🎓 Untuk Siswa
-> **Pemula Total**: Baru mengenal ilmu data? Mulailah dengan [contoh ramah pemula](examples/README.md) kami! Contoh sederhana dengan komentar yang jelas ini akan membantu Anda memahami dasar-dasarnya sebelum mendalami seluruh kurikulum.
-> **[Siswa](https://aka.ms/student-page)**: untuk menggunakan kurikulum ini sendiri, fork seluruh repo dan kerjakan latihan secara mandiri, dimulai dengan kuis sebelum kuliah.  Kemudian baca kuliah dan selesaikan aktivitas lainnya. Cobalah membuat proyek dengan memahami pelajaran alih-alih menyalin kode solusi; namun, kode tersebut tersedia di folder /solutions pada setiap pelajaran yang berorientasi proyek. Ide lainnya adalah membentuk kelompok belajar bersama teman-teman dan mempelajari kontennya bersama. Untuk pembelajaran lebih lanjut, kami merekomendasikan [Microsoft Learn](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/qprpajyoy3x0g7?WT.mc_id=academic-77958-bethanycheum).
+### 👨‍🎓 Untuk Pelajar
+>
+> **Pemula Total**: Baru mengenal ilmu data? Mulailah dengan [contoh yang ramah bagi pemula](examples/README.md)! Contoh sederhana dengan banyak komentar ini akan membantu Anda memahami dasar-dasarnya sebelum mendalami seluruh kurikulum.
+> **[Pelajar](https://aka.ms/student-page)**: untuk menggunakan kurikulum ini secara mandiri, fork seluruh repo dan kerjakan latihan sendiri, dimulai dengan kuis sebelum kuliah. Lalu baca materi kuliah dan selesaikan kegiatan lainnya. Cobalah membuat proyek dengan memahami pelajaran, bukan menyalin kode solusi; namun, kode tersebut tersedia di /folder solusi di setiap pelajaran yang berorientasi pada proyek. Anda juga dapat membentuk kelompok belajar bersama teman dan mempelajari materi secara bersama-sama. Untuk pembelajaran lebih lanjut, kami merekomendasikan [Microsoft Learn](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/qprpajyoy3x0g7?WT.mc_id=academic-77958-bethanycheum).
 
 **Mulai Cepat:**
+
 1. Periksa [Panduan Instalasi](INSTALLATION.md) untuk menyiapkan lingkungan Anda
-2. Tinjau [Panduan Penggunaan](USAGE.md) untuk mempelajari cara menggunakan kurikulum
-3. Mulailah dengan Pelajaran 1 dan ikuti secara berurutan
-4. Bergabunglah dengan [komunitas Discord](https://aka.ms/ds4beginners/discord) kami untuk mendapatkan dukungan
+2. Gunakan [Panduan Belajar](study_guide.md) untuk merencanakan rute belajar Anda dan [Panduan Penggunaan](USAGE.md) untuk alur kerja praktis
+3. Mulailah dengan Pelajaran 1 dan lanjutkan secara berurutan
+4. Ajukan pertanyaan tentang kursus atau penyiapan di [kanal Discord khusus](https://aka.ms/foundry/discord)
 
-## 👩‍🏫 Untuk Pengajar
+### 👩‍🏫 Untuk Pengajar
 
-> **Pengajar**: kami telah [menyertakan beberapa saran](for-teachers.md) tentang cara menggunakan kurikulum ini.  Kami menantikan masukan Anda [di forum diskusi kami](https://github.com/microsoft/Data-Science-For-Beginners/discussions)!
+> **Para pengajar**: kami telah [menyertakan beberapa saran](for-teachers.md) tentang cara menggunakan kurikulum ini. Kami sangat mengharapkan masukan Anda [di kanal Discord khusus](https://aka.ms/foundry/discord)!
 
 ## Kenali Tim Kami
 
-[![Video promosi](../../ds-for-beginners.gif)](https://youtu.be/8mzavjQSMM4 "Video promosi")
+[![Video promosi](../../ds-for-beginners.gif)](https://youtu.be/8mzavjQSMM4 "Promo video")
 
 **Gif oleh** [Mohit Jaisal](https://www.linkedin.com/in/mohitjaisal)
 
@@ -106,16 +110,16 @@ Mulailah dengan sumber daya berikut:
 
 ## Pedagogi
 
-Kami memilih dua prinsip pedagogi saat menyusun kurikulum ini: memastikan kurikulum berbasis proyek dan menyertakan kuis secara berkala. Pada akhir seri ini, siswa akan mempelajari prinsip-prinsip dasar ilmu data, termasuk konsep etika, persiapan data, berbagai cara bekerja dengan data, visualisasi data, analisis data, kasus penggunaan ilmu data di dunia nyata, dan banyak lagi.
+Saat menyusun kurikulum ini, kami memilih dua prinsip pedagogis: memastikan bahwa kurikulum berbasis proyek dan mencakup kuis yang sering. Pada akhir rangkaian ini, pelajar akan mempelajari prinsip-prinsip dasar ilmu data, termasuk konsep etika, persiapan data, berbagai cara bekerja dengan data, visualisasi data, analisis data, kasus penggunaan ilmu data di dunia nyata, dan banyak lagi.
 
-Selain itu, kuis ringan sebelum kelas menetapkan niat siswa untuk mempelajari suatu topik, sementara kuis kedua setelah kelas memastikan pemahaman lebih lanjut. Kurikulum ini dirancang agar fleksibel dan menyenangkan serta dapat diikuti secara keseluruhan atau sebagian. Proyek-proyeknya dimulai dari yang sederhana dan menjadi semakin kompleks pada akhir siklus 10 minggu.
+Selain itu, kuis berisiko rendah sebelum kelas mengarahkan niat pelajar untuk mempelajari suatu topik, sedangkan kuis kedua setelah kelas membantu memastikan materi lebih diingat. Kurikulum ini dirancang agar fleksibel dan menyenangkan, serta dapat diikuti secara keseluruhan atau sebagian. Proyek-proyeknya dimulai dari yang sederhana dan semakin kompleks menjelang akhir siklus 10 minggu.
 
-> Temukan [Kode Etik](CODE_OF_CONDUCT.md), pedoman [Kontribusi](CONTRIBUTING.md), dan [Terjemahan](CONTRIBUTING.md#for-translations) kami. Kami menyambut masukan Anda yang membangun!
+> Temukan [Kode Etik](CODE_OF_CONDUCT.md), [Kontribusi](CONTRIBUTING.md), [Terjemahan](CONTRIBUTING.md#for-translations) panduan. Kami menyambut masukan konstruktif Anda!
 
 ## Setiap pelajaran mencakup:
 
-- Catatan sketsa opsional
-- Video tambahan opsional
+- Sketchnote opsional
+- Video pelengkap opsional
 - Kuis pemanasan sebelum pelajaran
 - Pelajaran tertulis
 - Untuk pelajaran berbasis proyek, panduan langkah demi langkah tentang cara membuat proyek
@@ -125,11 +129,11 @@ Selain itu, kuis ringan sebelum kelas menetapkan niat siswa untuk mempelajari su
 - Tugas
 - [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/)
 
-> **Catatan tentang kuis**: Semua kuis berada di folder Quiz-App, dengan total 40 kuis yang masing-masing terdiri dari tiga pertanyaan. Kuis-kuis tersebut ditautkan dari dalam pelajaran, tetapi aplikasi kuis dapat dijalankan secara lokal atau diterapkan ke Azure; ikuti petunjuk di folder `quiz-app`. Kuis-kuis tersebut dilokalkan secara bertahap.
+> **Catatan tentang kuis**: Semua kuis tersimpan di folder Quiz-App, dengan total 40 kuis yang masing-masing terdiri dari tiga pertanyaan. Kuis tersebut ditautkan dari dalam pelajaran, tetapi aplikasi kuis dapat dijalankan secara lokal atau diterapkan ke Azure; ikuti petunjuk di folder `quiz-app` Kuis-kuis tersebut dilokalkan secara bertahap.
 
-## 🎓 Contoh yang Ramah bagi Pemula
+## 🎓 Contoh Ramah Pemula
 
-**Baru mengenal Ilmu Data?** Kami telah membuat [direktori contoh](examples/README.md) khusus dengan kode sederhana yang diberi komentar dengan baik untuk membantu Anda memulai:
+**Baru Mengenal Ilmu Data?** Kami telah membuat [direktori contoh khusus](examples/README.md) dengan kode sederhana yang diberi banyak komentar untuk membantu Anda memulai:
 
 - 🌟 **Halo Dunia** - Program ilmu data pertama Anda
 - 📂 **Memuat Data** - Pelajari cara membaca dan menjelajahi kumpulan data
@@ -137,104 +141,96 @@ Selain itu, kuis ringan sebelum kelas menetapkan niat siswa untuk mempelajari su
 - 📈 **Visualisasi Dasar** - Buat bagan dan grafik
 - 🔬 **Proyek Dunia Nyata** - Alur kerja lengkap dari awal hingga akhir
 
-Setiap contoh menyertakan komentar terperinci yang menjelaskan setiap langkah, sehingga sangat cocok untuk pemula sejati!
+Setiap contoh menyertakan komentar terperinci yang menjelaskan setiap langkah, sehingga sangat cocok bagi pemula yang benar-benar baru!
 
 👉 **[Mulai dengan contoh](examples/README.md)** 👈
 
 ## Pelajaran
 
 
-|![ Catatan sketsa oleh @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Roadmap.png)|
+|![ Sketchnote oleh @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Roadmap.png)|
 |:---:|
-| Ilmu Data untuk Pemula: Peta Jalan - _Catatan sketsa oleh [@nitya](https://twitter.com/nitya)_ |
+| Peta Jalan Ilmu Data untuk Pemula - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
 
-| Nomor Pelajaran | Topik | Pengelompokan Pelajaran | Tujuan Pembelajaran | Pelajaran Tertaut | Penulis |
+| Nomor Pelajaran | Topik | Kelompok Pelajaran | Tujuan Pembelajaran | Pelajaran Tertaut | Penulis |
 | :-----------: | :----------------------------------------: | :--------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------: | :----: |
-| 01 | Mendefinisikan Ilmu Data | [Pendahuluan](1-Introduction/README.md) | Pelajari konsep dasar di balik ilmu data dan kaitannya dengan kecerdasan buatan, pembelajaran mesin, dan data besar. | [pelajaran](1-Introduction/01-defining-data-science/README.md) [video](https://youtu.be/beZ7Mb_oz9I) | [Dmitry](http://soshnikov.com) |
-| 02 | Etika Ilmu Data | [Pendahuluan](1-Introduction/README.md) | Konsep, Tantangan & Kerangka Kerja Etika Data. | [pelajaran](1-Introduction/02-ethics/README.md) | [Nitya](https://twitter.com/nitya) |
-| 03 | Mendefinisikan Data | [Pendahuluan](1-Introduction/README.md) | Cara data diklasifikasikan dan sumber-sumber umumnya. | [pelajaran](1-Introduction/03-defining-data/README.md) | [Jasmine](https://www.twitter.com/paladique) |
-| 04 | Pengantar Statistik & Probabilitas | [Pendahuluan](1-Introduction/README.md) | Teknik matematika probabilitas dan statistik untuk memahami data. | [pelajaran](1-Introduction/04-stats-and-probability/README.md) [video](https://youtu.be/Z5Zy85g4Yjw) | [Dmitry](http://soshnikov.com) |
-| 05 | Bekerja dengan Data Relasional | [Bekerja dengan Data](2-Working-With-Data/README.md) | Pengantar data relasional dan dasar-dasar menjelajahi serta menganalisis data relasional dengan Structured Query Language, yang juga dikenal sebagai SQL (diucapkan “see-quell”). | [pelajaran](2-Working-With-Data/05-relational-databases/README.md) | [Christopher](https://www.twitter.com/geektrainer) | | |
-| 06 | Bekerja dengan Data NoSQL | [Bekerja dengan Data](2-Working-With-Data/README.md) | Pengantar data nonrelasional, berbagai jenisnya, dan dasar-dasar menjelajahi serta menganalisis basis data dokumen. | [pelajaran](2-Working-With-Data/06-non-relational/README.md) | [Jasmine](https://twitter.com/paladique)|
-| 07 | Bekerja dengan Python | [Bekerja dengan Data](2-Working-With-Data/README.md) | Dasar-dasar penggunaan Python untuk eksplorasi data dengan pustaka seperti Pandas. Pemahaman dasar tentang pemrograman Python disarankan. | [pelajaran](2-Working-With-Data/07-python/README.md) [video](https://youtu.be/dZjWOGbsN4Y) | [Dmitry](http://soshnikov.com) |
-| 08 | Persiapan Data | [Bekerja dengan Data](2-Working-With-Data/README.md) | Topik tentang teknik data untuk membersihkan dan mentransformasi data agar dapat menangani tantangan data yang hilang, tidak akurat, atau tidak lengkap. | [pelajaran](2-Working-With-Data/08-data-preparation/README.md) | [Jasmine](https://www.twitter.com/paladique) |
+| 01 | Mendefinisikan Ilmu Data | [Pengantar](1-Introduction/README.md) | Pelajari konsep dasar di balik ilmu data dan kaitannya dengan kecerdasan buatan, pembelajaran mesin, dan data besar. | [pelajaran](1-Introduction/01-defining-data-science/README.md) [video](https://youtu.be/beZ7Mb_oz9I) | [Dmitry](http://soshnikov.com) |
+| 02 | Etika Ilmu Data | [Pengantar](1-Introduction/README.md) | Konsep, Tantangan, dan Kerangka Kerja Etika Data. | [pelajaran](1-Introduction/02-ethics/README.md) | [Nitya](https://twitter.com/nitya) |
+| 03 | Mendefinisikan Data | [Pengantar](1-Introduction/README.md) | Cara data diklasifikasikan dan sumber umumnya. | [pelajaran](1-Introduction/03-defining-data/README.md) | [Jasmine](https://www.twitter.com/paladique) |
+| 04 | Pengantar Statistik & Probabilitas | [Pengantar](1-Introduction/README.md) | Teknik matematika probabilitas dan statistik untuk memahami data. | [pelajaran](1-Introduction/04-stats-and-probability/README.md) [video](https://youtu.be/Z5Zy85g4Yjw) | [Dmitry](http://soshnikov.com) |
+| 05 | Bekerja dengan Data Relasional | [Bekerja dengan Data](2-Working-With-Data/README.md) | Pengantar data relasional dan dasar-dasar menjelajahi serta menganalisis data relasional dengan Structured Query Language, yang juga dikenal sebagai SQL (diucapkan “si-kwel”). | [pelajaran](2-Working-With-Data/05-relational-databases/README.md) | [Christopher](https://www.twitter.com/geektrainer) |
+| 06 | Bekerja dengan Data NoSQL | [Bekerja dengan Data](2-Working-With-Data/README.md) | Pengantar data nonrelasional, berbagai jenisnya, serta dasar-dasar menjelajahi dan menganalisis basis data dokumen. | [pelajaran](2-Working-With-Data/06-non-relational/README.md) | [Jasmine](https://twitter.com/paladique)|
+| 07 | Bekerja dengan Python | [Bekerja dengan Data](2-Working-With-Data/README.md) | Dasar-dasar penggunaan Python untuk menjelajahi data dengan pustaka seperti Pandas. Pemahaman dasar tentang pemrograman Python disarankan. | [pelajaran](2-Working-With-Data/07-python/README.md) [video](https://youtu.be/dZjWOGbsN4Y) | [Dmitry](http://soshnikov.com) |
+| 08 | Persiapan Data | [Bekerja dengan Data](2-Working-With-Data/README.md) | Topik tentang teknik data untuk membersihkan dan mengubah data guna menangani tantangan data yang hilang, tidak akurat, atau tidak lengkap. | [pelajaran](2-Working-With-Data/08-data-preparation/README.md) | [Jasmine](https://www.twitter.com/paladique) |
 | 09 | Memvisualisasikan Kuantitas | [Visualisasi Data](3-Data-Visualization/README.md) | Pelajari cara menggunakan Matplotlib untuk memvisualisasikan data burung 🦆 | [pelajaran](3-Data-Visualization/09-visualization-quantities/README.md) | [Jen](https://twitter.com/jenlooper) |
 | 10 | Memvisualisasikan Distribusi Data | [Visualisasi Data](3-Data-Visualization/README.md) | Memvisualisasikan pengamatan dan tren dalam suatu interval. | [pelajaran](3-Data-Visualization/10-visualization-distributions/README.md) | [Jen](https://twitter.com/jenlooper) |
 | 11 | Memvisualisasikan Proporsi | [Visualisasi Data](3-Data-Visualization/README.md) | Memvisualisasikan persentase diskret dan berkelompok. | [pelajaran](3-Data-Visualization/11-visualization-proportions/README.md) | [Jen](https://twitter.com/jenlooper) |
 | 12 | Memvisualisasikan Hubungan | [Visualisasi Data](3-Data-Visualization/README.md) | Memvisualisasikan hubungan dan korelasi antara kumpulan data dan variabelnya. | [pelajaran](3-Data-Visualization/12-visualization-relationships/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 13 | Visualisasi yang Bermakna | [Visualisasi Data](3-Data-Visualization/README.md) | Teknik dan panduan untuk membuat visualisasi Anda bermanfaat dalam pemecahan masalah yang efektif dan menghasilkan wawasan. | [pelajaran](3-Data-Visualization/13-meaningful-visualizations/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 13 | Visualisasi yang Bermakna | [Visualisasi Data](3-Data-Visualization/README.md) | Teknik dan panduan untuk menjadikan visualisasi Anda bernilai demi pemecahan masalah yang efektif dan menghasilkan wawasan. | [pelajaran](3-Data-Visualization/13-meaningful-visualizations/README.md) | [Jen](https://twitter.com/jenlooper) |
 | 14 | Pengantar Siklus Hidup Ilmu Data | [Siklus Hidup](4-Data-Science-Lifecycle/README.md) | Pengantar siklus hidup ilmu data dan langkah pertamanya, yaitu memperoleh dan mengekstrak data. | [pelajaran](4-Data-Science-Lifecycle/14-Introduction/README.md) | [Jasmine](https://twitter.com/paladique) |
-| 15 | Menganalisis | [Siklus Hidup](4-Data-Science-Lifecycle/README.md) | Fase siklus hidup ilmu data ini berfokus pada teknik untuk menganalisis data. | [pelajaran](4-Data-Science-Lifecycle/15-analyzing/README.md) | [Jasmine](https://twitter.com/paladique) | | |
-| 16 | Komunikasi | [Siklus Hidup](4-Data-Science-Lifecycle/README.md) | Fase siklus hidup ilmu data ini berfokus pada penyajian wawasan dari data dengan cara yang memudahkan para pengambil keputusan untuk memahaminya. | [pelajaran](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) | | |
-| 17 | Ilmu Data di Cloud | [Data Cloud](5-Data-Science-In-Cloud/README.md) | Rangkaian pelajaran ini memperkenalkan ilmu data di cloud dan manfaatnya. | [pelajaran](5-Data-Science-In-Cloud/17-Introduction/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) dan [Maud](https://twitter.com/maudstweets) |
+| 15 | Menganalisis | [Siklus Hidup](4-Data-Science-Lifecycle/README.md) | Fase siklus hidup ilmu data ini berfokus pada teknik untuk menganalisis data. | [pelajaran](4-Data-Science-Lifecycle/15-analyzing/README.md) | [Jasmine](https://twitter.com/paladique) |
+| 16 | Komunikasi | [Siklus Hidup](4-Data-Science-Lifecycle/README.md) | Fase siklus hidup ilmu data ini berfokus pada penyajian wawasan dari data dengan cara yang lebih mudah dipahami oleh para pengambil keputusan. | [pelajaran](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) |
+| 17 | Ilmu Data di Cloud | [Data Cloud](5-Data-Science-In-Cloud/README.md) | Seri pelajaran ini memperkenalkan ilmu data di cloud dan manfaatnya. | [pelajaran](5-Data-Science-In-Cloud/17-Introduction/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) dan [Maud](https://twitter.com/maudstweets) |
 | 18 | Ilmu Data di Cloud | [Data Cloud](5-Data-Science-In-Cloud/README.md) | Melatih model menggunakan alat Low Code. |[pelajaran](5-Data-Science-In-Cloud/18-Low-Code/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) dan [Maud](https://twitter.com/maudstweets) |
 | 19 | Ilmu Data di Cloud | [Data Cloud](5-Data-Science-In-Cloud/README.md) | Menerapkan model dengan Azure Machine Learning Studio. | [pelajaran](5-Data-Science-In-Cloud/19-Azure/README.md)| [Tiffany](https://twitter.com/TiffanySouterre) dan [Maud](https://twitter.com/maudstweets) |
-| 20 | Ilmu Data di Lapangan | [Di Lapangan](6-Data-Science-In-Wild/README.md) | Proyek berbasis ilmu data di dunia nyata. | [pelajaran](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
+| 20 | Ilmu Data di Dunia Nyata | [Di Dunia Nyata](6-Data-Science-In-Wild/README.md) | Proyek berbasis ilmu data di dunia nyata. | [pelajaran](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
 
 ## GitHub Codespaces
 
 Ikuti langkah-langkah berikut untuk membuka contoh ini di Codespace:
-1. Klik menu tarik-turun Code dan pilih opsi Open with Codespaces.
+
+1. Klik menu tarik-turun Code, lalu pilih opsi Open with Codespaces.
 2. Pilih + New codespace di bagian bawah panel.
 Untuk informasi lebih lanjut, lihat [dokumentasi GitHub](https://docs.github.com/en/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository#creating-a-codespace).
 
 ## VSCode Remote - Containers
-Ikuti langkah-langkah berikut untuk membuka repo ini di dalam kontainer menggunakan mesin lokal dan VSCode Anda dengan ekstensi VS Code Remote - Containers:
 
-1. Jika ini pertama kalinya Anda menggunakan kontainer pengembangan, pastikan sistem Anda memenuhi prasyarat (misalnya, Docker telah terpasang) di [dokumentasi persiapan](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
+Ikuti langkah-langkah berikut untuk membuka repositori ini dalam kontainer menggunakan komputer lokal dan VSCode dengan ekstensi VS Code Remote - Containers:
 
-Untuk menggunakan repositori ini, Anda dapat membuka repositori di volume Docker yang terisolasi:
+Gunakan ekstensi Python dan Jupyter untuk VS Code dengan lingkungan di [Panduan Instalasi](INSTALLATION.md). Repositori ini tidak menyertakan konfigurasi `.devcontainer` . Jika Anda membuat kontainer khusus, instal profil dependensi kursus yang sama dan verifikasikan sebelum menggunakannya bersama peserta; membuka repositori dalam kontainer saja tidak otomatis menginstal kursus.
 
-**Catatan**: Di balik layar, ini akan menggunakan perintah Remote-Containers: **Clone Repository in Container Volume...** untuk mengkloning kode sumber ke volume Docker, bukan sistem berkas lokal. [Volume](https://docs.docker.com/storage/volumes/) adalah mekanisme yang disarankan untuk mempertahankan data kontainer.
+## Akses offline
 
-Atau buka versi repositori yang telah dikloning atau diunduh secara lokal:
+Anda dapat menyajikan dokumentasi ini secara lokal dengan [Docsify](https://docsify.js.org/#/). Klon repositori, [instal Docsify](https://docsify.js.org/#/quickstart), lalu jalankan `docsify serve` dari direktori akarnya dan buka `http://localhost:3000`. Aset CDN, video, kumpulan data eksternal, dan latihan cloud tetap memerlukan akses internet. Pustaka Python yang terinstal dan kumpulan data yang disertakan dapat digunakan secara offline; uji aktivitas yang Anda pilih sebelum kelas offline.
 
-- Kloning repositori ini ke sistem berkas lokal Anda.
-- Tekan F1 dan pilih perintah **Remote-Containers: Open Folder in Container...**.
-- Pilih salinan folder yang telah dikloning, tunggu hingga kontainer dimulai, lalu coba gunakan.
-
-## Akses luring
-
-Anda dapat menjalankan dokumentasi ini secara luring dengan menggunakan [Docsify](https://docsify.js.org/#/). Fork repo ini, [pasang Docsify](https://docsify.js.org/#/quickstart) di mesin lokal Anda, lalu di folder root repo ini, ketik `docsify serve`. Situs web akan tersedia di port 3000 pada localhost Anda: `localhost:3000`.
-
-> Perhatikan, notebook tidak akan dirender melalui Docsify, jadi saat Anda perlu menjalankan notebook, lakukan secara terpisah di VS Code yang menjalankan kernel Python.
+> Perlu diketahui, notebook tidak akan dirender melalui Docsify. Jadi, saat perlu menjalankan notebook, lakukan secara terpisah di VS Code dengan kernel Python.
 
 ### Ekspor kurikulum ke PDF
 
-Dengan Node.js 22.12 atau yang lebih baru, jalankan perintah berikut dari root repositori:
+Dengan Node.js 22.12 atau yang lebih baru, jalankan perintah berikut dari direktori akar repositori:
 
 ```sh
 npm ci
 npm run convert
 ```
 
-Renderer yang dipelihara [`md-to-pdf`](https://github.com/simonhaenisch/md-to-pdf)
-menggunakan Puppeteer untuk membuat `pdf/readme.pdf`. Instalasi mengunduh Chrome untuk
-Testing, jadi akses internet dan [dependensi sistem Chrome](https://pptr.dev/guides/system-requirements)
-diperlukan. Untuk menggunakan Chrome kompatibel yang sudah terpasang, atur
+Perender yang dikelola [`md-to-pdf`](https://github.com/simonhaenisch/md-to-pdf) perender
+menggunakan Puppeteer untuk membuat `pdf/readme.pdf`. Instalasi akan mengunduh Chrome untuk
+Pengujian, sehingga akses internet dan dependensi sistem [Chrome](https://pptr.dev/guides/system-requirements)
+diperlukan. Untuk menggunakan Chrome kompatibel yang sudah terinstal, tetapkan
 `PUPPETEER_SKIP_DOWNLOAD=true` sebelum instalasi dan
-`PUPPETEER_EXECUTABLE_PATH` ke jalur executable-nya sebelum konversi.
+`PUPPETEER_EXECUTABLE_PATH` ke lokasi berkas eksekusinya sebelum konversi.
 
 `docsifytopdf.js` tetap menjadi berkas konfigurasi: `contents` mencantumkan berkas sidebar
-yang tautan Markdown lokalnya diperluas sesuai urutan; `pathToPublic` memilih tujuan PDF
-; `pdfOptions` meneruskan opsi PDF Puppeteer (termasuk margin);
-`emulateMedia` memilih `print` atau `screen`. Gambar Markdown dan HTML relatif terhadap pelajaran
-diresolusikan dari setiap pelajaran, dan tautan antar bab yang diekspor menjadi
+yang tautan Markdown lokalnya diperluas secara berurutan; `pathToPublic` memilih tujuan
+PDF; `pdfOptions` meneruskan opsi PDF Puppeteer (termasuk margin;);
+`emulateMedia` memilih `print` atau `screen`. Gambar Markdown dan HTML yang relatif terhadap pelajaran diambil dari masing-masing pelajaran, sedangkan tautan antarbab yang diekspor menjadi
 tautan internal PDF. Tautan ke berkas lokal lainnya merujuk ke checkout. Gambar
-jarak jauh memerlukan akses internet. Ekspor ini mencakup Markdown pelajaran, bukan notebook atau
+jarak jauh memerlukan akses internet. Ini mengekspor Markdown pelajaran, bukan notebook atau
 plugin Docsify.
+Docsify.
 
-Dengan `removeTemp: true`, tidak ada berkas sementara yang ditulis; atur ke `false` untuk
-menyimpan HTML yang dirangkai di samping PDF untuk diperiksa. Bab atau gambar lokal yang tidak ditemukan,
-opsi konfigurasi yang tidak didukung, dan kesalahan render akan membuat
-perintah gagal dengan kode keluar bukan nol. Konversikan hanya konten repositori tepercaya:
-Markdown dapat berisi HTML, dan renderer untuk sementara menyajikan checkout secara lokal.
+Dengan `removeTemp: true`, tidak ada berkas perantara yang ditulis; tetapkan ke `false` untuk
+menyimpan HTML yang telah dirangkai di samping PDF agar dapat diperiksa. Bab
+atau gambar lokal yang hilang, opsi konfigurasi yang tidak didukung, dan kesalahan rendering akan membuat
+perintah berakhir dengan kode keluar bukan nol. Konversikan hanya konten repositori tepercaya:
+Markdown dapat berisi HTML, dan perender akan menyajikan checkout secara lokal untuk sementara.
 Untuk menggunakan konfigurasi lain, jalankan `npm run convert -- path/to/config.js`
-(semua jalur yang dikonfigurasi tetap relatif terhadap root repositori).
+(semua jalur yang dikonfigurasi tetap relatif terhadap direktori akar repositori).
 
-Jalankan `npm run test:pdf` untuk pengujian adaptor terfokus dan pengujian konversi PDF lokal
-yang menggunakan gambar lokal sungguhan. PDF yang dihasilkan dan HTML yang disimpan adalah artefak lokal; jangan
+Jalankan `npm run test:pdf` untuk pengujian adaptor terfokus dan pengujian konversi PDF nyata dengan gambar lokal
+. PDF yang dihasilkan dan HTML yang disimpan adalah artefak lokal; jangan
 melakukan commit terhadapnya.
 
 ## Kurikulum Lainnya
@@ -283,13 +279,20 @@ Tim kami membuat kurikulum lainnya! Lihat:
 
 ## Mendapatkan Bantuan
 
-**Mengalami masalah?** Periksa [Panduan Pemecahan Masalah](TROUBLESHOOTING.md) kami untuk solusi atas masalah umum.
+**Mengalami masalah?** Lihat [Panduan Pemecahan Masalah](TROUBLESHOOTING.md) untuk solusi atas masalah umum.
 
-Jika Anda mengalami kesulitan atau memiliki pertanyaan tentang membuat aplikasi AI, bergabunglah dengan sesama pembelajar dan pengembang berpengalaman dalam diskusi tentang MCP. Ini adalah komunitas yang suportif, tempat pertanyaan selalu diterima dan pengetahuan dibagikan secara bebas.
+Untuk pertanyaan tentang kursus atau penyiapan, tanyakan di [kanal Discord khusus](https://aka.ms/foundry/discord).
+Untuk masalah pada pelajaran atau sampel yang dapat direproduksi, [buat laporan masalah](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+dengan menyertakan pelajaran, langkah-langkah, dan versi lingkungan; jangan sertakan kredensial atau data pribadi.
+
+Kurikulum ini berfokus pada ilmu data dan pembelajaran mesin klasik. Jika Anda
+menginginkan pengenalan terpisah tentang AI generatif dan Microsoft Foundry, lanjutkan dengan
+[AI Generatif untuk Pemula](https://github.com/microsoft/generative-ai-for-beginners).
+Tautan komunitas berikut adalah sumber opsional untuk materi tambahan tersebut:
 
 [![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Jika Anda memiliki masukan tentang produk atau menemukan kesalahan saat membuat, kunjungi:
+Untuk memberikan masukan tentang produk Microsoft Foundry, kunjungi:
 
 [![Forum Pengembang Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 

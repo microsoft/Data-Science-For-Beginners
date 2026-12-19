@@ -2,13 +2,19 @@
 
 ## Instrucciones
 
-Hasta ahora, has trabajado con el conjunto de datos de aves de Minnesota para descubrir información sobre cantidades de aves y densidad de población. Practica la aplicación de estas técnicas utilizando un conjunto de datos diferente, tal vez obtenido de [Kaggle](https://www.kaggle.com/). Crea un notebook para contar una historia sobre este conjunto de datos y asegúrate de usar histogramas al analizarlo.
+Hasta ahora, has trabajado con el conjunto de datos de aves de Minnesota para explorar los recuentos de especies registradas y las distribuciones de medidas como la masa corporal y la envergadura. Estos registros no miden la densidad de población de aves: para ello se necesitarían recuentos de aves individuales por unidad de superficie. Practica estas técnicas con otro conjunto de datos, quizá obtenido de [Kaggle](https://www.kaggle.com/). Crea un cuaderno para contar una historia sobre el conjunto de datos y usa histogramas para explicar las distribuciones de sus medidas numéricas.
+
+Etiqueta cada eje horizontal con la medida y las unidades, y cada eje vertical como recuento o densidad de probabilidad. Anota las decisiones que tomes sobre los intervalos. Al comparar grupos, usa los mismos límites de intervalo y explica si los distintos tamaños de muestra afectan la comparación. Tus cinco histogramas pueden explorar distintas medidas o mostrar cómo las decisiones sobre los intervalos cambian una misma distribución.
 
 ## Rúbrica
 
-Excepcional | Adecuado | Necesita Mejorar
---- | --- | --- |
-Se presenta un notebook con anotaciones sobre este conjunto de datos, incluyendo su fuente, y utiliza al menos 5 histogramas para descubrir hechos sobre los datos. | Se presenta un notebook con anotaciones incompletas o errores. | Se presenta un notebook sin anotaciones y con errores.
+Sobresaliente | Adecuado | Necesita mejorar
+--- | --- | -- |
+Se presenta un cuaderno con anotaciones sobre este conjunto de datos, incluida su fuente, y se usan al menos 5 histogramas para descubrir hechos sobre los datos. | Se presenta un cuaderno con anotaciones incompletas o errores. | Se presenta un cuaderno sin anotaciones y con errores.
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

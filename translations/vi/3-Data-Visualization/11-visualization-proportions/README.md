@@ -1,30 +1,34 @@
-# Hình dung Tỷ lệ
+# Trực quan hóa tỷ lệ
 
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Bản ghi chú hình ảnh của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Hình dung Tỷ lệ - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
+|Trực quan hóa tỷ lệ - _Bản ghi chú hình ảnh của [@nitya](https://twitter.com/nitya)_ |
 
-Trong bài học này, bạn sẽ sử dụng một tập dữ liệu tập trung vào thiên nhiên để hình dung tỷ lệ, chẳng hạn như có bao nhiêu loại nấm khác nhau trong một tập dữ liệu về nấm. Hãy cùng khám phá những loại nấm thú vị này bằng cách sử dụng một tập dữ liệu từ Audubon, liệt kê chi tiết về 23 loài nấm có phiến thuộc họ Agaricus và Lepiota. Bạn sẽ thử nghiệm với các biểu đồ hấp dẫn như:
+Trong bài học này, bạn sẽ trực quan hóa **tỷ lệ**: số lượng trong từng danh mục chia cho tổng số quan sát. Bộ dữ liệu nấm Agaricus/Lepiota chứa 8.124 mẫu giả định với 23 cột. Số hàng không phải là số loài riêng biệt hay ước tính mức độ phổ biến của chúng trong tự nhiên.
 
-- Biểu đồ tròn 🥧  
-- Biểu đồ donut 🍩  
-- Biểu đồ waffle 🧇  
+Các mẫu này phục vụ việc học phân tích dữ liệu, không dùng để quyết định một cây nấm ngoài đời có an toàn để ăn hay không. Bạn sẽ so sánh ba cách biểu diễn các phần của một tổng thể:
 
-> 💡 Một dự án rất thú vị có tên [Charticulator](https://charticulator.com) của Microsoft Research cung cấp giao diện kéo thả miễn phí để tạo hình ảnh hóa dữ liệu. Trong một trong các hướng dẫn của họ, họ cũng sử dụng tập dữ liệu nấm này! Vì vậy, bạn có thể khám phá dữ liệu và học thư viện cùng lúc: [Hướng dẫn Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+- Biểu đồ tròn 🥧
+- Biểu đồ vành khuyên 🍩
+- Biểu đồ waffle 🧇
 
-## [Câu hỏi trước bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/20)
+> 💡 Hãy dùng các ví dụ Matplotlib và PyWaffle trong bài học này để khám phá bộ dữ liệu nấm. Kho lưu trữ Charticulator của Microsoft [kho lưu trữ Charticulator](https://github.com/microsoft/charticulator) đã được lưu trữ; các hướng dẫn cũ trong đó không phải là lộ trình học bắt buộc hay còn được duy trì.
 
-## Tìm hiểu về nấm của bạn 🍄
+## [Bài kiểm tra trước bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-Nấm rất thú vị. Hãy nhập một tập dữ liệu để nghiên cứu chúng:
+## Tìm hiểu về các loại nấm 🍄
+
+Nấm rất thú vị. Hãy nhập một bộ dữ liệu để nghiên cứu:
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
-```  
-Một bảng được in ra với một số dữ liệu tuyệt vời để phân tích:
+```
+
+Một bảng dữ liệu với một số thông tin hữu ích cho việc phân tích được in ra:
+
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
@@ -33,11 +37,11 @@ Một bảng được in ra với một số dữ liệu tuyệt vời để ph�
 | Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
 | Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 
-Ngay lập tức, bạn nhận thấy rằng tất cả dữ liệu đều là dạng văn bản. Bạn sẽ phải chuyển đổi dữ liệu này để có thể sử dụng nó trong biểu đồ. Thực tế, hầu hết dữ liệu được biểu diễn dưới dạng một đối tượng:
+Các cột mô tả danh mục bằng văn bản. Để vẽ biểu đồ tỷ lệ, hãy đếm số hàng trong mỗi danh mục; bạn không cần gán các con số tùy ý cho tên danh mục. Trong cấu hình pandas 2.3 dùng để giảng dạy trong khóa học, các cột văn bản này sử dụng `object` dtype (kiểu dữ liệu):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
-```  
+```
 
 Kết quả là:
 
@@ -49,55 +53,62 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'stalk-color-below-ring', 'veil-type', 'veil-color', 'ring-number',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
-```  
-Hãy lấy dữ liệu này và chuyển đổi cột 'class' thành một danh mục:
+```
+
+Các phiên bản pandas mới hơn có thể tự suy luận một dtype dành riêng cho chuỗi, vì vậy danh sách trên có thể khác. Phép chuyển đổi tùy chọn sau đây đổi các cột văn bản được nhận diện sang dtype `category` ; các bước đếm hoạt động với cả cột văn bản lẫn cột phân loại.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
 mushrooms[cols] = mushrooms[cols].astype('category')
-```  
+```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
-```  
+```
 
-Bây giờ, nếu bạn in dữ liệu nấm ra, bạn có thể thấy rằng nó đã được nhóm thành các danh mục theo lớp độc/ăn được:
+`edibleclass` là bản tóm tắt mới được nhóm theo lớp ăn được/hoặc có độc tính; các hàng ban đầu trong `mushrooms` vẫn được giữ lại. `count()` đếm các mục không bị thiếu trong từng cột. Ở đây, các số đếm đó bằng nhau vì những cột dùng cho các biểu đồ này không có mục nào bị thiếu.
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| Edible    | 4208      | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| Poisonous | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
 
-Nếu bạn làm theo thứ tự được trình bày trong bảng này để tạo nhãn danh mục lớp, bạn có thể tạo một biểu đồ tròn:
+| Lớp | Số lượng mẫu | Tỷ lệ trên 8.124 mẫu |
+| --- | ---: | ---: |
+| Ăn được | 4,208 | 51.8% |
+| Có độc tính | 3,916 | 48.2% |
+
+Bảng ngắn gọn này tóm tắt các số đếm được dùng bên dưới. Cột nguồn `population` chứa các nhãn danh mục như “Scattered”; `edibleclass['population']` chứa **số lượng mục không bị thiếu**, chứ không phải số lượng nấm được đo đạc trong tự nhiên.
+
+Nếu làm theo thứ tự trình bày trong bảng này để tạo nhãn danh mục cho các lớp, bạn có thể tạo biểu đồ tròn:
 
 ## Biểu đồ tròn!
 
+Một **biểu đồ tròn** chia hình tròn thành các lát có tỷ lệ tương ứng với số lượng. Hãy dùng các danh mục loại trừ lẫn nhau và cộng lại thành tổng thể đã nêu. Đặt bảng số đếm bên cạnh biểu đồ để người đọc không phải ước lượng giá trị dựa trên góc của các lát.
+
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
-```  
-Voila, một biểu đồ tròn hiển thị tỷ lệ dữ liệu theo hai lớp nấm này. Điều rất quan trọng là phải sắp xếp đúng thứ tự của các nhãn, đặc biệt ở đây, vì vậy hãy chắc chắn kiểm tra thứ tự khi xây dựng mảng nhãn!
+```
 
-![biểu đồ tròn](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+Vậy là xong, đây là biểu đồ tròn thể hiện tỷ lệ của dữ liệu này theo hai lớp nấm. Việc sắp xếp nhãn đúng thứ tự đặc biệt quan trọng ở đây, vì vậy hãy kiểm tra thứ tự tạo mảng nhãn.!
 
-## Biểu đồ Donut!
+![biểu đồ tròn](../../../../translated_images/vi/pie1-wb.e201f2fcc3354131.webp)
 
-Một biểu đồ tròn thú vị hơn một chút là biểu đồ donut, tức là biểu đồ tròn có một lỗ ở giữa. Hãy xem dữ liệu của chúng ta bằng phương pháp này.
+## Biểu đồ vành khuyên!
 
-Hãy xem các môi trường sống khác nhau nơi nấm phát triển:
+Biểu đồ vành khuyên là một dạng biểu đồ tròn trông bắt mắt hơn đôi chút, với một lỗ ở giữa. Hãy xem dữ liệu của chúng ta theo cách này.
+
+Hãy xem các môi trường sống khác nhau nơi nấm mọc:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
-```  
-Ở đây, bạn đang nhóm dữ liệu theo môi trường sống. Có 7 môi trường được liệt kê, vì vậy hãy sử dụng chúng làm nhãn cho biểu đồ donut của bạn:
+```
+
+Ở đây, bạn đang nhóm dữ liệu theo môi trường sống. Có 7 môi trường được liệt kê, vì vậy hãy dùng chúng làm nhãn cho biểu đồ vành khuyên:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -110,86 +121,84 @@ fig.gca().add_artist(center_circle)
 plt.title('Mushroom Habitats')
   
 plt.show()
-```  
+```
 
-![biểu đồ donut](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![biểu đồ vành khuyên](../../../../translated_images/vi/donut-wb.be3c12a22712302b.webp)
 
-Đoạn mã này vẽ một biểu đồ và một vòng tròn trung tâm, sau đó thêm vòng tròn trung tâm vào biểu đồ. Chỉnh sửa độ rộng của vòng tròn trung tâm bằng cách thay đổi `0.40` thành một giá trị khác.
+Đoạn mã này thêm một hình tròn màu trắng đè lên tâm của biểu đồ tròn. Thay đổi `0.40` để điều chỉnh bán kính lỗ, chứ không phải tỷ lệ bên dưới. Với bảy danh mục, biểu đồ thanh ngang có nhãn thường giúp so sánh dễ hơn so với các lát.
 
-Biểu đồ donut có thể được tùy chỉnh theo nhiều cách để thay đổi nhãn. Đặc biệt, các nhãn có thể được làm nổi bật để dễ đọc hơn. Tìm hiểu thêm trong [tài liệu](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+Bạn có thể điều chỉnh biểu đồ vành khuyên theo nhiều cách để thay đổi nhãn. Đặc biệt, có thể làm nổi bật nhãn để dễ đọc hơn. Tìm hiểu thêm trong [tài liệu](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-Bây giờ bạn đã biết cách nhóm dữ liệu và hiển thị nó dưới dạng biểu đồ tròn hoặc donut, bạn có thể khám phá các loại biểu đồ khác. Hãy thử biểu đồ waffle, một cách khác để khám phá số lượng.
+Giờ đây bạn đã biết cách nhóm dữ liệu rồi biểu diễn dữ liệu bằng biểu đồ tròn hoặc vành khuyên, bạn có thể khám phá các dạng biểu đồ khác. Hãy thử biểu đồ waffle, một cách khác để khám phá số lượng.
 
-## Biểu đồ Waffle!
+## Biểu đồ waffle!
 
-Biểu đồ kiểu 'waffle' là một cách khác để hình dung số lượng dưới dạng một mảng 2D các ô vuông. Hãy thử hình dung các số lượng màu sắc của mũ nấm trong tập dữ liệu này. Để làm điều này, bạn cần cài đặt một thư viện hỗ trợ có tên [PyWaffle](https://pypi.org/project/pywaffle/) và sử dụng Matplotlib:
+Biểu đồ “waffle” biểu diễn tỷ lệ dưới dạng một lưới các ô vuông. Hãy dùng [PyWaffle](https://pywaffle.readthedocs.io/) từ [môi trường dùng chung của khóa học](../../INSTALLATION.md); hãy chuẩn bị môi trường này trước khi mở notebook thay vì cài đặt gói ngay trong các ô phân tích.
 
-```python
-pip install pywaffle
-```  
-
-Chọn một phần dữ liệu của bạn để nhóm:
+Chọn một phần dữ liệu để nhóm:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
-```  
+```
 
-Tạo một biểu đồ waffle bằng cách tạo nhãn và sau đó nhóm dữ liệu của bạn:
+Tạo biểu đồ waffle bằng cách tạo nhãn rồi nhóm dữ liệu:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
-```  
+```
 
-Sử dụng biểu đồ waffle, bạn có thể dễ dàng thấy tỷ lệ các màu sắc của mũ nấm trong tập dữ liệu này. Thật thú vị, có rất nhiều nấm có mũ màu xanh lá cây!
+Mỗi ô trong số 1.000 ô biểu thị khoảng 0,1% số quan sát. Làm tròn xuống các hạn ngạch chính xác rồi phân bổ số ô còn lại cho các phần dư thập phân lớn nhất giúp tổng số luôn đúng 1.000; số ô của mỗi danh mục chênh lệch chưa đến một ô so với tỷ lệ chính xác. Nhãn và màu sắc tuân theo cùng một chỉ số danh mục, nên chúng không thể âm thầm lệch nhau. Các mẫu giả định này chỉ dùng để phân tích, tuyệt đối không phải hướng dẫn về việc nấm có ăn được hay không.
 
-![biểu đồ waffle](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![biểu đồ waffle](../../../../translated_images/vi/waffle.5455dbae4ccf17d5.webp)
 
-✅ PyWaffle hỗ trợ các biểu tượng trong biểu đồ sử dụng bất kỳ biểu tượng nào có sẵn trong [Font Awesome](https://fontawesome.com/). Hãy thử nghiệm để tạo một biểu đồ waffle thú vị hơn bằng cách sử dụng biểu tượng thay vì ô vuông.
+✅ PyWaffle cũng hỗ trợ các biểu tượng từ tài nguyên Font Awesome đi kèm; những biểu tượng khả dụng tùy thuộc vào phiên bản đã cài đặt. Nếu thử dùng biểu tượng, hãy giữ kích thước của chúng nhất quán và cung cấp số đếm hoặc tỷ lệ bằng văn bản thay vì chỉ dựa vào màu sắc.
 
-Trong bài học này, bạn đã học ba cách để hình dung tỷ lệ. Đầu tiên, bạn cần nhóm dữ liệu của mình thành các danh mục và sau đó quyết định cách tốt nhất để hiển thị dữ liệu - biểu đồ tròn, donut, hoặc waffle. Tất cả đều hấp dẫn và mang lại cho người dùng một cái nhìn nhanh về tập dữ liệu.
+Bạn đã thực hành ba cách biểu diễn các phần của một tổng thể. Trước khi chọn một cách, hãy kiểm tra để bảo đảm các danh mục không chồng lấn và số đếm của chúng cộng lại bằng tổng số đã nêu. Luôn cung cấp số đếm chính xác và dùng biểu đồ thanh khi việc so sánh chính xác quan trọng hơn góc nhìn về các phần trong tổng thể.
 
 ## 🚀 Thử thách
 
-Hãy thử tái tạo các biểu đồ hấp dẫn này trong [Charticulator](https://charticulator.com).  
-## [Câu hỏi sau bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/21)
+Dùng Matplotlib để so sánh số lượng trong cùng một danh mục bằng biểu đồ tròn và biểu đồ thanh. Giữ nhãn danh mục và màu sắc nhất quán, rồi giải thích biểu đồ nào giúp so sánh các chênh lệch nhỏ dễ hơn.
 
-## Ôn tập & Tự học
+## [Bài kiểm tra sau bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Đôi khi không rõ ràng khi nào nên sử dụng biểu đồ tròn, donut, hoặc waffle. Dưới đây là một số bài viết để đọc về chủ đề này:
+## Ôn tập & tự học
 
-https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart  
+Đôi khi không dễ nhận ra khi nào nên dùng biểu đồ tròn, vành khuyên hay waffle. Dưới đây là một số bài viết về chủ đề này:
 
-https://medium.com/@hypsypops/pie-chart-vs-donut-chart-showdown-in-the-ring-5d24fd86a9ce  
+https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
-https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm  
+https://medium.com/@hypsypops/pie-chart-vs-donut-chart-showdown-in-the-ring-5d24fd86a9ce
 
-https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402  
+https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
-Hãy nghiên cứu thêm để tìm hiểu thêm thông tin về quyết định khó khăn này.
+https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
+
+Hãy tìm hiểu thêm để có thêm thông tin về quyết định khó khăn này.
 
 ## Bài tập
 
-[Thử nó trong Excel](assignment.md)  
+[Thử thực hiện trong Excel](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn tham khảo chính thức. Đối với các thông tin quan trọng, chúng tôi khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -75,19 +75,27 @@ Digital Humaniora [har definierats](https://digitalhumanities.stanford.edu/about
 
 *Vill du utforska och utveckla ett projekt inom detta område?*
 
-Kolla in ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - ett utmärkt exempel från [Jen Looper](https://twitter.com/jenlooper) som frågar hur vi kan använda data science för att återbesöka välkänd poesi och omvärdera dess betydelse och författarens bidrag i nya sammanhang. Till exempel, _kan vi förutsäga vilken årstid en dikt skrevs genom att analysera dess ton eller känsla_ - och vad säger detta om författarens sinnestillstånd under den relevanta perioden?
+Kolla in ["Emily Dickinson och stämningens rytm"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), en historisk genomgång av [Jen Looper](https://twitter.com/jenlooper). Den utforskar hur textanalys kan hjälpa oss att ställa nya frågor om bekant poesi, som om sentimentspoäng varierar mellan dikter kopplade till olika årstider. En sentimentspoäng beskriver en modells tolkning av texten: den fastställer inte författarens sinnesstämning eller visar att en årstid orsakade en tonförändring.
 
-För att besvara den frågan följer vi stegen i vår data science-livscykel:
+Använd genomgången för att diskutera dessa livscykelsteg, istället för att behandla dess äldre tjänsteuppsättning som aktuella driftsinstruktioner:
+
  * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - för att samla in ett relevant dataset för analys. Alternativ inkluderar att använda ett API (t.ex. [Poetry DB API](https://poetrydb.org/index.html)) eller att skrapa webbsidor (t.ex. [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) med verktyg som [Scrapy](https://scrapy.org/).
  * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - förklarar hur text kan formateras, saneras och förenklas med grundläggande verktyg som Visual Studio Code och Microsoft Excel.
  * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - förklarar hur vi kan importera datasetet till "Notebooks" för analys med Python-paket (som pandas, numpy och matplotlib) för att organisera och visualisera data.
- * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - förklarar hur vi kan integrera molntjänster som Text Analytics, med hjälp av lågkodverktyg som [Power Automate](https://flow.microsoft.com/en-us/) för automatiserade databehandlingsarbetsflöden.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - illustrerar en historisk integration av textanalys. Jämför dess resultat med mänskliga tolkningar av dikterna och fundera på hur bildspråk, historisk kontext och urvalsbias påverkar tolkningen.
 
-Med denna arbetsflöde kan vi utforska årstidernas påverkan på dikternas känslor och hjälpa oss att skapa våra egna perspektiv på författaren. Testa det själv - och utveckla sedan notebooken för att ställa andra frågor eller visualisera data på nya sätt!
+Azures språkbaserade sentimentanalys och åsiktsgruvdrift är [planerade att tas ur drift den 31 mars 2029](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). Tjänstens vägledning uppmanar nya projekt att använda Microsoft Foundry. För en frivillig introduktion till det separata ämnet, se [Generativ AI för nybörjare](https://github.com/microsoft/generative-ai-for-beginners); kursens molnlektioner fortsätter att använda klassisk Azure Machine Learning.
+
+Använd de lokala analys- och visualiseringsteknikerna från tidigare lektioner för att jämföra textmönster, dokumentera osäkerhet och föreslå en ny fråga. Ingen molnutplacering krävs för denna diskussion.
 
 > Du kan använda några av verktygen i [Digital Humanities toolkit](https://github.com/Digital-Humanities-Toolkit) för att utforska dessa forskningsvägar.
 
 ## Data Science + Hållbarhet
+
+För denna aktivitet, använd dig av livscykel- och visualiseringslektionerna för att utvärdera
+ett offentligt geospatialt exempel. Du kommer att spela in en avgränsad fråga, tolka en
+visualisering och förklara dess begränsningar. En webbläsare är tillräcklig; uppgiften
+erbjuder även en offlinekritik när den offentliga tjänsten inte kan användas.
 
 | ![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
@@ -95,17 +103,32 @@ Med denna arbetsflöde kan vi utforska årstidernas påverkan på dikternas kän
 
 [Agenda 2030 för Hållbar Utveckling](https://sdgs.un.org/2030agenda) - antagen av alla FN-medlemmar 2015 - identifierar 17 mål, inklusive de som fokuserar på att **Skydda Planeten** från nedbrytning och klimatförändringarnas påverkan. [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability)-initiativet stödjer dessa mål genom att utforska hur teknologilösningar kan bidra till att bygga mer hållbara framtider med ett [fokus på 4 mål](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - att vara koldioxidnegativa, vattenpositiva, noll avfall och biologiskt mångfaldiga till 2030.
 
-Att hantera dessa utmaningar på ett skalbart och tidsenligt sätt kräver tänkande i molnskala - och stora mängder data. [Planetary Computer](https://planetarycomputer.microsoft.com/)-initiativet erbjuder 4 komponenter för att hjälpa dataforskare och utvecklare i detta arbete:
+Att hantera dessa utmaningar kräver noggranna val kring skala och bevis. Börja med den
+offentliga [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+och [Explorer](https://planetarycomputer.microsoft.com/explore) , inte en betald beräkningsmiljö.
+[STAC API](https://planetarycomputer.microsoft.com/docs/reference/stac/) låter dig söka
+metadata efter plats och datum. STAC betyder SpatioTemporal Asset Catalog: en standardmetod
+för att beskriva var och när geospatiala observationer finns.
 
- * [Data Catalog](https://planetarycomputer.microsoft.com/catalog) - med petabyte av data om jordens system (gratis och Azure-hostad).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - för att hjälpa användare att söka efter relevant data över tid och rum.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - en hanterad miljö för forskare att bearbeta massiva geospatiala dataset.
- * [Applications](https://planetarycomputer.microsoft.com/applications) - visar användningsfall och verktyg för insikter om hållbarhet.
-**Planetary Computer-projektet är för närvarande i förhandsvisning (från och med september 2021)** - här är hur du kan börja bidra till hållbara lösningar med hjälp av data science.
+För ett avgränsat exempel, granska [Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2)
+, välj ett litet område runt Seattle och en tidsperiod i juli 2023, och rendera
+en scen. Anteckna samlingens/itemets ID, område, datum, band och renderingsval.
+Molntäcke, sensors upplösning, årstid och den valda färgskalan kan alla påverka
+vad du kan dra för slutsatser. En enskild bild fastställer inte en klimattrend.
 
-* [Begär åtkomst](https://planetarycomputer.microsoft.com/account/request) för att börja utforska och koppla samman med andra.
-* [Utforska dokumentation](https://planetarycomputer.microsoft.com/docs/overview/about) för att förstå vilka dataset och API:er som stöds.
-* Utforska applikationer som [Ecosystem Monitoring](https://analytics-lab.org/ecosystemmonitoring/) för inspiration till applikationsidéer.
+[Uppgiften](assignment.md) inkluderar en offentlig metadataförfrågan med ett objekt och
+en lokal fallback-illustration. Ingen av dem kräver ett Azure-abonnemang eller ett Hub-konto.
+Läs varje samlings licens och leverantörsattribution innan du kopierar tillgångar; offentlig
+åtkomst betyder inte att alla dataset har samma återanvändningsvillkor. Stora rasternedladdningar,
+bearbetning och utdata kan fortfarande kosta pengar.
+
+Den 11 december 2026 returnerade det offentliga katalog-API:t metadata för det begränsade
+exemplet, och dess `rendered_preview` PNG hämtades och granskades visuellt. Det bekräftar
+den enskilda scenens offentliga API-/förhandsvisningsväg, inte varje samling eller det interaktiva
+Explorer-gränssnittet. Katalog-/Explorer-sidor returnerade deras JavaScript-applikationsskal;
+detta i sig **validerar inte** webbläsarinteraktion. [Planetary Computer Hub pensionerades den 6 juni 2024](https://github.com/microsoft/PlanetaryComputer/discussions/347)
+; uppsägningsmeddelandet skiljer den hostade beräkningstjänsten från de offentliga data och
+API:erna. Historiska Hub-instruktioner är inte förutsättningar för denna lektion.
 
 Fundera på hur du kan använda datavisualisering för att avslöja eller förstärka relevanta insikter inom områden som klimatförändringar och avskogning. Eller fundera på hur insikter kan användas för att skapa nya användarupplevelser som motiverar beteendeförändringar för ett mer hållbart liv.
 

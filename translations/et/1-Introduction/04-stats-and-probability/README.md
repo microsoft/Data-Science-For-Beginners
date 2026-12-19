@@ -1,105 +1,114 @@
 # Lühike sissejuhatus statistikasse ja tõenäosusteooriasse
 
-|![ Sketchnote autorilt [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/04-Statistics-Probability.cfc569d84a9f1867.webp)|
+|![ Visuaalmärkmiku autor [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/et/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
-| Statistika ja tõenäosusteooria - _Sketchnote autorilt [@nitya](https://twitter.com/nitya)_ |
+| Statistika ja tõenäosusteooria – _Visuaalmärkmiku autor [@nitya](https://twitter.com/nitya)_ |
 
-Statistika ja tõenäosusteooria on kaks tihedalt seotud matemaatika valdkonda, mis on väga olulised andmeteaduse jaoks. Andmetega on võimalik töötada ka ilma sügavate matemaatiliste teadmisteta, kuid siiski on parem omada vähemalt mõningaid põhiteadmisi. Siin anname lühikese sissejuhatuse, mis aitab teil alustada.
+Statistika ja tõenäosusteooria on kaks omavahel tihedalt seotud matemaatikavaldkonda, mis on andmeteaduse jaoks väga olulised. Andmetega saab töötada ka matemaatikat põhjalikult tundmata, kuid vähemalt mõnede põhimõistete tundmine tuleb siiski kasuks. Siin anname lühikese sissejuhatuse, mis aitab sul alustada.
 
 [![Sissejuhatav video](../../../../translated_images/et/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
 
 
-## [Loengu-eelne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/6)
+## Õpieesmärgid ja eelteadmised
 
-## Tõenäosus ja juhuslikud muutujad
+Kasuta andmete kokkuvõtmiseks keskmisi ja graafikuid, tõlgenda usaldusvahemikke ja p-väärtusi ettevaatlikult ning erista lineaarset korrelatsiooni põhjuslikkusest. Selle materjali lugemiseks piisab 03. õppetunni tundmisest ja elementaarsest arvutamisoskusest. Pythonis harjutamiseks järgi juurkausta [paigaldusjuhendit](../../INSTALLATION.md) ja käivita sellest kataloogist põhimärkmik (viiteülesanne pärineb allikast `solution`).
 
-**Tõenäosus** on arv vahemikus 0 kuni 1, mis väljendab, kui tõenäoline on mingi **sündmus**. See määratletakse positiivsete tulemuste arvuna (mis viivad sündmuseni), jagatuna kõigi tulemuste arvuga, eeldades, et kõik tulemused on võrdselt tõenäolised. Näiteks, kui viskame täringut, siis tõenäosus saada paarisarv on 3/6 = 0.5.
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-Sündmustest rääkides kasutame **juhuslikke muutujaid**. Näiteks juhuslik muutuja, mis esindab täringuviske tulemust, võib võtta väärtusi 1 kuni 6. Arvude kogumit 1-st 6-ni nimetatakse **valimruumiks**. Me saame rääkida juhusliku muutuja tõenäosusest võtta teatud väärtus, näiteks P(X=3)=1/6.
+## Tõenäosus ja juhuslikud suurused
 
-Eelmises näites olevat juhuslikku muutujat nimetatakse **diskreetseks**, kuna selle valimruum on loendatav, st seal on eraldi väärtused, mida saab loendada. On ka juhtumeid, kus valimruum on reaalarvude vahemik või kogu reaalarvude hulk. Selliseid muutujaid nimetatakse **pidevateks**. Heaks näiteks on bussi saabumise aeg.
+**Tõenäosus** on arv vahemikus 0 kuni 1, mis väljendab, kui tõenäoline on **sündmus** . See on soodsate tulemuste arv (mis viivad sündmuse toimumiseni), jagatuna tulemuste koguarvuga, eeldusel et kõik tulemused on võrdtõenäolised. Näiteks täringu veeretamisel on paarisarvu saamise tõenäosus 3/6 = 0.5.
+
+Sündmustest rääkides kasutame mõistet **juhuslikud suurused**. Näiteks täringu veeretamisel saadavat arvu tähistav juhuslik suurus võib võtta väärtusi 1-st 6-ni. Arvude hulka 1-st 6-ni nimetatakse **valimiruumiks**. Saame rääkida tõenäosusest, et juhuslik suurus võtab kindla väärtuse, näiteks P(X=3)=1/6.
+
+Eelmises näites toodud juhuslikku suurust nimetatakse **diskreetseks**, , sest selle valimiruum on loenduv, st väärtused on eraldiseisvad ja neid saab üles lugeda. Mõnikord on valimiruum reaalarvude vahemik või kõik reaalarvud. Selliseid suurusi nimetatakse **pidevateks**. Hea näide on bussi saabumise aeg.
 
 ## Tõenäosusjaotus
 
-Diskreetsete juhuslike muutujate puhul on lihtne kirjeldada iga sündmuse tõenäosust funktsiooni P(X) abil. Iga väärtuse *s* jaoks valimruumist *S* annab see funktsioon arvu vahemikus 0 kuni 1, nii et kõigi sündmuste P(X=s) väärtuste summa oleks 1.
+Diskreetsete juhuslike suuruste korral on iga sündmuse tõenäosust lihtne kirjeldada funktsiooniga P(X). Iga väärtuse *s* valimiruumist *S* korral annab see arvu vahemikus 0 kuni 1, nii et kõigi P väärtuste summa(X=s) kõigi sündmuste korral oleks 1.
 
-Kõige tuntum diskreetne jaotus on **ühtlane jaotus**, kus valimruumis on N elementi, millest igaühe tõenäosus on 1/N.
+Tuntuim diskreetne jaotus on **ühtlane jaotus**, , mille valimiruumis on N elementi ja mille iga elemendi tõenäosus on 1/N. 
 
-Pideva muutuja tõenäosusjaotuse kirjeldamine on keerulisem, kui väärtused on võetud mõnest intervallist [a,b] või kogu reaalarvude hulgast &Ropf;. Vaatleme bussi saabumise aega. Tegelikult on iga täpse saabumisaja *t* puhul tõenäosus, et buss saabub täpselt sel ajal, 0!
+Pideva suuruse tõenäosusjaotust on raskem kirjeldada, sest väärtused pärinevad mingist vahemikust [a,b]või kõigi reaalarvude hulgast &Ropf;. Vaatleme bussi saabumise aega. Tegelikult on iga konkreetse saabumisaja *t*, korral tõenäosus, et buss saabub täpselt sel ajal, 0!
 
-> Nüüd teate, et sündmused, mille tõenäosus on 0, juhtuvad ja väga sageli! Vähemalt iga kord, kui buss saabub!
+> Nüüd tead, et nulltõenäosusega sündmused siiski juhtuvad, ja seda üsna sageli! vähemalt iga kord, kui buss saabub!
 
-Me saame rääkida ainult muutuja tõenäosusest langeda teatud väärtuste vahemikku, nt P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). Sel juhul kirjeldatakse tõenäosusjaotust **tõenäosustihedusfunktsiooni** p(x) abil, nii et
+Saame rääkida ainult tõenäosusest, et suuruse väärtus jääb etteantud väärtusvahemikku, näiteks P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). Sel juhul kirjeldab tõenäosusjaotust **tõenäosustihedusfunktsioon** p(x), nii et
 
 ![P(t_1\le X<t_2)=\int_{t_1}^{t_2}p(x)dx](../../../../translated_images/et/probability-density.a8aad29f17a14afb.webp)
   
-Pideva ühtlase jaotuse analoog on **pidev ühtlane jaotus**, mis on määratletud lõplikul intervallil. Tõenäosus, et väärtus X langeb pikkusega l intervalli, on proportsionaalne l-ga ja ulatub kuni 1-ni.
+Ühtlase jaotuse pidevat analoogi nimetatakse **pidevaks ühtlaseks jaotuseks**, , mis on määratud lõplikul vahemikul. Tõenäosus, et X väärtus jääb pikkusega l vahemikku, on võrdeline l-ga ja kasvab kuni väärtuseni 1.
 
-Teine oluline jaotus on **normaaljaotus**, millest räägime allpool üksikasjalikumalt.
+Teine oluline jaotus on **normaaljaotus**, , mida käsitleme allpool üksikasjalikumalt.
 
-## Keskmine, dispersioon ja standardhälve
+## Keskväärtus, dispersioon ja standardhälve
 
-Oletame, et võtame juhusliku muutuja X n näidist: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Me saame määratleda järjestuse **keskmise** (või **aritmeetilise keskmise**) traditsioonilisel viisil kui (x<sub>1</sub>+x<sub>2</sub>+x<sub>n</sub>)/n. Kui suurendame valimi suurust (st võtame piiri n&rarr;&infin;), saame jaotuse keskmise (mida nimetatakse ka **ootuseks**). Ootust tähistame **E**(x).
+Oletame, et vaatleme juhusliku suuruse X n väärtust: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Nende **aritmeetiline keskmine** (ehk **keskmine**) on (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. Üldkogumi keskmist nimetatakse ka **ootuseks**, ja tähistatakse **E**(X). Sobivate valimieelduste korral läheneb valimi keskmine valimi suurenedes sellele ootusele; vaatame neid eeldusi uuesti suurte arvude seaduse juures.
 
-> On võimalik näidata, et iga diskreetse jaotuse korral, mille väärtused on {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} ja vastavad tõenäosused p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, on ootus võrdne E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
+> Saab näidata, et iga diskreetse jaotuse korral, mille väärtused on {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} ja vastavad tõenäosused p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, võrdub ootus E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-Et määrata, kui palju väärtused on hajutatud, saame arvutada dispersiooni &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, kus &mu; on järjestuse keskmine. Väärtust &sigma; nimetatakse **standardhälbeks** ja &sigma;<sup>2</sup> nimetatakse **dispersiooniks**.
+Väärtuste hajuvuse mõõtmiseks saame arvutada dispersiooni &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, kus &mu; on jada keskmine. Seda väärtust &sigma; nimetatakse **standardhälbeks**, ja &sigma;<sup>2</sup> nimetatakse **dispersiooniks**.
+
+See valem kirjeldab vaadeldud väärtuste dispersiooni (NumPy vaikeväärtus); üldkogumi dispersiooni hindamisel valimi põhjal kasuta valimi dispersiooni, mille nimetajas on `n - 1`; pandas `var()` ja `std()` kasutavad vaikimisi seda kokkulepet. Dispersiooni ühikud on ruutühikud, standardhälbe ühikud aga algsed ühikud.
 
 ## Mood, mediaan ja kvartiilid
 
-Mõnikord ei esinda keskmine piisavalt hästi andmete "tüüpilist" väärtust. Näiteks, kui on mõned äärmuslikud väärtused, mis on täiesti vahemikust väljas, võivad need keskmist mõjutada. Teine hea näitaja on **mediaan**, väärtus, mille puhul pooled andmepunktid on sellest madalamad ja teine pool kõrgemad.
+Mõnikord ei kirjelda keskmine piisavalt hästi „tüüpilist” väärtust: mõned äärmuslikud vaatlused võivad seda märgatavalt mõjutada. The **mediaan** on järjestatud andmete keskmine väärtus; paarisarvu vaatluste korral arvutame tavaliselt kahe keskmise väärtuse keskmise. Vähemalt pooled vaatlused on sellest väiksemad või sellega võrdsed ja vähemalt pooled suuremad või sellega võrdsed, arvestades ka võrdseid väärtusi.
 
-Et aidata meil andmete jaotust paremini mõista, on kasulik rääkida **kvartiilidest**:
+Andmete jaotuse mõistmiseks on kasulik rääkida **kvartiilidest**:
 
-* Esimene kvartiil ehk Q1 on väärtus, mille puhul 25% andmetest jääb sellest allapoole
-* Kolmas kvartiil ehk Q3 on väärtus, mille puhul 75% andmetest jääb sellest allapoole
+* Esimene kvartiil ehk Q1 on väärtus, millest 25% andmetest jääb allapoole
+* Kolmas kvartiil ehk Q3 on väärtus, millest 75% andmetest jääb allapoole
 
-Graafiliselt saame mediaani ja kvartiilide suhet kujutada diagrammil, mida nimetatakse **kastdiagrammiks**:
+Mediaani ja kvartiilide suhet saab graafiliselt kujutada diagrammil, mida nimetatakse **karpdiagrammiks**:
 
-<img src="../../../../translated_images/et/boxplot_explanation.4039b7de08780fd4.webp" alt="Kastdiagrammi selgitus" width="50%">
+<img src="../../../../translated_images/et/boxplot_explanation.4039b7de08780fd4.webp" alt="Box Plot Explanation" width="50%">
 
-Siin arvutame ka **kvartiilidevahelise ulatuse** IQR=Q3-Q1 ja nn **äärmusväärtused** - väärtused, mis jäävad väljapoole piire [Q1-1.5*IQR,Q3+1.5*IQR].
+Siin arvutame ka **kvartiilidevahemiku** IQR=Q3-Q1 ja niinimetatud **erindid** – väärtused, mis jäävad piiridest väljapoole [Q1-1.5*IQR,Q3+1.5*IQR].
 
-Lõpliku jaotuse korral, mis sisaldab väikest arvu võimalikke väärtusi, on heaks "tüüpiliseks" väärtuseks see, mis esineb kõige sagedamini, mida nimetatakse **moodiks**. Seda rakendatakse sageli kategoorilistele andmetele, näiteks värvidele. Kujutage ette olukorda, kus meil on kaks inimgruppi - mõned, kes eelistavad tugevalt punast, ja teised, kes eelistavad sinist. Kui kodeerime värvid numbritega, oleks lemmikvärvi keskmine väärtus kuskil oranži-rohelise spektris, mis ei näita tegelikku eelistust kummagi grupi puhul. Kuid mood oleks kas üks värvidest või mõlemad värvid, kui nende poolt hääletavate inimeste arv on võrdne (sel juhul nimetame valimit **mitmemoodiliseks**).
-## Päriselu andmed
+Niinimetatud **mood** on kõige sagedamini esinev väärtus ning see on kasulik kategooriliste andmete, näiteks lemmikvärvide puhul. Kui punast tähistatakse arvuga 1 ja sinist arvuga 2, ei kirjelda nende koodide keskmine ühtki tähenduslikku lemmikvärvi, sest koodid on suvalised tähised. Mood on kõige populaarsem värv. Kui kaks või enam värvi jagavad suurimat sagedust, on moode mitu.
 
-Kui analüüsime päriselust pärit andmeid, ei ole need sageli otseselt juhuslikud muutujad, selles mõttes, et me ei tee katseid tundmatu tulemusega. Näiteks, kui vaatleme pesapallimeeskonna liikmeid ja nende kehalisi andmeid, nagu pikkus, kaal ja vanus. Need numbrid ei ole täpselt juhuslikud, kuid me saame siiski rakendada samu matemaatilisi kontseptsioone. Näiteks võib inimeste kehakaalu järjestust pidada väärtuste järjestuseks, mis on võetud mingist juhuslikust muutujast. Allpool on reaalsed pesapallimängijate kaalud [Major League Baseball](http://mlb.mlb.com/index.jsp) liigast, võetud [sellest andmestikust](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (mugavuse huvides on näidatud ainult esimesed 20 väärtust):
+## Andmed päriselust
 
-```
+Päriselust pärit andmeid analüüsides ei ole need sageli iseenesest juhuslikud suurused selles mõttes, et me ei tee teadmata tulemusega katseid. Vaatleme näiteks pesapallurite meeskonda ja nende kehalisi näitajaid, nagu pikkus, kaal ja vanus. Need arvud pole päris juhuslikud, kuid saame siiski rakendada samu matemaatilisi mõisteid. Näiteks võib inimeste kaalude jada käsitleda juhuslikust suurusest võetud väärtuste jadana. Allpool on tegelike pesapallurite kaalude jada, mis pärineb allikast [Major League Baseball](http://mlb.mlb.com/index.jsp), ja on võetud andmestikust [see andmestik](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (mugavuse huvides on näidatud ainult esimesed 20 väärtust):
+
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
-> **Märkus**: Selle andmestikuga töötamise näidet näete [kaasnevas märkmikus](notebook.ipynb). Selles õppetükis on ka mitmeid väljakutseid, mida saate täita, lisades märkmikusse koodi. Kui te ei ole kindel, kuidas andmetega töötada, ärge muretsege - pöördume hiljem Pythoniga töötamise juurde tagasi. Kui te ei tea, kuidas Jupyter Notebookis koodi käivitada, vaadake [seda artiklit](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> **Märkus**: Selle andmestikuga töötamise näite leiad [kaasnevast märkmikust](notebook.ipynb). Kogu õppetunni jooksul on ka mitu ülesannet, mille saad lahendada, lisades sellesse märkmikku koodi. Kui sa pole kindel, kuidas andmetega töötada, ära muretse – tuleme hiljem tagasi Pythoniga andmetega töötamise juurde. Kui sa ei tea, kuidas Jupyter Notebookis koodi käivitada, vaata [seda artiklit](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-Siin on kastdiagramm, mis näitab meie andmete keskmist, mediaani ja kvartiile:
+Siin on meie andmete keskmist, mediaani ja kvartiile kujutav karpdiagramm:
 
-![Kaalude kastdiagramm](../../../../translated_images/et/weight-boxplot.1dbab1c03af26f8a.webp)
+![Kaalude karpdiagramm](../../../../translated_images/et/weight-boxplot.1dbab1c03af26f8a.webp)
 
-Kuna meie andmed sisaldavad teavet erinevate mängijate **rollide** kohta, saame teha kastdiagrammi ka rolli järgi - see võimaldab meil saada aimu, kuidas parameetrite väärtused rollide lõikes erinevad. Seekord vaatleme pikkust:
+Kuna meie andmed sisaldavad teavet mängijate eri **positsioonide kohta**, , saame teha karpdiagrammi ka positsioonide kaupa – see aitab mõista, kuidas näitajate väärtused positsiooniti erinevad. Seekord vaatleme pikkust:
 
-![Kastdiagramm rolli järgi](../../../../translated_images/et/boxplot_byrole.036b27a1c3f52d42.webp)
+![Positsioonide kaupa karpdiagramm](../../../../translated_images/et/boxplot_byrole.036b27a1c3f52d42.webp)
 
-See diagramm viitab sellele, et esimese baasi mängijate keskmine pikkus on suurem kui teise baasi mängijate keskmine pikkus. Hiljem selles õppetükis õpime, kuidas saame seda hüpoteesi formaalsemalt testida ja kuidas näidata, et meie andmed on statistiliselt olulised selle tõestamiseks.
+Diagramm näitab, et selles valimis on esimese baasi mängijad keskmiselt pikemad kui teise baasi mängijad. Hiljem kontrollime seda erinevust põhjalikumalt, tuues välja võrdluse eeldused ja piirangud.
 
-> Päriselu andmetega töötades eeldame, et kõik andmepunktid on valimid, mis on võetud mingist tõenäosusjaotusest. See eeldus võimaldab meil rakendada masinõppe tehnikaid ja luua toimivaid ennustusmudeleid.
+> Tõenäosusmudel võib aidata meil vaatluste üle arutleda, kuid peame arvestama, kuidas andmed koguti. Kirjed võivad olla sõltuvad või mitte esinduslikud. Statistilise meetodi rakendamine ei muuda ennustust iseenesest usaldusväärseks.
 
-Et näha, milline on meie andmete jaotus, saame joonistada graafiku, mida nimetatakse **histogrammiks**. X-telg sisaldab erinevate kaalude vahemikke (nn **binne**) ja vertikaaltelg näitab, mitu korda meie juhusliku muutuja valim oli antud vahemikus.
+Andmete jaotuse nägemiseks saame joonistada graafiku, mida nimetatakse **histogrammiks**. X-teljel on erinevad kaaluvahemikud (nn **klassid**), vertikaalteljel aga juhusliku suuruse valimi väärtuste arv igas vahemikus. 
 
-![Päriselu andmete histogramm](../../../../translated_images/et/weight-histogram.bfd00caf7fc30b14.webp)
+![Pärisandmete histogramm](../../../../translated_images/et/weight-histogram.bfd00caf7fc30b14.webp)
 
-Sellest histogrammist näete, et kõik väärtused koonduvad teatud keskmise kaalu ümber ja mida kaugemale me sellest kaalust läheme, seda vähem esineb selle väärtusega kaale. St, on väga ebatõenäoline, et pesapallimängija kaal erineb oluliselt keskmisest kaalust. Kaalude dispersioon näitab, mil määral kaalud tõenäoliselt keskmisest erinevad.
+Histogrammist on näha, et kõik väärtused koonduvad mingi keskmise kaalu ümber ning mida kaugemale sellest kaalust liigume, seda harvemini selliseid väärtusi esineb. Teisisõnu on väga ebatõenäoline, et pesapalluri kaal erineb keskmisest kaalust väga palju. Kaalude dispersioon näitab, kui palju kaalud tõenäoliselt keskmisest erinevad.
 
-> Kui võtame teiste inimeste, mitte pesapalliliiga mängijate, kaalud, on jaotus tõenäoliselt erinev. Kuid jaotuse kuju jääb samaks, kuid keskmine ja dispersioon muutuvad. Seega, kui treenime oma mudelit pesapallimängijate peal, on tõenäoline, et see annab valesid tulemusi, kui rakendame seda ülikooli tudengite peal, kuna aluseks olev jaotus on erinev.
+> Teistsugusel üldkogumil, näiteks üliõpilastel, võib olla teistsugune keskmine, dispersioon **ja jaotuse kuju**. Pesapallurite andmetel treenitud mudel ei sobi automaatselt sellele üldkogumile. Seetõttu on oluline uurida, kes on andmestikus esindatud.
+>
 ## Normaaljaotus
 
-Kaalude jaotus, mida me eespool nägime, on väga tüüpiline ja paljud reaalsed mõõtmised järgivad sama tüüpi jaotust, kuid erineva keskmise ja dispersiooniga. Seda jaotust nimetatakse **normaaljaotuseks** ja see mängib statistikas väga olulist rolli.
+Eespool nähtud kaalude jaotus on väga tüüpiline ning paljud pärismaailma mõõtmised järgivad sama tüüpi jaotust, kuid erineva keskmise ja dispersiooniga. Seda jaotust nimetatakse **normaaljaotuseks**, ning sellel on statistikas väga oluline roll.
 
-Normaaljaotuse kasutamine on õige viis potentsiaalsete pesapallimängijate juhuslike kaalude genereerimiseks. Kui me teame keskmist kaalu `mean` ja standardhälvet `std`, saame genereerida 1000 kaaluvalimit järgmiselt:
+Normaaljaotus on mõne mõõtmise puhul kasulik lähendus, mitte reegel, millele kõik mõõtmised vastavad. Pärast lähenduse sobivuse kontrollimist saame kaalud simuleerida vaadeldud keskmise ja standardhälbe abil:
+
 ```python
 samples = np.random.normal(mean,std,1000)
 ``` 
 
-Kui joonistame genereeritud valimite histogrammi, näeme pilti, mis on väga sarnane ülaltoodud pildiga. Ja kui suurendame valimite arvu ja binide arvu, saame genereerida normaaljaotuse graafiku, mis on ideaalile lähemal:
+Loodud valimite histogramm sarnaneb eespool näidatuga. Kui suurendame valimi suurust ja klasside arvu, saame luua ideaalsemale normaaljaotusele lähedasema pildi:
 
 ![Normaaljaotus keskmisega=0 ja standardhälbega=1](../../../../translated_images/et/normal-histogram.dfae0d67c202137d.webp)
 
@@ -107,161 +116,175 @@ Kui joonistame genereeritud valimite histogrammi, näeme pilti, mis on väga sar
 
 ## Usaldusvahemikud
 
-Kui räägime pesapallimängijate kaaludest, eeldame, et on olemas teatud **juhuslik muutuja W**, mis vastab kõigi pesapallimängijate ideaalile tõenäosusjaotuses (nn **populatsioon**). Meie kaalude järjestus vastab kõigi pesapallimängijate alamhulgale, mida me nimetame **valimiks**. Huvitav küsimus on, kas me saame teada W jaotuse parameetreid, st populatsiooni keskmist ja dispersiooni?
+Pesapallurite kaaludest rääkides eeldame, et on olemas kindel **juhuslik suurus W** , mis vastab kõigi pesapallurite kaalude ideaalsele tõenäosusjaotusele (nn **üldkogumile**). Meie kaalude jada vastab osale kõigist pesapalluritest, mida nimetame **valimiks**. Huvitav küsimus on, kas saame teada W jaotuse parameetrid ehk üldkogumi keskmise ja dispersiooni?
 
-Lihtsaim vastus oleks arvutada meie valimi keskmine ja dispersioon. Kuid võib juhtuda, et meie juhuslik valim ei esinda täpselt kogu populatsiooni. Seega on mõistlik rääkida **usaldusvahemikust**.
+Lihtsaim vastus oleks arvutada meie valimi keskmine ja dispersioon. Juhuslik valim ei pruugi aga kogu üldkogumit täpselt esindada. Seetõttu on mõttekas rääkida **usaldusvahemikust**.
 
-> **Usaldusvahemik** on hinnang populatsiooni tegelikule keskmisele, mis põhineb meie valimil ja on teatud tõenäosusega (või **usaldustasemega**) täpne.
+> 95% **usaldusvahemik** saadakse protseduuriga, mis eelduste kehtides sisaldab fikseeritud üldkogumi keskmist umbes 95% korduvatest sõltumatutest valimitest. See ei tähenda, et 95% mängijatest jääb vahemikku või et juba arvutatud vahemiku puhul on keskmise sellesse jäämise tõenäosus 95%.
 
-Oletame, et meil on valim X<sub>1</sub>, ..., X<sub>n</sub> meie jaotusest. Iga kord, kui võtame oma jaotusest valimi, jõuame erineva keskmise väärtuseni &mu;. Seega võib &mu;d pidada juhuslikuks muutujaks. **Usaldusvahemik** usaldustasemega p on väärtuste paar (L<sub>p</sub>,R<sub>p</sub>), nii et **P**(L<sub>p</sub>&leq;&mu;&leq;R<sub>p</sub>) = p, st tõenäosus, et mõõdetud keskmine väärtus jääb vahemikku, on p.
+Korduvate valimite korral muutuvad valimi keskmine ja vahemiku otspunktid; üldkogumi keskmine &mu; ei muutu. Vajame esinduslikku valimivõtumeetodit ja sobivaid sõltumatuse eeldusi. Kitsas vahemik ei korva kallutatud valimit.
 
-See läheb kaugemale meie lühikesest sissejuhatusest, et arutada üksikasjalikult, kuidas neid usaldusvahemikke arvutatakse. Rohkem üksikasju leiate [Wikipediast](https://en.wikipedia.org/wiki/Confidence_interval). Lühidalt öeldes määratleme arvutatud valimi keskmise ja populatsiooni tegeliku keskmise jaotuse, mida nimetatakse **studenti jaotuseks**.
-> **Huvitav fakt**: Student'i jaotus on nime saanud matemaatiku William Sealy Gosset'i järgi, kes avaldas oma artikli pseudonüümi "Student" all. Ta töötas Guinnessi õlletehases ja ühe versiooni kohaselt ei soovinud tema tööandja, et üldsus teaks, et nad kasutasid statistilisi teste tooraine kvaliteedi määramiseks.
+Märkmikus kasutatakse **Studendi t-usaldusvahemikku**. Sõltumatute normaaljaotusega vaatluste korral järgib hinnatud standardhälbe abil standarditud valimi keskmine Studenti t-jaotust. Teiste üldkogumite puhul võib see olla lähendus; kontrolli valimi suurust, asümmeetriat ja sõltuvust.
 
-Kui soovime hinnata oma populatsiooni keskmist &mu; kindlustundega p, peame võtma *(1-p)/2-nda protsentiili* Student'i jaotusest A, mida saab kas tabelitest või arvutada statistikatarkvara (nt Python, R jne) sisseehitatud funktsioonide abil. Seejärel oleks &mu; intervall antud kujul X&pm;A*D/&radic;n, kus X on saadud valimi keskmine ja D on standardhälve.
+> **Huvitav fakt**: Studendi jaotus on saanud nime matemaatik William Sealy Gosseti järgi, kes avaldas oma artikli varjunime „Student” all. Ta töötas Guinnessi õlletehases ning ühe versiooni kohaselt ei soovinud tema tööandja, et üldsus teaks, et nad kasutavad tooraine kvaliteedi määramiseks statistilisi teste.
 
-> **Märkus**: Jätame siinkohal välja olulise mõiste [vabadusastmed](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), mis on Student'i jaotuse kontekstis tähtis. Selle mõiste sügavamaks mõistmiseks võite viidata põhjalikumatele statistikaraamatutele.
+usaldusnivoo p korral võtame Studenti t-jaotuse positiivse `(1+p)/2` kvantiili A, millel on `n-1` vabadusastet. Intervall on X&pm;A*D/&radic;n, kus X on valimi keskmine ja D valimi standardhälve.
 
-Näide kehakaalu ja pikkuse usaldusintervalli arvutamisest on toodud [kaasnevates märkmikes](notebook.ipynb).
+> **Märkus**: Jätame käsitlemata ka olulise mõiste [vabadusastmed](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), mis on Studenti jaotuse puhul tähtis. Selle mõiste paremaks mõistmiseks võite tutvuda põhjalikumate statistikateemaliste raamatutega.
 
-| p | Kehakaalu keskmine |
-|-----|------------------|
-| 0.85 | 201.73±0.94     |
-| 0.90 | 201.73±1.08     |
-| 0.95 | 201.73±1.28     |
+Näide kaalu ja pikkuse usaldusvahemiku arvutamisest on toodud [kaasnevates märkmikes](notebook.ipynb).
 
-Pange tähele, et mida suurem on usaldusväärsuse tõenäosus, seda laiem on usaldusintervall.
+| p | Kaalu keskmine |
+|-----|-----------|
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
-## Hüpoteeside testimine
+Kaalud on naeltes ja pikkused tollides. Komplektis olev TSV-fail salvestab **pikkuse enne kaalu**. Jätame ühe puuduva kaalu välja, selle asemel et eelmise mängija põhjal väärtus välja mõelda; nendesse intervallidesse panustavad 1033 vaadeldud kaalu.
 
-Meie pesapallurite andmestikus on erinevad mängijarollid, mida saab kokku võtta alljärgnevalt (vaadake [kaasnevat märkmikku](notebook.ipynb), et näha, kuidas see tabel arvutatakse):
+Pange tähele, et mida suurem on usaldustõenäosus, seda laiem on usaldusvahemik. 
 
-| Roll | Pikkus | Kehakaal | Arv |
-|------|--------|----------|-----|
-| Püüdja | 72.723684 | 204.328947 | 76  |
-| Määratud lööja | 74.222222 | 220.888889 | 18  |
-| Esimene baasimees | 74.000000 | 213.109091 | 55  |
-| Väljakumängija | 73.010309 | 199.113402 | 194 |
-| Vahetusviskaja | 74.374603 | 203.517460 | 315 |
-| Teine baasimees | 71.362069 | 184.344828 | 58  |
-| Lühimängija | 71.903846 | 182.923077 | 52  |
-| Algviskaja | 74.719457 | 205.163636 | 221 |
-| Kolmas baasimees | 73.044444 | 200.955556 | 45  |
+## Hüpoteeside kontrollimine 
 
-Võime märgata, et esimeste baasimeeste keskmine pikkus on suurem kui teiste baasimeeste oma. Seega võime kiusatuses järeldada, et **esimesed baasimehed on pikemad kui teised baasimehed**.
+Meie pesapallurite andmestikus on erinevate rollidega mängijaid, keda saab kokku võtta alljärgnevalt (vaadake [kaasnevat märkmikku](notebook.ipynb) et näha, kuidas seda tabelit arvutada):
 
-> Seda väidet nimetatakse **hüpoteesiks**, kuna me ei tea, kas see fakt tegelikult tõene on.
+| Roll | Pikkus | Kaal | Arv |
+|------|--------|--------|-------|
+| Püüdja | 72.723684 | 204.328947 | 76 |
+| Designated_Hitter | 74.222222 | 220.888889 | 18 |
+| First_Baseman | 74.000000 | 213.109091 | 55 |
+| Välismängija | 73.010309 | 199.113402 | 194 |
+| Relief_Pitcher | 74.374603 | 203.517460 | 315 |
+| Second_Baseman | 71.362069 | 184.344828 | 58 |
+| Lühimängija | 71.903846 | 182.923077 | 52 |
+| Starting_Pitcher | 74.719457 | 205.163636 | 221 |
+| Third_Baseman | 73.044444 | 200.955556 | 45 |
 
-Siiski ei ole alati ilmne, kas saame sellise järelduse teha. Ülaltoodud arutelust teame, et igal keskmisel on seotud usaldusintervall, mistõttu võib see erinevus olla lihtsalt statistiline viga. Vajame formaalsemat viisi hüpoteesi testimiseks.
+Võime märgata, et esimese baasi mängijate keskmine pikkus on suurem kui teise baasi mängijatel. Seega võib tekkida kiusatus järeldada, et **esimese baasi mängijad on pikemad kui teise baasi mängijad**.
 
-Arvutame usaldusintervallid eraldi esimeste ja teiste baasimeeste pikkuste jaoks:
+> Seda väidet nimetatakse **hüpoteesiks**, sest me ei tea, kas see on tegelikult tõsi või mitte.
 
-| Usaldusväärsus | Esimesed baasimehed | Teised baasimehed |
-|----------------|---------------------|-------------------|
-| 0.85           | 73.62..74.38       | 71.04..71.69      |
-| 0.90           | 73.56..74.44       | 70.99..71.73      |
-| 0.95           | 73.47..74.53       | 70.92..71.81      |
+Seda järeldust pole aga alati lihtne teha. Eespool arutatu põhjal teame, et iga keskmisega kaasneb usaldusvahemik ning seega võib erinevus olla pelgalt statistiline viga. Hüpoteesi kontrollimiseks vajame formaalsemat meetodit.
 
-Näeme, et ühegi usaldusväärsuse korral intervallid ei kattu. See tõestab meie hüpoteesi, et esimesed baasimehed on pikemad kui teised baasimehed.
+Arvutame esimese ja teise baasi mängijate pikkuse usaldusvahemikud eraldi:
 
-Formaalsemalt lahendame probleemi, et näha, kas **kaks tõenäosusjaotust on samad** või vähemalt samade parameetritega. Sõltuvalt jaotusest peame selleks kasutama erinevaid teste. Kui teame, et meie jaotused on normaalsed, saame rakendada **[Student'i t-testi](https://en.wikipedia.org/wiki/Student%27s_t-test)**.
+| Usaldusnivoo | Esimese baasi mängijad | Teise baasi mängijad |
+|------------|---------------|----------------|
+| 0.85 | 73.62..74.38 | 71.04..71.69 |
+| 0.90 | 73.56..74.44 | 70.99..71.73 |
+| 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-Student'i t-testis arvutame nn **t-väärtuse**, mis näitab keskmiste erinevust, võttes arvesse dispersiooni. On näidatud, et t-väärtus järgib **Student'i jaotust**, mis võimaldab meil saada läveväärtuse antud usaldustaseme **p** jaoks (seda saab arvutada või leida numbrilistest tabelitest). Seejärel võrdleme t-väärtust selle lävega, et hüpoteesi kinnitada või ümber lükata.
+Näidatud vahemikud ei kattu, mis viitab erinevusele. Eraldi vahemike võrdlemine ei ole sama mis erinevuse kontrollimine ning kumbki meetod ei tõesta väidet iga mängija ega kogu populatsiooni kohta.
 
-Pythonis saame kasutada **SciPy** paketti, mis sisaldab `ttest_ind` funktsiooni (lisaks paljudele teistele kasulikele statistilistele funktsioonidele!). See arvutab meie jaoks t-väärtuse ja teeb ka vastupidise usaldustaseme p-väärtuse otsingu, nii et saame lihtsalt usaldustaseme põhjal järelduse teha.
+Formaalsemalt öeldes on meie lahendatav ülesanne kontrollida, kas **kaks tõenäosusjaotust on samad**, või on neil vähemalt samad parameetrid. Selleks tuleb sõltuvalt jaotusest kasutada erinevaid teste. Kui teame, et jaotused on normaaljaotused, saame rakendada **[Studenti t-testi](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-Näiteks meie võrdlus esimeste ja teiste baasimeeste pikkuste vahel annab järgmised tulemused: 
+Siin kasutame **Welchi kahe valimi t-testi**, mis ei eelda populatsioonide dispersioonide võrdsust. Selle nullhüpotees on, et kahe populatsiooni keskmised pikkused on võrdsed. T-statistik väljendab vaadeldud keskmiste erinevust suhtena selle hinnangulisse standardveasse.
+
+SciPy `ttest_ind(..., equal_var=False)` tagastab t-statistiku ja kahepoolse p-väärtuse. P-väärtus on tõenäosus, **eeldades nullhüpoteesi kehtivust ja testi eelduste täidetust,**, saada vähemalt sama äärmuslik tulemus kui vaadeldud tulemus. See ei ole tõenäosus, et nullhüpotees on tõene. Valige olulisuse nivoo enne testi tegemist ning esitage lisaks p-väärtusele ka erinevus tollides.
+
+Näiteks saame esimese ja teise baasi mängijate pikkuste võrdlemisel järgmised tulemused: 
+
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
-Meie puhul on p-väärtus väga madal, mis tähendab, et on tugevad tõendid, mis toetavad väidet, et esimesed baasimehed on pikemad.
 
-On ka mitmeid teisi hüpoteese, mida võime soovida testida, näiteks:
-* Tõestada, et antud valim järgib mingit jaotust. Meie puhul oleme eeldanud, et pikkused on normaalselt jaotatud, kuid see vajab formaalset statistilist kinnitust.
-* Tõestada, et valimi keskmine väärtus vastab etteantud väärtusele.
-* Võrrelda mitme valimi keskmisi (nt milline on õnnetaseme erinevus erinevate vanuserühmade vahel).
+Väike p-väärtus on testi eelduste korral tõend selle vastu, et keskmised pikkused on võrdsed. Selle valimi esimese baasi mängijad on keskmiselt umbes 2,64 tolli pikemad. See vaatluslik võrdlus ei tõesta, et mängupositsioon põhjustab pikkuse erinevuse.
 
-## Suurte arvude seadus ja keskväärtusteoreem
+On ka mitmesuguseid muid hüpoteese, mida võiksime kontrollida, näiteks:
 
-Üks põhjus, miks normaaljaotus on nii oluline, on nn **keskväärtusteoreem**. Oletame, et meil on suur valim sõltumatuid N väärtusi X<sub>1</sub>, ..., X<sub>N</sub>, mis on võetud mis tahes jaotusest keskmise &mu; ja dispersiooniga &sigma;<sup>2</sup>. Siis, piisavalt suure N korral (teisisõnu, kui N&rarr;&infin;), on keskmine &Sigma;<sub>i</sub>X<sub>i</sub> normaalselt jaotatud, keskmise &mu; ja dispersiooniga &sigma;<sup>2</sup>/N.
+* Hinnata, kas vaadeldud andmed sobivad etteantud jaotusega; hüpoteesi tagasilükkamata jätmine ei tõesta, et andmed järgivad seda jaotust.
+* Kontrollida populatsiooni keskmist etteantud väärtuse suhtes
+* Võrrelda mitme valimi keskmisi (nt milline on õnnelikkuse taseme erinevus eri vanuserühmade vahel)
 
-> Teine viis keskväärtusteoreemi tõlgendamiseks on öelda, et sõltumata jaotusest, kui arvutate mis tahes juhuslike väärtuste summa keskmise, jõuate normaalse jaotuseni.
+## Suurte arvude seadus ja tsentraalne piirteoreem
 
-Keskväärtusteoreemist tuleneb ka see, et kui N&rarr;&infin;, siis valimi keskmise tõenäosus olla võrdne &mu; muutub 1-ks. Seda tuntakse kui **suurte arvude seadust**.
+Tsentraalne **piirteoreem** selgitab, miks keskmiste puhul tekivad normaaljaotuse lähendid. Sõltumatute, identselt jaotunud vaatluste korral, kui nende keskväärtus on lõplik &mu; ja dispersioon on lõplik ning positiivne &sigma;<sup>2</sup>, läheneb standardiseeritud valimi keskmine N-i kasvades normaaljaotusele. Piisavalt suure N korral on valimi keskmine `(X₁ + ... + Xₙ)/N` ligikaudu normaaljaotusega, keskväärtusega &mu; ja dispersiooniga &sigma;<sup>2</sup>/N.
+
+> See puudutab korduvate valimite keskmiste jaotust, mitte algsete vaatluste jaotust. Ilma lisatingimusteta ei kehti see suvaliselt sõltuvate vaatluste ega lõpmatu dispersiooniga jaotuste korral.
+
+Suurte **arvude seadus** on eraldiseisev tulemus: sobivate eelduste korral läheneb valimi keskmine suvaliselt &mu; suurusele, kui valimi maht kasvab. See ei taga lõpliku valimi korral täpset võrdsust.
 
 ## Kovariatsioon ja korrelatsioon
 
-Üks andmeteaduse ülesandeid on leida seoseid andmete vahel. Ütleme, et kaks järjestust **korreleeruvad**, kui nad näitavad sarnast käitumist samal ajal, st nad kas tõusevad/langevad samaaegselt või üks järjestus tõuseb, kui teine langeb ja vastupidi. Teisisõnu, nende vahel näib olevat mingi seos.
+Üks asi, mida andmeteadus teeb, on andmete vaheliste seoste leidmine. Ütleme, et kaks jada **korreleeruvad** kui nad käituvad samal ajal sarnaselt, st kas tõusevad/või langevad samaaegselt või tõuseb üks jada, kui teine langeb, ja vastupidi. Teisisõnu näib, et kahe jada vahel on mingi seos.
 
-> Korrelatsioon ei tähenda tingimata põhjuslikku seost kahe järjestuse vahel; mõnikord võivad mõlemad muutujad sõltuda mingist välisest põhjusest või võib see olla puhtalt juhus, et kaks järjestust korreleeruvad. Kuid tugev matemaatiline korrelatsioon on hea näitaja, et kaks muutujat on kuidagi seotud.
+> Korrelatsioon üksi ei tõesta põhjuslikku seost. Seose võivad tekitada segavad muutujad, valikuefektid ja juhus. Enne korrelatsiooni tõlgendamist joonistage andmed graafikule ja uurige, kuidas need koguti.
 
-Matemaatiliselt on peamine mõiste, mis näitab kahe juhusliku muutuja vahelist seost, **kovariatsioon**, mida arvutatakse järgmiselt: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Arvutame mõlema muutuja kõrvalekalde nende keskmisest väärtusest ja seejärel nende kõrvalekallete korrutise. Kui mõlemad muutujad kalduvad koos, on korrutis alati positiivne väärtus, mis lisandub positiivsele kovariatsioonile. Kui mõlemad muutujad kalduvad ebasünkroonselt (st üks langeb keskmisest allapoole, kui teine tõuseb keskmisest kõrgemale), saame alati negatiivseid numbreid, mis lisanduvad negatiivsele kovariatsioonile. Kui kõrvalekalded ei ole sõltuvad, lisanduvad need ligikaudu nulliks.
+ Matemaatiliselt on peamine mõiste, mis näitab kahe juhusliku muutuja vahelist seost, **kovariatsioon**, mida arvutatakse järgmiselt: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Arvutame mõlema muutuja hälbe nende keskmisest ja korrutame seejärel need hälbed omavahel. Kui mõlemad muutujad kalduvad keskmisest samas suunas kõrvale, on korrutis alati positiivne ja annab kokku positiivse kovariatsiooni. Kui mõlema muutuja hälbed on vastassuunalised (st üks jääb alla keskmise, kui teine tõuseb üle keskmise), saame alati negatiivsed arvud, mille summa annab negatiivse kovariatsiooni. Kui hälbed ei sõltu teineteisest, on nende summa ligikaudu null.
 
-Kovariatsiooni absoluutväärtus ei ütle meile palju korrelatsiooni suuruse kohta, kuna see sõltub tegelike väärtuste suurusest. Selle normaliseerimiseks saame jagada kovariatsiooni mõlema muutuja standardhälbega, et saada **korrelatsioon**. Hea asi on see, et korrelatsioon jääb alati vahemikku [-1,1], kus 1 näitab tugevat positiivset korrelatsiooni väärtuste vahel, -1 tugevat negatiivset korrelatsiooni ja 0 korrelatsiooni puudumist (muutujad on sõltumatud).
+Kovariatsioon sõltub mõõtühikutest. Jagades selle mõlema standardhälbega, saame **Pearsoni korrelatsiooni**, mis jääb vahemikku -1 kuni 1, kui mõlema muutuja dispersioon on nullist erinev. Väärtused 1 ja -1 tähistavad täiuslikku positiivset ja negatiivset lineaarset seost; 0 tähendab lineaarse seose puudumist, **mitte sõltumatust**. Näiteks võivad sümmeetrilise X-jaotuse korral X ja X² olla nullkorrelatsiooniga, kuid siiski sõltuvad.
 
-**Näide**: Võime arvutada korrelatsiooni pesapallurite kehakaalu ja pikkuse vahel ülalmainitud andmestikust:
+**Näide**: Saame arvutada eespool nimetatud andmestiku pesapallurite kaalu ja pikkuse korrelatsiooni:
+
 ```python
-print(np.corrcoef(weights,heights))
-```
-Tulemuseks saame **korrelatsioonimaatriksi**, mis näeb välja selline:
-```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+complete = df[['Weight', 'Height']].dropna()
+print(complete.corr().to_numpy())
 ```
 
-> Korrelatsioonimaatriksit C saab arvutada mis tahes arvu sisendjärjestuste S<sub>1</sub>, ..., S<sub>n</sub> jaoks. C<sub>ij</sub> väärtus on korrelatsioon S<sub>i</sub> ja S<sub>j</sub> vahel ning diagonaalielemendid on alati 1 (mis on ka S<sub>i</sub> enesekorrelatsioon).
+Tulemuseks saame **korrelatsioonimaatriksi** nagu see:
 
-Meie puhul näitab väärtus 0.53, et kehakaalu ja pikkuse vahel on mingi korrelatsioon. Võime teha ka hajuvusdiagrammi ühe väärtuse kohta teise vastu, et näha seost visuaalselt:
+```text
+[[1.         0.53188586]
+ [0.53188586 1.        ]]
+```
 
-![Seos kehakaalu ja pikkuse vahel](../../../../translated_images/et/weight-height-relationship.3f06bde4ca2aba99.webp)
+> Korrelatsioonimaatriksis C on C<sub>ij</sub> muutujate S<sub>i</sub> ja S<sub>j</sub>korrelatsioon. Diagonaalil on väärtus 1, kui muutuja dispersioon ei ole null ja olemas on piisavalt kehtivaid vaatlusi. Konstantsete veergude või liiga väheste vaatlustega veergude korral võivad väärtused olla määratlemata; (`NaN`) sellisel juhul on ka maatriksi vastavad kirjed määratlemata.
 
-> Rohkem korrelatsiooni ja kovariatsiooni näiteid leiate [kaasnevast märkmikust](notebook.ipynb).
+Meie puhul näitab väärtus 0,53, et inimese kaalu ja pikkuse vahel on teatav korrelatsioon. Seost saab visuaalselt uurida ka nii, et joonistame ühe väärtuse teise suhtes hajuvusdiagrammile:
+
+![Kaalu ja pikkuse seos](../../../../translated_images/et/weight-height-relationship.3f06bde4ca2aba99.webp)
+
+> Rohkem näiteid korrelatsiooni ja kovariatsiooni kohta leiab [kaasnevast märkmikust](notebook.ipynb).
 
 ## Kokkuvõte
 
-Selles osas õppisime:
+Selles jaotises õppisime:
 
-* andmete põhilisi statistilisi omadusi, nagu keskmine, dispersioon, mood ja kvartiilid
+* andmete põhilisi statistilisi omadusi, näiteks keskmist, dispersiooni, moodi ja kvartiile
 * juhuslike muutujate erinevaid jaotusi, sealhulgas normaaljaotust
-* kuidas leida korrelatsiooni erinevate omaduste vahel
-* kuidas kasutada matemaatika ja statistika tugevat aparatuuri hüpoteeside tõestamiseks
-* kuidas arvutada juhusliku muutuja usaldusintervalli antud valimi põhjal
+* kuidas leida erinevate tunnuste vahelist korrelatsiooni
+* kuidas kasutada statistilisi teste hüpoteeside kohta tõendite hindamiseks, väitmata, et need tõestavad midagi,
+* kuidas arvutada valimiandmete põhjal juhusliku muutuja usaldusvahemikke
 
-Kuigi see ei ole kindlasti ammendav loetelu tõenäosuse ja statistika teemadest, peaks see olema piisav, et anda teile hea algus selle kursuse jaoks.
+Kuigi see pole kaugeltki ammendav loetelu tõenäosuse ja statistika teemadest, peaks sellest piisama, et anda teile kursusel hea algus.
 
 ## 🚀 Väljakutse
 
-Kasutage märkmikus olevat näidiskoodi, et testida järgmisi hüpoteese:
-1. Esimesed baasimehed on vanemad kui teised baasimehed.
-2. Esimesed baasimehed on pikemad kui kolmandad baasimehed.
-3. Lühimängijad on pikemad kui teised baasimehed.
+Kasutage märkmikus olevat näidiskoodi järgmiste hüpoteeside kontrollimiseks: 
 
-## [Loengu järgne viktoriin](https://ff-quizzes.netlify.app/en/ds/quiz/7)
+1. Esimese baasi mängijad on vanemad kui teise baasi mängijad
+2. Esimese baasi mängijad on pikemad kui kolmanda baasi mängijad
+3. Lühimängijad on pikemad kui teise baasi mängijad
 
-## Ülevaade ja iseseisev õppimine
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ds/quiz/7)
 
-Tõenäosus ja statistika on nii lai teema, et see väärib omaette kursust. Kui olete huvitatud teooriasse sügavamalt sukeldumisest, võite jätkata lugemist mõnest järgmisest raamatust:
+## Kordamine ja iseseisev õpe
 
-1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) New Yorgi Ülikoolist on koostanud suurepärased loengumärkmed [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (saadaval veebis).
-1. [Peter ja Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[näidiskood R-is](https://github.com/andrewgbruce/statistics-for-data-scientists)].
-1. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[näidiskood R-is](https://github.com/PacktPublishing/Statistics-for-Data-Science)].
+Tõenäosus ja statistika on nii lai valdkond, et väärib omaette kursust. Kui soovite teooriasse sügavamale minna, võite jätkata mõne järgmise raamatu lugemist:
+
+1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) New Yorgi ülikoolist on koostanud suurepärased loengumärkmed [Tõenäosus ja statistika andmeteaduse jaoks](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (saadaval veebis)
+1. [Peter ja Andrew Bruce. „Praktiline statistika andmeteadlastele”.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[näidiskood R-is](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
+1. [James D. Miller. „Statistika andmeteaduse jaoks”.](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[näidiskood R-is](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
 
 ## Ülesanne
 
 [Väike diabeediuuring](assignment.md)
 
-## Autorid
+## Tänuavaldused
 
-Selle õppetunni on koostanud ♥️ [Dmitry Soshnikov](http://soshnikov.com).
+Selle õppetunni autor on ♥️ abil [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Vastutusest loobumine**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tuleneda selle tõlke kasutamisest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

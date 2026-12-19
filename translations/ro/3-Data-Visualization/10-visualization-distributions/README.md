@@ -1,17 +1,18 @@
 # Vizualizarea distribuțiilor
 
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Schiță realizată de [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ro/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Vizualizarea distribuțiilor - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
+| Vizualizarea distribuțiilor - _Schiță realizată de [@nitya](https://twitter.com/nitya)_ |
 
-În lecția anterioară, ai învățat câteva lucruri interesante despre un set de date despre păsările din Minnesota. Ai descoperit date eronate vizualizând valorile extreme și ai analizat diferențele dintre categoriile de păsări în funcție de lungimea lor maximă.
+În lecția anterioară, ai investigat valori suspecte ale anvergurii aripilor și ai comparat categoriile de păsări după lungime. Aici vei explora modul în care sunt distribuite măsurătorile pentru speciile enumerate. O valoare suspectă merită investigată; o valoare extremă nu este automat o eroare.
 
 ## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## Explorează setul de date despre păsări
 
-O altă modalitate de a analiza datele este prin examinarea distribuției lor, adică modul în care datele sunt organizate de-a lungul unei axe. De exemplu, poate dorești să afli despre distribuția generală, pentru acest set de date, a anvergurii maxime a aripilor sau a masei corporale maxime pentru păsările din Minnesota.
+O altă modalitate de a aprofunda analiza datelor este să le examinezi distribuția sau modul în care sunt organizate de-a lungul unei axe. De exemplu, poate vrei să afli distribuția generală, pentru acest set de date, a anvergurii maxime a aripilor sau a masei corporale maxime a păsărilor din Minnesota. 
 
-Hai să descoperim câteva informații despre distribuțiile datelor din acest set de date. În fișierul _notebook.ipynb_ aflat la rădăcina acestui folder de lecție, importă Pandas, Matplotlib și datele tale:
+Să descoperim câteva lucruri despre distribuțiile datelor din acest set de date. În fișierul _notebook.ipynb_ din rădăcina acestui dosar al lecției, importă Pandas, Matplotlib și datele tale:
 
 ```python
 import pandas as pd
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | Nume                         | NumeȘtiințific         | Categorie             | Ordin        | Familie  | Gen         | StatusConservare    | MinLungime | MaxLungime | MinMasăCorp | MaxMasăCorp | MinAnvergură | MaxAnvergură |
+|      | Nume                         | Nume științific         | Categorie              | Ordin        | Familie   | Gen       | Stare de conservare | Lungime minimă | Lungime maximă | Masă corporală minimă | Masă corporală maximă | Anvergura minimă a aripilor | Anvergura maximă a aripilor |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Rața fluierătoare cu burtă neagră | Dendrocygna autumnalis | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Rața fluierătoare fulvoasă       | Dendrocygna bicolor    | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Gâsca de zăpadă                  | Anser caerulescens     | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Gâsca lui Ross                   | Anser rossii           | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Gâsca albă cu frunte mare        | Anser albifrons        | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Rață fluierătoare cu burta neagră | Dendrocygna autumnalis | Rațe/Gâște/Păsări de apă | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Rață fluierătoare cu fața albă       | Dendrocygna bicolor    | Rațe/Gâște/Păsări de apă | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Gâscă de zăpadă                   | Anser caerulescens     | Rațe/Gâște/Păsări de apă | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Gâscă de Ross                 | Anser rossii           | Rațe/Gâște/Păsări de apă | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Gâscă cu frunte albă  | Anser albifrons        | Rațe/Gâște/Păsări de apă | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-În general, poți analiza rapid modul în care datele sunt distribuite utilizând un grafic de dispersie, așa cum am făcut în lecția anterioară:
+
+În general, poți vedea rapid cum sunt distribuite datele folosind o diagramă de dispersie, așa cum am făcut în lecția anterioară:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![lungimea maximă per ordin](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-Acest grafic oferă o privire de ansamblu asupra distribuției generale a lungimii corporale per Ordin de păsări, dar nu este cea mai bună modalitate de a afișa distribuțiile reale. Această sarcină este de obicei realizată prin crearea unui histogramă.
+![lungimea maximă în funcție de ordin](../../../../translated_images/ro/scatter-wb.9d98b0ed7f0388af.webp)
 
-## Lucrul cu histograme
+Fiecare punct reprezintă lungimea maximă, în centimetri, a unei specii, grupată după ordinul biologic. Pentru a vedea câte specii se încadrează în fiecare interval al unei măsurători, folosește o histogramă.
 
-Matplotlib oferă modalități foarte bune de a vizualiza distribuția datelor utilizând histograme. Acest tip de grafic este similar cu un grafic cu bare, unde distribuția poate fi observată prin creșterea și scăderea barelor. Pentru a construi o histogramă, ai nevoie de date numerice. Pentru a construi o histogramă, poți crea un grafic definind tipul ca 'hist' pentru histogramă. Acest grafic arată distribuția masei corporale maxime pentru întregul interval de date numerice din setul de date. Prin împărțirea array-ului de date în secțiuni mai mici, poate afișa distribuția valorilor datelor:
+## Lucrul cu histogramele
 
-```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
-plt.show()
-```
-![distribuția pe întregul set de date](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
-
-După cum poți observa, majoritatea celor 400+ păsări din acest set de date se încadrează în intervalul de sub 2000 pentru masa corporală maximă. Obține mai multe informații despre date modificând parametrul `bins` la un număr mai mare, cum ar fi 30:
+O **histogramă** împarte valorile numerice în intervale numite **intervale**, apoi numără observațiile din fiecare interval. Spre deosebire de o diagramă cu bare pentru categorii denumite, axa orizontală urmează o scară numerică. Aici, `kind='hist'` desenează o histogramă a masei corporale maxime; fiecare rând numără o specie, nu o pasăre individuală.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![distribuția pe întregul set de date cu parametru bins mai mare](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-Acest grafic arată distribuția într-un mod puțin mai detaliat. Un grafic mai puțin înclinat spre stânga ar putea fi creat asigurându-te că selectezi doar datele dintr-un anumit interval:
+![distribuția întregului set de date](../../../../translated_images/ro/dist1-wb.0d0cac82e2974fbb.webp)
 
-Filtrează datele pentru a obține doar acele păsări a căror masă corporală este sub 60 și afișează 40 de `bins`:
+Majoritatea speciilor enumerate au o masă corporală maximă sub 2.000 g. Încearcă 30 de intervale în loc de 10 pentru a vedea mai multe detalii. Alegerea intervalelor schimbă afișarea, nu observațiile subiacente:
+
+```python
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
+plt.show()
+```
+
+![distribuția întregului set de date cu un parametru pentru intervale mai mari](../../../../translated_images/ro/dist2-wb.2c0a7a3499b2fbf5.webp)
+
+Distribuția completă este **asimetrica spre dreapta**: majoritatea observațiilor se află la capătul inferior, cu o coadă lungă spre mase mai mari. Pentru a studia speciile mai mici, selectează un subgrup — dar descrie clar filtrul, deoarece noua diagramă nu mai reprezintă toate speciile.
+
+Selectează speciile a căror masă corporală maximă este mai mare de 1 g și mai mică de 60 g și folosește 40 de intervale:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![histogramă filtrată](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ Încearcă alte filtre și puncte de date. Pentru a vedea distribuția completă a datelor, elimină filtrul `['MaxBodyMass']` pentru a afișa distribuțiile etichetate.
+![histogramă filtrată](../../../../translated_images/ro/dist3-wb.64b88db7f9780200.webp)
 
-Histogramele oferă și câteva îmbunătățiri de culoare și etichetare pe care le poți încerca:
+✅ Pentru a reveni la distribuția completă, reprezintă grafic `birds['MaxBodyMass']` în loc de `filteredBirds['MaxBodyMass']`. Selectarea unei coloane și filtrarea rândurilor sunt operații diferite.
 
-Creează o histogramă 2D pentru a compara relația dintre două distribuții. Să comparăm `MaxBodyMass` vs. `MaxLength`. Matplotlib oferă o modalitate integrată de a arăta convergența utilizând culori mai luminoase:
+Poți încerca și câteva îmbunătățiri plăcute ale culorilor și etichetelor histogramei:
+
+O **histogramă 2D** împarte două axe numerice în intervale dreptunghiulare. Culoarea fiecărui dreptunghi arată câte observații se încadrează în acea pereche de intervale. Compară masa corporală maximă în grame cu lungimea maximă în centimetri:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,59 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-Pare să existe o corelație așteptată între aceste două elemente de-a lungul unei axe anticipate, cu un punct de convergență deosebit de puternic:
 
-![grafic 2D](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+Bara de culori indică numărul de specii, nu intensitatea unei corelații. Observă unde se grupează valorile, apoi verifică dacă o relație aparentă persistă când alegi alte intervale.
 
-Histogramele funcționează bine în mod implicit pentru date numerice. Ce se întâmplă dacă trebuie să vezi distribuții în funcție de date text? 
-## Explorează setul de date pentru distribuții utilizând date text 
+![diagramă 2D](../../../../translated_images/ro/2D-wb.ae22fdd33936507a.webp)
 
-Acest set de date include, de asemenea, informații bune despre categoria păsării, genul, specia și familia acesteia, precum și statusul de conservare. Să analizăm aceste informații despre conservare. Care este distribuția păsărilor în funcție de statusul lor de conservare?
+Histogramele funcționează bine în mod implicit pentru date numerice. Dar dacă trebuie să vezi distribuții în funcție de date textuale? 
 
-> ✅ În setul de date, sunt utilizate mai multe acronime pentru a descrie statusul de conservare. Aceste acronime provin de la [IUCN Red List Categories](https://www.iucnredlist.org/), o organizație care cataloghează statusul speciilor.
+## Explorează distribuțiile din setul de date folosind date textuale 
+
+Acest set de date include și informații utile despre categoria păsării, genul, specia și familia acesteia, precum și despre starea sa de conservare. Să aprofundăm aceste informații despre conservare. Care este distribuția păsărilor în funcție de starea lor de conservare?
+
+> ✅ În setul de date sunt folosite mai multe acronime pentru a descrie starea de conservare. Aceste acronime provin din [categoriile Listei roșii a IUCN](https://www.iucnredlist.org/), o organizație care cataloghează starea speciilor.
 > 
-> - CR: Critic Periclitat
-> - EN: Periclitat
-> - EX: Extinct
-> - LC: Fără Griji
-> - NT: Aproape Amenințat
-> - VU: Vulnerabil
+> - CR: În pericol critic
+> - EN: În pericol
+> - EX: Disparută
+> - LC: Preocupare minimă
+> - NT: Aproape amenințată
+> - VU: Vulnerabilă
 
-Acestea sunt valori bazate pe text, așa că va trebui să faci o transformare pentru a crea o histogramă. Utilizând dataframe-ul filteredBirds, afișează statusul de conservare alături de anvergura minimă a aripilor. Ce observi?
+Grupează valorile numerice ale anvergurii minime a aripilor după starea de conservare. Folosește aceleași limite ale intervalelor pentru fiecare grup, astfel încât numărătorile să poată fi comparate. Aici **suprapunem** numărătorile: înălțimea totală reprezintă numărul tuturor speciilor din acel interval. În schimb, o diagramă **suprapusă**, desenează bare transparente unele peste altele, fără să le adune înălțimile. Axa y reprezintă o numărătoare, nu anvergura aripilor sau masa.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![colaj anvergură și conservare](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![compararea anvergurii aripilor și a stării de conservare](../../../../translated_images/ro/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-Nu pare să existe o corelație bună între anvergura minimă a aripilor și statusul de conservare. Testează alte elemente ale setului de date utilizând această metodă. Poți încerca diferite filtre. Găsești vreo corelație?
+Eșantionul filtrat conține 179 de specii LC, 10 NT, 3 VU și 1 EN; categoriile EX și CR nu au observații. Prin urmare, numărătorile brute reflectă în principal grupul LC și nu constituie dovezi că anvergura aripilor prezice starea de conservare. Compară proporțiile sau aplică alte filtre înainte de a formula o concluzie. Ilustrația istorică de mai sus este anterioară versiunii cu intervale comune și bare suprapuse; diagrama actuală ar trebui să aibă etichetele și numărătorile specificate în cod.
 
-## Grafice de densitate
+## Diagrame de densitate
 
-Poate ai observat că histogramele pe care le-am analizat până acum sunt 'în trepte' și nu curg lin într-un arc. Pentru a afișa un grafic de densitate mai lin, poți încerca un grafic de densitate.
+O **estimare a densității prin nucleu (KDE)** desenează o estimare netedă a unei distribuții numerice. Axa verticală reprezintă densitatea de probabilitate, nu o numărătoare: aria de sub o curbă normalizată este 1. Acest lucru nu are legătură cu densitatea populației de păsări, care ar necesita numărarea păsărilor individuale pe unitatea de suprafață.
 
-Pentru a lucra cu grafice de densitate, familiarizează-te cu o nouă bibliotecă de graficare, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
+Pentru a lucra cu diagrame de densitate, familiarizează-te cu o nouă bibliotecă de reprezentare grafică, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-Încarcă Seaborn și încearcă un grafic de densitate de bază:
+După ce încarci Seaborn, încearcă o diagramă de densitate simplă:
 
 ```python
 import seaborn as sns
@@ -144,65 +150,81 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Grafic de densitate](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-Poți observa cum graficul reflectă cel anterior pentru datele despre anvergura minimă a aripilor; este doar puțin mai lin. Conform documentației Seaborn, "Comparativ cu o histogramă, KDE poate produce un grafic mai puțin aglomerat și mai ușor de interpretat, mai ales atunci când se trasează mai multe distribuții. Dar are potențialul de a introduce distorsiuni dacă distribuția de bază este limitată sau nu este lină. La fel ca o histogramă, calitatea reprezentării depinde și de selecția unor parametri de netezire buni." [sursa](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) Cu alte cuvinte, valorile extreme, ca întotdeauna, vor face ca graficele tale să se comporte ciudat.
+![Diagramă de densitate](../../../../translated_images/ro/density1.8801043bd4af2567.webp)
 
-Dacă dorești să revizitezi acea linie neregulată a masei corporale maxime din al doilea grafic pe care l-ai construit, o poți netezi foarte bine recreând-o utilizând această metodă:
+Curba rezumă aceleași valori ale anvergurii minime a aripilor ca histograma, dar înălțimea sa nu este direct comparabilă cu înălțimea unei bare corespunzătoare unei numărători. După cum explică [documentația Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) , netezirea poate ascunde structura sau se poate extinde dincolo de limitele valide. Observațiile neobișnuite sunt un motiv pentru a investiga datele, nu pentru a le elimina automat.
+
+Acum estimează distribuția masei corporale maxime. Aceasta estimează densitatea pornind de la observațiile originale; nu netezește înălțimile unei histograme existente:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![linie netedă a masei corporale](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-Dacă dorești o linie netedă, dar nu prea netedă, editează parametrul `bw_adjust`: 
+![curbă netezită a masei corporale](../../../../translated_images/ro/density2.8e7647257060ff54.webp)
+
+Parametrul **lățime de bandă** controlează netezirea. O valoare mai mică `bw_adjust` dezvăluie mai multe variații locale; o valoare mai mare netezește mai mult. Niciuna dintre setări nu este automat mai exactă:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![linie mai puțin netedă a masei corporale](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ Citește despre parametrii disponibili pentru acest tip de grafic și experimentează!
+![curbă mai puțin netezită a masei corporale](../../../../translated_images/ro/density3.84ae27da82f31e6b.webp)
 
-Acest tip de grafic oferă vizualizări explicative frumoase. Cu câteva linii de cod, de exemplu, poți afișa densitatea masei corporale maxime per Ordin de păsări:
+✅ Citește despre parametrii disponibili pentru acest tip de diagramă și experimentează!
+
+Compară distribuțiile masei corporale în funcție de ordinul biologic. Cu `common_norm=False`, curba fiecărui grup are aria 1, așa că compari formele, nu dimensiunile grupurilor. Păstrează alături de diagramă un tabel al numărătorilor, pentru a arăta câte date susțin fiecare curbă:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![masă corporală per ordin](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![masa corporală în funcție de ordin](../../../../translated_images/ro/density4.e9d6c033f15c500f.webp)
 
-De asemenea, poți mapa densitatea mai multor variabile într-un singur grafic. Testează lungimea maximă și lungimea minimă a unei păsări în comparație cu statusul lor de conservare:
+Poți compara și două variabile. O estimare a densității prin nucleu (KDE) necesită un număr suficient de observații variate. Păstrează toate speciile ca puncte, dar estimează densitatea numai pentru grupurile cu cel puțin cinci observații și cu o covarianță nesingulară (variație în ambele direcții). Această condiție de siguranță didactică nu garantează fiabilitatea statistică.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![densități multiple, suprapuse](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![densități multiple, suprapuse](../../../../translated_images/ro/multi.56548caa9eae8d0f.webp)
 
-Poate merită cercetat dacă grupul de păsări 'Vulnerabile' în funcție de lungimile lor este semnificativ sau nu.
+Cele trei observații din categoria Vulnerabilă și singura observație din categoria În pericol rămân vizibile ca puncte, nu ca contururi de densitate nesigure. Cercetează dacă un eșantion mai mare ar susține gruparea aparentă înainte de a o interpreta.
 
 ## 🚀 Provocare
 
-Histogramele sunt un tip de grafic mai sofisticat decât graficele de dispersie, graficele cu bare sau graficele liniare de bază. Caută pe internet exemple bune de utilizare a histogramelor. Cum sunt utilizate, ce demonstrează și în ce domenii sau arii de cercetare tind să fie utilizate?
+Găsește exemple de histograme folosite într-un alt domeniu. Ce măsurătoare este reprezentată, ce numără fiecare interval și cum influențează lățimea intervalului interpretarea? O diagramă mai complexă nu este automat mai utilă.
 
 ## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Recapitulare & Studiu Individual
+## Recapitulare și studiu individual
 
-În această lecție, ai utilizat Matplotlib și ai început să lucrezi cu Seaborn pentru a crea grafice mai sofisticate. Fă cercetări despre `kdeplot` în Seaborn, o "curbă de densitate a probabilității continue într-una sau mai multe dimensiuni". Citește [documentația](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) pentru a înțelege cum funcționează.
+În această lecție, ai folosit Matplotlib și ai început să lucrezi cu Seaborn pentru a crea diagrame mai sofisticate. Documentează-te despre `kdeplot` din Seaborn, o „curbă continuă a densității probabilității în una sau mai multe dimensiuni”. Citește [documentația](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) pentru a înțelege cum funcționează.
 
 ## Temă
 
-[Aplică-ți abilitățile](assignment.md)
+[Aplică-ți competențele](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

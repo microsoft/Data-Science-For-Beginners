@@ -1,55 +1,58 @@
 # Przewodnik instalacji
 
-Ten przewodnik pomoże Ci skonfigurować środowisko do pracy z programem nauczania "Data Science for Beginners".
+Ten przewodnik pomoże Ci skonfigurować środowisko do pracy z programem nauczania Data Science for Beginners.
 
 ## Spis treści
 
-- [Wymagania wstępne](../..)
-- [Opcje szybkiego startu](../..)
-- [Instalacja lokalna](../..)
-- [Weryfikacja instalacji](../..)
+- [Wymagania wstępne](#prerequisites)
+- [Szybkie opcje rozpoczęcia](#quick-start-options)
+- [Instalacja lokalna](#local-installation)
+- [Weryfikacja instalacji](#verify-your-installation)
 
 ## Wymagania wstępne
 
-Przed rozpoczęciem powinieneś:
+Zanim rozpoczniesz, przygotuj:
 
-- Mieć podstawową znajomość pracy z wierszem poleceń/terminalem
-- Posiadać konto GitHub (bezpłatne)
-- Mieć stabilne połączenie internetowe do początkowej konfiguracji
+- Podstawową znajomość wiersza poleceń/terminala
+- Konto GitHub (bezpłatne)
+- Stabilne połączenie internetowe na potrzeby początkowej konfiguracji
 
-## Opcje szybkiego startu
+## Szybkie opcje rozpoczęcia
 
-### Opcja 1: GitHub Codespaces (zalecane dla początkujących)
+### Opcja 1: GitHub Codespaces
 
-Najłatwiejszym sposobem na rozpoczęcie jest GitHub Codespaces, który oferuje kompletne środowisko programistyczne w przeglądarce.
+GitHub Codespaces udostępnia maszynę deweloperską w przeglądarce. To repozytorium nie zawiera niestandardowej konfiguracji Dev Container, więc otwarcie Codespace **nie** instaluje zależności kursu.
 
 1. Przejdź do [repozytorium](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Kliknij menu rozwijane **Code**
-3. Wybierz zakładkę **Codespaces**
+2. Kliknij menu rozwijane **Code** (Kod)
+3. Wybierz kartę **Codespaces** (Przestrzenie kodu)
 4. Kliknij **Create codespace on main**
-5. Poczekaj na inicjalizację środowiska (2-3 minuty)
+5. (Utwórz Codespace na gałęzi main)
 
-Twoje środowisko jest teraz gotowe z zainstalowanymi wszystkimi zależnościami!
+Pamiętaj o limicie Codespaces na swoim koncie i zatrzymaj Codespace po zakończeniu pracy. Programowanie w przeglądarce jest wygodne, ale korzystanie z mocy obliczeniowej po przekroczeniu limitu może wiązać się z opłatami.
 
-### Opcja 2: Rozwój lokalny
+### Opcja 2: Praca lokalna
 
-Aby pracować na własnym komputerze, postępuj zgodnie z poniższymi szczegółowymi instrukcjami.
+Aby pracować na własnym komputerze, wykonaj szczegółowe instrukcje poniżej.
 
 ## Instalacja lokalna
 
-### Krok 1: Zainstaluj Git
+### Krok 1: Instalacja Git
 
 Git jest wymagany do sklonowania repozytorium i śledzenia zmian.
 
 **Windows:**
-- Pobierz z [git-scm.com](https://git-scm.com/download/win)
-- Uruchom instalator z domyślnymi ustawieniami
+
+- Pobierz z witryny [git-scm.com](https://git-scm.com/download/win)
+- Uruchom instalator z ustawieniami domyślnymi
 
 **macOS:**
+
 - Zainstaluj za pomocą Homebrew: `brew install git`
-- Lub pobierz z [git-scm.com](https://git-scm.com/download/mac)
+- Możesz też pobrać z witryny [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### Krok 2: Sklonuj repozytorium
+### Krok 2: Klonowanie repozytorium
 
 ```bash
 # Clone the repository
@@ -72,118 +75,143 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### Krok 3: Zainstaluj Python i Jupyter
+### Krok 3: Instalacja Pythona i Jupyter
 
-Python w wersji 3.7 lub wyższej jest wymagany do lekcji z zakresu nauki o danych.
+Bazowa wersja środowiska do odtwarzania materiałów dydaktycznych to **CPython 3.13.5**. Profil zależności kursu
+obsługuje również Python 3.12 i aktualne wydania serwisowe Pythona 3.13;
+CI sprawdza je równolegle z dokładną wersją bazową w systemach Linux i Windows.
+
+**Informacja dotycząca bezpieczeństwa:** 3.13.5 to starsze wydanie poprawkowe, a nie najnowsze wydanie związane z bezpieczeństwem
+. Nie obniżaj wersji istniejącego, aktualizowanego środowiska tylko po to, by korzystać z
+lekcji. Do nowej, codziennej pracy wybierz aktualne, obsługiwane wydanie poprawkowe 3.13; użyj
+odizolowanego środowiska 3.13.5, jeśli chcesz odtworzyć dokładnie tę bazową konfigurację dydaktyczną.
+Strona wydania [3.13.5](https://www.python.org/downloads/release/python-3135/)
+zawiera oficjalne instalatory.
+
+Nie łącz zależności kursu ze starszym, globalnym środowiskiem Pythona.
+Lekcje dotyczące Azure Machine Learning mają osobne środowisko i listę kontrolną uprawnień
+w [lekcji 19](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. Pobierz Python z [python.org](https://www.python.org/downloads/)
-2. Podczas instalacji zaznacz opcję "Add Python to PATH"
-3. Zweryfikuj instalację:
+
+1. Pobierz obsługiwany instalator Pythona 3.13 ze strony [python.org](https://www.python.org/downloads/)lub użyj wskazanego powyżej dokładnego wydania bazowego.
+2. Podczas instalacji zaznacz opcję „Add Python to PATH”
+3. Weryfikacja instalacji:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
 
-### Krok 4: Skonfiguruj środowisko Python
+Jeśli jego wersja wykracza poza obsługiwany zakres od 3.12 do/3.13, zainstaluj obsługiwany interpreter
+zgodnie z instrukcjami swojej dystrybucji lub za pomocą zatwierdzonego menedżera wersji.
+Nie zastępuj systemowego Pythona. W systemach macOS i/Linux użyj polecenia
+zweryfikowanego interpretera (na przykład `python3.13`) zamiast `python`
+podczas tworzenia poniższego środowiska wirtualnego.
 
-Zaleca się użycie wirtualnego środowiska, aby izolować zależności.
+### Krok 4: Konfiguracja środowiska Pythona
+
+Zalecamy używanie środowiska wirtualnego, aby odizolować zależności.
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Wiersz polecenia:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
-### Krok 5: Zainstaluj pakiety Python
+Jeśli Twoja organizacja ogranicza aktywację PowerShell, nie zmieniaj tych zasad: w kolejnych poleceniach użyj `.\venv\Scripts\python.exe` zamiast `python` .
 
-Zainstaluj wymagane biblioteki do nauki o danych:
+### Krok 5: Instalacja pakietów Pythona
+
+Zainstaluj sprawdzony profil zależności do swojego środowiska wirtualnego:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### Krok 6: Zainstaluj Node.js i npm (dla aplikacji quizowej)
+`requirements.in` zawiera listę zależności bezpośrednich; `requirements.txt` zapisuje rozwiązane wersje. Konfigurację pakietów swojej organizacji przechowuj poza tym repozytorium. Nie umieszczaj tokenów ani adresów prywatnych rejestrów w plikach projektu. Lekcje R wymagają osobnej instalacji R i pakietów wymienionych w ich [przewodniku konfiguracji](3-Data-Visualization/R/README.md); instalacja pakietów Pythona nie instaluje R.
 
-Aplikacja quizowa wymaga Node.js i npm.
+### Krok 6: Instalacja Node.js i npm (Na potrzeby aplikacji quizowej)
+
+Użyj **Node.js 22.24 lub nowszej, obsługiwanej wersji LTS spełniającej `engines` wymagania**, oraz npm. Node jest potrzebny do quizu, projektu internetowego z wizualizacjami i eksportu PDF, ale nie do wprowadzających skryptów Pythona.
 
 **Windows/macOS:**
-- Pobierz z [nodejs.org](https://nodejs.org/) (zalecana wersja LTS)
+
+- Pobierz z witryny [nodejs.org](https://nodejs.org/) (Zalecana wersja LTS)
 - Uruchom instalator
 
 **Linux:**
+Postępuj zgodnie z [oficjalnymi instrukcjami instalacji Node.js](https://nodejs.org/en/download)
+dla swojej dystrybucji lub skorzystaj z zatwierdzonego menedżera wersji. Sprawdź, czy wybrana
+wersja spełnia `engines` wymagania projektu; domyślny pakiet danej dystrybucji
+może być starszy. Nie przesyłaj niezweryfikowanego pliku do powłoki z uprawnieniami administratora.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### Krok 7: Zainstaluj zależności aplikacji quizowej
+### Krok 7: Instalacja zależności aplikacji quizowej
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### Krok 8: Zainstaluj Docsify (opcjonalne)
+### Krok 8: Instalacja Docsify (Opcjonalnie)
 
-Dla dostępu offline do dokumentacji:
+Aby lokalnie udostępniać dokumentację:
 
 ```bash
 npm install -g docsify-cli
 ```
 
+Lokalne hostowanie nie oznacza działania w trybie offline: zasoby CDN Docsify, filmy, linki zewnętrzne i usługi chmurowe nadal wymagają dostępu do sieci.
+
 ## Weryfikacja instalacji
 
-### Test Python i Jupyter
+### Testowanie Pythona i Jupyter
 
 ```bash
 # Activate your virtual environment if not already activated
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-Twoja przeglądarka powinna otworzyć interfejs Jupyter. Możesz teraz przejść do dowolnego pliku `.ipynb` z lekcji.
+W przeglądarce powinien otworzyć się interfejs Jupyter. Otwórz `.ipynb` plik lekcji i wybierz jądro Pythona ze środowiska wirtualnego. Uruchom ponownie jądro przed **wybraniem opcji Run All**. Postępuj zgodnie z instrukcjami lekcji dotyczącymi katalogu roboczego: wiele notatników wczytuje dane względem własnego katalogu.
 
-### Test aplikacji quizowej
+Sprawdź wprowadzające przykłady z katalogu głównego repozytorium:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+Zobacz [VALIDATION.md](VALIDATION.md) aby poznać zakresy weryfikacji angielskich notatników, R, aplikacji internetowej i chmury. Pomyślne lokalne sprawdzenie nie oznacza, że płatne operacje Azure zostały zweryfikowane.
+
+### Testowanie aplikacji quizowej
 
 ```bash
 # Navigate to quiz app
@@ -208,9 +246,9 @@ cd quiz-app
 npm run serve
 ```
 
-Aplikacja quizowa powinna być dostępna pod adresem `http://localhost:8080` (lub innym, jeśli port 8080 jest zajęty).
+Otwórz adres wyświetlony przez Vite, zazwyczaj `http://localhost:5173`. Jeśli port jest zajęty, Vite może wybrać inny.
 
-### Test serwera dokumentacji
+### Testowanie serwera dokumentacji
 
 ```bash
 # From the root directory of the repository
@@ -219,34 +257,31 @@ docsify serve
 
 Dokumentacja powinna być dostępna pod adresem `http://localhost:3000`.
 
-## Korzystanie z kontenerów Dev w VS Code
+## Korzystanie z VS Code
 
-Jeśli masz zainstalowany Docker, możesz użyć kontenerów Dev w VS Code:
+Zainstaluj rozszerzenia Python i Jupyter dla VS Code, otwórz repozytorium i wybierz interpreter znajdujący się w `venv`. Możesz użyć tych samych poleceń, co w powyższej instrukcji instalacji lokalnej.
 
-1. Zainstaluj [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. Zainstaluj [Visual Studio Code](https://code.visualstudio.com/)
-3. Zainstaluj rozszerzenie [Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. Otwórz repozytorium w VS Code
-5. Naciśnij `F1` i wybierz "Remote-Containers: Reopen in Container"
-6. Poczekaj na zbudowanie kontenera (tylko za pierwszym razem)
+W repozytorium nie ma gotowej konfiguracji `.devcontainer` . Jeśli zdecydujesz się ją utworzyć, zainstaluj ten sam profil zależności i sprawdź go przed udostępnieniem klasie; samo wybranie opcji „Reopen in Container” nie wystarczy do skonfigurowania kursu.
 
-## Kolejne kroki
+## Następne kroki
 
-- Przeglądaj [README.md](README.md) dla ogólnego przeglądu programu nauczania
-- Przeczytaj [USAGE.md](USAGE.md) dla typowych przepływów pracy i przykładów
-- Sprawdź [TROUBLESHOOTING.md](TROUBLESHOOTING.md), jeśli napotkasz problemy
-- Przejrzyj [CONTRIBUTING.md](CONTRIBUTING.md), jeśli chcesz wnieść swój wkład
+- Zapoznaj się z plikiem [README.md](README.md) zawierającym przegląd programu nauczania
+- Przeczytaj [USAGE.md](USAGE.md) z opisem typowych sposobów pracy i przykładów
+- Sprawdź [TROUBLESHOOTING.md](TROUBLESHOOTING.md) w przypadku problemów
+- Zapoznaj się z plikiem [CONTRIBUTING.md](CONTRIBUTING.md) jeśli chcesz wnieść swój wkład
 
 ## Uzyskiwanie pomocy
 
-Jeśli napotkasz problemy:
+W przypadku problemów:
 
-1. Sprawdź przewodnik [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-2. Przeszukaj istniejące [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+1. Sprawdź [TROUBLESHOOTING.md](TROUBLESHOOTING.md) zawierający wskazówki
+2. Wyszukaj istniejące [zgłoszenia w GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 3. Dołącz do naszej [społeczności Discord](https://aka.ms/ds4beginners/discord)
-4. Utwórz nowy problem, podając szczegółowe informacje o swoim problemie
+4. Utwórz nowe zgłoszenie ze szczegółowym opisem problemu
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

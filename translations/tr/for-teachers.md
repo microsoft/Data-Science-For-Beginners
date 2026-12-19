@@ -1,40 +1,56 @@
-## Eğitimciler İçin
+## Eğitimciler için
 
-Bu müfredatı sınıfınızda kullanmak ister misiniz? Lütfen çekinmeden kullanın!
+Bu müfredatı sınıfınızda kullanmak ister misiniz? Lütfen çekinmeyin!
 
-Aslında, GitHub Classroom kullanarak bu müfredatı doğrudan GitHub üzerinde kullanabilirsiniz.
+Ders bağlantılarını ders web siteniz üzerinden paylaşabilir ve başlangıç kodunu dağıtmak, öğrenci çalışmalarını almak için GitHub depolarını kullanabilirsiniz. Müfredatın tamamını bir arada tutun
+ya da tek bir ders için daha küçük bir şablon hazırlayın; her ders için ayrı bir depo oluşturmak
+isteğe bağlıdır.
+GitHub Classroom, 28 Ağustos 2026'da kullanımdan kaldırıldı. Mevcut depolar ve kuruluşlar
 
-Bunu yapmak için, bu depoyu fork'layın. Her ders için ayrı bir depo oluşturmanız gerekecek, bu yüzden her klasörü ayrı bir depoya çıkarmanız gerekecek. Bu şekilde, [GitHub Classroom](https://classroom.github.com/classrooms) her dersi ayrı ayrı alabilir.
+bundan etkilenmez; ancak yeni dersler, ödev hizmetine bel bağlamamalıdır. Şuraya bakın:
+GitHub'ın kullanımdan kaldırma duyurusu ve desteklenen alternatifler
+[GitHub'ın kullanımdan kaldırma duyurusu ve desteklenen alternatifler](https://docs.github.com/education/manage-coursework-with-github-classroom)
+Bir ödev yönetimi aracı seçmeden önce.
 
-Bu [tam talimatlar](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) sınıfınızı nasıl kuracağınız konusunda size bir fikir verecektir.
+## Depoyu olduğu gibi kullanma
 
-## Depoyu Olduğu Gibi Kullanma
+Bu depoyu doğrudan kullanmak için öğrencilere hangi dersi açacaklarını ve hangi
+ödevi tamamlayacaklarını söyleyin. Dersi çevrimiçi okuyabilir veya yerel bir kopya üzerinde çalışabilirler.
 
-Eğer bu depoyu şu anki haliyle, GitHub Classroom kullanmadan kullanmak isterseniz, bu da mümkün. Öğrencilerinizle hangi dersi birlikte çalışacağınızı iletişim kurmanız gerekecek.
+Çevrimiçi derslerde, kısa sınav sorularını tartışmak için küçük grup odalarını kullanın ve öğrencilerden
+akıl yürütmelerini açıklamalarını isteyin. Ortak tartışmalar için issue'ları kullanabilirsiniz, ancak
+notları veya öğrencilere ait özel bilgileri herkese açık bir depoda paylaşmaktan kaçının.
 
-Çevrimiçi bir formatta (Zoom, Teams veya başka bir platform) sınavlar için gruplar oluşturabilir ve öğrencileri öğrenmeye hazırlanmaları için yönlendirebilirsiniz. Daha sonra öğrencileri sınavlara davet edebilir ve cevaplarını belirli bir zamanda 'issue' olarak göndermelerini isteyebilirsiniz. Aynı şeyi ödevler için de yapabilirsiniz, eğer öğrencilerin açık bir şekilde iş birliği yapmasını istiyorsanız.
+Özel bir biçimi tercih ediyorsanız, öğrencilerden kendi çalışmalarını içeren özel depolar oluşturmalarını ve
+gerekli ders materyallerini lisansını koruyarak bu depolara eklemelerini isteyin. Herkese açık bir deponun
+fork'u basitçe özel hâle getirilemez. Öğrencilerin ödevlerini çalışmalarını yayımlamadan
+paylaşabilmeleri için gerekli işbirlikçileri davet edin.
 
-Daha özel bir format tercih ederseniz, öğrencilerinizden müfredatı ders ders kendi GitHub depolarına, özel depolar olarak fork'lamalarını isteyebilir ve size erişim verebilirler. Daha sonra sınavları ve ödevleri özel olarak tamamlayabilir ve bunları sınıf deponuzdaki 'issue'lar aracılığıyla size gönderebilirler.
+Çevrimiçi sınıf formatında bunu gerçekleştirmenin birçok yolu var. Sizin için en iyi olanı lütfen bize bildirin!
 
-Çevrimiçi sınıf formatında bunu çalıştırmanın birçok yolu vardır. Sizin için en iyi neyin işe yaradığını bize bildirin!
+## Bu müfredatta şunlar yer alıyor:
 
-## Bu Müfredatta Neler Var:
+20 ders, 40 kısa sınav ve 20 ödev. Görsel öğrenenlere yönelik derslere sketchnote'lar eşlik ediyor. Birçok ders hem Python hem de R ile sunuluyor ve VS Code'daki Jupyter not defterleri kullanılarak tamamlanabiliyor. Bu teknoloji yığınını kullanmak üzere sınıfınızı nasıl kuracağınız hakkında daha fazla bilgi edinin: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 ders, 40 sınav ve 20 ödev. Görsel öğrenenler için derslere eşlik eden sketchnote'lar bulunmaktadır. Birçok ders hem Python hem de R ile sunulmaktadır ve VS Code'daki Jupyter notebook'ları kullanılarak tamamlanabilir. Bu teknoloji yığınını kullanmak için sınıfınızı nasıl kuracağınızı öğrenin: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Büyük boyutlu bir poster de dahil olmak üzere tüm sketchnote'lar şu klasörde [bu klasörde](../../sketchnotes).
 
-Tüm sketchnote'lar, büyük boyutlu bir poster de dahil olmak üzere, [bu klasörde](../../sketchnotes) bulunmaktadır.
+Yazılı dersleri yerel olarak şu aracı kullanarak da sunabilirsiniz: [Docsify](https://docsify.js.org/#/).
+[Docsify'ı yükleyin](https://docsify.js.org/#/quickstart), ardından şu komutu çalıştırın: `docsify serve`
+depo kök dizininden.
 
-Ayrıca bu müfredatı [Docsify](https://docsify.js.org/#/) kullanarak bağımsız, çevrimdışı dostu bir web sitesi olarak çalıştırabilirsiniz. [Docsify'i yükleyin](https://docsify.js.org/#/quickstart) yerel makinenize, ardından bu deponun yerel kopyasının kök klasöründe `docsify serve` yazın. Web sitesi localhost'unuzda 3000 portunda sunulacaktır: `localhost:3000`.
+Yerel olarak barındırılan müfredatı şu adreste açın: http://localhost:3000. CDN öğeleri, videolar ve bulut etkinlikleri için yine de ağ bağlantısı gerekir; tek başına yerel bir sunucu siteyi tamamen çevrimdışı hâle getirmez.
 
-Müfredatın çevrimdışı dostu bir versiyonu bağımsız bir web sayfası olarak açılacaktır: https://localhost:3000
+Dersten önce [kurulum](INSTALLATION.md) ve [doğrulama](VALIDATION.md) kılavuzlarını temiz bir ortamda izleyin. Çalışma dizini ve beklenen çıktı dahil olmak üzere, kullanmayı düşündüğünüz örneği veya ödevi kontrol edin. Öğrencilerin TODO'larını eğitmenlere yönelik örnek çözümlerden ayrı tutun. Açık uçlu analizleri, aynı grafikleri veya sonuçları zorunlu kılmak yerine kanıtlara, varsayımlara, sınırlamalara ve iletişime göre değerlendirin.
 
-Dersler 6 bölüme ayrılmıştır:
+İleri düzey çalışmalar için, [Yeni Başlayanlar için Makine Öğrenimi](https://github.com/microsoft/ML-For-Beginners) klasik modelleme ve değerlendirme konularını işlerken, [Yeni Başlayanlar için Web Geliştirme](https://github.com/microsoft/Web-Dev-For-Beginners) etkileşimli görselleştirme projesini geliştirmek isteyen öğrencilere destek olur. Bunlar isteğe bağlı ek çalışmalardır; bu dersin Azure Machine Learning öğrenim yolunun yerine geçmez.
+
+Dersler 6 bölümde gruplandırılmıştır:
 
 - 1: Giriş
     - 1: Veri Bilimini Tanımlama
     - 2: Etik
     - 3: Veriyi Tanımlama
-    - 4: Olasılık ve İstatistik Genel Bakış
+    - 4: Olasılık ve İstatistiğe Genel Bakış
 - 2: Verilerle Çalışma
     - 5: İlişkisel Veritabanları
     - 6: İlişkisel Olmayan Veritabanları
@@ -52,16 +68,20 @@ Dersler 6 bölüme ayrılmıştır:
     - 16: İletişim
 - 5: Bulutta Veri Bilimi
     - 17: Giriş
-    - 18: Düşük Kod Seçenekleri
+    - 18: Az Kodlu Seçenekler
     - 19: Azure
-- 6: Gerçek Hayatta Veri Bilimi
+- 6: Gerçek Dünyada Veri Bilimi
     - 20: Genel Bakış
 
-## Lütfen Görüşlerinizi Bizimle Paylaşın!
+## Düşüncelerinizi bizimle paylaşın!!
 
-Bu müfredatın sizin ve öğrencileriniz için işe yaramasını istiyoruz. Lütfen tartışma panolarında bize geri bildirimde bulunun! Öğrencileriniz için tartışma panolarında bir sınıf alanı oluşturmakta özgürsünüz.
+Bu müfredatın sizin ve öğrencileriniz için işe yaramasını istiyoruz. Lütfen
+dersle ilgili geri bildiriminizi şu [özel Discord kanalında](https://aka.ms/foundry/discord).
+Öğrencilerin özel çalışmalarını ve notlarını sınıfınızın özel alanında tutun.
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

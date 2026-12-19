@@ -1,17 +1,18 @@
 # Vizualizacija porazdelitev
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Sketchnote: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Vizualizacija porazdelitev - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Vizualizacija porazdelitev – _Sketchnote: [@nitya](https://twitter.com/nitya)_ |
 
-V prejšnji lekciji ste spoznali nekaj zanimivih dejstev o podatkovnem naboru o pticah Minnesote. Z vizualizacijo odstopanj ste našli nekaj napačnih podatkov in si ogledali razlike med kategorijami ptic glede na njihovo največjo dolžino.
+V prejšnji lekciji ste raziskali sumljive vrednosti razpona kril in primerjali kategorije ptic glede na dolžino. Tukaj boste raziskali porazdelitev meritev pri navedenih vrstah. Sumljivo vrednost je vredno raziskati; osamelec ni samodejno napaka.
 
-## [Predlekcijski kviz](https://ff-quizzes.netlify.app/en/ds/quiz/18)
-## Raziskovanje podatkovnega nabora ptic
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ds/quiz/18)
 
-Drug način za raziskovanje podatkov je pogled na njihovo porazdelitev oziroma kako so podatki organizirani vzdolž osi. Morda bi na primer želeli izvedeti več o splošni porazdelitvi največjega razpona kril ali največje telesne mase ptic Minnesote v tem podatkovnem naboru.
+## Raziščite nabor podatkov o pticah
 
-Odkrijmo nekaj dejstev o porazdelitvah podatkov v tem podatkovnem naboru. V datoteki _notebook.ipynb_ v korenski mapi te lekcije uvozite Pandas, Matplotlib in svoje podatke:
+Podatke lahko podrobneje raziščete tudi tako, da si ogledate njihovo porazdelitev oziroma to, kako so razporejeni vzdolž osi. Morda bi na primer želeli spoznati splošno porazdelitev največjega razpona kril ali največje telesne mase ptic v Minnesoti v tem naboru podatkov. 
+
+Odkrijmo nekaj dejstev o porazdelitvah podatkov v tem naboru podatkov. V datoteki _notebook.ipynb_ v korenski mapi te lekcije uvozite Pandas, Matplotlib in svoje podatke:
 
 ```python
 import pandas as pd
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | Ime                          | ZnanstvenoIme          | Kategorija            | Red          | Družina  | Rod         | StatusOhranjanja   | MinDolžina | MaxDolžina | MinTelesnaMasa | MaxTelesnaMasa | MinRazponKril | MaxRazponKril |
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Črno-trebušna piščalka       | Dendrocygna autumnalis | Race/Goske/Vodne ptice| Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Rjava piščalka               | Dendrocygna bicolor    | Race/Goske/Vodne ptice| Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snežna goska                 | Anser caerulescens     | Race/Goske/Vodne ptice| Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Rossova goska                | Anser rossii           | Race/Goske/Vodne ptice| Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Velika bela-frontna goska    | Anser albifrons        | Race/Goske/Vodne ptice| Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Na splošno lahko hitro pogledate, kako so podatki porazdeljeni, z uporabo razsevnega diagrama, kot smo to storili v prejšnji lekciji:
+
+Na splošno si lahko hitro ogledate porazdelitev podatkov z uporabo raztresenega grafikona, kot smo to storili v prejšnji lekciji:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,43 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![največja dolžina po redu](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-To daje pregled splošne porazdelitve dolžine telesa po redih ptic, vendar to ni optimalen način za prikaz resničnih porazdelitev. Ta naloga je običajno izvedena z ustvarjanjem histograma.
+![največja dolžina po redu](../../../../translated_images/sl/scatter-wb.9d98b0ed7f0388af.webp)
+
+Vsaka točka predstavlja največjo dolžino ene vrste v centimetrih, razvrščeno po biološkem redu. Če želite videti, koliko vrst spada v posamezni razpon meritve, uporabite histogram.
+
 ## Delo s histogrami
 
-Matplotlib ponuja zelo dobre načine za vizualizacijo porazdelitve podatkov z uporabo histogramov. Ta vrsta grafikona je podobna stolpčnemu diagramu, kjer je porazdelitev vidna skozi vzpon in padec stolpcev. Za izdelavo histograma potrebujete numerične podatke. Za izdelavo histograma lahko narišete grafikon, kjer določite vrsto kot 'hist' za histogram. Ta grafikon prikazuje porazdelitev MaxBodyMass za celoten razpon numeričnih podatkov v podatkovnem naboru. Z razdelitvijo podatkovnega niza na manjše razpone lahko prikaže porazdelitev vrednosti podatkov:
+A **histogram** razdeli številske vrednosti na intervale, imenovane **razredi**, in nato prešteje opazovanja v vsakem intervalu. Za razliko od stolpčnega grafikona z imenovanimi kategorijami njegova vodoravna os sledi številskemu merilu. Tukaj `kind='hist'` prikaže histogram največje telesne mase; vsaka vrstica šteje eno vrsto, ne ene posamezne ptice.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![porazdelitev po celotnem podatkovnem naboru](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
 
-Kot lahko vidite, večina od 400+ ptic v tem podatkovnem naboru spada v razpon pod 2000 za njihovo največjo telesno maso. Pridobite več vpogleda v podatke tako, da spremenite parameter `bins` na večjo številko, na primer 30:
+![porazdelitev v celotnem naboru podatkov](../../../../translated_images/sl/dist1-wb.0d0cac82e2974fbb.webp)
+
+Večina navedenih vrst ima največjo telesno maso manjšo od 2.000 g. Za podrobnejši prikaz poskusite namesto 10 uporabiti 30 razredov. Izbira razredov spremeni prikaz, ne pa osnovnih opazovanj:
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![porazdelitev po celotnem podatkovnem naboru z večjim parametrom bins](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-Ta grafikon prikazuje porazdelitev na nekoliko bolj podroben način. Grafikon, ki ni tako nagnjen v levo, bi lahko ustvarili tako, da zagotovite, da izberete samo podatke znotraj določenega razpona:
+![porazdelitev v celotnem naboru podatkov z večjimi razredi](../../../../translated_images/sl/dist2-wb.2c0a7a3499b2fbf5.webp)
 
-Filtrirajte svoje podatke, da dobite samo tiste ptice, katerih telesna masa je pod 60, in prikažite 40 `bins`:
+Celotna porazdelitev je **asimetrična v desno**: večina opazovanj je blizu spodnjega konca, z dolgim repom proti večjim masam. Če želite preučiti manjše vrste, izberite podmnožico, vendar jasno opišite filter, saj novi grafikon ne predstavlja več vseh vrst.
+
+Izberite vrste z največjo telesno maso nad 1 g in pod 60 g ter uporabite 40 razredov:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![filtriran histogram](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ Preizkusite nekaj drugih filtrov in podatkovnih točk. Če želite videti celotno porazdelitev podatkov, odstranite filter `['MaxBodyMass']`, da prikažete označene porazdelitve.
+![filtrirani histogram](../../../../translated_images/sl/dist3-wb.64b88db7f9780200.webp)
 
-Histogram ponuja tudi nekaj lepih izboljšav barv in označevanja, ki jih lahko preizkusite:
+✅ Če se želite vrniti na celotno porazdelitev, namesto `birds['MaxBodyMass']` uporabite `filteredBirds['MaxBodyMass']`. Izbira stolpca in filtriranje vrstic sta različni operaciji.
 
-Ustvarite 2D histogram za primerjavo razmerja med dvema porazdelitvama. Primerjajmo `MaxBodyMass` in `MaxLength`. Matplotlib ponuja vgrajen način za prikaz konvergence z uporabo svetlejših barv:
+Histogramu lahko poskusite dodati tudi nekaj lepih barvnih in označevalnih izboljšav:
+
+2D **histogram** razdeli dve številski osi na pravokotne razrede. Barva vsakega pravokotnika prikazuje število opazovanj, ki spadajo v ta par razponov. Primerjajte največjo telesno maso v gramih z največjo dolžino v centimetrih:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -83,59 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-Zdi se, da obstaja pričakovana korelacija med tema dvema elementoma vzdolž pričakovane osi, z eno posebej močno točko konvergence:
 
-![2D grafikon](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+Barvna lestvica prikazuje število vrst, ne pa moči korelacije. Preverite, kje se opazovanja kopičijo, nato pa preverite, ali se navidezna povezava ohrani pri različnih izbirah razredov.
 
-Histograme privzeto dobro delujejo za numerične podatke. Kaj pa, če morate videti porazdelitve glede na besedilne podatke? 
-## Raziskovanje podatkovnega nabora za porazdelitve z uporabo besedilnih podatkov 
+![2D-grafikon](../../../../translated_images/sl/2D-wb.ae22fdd33936507a.webp)
 
-Ta podatkovni nabor vključuje tudi dobre informacije o kategoriji ptic ter njihovem rodu, vrsti in družini, pa tudi o njihovem statusu ohranjanja. Raziščimo te informacije o ohranjanju. Kakšna je porazdelitev ptic glede na njihov status ohranjanja?
+Histogrami se privzeto dobro obnesejo pri številskih podatkih. Kaj pa, če želite prikazati porazdelitve glede na besedilne podatke? 
 
-> ✅ V podatkovnem naboru je uporabljenih več kratic za opis statusa ohranjanja. Te kratice izhajajo iz [IUCN Red List Categories](https://www.iucnredlist.org/), organizacije, ki katalogizira status vrst.
+## Raziščite porazdelitve besedilnih podatkov v naboru 
+
+Ta nabor podatkov vsebuje tudi koristne informacije o kategoriji ptic, njihovem rodu, vrsti in družini ter o njihovem statusu ohranjenosti. Podrobneje raziščimo te podatke o ohranjenosti. Kakšna je porazdelitev ptic glede na njihov status ohranjenosti?
+
+> ✅ V naboru podatkov je za opis statusa ohranjenosti uporabljenih več kratic. Te kratice izvirajo iz [kategorij Rdečega seznama IUCN](https://www.iucnredlist.org/), organizacije, ki evidentira status vrst.
 > 
-> - CR: Kritično ogrožene
-> - EN: Ogrožene
-> - EX: Izumrle
-> - LC: Najmanj zaskrbljujoče
-> - NT: Skoraj ogrožene
-> - VU: Ranljive
+> - CR: kritično ogrožena
+> - EN: ogrožena
+> - EX: izumrla
+> - LC: najmanj zaskrbljujoča
+> - NT: skoraj ogrožena
+> - VU: ranljiva
 
-To so vrednosti, ki temeljijo na besedilu, zato boste morali izvesti transformacijo za ustvarjanje histograma. Z uporabo podatkovnega okvira filteredBirds prikažite njegov status ohranjanja skupaj z minimalnim razponom kril. Kaj opazite? 
+Številske vrednosti najmanjšega razpona kril razvrstite po statusu ohranjenosti. Za vse skupine uporabite enake meje razredov, da bodo števila primerljiva. Tukaj števila **zlagamo** : skupna višina prikazuje število vseh vrst v posameznem razredu. Nasprotno pa **prekrivni prikaz**, riše prosojne stolpce enega na drugega, ne da bi se njihove višine seštevale. Os y prikazuje število, ne razpona kril ali mase.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![razpon kril in status ohranjanja](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![združena razpona kril in statusi ohranjenosti](../../../../translated_images/sl/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-Zdi se, da ni dobre korelacije med minimalnim razponom kril in statusom ohranjanja. Preizkusite druge elemente podatkovnega nabora z uporabo te metode. Lahko preizkusite tudi različne filtre. Ali najdete kakšno korelacijo?
+Filtrirani vzorec vsebuje 179 vrst LC, 10 vrst NT, 3 vrste VU in 1 vrsto EN; pri EX in CR ni opazovanj. Surova števila zato večinoma odražajo skupino LC in ne dokazujejo, da razpon kril napoveduje status ohranjenosti. Preden podate trditev, primerjajte deleže ali uporabite druge filtre. Zgodovinska ilustracija zgoraj je nastala pred različico z enakimi mejami razredov in zloženimi stolpci; trenutni grafikon mora imeti oznake in števila, določena v kodi.
 
-## Grafi gostote
+## Grafikoni gostote
 
-Morda ste opazili, da so histogrami, ki smo jih doslej pregledali, 'stopničasti' in ne tečejo gladko v loku. Za prikaz bolj gladkega grafa gostote lahko poskusite graf gostote.
+Ocena **gostote jedra ((KDE))** prikaže gladko oceno številske porazdelitve. Navpična os prikazuje verjetnostno gostoto, ne števila: ploščina pod normalizirano krivuljo je 1. To ni povezano z gostoto populacije ptic, za katero bi potrebovali število posameznih ptic na enoto površine.
 
-Za delo z grafi gostote se seznanite z novo knjižnico za risanje, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
+Za delo z grafikoni gostote se seznanite z novo knjižnico za izris grafikonov, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-Z nalaganjem Seaborn poskusite osnovni graf gostote:
+Naložite Seaborn in preizkusite osnovni grafikon gostote:
 
 ```python
 import seaborn as sns
@@ -143,65 +150,81 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Graf gostote](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-Vidite lahko, kako graf odraža prejšnjega za podatke o minimalnem razponu kril; le da je nekoliko bolj gladek. Po dokumentaciji Seaborn: "V primerjavi s histogramom lahko KDE ustvari graf, ki je manj natrpan in bolj razumljiv, zlasti pri risanju več porazdelitev. Vendar pa lahko povzroči izkrivljanja, če je osnovna porazdelitev omejena ali ni gladka. Tako kot histogram tudi kakovost predstavitve je odvisna od izbire dobrih parametrov glajenja." [vir](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) Z drugimi besedami, odstopanja bodo, kot vedno, povzročila nepravilno obnašanje vaših grafikonov.
+![grafikon gostote](../../../../translated_images/sl/density1.8801043bd4af2567.webp)
 
-Če bi želeli ponovno pregledati tisto nazobčano črto MaxBodyMass v drugem grafu, ki ste ga ustvarili, bi jo lahko zelo dobro zgladili z uporabo te metode:
+Krivulja povzema iste vrednosti najmanjšega razpona kril kot histogram, vendar njene višine ni mogoče neposredno primerjati z višino stolpca, ki prikazuje število. Kot pojasnjuje dokumentacija [Seaborna](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) , lahko glajenje skrije strukturo ali sega prek veljavnih meja. Nenavadna opazovanja so razlog za raziskovanje podatkov, ne pa samodejno za njihovo odstranitev.
+
+Zdaj ocenite porazdelitev največje telesne mase. Gostota je ocenjena iz izvirnih opazovanj; ne gre za glajenje višin že obstoječega histograma:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![gladka črta telesne mase](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-Če bi želeli gladko, a ne preveč gladko črto, uredite parameter `bw_adjust`: 
+![zglajena krivulja telesne mase](../../../../translated_images/sl/density2.8e7647257060ff54.webp)
+
+Parameter **širina pasu** določa glajenje. Manjša vrednost `bw_adjust` razkrije več lokalnih variacij, večja pa bolj zgladi krivuljo. Nobena nastavitev ni samodejno natančnejša:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![manj gladka črta telesne mase](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ Preberite o razpoložljivih parametrih za to vrsto grafa in eksperimentirajte!
+![manj zglajena krivulja telesne mase](../../../../translated_images/sl/density3.84ae27da82f31e6b.webp)
 
-Ta vrsta grafikona ponuja čudovito razlagalne vizualizacije. Z nekaj vrsticami kode lahko na primer prikažete gostoto največje telesne mase po redih ptic:
+✅ Preberite o parametrih, ki so na voljo za to vrsto grafikona, in preizkusite!
+
+Primerjajte porazdelitve telesne mase po biološkem redu. Ker ima krivulja vsake skupine s `common_norm=False`površino 1, primerjate oblike in ne velikosti skupin. Ob grafikonu imejte še tabelo s številom opazovanj, da bo razvidno, koliko podatkov podpira posamezno krivuljo:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![telesna masa po redih](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![telesna masa po redu](../../../../translated_images/sl/density4.e9d6c033f15c500f.webp)
 
-Prav tako lahko na enem grafu prikažete gostoto več spremenljivk. Primerjajte največjo dolžino in najmanjšo dolžino ptice glede na njihov status ohranjanja:
+Primerjate lahko tudi dve spremenljivki. Ocena gostote jedra ((KDE)) zahteva dovolj raznolikih opazovanj. Vse vrste ohranite kot točke, gostoto pa ocenite samo za skupine z vsaj petimi opazovanji in nesingularno kovariančno matriko, ki kaže (variacije v obeh smereh). Ta varovalni pogoj za učenje ne zagotavlja statistične zanesljivosti.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![več gostot, prekrivajoče](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![več prekrivajočih se krivulj gostote](../../../../translated_images/sl/multi.56548caa9eae8d0f.webp)
 
-Morda je vredno raziskati, ali je skupina 'Ranljivih' ptic glede na njihove dolžine smiselna ali ne.
+Tri opazovanja ranljivih vrst in eno opazovanje ogrožene vrste ostanejo vidna kot točke, ne pa kot nezanesljive konture gostote. Preden razložite navidezno združevanje, raziščite, ali bi večji vzorec to ugotovitev podprl.
 
 ## 🚀 Izziv
 
-Histogrami so bolj izpopolnjena vrsta grafikona kot osnovni razsevni diagrami, stolpčni diagrami ali črtni diagrami. Poiščite dobre primere uporabe histogramov na internetu. Kako se uporabljajo, kaj prikazujejo in na katerih področjih ali področjih raziskovanja se običajno uporabljajo?
+Poiščite primere uporabe histogramov na drugem področju. Katera meritev je prikazana, kaj šteje posamezni razred in kako širina razreda vpliva na zgodbo? Zapletenejši grafikon ni samodejno uporabnejši.
 
-## [Po-lekcijski kviz](https://ff-quizzes.netlify.app/en/ds/quiz/19)
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojni študij
 
-V tej lekciji ste uporabili Matplotlib in začeli delati s Seaborn za prikaz bolj izpopolnjenih grafikonov. Raziskujte `kdeplot` v Seaborn, "neprekinjeno krivuljo gostote verjetnosti v eni ali več dimenzijah". Preberite [dokumentacijo](https://seaborn.pydata.org/generated/seaborn.kdeplot.html), da razumete, kako deluje.
+V tej lekciji ste uporabili Matplotlib in začeli delati s Seabornom za prikaz zahtevnejših grafikonov. Raziščite `kdeplot` v Seabornu, »krivuljo zvezne verjetnostne gostote v eni ali več dimenzijah«. Preberite [dokumentacijo](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) in spoznajte, kako deluje.
 
 ## Naloga
 
-[Uporabite svoje veščine](assignment.md)
+[Uporabite svoje znanje](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne odgovarjamo za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

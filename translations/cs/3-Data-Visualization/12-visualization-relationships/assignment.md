@@ -1,16 +1,22 @@
-# Ponořte se do úlu
+# Ponořte se do včelího úlu
 
-## Instrukce
+## Pokyny
 
-V této lekci jste začali zkoumat dataset týkající se včel a jejich produkce medu během období, kdy došlo k celkovému úbytku včelích kolonií. Prozkoumejte tento dataset hlouběji a vytvořte notebook, který dokáže vyprávět příběh o zdraví včelí populace, stát po státu a rok po roce. Objevíte v tomto datasetu něco zajímavého?
+V této lekci jste prozkoumali údaje o produkci medu a počtech včelstev z let 1998–2012. Vytvořte notebook, který porovnává státy a roky pomocí alespoň tří různých typů grafů. Studenti programu R-track mohou použít komentovaný skript v R se stejnými grafy a vysvětleními.
 
-## Hodnocení
+Zkontrolujte, zda nechybí údaje za některé státy/nebo roky, než začnete porovnávat součty.
 
-| Vynikající                                                                                                                                              | Přiměřené                               | Potřebuje zlepšení                       |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------- |
-| Notebook obsahuje příběh doplněný alespoň třemi různými grafy, které ukazují aspekty datasetu, stát po státu a rok po roce                              | Notebook postrádá jeden z těchto prvků | Notebook postrádá dva z těchto prvků    |
+Uveďte jeden závěr a jedno omezení. Počty včelstev a výnos medu nejsou přímým měřením zdraví jednotlivých včel, nemocí ani syndromu zhroucení včelstev. Nepopisujte souvislost jako důkaz příčiny a neextrapolujte tyto historické záznamy do současnosti.
+
+## Hodnoticí kritéria
+
+| Vynikající                                                                                                                                               | Dostatečné                                 | Je třeba zlepšit                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| Notebook představuje příběh doplněný alespoň třemi různými grafy, které znázorňují různé aspekty dat při srovnání států mezi sebou i jednotlivých let mezi sebou | V notebooku chybí jeden z těchto prvků | V notebooku chybí dva z těchto prvků |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

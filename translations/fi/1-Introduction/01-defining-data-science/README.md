@@ -11,6 +11,7 @@
 ## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## Mitä data on?
+
 Arkielämässämme olemme jatkuvasti datan ympäröimiä. Tämä teksti, jota parhaillaan luet, on dataa. Älypuhelimeesi tallennettu ystäviesi puhelinnumeroiden luettelo on dataa, samoin kellossasi näkyvä kellonaika. Ihmisinä käsittelemme luonnostamme dataa esimerkiksi laskemalla, paljonko meillä on rahaa, tai kirjoittamalla kirjeitä ystävillemme.
 
 Tietokoneiden keksimisen myötä datan merkitys kuitenkin kasvoi. Tietokoneiden päätehtävä on suorittaa laskutoimituksia, mutta ne tarvitsevat dataa toimiakseen. Siksi meidän on ymmärrettävä, miten tietokoneet tallentavat ja käsittelevät dataa.
@@ -33,6 +34,7 @@ Tämä määritelmä tuo esiin datatieteen seuraavat tärkeät piirteet:
 > Toinen datatieteen tärkeä piirre on sen tutkiminen, miten dataa voidaan kerätä, tallentaa ja käsitellä tietokoneilla. Tilastotiede tarjoaa matemaattisen perustan, ja datatieteessä matemaattisia käsitteitä sovelletaan oivallusten johtamiseen datasta.
 
 Yksi tavoista (jonka kerrotaan olevan peräisin [Jim Graylta](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) hahmottaa datatiedettä on pitää sitä erillisenä tieteen tekemisen paradigmana:
+
 * **Empiirinen**, jossa luotamme pääasiassa havaintoihin ja kokeiden tuloksiin
 * **Teoreettinen**, jossa uusia käsitteitä syntyy olemassa olevan tieteellisen tiedon pohjalta
 * **Laskennallinen**, jossa löydämme uusia periaatteita laskennallisten kokeiden avulla
@@ -45,51 +47,50 @@ Koska dataa on kaikkialla, datatiede on itsekin laaja ala, joka liittyy moniin m
 <dl>
 <dt>Tietokannat</dt>
 <dd>
-Tärkeä kysymys on <b>miten data tallennetaan</b> eli miten se jäsennetään niin, että sitä voidaan käsitellä nopeammin. On olemassa erilaisia tietokantoja, joihin tallennetaan rakenteista ja rakenteetonta dataa ja joita <a href="../../2-Working-With-Data/README.md">tarkastelemme kurssillamme</a>.
+Keskeinen huomioon otettava seikka on <b>datan tallentaminen</b> eli sen jäsentäminen tavalla, joka nopeuttaa käsittelyä. On olemassa erityyppisiä tietokantoja, joihin tallennetaan jäsenneltyä ja jäsentämätöntä dataa ja joita <a href="../../2-Working-With-Data/README.md">käsittelemme kurssillamme</a>.
 </dd>
-<dt>Massadata</dt>
+<dt>Suurdata</dt>
 <dd>
-Usein meidän on tallennettava ja käsiteltävä erittäin suuria määriä dataa, jonka rakenne on suhteellisen yksinkertainen. Tällaisen datan hajautettuun tallentamiseen tietokoneklusteriin ja tehokkaaseen käsittelyyn on olemassa erityisiä menetelmiä ja työkaluja.
+Usein meidän on tallennettava ja käsiteltävä erittäin suuria tietomääriä, joiden rakenne on suhteellisen yksinkertainen. Tällaisen datan hajautettuun tallentamiseen tietokoneklusterissa ja tehokkaaseen käsittelyyn on kehitetty erityisiä menetelmiä ja työkaluja.
 </dd>
 <dt>Koneoppiminen</dt>
 <dd>
-Yksi tapa ymmärtää dataa on <b>rakentaa malli</b> joka pystyy ennustamaan halutun lopputuloksen. Datan pohjalta mallien kehittämistä kutsutaan <b>koneoppimiseksi</b>. Voit tutustua myös <a href="https://aka.ms/ml-beginners">Aloittelijan koneoppimiskurssiin</a> saadaksesi aiheesta lisää tietoa.
+Yksi tapa ymmärtää dataa on <b>rakentaa malli</b> joka pystyy ennustamaan halutun lopputuloksen. Mallien kehittämistä datasta kutsutaan <b>koneoppimiseksi</b>. Voit tutustua tarkemmin <a href="https://aka.ms/ml-beginners">Koneoppiminen aloittelijoille</a> -opetussuunnitelmaan saadaksesi lisätietoja aiheesta.
 </dd>
 <dt>Tekoäly</dt>
 <dd>
-Tekoäly (AI) perustuu myös dataan, ja siinä rakennetaan erittäin monimutkaisia malleja, jotka jäljittelevät ihmisen ajatteluprosesseja. Koneoppiminen on yksi tekoälyn osa-alue. Tekoälymenetelmien avulla rakenteeton data, kuten (esimerkiksi luonnollinen kieli) , voidaan usein muuntaa rakenteisiksi oivalluksiksi.
+Tekoäly (AI) kehittää järjestelmiä, jotka suorittavat esimerkiksi päättelyyn, havainnointiin ja kielen käsittelyyn liittyviä tehtäviä. Joissakin lähestymistavoissa käytetään opittuja malleja, toisissa taas eksplisiittisiä sääntöjä. Koneoppiminen on yksi tekoälyn osa-alue. Nämä järjestelmät voivat auttaa poimimaan jäsenneltyä tietoa tekstistä tai kuvista, mutta niiden ennusteet eivät osoita ihmisen kaltaista ymmärrystä.
 </dd>
 <dt>Visualisointi</dt>
 <dd>
-Ihminen ei pysty hahmottamaan valtavia datamääriä, mutta kun luomme datasta hyödyllisiä visualisointeja, pystymme ymmärtämään sitä paremmin ja tekemään siitä johtopäätöksiä. Siksi on tärkeää tuntea monia tapoja visualisoida tietoa – käsittelemme niitä kurssin <a href="../../3-Data-Visualization/README.md">osiossa 3</a> . Aiheeseen liittyviin aloihin kuuluvat myös <b>infografiikka</b>, sekä <b>ihmisen ja tietokoneen vuorovaikutus</b> yleisesti. 
+Valtavia datamääriä on vaikea ymmärtää, mutta kun luomme datan avulla hyödyllisiä visualisointeja, pystymme hahmottamaan dataa paremmin ja tekemään siitä johtopäätöksiä. Siksi on tärkeää tuntea monia tapoja visualisoida tietoa – aihetta käsittelemme kurssimme <a href="../../3-Data-Visualization/README.md">osiossa 3</a> . Aiheeseen liittyviä aloja ovat myös <b>infografiikka</b>sekä <b>ihmisen ja tietokoneen välinen vuorovaikutus</b> yleisesti. 
 </dd>
 </dl>
 
 ## Datan tyypit
 
-Kuten jo mainitsimme, dataa on kaikkialla. Meidän tarvitsee vain kerätä sitä oikealla tavalla!  On hyödyllistä erottaa toisistaan **rakenteinen** ja **rakenteeton** data. Ensin mainittu esitetään yleensä selkeästi jäsennellyssä muodossa, usein taulukkona tai useina taulukkoina, kun taas jälkimmäinen on vain kokoelma tiedostoja. Joskus voidaan puhua myös **puolirakenteisesta** datasta, jossa on jonkinlainen rakenne, mutta se voi vaihdella suuresti.
+Kuten olemme jo maininneet, dataa on kaikkialla. On hyödyllistä erottaa toisistaan **rakenteiset** ja **rakenteettomat** esitysmuodot. Rakenteinen data noudattaa määriteltyä skeemaa, usein taulukkona tai taulukkojen kokoelmana. Rakenteeton sisältö, kuten proosa tai kuva, ei noudata suoraan taulukkomuotoista skeemaa. **Puolirakenteinen** data käyttää esimerkiksi nimettyjä kenttiä tai tunnisteita, vaikka sillä ei välttämättä ole yhtä kiinteää taulukkoasettelua. Tiedosto voi sisältää mitä tahansa näistä esitysmuodoista.
 
 | Rakenteinen                                                                   | Puolirakenteinen                                                                                | Rakenteeton                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Luettelo henkilöistä ja heidän puhelinnumeroistaan                                      | Wikipedia-sivut linkkeineen                                                                     | Encyclopedia Britannican teksti        |
-| Rakennuksen kaikkien huoneiden lämpötila minuutin välein viimeisten 20 vuoden ajalta | Kokoelma JSON-muotoisia tieteellisiä artikkeleita, joissa on kirjoittajat, julkaisupäivä ja tiivistelmä | Yrityksen asiakirjoja sisältävä tiedostojako     |
-| Rakennukseen saapuvien henkilöiden ikää ja sukupuolta koskevat tiedot                  | Internet-sivut                                                                                 | Valvontakameran raakavideokuva |
+| Luettelo henkilöistä ja heidän puhelinnumeroistaan                                      | Linkkejä sisältävät Wikipedia-sivut                                                                     | Encyclopædia Britannican teksti        |
+| Rakennuksen kaikkien huoneiden lämpötila joka minuutti viimeisten 20 vuoden ajalta | Tieteellisten julkaisujen kokoelma JSON-muodossa, jossa on kirjoittajat, julkaisupäivä ja tiivistelmä | Yritysasiakirjoja sisältävä tiedostojako     |
+| Rakennukseen tunneittain saapuvien kävijöiden määrä                              | Internet-sivut                                                                                 | Kuvat, joiden käyttöön on lupa             |
 
 ## Mistä dataa saa?
 
 Mahdollisia datalähteitä on lukuisia, eikä niitä kaikkia ole mahdollista luetella! Mainitaan kuitenkin joitakin tyypillisiä paikkoja, joista dataa voi saada:
 
 * **Rakenteinen**
-  - **esineiden internet** (IoT), johon sisältyy eri antureiden, kuten lämpötila- tai paineanturien, tuottamaa dataa, tarjoaa paljon hyödyllistä tietoa. Jos esimerkiksi toimistorakennuksessa on IoT-antureita, voimme ohjata lämmitystä ja valaistusta automaattisesti kustannusten minimoimiseksi. 
-  - **Kyselyt** joihin pyydämme käyttäjiä vastaamaan ostoksen jälkeen tai verkkosivustolla vierailtuaan.
-  - **Käyttäytymisen analysointi** voi esimerkiksi auttaa meitä ymmärtämään, miten pitkälle käyttäjä etenee sivustolla ja mikä on tyypillisin syy sivustolta poistumiseen.
+  - **Esineiden internet** (IoT), joka tuottaa paljon hyödyllistä tietoa eri antureista, kuten lämpötila- tai paineantureista. Esimerkiksi jos toimistorakennus on varustettu IoT-antureilla, voimme ohjata lämmitystä ja valaistusta automaattisesti kustannusten minimoimiseksi. 
+  - **Kyselyt** joita pyydämme käyttäjiä täyttämään ostoksen jälkeen tai verkkosivustolla vierailun jälkeen.
+  - **Käyttäytymisen analysointi** voi esimerkiksi auttaa meitä ymmärtämään, kuinka pitkälle käyttäjä etenee sivustolla ja mikä on tyypillinen syy sivustolta poistumiseen.
 * **Rakenteeton**
-  - **Tekstit** voivat tarjota runsaasti oivalluksia, kuten yleisen **tunnelmasävyarvion**, tai avainsanojen ja semanttisen merkityksen poimimisen.
-  - **Kuvat** tai **videot**. Valvontakameran kuvaa voidaan käyttää tieliikenteen määrän arviointiin ja ihmisten varoittamiseen mahdollisista ruuhkista.
-  - Verkkopalvelimen **lokeista** voidaan selvittää, millä sivuillamme vieraillaan useimmin ja kuinka kauan.
-* Puolirakenteinen
-  - **Sosiaalisen verkoston** graafit voivat tarjota hyödyllistä tietoa käyttäjien persoonallisuudesta ja heidän kyvystään levittää tietoa.
-  - Kun meillä on kokoelma juhlista otettuja valokuvia, voimme yrittää johtaa niistä **ryhmädynamiikkaa koskevaa** dataa muodostamalla graafin ihmisistä, jotka ottavat toisistaan kuvia.
+  - **Tekstit** voivat olla runsas oivallusten lähde, kuten yleinen **sentimenttipistemäärä**, tai avainsanojen poimiminen ja semanttisen merkityksen tunnistaminen.
+  - **Kuvat** tai **videot**. Valvontakameran videota voidaan käyttää tiellä olevan liikenteen määrän arvioimiseen ja ihmisten tiedottamiseen mahdollisista ruuhkista.
+* **Puolistrukturoitu**
+  - Verkkopalvelimen **lokit**, kuten JSON-tietueet, voivat auttaa laskemaan eri sivuille tulevien pyyntöjen määrän. Pelkkä pyynnön aikaleima ei kerro, kuinka kauan joku luki sivua.
+  - **Sosiaalisen verkoston tietueet** voivat kuvata yhteyksiä ja vuorovaikutusta. Ne eivät osoita henkilön persoonallisuutta tai aikomuksia. Kerää ja analysoi henkilötietoja vain asianmukaiseen tarkoitukseen ja luvalla.
 
 Kun tunnet erilaisia datalähteitä, voit pohtia erilaisia tilanteita, joissa datatieteen menetelmien avulla voidaan ymmärtää tilannetta paremmin ja tehostaa liiketoimintaprosesseja. 
 
@@ -98,30 +99,30 @@ Kun tunnet erilaisia datalähteitä, voit pohtia erilaisia tilanteita, joissa da
 Datatieteessä keskitymme datan elinkaaren seuraaviin vaiheisiin:
 
 <dl>
-<dt>1) Datan hankinta</dt>
+<dt>1) Datan kerääminen</dt>
 <dd>
-Ensimmäinen vaihe on datan kerääminen. Monissa tapauksissa tämä voi olla yksinkertainen prosessi, jossa data siirtyy verkkosovelluksesta tietokantaan. Joskus meidän on kuitenkin käytettävä erityisiä menetelmiä. Esimerkiksi IoT-antureista voi tulla niin paljon dataa, että kaikki kannattaa kerätä ensin puskuroivaan päätepisteeseen, kuten IoT Hubiin, ennen jatkokäsittelyä.
+Ensimmäinen vaihe on datan kerääminen. Monissa tapauksissa se voi olla suoraviivaista, esimerkiksi kun dataa siirtyy verkkosovelluksesta tietokantaan, mutta joskus on käytettävä erityisiä menetelmiä. Esimerkiksi IoT-antureista voi tulla valtavia määriä dataa, joten on hyvä käyttää IoT Hubin kaltaisia puskurointipäätepisteitä kaiken datan keräämiseen ennen jatkokäsittelyä.
 </dd>
 <dt>2) Datan tallennus</dt>
 <dd>
-Datan tallentaminen voi olla haastavaa, etenkin jos puhumme massadatasta. Tallennustapaa valittaessa kannattaa ennakoida, miten dataa halutaan myöhemmin kysellä. Dataa voidaan tallentaa useilla tavoilla:
+Datan tallentaminen voi olla haastavaa, varsinkin kun kyse on big datasta. Tallennustapaa valittaessa kannattaa ennakoida, miten dataa halutaan myöhemmin kysellä. Dataa voidaan tallentaa useilla eri tavoilla:
 <ul>
-<li>Relaatiotietokanta tallentaa kokoelman tauluja, joista tietoja haetaan SQL-nimisellä erikoiskielellä. Taulut järjestetään yleensä ryhmiin, joita kutsutaan skeemoiksi. Usein data on muunnettava alkuperäisestä muodosta skeemaan sopivaksi.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL-</a> tietokanta, kuten <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, ei pakota käyttämään datassa skeemaa ja sallii monimutkaisempien tietojen tallentamisen, kuten hierarkkiset JSON-dokumentit tai graafit. NoSQL-tietokantojen kyselyominaisuudet eivät kuitenkaan ole yhtä monipuolisia kuin SQL:n, eivätkä ne voi valvoa viite-eheyttä eli sääntöjä siitä, miten data jäsennetään taulukoihin ja miten taulukoiden väliset suhteet määritellään.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake -</a> tallennusta käytetään suurten, raakana ja rakenteettomana tallennettujen datakokoelmien säilyttämiseen. Data lake -ratkaisuja käytetään usein massadatan kanssa, kun kaikki data ei mahdu yhdelle koneelle ja se on tallennettava ja käsiteltävä palvelinklusterissa. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> on datamuoto, jota käytetään usein massadatan yhteydessä.</li> 
+<li>Relaatiotietokanta tallentaa kokoelman tauluja ja käyttää niiden kyselyyn SQL-nimistä erikoiskieltä. Taulut on yleensä järjestetty eri ryhmiin, joita kutsutaan skeemoiksi. Monissa tapauksissa data on muunnettava alkuperäisestä muodosta skeemaan sopivaksi.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> järjestelmät voivat tallentaa dokumentteja, avain-arvo-pareja, graafeja tai muita tietomalleja. Esimerkiksi Azure Cosmos DB for NoSQL tallentaa JSON-dokumentteja ja tukee SQL-tyyppisiä kyselyjä. Skeemavalidointi, liitokset ja suhteiden rajoitteet vaihtelevat tuotteittain; joustava skeema ei poista datan validoinnin tarvetta.</li>
+<li>Eräs <a href="https://en.wikipedia.org/wiki/Data_lake">datajärvi</a> voi sisältää rakenteista, puolirakenteista ja rakenteetonta dataa alkuperäisessä tai käsitellyssä muodossa. Suurten kokoelmien käsittely voi edellyttää hajautettua prosessointia. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, joka on esimerkiksi sarakepohjainen muoto rakenteiselle taulukkomuotoiselle datalle, jota tallennetaan usein datajärveen.</li>
 </ul>
 </dd>
 <dt>3) Datan käsittely</dt>
 <dd>
-Tämä on datan elinkaaren kiinnostavin vaihe. Siinä data muunnetaan alkuperäisestä muodosta visualisointiin tai/mallin kouluttamiseen sopivaan muotoon. Kun käsittelemme rakenteetonta dataa, kuten tekstiä tai kuvia, saatamme joutua käyttämään tekoälymenetelmiä datan <b>piirteiden</b> poimimiseen, jolloin data muunnetaan rakenteiseen muotoon.
+Tämä on datan matkan jännittävin vaihe, jossa data muunnetaan alkuperäisestä muodostaan muotoon, jota voidaan käyttää visualisointiin/ja mallin koulutukseen. Kun käsitellään rakenteetonta dataa, kuten tekstiä tai kuvia, voidaan tarvita tekoälymenetelmiä, joilla datasta poimitaan <b>piirteitä</b> ja muunnetaan se siten rakenteiseen muotoon.
 </dd>
-<dt>4) Visualisointi / Ihmiselle tuotettavat oivallukset</dt>
+<dt>4) Visualisointi / Ihmisen oivallukset</dt>
 <dd>
-Usein meidän on visualisoitava dataa, jotta ymmärtäisimme sitä. Kun käytössämme on erilaisia visualisointitekniikoita, voimme löytää oikean näkymän oivalluksen saamiseksi. Datatieteilijän on usein ”leikittävä datalla”: visualisoitava sitä monta kertaa ja etsittävä yhteyksiä. Voimme myös käyttää tilastollisia menetelmiä hypoteesin testaamiseen tai eri datakohteiden välisen korrelaation osoittamiseen.   
+Usein dataa on visualisoitava, jotta sitä voidaan ymmärtää. Erilaiset visualisoinnit voivat paljastaa malleja, puutteita tai yllättäviä arvoja. Tilastolliset menetelmät auttavat arvioimaan hypoteeseja ja mittaamaan yhteyksiä, mutta havaittu korrelaatio ei osoita syy-seuraussuhdetta.
 </dd>
 <dt>5) Ennustavan mallin kouluttaminen</dt>
 <dd>
-Koska datatieteen perimmäisenä tavoitteena on pystyä tekemään päätöksiä datan perusteella, voimme käyttää <a href="http://github.com/microsoft/ml-for-beginners">koneoppimisen</a> menetelmiä ennustavan mallin rakentamiseen. Sen avulla voimme tehdä ennusteita uusista, rakenteeltaan samankaltaisista aineistoista.
+Koska datatieteen perimmäisenä tavoitteena on tehdä päätöksiä datan perusteella, voimme haluta käyttää <a href="http://github.com/microsoft/ml-for-beginners">koneoppimisen</a> menetelmiä ennustavan mallin rakentamiseen. Sen avulla voimme sitten tehdä ennusteita uusista, rakenteeltaan samankaltaisista tietojoukoista.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Voimme aloittaa kysymällä: ”Mitä voidaan digitalisoida?” Yksinkertaisinta
 
 Kun alamme analysoida monivalintatestien tuloksia, voimme yrittää selvittää, mitkä käsitteet tuottavat opiskelijoille vaikeuksia, ja käyttää tätä tietoa sisällön parantamiseen. Tätä varten meidän on suunniteltava testit niin, että jokainen kysymys liittyy tiettyyn käsitteeseen tai tietokokonaisuuteen.
 
-Jos haluamme tehdä analyysista vielä monimutkaisemman, voimme verrata kunkin moduulin suorittamiseen käytettyä aikaa opiskelijoiden ikäryhmään. Saatamme huomata, että joissakin ikäryhmissä moduulin suorittaminen kestää kohtuuttoman kauan tai että opiskelijat keskeyttävät ennen sen suorittamista. Tämä voi auttaa meitä antamaan moduulille ikäsuosituksia ja vähentämään ihmisten tyytymättömyyttä, jota väärät odotukset aiheuttavat.
+Voisimme myös vertailla suoritusten valmistumismalleja eri oppimisolosuhteissa, kuten laitetyypin tai rauhallisen opiskelutilan saatavuuden mukaan, jos nämä tiedot voidaan kerätä asianmukaisesti. Pelkkä suoritusaika ei mittaa osaamista: aiempi kokemus, saavutettavuus, keskeytykset ja verkkoyhteys voivat kaikki vaikuttaa siihen. Yhdistä mittaukset oppijoiden vapaaehtoiseen palautteeseen ennen kurssin muuttamista sen sijaan, että oppijoita suljettaisiin pois iän tai muun demografisen luokan perusteella.
+
+## Oppimistavoitteet ja esitiedot
+
+Kuvailet data-analyysin prosessin, erotat havainnon perustellusta johtopäätöksestä ja seuraat tekstiesimerkkiä aineiston hankinnasta visualisointiin. Aiempi tilastotietämys ei ole tarpeen; Pythonin perusteista on hyötyä valinnaisen muistikirjan kanssa. Käytä juurihakemiston [asennusopasta](../../INSTALLATION.md).
+
+Määrittele tarkoitus, käyttöoikeudet ja säilytysaika ennen tietojen keräämistä. Hyödyllinen analyysi voi päättyä selkeään visualisointiin tai päätökseen; ennustavan mallin kouluttaminen ei ole aina tarpeen.
 
 ## 🚀 Haaste
+
+### Asennus ja odotettu lopputulos
+
+Noudata juurihakemiston [asennusopasta](../../INSTALLATION.md) ja asenna sen riippuvuudet ennen muistikirjan ytimen valitsemista. Suorita kukin muistikirja omasta hakemistostaan. Wikipediaan on oletusarvoisesti oltava reaaliaikainen yhteys; muistikirja selittää, miten tallennettu HTML-artikkeli annetaan valitsimella `WIKIPEDIA_HTML` offline-tilassa. Artikkelin puuttuminen estää aineiston hankintavaiheen eikä tarkoita onnistunutta tyhjää analyysiä.
+
+Muistikirja tuottaa ei-tyhjää artikkelitekstiä, avainsanapisteitä, pylväskaavion ja sanapilven hakemistossa `outputs` (tai `COURSE_OUTPUT_DIR`). Se ei koskaan korvaa versionhallintaan seurattua kuvitusta. Tämä [vertailumuistikirja](solution/notebook.ipynb) analysoi koneoppimista; sijoitukset riippuvat noudetusta artikkelista. Vertaa vähintään kolmea ilmausta ja selitä, miksi avainsanapisteet eivät ole tieteellinen johtopäätös.
 
 Tässä haasteessa yritämme löytää datatieteen alaan liittyviä käsitteitä tekstien avulla. Otamme Wikipedia-artikkelin datatieteestä, lataamme ja käsittelemme tekstin ja luomme sitten tällaisen sanapilven:
 

@@ -9,9 +9,9 @@
 Vaikka tietokannat tarjoavat erittäin tehokkaita tapoja tallentaa dataa ja kysellä sitä kyselykielten avulla, joustavin tapa datan käsittelyyn on kirjoittaa oma ohjelma datan käsittelemiseksi. Monissa tapauksissa tietokantakysely olisi tehokkaampi tapa. Kuitenkin joissain tapauksissa, kun tarvitaan monimutkaisempaa datan käsittelyä, sitä ei voi tehdä helposti SQL:llä.
 Datan käsittely voidaan ohjelmoida millä tahansa ohjelmointikielellä, mutta tietyt kielet ovat korkeamman tason datan käsittelyn näkökulmasta. Data-analyytikot suosivat yleensä jotakin seuraavista kielistä:
 
-* **[Python](https://www.python.org/)**, yleiskäyttöinen ohjelmointikieli, jota pidetään usein yhtenä parhaista vaihtoehdoista aloittelijoille sen yksinkertaisuuden vuoksi. Pythonilla on paljon lisäkirjastoja, jotka voivat auttaa ratkaisemaan monia käytännön ongelmia, kuten datan purkamista ZIP-arkistosta tai kuvan muuntamista harmaasävyiseksi. Data-analyysin lisäksi Pythonia käytetään usein myös web-kehityksessä.
-* **[R](https://www.r-project.org/)** on perinteinen työkalu, joka on kehitetty erityisesti tilastollista datankäsittelyä varten. Siinä on myös suuri kirjastoarkisto (CRAN), mikä tekee siitä hyvän valinnan datan käsittelyyn. Kuitenkin R ei ole yleiskäyttöinen ohjelmointikieli ja sitä käytetään harvoin data-analyysin ulkopuolella.
-* **[Julia](https://julialang.org/)** on toinen kieli, joka on kehitetty erityisesti data-analyysiin. Se on suunniteltu tarjoamaan parempi suorituskyky kuin Python, mikä tekee siitä erinomaisen työkalun tieteelliseen kokeiluun.
+* **[Python](https://www.python.org/)**, yleiskäyttöinen ohjelmointikieli, jota pidetään usein yhtenä parhaista vaihtoehdoista aloittelijoille sen yksinkertaisuuden vuoksi. Pythonissa on paljon lisäkirjastoja, joiden avulla voit ratkaista monia käytännön ongelmia, kuten purkaa tietoja ZIP-arkistosta tai muuntaa kuvan harmaasävyiseksi. Data-analytiikan lisäksi Pythonia käytetään usein myös verkkokehitykseen. 
+* **[R](https://www.r-project.org/)** on tilastolliseen laskentaan ja grafiikkaan suunniteltu ohjelmointikieli ja ympäristö. Sen CRAN-pakettivarasto tarjoaa monia analyysityökaluja.
+* **[Julia](https://julialang.org/)** on yleiskäyttöinen kieli, joka on suunniteltu suorituskykyiseen numeeriseen laskentaan. Suorituskyky riippuu toteutuksesta ja työkuormasta, ei pelkästään kielestä.
 
 Tässä oppitunnissa keskitymme Pythonin käyttöön yksinkertaisessa datan käsittelyssä. Oletamme perustason tutustumisen kieleen. Jos haluat syvällisemmän Pythonin katsauksen, voit tutustua johonkin seuraavista resursseista:
 
@@ -28,24 +28,31 @@ Keskitymme muutamiin esimerkkeihin datan käsittelystä sen sijaan, että antais
 
 ## [Ennakkotehtävä](https://ff-quizzes.netlify.app/en/ds/quiz/12)
 
+## Oppimistavoitteet ja esitiedot
+
+Kohdistat Series-sarjoja indeksin mukaan, suodatat ja ryhmittelet DataFrameja, käsittelet aikaperusteisia lukumääriä ja poimit yksinkertaisia termien yhteisesiintymiä. Pythonin perusteet ja juurihakemiston requirements-tiedosto ovat edellytyksiä. Suorita notebookit tämän oppitunnin hakemistosta; käytä paikallisia historiallisia/synteettisiä syötteitä ennen kuin kokeilet valinnaista ulkoista dataa.
+
 ## Taulukkodata ja DataFrame
 
 Olet jo tavannut taulukkodataa puhuttaessa relaatiotietokannoista. Kun sinulla on paljon dataa ja se on monissa eri linkitetyissä tauluissa, SQL:n käyttäminen on ehdottomasti järkevää. Kuitenkin on monia tapauksia, joissa meillä on joukko dataa taulukkona ja tarvitsemme jonkinlaista **ymmärrystä** tai **näkemyksiä** tästä datasta, kuten jakaumaa, arvojen välistä korrelaatiota, jne. Data-analyysissä on usein tarpeen tehdä alkuperäiselle datalle muutoksia, joita seuraa visualisointi. Molemmat vaiheet voidaan helposti tehdä Pythonilla.
 
 Pythonissa on kaksi eniten käytettyä kirjastoa, jotka auttavat käsittelemään taulukkodataa:
+
 * **[Pandas](https://pandas.pydata.org/)** antaa sinun käsitellä niin kutsuttuja **Dataframeja**, jotka ovat analoogisia relaatiotietokannan tauluille. Voit käyttää nimettyjä sarakkeita ja suorittaa erilaisia operaatioita riveillä, sarakkeilla ja dataframella yleisesti.
 * **[Numpy](https://numpy.org/)** on kirjasto **tensoreiden**, eli moniulotteisten **taulukoiden** käsittelyyn. Taulukolla on samantyyppisiä arvoja, ja se on yksinkertaisempi kuin dataframe, mutta tarjoaa enemmän matemaattisia operaatioita ja luo vähemmän ylikuormitusta.
 
 On myös pari muuta kirjastoa, jotka sinun kannattaa tuntea:
+
 * **[Matplotlib](https://matplotlib.org/)** on kirjasto datan visualisointiin ja kuvaajien piirtämiseen
 * **[SciPy](https://www.scipy.org/)** on kirjasto, jossa on lisätieteellisiä funktioita. Olemme törmänneet tähän kirjastoon jo puhuttaessa todennäköisyydestä ja tilastotieteestä
 
 Tässä on koodinpätkä, jonka tyypillisesti käytät näiden kirjastojen tuomiseksi Python-ohjelman alkuun:
+
 ```python
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy import ... # sinun täytyy määrittää tarkat alipaketit, joita tarvitset
+from scipy import stats
 ``` 
 
 Pandas-kirjasto perustuu muutamaan peruskäsitteeseen.
@@ -66,46 +73,58 @@ print(f"Length of index is {len(idx)}")
 items_sold = pd.Series(np.random.randint(25,50,size=len(idx)),index=idx)
 items_sold.plot()
 ```
+
 ![Aikasarjakuva](../../../../translated_images/fi/timeseries-1.80de678ab1cf727e.webp)
 
 Oletetaan, että joka viikko järjestämme kaveriporukalle juhlat, ja otamme ylimääräiset 10 pakettia jäätelöä juhlia varten. Voimme luoda toisen seriesin, jonka indeksi on viikko, näyttämään tämän:
+
 ```python
 additional_items = pd.Series(10,index=pd.date_range(start_date,end_date,freq="W"))
 ```
+
 Kun lisäämme kaksi seriesiä yhteen, saamme kokonaismäärän:
+
 ```python
 total_items = items_sold.add(additional_items,fill_value=0)
 total_items.plot()
 ```
+
 ![Aikasarjakuva](../../../../translated_images/fi/timeseries-2.aae51d575c55181c.webp)
 
-> **Huomaa**, ettemme käytä yksinkertaista syntaksia `total_items+additional_items`. Jos käyttäisimme, saisimme paljon `NaN` (*Not a Number*) arvoja tuloksena olevalle seriesille. Tämä johtuu siitä, että `additional_items` -seriesissä puuttuu joitakin indeksejä, ja kun lasketaan yhteen NaN:n kanssa, tuloksena on NaN. Siksi meidän täytyy määrittää `fill_value` -parametri yhteenlaskussa.
+> **Huomaa** että `items_sold + additional_items` tuottaisi `NaN` (*ei-luku*) päivinä, joilta `additional_items`. pandas kohdistaa kaksi Series-oliota päivämäärätunnisteiden perusteella. Tässä `fill_value=0` on sopiva, koska viikoittaisen merkinnän puuttuminen tarkoittaa nollaa ylimääräistä pakkausta, ei tuntematonta myyntimäärää.
 
 Aikasarjojen kanssa voimme myös **uudelleenotantaa (resample)** seriesia eri aikaväleillä. Esimerkiksi, jos haluamme laskea kuukausittaiset keskimääräiset myyntimäärät, voimme käyttää seuraavaa koodia:
+
 ```python
-monthly = total_items.resample("1M").mean()
+monthly = total_items.resample("1ME").mean()
 ax = monthly.plot(kind='bar')
 ```
+
 ![Kuukausittaiset aikasarjan keskiarvot](../../../../translated_images/fi/timeseries-3.f3147cbc8c624881.webp)
 
 ### DataFrame
 
 DataFrame on pohjimmiltaan useiden samankaltaisten indeksoitujen seriesien kokoelma. Voimme yhdistää useita serieseitä yhdeksi DataFrameksi:
+
 ```python
 a = pd.Series(range(1,10))
-b = pd.Series(["I","like","to","play","games","and","will","not","change"],index=range(0,9))
+b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
+
 Tämä luo vaakasuoran taulukon, joka näyttää tältä:
+
 |     | 0   | 1    | 2   | 3   | 4      | 5   | 6      | 7    | 8    |
 | --- | --- | ---- | --- | --- | ------ | --- | ------ | ---- | ---- |
 | 0   | 1   | 2    | 3   | 4   | 5      | 6   | 7      | 8    | 9    |
 | 1   | I   | like | to  | use | Python | and | Pandas | very | much |
 
 Voimme myös käyttää Serieseitä sarakkeina, ja nimetä sarakkeet sanakirjan avulla:
+
 ```python
 df = pd.DataFrame({ 'A' : a, 'B' : b })
 ```
+
 Tämä antaa meille taulukon, joka näyttää tältä:
 
 |     | A   | B      |
@@ -121,9 +140,11 @@ Tämä antaa meille taulukon, joka näyttää tältä:
 | 8   | 9   | much   |
 
 **Huomaa**, että voimme myös saada tämän taulukon muodon kääntämällä edellisen taulukon, esimerkiksi kirjoittamalla
+
 ```python
 df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 ```
+
 Tästä `.T` tarkoittaa DataFramen transponointia, eli rivien ja sarakkeiden vaihtamista, ja `rename` operaatiolla voimme nimetä sarakkeet uudelleen vastaamaan edellistä esimerkkiä.
 
 Tässä muutamia tärkeimpiä operaatioita, joita voimme tehdä DataFrameillä:
@@ -135,17 +156,22 @@ Tässä muutamia tärkeimpiä operaatioita, joita voimme tehdä DataFrameillä:
 > **Huom**: Suodatus toimii seuraavasti. Lauseke `df['A']<5` palauttaa boole-tyyppisen seriesin, joka ilmaisee onko ehto `True` vai `False` kullekin alkuperäisen seriesin `df['A']` alkiolle. Kun tätä boole-seriesiä käytetään indeksinä, se palauttaa DataFramesta niiden rivien osajoukon, joille ehto on tosi. Siksi ei ole mahdollista käyttää mielivaltaista Pythonin boolean lauseketta, esimerkiksi `df[df['A']>5 and df['A']<7]` olisi virheellinen. Sen sijaan pitää käyttää erityistä `&` operaatiota boolean-seriesien välillä, kirjoittaen `df[(df['A']>5) & (df['A']<7)]` (*sulkeet ovat tärkeitä tässä*).
 
 **Uusien laskettavien sarakkeiden luominen**. Voimme helposti luoda uusia laskettavia sarakkeita DataFrameemme intuitiivisella lausekkeella kuten:
+
 ```python
 df['DivA'] = df['A']-df['A'].mean() 
 ``` 
+
 Tämä esimerkki laskee sarakkeen A poikkeaman sen keskiarvosta. Käytännössä laskemme seriesin ja asetamme sen vasemmalle puolelle, jolloin syntyy uusi sarake. Tämän vuoksi emme voi käyttää operaatioita, jotka eivät ole yhteensopivia seriesin kanssa, esimerkiksi alla oleva koodi on väärin:
+
 ```python
 # Väärä koodi -> df['ADescr'] = "Low" jos df['A'] < 5 muuten "Hi"
 df['LenB'] = len(df['B']) # <- Väärä tulos
 ``` 
+
 Viimeinen esimerkki, vaikka syntaksillisesti oikea, antaa väärän tuloksen, koska se asettaa sarakkeen B pituuden arvoon kaikille riveille, eikä yksittäisten alkioiden pituuksiin kuten tarkoitimme.
 
 Jos tarvitsemme monimutkaisempia laskutoimituksia, voimme käyttää `apply` funktiota. Viimeinen esimerkki voidaan kirjoittaa näin:
+
 ```python
 df['LenB'] = df['B'].apply(lambda x : len(x))
 # tai
@@ -167,20 +193,25 @@ Operaatioiden jälkeen päädymme seuraavaan DataFrameen:
 | 8   | 9   | much   | 4.0  | 4    |
 
 **Rivien valinta numeroiden perusteella** onnistuu käyttämällä `iloc`-rakennetta. Esimerkiksi, valitaksemme ensimmäiset 5 riviä DataFramesta:
+
 ```python
 df.iloc[:5]
 ```
 
 **Ryhmittely** on yleinen tapa saada vastaava tulos kuin Excelin *pivot-taulukot*. Oletetaan, että haluamme laskea sarakkeen `A` keskiarvon kullekin arvolle sarakkeessa `LenB`. Silloin voimme ryhmitellä DataFramen `LenB` mukaan ja kutsua `mean`-funktiota:
+
 ```python
 df.groupby(by='LenB')[['A','DivA']].mean()
 ```
+
 Jos tarvitsemme sekä keskiarvon että ryhmän jäsenten lukumäärän, voimme käyttää monimutkaisempaa `aggregate`-funktiota:
+
 ```python
 df.groupby(by='LenB') \
  .aggregate({ 'DivA' : len, 'A' : lambda x: x.mean() }) \
  .rename(columns={ 'DivA' : 'Count', 'A' : 'Mean'})
 ```
+
 Tämä antaa seuraavan taulukon:
 
 | LenB | Count | Mean     |
@@ -193,11 +224,12 @@ Tämä antaa seuraavan taulukon:
 
 ### Datan hankinta
 
+Olemme nähneet, miten Series- ja DataFrame-objekteja muodostetaan Python-objekteista. Dataa voi tuoda myös CSV-tiedostosta. Lataa tähän oppituntihakemistoon sisältyvä hunajadatasetti suorittamalla:
 
-Olemme nähneet, kuinka helppoa on rakentaa Series- ja DataFrame-rakenteita Python-olioista. Kuitenkin data tulee yleensä tekstimuotoisena tiedostona tai Excel-taulukkona. Onneksi Pandas tarjoaa meille yksinkertaisen tavan ladata dataa levyltä. Esimerkiksi CSV-tiedoston lukeminen on näin yksinkertaista:
 ```python
-df = pd.read_csv('file.csv')
+df = pd.read_csv('../../data/honey.csv')
 ```
+
 Näemme lisää esimerkkejä datan lataamisesta, mukaan lukien datan hakeminen ulkoisilta verkkosivuilta, kohdassa "Haaste"
 
 
@@ -211,7 +243,7 @@ Tämä yleiskatsaus kattaa Pandasin tärkeimmät käsitteet, mutta kirjasto on h
 
 ## 🚀 Haaste 1: COVID-leviämisen analysointi
 
-Ensimmäisenä ongelmana keskitymme COVID-19-epidemian leviämisen mallintamiseen. Tätä varten käytämme tietoa tartunnan saaneiden määrästä eri maissa, jota tarjoaa [Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE) [Johns Hopkins Universityssä](https://jhu.edu/). Aineisto on saatavilla [tässä GitHub-repositoriossa](https://github.com/CSSEGISandData/COVID-19).
+Tutki ensin **historiallisesti ilmoitettuja COVID-19-tapauksia**, käyttäen mukana toimitettua Johns Hopkins CSSE -aineistokopiota, joka kattaa **22. tammikuuta–15. kesäkuuta 2020**. Ylävirran [repositorio](https://github.com/CSSEGISandData/COVID-19) lopetti päivittäiset päivitykset 10. maaliskuuta 2023. Nämä ovat ilmoitettuja lukumääriä, eivät kaikkia tartuntoja tai ajantasaista seurantaa. Muistikirja tulostaa aikavälinsä ja lukee paikallisen väestöhakemiston, joten oletusanalyysi toimii ilman verkkoyhteyttä.
 
 Koska haluamme näyttää, miten dataa käsitellään, kutsumme sinut avaamaan [`notebook-covidspread.ipynb`](notebook-covidspread.ipynb) ja lukemaan sen alusta loppuun. Voit myös suorittaa soluja ja tehdä joitakin haasteita, jotka olemme jättäneet sinulle lopuksi.
 
@@ -223,17 +255,17 @@ Koska haluamme näyttää, miten dataa käsitellään, kutsumme sinut avaamaan [
 
 Vaikka data tulee hyvin usein taulukkomuodossa, joissakin tapauksissa meidän täytyy käsitellä vähemmän strukturoitua dataa, kuten tekstiä tai kuvia. Tässä tapauksessa voidaksemme soveltaa yllä näkemäämme datankäsittelyä, meidän täytyy jotenkin **uoria** strukturoitua dataa. Tässä muutama esimerkki:
 
-* Avainsanojen uuttaminen tekstistä ja niiden esiintymistiheyden tarkastelu
-* Neuroverkkojen käyttö objektien tiedon uuttamiseen kuvista
-* Tietojen saaminen ihmisten tunteista videokuvasta
+* Avainsanojen poimiminen tekstistä ja sen tarkasteleminen, kuinka usein niitä esiintyy
+* Neuroverkkojen käyttäminen kuvassa olevia kohteita koskevien tietojen poimimiseen
+* Kuvan mittojen tai kohteiden tunnisteiden poimiminen samalla, kun tarkistetaan käyttöoikeudet ja epävarmuus
 
 ## 🚀 Haaste 2: COVID-tutkimuspapereiden analysointi
 
-Tässä haasteessa jatkamme COVID-pandemian aiheen parissa ja keskitymme tieteellisten tutkimuspapereiden käsittelyyn. On olemassa [CORD-19 Dataset](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge), jossa on yli 7000 (kirjoitushetkellä) COVIDiin liittyvää paperia metatiedon ja tiivistelmien kanssa (ja noin puolella niistä on myös kokoteksti saatavilla).
+Harjoittele tekstinkäsittelyä kahdeksalla **keksityllä tiivistelmällä** jotka on upotettu muistikirjaan. Tämä pieni, tietovaraston lisenssin alainen testiaineisto tekee oletusharjoituksesta toistettavan ilman suurta latausta. Se ei ole todellinen biolääketieteellinen korpus, eikä sen perusteella voi antaa hoitosuosituksia.
 
-Täydellinen esimerkki tästä aineistosta analysoinnista käyttäen [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health/?WT.mc_id=academic-77958-bethanycheum) kognitiivista palvelua on kuvattu [tässä blogikirjoituksessa](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). Käymme läpi yksinkertaistetun version tästä analyysistä.
+Valinnaisessa todellisen datan polussa käytetään historiallista [CORD-19-aineistoa](https://github.com/allenai/cord19). Sen viimeinen julkaisu oli **2. kesäkuuta 2022**, , jolloin ylläpitäjien mukaan aineistossa oli yli miljoona indeksoitua artikkelia. Hanki `metadata.csv` virallisista julkaisuohjeista tai Kagglesta (rekisteröityminen voi olla tarpeen), tarkista aineisto ja yksittäisten artikkelien lisenssit sekä määritä `CORD19_METADATA` paikallisen CSV-tiedoston poluksi. Kirjaa lähteen URL-osoite, julkaisupäivä, tavukoko ja SHA-256-tiiviste. Viimeisen täydellisen arkiston kooksi ilmoitetaan **18,7 Gt**; älä lataa kokotekstejä pelkästään metatietojen saamiseksi. Ulkoista latausta ei tehdä automaattisesti.
 
-> **HUOMIO**: Emme tarjoa tätä aineistoa kopiona osana tätä repositoriota. Sinun täytyy ensin ladata [`metadata.csv`](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv) tiedosto [tästä Kaggle-datasta](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge). Kaggle-tilin luonti saattaa olla tarpeen. Voit myös ladata aineiston rekisteröitymättä [täältä](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html), mutta sieltä saat kaikki kokotekstit lisäksi metadata-tiedostoon.
+Molemmat polut edellyttävät `abstract` ja `publish_time` sarakkeita. Puuttuvat tiivistelmät tulkitaan tyhjiksi teksteiksi; jäsentymättömistä päivämääristä ilmoitetaan, ja ne jätetään pois päivämääräperusteisista analyyseistä, mutta ei kaikista termilaskennoista. Muistikirja laskee kokonaisten sanojen maininnat ja tuottaa **11 × 7:n epänegatiivisen yhteisesiintymämatriisin**. Yhteismaininta ei ole näyttöä siitä, että lääke hoitaa sairautta; kieltomuodot, julkaisuharha ja julkaisumäärien muuttuminen ovat merkityksellisiä. Tammikuun lukemia ei poisteta kuvaajien silottamiseksi.
 
 Avaa [`notebook-papers.ipynb`](notebook-papers.ipynb) ja lue se kokonaan. Voit myös suorittaa soluja ja tehdä joitakin haasteita, jotka olemme jättäneet sinulle lopuksi.
 
@@ -243,15 +275,13 @@ Avaa [`notebook-papers.ipynb`](notebook-papers.ipynb) ja lue se kokonaan. Voit m
 
 Viime aikoina on kehitetty hyvin tehokkaita tekoälymalleja, jotka antavat meille ymmärrystä kuvista. Monia tehtäviä voidaan ratkaista valmiiksi koulutetuilla neuroverkoilla tai pilvipalveluilla. Esimerkkejä ovat:
 
-* **Kuvien luokittelu**, joka auttaa luokittelemaan kuvan ennalta määriteltyihin luokkiin. Voit helposti kouluttaa oman kuvien luokittelumallisi palveluilla kuten [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum)
-* **Objektien havaitseminen**, jolla tunnistetaan erilaisia objekteja kuvasta. Palvelut kuten [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum) voivat tunnistaa useita yleisiä objekteja, ja voit kouluttaa [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum) mallin tunnistamaan erityisiä kiinnostuksen kohteita.
-* **Kasvojen havaitseminen**, mukaan lukien iän, sukupuolen ja tunteiden tunnistus. Tämä onnistuu [Face API:n](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum) avulla.
+* **Kuvan luokittelu** määrittää kuvalle ennalta määritetyn luokan.
+* **Kohteiden tunnistus** paikantaa kohteet ja ennustaa niiden luokat.
+* **Kasvojen havaitseminen** paikantaa kasvot; se eroaa henkilön tunnistamisesta eikä määritä henkilön tunnetilaa, sukupuoli-identiteettiä tai ikää.
 
-Näitä pilvipalveluja voidaan kutsua [Python SDK:iden](https://docs.microsoft.com/samples/azure-samples/cognitive-services-python-sdk-samples/cognitive-services-python-sdk-samples/?WT.mc_id=academic-77958-bethanycheum) kautta, joten ne voidaan helposti integroida data-analyysityöhön.
+Nämä ovat valinnaisia käsitteitä, eivät edellytys pilvipalvelun käyttöönotolle. [AI for Beginners -kurssin konenäköä käsittelevät oppitunnit](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/4-ComputerVision) tarjoavat täydentävän käsitteellisen opintopolun. Tämä kurssi säilyttää klassisen datatieteen ja Azure Machine Learningin myöhempiä pilviharjoituksia varten.
 
-Tässä muutamia esimerkkejä kuvadatalähteiden tutkimisesta:
-* Blogikirjoituksessa [How to Learn Data Science without Coding](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/) tutkimme Instagram-kuvia ja yritämme ymmärtää, mikä saa ihmiset antamaan enemmän tykkäyksiä kuvalle. Ensin uimme mahdollisimman paljon tietoa kuvista käyttäen [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum) -palvelua, ja sitten käytämme [Azure Machine Learning AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum) rakentamaan tulkinnanvaraista mallia.
-* [Facial Studies Workshopissa](https://github.com/CloudAdvocacy/FaceStudies) käytämme [Face API:a](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum) uimaan ihmisten tunteita valokuvista tapahtumista, jotta voisimme yrittää ymmärtää, mikä tekee ihmiset onnellisiksi.
+**Palvelua koskeva huomautus (tarkistettu joulukuussa 2026):** Face API:n [attribuutteja koskeva dokumentaatio](https://learn.microsoft.com/en-us/azure/ai-services/face/concept-face-detection) kertoo, että tunne- ja sukupuoliominaisuudet on poistettu käytöstä ja ikään liittyviä ominaisuuksia on rajoitettu. Älä noudata vanhempia työpajoja, joissa luvataan rajoittamatonta päättelyä. Tarkista [nykyinen yleiskatsaus](https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity) ja [rajoitetun pääsyn käytäntö](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/limited-access-identity) ennen biometrisen palvelun harkitsemista. Tunnistusominaisuuksiin liittyy kelpoisuus- ja hyväksyntävaatimuksia. Hanki asianmukainen suostumus, minimoi tietojen säilytysaika äläkä päättele ihmisten sisäisiä tunnetiloja ulkonäön perusteella.
 
 ## Yhteenveto
 
@@ -262,13 +292,33 @@ Olipa sinulla jo strukturoitua tai strukturoimatonta dataa, Pythonin avulla voit
 ## Kertaus & Itsestä oppiminen
 
 **Kirjat**
+
 * [Wes McKinney. Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython](https://www.amazon.com/gp/product/1491957662)
 
 **Verkkoresurssit**
-* Virallinen [10 minuuttia Pandasiin](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) -opetus
-* [Dokumentaatio Pandas Visualisoinnista](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+
+* Virallinen [10 minuuttia Pandasiin](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) opas
+* [Pandas-visualisoinnin dokumentaatio](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+* [Koneoppimista aloittelijoille: datan valmistelu regressiota varten](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) yhdistää nämä taulukot ja kuvaajat klassiseen ennustamiseen; se on täydentävää materiaalia, ei tämän oppitunnin korvike.
+
+### Asennus ja viitetulokset
+
+Käytä juurihakemiston [asennusopasta](../../INSTALLATION.md) ja vaatimuksia, ja suorita sitten Python-muistikirjoja tästä oppituntihakemistosta. Mikään muistikirja ei asenna paketteja. Perusryhmittelyesimerkissä valitaan numeeriset `A` ja `DivA` sarakkeet nimenomaisesti; ryhmien lukumäärien summa on yhdeksän. `ME` on kuukauden lopun uudelleennäytteistystaajuus. COVID- ja synteettisten artikkelien polut eivät vaadi verkkoyhteyttä.
+
+Valinnainen [R-muistikirja](R/notebook.ipynb) käyttää R-ydintä ja `dplyr`, `ggplot2`, `lubridate`, `xts`, `stringr`, ja `repr` paketteja. Suorita se hakemistosta `R`; siinä käytetään generoituja tietoja, eikä sitä validoida Python-ajossa. Asenna R-riippuvuudet muistikirjan ulkopuolella R-ympäristösi ohjeiden mukaisesti.
+
+Kun `Rscript` ja nämä kuusi pakettia ovat jo saatavilla, suorita asennukseton validointitarkistus repositorion juuresta:
+
+```shell
+python 2-Working-With-Data/tests/validate_r.py
+```
+
+Suoritusohjelma käyttää vain Pythonin vakiokirjastoa kaikkien R-koodisolujen poimimiseen muuttumattomina ja käynnistää `Rscript --vanilla` tämän muistikirjan `R` hakemistoa työhakemistona. Se tarkistaa karkausvuosien päivämäärät, 52 sunnuntailisäystä, puuttuvien arvojen käsittelyn, kuukausikeskiarvot ja ryhmäkeskiarvot/lukumäärät sekä viisi yksisivuista PDF-kuvaajaa. Näkyvät ggplot-lausekkeet tulostetaan erikseen muistikirjan näyttötapaa vastaavasti. Ohjelma ei täytä harjoituksia, asenna paketteja eikä muokkaa muistikirjaa.
+
+Artefaktit tallennetaan yksilölliseen alihakemistoon sijainnissa `2-Working-With-Data/tests/artifacts`; käytä `--output-dir <directory>` Jos R tai tarvittavat paketit puuttuvat, raportoidaan **BLOCKED** ja palautetaan nollasta poikkeava tilakoodi; kyse ei ole hyväksytystä tuloksesta. Suoritukselle on asetettu 180 sekunnin aikakatkaisu. Rakennetestit voidaan suorittaa ilman R:ää komennolla `python -m unittest discover -s 2-Working-With-Data/tests -p test_r_runner.py -v`, mutta ne **eivät** osoita, että R-esimerkit suoritetaan.
 
 **Pythonin oppiminen**
+
 * [Opi Pythonia hauskalla tavalla Turtle Graphicsin ja Fraktaalien avulla](https://github.com/shwars/pycourse)
 * [Ota ensiaskeleet Pythonissa](https://docs.microsoft.com/learn/paths/python-first-steps/?WT.mc_id=academic-77958-bethanycheum) Opintopolku Microsoft Learnissä (http://learn.microsoft.com/?WT.mc_id=academic-77958-bethanycheum)
 

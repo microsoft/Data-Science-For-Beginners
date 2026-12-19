@@ -1,91 +1,118 @@
-# Bevezetés az adatkutatásba a felhőben
+# Bevezetés a felhőalapú adattudományba
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/17-DataScience-Cloud.0df76ac874805c14.webp)|
+|![ Vázlatrajz készítője: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Adatkutatás a felhőben: Bevezetés - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Adattudomány a felhőben: Bevezetés – _Vázlatrajz készítője: [@nitya](https://twitter.com/nitya)_ |
 
-Ebben a leckében megismerheted a felhő alapelveit, majd megtudhatod, miért lehet érdekes számodra a felhőszolgáltatások használata adatkutatási projektjeid futtatásához. Végül néhány példát is megnézünk, amelyek a felhőben futtatott adatkutatási projekteket mutatnak be.
+
+Ebben a leckében megismered a felhő alapelveit, majd azt, hogy miért lehet érdekes felhőszolgáltatásokat használnod adattudományi projektjeid futtatásához. Néhány példát is megnézünk felhőben futtatott adattudományi projektekre. 
+
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/32)
 
+
 ## Mi az a felhő?
 
-A felhő, vagy felhőalapú számítástechnika, az interneten keresztül elérhető, széles körű, igény szerinti számítástechnikai szolgáltatások biztosítása, amelyeket egy infrastruktúra üzemeltet. A szolgáltatások közé tartoznak például a tárhelyek, adatbázisok, hálózatok, szoftverek, analitikai és intelligens szolgáltatások.
+A felhő vagy felhőalapú számítástechnika az interneten keresztül elérhető infrastruktúrán üzemeltetett, használatalapú díjazású számítástechnikai szolgáltatások széles körének biztosítását jelenti. A szolgáltatások közé tartoznak többek között a tárolási, adatbázis-, hálózati, szoftveres, elemzési és intelligens megoldások. 
 
-Általában megkülönböztetjük a nyilvános, privát és hibrid felhőket az alábbiak szerint:
+A nyilvános, a privát és a hibrid felhőt általában a következőképpen különböztetjük meg: 
 
-* Nyilvános felhő: egy harmadik fél által üzemeltetett felhőszolgáltató tulajdonában van, amely számítástechnikai erőforrásait az interneten keresztül a nyilvánosság számára biztosítja.
-* Privát felhő: kizárólag egyetlen vállalkozás vagy szervezet által használt felhőalapú számítástechnikai erőforrásokat jelenti, amelyeket egy privát hálózaton üzemeltetnek.
-* Hibrid felhő: a hibrid felhő egy olyan rendszer, amely a nyilvános és privát felhőket kombinálja. A felhasználók helyszíni adatközpontot választanak, miközben lehetővé teszik az adatok és alkalmazások futtatását egy vagy több nyilvános felhőben.
+* Nyilvános felhő: egy külső felhőszolgáltató tulajdonában és üzemeltetésében áll, amely az interneten keresztül teszi elérhetővé számítási erőforrásait a nyilvánosság számára. 
+* Privát felhő: olyan felhőalapú számítástechnikai erőforrásokra utal, amelyeket kizárólag egyetlen vállalat vagy szervezet használ, és amelyek szolgáltatásait, illetve infrastruktúráját privát hálózaton tartják fenn. 
+* Hibrid felhő: összekapcsolja a privát felhőt vagy a helyszíni infrastruktúrát a nyilvános felhő szolgáltatásaival, így a szervezetek maguk választhatják meg, hol legyenek az egyes munkaterhelések és adatok.
 
-A legtöbb felhőalapú számítástechnikai szolgáltatás három kategóriába sorolható: infrastruktúra mint szolgáltatás (IaaS), platform mint szolgáltatás (PaaS) és szoftver mint szolgáltatás (SaaS).
+A felhőalapú számítástechnikai szolgáltatások többsége három kategóriába sorolható: infrastruktúra mint szolgáltatás (IaaS), platform mint szolgáltatás (PaaS) és szoftver mint szolgáltatás (SaaS).
 
-* Infrastruktúra mint szolgáltatás (IaaS): a felhasználók IT-infrastruktúrát bérelnek, például szervereket és virtuális gépeket (VM-eket), tárhelyet, hálózatokat, operációs rendszereket.
-* Platform mint szolgáltatás (PaaS): a felhasználók egy környezetet bérelnek szoftveralkalmazások fejlesztéséhez, teszteléséhez, szállításához és kezeléséhez. Nem kell aggódniuk a szerverek, tárhelyek, hálózatok és adatbázisok alapinfrastruktúrájának beállítása vagy kezelése miatt.
-* Szoftver mint szolgáltatás (SaaS): a felhasználók igény szerint, általában előfizetéses alapon férnek hozzá szoftveralkalmazásokhoz az interneten keresztül. Nem kell aggódniuk a szoftveralkalmazás üzemeltetése és kezelése, az alapinfrastruktúra vagy a karbantartás, például a szoftverfrissítések és biztonsági javítások miatt.
+* Infrastruktúra mint szolgáltatás (IaaS): a felhasználók informatikai infrastruktúrát bérelnek, például szervereket és virtuális gépeket (VM-eket), tárhelyet, hálózatokat és operációs rendszereket 
+* Platform mint szolgáltatás (PaaS): a felhasználók szoftveralkalmazások fejlesztéséhez, teszteléséhez, üzembe helyezéséhez és kezeléséhez bérelnek környezetet. Nem kell foglalkozniuk a fejlesztéshez szükséges mögöttes infrastruktúra – a szerverek, a tárhely, a hálózat és az adatbázisok – beállításával vagy kezelésével. 
+* Szoftver mint szolgáltatás (SaaS): a felhasználók igény szerint, jellemzően előfizetéses alapon férnek hozzá szoftveralkalmazásokhoz az interneten keresztül. Nem kell foglalkozniuk az alkalmazás üzemeltetésével és kezelésével, a mögöttes infrastruktúrával, illetve a karbantartással, például a szoftverfrissítésekkel és a biztonsági javításokkal. 
 
 A legnagyobb felhőszolgáltatók közé tartozik az Amazon Web Services, a Google Cloud Platform és a Microsoft Azure.
 
-## Miért válasszuk a felhőt az adatkutatáshoz?
+A felelősség megoszlik: még akkor is, ha a szolgáltató kezeli a szervereket és a szoftverek
+frissítéseit, neked kell gondoskodnod a megfelelő adathozzáférési engedélyekről, a hozzáférés-vezérlésről,
+a konfigurációról és az adatmegőrzéssel kapcsolatos döntésekről. A használatalapú díjazás nem jelent költési korlátot.
+A tárhelyért és a létrehozott következtetési végpontért akkor is fizetni kellhet, ha éppen nem fut tanítási
+feladat.
 
-A fejlesztők és IT-szakemberek számos okból döntenek a felhő használata mellett, többek között az alábbiak miatt:
+## Miért válasszuk a felhőt az adattudományhoz? 
 
-* Innováció: alkalmazásaidat felhőszolgáltatók által létrehozott innovatív szolgáltatások integrálásával teheted hatékonyabbá.
-* Rugalmasság: csak azokat a szolgáltatásokat fizeted, amelyekre szükséged van, és széles körű szolgáltatások közül választhatsz. Általában igény szerint fizetsz, és a szolgáltatásokat az igényeidhez igazíthatod.
-* Költségvetés: nem kell kezdeti beruházásokat végezned hardverek és szoftverek vásárlására, helyszíni adatközpontok beállítására és üzemeltetésére, csak azt fizeted, amit használsz.
-* Skálázhatóság: az erőforrásaid a projekt igényei szerint skálázhatók, ami azt jelenti, hogy alkalmazásaid több vagy kevesebb számítási kapacitást, tárhelyet és sávszélességet használhatnak, külső tényezőkhöz igazodva bármikor.
-* Produktivitás: az üzletedre koncentrálhatsz, ahelyett hogy olyan feladatokkal töltenéd az időt, amelyeket mások is kezelhetnek, például adatközpontok kezelésével.
-* Megbízhatóság: a felhőalapú számítástechnika számos módot kínál az adatok folyamatos biztonsági mentésére, és katasztrófa-helyreállítási terveket állíthatsz fel, hogy vállalkozásod és szolgáltatásaid válság idején is működjenek.
-* Biztonság: olyan irányelvek, technológiák és ellenőrzések előnyeit élvezheted, amelyek erősítik projekted biztonságát.
+A fejlesztők és az informatikai szakemberek számos okból választják a felhő használatát, többek között az alábbiak miatt:
 
-Ezek a leggyakoribb okok, amiért sokan a felhőszolgáltatások használata mellett döntenek. Most, hogy jobban megértettük, mi a felhő és mik az előnyei, nézzük meg konkrétabban, hogyan segíthet a felhő az adatkutatók és adatfejlesztők munkájában, valamint az általuk szembesülő kihívások kezelésében:
+* Innováció: közvetlenül beépítheted az alkalmazásaidba a felhőszolgáltatók által létrehozott innovatív szolgáltatásokat, így bővítheted az alkalmazásaid képességeit.
+* Rugalmasság: csak az általad igénybe vett szolgáltatásokért fizetsz, és széles kínálatból választhatsz. Általában használatarányosan fizetsz, és a változó igényeidhez igazíthatod a szolgáltatásokat. 
+* Költségkeret: nem kell kezdeti beruházást fordítanod hardver és szoftver beszerzésére, illetve helyszíni adatközpontok létrehozására és működtetésére; csak azért fizetsz, amit használsz. 
+* Skálázhatóság: az erőforrásaid a projekt igényeihez igazíthatók. Ez azt jelenti, hogy az alkalmazásaid a külső körülményekhez alkalmazkodva bármikor több vagy kevesebb számítási kapacitást, tárhelyet és sávszélességet használhatnak. 
+* Hatékonyság: az üzleti tevékenységedre összpontosíthatsz, és nem kell olyan feladatokra időt fordítanod, amelyeket más is elvégezhet, például az adatközpontok kezelésére. 
+* Megbízhatóság: a felhőalapú számítástechnika számos lehetőséget kínál az adatok folyamatos biztonsági mentésére, és katasztrófa-helyreállítási terveket is készíthetsz, hogy vállalkozásod és szolgáltatásaid válsághelyzetben is működjenek.
+* Biztonság: olyan irányelvekből, technológiákból és vezérlőeszközökből profitálhatsz, amelyek erősítik a projekted biztonságát. 
 
-* Nagy mennyiségű adat tárolása: ahelyett, hogy nagy szervereket vásárolnál, kezelnél és védenél, az adatokat közvetlenül a felhőben tárolhatod, például az Azure Cosmos DB, Azure SQL Database és Azure Data Lake Storage megoldásokkal.
-* Adatintegráció végrehajtása: az adatintegráció az adatkutatás alapvető része, amely lehetővé teszi az adatgyűjtésből a cselekvésre való áttérést. A felhőben kínált adatintegrációs szolgáltatásokkal különböző forrásokból származó adatokat gyűjthetsz, alakíthatsz át és integrálhatsz egyetlen adattárházba, például a Data Factory segítségével.
-* Adatok feldolgozása: nagy mennyiségű adat feldolgozása jelentős számítási kapacitást igényel, és nem mindenki fér hozzá elég erős gépekhez. Ezért sokan közvetlenül a felhő hatalmas számítási kapacitását használják megoldásaik futtatásához és telepítéséhez.
-* Adat-analitikai szolgáltatások használata: felhőszolgáltatások, mint például az Azure Synapse Analytics, Azure Stream Analytics és Azure Databricks segítenek az adatokból cselekvési lehetőségeket nyerni.
-* Gépi tanulás és adatintelligencia szolgáltatások használata: ahelyett, hogy mindent a nulláról kezdenél, használhatod a felhőszolgáltató által kínált gépi tanulási algoritmusokat, például az AzureML szolgáltatást. Emellett kognitív szolgáltatásokat is használhatsz, mint például beszéd szöveggé alakítása, szöveg beszéddé alakítása, számítógépes látás és még sok más.
+ Íme néhány a leggyakoribb okok közül, amelyek miatt az emberek a felhőszolgáltatások használata mellett döntenek. Most, hogy jobban értjük, mi a felhő, és melyek a legfontosabb előnyei, nézzük meg közelebbről az adattudósok és az adatokkal dolgozó fejlesztők feladatait, valamint azt, hogyan segíthet nekik a felhő az előttük álló kihívások leküzdésében: 
 
-## Példák adatkutatásra a felhőben
+* Nagy mennyiségű adat tárolása: ahelyett, hogy nagyméretű szervereket vásárolnál, kezelnél és védenél, közvetlenül a felhőben tárolhatod az adataidat olyan megoldásokkal, mint az Azure Cosmos DB, az Azure SQL Database és az Azure Data Lake Storage.
+* Adatintegráció végrehajtása: az adatintegráció az adattudomány fontos része, amely lehetővé teszi, hogy az adatgyűjtéstől eljuss a cselekvésig. A felhőben elérhető adatintegrációs szolgáltatásokkal különböző forrásokból gyűjthetsz, alakíthatsz át és egyesíthetsz adatokat egyetlen adattárházban, például a Data Factory használatával. 
+* Adatok feldolgozása: a nagy mennyiségű adat feldolgozásához jelentős számítási kapacitás szükséges, és nem mindenkinek van ehhez elegendően nagy teljesítményű gépe. Ezért választják sokan azt, hogy közvetlenül a felhő hatalmas számítási kapacitását használják megoldásaik futtatására és üzembe helyezésére. 
+* Adatelemzési szolgáltatások használata: az olyan felhőszolgáltatások, mint az Azure Synapse Analytics, az Azure Stream Analytics és az Azure Databricks, segítenek az adatokból hasznosítható ismereteket nyerni. 
+* Gépi tanulási és adatinformációs szolgáltatások használata: ahelyett, hogy mindent a nulláról kezdenél, igénybe veheted a felhőszolgáltató által kínált gépi tanulási algoritmusokat, például az AzureML szolgáltatást. Emellett olyan kognitív szolgáltatásokat is használhatsz, mint a beszéd szöveggé és a szöveg beszéddé alakítása, a számítógépes látás és mások.
 
-Tegyük ezt kézzelfoghatóbbá néhány forgatókönyv bemutatásával.
+## Tanulási célok és előfeltételek
 
-### Valós idejű közösségi média érzelem-elemzés
-Kezdjük egy olyan forgatókönyvvel, amelyet gyakran tanulmányoznak azok, akik gépi tanulással foglalkoznak: valós idejű közösségi média érzelem-elemzés.
+Az adatéletciklusra építve magyarázd el, mikor hasznos a távoli számítási kapacitás/és tárhely,
+hasonlítsd össze a felhőszolgáltatások felelősségi köreit és költségeit, és határozd meg, mikor elegendő a helyi
+elemzés. Ez egy olvasmányokra és kutatásra épülő/lecke: nincs szükség fiókra, üzembe helyezésre
+vagy fizetős erőforrásokra. A következő két lecke az Azure Machine Learninggel és a hagyományos táblázatos gépi tanulással
+foglalkozik.
 
-Tegyük fel, hogy egy híroldalt üzemeltetsz, és szeretnéd kihasználni az élő adatokat, hogy megértsd, milyen tartalom érdekelheti olvasóidat. Ehhez létrehozhatsz egy programot, amely valós idejű érzelem-elemzést végez a Twitter bejegyzésein, az olvasóid számára releváns témákban.
+## Példák felhőalapú adattudományra 
 
-A kulcsfontosságú mutatók, amelyeket figyelni fogsz, a meghatározott témákhoz (hashtagekhez) kapcsolódó tweetek mennyisége és az érzelem, amelyet analitikai eszközök segítségével állapítanak meg.
+Tegyük kézzelfoghatóbbá mindezt néhány példa áttekintésével. 
+ 
+### Közösségi média hangulatelemzése valós időben
 
-A projekt létrehozásához szükséges lépések:
+Ez egy korábbi architektúra szemléltető ábrája, nem végrehajtható gyakorlat. A tananyag
+felülvizsgálatának időpontjában (2026. december 11-én), az élő X-/Twitter-adatokhoz külön
+ellenőrzött API-hozzáférésre, a felhasználási feltételek, az adatvédelem és/a hozzájárulás kérdésének mérlegelésére, valamint díjfizetésre lehet szükség. Az Azure streamelési
+erőforrások is költségekkel járhatnak. Ehhez a lecke kutatási
+feladatához ne hozz létre ilyen erőforrásokat; a megoldás megvitatásához használj megfelelő licenccel rendelkező statikus mintát.
 
-* Hozz létre egy eseményközpontot a bemeneti adatfolyamhoz, amely a Twitter adatait gyűjti.
-* Konfiguráld és indítsd el a Twitter kliens alkalmazást, amely a Twitter Streaming API-kat hívja.
-* Hozz létre egy Stream Analytics munkát.
-* Add meg a munka bemenetét és lekérdezését.
-* Hozz létre egy kimeneti tárolót, és add meg a munka kimenetét.
-* Indítsd el a munkát.
+Kezdjünk egy olyan példával, amelyet gyakran tanulmányoznak azok, akik most ismerkednek a gépi tanulással: a közösségi médiában megjelenő bejegyzések valós idejű hangulatelemzésével. 
+
+Tegyük fel, hogy egy híroldalt üzemeltetsz, és élő adatok segítségével szeretnéd megérteni, milyen tartalmak érdekelhetik az olvasóidat. Ehhez létrehozhatsz egy programot, amely valós időben elemzi a Twitter-bejegyzések hangulatát az olvasóid számára releváns témákban. 
+
+A vizsgált fő mutatók közé tartozik az egyes témákhoz kapcsolódó tweetek száma ((hashtagek)) és a hangulat, amelyet a megadott témákat elemző eszközök segítségével határoznak meg. 
+
+A projekt létrehozásához szükséges lépések a következők: 
+
+* Hozz létre egy eseményközpontot a Twitterről érkező adatfolyam fogadásához 
+* Állíts be és indíts el egy Twitter-kliensalkalmazást, amely meghívja a Twitter Streaming API-kat 
+* Hozz létre egy Stream Analytics-feladatot 
+* Add meg a feladat bemenetét és lekérdezését 
+* Hozz létre egy kimeneti célt, és add meg a feladat kimenetét 
+* Indítsd el a feladatot 
 
 A teljes folyamat megtekintéséhez nézd meg a [dokumentációt](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
 ### Tudományos cikkek elemzése
-Vegyünk egy másik példát egy projektre, amelyet [Dmitry Soshnikov](http://soshnikov.com), a tananyag egyik szerzője készített.
 
-Dmitry létrehozott egy eszközt, amely COVID-témájú cikkeket elemez. E projekt áttekintésével láthatod, hogyan hozhatsz létre egy eszközt, amely tudományos cikkekből nyer információkat, betekintést nyújt, és segíti a kutatókat a nagy mennyiségű cikk hatékony kezelésében.
+Nézzünk egy másik példát: ezt a projektet [Dmitry Soshnikov](http://soshnikov.com), a tananyag egyik szerzője készítette. 
 
-Nézzük meg a projekt különböző lépéseit:
-* Információk kinyerése és előfeldolgozása a [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) segítségével.
-* Az adatok párhuzamos feldolgozása az [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) használatával.
-* Információk tárolása és lekérdezése a [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) segítségével.
-* Interaktív irányítópult létrehozása az adatok felfedezéséhez és vizualizációjához a Power BI segítségével.
+Dmitry egy, a COVID-dal kapcsolatos tudományos cikkeket elemző eszközt hozott létre. A projekt áttekintésével megtudhatod, hogyan készíthetsz olyan eszközt, amely tudományos cikkekből nyer ki információkat és ismereteket, segíti a kutatókat, hogy nagy cikkgyűjteményekben hatékonyan eligazodjanak.
 
-A teljes folyamat megtekintéséhez látogass el [Dmitry blogjára](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+Nézzük meg a folyamat egyes lépéseit: 
 
-Amint látható, számos módon használhatjuk a felhőszolgáltatásokat az adatkutatás elvégzéséhez.
+* Információk kinyerése és előfeldolgozása a következővel: [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* A feldolgozás párhuzamosításához használd az [Azure ML-t](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) a feldolgozás párhuzamosítására
+* Információk tárolása és lekérdezése a következővel: [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Készíts interaktív irányítópultot az adatok feltárásához és vizualizálásához a Power BI használatával
+
+A teljes folyamat megtekintéséhez látogass el [Dmitry blogjára](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Amint láthatod, a felhőszolgáltatásokat sokféleképpen felhasználhatjuk adattudományi feladatok elvégzésére. 
 
 ## Lábjegyzet
 
 Források:
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
@@ -100,5 +127,7 @@ Források:
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

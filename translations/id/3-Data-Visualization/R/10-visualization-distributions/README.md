@@ -1,94 +1,102 @@
-# Visualisasi Distribusi
+# Memvisualisasikan Distribusi
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/10-Visualizing-Distributions.png)|
+|![Sketchnote yang merangkum distribusi dan histogram](../../../../../translated_images/id/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Visualisasi Distribusi - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+| Memvisualisasikan Distribusi - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
-Pada pelajaran sebelumnya, Anda mempelajari beberapa fakta menarik tentang dataset burung di Minnesota. Anda menemukan data yang salah dengan memvisualisasikan outlier dan melihat perbedaan antara kategori burung berdasarkan panjang maksimum mereka.
+Pada pelajaran sebelumnya, Anda menyelidiki nilai lebar sayap yang mencurigakan dan membandingkan kategori burung berdasarkan panjangnya. Di sini Anda akan menjelajahi distribusi pengukuran pada spesies yang tercantum. Nilai yang mencurigakan perlu diselidiki; pencilan tidak otomatis merupakan kesalahan.
 
-## [Kuis sebelum pelajaran](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/18)
+## [Kuis pra-pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## Jelajahi dataset burung
 
-Cara lain untuk menggali data adalah dengan melihat distribusinya, atau bagaimana data diorganisasikan sepanjang sumbu. Misalnya, Anda mungkin ingin mengetahui distribusi umum, untuk dataset ini, dari rentang maksimum sayap atau massa tubuh maksimum burung di Minnesota.
+Cara lain untuk mendalami data adalah dengan melihat distribusinya, atau bagaimana data tersusun di sepanjang suatu sumbu. Misalnya, Anda mungkin ingin mengetahui distribusi umum lebar sayap maksimum atau massa tubuh maksimum burung-burung di Minnesota dalam dataset ini. 
 
-Mari kita temukan beberapa fakta tentang distribusi data dalam dataset ini. Di konsol R Anda, impor `ggplot2` dan database. Hapus outlier dari database seperti yang dilakukan pada topik sebelumnya.
+Mulai R di direktori pelajaran ini dengan `ggplot2` sudah terpasang (lihat [panduan penyiapan dan validasi R](../README.md)). Sertakan semua burung untuk histogram massa tubuh: filter khusus lebar sayap pada pelajaran 09 tidak berlaku untuk massa tubuh.
 
 ```r
 library(ggplot2)
 
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 
-birds_filtered <- subset(birds, MaxWingspan < 500)
+birds_filtered <- birds
 head(birds_filtered)
 ```
-|      | Nama                         | NamaIlmiah             | Kategori              | Ordo         | Famili   | Genus       | StatusKonservasi    | MinPanjang | MaxPanjang | MinMassaTubuh | MaxMassaTubuh | MinRentangSayap | MaxRentangSayap |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Bebek/Angsa/BurungAir | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Bebek/Angsa/BurungAir | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snow goose                   | Anser caerulescens     | Bebek/Angsa/BurungAir | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross's goose                 | Anser rossii           | Bebek/Angsa/BurungAir | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Greater white-fronted goose  | Anser albifrons        | Bebek/Angsa/BurungAir | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Secara umum, Anda dapat dengan cepat melihat cara data didistribusikan dengan menggunakan scatter plot seperti yang dilakukan pada pelajaran sebelumnya:
+|      | Nama                         | NamaIlmiah         | Kategori              | Ordo        | Famili   | Genus       | StatusKonservasi | PanjangMinimum | PanjangMaksimum | MassaTubuhMinimum | MassaTubuhMaksimum | LebarSayapMinimum | LebarSayapMaksimum |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Secara umum, Anda dapat melihat dengan cepat bagaimana data terdistribusi menggunakan diagram pencar, seperti yang kita lakukan pada pelajaran sebelumnya:
 
 ```r
 ggplot(data=birds_filtered, aes(x=Order, y=MaxLength,group=1)) +
   geom_point() +
   ggtitle("Max Length per order") + coord_flip()
 ```
+
 ![panjang maksimum per ordo](../../../../../translated_images/id/max-length-per-order.e5b283d952c78c12.webp)
 
-Ini memberikan gambaran umum tentang distribusi panjang tubuh per Ordo burung, tetapi ini bukan cara terbaik untuk menampilkan distribusi yang sebenarnya. Tugas ini biasanya dilakukan dengan membuat Histogram.
+Setiap titik mewakili panjang maksimum satu spesies dalam sentimeter, dikelompokkan berdasarkan ordo biologis. Untuk melihat berapa banyak spesies yang berada dalam setiap rentang pengukuran, gunakan histogram.
+
 ## Bekerja dengan histogram
 
-`ggplot2` menawarkan cara yang sangat baik untuk memvisualisasikan distribusi data menggunakan Histogram. Jenis grafik ini mirip dengan grafik batang di mana distribusi dapat dilihat melalui naik turunnya batang. Untuk membuat histogram, Anda memerlukan data numerik. Untuk membuat Histogram, Anda dapat membuat grafik dengan mendefinisikan jenisnya sebagai 'hist' untuk Histogram. Grafik ini menunjukkan distribusi MaxBodyMass untuk rentang data numerik seluruh dataset. Dengan membagi array data menjadi beberapa bin yang lebih kecil, histogram dapat menampilkan distribusi nilai data:
+Sebuah **histogram** membagi nilai numerik ke dalam interval yang disebut **bin**, lalu menghitung observasi di setiap interval. Berbeda dengan diagram batang untuk kategori bernama, sumbu horizontalnya mengikuti skala numerik. Dalam ggplot2, `geom_histogram()` menggambar batang-batang ini. Di sini, setiap baris menghitung satu spesies, bukan satu individu burung.
 
 ```r
 ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=10)+ylab('Frequency')
+  geom_histogram(bins=10)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
+
 ![distribusi seluruh dataset](../../../../../translated_images/id/distribution-over-the-entire-dataset.d22afd3fa96be854.webp)
 
-Seperti yang Anda lihat, sebagian besar dari 400+ burung dalam dataset ini berada dalam rentang di bawah 2000 untuk Max Body Mass mereka. Dapatkan lebih banyak wawasan tentang data dengan mengubah parameter `bins` ke angka yang lebih tinggi, seperti 30:
+Sebagian besar spesies yang tercantum memiliki massa tubuh maksimum di bawah 2.000 g. Coba gunakan 30 bin, bukan 10, untuk melihat detail yang lebih halus. Pilihan bin mengubah tampilan, bukan observasi yang mendasarinya:
 
 ```r
-ggplot(data = birds_filtered, aes(x = MaxBodyMass)) + geom_histogram(bins=30)+ylab('Frequency')
+ggplot(data = birds_filtered, aes(x = MaxBodyMass)) +
+  geom_histogram(bins=30)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![distribusi-30bins](../../../../../translated_images/id/distribution-30bins.6a3921ea7a421bf7.webp)
+![distribusi-30bin](../../../../../translated_images/id/distribution-30bins.6a3921ea7a421bf7.webp)
 
-Grafik ini menunjukkan distribusi dengan cara yang sedikit lebih rinci. Grafik yang kurang condong ke kiri dapat dibuat dengan memastikan bahwa Anda hanya memilih data dalam rentang tertentu:
+Distribusi keseluruhan **miring ke kanan**: sebagian besar observasi berada di sisi nilai rendah, dengan ekor panjang menuju massa yang lebih besar. Untuk mempelajari spesies yang lebih kecil, pilih subset—tetapi jelaskan filternya dengan terang, karena grafik baru tidak lagi mewakili semua spesies.
 
-Saring data Anda untuk mendapatkan hanya burung yang massa tubuhnya di bawah 60, dan tampilkan 30 `bins`:
+Filter data Anda agar hanya menyertakan burung dengan massa tubuh maksimum lebih dari 1 dan kurang dari 60 gram, lalu tampilkan 40 `bins`:
 
 ```r
 birds_filtered_1 <- subset(birds_filtered, MaxBodyMass > 1 & MaxBodyMass < 60)
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
-  geom_histogram(bins=30)+ylab('Frequency')
+  geom_histogram(bins=40)+labs(x="Maximum body mass (g)", y="Number of species")
 ```
 
-![histogram yang disaring](../../../../../translated_images/id/filtered-histogram.6bf5d2bfd8253322.webp)
+![histogram terfilter](../../../../../translated_images/id/filtered-histogram.6bf5d2bfd8253322.webp)
 
-✅ Coba beberapa filter dan titik data lainnya. Untuk melihat distribusi penuh data, hapus filter `['MaxBodyMass']` untuk menampilkan distribusi yang diberi label.
+✅ Untuk kembali ke semua 443 spesies, gunakan `data=birds` alih-alih `data=birds_filtered_1`. Gunakan `aes(x=MaxBodyMass)` untuk memilih pengukuran yang sama.
 
-Histogram menawarkan beberapa peningkatan warna dan pelabelan yang menarik untuk dicoba juga:
+Histogram juga dapat dipercantik dengan warna dan pelabelan; cobalah beberapa peningkatan berikut:
 
-Buat histogram 2D untuk membandingkan hubungan antara dua distribusi. Mari bandingkan `MaxBodyMass` vs. `MaxLength`. `ggplot2` menawarkan cara bawaan untuk menunjukkan konvergensi menggunakan warna yang lebih cerah:
+Sebuah **histogram 2D** membagi dua sumbu numerik menjadi bin persegi panjang. Warna setiap persegi panjang menunjukkan jumlah observasi yang berada dalam pasangan rentang tersebut. Bandingkan massa tubuh maksimum dalam gram dengan panjang maksimum dalam sentimeter:
 
 ```r
 ggplot(data=birds_filtered_1, aes(x=MaxBodyMass, y=MaxLength) ) +
   geom_bin2d() +scale_fill_continuous(type = "viridis")
 ```
-Tampaknya ada korelasi yang diharapkan antara kedua elemen ini sepanjang sumbu yang diharapkan, dengan satu titik konvergensi yang sangat kuat:
 
-![plot 2d](../../../../../translated_images/id/2d-plot.c504786f439bd7eb.webp)
+Skala warna menunjukkan jumlah spesies, bukan kekuatan korelasi. Perhatikan lokasi pengelompokan observasi, lalu periksa apakah hubungan yang tampak tetap ada dengan pilihan bin yang berbeda.
 
-Histogram bekerja dengan baik secara default untuk data numerik. Bagaimana jika Anda perlu melihat distribusi berdasarkan data teks? 
-## Jelajahi dataset untuk distribusi menggunakan data teks 
+![plot 2D](../../../../../translated_images/id/2d-plot.c504786f439bd7eb.webp)
 
-Dataset ini juga mencakup informasi yang baik tentang kategori burung serta genus, spesies, dan famili mereka, serta status konservasi mereka. Mari kita gali informasi konservasi ini. Bagaimana distribusi burung berdasarkan status konservasi mereka?
+Histogram biasanya cocok digunakan secara langsung untuk data numerik. Bagaimana jika Anda ingin melihat distribusi berdasarkan data teks? 
 
-> ✅ Dalam dataset, beberapa akronim digunakan untuk menggambarkan status konservasi. Akronim ini berasal dari [Kategori Daftar Merah IUCN](https://www.iucnredlist.org/), sebuah organisasi yang mengkatalogkan status spesies.
+## Jelajahi distribusi dalam dataset menggunakan data teks 
+
+Dataset ini juga memuat informasi berguna tentang kategori burung, genus, spesies, dan famili, serta status konservasinya. Mari kita dalami informasi konservasi ini. Bagaimana distribusi burung berdasarkan status konservasinya?
+
+> ✅ Dalam dataset, beberapa akronim digunakan untuk menjelaskan status konservasi. Akronim ini berasal dari [Kategori Daftar Merah IUCN](https://www.iucnredlist.org/), sebuah organisasi yang mencatat status spesies.
 > 
 > - CR: Sangat Terancam Punah
 > - EN: Terancam Punah
@@ -97,72 +105,79 @@ Dataset ini juga mencakup informasi yang baik tentang kategori burung serta genu
 > - NT: Hampir Terancam
 > - VU: Rentan
 
-Nilai-nilai ini berbasis teks sehingga Anda perlu melakukan transformasi untuk membuat histogram. Menggunakan dataframe filteredBirds, tampilkan status konservasi bersama dengan Rentang Sayap Minimum. Apa yang Anda lihat? 
+Kelompokkan lebar sayap minimum berdasarkan status konservasi dengan menggunakan tepi bin yang sama. Histogram bertumpuk menambahkan jumlah secara vertikal; histogram tumpang tindih menggambar batang transparan satu di atas lainnya tanpa menjumlahkan tingginya. Pertahankan kode status asli dan petakan label berdasarkan nama, bukan berdasarkan urutannya secara kebetulan.
 
 ```r
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EX'] <- 'x1' 
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'CR'] <- 'x2'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'EN'] <- 'x3'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'NT'] <- 'x4'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'VU'] <- 'x5'
-birds_filtered_1$ConservationStatus[birds_filtered_1$ConservationStatus == 'LC'] <- 'x6'
-
+status_labels <- c(EX="Extinct", CR="Critically Endangered", EN="Endangered",
+                   NT="Near Threatened", VU="Vulnerable", LC="Least Concern")
+status_colors <- c(EX="red", CR="orange", EN="gold", NT="green", VU="blue", LC="grey")
+bin_edges <- seq(min(birds_filtered_1$MinWingspan), max(birds_filtered_1$MinWingspan), length.out=21)
 ggplot(data=birds_filtered_1, aes(x = MinWingspan, fill = ConservationStatus)) +
-  geom_histogram(position = "identity", alpha = 0.4, bins = 20) +
-  scale_fill_manual(name="Conservation Status",values=c("red","green","blue","pink"),labels=c("Endangered","Near Threathened","Vulnerable","Least Concern"))
+  geom_histogram(position="stack", breaks=bin_edges) +
+  scale_fill_manual(name="Conservation status", values=status_colors, labels=status_labels) +
+  labs(x="Minimum wingspan (cm)", y="Number of species")
 ```
 
-![kolasi rentang sayap dan konservasi](../../../../../translated_images/id/wingspan-conservation-collation.4024e9aa6910866a.webp)
+![lebar sayap dan penggabungan status konservasi](../../../../../translated_images/id/wingspan-conservation-collation.4024e9aa6910866a.webp)
 
-Tampaknya tidak ada korelasi yang baik antara rentang sayap minimum dan status konservasi. Uji elemen lain dari dataset menggunakan metode ini. Anda juga dapat mencoba filter yang berbeda. Apakah Anda menemukan korelasi?
+Subset 193 spesies berisi LC=179, NT=10, VU=3, dan EN=1. Jumlah mentah terutama mencerminkan kelompok LC; jumlah ini tidak membuktikan bahwa lebar sayap memprediksi status konservasi. Gambar historis menampilkan versi sebelumnya; gunakan label bin bersama dan total dari kode terkini.
 
-## Plot Kepadatan
+## Plot kepadatan
 
-Anda mungkin telah memperhatikan bahwa histogram yang kita lihat sejauh ini 'bertingkat' dan tidak mengalir dengan mulus dalam bentuk lengkung. Untuk menunjukkan grafik kepadatan yang lebih halus, Anda dapat mencoba plot kepadatan.
+Sebuah **estimasi kepadatan kernel (KDE)** menggambar estimasi halus distribusi numerik. Sumbu vertikal menunjukkan kepadatan probabilitas, bukan jumlah: luas di bawah kurva yang dinormalisasi adalah 1. Ini tidak berkaitan dengan kepadatan populasi burung, yang memerlukan jumlah individu burung per satuan luas.
 
-Mari kita bekerja dengan plot kepadatan sekarang!
+Gunakan `geom_density()` untuk mengestimasi distribusi lebar sayap minimum:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MinWingspan)) + 
   geom_density()
 ```
+
 ![plot kepadatan](../../../../../translated_images/id/density-plot.675ccf865b76c690.webp)
 
-Anda dapat melihat bagaimana plot ini mencerminkan grafik sebelumnya untuk data Rentang Sayap Minimum; hanya saja sedikit lebih halus. Jika Anda ingin melihat garis MaxBodyMass yang bergerigi pada grafik kedua yang Anda buat, Anda dapat menghaluskannya dengan sangat baik dengan membuat ulang menggunakan metode ini:
+Kurva merangkum observasi lebar sayap minimum yang sama dengan histogram, tetapi tingginya tidak dapat dibandingkan langsung dengan batang jumlah. Penghalusan dapat menyembunyikan struktur atau meluas melampaui batas pengukuran yang valid. Sekarang estimasikan distribusi massa tubuh maksimum dari observasinya:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density()
 ```
+
 ![kepadatan massa tubuh](../../../../../translated_images/id/bodymass-smooth.d31ce526d82b0a1f.webp)
 
-Jika Anda menginginkan garis yang halus, tetapi tidak terlalu halus, edit parameter `adjust`: 
+Nilai **bandwidth** mengatur penghalusan. Nilai yang lebih kecil `adjust` menampilkan lebih banyak variasi lokal; nilai yang lebih besar menghasilkan penghalusan yang lebih kuat. Tidak ada pengaturan yang otomatis lebih akurat:
 
 ```r
 ggplot(data = birds_filtered_1, aes(x = MaxBodyMass)) + 
   geom_density(adjust = 1/5)
 ```
-![massa tubuh kurang halus](../../../../../translated_images/id/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-✅ Baca tentang parameter yang tersedia untuk jenis plot ini dan bereksperimenlah!
+![massa tubuh dengan penghalusan lebih sedikit](../../../../../translated_images/id/less-smooth-bodymass.10f4db8b683cc17d.webp)
 
-Jenis grafik ini menawarkan visualisasi yang sangat informatif. Dengan beberapa baris kode, misalnya, Anda dapat menunjukkan kepadatan massa tubuh maksimum per Ordo burung:
+✅ Pelajari parameter yang tersedia untuk jenis plot ini dan bereksperimenlah!
+
+Bandingkan distribusi massa tubuh berdasarkan ordo biologis. Kurva tiap kelompok memiliki luas 1, sehingga yang dibandingkan adalah bentuknya, bukan ukuran kelompoknya. Sertakan tabel jumlah di samping plot untuk menunjukkan banyaknya data yang mendukung setiap kurva:
 
 ```r
-ggplot(data=birds_filtered_1,aes(x = MaxBodyMass, fill = Order)) +
+density_groups <- split(birds_filtered_1, birds_filtered_1$Order)
+density_groups <- Filter(function(group) nrow(group) >= 5 &&
+                           length(unique(group$MaxBodyMass)) > 1, density_groups)
+density_birds <- do.call(rbind, density_groups)
+ggplot(data=density_birds,aes(x = MaxBodyMass, fill = Order)) +
   geom_density(alpha=0.5)
 ```
+
+Hanya kelompok dengan setidaknya lima observasi yang bervariasi yang diberi kurva kepadatan. Panduan untuk pembelajaran ini menghindari pencocokan kurva halus pada satu observasi saja; ini bukan jaminan statistik. Periksa kelompok kecil menggunakan titik.
 ![massa tubuh per ordo](../../../../../translated_images/id/bodymass-per-order.9d2b065dd931b928.webp)
 
 ## 🚀 Tantangan
 
-Histogram adalah jenis grafik yang lebih canggih dibandingkan scatterplot, grafik batang, atau grafik garis dasar. Lakukan pencarian di internet untuk menemukan contoh penggunaan histogram yang baik. Bagaimana mereka digunakan, apa yang mereka tunjukkan, dan di bidang atau area penyelidikan apa mereka cenderung digunakan?
+Temukan contoh histogram yang digunakan di bidang lain. Pengukuran apa yang diplot, apa yang dihitung oleh setiap bin, dan bagaimana lebar bin memengaruhi ceritanya? Grafik yang lebih rumit tidak otomatis lebih berguna.
 
-## [Kuis setelah pelajaran](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/19)
+## [Kuis pasca-pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Dalam pelajaran ini, Anda menggunakan `ggplot2` dan mulai bekerja untuk menunjukkan grafik yang lebih canggih. Lakukan penelitian tentang `geom_density_2d()` sebuah "kurva kepadatan probabilitas kontinu dalam satu atau lebih dimensi". Baca [dokumentasi](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) untuk memahami cara kerjanya.
+Anda menggunakan `ggplot2` untuk membandingkan distribusi numerik. Untuk latihan lebih lanjut, jelajahi `geom_density_2d()`, yang menggambar garis kontur estimasi kepadatan untuk dua variabel numerik. Baca [dokumentasinya](https://ggplot2.tidyverse.org/reference/geom_density_2d.html) dan bandingkan kontur tersebut dengan diagram pencar untuk observasi yang sama.
 
 ## Tugas
 
@@ -170,5 +185,7 @@ Dalam pelajaran ini, Anda menggunakan `ggplot2` dan mulai bekerja untuk menunjuk
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau interpretasi yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

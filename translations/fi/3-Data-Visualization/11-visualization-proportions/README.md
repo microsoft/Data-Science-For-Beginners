@@ -1,22 +1,24 @@
-# Visualisoi osuuksia
+# Suhteiden visualisointi
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnoten tekijä [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Osuuksien visualisointi - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Suhteiden visualisointi – _Sketchnoten tekijä [@nitya](https://twitter.com/nitya)_ |
 
-Tässä oppitunnissa käytät toista luontoon keskittyvää tietojoukkoa visualisoidaksesi osuuksia, kuten kuinka monta erilaista sienityyppiä esiintyy tietojoukossa, joka käsittelee sieniä. Tutustutaan näihin kiehtoviin sieniin Audubonin tietojoukosta, joka sisältää tietoja 23 kiduksellisen sienen lajista Agaricus- ja Lepiota-suvuista. Kokeilet herkullisia visualisointeja, kuten:
+Tässä oppitunnissa visualisoit **osuuksia**: luokkien lukumääriä jaettuna havaintojen kokonaismäärällä. Agaricus/Lepiota-sieniaineisto sisältää 8 124 hypoteettista näytettä, joissa on 23 saraketta. Rivien määrä ei kerro eri lajien määrää eikä niiden runsaudesta luonnossa.
 
-- Piirakkakaavioita 🥧
-- Donitsikaavioita 🍩
-- Vohvelikaavioita 🧇
+Nämä näytteet on tarkoitettu data-analyysin harjoitteluun, eivätkä ne auta päättämään, onko oikea sieni turvallista syödä. Vertailet kolmea tapaa esittää kokonaisuuden osia:
 
-> 💡 Microsoft Researchin erittäin mielenkiintoinen projekti nimeltä [Charticulator](https://charticulator.com) tarjoaa ilmaisen vedä ja pudota -käyttöliittymän datavisualisointeihin. Yhdessä heidän tutoriaaleistaan käytetään myös tätä sienitietojoukkoa! Voit siis tutkia dataa ja oppia kirjaston käyttöä samanaikaisesti: [Charticulator-tutoriaali](https://charticulator.com/tutorials/tutorial4.html).
+- Ympyräkaaviot 🥧
+- Rengaskaaviot 🍩
+- Waffle-kaaviot 🧇
 
-## [Esiluennon kysely](https://ff-quizzes.netlify.app/en/ds/quiz/20)
+> 💡 Tutustu sieniaineistoon tämän oppitunnin Matplotlib- ja PyWaffle-esimerkkien avulla. Microsoftin [Charticulator-arkisto](https://github.com/microsoft/charticulator) on arkistoitu; sen vanhat opetusohjelmat eivät ole pakollinen tai ylläpidetty oppimispolku.
+
+## [Oppituntia edeltävä koe](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## Tutustu sieniin 🍄
 
-Sienet ovat todella mielenkiintoisia. Tuodaan tietojoukko niiden tutkimiseksi:
+Sienet ovat hyvin kiinnostavia. Tuodaan aineisto analysoitavaksi:
 
 ```python
 import pandas as pd
@@ -24,23 +26,24 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
-Tulostetaan taulukko, jossa on loistavaa analysoitavaa dataa:
+
+Tulosteena saadaan taulukko, jossa on hyödyllistä analysoitavaa dataa:
 
 
-| luokka    | lakin muoto | lakin pinta | lakin väri | mustelmat | haju    | kidusten kiinnitys | kidusten väli | kidusten koko | kidusten väri | jalan muoto | jalan juuri | jalan pinta renkaan yläpuolella | jalan pinta renkaan alapuolella | jalan väri renkaan yläpuolella | jalan väri renkaan alapuolella | kalvon tyyppi | kalvon väri | renkaiden määrä | renkaan tyyppi | itiöiden väri | populaatio | elinympäristö |
-| --------- | ----------- | ----------- | ---------- | --------- | ------- | ------------------ | ------------- | ------------- | ------------- | ----------- | ----------- | ----------------------------- | ----------------------------- | ----------------------------- | ----------------------------- | ------------- | ----------- | --------------- | ------------- | ------------- | ----------- | ------------- |
-| Myrkyllinen | Kupera     | Sileä       | Ruskea     | Mustelmat | Pistävä | Vapaa              | Tiheä         | Kapea         | Musta         | Laajeneva   | Tasainen    | Sileä                        | Sileä                        | Valkoinen                     | Valkoinen                     | Osittainen    | Valkoinen   | Yksi            | Riippuva      | Musta         | Hajallaan   | Kaupunki      |
-| Syötävä    | Kupera     | Sileä       | Keltainen  | Mustelmat | Manteli | Vapaa              | Tiheä         | Leveä         | Musta         | Laajeneva   | Nuija       | Sileä                        | Sileä                        | Valkoinen                     | Valkoinen                     | Osittainen    | Valkoinen   | Yksi            | Riippuva      | Ruskea        | Lukuisia    | Nurmikot      |
-| Syötävä    | Kellomainen | Sileä       | Valkoinen  | Mustelmat | Anis    | Vapaa              | Tiheä         | Leveä         | Ruskea        | Laajeneva   | Nuija       | Sileä                        | Sileä                        | Valkoinen                     | Valkoinen                     | Osittainen    | Valkoinen   | Yksi            | Riippuva      | Ruskea        | Lukuisia    | Niityt        |
-| Myrkyllinen | Kupera     | Suomuinen   | Valkoinen  | Mustelmat | Pistävä | Vapaa              | Tiheä         | Kapea         | Ruskea        | Laajeneva   | Tasainen    | Sileä                        | Sileä                        | Valkoinen                     | Valkoinen                     | Osittainen    | Valkoinen   | Yksi            | Riippuva      | Musta         | Hajallaan   | Kaupunki      |
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 
-Heti huomaat, että kaikki data on tekstimuotoista. Sinun täytyy muuntaa tämä data, jotta voit käyttää sitä kaaviossa. Suurin osa datasta on itse asiassa esitetty objektina:
+Sarakkeet kuvaavat luokkia tekstimuodossa. Suhteiden piirtämistä varten laske kunkin luokan rivit; luokkien nimille ei tarvitse määrittää mielivaltaisia numeroita. Kurssin pandas 2.3 -opetusympäristössä nämä tekstisarakkeet käyttävät tyyppiä `object` dtype ((tietotyyppi)):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
 ```
 
-Tuloste on:
+Tuloste on seuraava:
 
 ```output
 Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
@@ -51,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-Muunna tämän datan 'luokka'-sarake kategorioiksi:
+
+Uudemmat pandas-versiot saattavat päätellä erillisen merkkijonotyypin, joten yllä oleva luettelo voi olla erilainen. Seuraava valinnainen muunnos muuttaa tunnistetut tekstisarakkeet pandas-tyypiksi `category` ; laskentavaiheet toimivat sekä teksti- että kategoriasarakkeilla.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -59,47 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-Nyt, kun tulostat sienidatan, huomaat, että se on ryhmitelty kategorioihin myrkyllisen/syötävän luokan mukaan:
+`edibleclass` on uusi yhteenveto, joka on ryhmitelty syötävien ja/myrkyllisten luokan mukaan; alkuperäiset rivit `mushrooms` ovat edelleen käytettävissä. `count()` laskee kunkin sarakkeen puuttumattomat arvot. Tässä lukumäärät täsmäävät, koska kaavioissa käytetyissä sarakkeissa ei ole puuttuvia arvoja.
 
 
-|           | lakin muoto | lakin pinta | lakin väri | mustelmat | haju | kidusten kiinnitys | kidusten väli | kidusten koko | kidusten väri | jalan muoto | ... | jalan pinta renkaan alapuolella | jalan väri renkaan yläpuolella | jalan väri renkaan alapuolella | kalvon tyyppi | kalvon väri | renkaiden määrä | renkaan tyyppi | itiöiden väri | populaatio | elinympäristö |
-| --------- | ----------- | ----------- | ---------- | --------- | ---- | ------------------ | ------------- | ------------- | ------------- | ----------- | --- | ----------------------------- | ----------------------------- | ----------------------------- | ------------- | ----------- | --------------- | ------------- | ------------- | ----------- | ------------- |
-| luokka    |             |             |            |           |      |                    |               |               |               |             |     |                               |                               |                               |               |             |                 |               |               |             |               |
-| Syötävä   | 4208        | 4208        | 4208       | 4208      | 4208 | 4208               | 4208          | 4208          | 4208          | 4208        | ... | 4208                          | 4208                          | 4208                          | 4208          | 4208        | 4208            | 4208          | 4208          | 4208        | 4208          |
-| Myrkyllinen | 3916      | 3916        | 3916       | 3916      | 3916 | 3916               | 3916          | 3916          | 3916          | 3916        | ... | 3916                          | 3916                          | 3916                          | 3916          | 3916        | 3916            | 3916          | 3916          | 3916        | 3916          |
+| Luokka | Näytteiden määrä | Osuus 8 124 näytteestä |
+| --- | ---: | ---: |
+| Edible | 4,208 | 51.8% |
+| Poisonous | 3,916 | 48.2% |
 
-Jos noudatat tämän taulukon järjestystä luodessasi luokkakategorioiden tunnisteita, voit rakentaa piirakkakaavion:
+Tämä tiivis taulukko kokoaa alla käytetyt lukumäärät. Lähteen `population` sarake sisältää luokkien nimiä, kuten ”Scattered”; `edibleclass['population']` sisältää **puuttumattomien arvojen lukumäärän**, eikä mitattua sienipopulaatiota.
 
-## Piirakka!
+Jos määrität luokkien nimet tässä taulukossa esitetyssä järjestyksessä, voit luoda ympyräkaavion:
+
+## Ympyräkaaviot!
+
+Yksi **ympyräkaavio** jakaa ympyrän viipaleisiin, joiden koot ovat verrannollisia lukumääriin. Käytä luokkia, jotka eivät ole päällekkäisiä ja muodostavat yhdessä ilmoitetun kokonaisuuden. Sijoita kaavion viereen lukumäärätaulukko, jotta lukijoiden ei tarvitse arvioida arvoja viipaleiden kulmista.
 
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
-Kas näin, piirakkakaavio, joka näyttää tämän datan osuudet näiden kahden sieniluokan mukaan. On erittäin tärkeää saada tunnisteiden järjestys oikein, erityisesti tässä, joten varmista, että tarkistat tunnisteiden järjestyksen.
 
-![piirakkakaavio](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+Voilà, ympyräkaavio, joka näyttää tämän aineiston suhteet näiden kahden sieniluokan mukaan. Nimien järjestyksen on tärkeää olla oikein, etenkin tässä tapauksessa, joten varmista, että tunnistetaulukko on muodostettu oikeassa järjestyksessä.!
 
-## Donitsit!
+![ympyräkaavio](../../../../translated_images/fi/pie1-wb.e201f2fcc3354131.webp)
 
-Hieman visuaalisesti kiinnostavampi piirakkakaavio on donitsikaavio, joka on piirakkakaavio, jossa on reikä keskellä. Katsotaanpa dataamme tällä tavalla.
+## Rengaskaaviot!
 
-Tarkastellaan eri elinympäristöjä, joissa sienet kasvavat:
+Visuaalisesti hieman kiinnostavampi ympyräkaavio on rengaskaavio, jossa ympyrän keskellä on reikä. Tarkastellaan aineistoa tällä menetelmällä.
+
+Tarkastele erilaisia elinympäristöjä, joissa sieniä kasvaa:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
-Tässä ryhmittelet datasi elinympäristön mukaan. Niitä on listattu 7, joten käytä niitä donitsikaavion tunnisteina:
+
+Tässä ryhmittelet datan elinympäristön mukaan. Niitä on lueteltu 7, joten käytä niitä rengaskaavion tunnisteina:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -114,67 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![donitsikaavio](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![rengaskaavio](../../../../translated_images/fi/donut-wb.be3c12a22712302b.webp)
 
-Tämä koodi piirtää kaavion ja keskirenkaan, ja lisää sitten keskirenkaan kaavioon. Muokkaa keskirenkaan leveyttä muuttamalla `0.40` toiseen arvoon.
+Tämä koodi lisää valkoisen ympyrän piirakan keskelle. Muuta arvoa `0.40` reiän säteen säätämiseksi, älä varsinaisten osuuksien. Seitsemän luokan kohdalla nimetty vaakasuuntainen pylväskaavio on usein helpompi vertailla kuin viipaleet.
 
-Donitsikaavioita voi säätää monin tavoin, esimerkiksi tunnisteiden luettavuuden parantamiseksi. Lue lisää [dokumentaatiosta](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+Rengaskaavioita voi muokata monella tavalla, esimerkiksi muuttamalla tunnisteita. Tunnisteita voi erityisesti korostaa luettavuuden parantamiseksi. Lue lisää [dokumentaatiosta](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-Nyt kun tiedät, miten ryhmitellä dataa ja esittää se piirakkana tai donitsina, voit tutkia muita kaaviotyyppejä. Kokeile vohvelikaaviota, joka on vain erilainen tapa tarkastella määriä.
-## Vohvelit!
+Nyt kun osaat ryhmitellä datasi ja esittää sen ympyrä- tai rengaskaaviona, voit tutustua muihin kaaviotyyppeihin. Kokeile waffle-kaaviota, joka on toinen tapa tarkastella määriä.
 
-'Vohveli'-tyyppinen kaavio on erilainen tapa visualisoida määriä 2D-ruudukon avulla. Kokeile visualisoida tämän tietojoukon eri lakin värit. Tätä varten sinun täytyy asentaa apukirjasto nimeltä [PyWaffle](https://pypi.org/project/pywaffle/) ja käyttää Matplotlibia:
+## Waffle-kaaviot!
 
-```python
-pip install pywaffle
-```
+Waffle-kaavio esittää osuudet neliöruudukkona. Käytä [PyWafflea](https://pywaffle.readthedocs.io/) kurssin [jaetusta ympäristöstä](../../INSTALLATION.md); valmistele se ennen muistikirjan avaamista sen sijaan, että asentaisit paketteja analyysisoluissa.
 
-Valitse osa datastasi ryhmittelyä varten:
+Valitse datastasi ryhmiteltävä osa:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-Luo vohvelikaavio luomalla tunnisteet ja ryhmittelemällä datasi:
+Luo waffle-kaavio muodostamalla tunnisteet ja ryhmittelemällä data:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-Vohvelikaavion avulla näet selvästi tämän sienitietojoukon lakin värien osuudet. Mielenkiintoista on, että on olemassa paljon vihreälakkisia sieniä!
+Kukin 1 000 ruudusta vastaa noin 0,1 %:a havainnoista. Tarkkojen kiintiöiden pyöristäminen alaspäin ja jäljelle jäävien ruutujen jakaminen suurimpien desimaaliosien mukaan pitää kokonaismäärän täsmälleen 1 000:ssa; kunkin luokan osuus poikkeaa tarkasta osuudestaan alle yhden ruudun verran. Tunnisteet ja värit noudattavat samaa luokkaindeksiä, joten ne eivät voi huomaamatta joutua erilleen toisistaan. Nämä hypoteettiset näytteet on tarkoitettu analysointiin, eivätkä ne koskaan ole ohjeita sienten syötävyydestä.
 
-![vohvelikaavio](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![waffle-kaavio](../../../../translated_images/fi/waffle.5455dbae4ccf17d5.webp)
 
-✅ PyWaffle tukee kuvakkeita kaavioissa, ja voit käyttää mitä tahansa [Font Awesomen](https://fontawesome.com/) kuvaketta. Kokeile luoda vielä mielenkiintoisempi vohvelikaavio käyttämällä kuvakkeita neliöiden sijaan.
+✅ PyWaffle tukee myös sen mukana toimitetuista Font Awesome -resursseista löytyviä kuvakkeita; käytettävissä olevat kuvakkeet riippuvat asennetusta versiosta. Jos kokeilet kuvakkeita, pidä niiden koko yhdenmukaisena ja ilmoita lukumäärät tai prosenttiosuudet myös tekstinä sen sijaan, että luottaisit pelkästään väreihin.
 
-Tässä oppitunnissa opit kolme tapaa visualisoida osuuksia. Ensin sinun täytyy ryhmitellä datasi kategorioihin ja sitten päättää, mikä on paras tapa esittää data - piirakka, donitsi tai vohveli. Kaikki ovat herkullisia ja tarjoavat käyttäjälle välittömän katsauksen tietojoukkoon.
+Olet harjoitellut kolmea tapaa esittää kokonaisuuden osia. Tarkista ennen kaavion valintaa, etteivät luokat ole päällekkäisiä ja että niiden lukumäärät summautuvat ilmoitettuun kokonaismäärään. Pidä tarkat lukumäärät saatavilla ja käytä pylväskaaviota, kun täsmälliset vertailut ovat tärkeämpiä kuin osien esittäminen suhteessa kokonaisuuteen.
 
 ## 🚀 Haaste
 
-Kokeile luoda nämä herkulliset kaaviot uudelleen [Charticulatorissa](https://charticulator.com).
-## [Jälkiluennon kysely](https://ff-quizzes.netlify.app/en/ds/quiz/21)
+Vertaa Matplotlibin avulla samoja luokkien lukumääriä ympyrä- ja pylväskaaviossa. Pidä luokkien nimet ja värit samoina ja kerro, kumman kaavion avulla pieniä eroja on helpompi vertailla.
 
-## Kertaus ja itseopiskelu
+## [Oppitunnin jälkeinen koe](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Aina ei ole selvää, milloin käyttää piirakka-, donitsi- tai vohvelikaaviota. Tässä muutamia artikkeleita aiheesta:
+## Kertaus ja itsenäinen opiskelu
+
+Aina ei ole selvää, milloin kannattaa käyttää ympyrä-, rengas- tai waffle-kaaviota. Lue aiheesta seuraavia artikkeleita:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -184,12 +190,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Tee tutkimusta löytääksesi lisää tietoa tästä hankalasta päätöksestä.
+Etsi lisätietoja tästä hankalasta valinnasta.
+
 ## Tehtävä
 
 [Kokeile Excelissä](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskääntämistä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

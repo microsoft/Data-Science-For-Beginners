@@ -1,16 +1,22 @@
-# Pasinerkite į avilį
+# Pasinerkite į bičių avilį
 
 ## Instrukcijos
 
-Šioje pamokoje pradėjote analizuoti duomenų rinkinį apie bites ir jų medaus gamybą per laikotarpį, kai bendras bičių kolonijų skaičius sumažėjo. Gilinkitės į šį duomenų rinkinį ir sukurkite užrašų knygelę, kuri galėtų papasakoti apie bičių populiacijos būklę, valstybė po valstybės ir metai po metų. Ar pastebite ką nors įdomaus šiame duomenų rinkinyje?
+Šioje pamokoje nagrinėjote 1998–2012 m. duomenis apie medaus gamybą ir bičių šeimų skaičių. Sukurkite užrašinę, kurioje palyginamos valstijos ir metai, naudodami bent trijų skirtingų tipų diagramas. Besimokantieji pagal R programavimo kryptį gali naudoti komentuotą R scenarijų su tomis pačiomis diagramomis ir paaiškinimais.
+
+Pasirinkite klausimus, į kuriuos gali atsakyti duomenys: kaip keitėsi valstijos medaus gamyba, derlius vienai bičių šeimai arba nominali kaina? Nurodykite matavimo vienetus ir paaiškinkite, ar pateikiama suvestinė yra bendra suma, nesvertinis vidurkis, ar pagal bičių šeimų skaičių svertinis derlius. Patikrinkite, ar netrūksta duomenų apie valstijas ir/metus, prieš lygindami sumas.
+
+Pateikite vieną išvadą ir vieną apribojimą. Bičių šeimų skaičius ir medaus derlius nėra tiesioginiai atskirų bičių sveikatos, ligų ar bičių šeimų žlugimo sutrikimo matavimai. Nepateikite sąsajos kaip priežasties įrodymo ir nedarykite išvadų apie dabartį remdamiesi šiais istoriniais duomenimis.
 
 ## Vertinimo kriterijai
 
-| Puikiai                                                                                                                                                 | Pakankamai                              | Reikia patobulinimų                      |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------- |
-| Pateikta užrašų knygelė su istorija, pažymėta bent trimis skirtingomis diagramomis, kurios atspindi duomenų rinkinio aspektus, valstybė po valstybės ir metai po metų | Užrašų knygelėje trūksta vieno iš šių elementų | Užrašų knygelėje trūksta dviejų iš šių elementų |
+| Puikiai                                                                                                                                               | Patenkinamai                                 | Reikia tobulinti                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| Pateikta užrašinė, kurioje duomenų rinkinio aspektai nuosekliai atskleidžiami tekstu ir bent trimis skirtingomis diagramomis, lyginant valstijas tarpusavyje ir metus tarpusavyje | Užrašinėje trūksta vieno iš šių elementų | Užrašinėje trūksta dviejų iš šių elementų |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

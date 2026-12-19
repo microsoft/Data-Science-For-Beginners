@@ -1,58 +1,87 @@
-# Exemples de Data Science pour Débutants
+# Exemples de science des données pour débutants
 
-Bienvenue dans le répertoire des exemples ! Cette collection d'exemples simples et bien commentés est conçue pour vous aider à débuter en data science, même si vous êtes complètement novice.
+Bienvenue dans le répertoire des exemples! Cette collection d’exemples simples et bien commentés est conçue pour vous aider à vous lancer dans la science des données, même si vous êtes complètement débutant.
 
 ## 📚 Ce que vous trouverez ici
 
-Chaque exemple est autonome et inclut :
-- **Des commentaires clairs** expliquant chaque étape
-- **Un code simple et lisible** qui illustre un concept à la fois
-- **Un contexte réel** pour vous aider à comprendre quand et pourquoi utiliser ces techniques
-- **Un résultat attendu** pour savoir ce que vous devez obtenir
+Chaque exemple est autonome et comprend :
 
-## 🚀 Premiers Pas
+- **Des commentaires clairs** qui expliquent chaque étape
+- **Du code simple et lisible** qui présente un concept à la fois
+- **Un contexte concret** pour vous aider à comprendre quand et pourquoi utiliser ces techniques
+- **Le résultat attendu** pour que vous sachiez à quoi vous attendre
+
+## 🚀 Pour commencer
 
 ### Prérequis
-Avant de lancer ces exemples, assurez-vous d'avoir :
-- Python 3.7 ou une version supérieure installé
-- Une compréhension de base sur la façon d'exécuter des scripts Python
 
-### Installation des bibliothèques nécessaires
+Avant d’exécuter ces exemples, assurez-vous de disposer de :
+
+- L’environnement décrit dans le [Guide d’installation](../INSTALLATION.md): CPython 3.13.5 constitue la version de référence reproductible pour l’apprentissage ; Python 3.12 et les versions correctives 3.13 maintenues sont également prises en charge. Lisez l’avertissement de sécurité du guide avant de choisir l’ancienne version corrective exacte.
+- Une compréhension de base de l’exécution des scripts Python
+
+### Installer les bibliothèques requises
+
 ```bash
-pip install pandas numpy matplotlib
+# From the repository root, with the virtual environment active:
+python -m pip install -r requirements.txt
 ```
 
-## 📖 Aperçu des exemples
+### Exécuter les exemples
 
-### 1. Hello World - Version Data Science
-**Fichier :** `01_hello_world_data_science.py`
+Les scripts localisent les jeux de données fournis par rapport à leurs propres fichiers ; ils fonctionnent donc depuis la racine du dépôt ainsi que depuis `examples`. Par exemple :
 
-Votre premier programme de data science ! Apprenez à :
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python examples/03_simple_analysis.py
+python examples/04_basic_visualization.py --output-dir example-output
+python examples/05_real_world_example.py --output-dir example-output
+```
+
+L’exemple 05 s’interrompt après avoir présenté ses questions. Utilisez `--no-pause` pour une exécution sans intervention. Les exemples 04 et 05 créent respectivement quatre graphiques sur le miel et deux graphiques sur les oiseaux ; sans `--output-dir`, les images sont enregistrées dans le répertoire courant. Ne validez pas les graphiques générés. Sur une machine sans interface graphique, définissez `MPLBACKEND=Agg` dans votre shell avant l’exécution.
+
+Résultats attendus : l’exemple 01 affiche une moyenne de **87.60** et le meilleur score de Diana est de **95**; l’exemple 02 charge **443 lignes et 13 colonnes**; l’exemple 03 identifie **ND** avec **33 120 000 livres** en 2012. L’exemple 05 identifie le cygne tuberculé comme l’oiseau le plus lourd et le pygargue à tête blanche comme celui dont l’envergure est la plus grande dans les données fournies. Il s’agit de résultats historiques issus des jeux de données, et non d’estimations actuelles de population ou de production.
+
+Exécutez `python -m unittest discover -s scripts -p "test_examples.py"` depuis la racine du dépôt pour vérifier les scripts, les répertoires de travail, la sortie redirigée et les fichiers PNG générés.
+
+## 📖 Présentation des exemples
+
+### 1. Hello World — version science des données
+
+**Fichier:** `01_hello_world_data_science.py`
+
+Votre premier programme de science des données! Découvrez comment :
+
 - Charger un jeu de données simple
 - Afficher des informations de base sur vos données
-- Imprimer votre premier résultat en data science
+- Afficher votre premier résultat de science des données
 
-Parfait pour les débutants absolus qui veulent voir leur premier programme de data science en action.
+Idéal pour les grands débutants qui souhaitent voir leur premier programme de science des données en action.
 
 ---
 
-### 2. Charger et Explorer des Données
-**Fichier :** `02_loading_data.py`
+### 2. Charger et explorer des données
 
-Apprenez les bases du travail avec des données :
+**Fichier:** `02_loading_data.py`
+
+Découvrez les bases du travail avec les données :
+
 - Lire des données à partir de fichiers CSV
-- Visualiser les premières lignes de votre jeu de données
+- Afficher les premières lignes de votre jeu de données
 - Obtenir des statistiques de base sur vos données
 - Comprendre les types de données
 
-C'est souvent la première étape de tout projet de data science !
+C’est souvent la première étape de tout projet de science des données!
 
 ---
 
-### 3. Analyse de Données Simple
-**Fichier :** `03_simple_analysis.py`
+### 3. Analyse de données simple
 
-Réalisez votre première analyse de données :
+**Fichier:** `03_simple_analysis.py`
+
+Effectuez votre première analyse de données :
+
 - Calculer des statistiques de base (moyenne, médiane, mode)
 - Trouver les valeurs maximales et minimales
 - Compter les occurrences de valeurs
@@ -62,79 +91,86 @@ Découvrez comment répondre à des questions simples sur vos données.
 
 ---
 
-### 4. Bases de la Visualisation de Données
-**Fichier :** `04_basic_visualization.py`
+### 4. Bases de la visualisation des données
+
+**Fichier:** `04_basic_visualization.py`
 
 Créez vos premières visualisations :
-- Réaliser un graphique en barres simple
+
+- Créer un graphique à barres simple
 - Créer un graphique linéaire
 - Générer un diagramme circulaire
-- Sauvegarder vos visualisations sous forme d'images
+- Enregistrer vos visualisations sous forme d’images
 
-Apprenez à communiquer vos résultats visuellement !
+Apprenez à communiquer visuellement vos résultats!
 
 ---
 
-### 5. Travailler avec des Données Réelles
-**Fichier :** `05_real_world_example.py`
+### 5. Travailler avec des données réelles
+
+**Fichier:** `05_real_world_example.py`
 
 Mettez tout en pratique avec un exemple complet :
+
 - Charger des données réelles depuis le dépôt
-- Nettoyer et préparer les données
-- Réaliser une analyse
-- Créer des visualisations significatives
+- Examiner les données manquantes et expliquer les choix de nettoyage appropriés
+- Effectuer une analyse
+- Créer des visualisations pertinentes
 - Tirer des conclusions
 
-Cet exemple vous montre un flux de travail complet du début à la fin.
+Cet exemple vous présente un processus complet, du début à la fin.
 
 ---
 
 ## 🎯 Comment utiliser ces exemples
 
-1. **Commencez par le début** : Les exemples sont numérotés par ordre de difficulté. Commencez par `01_hello_world_data_science.py` et progressez.
-   
-2. **Lisez les commentaires** : Chaque fichier contient des commentaires détaillés expliquant ce que fait le code et pourquoi. Lisez-les attentivement !
+1. **Commencez par le début**: Les exemples sont numérotés par ordre de difficulté. Commencez par `01_hello_world_data_science.py` puis poursuivez dans l’ordre.
 
-3. **Expérimentez** : Essayez de modifier le code. Que se passe-t-il si vous changez une valeur ? Cassez des choses et réparez-les - c'est ainsi que vous apprenez !
+2. **Lisez les commentaires**: Chaque fichier contient des commentaires détaillés qui expliquent ce que fait le code et pourquoi. Lisez-les attentivement!
 
-4. **Exécutez le code** : Lancez chaque exemple et observez le résultat. Comparez-le avec ce que vous attendiez.
+3. **Faites des expériences**: Essayez de modifier le code. Que se passe-t-il si vous changez une valeur ? Faites des erreurs et corrigez-les : c’est ainsi que l’on apprend!
 
-5. **Construisez dessus** : Une fois que vous comprenez un exemple, essayez de l'étendre avec vos propres idées.
+4. **Exécutez le code**: Exécutez chaque exemple et observez le résultat. Comparez-le à ce que vous attendiez.
 
-## 💡 Conseils pour Débutants
+5. **Allez plus loin**: Une fois que vous avez compris un exemple, essayez de le développer en y ajoutant vos propres idées.
 
-- **Ne vous précipitez pas** : Prenez le temps de comprendre chaque exemple avant de passer au suivant
-- **Tapez le code vous-même** : Ne vous contentez pas de copier-coller. Taper vous aide à apprendre et à mémoriser
-- **Cherchez les concepts inconnus** : Si vous voyez quelque chose que vous ne comprenez pas, recherchez-le en ligne ou dans les leçons principales
-- **Posez des questions** : Rejoignez le [forum de discussion](https://github.com/microsoft/Data-Science-For-Beginners/discussions) si vous avez besoin d'aide
-- **Pratiquez régulièrement** : Essayez de coder un peu chaque jour plutôt que de longues sessions une fois par semaine
+## 💡 Conseils pour les débutants
 
-## 🔗 Prochaines Étapes
+- **Ne vous précipitez pas**: Prenez le temps de comprendre chaque exemple avant de passer au suivant
+- **Saisissez le code vous-même**: Ne vous contentez pas de copier-coller. Saisir le code vous aide à apprendre et à mémoriser
+- **Recherchez les concepts que vous ne connaissez pas**: Si vous voyez quelque chose que vous ne comprenez pas, faites une recherche en ligne ou consultez les leçons principales
+- **Posez des questions**: Rejoignez le [canal Discord dédié](https://aka.ms/foundry/discord) si vous avez besoin d’aide
+- **Entraînez-vous régulièrement**: Essayez de coder un peu chaque jour plutôt que de longues séances une fois par semaine
+
+## 🔗 Étapes suivantes
 
 Après avoir terminé ces exemples, vous êtes prêt à :
-- Travailler sur les leçons principales du programme
-- Essayer les exercices dans chaque dossier de leçon
-- Explorer les notebooks Jupyter pour un apprentissage plus approfondi
-- Créer vos propres projets de data science
 
-## 📚 Ressources Supplémentaires
+- Suivre les leçons du programme principal
+- Essayer les exercices de chaque dossier de leçons
+- Explorer les notebooks Jupyter pour approfondir vos connaissances
+- Créer vos propres projets de science des données
 
-- [Programme Principal](../README.md) - Le cours complet en 20 leçons
-- [Pour les Enseignants](../for-teachers.md) - Utiliser ce programme dans votre classe
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Ressources d'apprentissage en ligne gratuites
+## 📚 Ressources supplémentaires
+
+- [Programme principal](../README.md) - Le cours complet en 20 leçons
+- [Pour les enseignants](../for-teachers.md) - Utiliser ce programme dans votre classe
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Ressources d’apprentissage en ligne gratuites
 - [Documentation Python](https://docs.python.org/3/) - Référence officielle de Python
 
 ## 🤝 Contribuer
 
-Vous avez trouvé un bug ou une idée pour un nouvel exemple ? Nous accueillons les contributions ! Veuillez consulter notre [Guide de Contribution](../CONTRIBUTING.md).
+Vous avez trouvé un bogue ou une idée pour un nouvel exemple ? Vos contributions sont les bienvenues! Veuillez consulter notre [Guide de contribution](../CONTRIBUTING.md).
 
 ---
 
-**Bon apprentissage ! 🎉**
+**Bon apprentissage! 🎉**
 
-Rappelez-vous : Chaque expert a été un débutant un jour. Avancez étape par étape, et n'ayez pas peur de faire des erreurs - elles font partie du processus d'apprentissage !
+N’oubliez pas : tous les experts ont été débutants un jour. Avancez étape par étape et n’ayez pas peur de faire des erreurs : elles font partie de l’apprentissage.!
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous ne sommes pas responsables des malentendus ou des interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,69 +1,74 @@
-# Vizualizarea Cantităților
-|![ Sketchnote de [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+# Vizualizarea cantităților
+
+|![Schiță care rezumă modalități de vizualizare a cantităților](../../../../../translated_images/ro/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Vizualizarea Cantităților - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
+| Vizualizarea cantităților - _Schiță de [@nitya](https://twitter.com/nitya)_ |
 
-În această lecție vei explora cum să folosești unele dintre numeroasele biblioteci disponibile în pachetele R pentru a învăța să creezi vizualizări interesante în jurul conceptului de cantitate. Folosind un set de date curățat despre păsările din Minnesota, poți descoperi multe informații interesante despre fauna locală.  
-## [Chestionar înainte de lecție](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+În această lecție, vei folosi R pentru a compara măsurători și a număra categorii într-un set de date cu specii de păsări din Minnesota. Fiecare dintre cele 443 de rânduri descrie o specie, nu o pasăre individuală sau un recensământ al populației. De asemenea, vei investiga măsurătorile suspecte, în loc să presupui că un set de date pregătit nu conține erori.
 
-## Observă anvergura aripilor cu ggplot2
-O bibliotecă excelentă pentru crearea atât a graficelor simple, cât și a celor sofisticate este [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). În termeni generali, procesul de realizare a graficelor folosind aceste biblioteci include identificarea părților din cadrul de date pe care vrei să le analizezi, efectuarea transformărilor necesare asupra datelor, atribuirea valorilor pentru axele x și y, alegerea tipului de grafic și apoi afișarea graficului.
+## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-`ggplot2` este un sistem pentru crearea graficelor în mod declarativ, bazat pe Gramatica Graficelor. [Gramatica Graficelor](https://en.wikipedia.org/wiki/Ggplot2) este o schemă generală pentru vizualizarea datelor care împarte graficele în componente semantice, cum ar fi scalele și straturile. Cu alte cuvinte, ușurința de a crea grafice pentru date univariate sau multivariate cu puțin cod face ca `ggplot2` să fie cel mai popular pachet utilizat pentru vizualizări în R. Utilizatorul spune `ggplot2` cum să mapese variabilele la estetici, ce primitive grafice să folosească, iar `ggplot2` se ocupă de restul.
+## Observarea anvergurii aripilor cu ggplot2
 
-> ✅ Grafic = Date + Estetici + Geometrie  
-> - Datele se referă la setul de date  
-> - Esteticile indică variabilele care urmează să fie studiate (variabilele x și y)  
-> - Geometria se referă la tipul de grafic (grafic liniar, grafic cu bare etc.)  
+O bibliotecă excelentă pentru a crea grafice și diagrame simple, dar și sofisticate, de diferite tipuri este [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). În general, procesul de reprezentare grafică a datelor folosind aceste biblioteci presupune identificarea părților din cadrul tău de date pe care vrei să le folosești, efectuarea transformărilor necesare asupra datelor, atribuirea valorilor pentru axele x și y, alegerea tipului de grafic și apoi afișarea graficului.
 
-Alege cea mai bună geometrie (tip de grafic) în funcție de datele tale și povestea pe care vrei să o spui prin grafic.  
+`ggplot2` urmează [Gramatica graficii](https://en.wikipedia.org/wiki/Ggplot2): un mod de a descrie o diagramă prin date, mapări vizuale și straturi. O **mapare estetică** conectează o coloană la o proprietate vizuală, precum poziția orizontală sau culoarea. O **geometrie** specifică marcajele de desenat, precum puncte, linii sau bare.
 
-> - Pentru a analiza tendințele: linie, coloană  
-> - Pentru a compara valori: bare, coloană, plăcintă, scatterplot  
-> - Pentru a arăta cum părțile se raportează la întreg: plăcintă  
-> - Pentru a arăta distribuția datelor: scatterplot, bare  
-> - Pentru a arăta relațiile dintre valori: linie, scatterplot, bubble  
+> ✅ Grafic = Date + Estetici + Geometrie
+>
+> - Datele se referă la setul de date
+> - Esteticile indică variabilele care trebuie studiate (variabile x și y)
+> - Geometria se referă la tipul de grafic (grafic liniar, diagramă cu bare etc.)
 
-✅ Poți consulta și acest [cheatsheet descriptiv](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) pentru ggplot2.
+Alege geometria potrivită (tipul de grafic) în funcție de datele tale și de povestea pe care vrei să o spui prin intermediul graficului. 
 
-## Construiește un grafic liniar despre valorile anvergurii aripilor păsărilor
+> - Pentru a analiza tendințele în timp: linie
+> - Pentru a compara valorile categoriilor: bară sau coloană
+> - Pentru a arăta cum se raportează părțile la întreg: diagramă circulară
+> - Pentru a arăta distribuția numerică: histogramă sau diagramă cu cutii
+> - Pentru a arăta relațiile dintre două măsurători: diagramă de dispersie
 
-Deschide consola R și importă setul de date.  
-> Notă: Setul de date este stocat în rădăcina acestui repo în folderul `/data`.
+✅ Poți consulta și această fișă de referință descriptivă [fișă de referință](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) pentru ggplot2.
 
-Să importăm setul de date și să observăm primele 5 rânduri ale datelor.
+## Construiește un grafic liniar al valorilor anvergurii aripilor păsărilor
+
+Deschide consola R având directorul acestei lecții drept director de lucru și importă setul de date. Înainte de a începe, pregătește R cu `ggplot2` și `dplyr` folosind sursa de pachete aprobată de instituția ta. Niciun exemplu nu instalează pachete; consultă [instrucțiunile de validare R](../README.md).
+> Notă: setul de date este stocat în rădăcina acestui depozit, în directorul `/data` folder.
+
+Să importăm setul de date și să-i examinăm primele rânduri. Funcția R `head()` afișează implicit șase rânduri; tabelul de mai jos este un extras de cinci rânduri.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-Primele rânduri ale datelor conțin un amestec de text și numere:
+```
 
-|      | Nume                         | NumeȘtiințific         | Categorie              | Ordin        | Familie   | Genus       | StatusConservare | LungimeMin | LungimeMax | MasăCorpMin | MasăCorpMax | AnvergurăMin | AnvergurăMax |
+Primele rânduri ale datelor conțin atât text, cât și numere:
+
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Rața fluierătoare cu burtă neagră | Dendrocygna autumnalis | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Rața fluierătoare fulvoasă       | Dendrocygna bicolor    | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Gâsca de zăpadă                   | Anser caerulescens     | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Gâsca lui Ross                 | Anser rossii           | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Gâsca albă cu frunte mare  | Anser albifrons        | Rațe/Gâște/Păsări acvatice | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Să începem prin a reprezenta grafic unele dintre datele numerice folosind un grafic liniar de bază. Să presupunem că vrei să vezi anvergura maximă a aripilor acestor păsări interesante.
+Să reprezentăm grafic valorile maxime ale anvergurii aripilor. Lungimile și anvergurile aripilor sunt exprimate în centimetri (cm), iar masa corporală în grame (g), iar valorile suspecte vor fi investigate mai jos.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Aici, instalezi pachetul `ggplot2` și apoi îl importi în spațiul de lucru folosind comanda `library("ggplot2")`. Pentru a crea orice grafic în ggplot, se folosește funcția `ggplot()` și specifici setul de date, variabilele x și y ca atribute. În acest caz, folosim funcția `geom_line()` deoarece dorim să creăm un grafic liniar.
+```
+
+Aici, încarci pachetul deja instalat `ggplot2` cu `library("ggplot2")`. `ggplot()` specifică setul de date și variabilele axelor; `geom_line()` adaugă o linie. Numele păsărilor nu reprezintă o serie temporală, așadar această primă linie explorează valorile, nu oferă dovezi ale unei tendințe.
 
 ![MaxWingspan-lineplot](../../../../../translated_images/ro/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Ce observi imediat? Pare să existe cel puțin un outlier - ce anvergură impresionantă! O anvergură de peste 2000 de centimetri înseamnă mai mult de 20 de metri - sunt Pterodactili care zboară prin Minnesota? Să investigăm.
+Ce observi imediat? Pare să existe cel puțin o valoare aberantă — ce anvergură a aripilor!! O anvergură a aripilor de peste 2000 de centimetri înseamnă mai mult de 20 de metri — oare cutreieră pterodactilii Minnesota? Să investigăm.
 
-Deși ai putea face o sortare rapidă în Excel pentru a găsi acești outlieri, care sunt probabil erori de tipar, continuă procesul de vizualizare lucrând direct din grafic.
+Ai putea sorta măsurătorile în Excel pentru a localiza aceste valori neobișnuite. Aici, continuă să le investighezi direct în grafic; nu le corecta fără să verifici sursa și unitățile.
 
-Adaugă etichete pe axa x pentru a arăta ce tip de păsări sunt în discuție:
+Adaugă etichete pe axa x pentru a indica despre ce fel de păsări este vorba:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Specificăm unghiul în `theme` și specificăm etichetele axelor x și y în `xlab()` și `ylab()` respectiv. Funcția `ggtitle()` oferă un nume graficului.
+```
+
+Specificăm unghiul în `theme` și etichetele axelor x și y în `xlab()` și, respectiv, `ylab()` . Funcția `ggtitle()` dă graficului un nume/grafic.
 
 ![MaxWingspan-lineplot-improved](../../../../../translated_images/ro/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
 
-Chiar și cu rotația etichetelor setată la 45 de grade, sunt prea multe pentru a fi citite. Să încercăm o strategie diferită: etichetează doar outlierii și setează etichetele în interiorul graficului. Poți folosi un grafic scatter pentru a face mai mult loc etichetării:
+Chiar și cu etichetele rotite la 45 de grade, sunt prea multe pentru a putea fi citite. Să încercăm o altă strategie: etichetăm doar valorile aberante și plasăm etichetele în interiorul graficului. Poți folosi un grafic de dispersie pentru a face mai mult loc etichetelor:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Ce se întâmplă aici? Ai folosit funcția `geom_point()` pentru a reprezenta puncte scatter. Cu aceasta, ai adăugat etichete pentru păsările care au `MaxWingspan > 500` și ai ascuns etichetele de pe axa x pentru a decluttera graficul.  
+  ggtitle("Max Wingspan in Centimeters")
+```
 
-Ce descoperi?
+Ce se întâmplă aici? Ai folosit funcția `geom_point()` pentru a reprezenta punctele de dispersie. Astfel, ai adăugat etichete pentru păsările ale căror valori `MaxWingspan > 500` și ai ascuns și etichetele de pe axa x pentru a reduce aglomerarea graficului. 
+
+Ce ai descoperit?
 
 ![MaxWingspan-scatterplot](../../../../../translated_images/ro/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
-## Filtrează datele tale
+## Filtrează-ți datele
 
-Atât Vulturul Pleșuv, cât și Șoimul de Prerie, deși probabil păsări foarte mari, par să fie etichetate greșit, cu un zero în plus adăugat la anvergura maximă a aripilor. Este puțin probabil să întâlnești un Vultur Pleșuv cu o anvergură de 25 de metri, dar dacă da, te rugăm să ne anunți! Să creăm un nou cadru de date fără acești doi outlieri:
+Vulturul pleșuv și șoimul de prerie au anverguri ale aripilor înregistrate neobișnuit de mari. O valoare **aberantă** este o valoare care se îndepărtează mult de majoritatea celorlalte valori; ea poate reflecta o neconcordanță a unităților, o eroare de înregistrare sau o observație reală. Graficul singur nu ne poate spune care dintre acestea este cazul. Creează un cadru de date separat, cu anverguri ale aripilor sub 500 cm, pentru a compara valorile rămase:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,116 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Am creat un nou cadru de date `birds_filtered` și apoi am reprezentat un grafic scatter. Prin filtrarea outlierilor, datele tale sunt acum mai coerente și mai ușor de înțeles.
+```
+
+Am creat un cadru de date separat `birds_filtered` pentru această ilustrare a anvergurii aripilor. Păstrează datele originale `birds` pentru numărători și alte măsurători: o anvergură suspectă a aripilor nu invalidează categoria sau masa unei păsări. Verifică unitățile în sursă înainte de a corecta sau elimina o observație.
 
 ![MaxWingspan-scatterplot-improved](../../../../../translated_images/ro/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Acum că avem un set de date mai curat, cel puțin în ceea ce privește anvergura aripilor, să descoperim mai multe despre aceste păsări.
+Acum că anvergurile rămase sunt mai ușor de comparat, revino la setul de date complet pentru alte întrebări.
 
-Deși graficele liniare și scatter pot afișa informații despre valorile datelor și distribuțiile lor, vrem să ne gândim la valorile inerente acestui set de date. Ai putea crea vizualizări pentru a răspunde la următoarele întrebări despre cantitate:
+Deși graficele liniare și cele de dispersie pot afișa informații despre valorile datelor și distribuțiile lor, vrem să ne gândim la valorile specifice acestui set de date. Ai putea crea vizualizări pentru a răspunde la următoarele întrebări despre cantități:
 
-> Câte categorii de păsări există și care sunt numerele lor?  
-> Câte păsări sunt dispărute, pe cale de dispariție, rare sau comune?  
-> Câte sunt din diferitele genuri și ordine în terminologia lui Linnaeus?  
-## Explorează graficele cu bare
+> - Câte specii listate aparțin fiecărei categorii de păsări?
+> - Câte specii listate au fiecare dintre statuturile de conservare înregistrate?
+> - Câte specii listate aparțin fiecărui gen sau ordin (grupuri de clasificare biologică)?
 
-Graficele cu bare sunt practice atunci când trebuie să arăți grupări de date. Să explorăm categoriile de păsări care există în acest set de date pentru a vedea care este cea mai comună ca număr.  
-Să creăm un grafic cu bare pe datele filtrate.
+## Explorează diagramele cu bare
+
+Diagramele cu bare sunt practice când trebuie să arăți grupări de date. Să explorăm categoriile de păsări din acest set de date și să aflăm care este cea mai frecventă după număr.
+Să numărăm speciile din setul de date original. Nu combina lungimile, masele și anvergurile aripilor: unitățile lor diferite nu pot fi adunate în mod semnificativ.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+Funcția [dplyr `count()` returnează](https://dplyr.tidyverse.org/reference/count.html) un rând pentru fiecare categorie. `geom_col()` folosește aceste numărători drept înălțimi ale barelor. Însumate, acestea reprezintă toate cele 443 de specii.
 
-```  
-În următorul fragment, instalăm pachetele [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) și [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) pentru a ajuta la manipularea și gruparea datelor în vederea creării unui grafic cu bare stivuite. Mai întâi, grupăm datele după `Category` și apoi sumarizăm coloanele `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan`. Apoi, reprezentăm graficul cu bare folosind pachetul `ggplot2` și specificăm culorile pentru diferitele categorii și etichetele.  
+Numele categoriilor aglomerează axa orizontală. Le putem face mai ușor de citit fără a schimba numărătorile.
 
-![Stacked bar chart](../../../../../translated_images/ro/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Acest grafic cu bare, totuși, este greu de citit deoarece există prea multe date negrupate. Trebuie să selectezi doar datele pe care vrei să le reprezinți grafic, așa că să analizăm lungimea păsărilor în funcție de categoria lor.
-
-Filtrează datele pentru a include doar categoria păsărilor.
-
-Deoarece există multe categorii, poți afișa acest grafic vertical și ajusta înălțimea pentru a include toate datele:
+Deoarece există multe categorii, plasează etichetele lor pe axa verticală și folosește bare orizontale:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Mai întâi numeri valorile unice din coloana `Category` și apoi le sortezi într-un nou cadru de date `birds_count`. Aceste date sortate sunt apoi factorizate la același nivel pentru a fi reprezentate grafic în mod ordonat. Folosind `ggplot2`, reprezinți grafic datele într-un grafic cu bare. Funcția `coord_flip()` afișează barele orizontal.  
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
+
+`count()` numără rândurile pentru fiecare categorie, iar `sort = TRUE` ordonează numărătorile de la cea mai mare la cea mai mică. Setarea nivelurilor factorului păstrează ordinea categoriilor în grafic. `coord_flip()` inversează axele pentru a obține bare orizontale.
 
 ![category-length](../../../../../translated_images/ro/category-length.7e34c296690e85d6.webp)
 
-Acest grafic cu bare oferă o vedere bună asupra numărului de păsări din fiecare categorie. Dintr-o privire, vezi că cel mai mare număr de păsări din această regiune sunt în categoria Rațe/Gâște/Păsări acvatice. Minnesota este 'țara celor 10.000 de lacuri', așa că acest lucru nu este surprinzător!
+Categoria Ducks/Geese/Waterfowl are cele mai multe specii listate: 45. Asta nu înseamnă că în această categorie se află cele mai multe păsări individuale din Minnesota; setul de date nu măsoară abundența. Include `birds_count` un tabel alături de grafic, astfel încât cititorii să poată afla valorile exacte fără a se baza pe imagine.
 
-✅ Încearcă alte numărători pe acest set de date. Te surprinde ceva?
+✅ Încearcă să faci și alte numărători în acest set de date. Te surprinde ceva?
 
 ## Compararea datelor
 
-Poți încerca diferite comparații ale datelor grupate prin crearea de noi axe. Încearcă o comparație a LungimiiMaxime a unei păsări, bazată pe categoria sa:
+Poți încerca diferite comparații ale datelor grupate creând axe noi. Încearcă să compari MaxLength pentru o pasăre, în funcție de categoria acesteia:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Grupăm datele `birds_filtered` după `Category` și apoi reprezentăm grafic un grafic cu bare.  
+```
 
-![comparing data](../../../../../translated_images/ro/comparingdata.f486a450d61c7ca5.webp)
+Rezumatul datelor originale `birds` este realizat după `Category`: cea mai mare lungime maximă și cea mai mică lungime minimă din fiecare categorie, în centimetri. Aceste două extreme pot aparține unor specii diferite; ele nu reprezintă intervalul unei singure păsări.
 
-Nimic nu este surprinzător aici: colibrii au cea mai mică LungimeMaximă comparativ cu Pelicanii sau Gâștele. Este bine când datele au sens logic!
+![compararea datelor](../../../../../translated_images/ro/comparingdata.f486a450d61c7ca5.webp)
 
-Poți crea vizualizări mai interesante ale graficelor cu bare prin suprapunerea datelor. Să suprapunem LungimeaMinimă și LungimeaMaximă pe o categorie de păsări dată:
+Compară valorile cu ceea ce te aștepți să observi la aceste păsări, dar verifică tabelul înainte de a accepta rezultatul. Un grafic care pare plauzibil nu dovedește că măsurătorile de la bază sunt corecte.
+
+Poți crea vizualizări mai interesante cu diagrame cu bare suprapunând date. Să suprapunem lungimile minime și maxime pentru o anumită categorie de păsări:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![super-imposed values](../../../../../translated_images/ro/superimposed-values.5363f0705a1da416.webp)
+```
+
+![valori suprapuse](../../../../../translated_images/ro/superimposed-values.5363f0705a1da416.webp)
+
+Bara albastră arată cea mai mare lungime maximă înregistrată pentru categorie; cea portocalie arată cea mai mică lungime minimă. Acestea sunt suprapuse, nu adunate. Prezintă valorile într-un tabel și explică culorile, astfel încât cititorii să nu fie nevoiți să deducă ce înseamnă cele două bare.
 
 ## 🚀 Provocare
 
-Acest set de date despre păsări oferă o bogăție de informații despre diferite tipuri de păsări dintr-un anumit ecosistem. Caută pe internet și vezi dacă poți găsi alte seturi de date orientate spre păsări. Exersează construirea de grafice și diagrame despre aceste păsări pentru a descoperi fapte pe care nu le știai.
+Acest set de date despre păsări oferă o mulțime de informații despre diferitele tipuri de păsări dintr-un anumit ecosistem. Caută pe internet și vezi dacă poți găsi alte seturi de date despre păsări. Exersează crearea de diagrame și grafice despre aceste păsări pentru a descoperi lucruri pe care nu le știai.
 
-## [Chestionar după lecție](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Recapitulare & Studiu Individual
+## Recapitulare și studiu individual
 
-Această primă lecție ți-a oferit câteva informații despre cum să folosești `ggplot2` pentru a vizualiza cantități. Fă cercetări despre alte moduri de a lucra cu seturi de date pentru vizualizare. Cercetează și caută seturi de date pe care le-ai putea vizualiza folosind alte pachete precum [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) și [Plotly](https://github.com/plotly/plotly.R#readme).
+Ai folosit `ggplot2` pentru a vizualiza cantități. Pentru exerciții opționale, explorează o altă bibliotecă de vizualizare, precum [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) sau [Plotly](https://github.com/plotly/plotly.R#readme), și compară modul în care prezintă aceleași date.
 
 ## Temă
-[Grafice liniare, scatter și bare](assignment.md)
+
+[Linii, puncte de dispersie și bare](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de oameni. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

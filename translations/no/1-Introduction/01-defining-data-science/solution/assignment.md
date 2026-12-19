@@ -1,39 +1,20 @@
-# Oppgave: Datascience-scenarier
+# Referanse: scenarier innen datavitenskap
 
-I denne første oppgaven ber vi deg tenke på noen virkelige prosesser eller problemer innen ulike problemområder, og hvordan du kan forbedre dem ved hjelp av datascience-prosessen. Tenk på følgende:
+Dette er mulige tilnærminger, ikke instruksjoner om å samle inn personopplysninger. Et godt svar starter med et spørsmål og samler bare inn det som trengs for å besvare det.
 
-1. Hvilke data kan du samle inn?
-1. Hvordan ville du samle dem inn?
-1. Hvordan ville du lagre dataene? Hvor store er dataene sannsynligvis?
-1. Hvilke innsikter kan du få fra disse dataene? Hvilke beslutninger kan vi ta basert på dataene?
+| Område | Spørsmål og nødvendige minimumsdata | Innsamling og lagring | Mulig innsikt og begrensninger | Sikkerhetstiltak |
+|---|---|---|---|---|
+| Utdanning | Hvilke begreper trenger tydeligere forklaringer? Tilby muligheten til å gi anonyme tilbakemeldinger og samle resultatene for quizspørsmål på aggregert nivå. | Tilby tilgjengelige tilbakemeldingsskjemaer; lagre samlede tellinger i en tabell med begrenset tilgang, og slett råsvarene etter gjennomgang. | Finn ut hvilke begreper som er vanskelige, ikke hvem som er «svake elever». Oppmøte og karakterer alene kan ikke fastslå årsaken; arbeid, funksjonsnedsettelser og omsorgsansvar kan påvirke deltakelsen. | Ikke bruk ansiktsgjenkjenning, sporing av enheter eller offentlige rangeringer av oppmøte. Unngå små grupper der identiteter kan avsløres; tilby en ikke-digital svarmåte. |
+| Vaksinasjon | Hvilke tider for klinikkavtaler er det for få tilbud om? Bruk aggregerte bestillinger, tilgjengelighet og ventetider fordelt på områder som er tilstrekkelig store. | Bruk godkjente sammendrag fra klinikker; oppbevar driftsdata separat med begrenset tilgang og en fastsatt lagringsperiode. | Juster klinikkenes åpningstider eller tilby tilgjengelig transport; få bestillinger fastslår ikke at folk er uvillige til å vaksinere seg. | Ikke publiser individuelle helseopplysninger eller straff folk basert på antatt vaksinasjonsstatus. Gå gjennom hindringer for tilgang sammen med lokalsamfunnet. |
+| Produktivitet | Når føler jeg meg best i stand til å konsentrere meg? Registrer frivillig hvor lenge oppgaver varer, og en grov vurdering av energinivået. | Et personlig regneark lagret lokalt, som gjennomgås ukentlig og slettes når det ikke lenger er nyttig. | Sammenlign mine egne mønstre uten å hevde at det finnes én beste timeplan for alle, eller at det foreligger en årsakssammenheng. | Ikke overvåk kollegers skjermer, meldinger eller enheter; unngå å registrere opplysninger om andre. |
 
-Prøv å tenke på 3 forskjellige problemer/prosesser og beskriv hvert av punktene ovenfor for hvert problemområde.
+## Vurdering
 
-Her er noen problemområder og problemer som kan hjelpe deg i gang:
-
-1. Hvordan kan du bruke data for å forbedre utdanningsprosessen for barn i skoler?
-1. Hvordan kan du bruke data for å kontrollere vaksinering under pandemien?
-1. Hvordan kan du bruke data for å sikre at du er produktiv på jobb?
-
-## Instruksjoner
-
-Fyll ut følgende tabell (erstatt foreslåtte problemområder med dine egne hvis nødvendig):
-
-| Problemområde | Problem | Hvilke data skal samles inn | Hvordan lagre dataene | Hvilke innsikter/beslutninger kan vi ta | 
-|---------------|---------|----------------------------|-----------------------|----------------------------------------|
-| Utdanning | På universitetet har vi typisk lav oppmøte til forelesninger, og vi har en hypotese om at studenter som deltar på forelesninger i gjennomsnitt gjør det bedre på eksamener. Vi ønsker å stimulere oppmøte og teste hypotesen. | Vi kan spore oppmøte gjennom bilder tatt av sikkerhetskameraet i klasserommet, eller ved å spore bluetooth/wifi-adresser til studentenes mobiltelefoner i klasserommet. Eksamensdata er allerede tilgjengelig i universitetets database. | Hvis vi sporer bilder fra sikkerhetskameraer - må vi lagre noen få (5-10) fotografier under forelesningen (ustrukturerte data), og deretter bruke AI for å identifisere ansiktene til studentene (konvertere data til strukturert form). | Vi kan beregne gjennomsnittlig oppmøtedata for hver student og se om det er noen korrelasjon med eksamenskarakterer. Vi vil snakke mer om korrelasjon i [sannsynlighet og statistikk](../../04-stats-and-probability/README.md)-seksjonen. For å stimulere studentoppmøte kan vi publisere den ukentlige oppmøterangeringen på skolens portal og trekke premier blant de med høyest oppmøte. |
-| Vaksinering | | | | |
-| Produktivitet | | | | |
-
-> *Vi gir bare ett svar som et eksempel, slik at du kan få en idé om hva som forventes i denne oppgaven.*
-
-## Vurderingskriterier
-
-Eksemplarisk | Tilfredsstillende | Trenger forbedring
---- | --- | -- |
-Man klarte å identifisere rimelige datakilder, måter å lagre data på og mulige beslutninger/innsikter for alle problemområder | Noen aspekter av løsningen er ikke detaljert, datalagring er ikke diskutert, minst 2 problemområder er beskrevet | Bare deler av dataløsningen er beskrevet, kun ett problemområde er vurdert.
+Et fullstendig svar dekker tre områder, begrunner innsamling og lagring, angir hva dataene **ikke** kan fastslå, og inkluderer samtykke, dataminimering, tilgjengelighet og lagringstid. Alternative løsninger er velkomne hvis avveiningene deres forklares.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

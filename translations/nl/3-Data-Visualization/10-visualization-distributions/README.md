@@ -1,15 +1,16 @@
-# Visualiseren van Distributies
+# Visualisatie van verdelingen
 
-|![ Sketchnote door [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Schetsnotitie van [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/nl/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Visualiseren van Distributies - _Sketchnote door [@nitya](https://twitter.com/nitya)_ |
+| Visualisatie van verdelingen - _Schetsnotitie van [@nitya](https://twitter.com/nitya)_ |
 
-In de vorige les heb je enkele interessante feiten geleerd over een dataset over de vogels van Minnesota. Je ontdekte foutieve gegevens door uitschieters te visualiseren en bekeek de verschillen tussen vogelcategorieën op basis van hun maximale lengte.
+In de vorige les onderzocht je verdachte waarden voor de spanwijdte en vergeleek je vogelcategorieën op basis van lengte. Hier verken je hoe metingen zijn verdeeld over de vermelde soorten. Een verdachte waarde verdient nader onderzoek; een uitschieter is niet automatisch een fout.
 
 ## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## Verken de vogeldataset
 
-Een andere manier om gegevens te onderzoeken is door te kijken naar de verdeling ervan, of hoe de gegevens langs een as zijn georganiseerd. Misschien wil je bijvoorbeeld meer te weten komen over de algemene verdeling van de maximale spanwijdte of het maximale lichaamsgewicht van de vogels in Minnesota in deze dataset.
+Een andere manier om gegevens te doorgronden is door naar de verdeling ervan te kijken, ofwel hoe de gegevens langs een as zijn geordend. Misschien wil je bijvoorbeeld weten hoe de maximale spanwijdte of maximale lichaamsmassa van de vogels in Minnesota in deze dataset is verdeeld. 
 
 Laten we enkele feiten ontdekken over de verdelingen van gegevens in deze dataset. Importeer in het bestand _notebook.ipynb_ in de hoofdmap van deze lesmap Pandas, Matplotlib en je gegevens:
 
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | Naam                         | WetenschappelijkeNaam  | Categorie             | Orde         | Familie  | Geslacht    | Beschermingsstatus  | MinLengte | MaxLengte | MinLichaamsgewicht | MaxLichaamsgewicht | MinSpanwijdte | MaxSpanwijdte |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | -----------------: | -----------------: | ------------: | ------------: |
-|    0 | Zwartbuikfluiteend           | Dendrocygna autumnalis | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |               652  |              1020  |            76 |            94 |
-|    1 | Rosse fluiteend              | Dendrocygna bicolor    | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |               712  |              1050  |            85 |            93 |
-|    2 | Sneeuwgans                   | Anser caerulescens     | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |              2050  |              4050  |           135 |           165 |
-|    3 | Ross' gans                   | Anser rossii           | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |              1066  |              1567  |           113 |           116 |
-|    4 | Grote rietgans               | Anser albifrons        | Eenden/Ganzen/Watervogels | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |              1930  |              3310  |           130 |           165 |
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Over het algemeen kun je snel naar de verdeling van gegevens kijken door een scatterplot te gebruiken, zoals we in de vorige les deden:
+
+Over het algemeen kun je snel bekijken hoe gegevens zijn verdeeld met behulp van een spreidingsdiagram, zoals we in de vorige les deden:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![max lengte per orde](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-Dit geeft een overzicht van de algemene verdeling van lichaamslengte per vogelorde, maar het is niet de optimale manier om echte verdelingen weer te geven. Die taak wordt meestal uitgevoerd door een histogram te maken.
+![maximale lengte per orde](../../../../translated_images/nl/scatter-wb.9d98b0ed7f0388af.webp)
+
+Elk punt staat voor de maximale lengte in centimeters van één soort, gegroepeerd per biologische orde. Gebruik een histogram om te zien hoeveel soorten binnen elk meetbereik vallen.
 
 ## Werken met histogrammen
 
-Matplotlib biedt uitstekende manieren om gegevensverdelingen te visualiseren met behulp van histogrammen. Dit type grafiek lijkt op een staafdiagram waarbij de verdeling zichtbaar is via een stijging en daling van de staven. Om een histogram te maken, heb je numerieke gegevens nodig. Om een histogram te maken, kun je een grafiek plotten waarbij je het type instelt op 'hist' voor histogram. Deze grafiek toont de verdeling van MaxBodyMass voor het volledige bereik van numerieke gegevens in de dataset. Door de gegevensreeks op te splitsen in kleinere intervallen (bins), kan het de verdeling van de waarden weergeven:
+Een **histogram** verdeelt numerieke waarden in intervallen die **klassen**, worden genoemd, en telt vervolgens de waarnemingen in elk interval. Anders dan bij een staafdiagram met benoemde categorieën gebruikt de horizontale as een numerieke schaal. Hier maakt `kind='hist'` een histogram van de maximale lichaamsmassa; elke rij telt één soort, niet één individuele vogel.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![verdeling over de hele dataset](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
 
-Zoals je kunt zien, valt het merendeel van de 400+ vogels in deze dataset in het bereik van minder dan 2000 voor hun maximale lichaamsgewicht. Krijg meer inzicht in de gegevens door de parameter `bins` te verhogen naar bijvoorbeeld 30:
+![verdeling over de volledige dataset](../../../../translated_images/nl/dist1-wb.0d0cac82e2974fbb.webp)
+
+De maximale lichaamsmassa van de meeste vermelde soorten is minder dan 2.000 g. Probeer 30 klassen in plaats van 10 voor meer detail. De keuze van de klassen verandert de weergave, niet de onderliggende waarnemingen:
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![verdeling over de hele dataset met grotere bins](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-Deze grafiek toont de verdeling op een iets meer gedetailleerde manier. Een grafiek die minder naar links is scheefgetrokken, kan worden gemaakt door ervoor te zorgen dat je alleen gegevens binnen een bepaald bereik selecteert:
+![verdeling over de volledige dataset met grotere bin-parameter](../../../../translated_images/nl/dist2-wb.2c0a7a3499b2fbf5.webp)
 
-Filter je gegevens om alleen die vogels te krijgen waarvan het lichaamsgewicht onder de 60 ligt, en toon 40 `bins`:
+De volledige verdeling is **rechts-scheef**: de meeste waarnemingen liggen aan de lage kant, met een lange staart richting grotere massa's. Selecteer een deelverzameling om kleinere soorten te bestuderen, maar beschrijf het filter duidelijk, omdat de nieuwe grafiek niet langer alle soorten weergeeft.
+
+Selecteer soorten met een maximale lichaamsmassa van meer dan 1 g en minder dan 60 g, en gebruik 40 klassen:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![gefilterd histogram](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ Probeer enkele andere filters en gegevenspunten. Om de volledige verdeling van de gegevens te zien, verwijder je de `['MaxBodyMass']`-filter om gelabelde verdelingen te tonen.
+![gefilterd histogram](../../../../translated_images/nl/dist3-wb.64b88db7f9780200.webp)
 
-Het histogram biedt ook enkele leuke kleur- en labelverbeteringen om uit te proberen:
+✅ Om terug te keren naar de volledige verdeling, teken je `birds['MaxBodyMass']` in plaats van `filteredBirds['MaxBodyMass']`. Een kolom selecteren en rijen filteren zijn verschillende bewerkingen.
 
-Maak een 2D-histogram om de relatie tussen twee verdelingen te vergelijken. Laten we `MaxBodyMass` vergelijken met `MaxLength`. Matplotlib biedt een ingebouwde manier om convergentie te tonen met behulp van helderdere kleuren:
+Je kunt het histogram ook uitbreiden met enkele fraaie kleuren en labels:
+
+Een **2D-histogram** verdeelt twee numerieke assen in rechthoekige klassen. De kleur van elke rechthoek geeft aan hoeveel waarnemingen binnen dat paar bereiken vallen. Vergelijk de maximale lichaamsmassa in gram met de maximale lengte in centimeter:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,59 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-Er lijkt een verwachte correlatie te zijn tussen deze twee elementen langs een verwachte as, met één bijzonder sterk convergentiepunt:
 
-![2D-plot](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+De kleurenbalk geeft aantallen soorten weer, niet de sterkte van een correlatie. Bekijk waar waarnemingen zich concentreren en controleer vervolgens of een ogenschijnlijk verband blijft bestaan bij andere keuzes voor de klassen.
 
-Histogrammen werken standaard goed voor numerieke gegevens. Wat als je verdelingen wilt zien op basis van tekstgegevens? 
-## Verken de dataset voor verdelingen met tekstgegevens 
+![2D-grafiek](../../../../translated_images/nl/2D-wb.ae22fdd33936507a.webp)
 
-Deze dataset bevat ook goede informatie over de vogelcategorie en zijn geslacht, soort en familie, evenals zijn beschermingsstatus. Laten we deze beschermingsinformatie onderzoeken. Wat is de verdeling van de vogels volgens hun beschermingsstatus?
+Histogrammen werken standaard goed voor numerieke gegevens. Wat als je verdelingen op basis van tekstgegevens wilt bekijken? 
 
-> ✅ In de dataset worden verschillende acroniemen gebruikt om de beschermingsstatus te beschrijven. Deze acroniemen komen van de [IUCN Rode Lijst Categorieën](https://www.iucnredlist.org/), een organisatie die de status van soorten catalogiseert.
+## Verken de verdelingen van tekstgegevens in de dataset 
+
+Deze dataset bevat ook goede informatie over de vogelcategorie en het geslacht, de soort en de familie, evenals over de beschermingsstatus. Laten we deze informatie over de beschermingsstatus nader bekijken. Hoe zijn de vogels verdeeld volgens hun beschermingsstatus?
+
+> ✅ In de dataset worden verschillende afkortingen gebruikt om de beschermingsstatus aan te geven. Deze afkortingen zijn afkomstig van de [IUCN-rode lijst-categorieën](https://www.iucnredlist.org/), een organisatie die de status van soorten catalogiseert.
 > 
-> - CR: Kritiek Bedreigd
+> - CR: Kritiek bedreigd
 > - EN: Bedreigd
 > - EX: Uitgestorven
-> - LC: Minste Zorg
-> - NT: Bijna Bedreigd
+> - LC: Niet bedreigd
+> - NT: Bijna bedreigd
 > - VU: Kwetsbaar
 
-Dit zijn tekstgebaseerde waarden, dus je moet een transformatie uitvoeren om een histogram te maken. Gebruik de gefilterdeBirds-dataraam om de beschermingsstatus samen met de minimale spanwijdte weer te geven. Wat zie je?
+Groepeer de numerieke minimale spanwijdten op basis van beschermingsstatus. Gebruik voor elke groep dezelfde klassengrenzen, zodat de aantallen vergelijkbaar zijn. Hier **stapelen we** de aantallen: de totale hoogte geeft het aantal soorten in die klasse weer. Een **overlay**, tekent daarentegen transparante staven over elkaar heen, zonder de hoogten bij elkaar op te tellen. De y-as geeft een aantal weer, geen spanwijdte of massa.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![spanwijdte en beschermingsstatus](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![combinatie van spanwijdte en beschermingsstatus](../../../../translated_images/nl/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-Er lijkt geen goede correlatie te zijn tussen minimale spanwijdte en beschermingsstatus. Test andere elementen van de dataset met deze methode. Je kunt ook verschillende filters proberen. Vind je enige correlatie?
+De gefilterde steekproef bevat 179 LC-, 10 NT-, 3 VU- en 1 EN-soort; voor EX en CR zijn er geen waarnemingen. De ruwe aantallen weerspiegelen dus vooral de LC-groep, en zijn geen bewijs dat spanwijdte de beschermingsstatus voorspelt. Vergelijk verhoudingen of gebruik andere filters voordat je een conclusie trekt. De historische illustratie hierboven dateert van vóór de versie met gedeelde klassen en gestapelde staven; je huidige grafiek moet de labels en aantallen uit de code bevatten.
 
-## Dichtheidsplots
+## Dichtheidsdiagrammen
 
-Je hebt misschien gemerkt dat de histogrammen die we tot nu toe hebben bekeken 'getrapt' zijn en niet soepel in een boog verlopen. Om een vloeiender dichtheidsgrafiek te tonen, kun je een dichtheidsplot proberen.
+Een **kernel-dichtheidsschatting (KDE)** tekent een vloeiende schatting van een numerieke verdeling. De verticale as is de kansdichtheid, geen aantal: de oppervlakte onder een genormaliseerde curve is 1. Dit staat los van de populatiedichtheid van vogels, waarvoor het aantal individuele vogels per oppervlakte-eenheid nodig zou zijn.
 
-Om met dichtheidsplots te werken, kun je jezelf vertrouwd maken met een nieuwe plotbibliotheek, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
+Maak jezelf vertrouwd met een nieuwe plotbibliotheek om met dichtheidsdiagrammen te werken: [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-Laad Seaborn en probeer een eenvoudige dichtheidsplot:
+Laad Seaborn en probeer een eenvoudig dichtheidsdiagram:
 
 ```python
 import seaborn as sns
@@ -144,59 +150,73 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Dichtheidsplot](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-Je kunt zien hoe de plot de vorige voor minimale spanwijdte-gegevens weerspiegelt; het is alleen iets vloeiender. Volgens de documentatie van Seaborn: "In vergelijking met een histogram kan KDE een plot produceren die minder rommelig en beter interpreteerbaar is, vooral bij het tekenen van meerdere verdelingen. Maar het heeft het potentieel om vervormingen te introduceren als de onderliggende verdeling begrensd of niet vloeiend is. Net als een histogram hangt de kwaliteit van de representatie ook af van de selectie van goede gladheidsparameters." [bron](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) Met andere woorden, uitschieters zullen, zoals altijd, je grafieken negatief beïnvloeden.
+![Dichtheidsdiagram](../../../../translated_images/nl/density1.8801043bd4af2567.webp)
 
-Als je die grillige MaxBodyMass-lijn in de tweede grafiek die je hebt gemaakt opnieuw wilt bekijken, kun je deze heel goed gladstrijken door deze opnieuw te maken met deze methode:
+De curve geeft dezelfde waarden voor de minimale spanwijdte weer als het histogram, maar de hoogte ervan is niet rechtstreeks vergelijkbaar met een staaf die een aantal aangeeft. Zoals de [Seaborn-documentatie](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) uitlegt, kan afvlakken structuur verhullen of buiten geldige grenzen doorlopen. Ongewone waarnemingen zijn reden om de gegevens te onderzoeken, niet om ze automatisch te verwijderen.
+
+Schat nu de verdeling van de maximale lichaamsmassa. Dit schat de dichtheid op basis van de oorspronkelijke waarnemingen; het vlakt niet de hoogten van een bestaand histogram af:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![gladde lichaamsgewichtlijn](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-Als je een gladde, maar niet te gladde lijn wilt, pas je de parameter `bw_adjust` aan: 
+![gladdere lijn voor lichaamsmassa](../../../../translated_images/nl/density2.8e7647257060ff54.webp)
+
+De **bandbreedte** bepaalt de mate van afvlakking. Een kleinere `bw_adjust` laat meer lokale variatie zien; een grotere waarde vlakt sterker af. Geen van beide instellingen is automatisch nauwkeuriger:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![minder gladde lichaamsgewichtlijn](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ Lees over de beschikbare parameters voor dit type plot en experimenteer!
+![minder gladde lijn voor lichaamsmassa](../../../../translated_images/nl/density3.84ae27da82f31e6b.webp)
 
-Dit type grafiek biedt prachtig verklarende visualisaties. Met een paar regels code kun je bijvoorbeeld de dichtheid van het maximale lichaamsgewicht per vogelorde tonen:
+✅ Lees meer over de beschikbare parameters voor dit type diagram en experimenteer ermee!
+
+Vergelijk de verdelingen van lichaamsmassa per biologische orde. Met `common_norm=False`heeft de curve van elke groep een oppervlakte van 1, zodat je vormen vergelijkt in plaats van groepsgrootten. Houd naast de grafiek een tabel met aantallen bij, zodat je ziet hoeveel gegevens elke curve ondersteunen:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![lichaamsgewicht per orde](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![lichaamsmassa per orde](../../../../translated_images/nl/density4.e9d6c033f15c500f.webp)
 
-Je kunt ook de dichtheid van meerdere variabelen in één grafiek weergeven. Test de MaxLength en MinLength van een vogel in vergelijking met hun beschermingsstatus:
+Je kunt ook twee variabelen vergelijken. Een kernel-dichtheidsschatting (KDE) heeft voldoende variërende waarnemingen nodig. Toon alle soorten als punten, maar schat de dichtheid alleen voor groepen met minstens vijf waarnemingen en niet-singuliere covariantie (variatie in beide richtingen). Deze voorzorgsmaatregel voor het lesmateriaal garandeert geen statistische betrouwbaarheid.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![meerdere dichtheden, over elkaar heen gelegd](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![meerdere dichtheden over elkaar heen](../../../../translated_images/nl/multi.56548caa9eae8d0f.webp)
 
-Misschien is het de moeite waard om te onderzoeken of de cluster van 'Kwetsbare' vogels op basis van hun lengtes betekenisvol is of niet.
+De drie waarnemingen met de status Kwetsbaar en de ene waarneming met de status Bedreigd blijven zichtbaar als punten, niet als onbetrouwbare dichtheidscontouren. Onderzoek of een grotere steekproef de ogenschijnlijke groepering zou ondersteunen voordat je die interpreteert.
 
 ## 🚀 Uitdaging
 
-Histogrammen zijn een geavanceerder type grafiek dan eenvoudige scatterplots, staafdiagrammen of lijndiagrammen. Zoek op internet naar goede voorbeelden van het gebruik van histogrammen. Hoe worden ze gebruikt, wat laten ze zien, en in welke vakgebieden of onderzoeksgebieden worden ze vaak gebruikt?
+Zoek voorbeelden van histogrammen die in een ander vakgebied worden gebruikt. Welke meting wordt weergegeven, wat telt elke klasse en hoe beïnvloedt de klassebreedte het verhaal? Een complexere grafiek is niet automatisch nuttiger.
 
-## [Quiz na de les](https://ff-quizzes.netlify.app/en/ds/quiz/19)
+## [Quiz na afloop van de les](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Herziening & Zelfstudie
+## Herhaling en zelfstudie
 
-In deze les heb je Matplotlib gebruikt en ben je begonnen met Seaborn om meer geavanceerde grafieken te maken. Doe wat onderzoek naar `kdeplot` in Seaborn, een "continue waarschijnlijkheidsdichtheidscurve in één of meer dimensies". Lees de [documentatie](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) om te begrijpen hoe het werkt.
+In deze les heb je Matplotlib gebruikt en ben je begonnen met Seaborn om geavanceerdere grafieken te maken. Zoek informatie op over `kdeplot` in Seaborn, een 'continue kansdichtheidscurve in een of meer dimensies'. Lees [de documentatie](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) om te begrijpen hoe dit werkt.
 
 ## Opdracht
 
@@ -204,5 +224,7 @@ In deze les heb je Matplotlib gebruikt en ben je begonnen met Seaborn om meer ge
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, willen we u erop wijzen dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

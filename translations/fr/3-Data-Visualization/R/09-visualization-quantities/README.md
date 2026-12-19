@@ -1,69 +1,74 @@
-# Visualiser des quantités
-|![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+# Visualiser les quantités
+
+|![Sketchnote récapitulant différentes façons de visualiser les quantités](../../../../../translated_images/fr/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Visualiser des quantités - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
+| Visualiser les quantités - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
 
-Dans cette leçon, vous allez explorer comment utiliser certaines des nombreuses bibliothèques disponibles dans les packages R pour apprendre à créer des visualisations intéressantes autour du concept de quantité. En utilisant un jeu de données nettoyé sur les oiseaux du Minnesota, vous pourrez découvrir de nombreuses informations fascinantes sur la faune locale.  
-## [Quiz avant le cours](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+Dans cette leçon, vous utiliserez R pour comparer des mesures et compter des catégories dans un jeu de données sur les espèces d’oiseaux du Minnesota. Chacune des 443 lignes décrit une espèce, et non un oiseau individuel ou une enquête sur une population. Vous examinerez également les mesures suspectes au lieu de supposer qu’un jeu de données préparé est exempt d’erreurs.
 
-## Observer l'envergure avec ggplot2
-Une bibliothèque excellente pour créer des graphiques simples ou sophistiqués de divers types est [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). En termes généraux, le processus de création de graphiques avec ces bibliothèques consiste à identifier les parties de votre dataframe que vous souhaitez cibler, effectuer les transformations nécessaires sur ces données, attribuer les valeurs des axes x et y, choisir le type de graphique à afficher, puis afficher le graphique.
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-`ggplot2` est un système permettant de créer des graphiques de manière déclarative, basé sur la Grammaire des Graphiques. La [Grammaire des Graphiques](https://en.wikipedia.org/wiki/Ggplot2) est un schéma général pour la visualisation des données qui décompose les graphiques en composants sémantiques tels que les échelles et les couches. En d'autres termes, la simplicité de création de graphiques pour des données univariées ou multivariées avec peu de code fait de `ggplot2` le package le plus populaire pour les visualisations en R. L'utilisateur indique à `ggplot2` comment mapper les variables aux esthétiques, quels éléments graphiques utiliser, et `ggplot2` s'occupe du reste.
+## Observer l’envergure des ailes avec ggplot2
 
-> ✅ Graphique = Données + Esthétiques + Géométrie  
-> - Données : le jeu de données  
-> - Esthétiques : les variables à étudier (variables x et y)  
-> - Géométrie : le type de graphique (graphique linéaire, histogramme, etc.)  
+Une excellente bibliothèque permettant de créer des graphiques et des diagrammes de toutes sortes, simples ou sophistiqués, est [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). En général, le processus de représentation graphique des données à l’aide de ces bibliothèques consiste à identifier les parties de votre dataframe à cibler, à effectuer les transformations nécessaires sur ces données, à définir les valeurs des axes x et y, à décider du type de graphique à afficher, puis à l’afficher.
 
-Choisissez la meilleure géométrie (type de graphique) en fonction de vos données et de l'histoire que vous souhaitez raconter à travers le graphique.
+`ggplot2` suit la [Grammaire des graphiques](https://en.wikipedia.org/wiki/Ggplot2): une façon de décrire un graphique comme un ensemble de données, de correspondances visuelles et de couches. Une **correspondance esthétique** associe une colonne à une propriété visuelle, comme la position horizontale ou la couleur. Une **géométrie** définit les marques à tracer, comme des points, des lignes ou des barres.
 
-> - Pour analyser les tendances : ligne, colonne  
-> - Pour comparer des valeurs : barre, colonne, camembert, nuage de points  
-> - Pour montrer comment les parties se rapportent à un tout : camembert  
-> - Pour montrer la distribution des données : nuage de points, barre  
-> - Pour montrer les relations entre les valeurs : ligne, nuage de points, bulle  
+> ✅ Graphique = données + esthétique + géométrie
+>
+> - Les données désignent le jeu de données
+> - L’esthétique indique les variables à étudier (variables x et y)
+> - La géométrie désigne le type de graphique (graphique en courbes, diagramme à barres, etc.)
 
-✅ Vous pouvez également consulter cette [fiche descriptive](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) pour ggplot2.
+Choisissez la géométrie la plus adaptée (type de graphique) en fonction de vos données et du récit que vous souhaitez faire passer à travers le graphique. 
 
-## Construire un graphique linéaire sur les valeurs d'envergure des oiseaux
+> - Pour analyser les tendances au fil du temps : courbes
+> - Pour comparer les valeurs des catégories : barres ou colonnes
+> - Pour montrer les relations entre les parties et le tout : secteurs
+> - Pour montrer la distribution de valeurs numériques : histogramme ou boîte à moustaches
+> - Pour montrer les relations entre deux mesures : nuage de points
 
-Ouvrez la console R et importez le jeu de données.  
-> Note : Le jeu de données est stocké à la racine de ce dépôt dans le dossier `/data`.
+✅ Vous pouvez aussi consulter cette [antisèche descriptive](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) sur ggplot2.
 
-Importons le jeu de données et observons les premières lignes (les 5 premières lignes) des données.
+## Créer un graphique en courbes sur les valeurs d’envergure des ailes des oiseaux
+
+Ouvrez la console R en définissant le répertoire de cette leçon comme répertoire de travail, puis importez le jeu de données. Avant de commencer, préparez R avec `ggplot2` et `dplyr` depuis une source de paquets approuvée par votre établissement. Aucun exemple n’installe de paquets ; consultez les [instructions de validation de R](../README.md).
+> Remarque : le jeu de données est stocké à la racine de ce dépôt, dans le `/data` répertoire.
+
+Importons le jeu de données et examinons ses premières lignes. La fonction `head()` affiche six lignes par défaut ; le tableau ci-dessous en présente un extrait de cinq lignes.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-Les premières lignes des données contiennent un mélange de texte et de chiffres :
+```
 
-|      | Nom                          | NomScientifique        | Catégorie             | Ordre        | Famille  | Genre       | StatutConservation | LongueurMin | LongueurMax | MasseMin | MasseMax | EnvergureMin | EnvergureMax |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | -----------:| -----------:| --------:| --------:| ------------:| ------------:|
-|    0 | Dendrocygne à ventre noir    | Dendrocygna autumnalis | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Dendrocygna | LC                 |        47    |        56    |         652 |        1020 |          76   |          94   |
-|    1 | Dendrocygne fauve            | Dendrocygna bicolor    | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Dendrocygna | LC                 |        45    |        53    |         712 |        1050 |          85   |          93   |
-|    2 | Oie des neiges               | Anser caerulescens     | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Anser       | LC                 |        64    |        79    |        2050 |        4050 |         135   |         165   |
-|    3 | Oie de Ross                  | Anser rossii           | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Anser       | LC                 |      57.3    |        64    |        1066 |        1567 |         113   |         116   |
-|    4 | Oie rieuse                   | Anser albifrons        | Canards/Oies/Oiseaux aquatiques | Anseriformes | Anatidae | Anser       | LC                 |        64    |        81    |        1930 |        3310 |         130   |         165   |
+Les premières lignes des données contiennent un mélange de texte et de nombres :
 
-Commençons par tracer certaines des données numériques à l'aide d'un graphique linéaire de base. Supposons que vous vouliez visualiser l'envergure maximale de ces oiseaux intéressants.
+|      | Nom                         | Nom scientifique         | Catégorie              | Ordre        | Famille   | Genre       | Statut de conservation | Longueur minimale | Longueur maximale | Masse corporelle minimale | Masse corporelle maximale | Envergure minimale | Envergure maximale |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Représentons les valeurs maximales de l’envergure. Les longueurs et les envergures sont exprimées en centimètres (cm), et la masse corporelle en grammes (g), les valeurs suspectes étant examinées ci-dessous.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Ici, vous installez le package `ggplot2` puis l'importez dans l'espace de travail avec la commande `library("ggplot2")`. Pour tracer un graphique dans ggplot, la fonction `ggplot()` est utilisée et vous spécifiez le jeu de données, les variables x et y comme attributs. Dans ce cas, nous utilisons la fonction `geom_line()` car nous visons à tracer un graphique linéaire.
+```
 
-![MaxWingspan-lineplot](../../../../../translated_images/fr/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
+Ici, vous chargez le paquet déjà installé `ggplot2` avec le paquet `library("ggplot2")`. `ggplot()` indique le jeu de données et les variables des axes ; `geom_line()` ajoute une ligne. Les noms d’oiseaux ne constituent pas une série chronologique ; cette première ligne permet donc d’explorer les valeurs et ne met pas en évidence une tendance.
 
-Que remarquez-vous immédiatement ? Il semble y avoir au moins une valeur aberrante - quelle envergure impressionnante ! Une envergure de plus de 2000 centimètres équivaut à plus de 20 mètres - y aurait-il des ptérodactyles qui rôdent dans le Minnesota ? Enquêtons.
+![Graphique en courbes de l’envergure maximale](../../../../../translated_images/fr/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Bien que vous puissiez effectuer un tri rapide dans Excel pour trouver ces valeurs aberrantes, qui sont probablement des erreurs de saisie, poursuivez le processus de visualisation en travaillant directement à partir du graphique.
+Que remarquez-vous immédiatement ? Il semble y avoir au moins une valeur aberrante : l’envergure est impressionnante! Une envergure de plus de 2 000 centimètres dépasse les 20 mètres : des ptérodactyles rôdent-ils dans le Minnesota ? Enquêtons.
 
-Ajoutez des étiquettes à l'axe x pour montrer de quels oiseaux il s'agit :
+Vous pourriez trier les mesures dans Excel pour repérer ces valeurs inhabituelles. Ici, poursuivez l’examen directement dans le graphique ; ne les corrigez pas sans vérifier la source et les unités.
+
+Ajoutez des étiquettes à l’axe des x pour indiquer de quels oiseaux il s’agit :
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Nous spécifions l'angle dans le `theme` et définissons les étiquettes des axes x et y avec `xlab()` et `ylab()` respectivement. La fonction `ggtitle()` donne un titre au graphique.
+```
 
-![MaxWingspan-lineplot-improved](../../../../../translated_images/fr/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+Nous définissons l’angle dans le `theme` et indiquons les étiquettes des axes x et y dans `xlab()` et `ylab()` respectivement. Le `ggtitle()` donne un nom au graphique/graphique.
 
-Même avec une rotation des étiquettes réglée à 45 degrés, il y en a trop pour être lisibles. Essayons une autre stratégie : étiqueter uniquement les valeurs aberrantes et placer les étiquettes directement dans le graphique. Vous pouvez utiliser un graphique en nuage de points pour laisser plus de place aux étiquettes :
+![Graphique en courbes amélioré de l’envergure maximale](../../../../../translated_images/fr/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+
+Même avec une rotation des étiquettes de 45 degrés, elles sont trop nombreuses pour être lisibles. Essayons une autre approche : étiquetons uniquement les valeurs aberrantes et plaçons les étiquettes dans le graphique. Vous pouvez utiliser un nuage de points pour disposer de plus d’espace pour les étiquettes :
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Que se passe-t-il ici ? Vous avez utilisé la fonction `geom_point()` pour tracer des points de dispersion. Avec cela, vous avez ajouté des étiquettes pour les oiseaux ayant une `MaxWingspan > 500` et également masqué les étiquettes sur l'axe x pour désencombrer le graphique.
+  ggtitle("Max Wingspan in Centimeters")
+```
 
-Que découvrez-vous ?
+Que se passe-t-il ici ? Vous avez utilisé la fonction `geom_point()` pour tracer des points. Vous avez ainsi ajouté des étiquettes pour les oiseaux dont `MaxWingspan > 500` et masqué les étiquettes de l’axe des x pour désencombrer le graphique. 
 
-![MaxWingspan-scatterplot](../../../../../translated_images/fr/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
+Qu’apprenez-vous ?
+
+![Nuage de points de l’envergure maximale](../../../../../translated_images/fr/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
 ## Filtrer vos données
 
-L'Aigle chauve et le Faucon des prairies, bien que probablement de très grands oiseaux, semblent être mal étiquetés, avec un zéro supplémentaire ajouté à leur envergure maximale. Il est peu probable que vous rencontriez un Aigle chauve avec une envergure de 25 mètres, mais si c'est le cas, faites-le nous savoir ! Créons un nouveau dataframe sans ces deux valeurs aberrantes :
+Les pygargues à tête blanche et les faucons des prairies ont des envergures enregistrées inhabituellement grandes. Une **valeur aberrante** est une valeur éloignée de la plupart des autres valeurs ; elle peut être due à une différence d’unités, à une erreur de saisie ou à une observation réelle. Le graphique seul ne permet pas de le déterminer. Créez un dataframe distinct avec les envergures inférieures à 500 cm pour comparer les valeurs restantes :
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,115 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Nous avons créé un nouveau dataframe `birds_filtered` puis tracé un nuage de points. En filtrant les valeurs aberrantes, vos données sont désormais plus cohérentes et compréhensibles.
+```
 
-![MaxWingspan-scatterplot-improved](../../../../../translated_images/fr/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
+Nous avons créé un dataframe distinct `birds_filtered` pour cette illustration des envergures. Conservez les `birds` données d’origine pour les comptages et les autres mesures : une envergure suspecte n’invalide ni la catégorie ni la masse d’un oiseau. Vérifiez les unités auprès de la source avant de corriger ou de supprimer une observation.
 
-Maintenant que nous avons un jeu de données plus propre en termes d'envergure, découvrons-en davantage sur ces oiseaux.
+![Nuage de points amélioré de l’envergure maximale](../../../../../translated_images/fr/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Bien que les graphiques linéaires et les nuages de points puissent afficher des informations sur les valeurs des données et leur distribution, nous voulons réfléchir aux valeurs inhérentes à ce jeu de données. Vous pourriez créer des visualisations pour répondre aux questions suivantes sur les quantités :
+Maintenant que les envergures restantes sont plus faciles à comparer, revenez au jeu de données complet pour examiner d’autres questions.
 
-> Combien de catégories d'oiseaux existe-t-il, et quels sont leurs effectifs ?  
-> Combien d'oiseaux sont éteints, en danger, rares ou communs ?  
-> Combien y a-t-il de genres et d'ordres différents selon la terminologie de Linné ?  
+Les graphiques en courbes et les nuages de points peuvent représenter des informations sur les valeurs des données et leurs distributions, mais nous voulons réfléchir aux valeurs inhérentes à ce jeu de données. Vous pourriez créer des visualisations pour répondre aux questions suivantes sur les quantités :
 
-## Explorer les graphiques en barres
+> - Combien d’espèces répertoriées appartiennent à chaque catégorie d’oiseaux ?
+> - Combien d’espèces répertoriées ont chaque statut de conservation enregistré ?
+> - Combien d’espèces répertoriées appartiennent à chaque genre ou ordre (groupes de classification biologique)?
 
-Les graphiques en barres sont pratiques lorsque vous devez montrer des regroupements de données. Explorons les catégories d'oiseaux présentes dans ce jeu de données pour voir laquelle est la plus courante en nombre.  
-Créons un graphique en barres sur les données filtrées.
+## Explorer les diagrammes à barres
+
+Les diagrammes à barres sont pratiques pour représenter des regroupements de données. Explorons les catégories d’oiseaux présentes dans ce jeu de données pour déterminer laquelle est la plus fréquente en nombre.
+Comptons les espèces dans le jeu de données d’origine. N’empilez pas les longueurs, les masses et les envergures : leurs unités différentes ne permettent pas de les additionner de façon pertinente.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+La fonction [dplyr `count()` fonction](https://dplyr.tidyverse.org/reference/count.html) renvoie une ligne par catégorie. `geom_col()` utilise ces comptages comme hauteurs des barres. Leur somme correspond aux 443 espèces.
 
-```  
-Dans l'extrait suivant, nous installons les packages [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) et [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) pour aider à manipuler et regrouper les données afin de tracer un graphique en barres empilées. Tout d'abord, vous regroupez les données par `Category` d'oiseau, puis vous résumez les colonnes `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan`. Ensuite, vous tracez le graphique en barres avec le package `ggplot2` et spécifiez les couleurs pour les différentes catégories et les étiquettes.
+Les noms des catégories sont serrés sur l’axe horizontal. Nous pouvons les rendre plus lisibles sans modifier les comptages.
 
-![Stacked bar chart](../../../../../translated_images/fr/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Cependant, ce graphique en barres est illisible car il y a trop de données non regroupées. Vous devez sélectionner uniquement les données que vous souhaitez tracer, alors examinons la longueur des oiseaux en fonction de leur catégorie.
-
-Filtrez vos données pour inclure uniquement la catégorie des oiseaux.
-
-Comme il y a de nombreuses catégories, vous pouvez afficher ce graphique verticalement et ajuster sa hauteur pour tenir compte de toutes les données :
+Comme il y a beaucoup de catégories, plaçons leurs étiquettes sur l’axe vertical et utilisons des barres horizontales :
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Vous comptez d'abord les valeurs uniques dans la colonne `Category` puis les triez dans un nouveau dataframe `birds_count`. Ces données triées sont ensuite factoriées au même niveau afin qu'elles soient tracées dans l'ordre trié. Avec `ggplot2`, vous tracez ensuite les données dans un graphique en barres. La fonction `coord_flip()` trace des barres horizontales.
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
 
-![category-length](../../../../../translated_images/fr/category-length.7e34c296690e85d6.webp)
+`count()` compte les lignes pour chaque catégorie, et `sort = TRUE` classe les comptages du plus grand au plus petit. La définition des niveaux du facteur préserve cet ordre des catégories dans le graphique. `coord_flip()` inverse les axes pour produire des barres horizontales.
 
-Ce graphique en barres montre une bonne vue du nombre d'oiseaux dans chaque catégorie. En un clin d'œil, vous voyez que le plus grand nombre d'oiseaux dans cette région appartient à la catégorie Canards/Oies/Oiseaux aquatiques. Le Minnesota est le "pays des 10 000 lacs", donc cela n'est pas surprenant !
+![Longueur par catégorie](../../../../../translated_images/fr/category-length.7e34c296690e85d6.webp)
 
-✅ Essayez d'autres décomptes sur ce jeu de données. Quelque chose vous surprend-il ?
+La catégorie Ducks/Geese/Waterfowl compte le plus grand nombre d’espèces répertoriées : 45. Cela ne signifie pas qu’elle compte le plus grand nombre d’oiseaux individuels dans le Minnesota ; le jeu de données ne mesure pas l’abondance. Ajoutez `birds_count` sous forme de tableau à côté du graphique afin que les lecteurs puissent retrouver les valeurs exactes sans devoir se fier à l’image.
 
-## Comparer des données
+✅ Essayez d’autres comptages avec ce jeu de données. Quelque chose vous surprend-il ?
 
-Vous pouvez essayer différentes comparaisons de données regroupées en créant de nouveaux axes. Essayez une comparaison de la LongueurMax d'un oiseau, en fonction de sa catégorie :
+## Comparer les données
+
+Vous pouvez essayer différentes comparaisons de données regroupées en créant de nouveaux axes. Comparez la MaxLength d’un oiseau en fonction de sa catégorie :
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Nous regroupons les données `birds_filtered` par `Category` puis traçons un graphique en barres.
+```
 
-![comparing data](../../../../../translated_images/fr/comparingdata.f486a450d61c7ca5.webp)
+Nous résumons les `birds` données d’origine par `Category`: la longueur maximale la plus grande et la longueur minimale la plus petite de chaque catégorie, en centimètres. Ces deux valeurs extrêmes peuvent concerner des espèces différentes ; elles ne correspondent pas à l’intervalle de longueurs d’un seul oiseau.
 
-Rien de surprenant ici : les colibris ont la LongueurMax la plus faible comparée aux pélicans ou aux oies. C'est bien lorsque les données ont du sens logiquement !
+![Comparaison des données](../../../../../translated_images/fr/comparingdata.f486a450d61c7ca5.webp)
 
-Vous pouvez créer des visualisations plus intéressantes de graphiques en barres en superposant des données. Superposons les LongueurMin et LongueurMax pour une catégorie donnée d'oiseaux :
+Comparez les valeurs à ce que vous savez de ces oiseaux, mais vérifiez le tableau avant d’accepter le résultat. Un graphique qui semble plausible ne prouve pas que les mesures sous-jacentes sont correctes.
+
+Vous pouvez créer des diagrammes à barres plus intéressants en superposant des données. Superposons les longueurs minimale et maximale pour une catégorie d’oiseaux :
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![super-imposed values](../../../../../translated_images/fr/superimposed-values.5363f0705a1da416.webp)
+```
+
+![Valeurs superposées](../../../../../translated_images/fr/superimposed-values.5363f0705a1da416.webp)
+
+La barre bleue montre la longueur maximale enregistrée la plus grande de la catégorie ; la barre orange montre la longueur minimale enregistrée la plus petite. Elles sont superposées, et non additionnées. Présentez ces valeurs dans un tableau et expliquez les couleurs pour que les lecteurs n’aient pas à deviner ce que représentent les deux barres.
 
 ## 🚀 Défi
 
-Ce jeu de données sur les oiseaux offre une mine d'informations sur différents types d'oiseaux dans un écosystème particulier. Cherchez sur Internet et voyez si vous pouvez trouver d'autres jeux de données orientés sur les oiseaux. Entraînez-vous à construire des graphiques et des diagrammes autour de ces oiseaux pour découvrir des faits que vous ignoriez.
+Ce jeu de données sur les oiseaux offre une mine d’informations sur différents types d’oiseaux au sein d’un écosystème particulier. Faites des recherches sur Internet pour trouver d’autres jeux de données consacrés aux oiseaux. Entraînez-vous à créer des graphiques sur ces oiseaux pour découvrir des faits que vous ne connaissiez pas.
 
-## [Quiz après le cours](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Révision et auto-apprentissage
+## Révision et étude autonome
 
-Cette première leçon vous a donné des informations sur l'utilisation de `ggplot2` pour visualiser des quantités. Faites des recherches sur d'autres façons de travailler avec des jeux de données pour la visualisation. Recherchez et explorez des jeux de données que vous pourriez visualiser en utilisant d'autres packages comme [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) et [Plotly](https://github.com/plotly/plotly.R#readme).
+Vous avez utilisé `ggplot2` pour visualiser des quantités. Pour vous entraîner, vous pouvez explorer une autre bibliothèque de visualisation, comme [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) ou [Plotly](https://github.com/plotly/plotly.R#readme), et comparer la façon dont elle présente les mêmes données.
 
 ## Devoir
-[Graphiques linéaires, nuages de points et barres](assignment.md)
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+[Courbes, nuages de points et barres](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

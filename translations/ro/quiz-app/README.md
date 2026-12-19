@@ -1,13 +1,14 @@
 # Chestionare
 
 Aceste chestionare sunt chestionarele de dinaintea și de după prelegere pentru programa de știința datelor de la https://aka.ms/datascience-beginners
+
 ## Adăugarea unui set de chestionare tradus
 
-Adăugați o traducere a chestionarelor creând structuri de chestionare corespunzătoare în dosarele `assets/translations`. Chestionarele canonice se află în `assets/translations/en`. Chestionarele sunt împărțite în mai multe grupuri. Asigurați-vă că numerotarea corespunde secțiunii potrivite a chestionarului. În această programă sunt în total 40 de chestionare, iar numerotarea începe de la 0.
+Adăugați o traducere a unui test creând structuri de test corespunzătoare în `src/assets/translations` dosare. Testele canonice se află în `src/assets/translations/en`. Testele sunt împărțite în mai multe grupuri. Asigurați-vă că numerotarea corespunde secțiunii corecte a testului. În acest curriculum sunt în total 40 de teste, numerotarea începând de la 0.
 
 După ce editați traducerile, editați fișierul index.js din dosarul traducerii pentru a importa toate fișierele, respectând convențiile din `en`.
 
-Editați fișierul `index.js` din `assets/translations` pentru a importa fișierele traduse noi.
+Editați `index.js` fișierul în `src/assets/translations` pentru a importa noile fișiere traduse.
 
 Apoi, editați meniul derulant din `App.vue` în această aplicație pentru a adăuga limba dvs. Potriviți abrevierea localizată cu numele dosarului pentru limba dvs.
 
@@ -17,7 +18,8 @@ Apoi, editați meniul derulant din `App.vue` în această aplicație pentru a ad
 
 ## Configurarea proiectului
 
-Folosiți Node.js 22.13.0+ (22.x), 24+ (24.x) sau 26+ și npm.
+Utilizați Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), sau 26+ și npm.
+Verificările de livrare partajate au fost rulate cu Node.js 22.24.0.
 Rulați aceste comenzi din `quiz-app`:
 
 ```sh
@@ -26,13 +28,15 @@ npm ci
 
 ### Compilare și reîncărcare la cald pentru dezvoltare
 
-```
+```sh
 npm run serve
 ```
 
+Deschide adresa afișată de Vite, de obicei `http://localhost:5173`.
+
 ### Compilare și minimizare pentru producție
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Testele acoperă rutarea chestionarelor, selectarea localizării, feedbackul la răspunsuri și finalizarea.
+Testele validează toate cele 40 de ID-uri ale chestionarelor în engleză și cheile de răspuns, precum și comportamentul fiecărei întrebări la
+răspuns greșit/reîncercare/finalizare, recuperarea ID-urilor invalide, selectarea limbii,
+Întrebările avansează în funcție de
+datele fiecărui chestionar, nu de un număr de întrebări prestabilit. La finalizare, butoanele pentru răspunsuri sunt ascunse.
 
 ### Personalizarea configurației
 
@@ -60,99 +67,56 @@ Aplicația folosește Vue 3, Vue Router 4, vue-i18n 11 și Vite. Consultați
 necesare. Datele chestionarelor rămân în `src/assets/translations`; sunt afișate
 ca text simplu, nu sunt compilate ca șabloane de mesaje vue-i18n.
 
-Baza publică implicită este `/`. Pentru o implementare într-o subcale, rulați
+Baza publică implicită este `/`.
 `npm run build -- --base=/quizzes/` (sau `npm run serve -- --base=/quizzes/`
-pentru dezvoltare locală). Istoricul routerului și URL-urile resurselor folosesc aceeași bază.
-Configurați gazda să servească `index.html` pentru rutele istorice precum `/quiz/0`;
-pentru o implementare într-o subcale, limitați și acest fallback la subcale.
-Fișierul `public/routes.json` existent și faviconul sunt copiate nemodificate în `dist`.
-Implementați `dist`, nu dosarul sursă. Fișierele `dist` urmărite în sistemul de versiuni sunt regenerate
-cu `npm run build`; reconstruiți după modificări ale dependențelor sau ale sursei.
+pentru dezvoltarea locală). Istoricul routerului și URL-urile resurselor folosesc aceeași bază.
+Configurează gazda să servească `index.html` pentru rutele de istoric, precum `/quiz/0`;
+în cazul unei implementări într-o subcale, limitează și acel fallback la subcale.
+`public/staticwebapp.config.json` oferă fallback-ul de istoric pentru implementarea la rădăcină în Azure Static
+Web Apps; resursele sunt excluse, astfel încât fișierele lipsă returnează 404.
+Pentru o implementare într-o subcale, schimbă fallback-ul gazdei în `/quizzes/index.html`.
+Depreciata `routes.json` configurație nu este utilizată.
+Implementează `dist`, nu folderul sursă. Fișierele urmărite `dist` sunt regenerate
+cu `npm run build`; reconstruiește după modificările dependențelor sau ale sursei.
 
-`?loc=en`, `?loc=es` și traducerea parțială `?loc=fr` existentă rămân
-acceptate. Parametrii de localizare necunoscuți sau repetați revin la engleză.
-Linkurile către pagina principală și chestionare păstrează localizarea selectată.
+`?loc=en`, `?loc=es`, iar traducerea parțială existentă `?loc=fr` rămâne
+acceptată. Parametrii de limbă necunoscuți sau repetați revin la engleză.
+Linkurile către pagina principală și chestionar păstrează limba selectată.
+ID-urile de chestionar invalide afișează un link de recuperare în locul unui card de chestionar gol.
+
+Din rădăcina depozitului, `npm run test:browser` construiește copii izolate de producție
+copii pentru `/` și `/quizzes/`, testează încărcările directe și reîncărcările în Chromium, apoi
+verifică bara laterală Docsify și imaginile locale. Elimină copiile de compilare și
+oprește serverul local chiar și în caz de eșec; nu înlocuiește niciodată fișierele urmărite `dist` fișiere.
+Partea Docsify necesită acces la resursele CDN cu versiuni fixate în `index.html`.
 
 Credite: Mulțumiri autorilor versiunii originale a acestei aplicații de chestionare: https://github.com/arpan45/simple-quiz-vue
 
 ## Implementarea pe Azure
 
-Iată un ghid pas cu pas care vă va ajuta să începeți:
+programa și testele locale nu necesită o
+resursă cloud plătită. Verificați mai întâi planul selectat, permisiunile și costurile.
 
-1. Creați un fork al unui depozit GitHub
-Asigurați-vă că codul aplicației web statice se află în depozitul dvs. GitHub. Creați un fork al acestui depozit.
+Urmați [ghidul actual de pornire rapidă pentru Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+pentru a conecta un depozit pe care îl controlați. Folosiți aceste setări de compilare pentru această aplicație:
 
-2. Creați o aplicație web statică Azure
-- Creați un [cont Azure](http://azure.microsoft.com)
-- Accesați [portalul Azure](https://portal.azure.com) 
-- Faceți clic pe „Create a resource” și căutați „Static Web App”.
-- Faceți clic pe „Create”.
+| Setare | Valoare |
+| --- | --- |
+| Locația aplicației | `quiz-app` |
+| Locația API-ului | Lăsați necompletat; această aplicație de chestionare nu are API |
+| Locația de ieșire | `dist` |
+| Comanda de compilare | `npm run build` |
 
-3. Configurați aplicația web statică
-- Elemente de bază: Abonament: Selectați abonamentul Azure.
-- Grup de resurse: Creați un grup de resurse nou sau folosiți unul existent.
-- Nume: Introduceți un nume pentru aplicația web statică.
-- Regiune: Alegeți regiunea cea mai apropiată de utilizatorii dvs.
+Examinați fluxul de lucru generat pentru implementarea dvs., în loc să copiați un vechi
+șablon de flux de lucru. Păstrați acreditările de implementare în secretele GitHub Actions și nu le includeți niciodată
+în fișierele sursă sau în rezultatele notebookurilor. Folosiți versiunea Node.js acceptată, descrisă
+mai sus, și instalați dependențele cu `npm ci`.
 
-- #### Detalii de implementare:
-- Sursă: Selectați „GitHub”.
-- Cont GitHub: Autorizați Azure să vă acceseze contul GitHub.
-- Organizație: Selectați organizația dvs. GitHub.
-- Depozit: Alegeți depozitul care conține aplicația dvs. web statică.
-- Ramură: Selectați ramura din care doriți să faceți implementarea.
-
-- #### Detalii de compilare:
-- Presetări de compilare: Alegeți frameworkul folosit pentru aplicație (de exemplu, React, Angular, Vue etc.).
-- Locația aplicației: Specificați dosarul care conține codul aplicației (de exemplu, / dacă se află în rădăcină).
-- Locația API-ului: Dacă aveți un API, specificați locația acestuia (opțional).
-- Locația rezultatelor: Specificați dosarul în care sunt generate rezultatele compilării (de exemplu, build sau dist).
-
-4. Verificați și creați
-Verificați setările și faceți clic pe „Create”. Azure va configura resursele necesare și va crea un flux de lucru GitHub Actions în depozitul dvs.
-
-5. Fluxul de lucru GitHub Actions
-Azure va crea automat un fișier de flux de lucru GitHub Actions în depozitul dvs. (.github/workflows/azure-static-web-apps-<name>.yml). Acest flux de lucru va gestiona procesul de compilare și implementare.
-
-6. Monitorizați implementarea
-Accesați fila „Actions” din depozitul dvs. GitHub.
-Ar trebui să vedeți un flux de lucru în execuție. Acesta va compila și implementa aplicația dvs. web statică pe Azure.
-După finalizarea fluxului de lucru, aplicația dvs. va fi disponibilă la URL-ul Azure furnizat.
-
-### Exemplu de fișier de flux de lucru
-
-Iată un exemplu de cum ar putea arăta fișierul fluxului de lucru GitHub Actions:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Resurse suplimentare
-- [Documentația Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [Documentația GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Procesul de compilare copiază `public/staticwebapp.config.json` în `dist`. Consultați versiunea actuală a
+[referinței de configurare](https://learn.microsoft.com/azure/static-web-apps/configuration)
+pentru fallback-ul de navigare și implementările pe subcăi. După implementare, deschideți și
+reîncărcați o adresă URL directă a unui chestionar, precum `/quiz/0?loc=en`; confirmați că adresele URL ale resurselor lipsă
+returnează 404, nu pagina HTML de intrare.
 
 ---
 

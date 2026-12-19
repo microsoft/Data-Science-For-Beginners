@@ -1,207 +1,261 @@
-# Duomenų mokslo ciklas: Komunikacija
+# Duomenų mokslo gyvavimo ciklas: bendravimasunication
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/lt/16-Communicating.f1d29cd7984442a4.webp)|
+|![ Sketchnote parengė [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/lt/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Duomenų mokslo ciklas: Komunikacija - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Duomenų mokslo gyvavimo ciklas: bendravimas – _Sketchnote sukūrė [@nitya](https://twitter.com/nitya)_ |
 
-## [Išankstinis paskaitos testas](https://ff-quizzes.netlify.app/en/ds/quiz/30)
+## [Pasiruošimo paskaitai testas](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Patikrinkite savo žinias apie tai, kas laukia, naudodamiesi aukščiau pateiktu išankstiniu paskaitos testu!
+Patikrinkite savo žinias apie tai, kas laukia, atlikdami pirmiau pateiktą pasiruošimo paskaitai testą!
 
-# Įvadas
+## Mokymosi tikslai ir būtinosios žinios
 
-### Kas yra komunikacija?
-Pradėkime šią pamoką apibrėždami, ką reiškia komunikuoti. **Komunikuoti reiškia perduoti arba keistis informacija.** Informacija gali būti idėjos, mintys, jausmai, žinutės, paslėpti signalai, duomenys – bet kas, ką **_siuntėjas_** (tas, kuris siunčia informaciją) nori, kad **_gavėjas_** (tas, kuris gauna informaciją) suprastų. Šioje pamokoje siuntėjus vadinsime komunikatoriais, o gavėjus – auditorija.
+Remdamiesi vizualizavimo pamokomis ir 15-osios pamokos analize,
+pasirinksite auditoriją, aiškią žinutę pagrįsite įrodymais, pateiksite prieinamą
+vaizdinį/ir tekstinį paaiškinimą bei perteiksite neapibrėžtumą nepervertindami
+duomenų. Užduočiai atlikti pakaks dokumentų arba Markdown redaktoriaus.
 
-### Duomenų komunikacija ir pasakojimas
-Suprantame, kad komunikuojant tikslas yra perduoti arba keistis informacija. Tačiau komunikuojant duomenis, jūsų tikslas neturėtų būti vien tik skaičių perdavimas auditorijai. Jūsų tikslas turėtų būti pasakojimas, paremtas jūsų duomenimis – efektyvi duomenų komunikacija ir pasakojimas yra neatsiejami. Auditorija labiau prisimins pasakojimą, kurį papasakosite, nei skaičių, kurį pateiksite. Vėliau šioje pamokoje aptarsime keletą būdų, kaip galite naudoti pasakojimą, kad efektyviau komunikuotumėte savo duomenis.
+## Įvadas
 
-### Komunikacijos tipai
-Šioje pamokoje bus aptarti du skirtingi komunikacijos tipai: vienpusė komunikacija ir dvipusė komunikacija.
+Šioje pamokoje pateikti Emersono pavyzdžiai yra iliustraciniai bendravimo scenarijai,
+o ne įrodymai apie tikrą organizaciją. Naudokite juos, kad pasipraktikuotumėte pritaikyti žinutę
+auditorijai, o ne kaip empirinį duomenų rinkinį bendroms išvadoms daryti.
 
-**Vienpusė komunikacija** vyksta, kai siuntėjas perduoda informaciją gavėjui, nesulaukdamas jokio grįžtamojo ryšio ar atsakymo. Vienpusės komunikacijos pavyzdžių matome kasdien – masiniuose el. laiškuose, naujienose, kurios pateikia naujausias istorijas, ar net televizijos reklamoje, kuri informuoja, kodėl jų produktas yra puikus. Kiekvienu iš šių atvejų siuntėjas nesiekia keistis informacija. Jis siekia tik perduoti arba pateikti informaciją.
+Pasirenkamas [pristatymo grafikos pratybų sąsiuvinis](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+padeda nagrinėti šį pavyzdį. Atidarykite jį programoje „Excel“ ar kitoje suderinamoje skaičiuoklių peržiūros programoje
+ir peržiūrėkite jo lapų bei diagramų išdėstymą; makrokomandų nereikia. Apibūdinkite
+žinutę ir tekstu, ir vaizdais. Užduočiai naudojamas jūsų pasirinktas
+ir nurodytas duomenų rinkinys, o ne nepatikrinti šios iliustracijos skaičiai.
 
-**Dvipusė komunikacija** vyksta, kai visi dalyvaujantys asmenys veikia tiek kaip siuntėjai, tiek kaip gavėjai. Siuntėjas pradeda komunikuoti gavėjui, o gavėjas pateikia grįžtamąjį ryšį ar atsakymą. Dvipusė komunikacija yra tai, ką tradiciškai laikome komunikacija. Paprastai galvojame apie žmones, kurie dalyvauja pokalbyje – asmeniškai, telefonu, socialiniuose tinkluose ar žinutėmis.
+### Kas yra bendravimas?
 
-Komunikuojant duomenis, bus atvejų, kai naudosite vienpusę komunikaciją (pvz., pristatydami konferencijoje ar didelėje grupėje, kur klausimai nebus užduodami tiesiogiai po pristatymo), ir bus atvejų, kai naudosite dvipusę komunikaciją (pvz., naudodami duomenis, kad įtikintumėte kelis suinteresuotus asmenis pritarti idėjai arba įtikintumėte komandos narį, kad verta skirti laiko ir pastangų kuriant kažką naujo).
+Pradėkime šią pamoką apibrėždami, ką reiškia bendrauti. **Bendrauti reiškia perduoti arba keistis informacija.** Informacija gali būti idėjos, mintys, jausmai, pranešimai, slaptieji signalai, duomenys – bet kas, ką **_siuntėjas_** (informaciją siunčiantis asmuo) nori, kad **_gavėjas_** (informaciją gaunantis asmuo) suprastų. Šioje pamokoje siuntėjus vadinsime komunikatoriais, o gavėjus – auditorija. 
 
-# Efektyvi komunikacija
+### Duomenų perteikimas ir pasakojimas
 
-### Jūsų atsakomybės kaip komunikatoriaus
-Komunikuojant jūsų darbas yra užtikrinti, kad jūsų gavėjas (-ai) suprastų informaciją, kurią norite perduoti. Komunikuojant duomenis, nenorite, kad gavėjai tiesiog suprastų skaičius – norite, kad jie suprastų pasakojimą, paremtą jūsų duomenimis. Geras duomenų komunikatorius yra geras pasakotojas.
+Suprantame, kad bendraujant siekiama perduoti informaciją arba ja keistis. Tačiau perteikdami duomenis neturėtumėte tiesiog perduoti auditorijai skaičių. Turėtumėte papasakoti duomenimis pagrįstą istoriją – veiksmingas duomenų perteikimas ir pasakojimas neatsiejami. Auditorija greičiausiai įsimins jūsų papasakotą istoriją, o ne pateiktą skaičių. Vėliau šioje pamokoje aptarsime kelis būdus, kaip pasakojimu veiksmingiau perteikti duomenis. 
 
-Kaip pasakoti istoriją su duomenimis? Yra begalė būdų – tačiau žemiau pateikiame 6, kuriuos aptarsime šioje pamokoje:
-1. Supraskite savo auditoriją, kanalą ir komunikacijos metodą
-2. Pradėkite nuo galutinio tikslo
-3. Pristatykite tai kaip tikrą istoriją
-4. Naudokite prasmingus žodžius ir frazes
-5. Naudokite emocijas
+### Bendravimo tipai
 
-Kiekviena iš šių strategijų bus išsamiau paaiškinta žemiau.
+Šioje pamokoje aptarsime du bendravimo tipus: vienpusį ir dvipusį bendravimą.
 
-### 1. Supraskite savo auditoriją, kanalą ir komunikacijos metodą
-Bendravimas su šeimos nariais greičiausiai skiriasi nuo bendravimo su draugais. Tikriausiai naudojate skirtingus žodžius ir frazes, kuriuos žmonės, su kuriais kalbate, labiau supranta. Turėtumėte taikyti tą patį požiūrį komunikuodami duomenis. Pagalvokite, kam komunikuojate. Pagalvokite apie jų tikslus ir kontekstą, kurį jie turi apie situaciją, kurią jiems aiškinate.
+**Vienpusis bendravimas** vyksta tada, kai siuntėjas perduoda informaciją gavėjui, bet nesulaukia grįžtamojo ryšio ar atsakymo. Vienpusio bendravimo pavyzdžių kasdien matome daugybę – masiniuose/el. laiškuose, per žinias skelbiant naujausias istorijas ar net rodant televizijos reklamą, kurioje pasakojama, kodėl produktas puikus. Nė vienu iš šių atvejų siuntėjas nesiekia apsikeisti informacija. Jis tik siekia ją perteikti arba perduoti.
 
-Daugumą savo auditorijos galite suskirstyti į kategorijas. _Harvard Business Review_ straipsnyje „[Kaip pasakoti istoriją su duomenimis](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/)“ Dell vykdomasis strategas Jim Stikeleather išskiria penkias auditorijos kategorijas:
+**Dvipusis bendravimas** vyksta tada, kai visos dalyvaujančios šalys būna ir siuntėjai, ir gavėjai. Siuntėjas pradeda bendrauti su gavėju, o šis pateikia grįžtamąjį ryšį arba atsako. Apie bendravimą tradiciškai ir galvojame kaip apie dvipusį procesą. Paprastai įsivaizduojame, kad žmonės kalbasi gyvai, telefonu, socialiniuose tinkluose arba susirašinėja žinutėmis.
 
-- **Naujokas**: pirmasis susidūrimas su tema, tačiau nenori per daug supaprastinimo
-- **Bendrasis**: žino temą, tačiau ieško apžvalgos ir pagrindinių temų
-- **Vadovaujantis**: išsamus, praktiškas supratimas apie sudėtingumus ir tarpusavio ryšius su prieiga prie detalių
-- **Ekspertas**: daugiau tyrimų ir atradimų, mažiau pasakojimo, su dideliu detalumu
-- **Vadovas**: turi laiko tik suprasti reikšmę ir išvadas, pagrįstas tikimybėmis
+Perteikiant duomenis kartais bus naudojamas vienpusis bendravimas (pavyzdžiui, pristatant konferencijoje arba didelei grupei, kuriai iškart po pristatymo nebus galimybės užduoti klausimų,) o kartais bus naudojamas dvipusis bendravimas (pavyzdžiui, įtikinėjant kelis suinteresuotuosius asmenis pritarti jūsų siūlymui arba komandos narį, kad verta skirti laiko ir pastangų naujam dalykui sukurti).
 
-Šios kategorijos gali padėti jums nuspręsti, kaip pateikti duomenis savo auditorijai.
+## Veiksmingas bendravimas
 
-Be auditorijos kategorijos, turėtumėte apsvarstyti ir kanalą, kurį naudojate komunikuodami. Jūsų požiūris turėtų šiek tiek skirtis, jei rašote memorandumą ar el. laišką, palyginti su susitikimu ar pristatymu konferencijoje.
+### Jūsų, kaip komunikatoriaus, pareigos
 
-Be to, kad suprastumėte savo auditoriją, svarbu žinoti, kaip komunikuosite su ja (naudodami vienpusę ar dvipusę komunikaciją).
+Bendraudami privalote pasirūpinti, kad jūsų(gavėjai) gautų būtent tą informaciją, kurią norite jiems perduoti. Perteikdami duomenis norite, kad gavėjai ne vien įsimintų skaičius, bet ir suprastų duomenimis pagrįstą istoriją. Geras duomenų komunikatorius yra geras pasakotojas.
 
-Jei komunikuojate su dauguma naujokų auditorijos ir naudojate vienpusę komunikaciją, pirmiausia turite šviesti auditoriją ir suteikti jai tinkamą kontekstą. Tada turite pateikti savo duomenis ir paaiškinti, ką jie reiškia ir kodėl jie svarbūs. Tokiu atveju turėtumėte būti itin aiškūs, nes jūsų auditorija negalės užduoti tiesioginių klausimų.
+Kaip papasakoti istoriją pasitelkiant duomenis? Yra daug būdų; toliau aptarsime penkis.
 
-Jei komunikuojate su dauguma vadovaujančios auditorijos ir naudojate dvipusę komunikaciją, greičiausiai nereikės šviesti auditorijos ar suteikti jai daug konteksto. Galėsite iškart pereiti prie duomenų aptarimo ir jų svarbos. Tačiau šiuo atveju turėtumėte sutelkti dėmesį į laiką ir savo pristatymo kontrolę. Naudojant dvipusę komunikaciją (ypač su vadovaujančia auditorija, kuri siekia „praktinio supratimo apie sudėtingumus ir tarpusavio ryšius su prieiga prie detalių“), pokalbio metu gali kilti klausimų, kurie nukreipia diskusiją nuo jūsų pasakojimo. Kai taip nutinka, galite imtis veiksmų ir grąžinti diskusiją į jūsų pasakojimo eigą.
+1.	Pažinkite auditoriją, pasirinkite kanalą ir bendravimo būdą
+2.	Pradėkite galvodami apie tikslą
+3.	Pasakojimą kurkite kaip tikrą istoriją
+4.	Rinkitės prasmingus žodžius ir frazes
+5.	Pasitelkite emocijas
 
-### 2. Pradėkite nuo galutinio tikslo
-Pradėti nuo galutinio tikslo reiškia suprasti, kokius pagrindinius dalykus norite perduoti savo auditorijai prieš pradėdami komunikuoti. Apgalvojimas, ką norite, kad jūsų auditorija suprastų iš anksto, gali padėti sukurti pasakojimą, kurį auditorija galės sekti. Pradėti nuo galutinio tikslo tinka tiek vienpusėje, tiek dvipusėje komunikacijoje.
+Kiekvienas iš šių būdų išsamiau paaiškintas toliau. 
 
-Kaip pradėti nuo galutinio tikslo? Prieš komunikuodami savo duomenis, užsirašykite pagrindinius dalykus. Tada kiekviename pasiruošimo žingsnyje, kai ruošiate pasakojimą, kurį norite papasakoti su savo duomenimis, klauskite savęs: „Kaip tai integruojasi į pasakojimą, kurį pasakoju?“
+### 1. Pažinkite auditoriją, pasirinkite kanalą ir bendravimo būdą
 
-Būkite atsargūs – nors pradėti nuo galutinio tikslo yra idealu, nenorite komunikuoti tik duomenų, kurie palaiko jūsų numatytus pagrindinius dalykus. Tai vadinama „vyšnių rinkimu“, kai komunikatorius pateikia tik tuos duomenis, kurie palaiko jo teiginį, ir ignoruoja visus kitus duomenis.
+Tikriausiai su šeimos nariais bendraujate kitaip nei su draugais. Vartojate kitokius žodžius ir frazes, kuriuos pašnekovai lengviau supranta. Taip pat reikėtų elgtis perteikiant duomenis. Pagalvokite, su kuo bendraujate. Atsižvelkite į jų tikslus ir į tai, kaip jie supranta situaciją, kurią aiškinate.
 
-Jei visi surinkti duomenys aiškiai palaiko jūsų numatytus pagrindinius dalykus, puiku. Tačiau jei yra duomenų, kurie nepalaiko jūsų pagrindinių dalykų arba netgi palaiko argumentą prieš jūsų pagrindinius dalykus, turėtumėte pateikti ir tuos duomenis. Jei taip nutinka, būkite atviri su savo auditorija ir paaiškinkite, kodėl nusprendėte laikytis savo pasakojimo, net jei visi duomenys jo nepalaiko.
+Auditoriją dažnai galima suskirstyti į kelias plačias kategorijas. Žurnale _„Harvard Business Review“_ paskelbtame straipsnyje „[Kaip papasakoti istoriją pasitelkiant duomenis](https://hbr.org/2013/04/how-to-tell-a-story-with-data)“ „Dell“ vykdomasis strategas Jim Stikeleather išskiria penkias auditorijų kategorijas.
 
-### 3. Pristatykite tai kaip tikrą istoriją
-Tradicinė istorija vyksta 5 fazėse. Galbūt girdėjote šias fazes išreikštas kaip ekspozicija, kylanti veiksmo dalis, kulminacija, mažėjanti veiksmo dalis ir išvada. Arba lengviau prisiminti – kontekstas, konfliktas, kulminacija, uždarymas, išvada. Komunikuodami savo duomenis ir pasakojimą, galite taikyti panašų požiūrį.
+ - **Pradedantieji**: su tema susiduria pirmą kartą, tačiau nenori, kad ji būtų
+   pernelyg supaprastinta
+ - **Bendro pobūdžio žinių turintys žmonės**: žino apie temą, bet nori bendros apžvalgos,
+   pagrindinių įžvalgų ir svarbiausių temų
+ - **Vadovai**: nori išsamiai ir praktiškai suprasti niuansus bei
+   tarpusavio sąsajas ir turėti prieigą prie išsamios informacijos
+ - **Ekspertai**: nori daugiau nagrinėti ir atrasti, mažiau klausytis pasakojimo, bet tikisi
+   daug išsamios informacijos
+ - **Vadovai įmonių vadovybėje**: turi laiko tik suvokti reikšmę ir išvadas, susijusias su
+   svertinėmis tikimybėmis
 
-Galite pradėti nuo konteksto, nustatyti sceną ir užtikrinti, kad jūsų auditorija būtų tame pačiame puslapyje. Tada pristatykite konfliktą. Kodėl reikėjo surinkti šiuos duomenis? Kokias problemas siekėte išspręsti? Po to – kulminacija. Kokie yra duomenys? Ką jie reiškia? Kokius sprendimus duomenys mums siūlo? Tada pereikite prie uždarymo, kur galite dar kartą pabrėžti problemą ir siūlomus sprendimus. Galiausiai – išvada, kur galite apibendrinti pagrindinius dalykus ir rekomenduoti kitus žingsnius, kuriuos komanda turėtų atlikti.
+Šios kategorijos gali padėti apsispręsti, kaip pateikti duomenis auditorijai. 
 
-### 4. Naudokite prasmingus žodžius ir frazes
-Jei dirbtume kartu prie produkto, ir aš jums pasakyčiau: „Mūsų vartotojams užtrunka ilgai prisijungti prie mūsų platformos“, kiek laiko jūs įsivaizduotumėte, kad „ilgai“ reiškia? Valandą? Savaitę? Sunku žinoti. O jei tai pasakyčiau visai auditorijai? Kiekvienas auditorijos narys gali turėti skirtingą idėją, kiek laiko vartotojams užtrunka prisijungti prie mūsų platformos.
+Be auditorijos kategorijos, turėtumėte atsižvelgti ir į kanalą, kuriuo su ja bendrausite. Jūsų požiūris turėtų šiek tiek skirtis, jei rašote tarnybinį raštą ar el. laišką, o ne rengiate susitikimą arba pristatymą konferencijoje. 
 
-Vietoj to, ką jei pasakyčiau: „Mūsų vartotojams vidutiniškai užtrunka 3 minutes prisijungti ir pradėti naudotis mūsų platforma.“
+Be auditorijos pažinimo, labai svarbu žinoti, kaip su ja bendrausite: (vienpusiškai ar dvipusiškai) – tai taip pat labai svarbu.
 
-Ši žinutė yra aiškesnė. Komunikuojant duomenis, gali būti lengva manyti, kad visi jūsų auditorijoje galvoja taip pat kaip jūs. Tačiau taip nėra visada. Aiškumo užtikrinimas apie jūsų duomenis ir jų reikšmę yra viena iš jūsų atsakomybių kaip komunikatoriaus. Jei duomenys ar jūsų pasakojimas nėra aiškūs, auditorijai bus sunku sekti, ir mažiau tikėtina, kad ji supras jūsų pagrindinius dalykus.
+Jei dauguma auditorijos yra pradedantieji ir bendraujate vienpusiškai, pirmiausia turite suteikti auditorijai žinių ir reikiamą kontekstą. Tada pateikite duomenis ir paaiškinkite, ką jie reiškia ir kodėl yra svarbūs. Tokiu atveju turėtumėte itin daug dėmesio skirti aiškumui, nes auditorija negalės jums tiesiogiai užduoti klausimų.
 
-Duomenis galite komunikuoti aiškiau, naudodami prasmingus žodžius ir frazes, o ne neaiškius. Žemiau pateikiami keli pavyzdžiai.
+Jei daugumą auditorijos sudaro vadovai ir bendraujate dvipusiškai, greičiausiai nereikės jų mokyti ar pateikti daug konteksto. Galėsite iškart aptarti surinktus duomenis ir paaiškinti, kodėl jie svarbūs. Tačiau tokiu atveju turėtumėte susitelkti į laiką ir pristatymo valdymą. Bendraujant dvipusiškai, (ypač su vadovais, siekiančiais „praktiškai suprasti niuansus bei tarpusavio sąsajas ir turėti prieigą prie išsamios informacijos“,) pokalbio metu gali kilti klausimų, nukreipsiančių diskusiją nuo jūsų pasakojamos istorijos. Taip nutikus, galite imtis veiksmų ir grąžinti diskusiją prie savo pasakojimo.
 
-- Turėjome *įspūdingus* metus!
-	- Vienas žmogus gali manyti, kad įspūdingi metai reiškia 2% - 3% pajamų padidėjimą, o kitas – 50% - 60%.
-- Mūsų vartotojų sėkmės rodikliai padidėjo *drastiškai*.
-	- Kiek didelis padidėjimas yra drastiškas?
-- Šiam projektui reikės *reikšmingų* pastangų.
-	- Kiek pastangų yra reikšmingos?
 
-Naudoti neaiškius žodžius gali būti naudinga kaip įžanga į daugiau duomenų, kurie bus pateikti, arba kaip pasakojimo, kurį ką tik papasakojote, santrauka. Tačiau apsvarstykite galimybę užtikrinti, kad kiekviena jūsų pristatymo dalis būtų aiški jūsų auditorijai.
+### 2. Pradėkite galvodami apie tikslą
 
-### 5. Naudokite emocijas
-Emocijos yra svarbios pasakojime. Jos dar svarbesnės, kai pasakojate istoriją su duomenimis. Komunikuojant duomenis, viskas yra sutelkta į pagrindinius dalykus, kuriuos norite perduoti savo auditorijai. Sukeldami emocijas auditorijai, padedate jai empatizuoti ir padidinate tikimybę, kad ji imsis veiksmų. Emocijos taip pat padidina tikimybę, kad auditorija prisimins jūsų žinutę.
+Pradėti galvojant apie tikslą reiškia dar prieš bendraujant apgalvoti, kokias pagrindines mintis norite perduoti auditorijai. Iš anksto apmąstę, ką norite, kad auditorija įsimintų, galėsite sukurti jai suprantamą pasakojimą. Šis principas tinka ir vienpusiam, ir dvipusiam bendravimui.
 
-Galbūt tai jau patyrėte su televizijos reklamomis. Kai kurios reklamos yra labai liūdnos ir naudoja liūdną emociją, kad susietų su savo auditorija ir padarytų pateiktus duomenis išsiskiriančius. Arba kai kurios reklamos yra labai optimistiškos ir laimingos, todėl galite susieti jų duomenis su laimės jausmu.
+Kaip pradėti galvojant apie tikslą? Prieš perteikdami duomenis užsirašykite pagrindines mintis, kurias norite perduoti. Tada kiekviename pasakojimo apie duomenis rengimo etape paklauskite savęs: „Kaip tai įsilieja į mano pasakojamą istoriją?“
 
-Kaip naudoti emocijas komunikuojant duomenis? Žemiau pateikiami keli būdai.
+Atkreipkite dėmesį – nors geriausia pradėti galvojant apie tikslą, neturėtumėte perteikti vien tik duomenų, kurie pagrindžia norimas išvadas. Tai vadinama duomenų atranka: komunikatorius pateikia tik tuos duomenis, kurie patvirtina jo norimą mintį, ir ignoruoja visus kitus.
 
-- Naudokite liudijimus ir asmenines istorijas
-	- Rinkdami duomenis, stenkitės rinkti tiek kiekybinius, tiek kokybinius duomenis ir integruoti abu tipus komunikuodami. Jei jūsų duomenys yra daugiausia kiekybiniai, ieškokite asmeninių istorijų, kad sužinotumėte daugiau apie žmonių patirtį, susijusią su tuo, ką jūsų duomenys pasakoja.
-- Naudokite vaizdus
-	- Vaizdai padeda auditorijai įsivaizduoti save situacijoje. Naudodami vaizdus galite nukreipti auditoriją link emocijos, kurią, jūsų manymu, ji turėtų jausti apie jūsų duomenis.
-- Naudokite spalvas
-	- Skirtingos spalvos sukelia skirtingas emocijas. Populiarios spalvos ir emocijos, kurias jos sukelia, yra žemiau. Būkite atsargūs, nes spalvos gali turėti skirtingas reikšmes skirtingose kultūrose.
-		- Mėlyna dažniausiai sukelia ramybės ir pasitikėjimo emocijas
-		- Žalia dažniausiai siejama su gamta ir aplinka
-		- Raudona dažniausiai reiškia aistrą ir jaudulį
-		- Geltona dažniausiai reiškia optimizmą ir laimę
+Pateikite ir jūsų numatytoms išvadoms prieštaraujančius, ir jas pagrindžiančius įrodymus. Jei įrodymai to reikalauja, patikslinkite arba apribokite savo išvadą ir paaiškinkite, kas lieka neaišku. Pasakojimas turi sekti įrodymais, o ne atvirkščiai.
 
-# Komunikacijos atvejo analizė
-Emerson yra mobiliosios programėlės produktų vadovas. Emerson pastebėjo, kad klientai savaitgaliais pateikia 42% daugiau skundų ir klaidų pranešimų. Emerson taip pat pastebėjo, kad klientai, kurie pateikia skundą, kuris lieka neatsakytas ilgiau nei 48 valandas, yra 32% labiau linkę suteikti programėlei 1 arba 2 žvaigždučių įvertinimą programėlių parduotuvėje.
 
-Atlikęs tyrimą, Emerson turi keletą sprendimų, kurie išspręs problemą. Emerson organizuoja 30 minučių susitikimą su 3 įmonės vadovais, kad komunikuotų duomenis ir siūlomus sprendimus.
+### 3. Pasakojimą kurkite kaip tikrą istoriją
 
-Šio susitikimo metu Emerson tikslas yra užtikrinti, kad įmonės vadovai suprast
-Ar tai buvo veiksmingas būdas Emersonui bendrauti per šį susitikimą?
+Tradicinė istorija turi penkis etapus. Galbūt esate girdėję juos vadinant ekspozicija, veiksmo plėtojimu, kulminacija, atomazga ir pabaiga. Arba lengviau įsimenamais pavadinimais: kontekstas, konfliktas, kulminacija, užbaigimas, išvada. Perteikdami duomenis ir pasakodami savo istoriją, galite vadovautis panašia struktūra. 
 
-Susitikimo metu vienas įmonės vadovas susikoncentravo į 10 minučių klientų skundų, kuriuos Emerson aptarė. Po susitikimo šie skundai buvo vienintelis dalykas, kurį šis vadovas prisiminė. Kitas įmonės vadovas daugiausia dėmesio skyrė Emerson aprašytam tyrimo procesui. Trečias vadovas prisiminė Emerson siūlomus sprendimus, tačiau nebuvo tikras, kaip tuos sprendimus būtų galima įgyvendinti.
+Pradėkite nuo konteksto, sukurkite foną ir įsitikinkite, kad auditorija supranta situaciją taip pat kaip jūs. Tada pristatykite problemą. Kodėl reikėjo rinkti šiuos duomenis? Kokias problemas siekėte išspręsti? Po to pereikite prie kulminacijos. Kokie tai duomenys? Ką jie reiškia? Kokius sprendimus, pasak duomenų, turime priimti? Galiausiai pereikite prie užbaigimo: dar kartą įvardykite problemą ir pasiūlytus sprendimu(s). O pabaigoje apibendrinkite pagrindines mintis ir rekomenduojamus tolesnius komandos veiksmus.
 
-Aukščiau pateiktoje situacijoje matome, kad buvo reikšmingas atotrūkis tarp to, ką Emerson norėjo, kad vadovai išsineštų iš susitikimo, ir to, ką jie iš tikrųjų išsinešė. Žemiau pateikiamas kitas požiūris, kurį Emerson galėtų apsvarstyti.
+### 4. Rinkitės prasmingus žodžius ir frazes
 
-Kaip Emerson galėtų patobulinti šį požiūrį?  
-Kontekstas, Konfliktas, Kulminacija, Užbaigimas, Išvada  
-**Kontekstas** - Emerson galėtų skirti pirmas 5 minutes visos situacijos pristatymui ir užtikrinti, kad vadovai suprastų, kaip problemos veikia įmonei svarbius rodiklius, tokius kaip pajamos.
+Tarkime, dirbtume kartu prie produkto ir pasakyčiau: „Mūsų naudotojams reikia daug laiko, kad pradėtų naudotis mūsų platforma.“ Kaip ilgai, jūsų manymu, trunka tas „daug laiko“? Valandą? Savaitę? Sunku pasakyti. O kas, jei taip pasakyčiau visai auditorijai? Kiekvienas žmogus galėtų skirtingai įsivaizduoti, kiek laiko naudotojams reikia pradėti naudotis mūsų platforma. 
 
-Tai galėtų būti pateikta taip: „Šiuo metu mūsų programėlės reitingas programėlių parduotuvėje yra 2,5. Reitingai programėlių parduotuvėje yra labai svarbūs optimizacijai, kuri daro įtaką tam, kiek vartotojų mato mūsų programėlę paieškoje ir kaip potencialūs vartotojai ją vertina. Žinoma, vartotojų skaičius tiesiogiai susijęs su pajamomis.“
+O jei vietoj to pasakyčiau: „Mūsų naudotojai vidutiniškai per 3 minutes užsiregistruoja ir pradeda naudotis mūsų platforma.“
 
-**Konfliktas** Emerson galėtų pereiti prie konflikto aptarimo per kitas 5 minutes.
+Ši žinutė aiškesnė. Perteikiant duomenis lengva manyti, kad visi auditorijos nariai mąsto taip pat kaip jūs. Tačiau taip būna ne visada. Viena iš jūsų, kaip komunikatoriaus, pareigų – aiškiai perteikti duomenis ir jų reikšmę. Jei duomenys ar pasakojimas neaiškūs, auditorijai bus sunku juos sekti ir ji rečiau supras pagrindines jūsų mintis. 
 
-Tai galėtų skambėti taip: „Vartotojai savaitgaliais pateikia 42% daugiau skundų ir klaidų pranešimų. Klientai, kurie pateikia skundą, bet negauna atsakymo per 48 valandas, yra 32% mažiau linkę suteikti mūsų programėlei reitingą virš 2 programėlių parduotuvėje. Pagerinus mūsų programėlės reitingą iki 4, mūsų matomumas padidėtų 20–30%, o tai, mano prognozėmis, padidintų pajamas 10%." Žinoma, Emerson turėtų būti pasiruošęs pagrįsti šiuos skaičius.
+Duomenis perteiksite aiškiau, jei vartosite prasmingus, o ne neapibrėžtus žodžius ir frazes. Štai keli pavyzdžiai. 
 
-**Kulminacija** Po pagrindo paruošimo Emerson galėtų pereiti prie kulminacijos per kitas 5 minutes.
+ - Turėjome *įspūdingus* metus! 
+	 - Vienam žmogui įspūdingi metai gali reikšti 2–3 % pajamų augimą, o kitam – 50–60 % augimą. 
+ - Mūsų naudotojų sėkmės rodikliai išaugo *drastiškai*.
+	 - Kokio dydžio padidėjimas laikomas drastišku?
+ - Šiai užduočiai atlikti reikės *nemažai* pastangų.
+	 - Kiek pastangų yra nemažai?
 
-Emerson galėtų pristatyti siūlomus sprendimus, paaiškinti, kaip tie sprendimai spręs aptartas problemas, kaip jie galėtų būti įtraukti į esamus darbo procesus, kiek tie sprendimai kainuotų, kokia būtų jų investicijų grąža (ROI), ir galbūt net parodyti ekrano nuotraukas ar maketus, kaip tie sprendimai atrodytų įgyvendinti. Emerson taip pat galėtų pasidalinti vartotojų, kurių skundai buvo sprendžiami ilgiau nei 48 valandas, atsiliepimais, ir net dabartinio klientų aptarnavimo atstovo įmonėje komentarais apie esamą bilietų sistemą.
+Neapibrėžti žodžiai gali tikti kaip įžanga į toliau pateikiamus duomenis arba ką tik papasakotos istorijos santrauka. Vis dėlto pasirūpinkite, kad kiekviena pristatymo dalis būtų aiški auditorijai. 
+ 
 
-**Užbaigimas** Dabar Emerson galėtų skirti 5 minutes problemų, su kuriomis susiduria įmonė, pakartojimui, siūlomų sprendimų peržiūrai ir paaiškinimui, kodėl tie sprendimai yra tinkami.
+### 5. Pasitelkite emocijas
 
-**Išvada** Kadangi tai yra susitikimas su keliais suinteresuotais asmenimis, kur bus naudojama dvipusė komunikacija, Emerson galėtų suplanuoti palikti 10 minučių klausimams, kad būtų užtikrinta, jog viskas, kas buvo neaišku vadovams, būtų paaiškinta prieš susitikimo pabaigą.
+Emocijos yra itin svarbios pasakojant istoriją. Jos dar svarbesnės, kai istoriją pasakojate pasitelkdami duomenis. Perteikiant duomenis svarbiausia yra tai, ką norite, kad auditorija įsimintų. Sukeltos emocijos padeda auditorijai įsijausti ir skatina ją imtis veiksmų. Emocijos taip pat padidina tikimybę, kad auditorija įsimins jūsų žinutę. 
 
-Jei Emerson pasirinktų antrąjį požiūrį, yra daug didesnė tikimybė, kad vadovai iš susitikimo išsineš tai, ką Emerson norėjo jiems perduoti – kad skundų ir klaidų sprendimo procesas galėtų būti patobulintas, ir yra 2 sprendimai, kuriuos galima įgyvendinti, kad šis patobulinimas įvyktų. Šis požiūris būtų daug efektyvesnis būdas perteikti duomenis ir istoriją, kurią Emerson nori perteikti.
+Tikriausiai esate tai matę televizijos reklamose. Kai kurios reklamos būna labai niūrios ir pasitelkia liūdesį, kad užmegztų ryšį su auditorija ir išryškintų pateikiamus duomenis. Kitos reklamos būna labai linksmos ir pakilios, todėl jų duomenys gali sietis su džiugia nuotaika. 
 
-# Išvada  
-### Pagrindinių punktų santrauka  
-- Komunikacija – tai informacijos perdavimas arba apsikeitimas ja.  
-- Bendraujant duomenimis, jūsų tikslas neturėtų būti vien tik perduoti skaičius auditorijai. Jūsų tikslas turėtų būti perteikti istoriją, kurią informuoja jūsų duomenys.  
-- Yra 2 komunikacijos tipai: Vienpusė komunikacija (informacija perduodama be ketinimo gauti atsakymą) ir Dvipusė komunikacija (informacija perduodama abipusiai).  
-- Yra daugybė strategijų, kurias galite naudoti pasakojant istoriją su savo duomenimis. 5 strategijos, kurias aptarėme, yra:  
-  - Supraskite savo auditoriją, savo terpę ir komunikacijos metodą  
-  - Pradėkite nuo galutinio tikslo  
-  - Prieikite prie to kaip prie tikros istorijos  
-  - Naudokite prasmingus žodžius ir frazes  
-  - Naudokite emocijas  
+Kaip perteikiant duomenis pasitelkti emocijas? Štai keli būdai. 
 
-### Rekomenduojami ištekliai savarankiškam mokymuisi  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+ - Pasitelkite atsiliepimus ir asmenines istorijas 
+	- Rinkdami duomenis stenkitės rinkti ir kiekybinius, ir kokybinius duomenis, o juos perteikdami panaudokite abiejų tipų duomenis. Jei jūsų duomenys daugiausia kiekybiniai, ieškokite žmonių istorijų, kad geriau suprastumėte jų patirtį, susijusią su tuo, ką atskleidžia duomenys.
+ - Pasitelkite vaizdus
+	 - Vaizdai padeda auditorijai įsivaizduoti save konkrečioje situacijoje. Naudodami
+	   vaizdus galite paskatinti auditoriją patirti tokią emociją, kurią, jūsų manymu,
+	   ji turėtų jausti susipažinusi su jūsų duomenimis.
+ - Pasitelkite spalvas
+	 - Skirtingos spalvos sukelia skirtingas emocijas. Toliau pateikiamos populiarios spalvos ir jų keliamos emocijos. Atminkite, kad skirtingose kultūrose spalvos gali reikšti skirtingus dalykus. 
+		 - Mėlyna paprastai kelia ramybės ir pasitikėjimo jausmą
+		 - Žalia paprastai siejama su gamta ir aplinka
+		 - Raudona paprastai reiškia aistrą ir jaudulį
+		 - Geltona paprastai reiškia optimizmą ir džiaugsmą
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+## Bendravimo atvejo analizė
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
+Emersonas yra mobiliosios programėlės produkto vadovas. Jis nori išsiaiškinti, ar savaitgalio atsakymų vėlavimas yra susijęs su žemesniais įvertinimais. Šiame išgalvotame scenarijuje, skirtame pasakojimo įgūdžiams lavinti, daroma prielaida, kad klientai, kurių skundai lieka neatsakyti ilgiau nei 48 valandas, 32 % dažniau įvertina paslaugą 1 arba 2 balais nei klientai, kurių skundai sulaukia atsakymo greičiau. Tai iliustracinė prielaida, o ne iš darbaknygės apskaičiuotas rezultatas.
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
+Pirmojoje darbaknygės diagramoje lyginami 142 skundai ir 100 padėkų, o ne savaitgaliai ir darbo dienos. Ja negalima pagrįsti teiginio, kad savaitgaliais skundų būna 42 % daugiau. Norėdamas ištirti šį klausimą, Emersonas turėtų turėti skundų datas, atsakymo laiką, įvertinimus ir tinkamą palyginimo rodiklį, pavyzdžiui, skundų skaičių per dieną arba vienam aktyviam klientui.
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
+Atlikęs tyrimą, Emersonas turi keletą sprendimų, kurie padėtų išspręsti problemą. Emersonas surengia 30 minučių susitikimą su trimis įmonės vadovais, kad pristatytų duomenis ir pasiūlytus sprendimus.
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+Šiame susitikime Emersono tikslas – paaiškinti, kaip du siūlomi pakeitimai galėtų sutrumpinti atsakymo laiką ir pagerinti klientų patirtį. Jų poveikį įvertinimams ir pajamoms dar reikėtų patikrinti.
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+**1 sprendimas.** Pasamdyti klientų aptarnavimo atstovus, kurie dirbtų savaitgaliais
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+**2 sprendimas.** Įsigyti naują klientų aptarnavimo užklausų valdymo sistemą, kurioje atstovai galėtų lengvai nustatyti, kurios skundų eilėje laukia ilgiausiai, ir žinotų, į kuriuos skundus reikia reaguoti pirmiausia.
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+Susitikime Emersonas 5 minutes aiškina, kodėl žemas įvertinimas programėlių parduotuvėje yra blogai, 10 minučių pasakoja apie tyrimo procesą ir tai, kaip buvo nustatytos tendencijos, 10 minučių aptaria keletą nesenų klientų skundų, o paskutines 5 minutes trumpai apžvelgia du galimus sprendimus.
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
+Ar Emersonas per šį susitikimą veiksmingai bendravo?
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+Per susitikimą vienas įmonės vadovas susitelkė į 10 minučių aptartus Emersono klientų skundus. Po susitikimo jis prisiminė tik šiuos skundus. Kitas įmonės vadovas daugiausia dėmesio skyrė Emersono pasakojimui apie tyrimo procesą. Trečiasis įmonės vadovas prisiminė Emersono pasiūlytus sprendimus, bet nebuvo tikras, kaip juos būtų galima įgyvendinti. 
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
+Iš pirmiau aprašytos situacijos matyti, kad buvo didelis skirtumas tarp to, ką Emersonas norėjo, kad vadovai išsineštų iš susitikimo, ir to, ką jie iš tiesų išsinešė. Toliau pateikiamas kitas būdas, kurį Emersonas galėtų apsvarstyti.
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+Kaip Emersonas galėtų patobulinti šį būdą? 
+Kontekstas, konfliktas, kulminacija, atomazga, išvada
+**Kontekstas** - Pirmąsias 5 minutes Emersonas galėtų skirti visos situacijos pristatymui ir įsitikinti, kad vadovai supranta, kaip problemos veikia įmonei svarbius rodiklius, pavyzdžiui, pajamas. 
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+Tai galėtų būti išdėstyta taip: „Šiuo metu mūsų programėlės įvertinimas programėlių parduotuvėje yra 2,5. Įvertinimai programėlių parduotuvėje yra labai svarbūs programėlių parduotuvių optimizavimui, kuris turi įtakos tam, kiek naudotojų mato mūsų programėlę paieškoje ir kaip ją vertina potencialūs naudotojai. Ir, žinoma, naudotojų skaičius tiesiogiai susijęs su pajamomis.“
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+**Konfliktas** Tada Emersonas galėtų maždaug 5 minutes skirti konfliktui aptarti.
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+Tai galėtų skambėti taip: „Mūsų hipotezė – dėl vėluojančių atsakymų įvertinimai būna žemesni. Pagal šį scenarijų tikimybė gauti 1 arba 2 balų įvertinimą yra 32 % didesnė, kai į skundą neatsakoma ilgiau nei 48 valandas. Prieš siūlydami keisti darbuotojų skaičių, turime patikrinti šį palyginimą ir išsiaiškinti, kaip greitai atsakoma savaitgaliais.“ 32 % santykinis padidėjimas nėra 32 procentinių punktų padidėjimas. Bet kokioms prognozėms apie matomumą ar pajamas taip pat reikėtų pagrindimo ir nurodyti neapibrėžtumą.
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+**Kulminacija** Parengęs pagrindą, Emersonas galėtų maždaug 5 minutes skirti kulminacijai. 
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+Emersonas galėtų pristatyti siūlomus sprendimus, paaiškinti, kaip jie padės spręsti išvardytas problemas, kaip juos būtų galima įtraukti į esamus darbo procesus, kiek jie kainuotų ir kokia būtų jų investicijų grąža. Jis galėtų net parodyti ekrano kopijas ar eskizus, kaip sprendimai atrodytų juos įgyvendinus. Emersonas taip pat galėtų pasidalyti klientų, kurių skundai buvo nagrinėjami ilgiau nei 48 valandas, atsiliepimais ir dabartinio įmonės klientų aptarnavimo atstovo, galinčio pakomentuoti esamą užklausų valdymo sistemą, atsiliepimu. 
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+**Atomazga** Dabar Emersonas galėtų 5 minutes skirti įmonės problemoms pakartoti, siūlomiems sprendimams dar kartą aptarti ir paaiškinti, kodėl būtent šie sprendimai yra tinkami. 
 
-## [Po paskaitos testas](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+**Išvada** Kadangi tai susitikimas su keliais suinteresuotaisiais asmenimis, kuriame vyks abipusis bendravimas, Emersonas galėtų numatyti 10 minučių klausimams, kad vadovams neaiškius dalykus būtų galima išsiaiškinti prieš susitikimo pabaigą. 
 
-Peržiūrėkite, ką ką tik išmokote, naudodamiesi aukščiau pateiktu testu!  
+Jei Emersonas pasirinktų 2-ąjį būdą, #daug didesnė tikimybė, kad vadovai iš susitikimo išsineš būtent tai, ką Emersonas norėjo perduoti: skundų ir klaidų tvarkymą galima patobulinti, o šiam tikslui pasiekti galima įgyvendinti du sprendimus. Taip būtų daug veiksmingiau perteikti duomenis ir istoriją, kurią Emersonas nori papasakoti.  
 
-## Užduotis  
 
-[Market Research](assignment.md)  
+## Išvada
+
+### Pagrindinių minčių santrauka
+
+ - Bendrauti – tai perduoti arba keistis informacija.
+ - Perteikdami duomenis, neturėtumėte vien perduoti auditorijai skaičių. Jūsų tikslas turėtų būti papasakoti istoriją, kurią pagrindžia jūsų duomenys. 
+ - Yra du bendravimo būdai: vienpusis bendravimas, (kai informacija perduodama nesitikint atsakymo,) ir abipusis bendravimas, (kai informacija perduodama abiem kryptimis.)
+ - Yra daugybė strategijų, kurias galite taikyti pasakodami istoriją remdamiesi duomenimis. Aptarėme penkias:
+	 - Pažinkite savo auditoriją, pasirinkite tinkamą priemonę ir bendravimo būdą
+	 - Pradėkite nuo tikslo
+	 - Pasakokite kaip tikrą istoriją
+	 - Vartokite prasmingus žodžius ir frazes
+	 - Pasitelkite emocijas
+
+### Rekomenduojami savarankiško mokymosi šaltiniai
+
+[Penkios pasakojimo C – įtaigus argumentavimas](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
+
+[1.4 Jūsų, kaip komunikatoriaus, atsakomybės – verslo komunikacija siekiant sėkmės (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
+
+[Kaip papasakoti istoriją pasitelkiant duomenis (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
+
+[Abipusis bendravimas: 4 patarimai, kaip labiau įtraukti darbuotojus (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
+
+[6 trumpi žingsniai, kaip puikiai pasakoti istorijas remiantis duomenimis – BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
+
+[Kaip papasakoti istoriją remiantis duomenimis | Lucidchart tinklaraštis](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
+
+[6 veiksmingo pasakojimo socialiniuose tinkluose C | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
+
+[Emocijų svarba pristatymuose | Ethos3 – pristatymų mokymo ir kūrimo agentūra](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
+
+[Pasakojimas remiantis duomenimis: emocijų ir racionalių sprendimų sąsajos (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
+
+[Emocinė reklama: kaip prekių ženklai pasitelkia jausmus, kad paskatintų žmones pirkti (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
+
+[Spalvų pasirinkimas pristatymo skaidrėms | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
+
+[Kaip pristatyti duomenis [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
+
+[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
+
+[Duomenų pasakojimo galia (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
+
+[Dažnos klaidos pristatant duomenis (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
+
+[Infografikas: 15 dažnų klaidingų samprotavimų apie duomenis, kurių reikėtų vengti (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+
+[Vyšnių rinkimas: kai žmonės ignoruoja jiems nepatinkančius įrodymus – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+
+[Pasakokite istorijas remdamiesi duomenimis: komunikacija duomenų moksle | autorė Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+
+[1. Duomenų perteikimas – duomenų perteikimas naudojant Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Paskaitos pabaigos testas](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Aptarkite tai, ką ką tik išmokote, atlikdami pirmiau pateiktą paskaitos pabaigos testą!
+
+
+## Užduotis
+
+[Papasakokite istoriją](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

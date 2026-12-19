@@ -1,147 +1,180 @@
-# Data Science tosielämässä
+# Datatiede todellisessa maailmassa
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/20-DataScience-RealWorld.976976229ee11342.webp) |
+| ![ Sketchnoten tekijä: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/20-DataScience-RealWorld.976976229ee11342.webp) |
 | :--------------------------------------------------------------------------------------------------------------: |
-|               Data Science tosielämässä - _Sketchnote by [@nitya](https://twitter.com/nitya)_               |
+|               Datatiede todellisessa maailmassa – _Sketchnoten tekijä: [@nitya](https://twitter.com/nitya)_               |
 
 Olemme melkein tämän oppimismatkan lopussa!
 
-Aloitimme määritelmistä, jotka koskivat data sciencea ja etiikkaa, tutkimme erilaisia työkaluja ja tekniikoita data-analyysiin ja visualisointiin, kävimme läpi data sciencen elinkaaren ja tarkastelimme, miten data science -työnkulkuja voidaan laajentaa ja automatisoida pilvipalveluiden avulla. Joten saatat miettiä: _"Miten tarkalleen ottaen voin soveltaa näitä oppeja tosielämän tilanteisiin?"_
+Aloitimme datatieteen ja etiikan määritelmistä, tutustuimme erilaisiin data-analyysin ja visualisoinnin työkaluihin ja tekniikoihin, kävimme läpi datatieteen elinkaaren ja tarkastelimme datatieteen työnkulkujen skaalaamista ja automatisointia pilvipalveluiden avulla. Mietit siis luultavasti: _"Miten sovellan kaikkea oppimaani käytännössä, todellisen maailman tilanteisiin?"_
 
-Tässä oppitunnissa tutkimme data sciencen tosielämän sovelluksia eri toimialoilla ja sukellamme erityisiin esimerkkeihin tutkimuksen, digitaalisten humanististen tieteiden ja kestävän kehityksen konteksteissa. Tarkastelemme opiskelijaprojektimahdollisuuksia ja päätämme hyödyllisiin resursseihin, jotka auttavat sinua jatkamaan oppimismatkaasi!
+Tässä oppitunnissa tarkastelemme datatieteen todellisen maailman sovelluksia eri toimialoilla ja perehdymme erityisiin esimerkkeihin tutkimuksen, digitaalisten ihmistieteiden ja kestävän kehityksen yhteyksissä. Tutustumme opiskelijaprojektien mahdollisuuksiin ja päätämme oppitunnin hyödyllisiin resursseihin, joiden avulla voit jatkaa oppimismatkaasi!
 
-## Ennakkokysely
+## Ennakkotietovisa
 
-## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ds/quiz/38)
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/38)
 
-## Data Science + Teollisuus
+## Datatiede ja teollisuus
 
-AI:n demokratisoinnin ansiosta kehittäjien on nyt helpompi suunnitella ja integroida AI-pohjaista päätöksentekoa ja dataan perustuvia oivalluksia käyttäjäkokemuksiin ja kehitystyönkulkuihin. Tässä muutamia esimerkkejä siitä, miten data sciencea "sovelletaan" tosielämän sovelluksiin eri toimialoilla:
+Tekoälyn demokratisoitumisen ansiosta kehittäjien on nyt helpompi suunnitella ja sisällyttää tekoälypohjaista päätöksentekoa ja dataan perustuvia havaintoja käyttökokemuksiin ja kehitystyönkulkuihin. Tässä on muutamia esimerkkejä siitä, miten datatiedettä ”sovelletaan” teollisuuden todellisen maailman käytännön sovelluksissa:
 
- * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) käytti data sciencea korreloimaan hakutermit influenssatrendien kanssa. Vaikka lähestymistavassa oli puutteita, se lisäsi tietoisuutta dataan perustuvien terveydenhuollon ennusteiden mahdollisuuksista (ja haasteista).
+ * [Google Flu Trends](https://www.wired.com/2015/10/can-learn-epic-failure-google-flu-trends/) hyödynsi datatiedettä hakutermien ja influenssatrendien välisten yhteyksien selvittämiseen. Vaikka lähestymistavassa oli puutteita, se lisäsi tietoisuutta dataan perustuvien terveydenhuollon ennusteiden mahdollisuuksista (ja haasteista) .
 
- * [UPS Reittiennusteet](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) - selittää, miten UPS käyttää data sciencea ja koneoppimista ennustamaan optimaalisia toimitusreittejä huomioiden sääolosuhteet, liikennemallit, toimitusaikataulut ja paljon muuta.
+ * [UPS:n reittiennusteet](https://www.technologyreview.com/2018/11/21/139000/how-ups-uses-ai-to-outsmart-bad-weather/) – kertoo, miten UPS käyttää datatiedettä ja koneoppimista toimitusten optimaalisten reittien ennustamiseen sääolosuhteet, liikennemallit, toimitusten määräajat ja muut tekijät huomioiden.
 
- * [NYC Taksireittien visualisointi](http://chriswhong.github.io/nyctaxi/) - data, joka kerättiin [Freedom Of Information Laws](https://chriswhong.com/open-data/foil_nyc_taxi/) avulla, auttoi visualisoimaan yhden päivän NYC:n taksien elämästä, auttaen ymmärtämään, miten ne navigoivat vilkkaassa kaupungissa, kuinka paljon rahaa ne ansaitsevat ja matkojen keston 24 tunnin aikana.
+ * [New Yorkin taksien reittien visualisointi](http://chriswhong.github.io/nyctaxi/) – kerätyt tiedot [tiedonvapauslakien](https://chriswhong.com/open-data/foil_nyc_taxi/) nojalla auttoivat visualisoimaan New Yorkin taksien tavanomaista päivää ja ymmärtämään, miten ne liikkuvat vilkkaassa kaupungissa, kuinka paljon ne tienaavat ja miten pitkään matkat kestävät kullakin 24 tunnin jaksolla.
 
- * [Uber Data Science Workbench](https://eng.uber.com/dsw/) - käyttää dataa (nouto- ja jättöpaikat, matkan kesto, suosituimmat reitit jne.), joka kerätään miljoonista Uber-matkoista *päivittäin*, rakentaakseen data-analytiikkatyökalun hinnoittelun, turvallisuuden, petosten havaitsemisen ja navigointipäätösten tueksi.
+ * [Uberin datatieteen työpöytä](https://eng.uber.com/dsw/) – hyödyntää miljoonilta Uber-matkoilta kerättyjä tietoja (nouto- ja jättöpaikoista, matkojen kestosta, suosituista reiteistä ja muusta) -tiedoista *päivittäin* rakentaakseen data-analytiikkatyökalun hinnoittelun, turvallisuuden, petosten tunnistamisen ja navigointipäätösten tueksi.
 
- * [Urheiluanalytiikka](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) - keskittyy _ennustavaan analytiikkaan_ (joukkue- ja pelaaja-analyysi - ajattele [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) - ja fanien hallinta) ja _datavisualisointiin_ (joukkue- ja fanien hallintapaneelit, pelit jne.) sovelluksilla, kuten kykyjenetsintä, urheilupelaaminen ja varaston/tilojen hallinta.
+ * [Urheiluanalytiikka](https://towardsdatascience.com/scope-of-analytics-in-sports-world-37ed09c39860) – keskittyy _ennakoivaan analytiikkaan_ (joukkueiden ja pelaajien analysointiin – mieleen tulee [Moneyball](https://datasciencedegree.wisconsin.edu/blog/moneyball-proves-importance-big-data-big-ideas/) – sekä fanien hallintaan) ja _datan visualisointiin_ (joukkueiden ja fanien koontinäytöissä, peleissä ja muualla) sovelluksissa, kuten kykyjenetsinnässä, urheiluvedonlyönnissä ja varaston/sekä tapahtumapaikkojen hallinnassa.
 
- * [Data Science pankkialalla](https://data-flair.training/blogs/data-science-in-banking/) - korostaa data sciencen arvoa rahoitusalalla sovelluksilla, jotka vaihtelevat riskimallinnuksesta ja petosten havaitsemisesta asiakassegmentointiin, reaaliaikaisiin ennusteisiin ja suosittelujärjestelmiin. Ennustava analytiikka ohjaa myös kriittisiä mittareita, kuten [luottopisteet](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
+ * [Datatiede pankkialalla](https://data-flair.training/blogs/data-science-in-banking/) – tuo esiin datatieteen arvon finanssialalla. Sovelluksia ovat muun muassa riskimallinnus ja petosten tunnistaminen sekä asiakassegmentointi, reaaliaikainen ennustaminen ja suosittelujärjestelmät. Ennakoivalla analytiikalla tuetaan myös keskeisiä toimia, kuten [luottopisteiden määrittämistä](https://dzone.com/articles/using-big-data-and-predictive-analytics-for-credit).
 
- * [Data Science terveydenhuollossa](https://data-flair.training/blogs/data-science-in-healthcare/) - korostaa sovelluksia, kuten lääketieteellinen kuvantaminen (esim. MRI, röntgen, CT-skannaus), genomiikka (DNA-sekvensointi), lääkekehitys (riskinarviointi, onnistumisen ennustaminen), ennustava analytiikka (potilashoito ja toimituslogistiikka), tautien seuranta ja ehkäisy jne.
+ * [Datatiede terveydenhuollossa](https://data-flair.training/blogs/data-science-in-healthcare/) – tuo esiin sovelluksia, kuten lääketieteellistä kuvantamista (esim. magneettikuvaus, röntgenkuvaus ja tietokonetomografia), genomiikkaa (DNA-sekvensointia), lääkekehitystä (riskinarviointia ja onnistumisen ennustamista), ennakoivaa analytiikkaa (potilashoitoa ja toimitusketjujen logistiikkaa)sekä sairauksien seurantaa ja ennaltaehkäisyä.
 
-![Data Science -sovellukset tosielämässä](../../../../translated_images/fi/data-science-applications.4e5019cd8790ebac.webp) Kuva: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
+![Datatieteen sovelluksia todellisessa maailmassa](../../../../translated_images/fi/data-science-applications.4e5019cd8790ebac.webp) Kuvan lähde: [Data Flair: 6 Amazing Data Science Applications ](https://data-flair.training/blogs/data-science-applications/)
 
-Kuvassa näkyy muita aloja ja esimerkkejä data science -tekniikoiden soveltamisesta. Haluatko tutkia muita sovelluksia? Katso [Review & Self Study](../../../../6-Data-Science-In-Wild/20-Real-World-Examples) -osio alta.
+Kuvassa esitetään muita aloja ja esimerkkejä datatieteen tekniikoiden soveltamisesta. Haluatko tutustua muihin sovelluksiin? Katso alla oleva [Kertaus ja itsenäinen opiskelu](?id=review-amp-self-study) -osio.
 
-## Data Science + Tutkimus
+## Datatiede ja tutkimus
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/20-DataScience-Research.da434814c51b4ef8.webp) |
+| ![ Sketchnoten tekijä: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/20-DataScience-Research.da434814c51b4ef8.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Data Science & Tutkimus - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Datatiede ja tutkimus – _Sketchnoten tekijä: [@nitya](https://twitter.com/nitya)_              |
 
-Vaikka tosielämän sovellukset keskittyvät usein teollisuuden käyttötapauksiin laajassa mittakaavassa, _tutkimus_ sovellukset ja projektit voivat olla hyödyllisiä kahdesta näkökulmasta:
+Vaikka todellisen maailman sovelluksissa keskitytään usein laajamittaisiin teollisuuden käyttötapauksiin, _tutkimuksen_ sovelluksista ja projekteista voi olla hyötyä kahdesta näkökulmasta:
 
-* _innovointimahdollisuudet_ - tutkia edistyneiden konseptien nopeaa prototyyppausta ja käyttäjäkokemusten testausta seuraavan sukupolven sovelluksille.
-* _käyttöönoton haasteet_ - tutkia mahdollisia haittoja tai tahattomia seurauksia data science -teknologioiden käytöstä tosielämän konteksteissa.
+* _innovaatiomahdollisuudet_ – voit kokeilla edistyksellisten konseptien nopeaa prototypointia ja testata seuraavan sukupolven sovellusten käyttökokemuksia.
+* _käyttöönoton haasteet_ – voit selvittää datatieteen teknologioiden mahdollisia haittoja ja tahattomia seurauksia todellisen maailman tilanteissa.
 
-Opiskelijoille nämä tutkimusprojektit voivat tarjota sekä oppimis- että yhteistyömahdollisuuksia, jotka parantavat ymmärrystä aiheesta ja laajentavat tietoisuutta ja vuorovaikutusta asiaankuuluvien ihmisten tai tiimien kanssa, jotka työskentelevät kiinnostuksen kohteena olevilla alueilla. Miltä tutkimusprojektit näyttävät ja miten ne voivat vaikuttaa?
+Opiskelijoille nämä tutkimusprojektit voivat tarjota oppimis- ja yhteistyömahdollisuuksia, jotka syventävät aiheen ymmärrystä sekä laajentavat tietoisuutta ja yhteyksiä kiinnostuksen kohteisiin liittyvien alojen ihmisiin ja tiimeihin. Miltä tutkimusprojektit siis näyttävät, ja miten ne voivat vaikuttaa?
 
-Tarkastellaan yhtä esimerkkiä - [MIT Gender Shades Study](http://gendershades.org/overview.html) Joy Buolamwinilta (MIT Media Labs) ja [merkittävä tutkimuspaperi](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf), jonka hän kirjoitti yhdessä Timnit Gebrun (silloin Microsoft Research) kanssa. Tutkimus keskittyi:
+Tarkastellaan yhtä esimerkkiä – [MIT:n Gender Shades -tutkimusta](http://gendershades.org/overview.html) jonka teki Joy Buolamwini (MIT Media Labista) ja johon liittyi [keskeinen tutkimusartikkeli](http://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf) jonka hän kirjoitti yhdessä Timnit Gebrun kanssa (Gebrun työskennellessä tuolloin Microsoft Researchissa) ja jossa keskityttiin seuraaviin kysymyksiin: 
 
- * **Mitä:** Tutkimusprojektin tavoitteena oli _arvioida sukupuoleen ja ihonväriin perustuvaa vinoutta automaattisissa kasvoanalyysialgoritmeissa ja -datalähteissä_.
- * **Miksi:** Kasvoanalyysiä käytetään esimerkiksi lainvalvonnassa, lentokenttien turvallisuudessa, rekrytointijärjestelmissä ja muissa konteksteissa, joissa epätarkat luokitukset (esim. vinoutumisen vuoksi) voivat aiheuttaa taloudellisia ja sosiaalisia haittoja asianomaisille yksilöille tai ryhmille. Vinoumien ymmärtäminen (ja niiden poistaminen tai lieventäminen) on avain oikeudenmukaisuuteen käytössä.
- * **Miten:** Tutkijat huomasivat, että olemassa olevat vertailuarvot käyttivät pääasiassa vaaleaihoisia henkilöitä, ja he loivat uuden datasarjan (yli 1000 kuvaa), joka oli _tasapainoisempi_ sukupuolen ja ihonvärin suhteen. Datasarjaa käytettiin arvioimaan kolmen sukupuoliluokittelutuotteen (Microsoft, IBM & Face++) tarkkuutta.
+ * **Mitä:** Tutkimusprojektin tavoitteena oli _arvioida automaattisissa kasvoanalyysialgoritmeissa ja -aineistoissa esiintyvää vinoumaa_ sukupuolen ja ihotyypin perusteella. 
+ * **Miksi:** Kasvoanalyysiä käytetään esimerkiksi lainvalvonnassa, lentokenttien turvallisuudessa ja rekrytointijärjestelmissä – tilanteissa, joissa virheelliset luokitukset (esimerkiksi vinouman vuoksi) voivat aiheuttaa haittaa taloudellisesti ja sosiaalisesti niille yksilöille tai ryhmille, joita ne koskevat. Vinoumien ymmärtäminen (ja poistaminen tai lieventäminen) on keskeistä oikeudenmukaisen käytön kannalta.
+ * **Miten:** Tutkijat havaitsivat, että aiemmissa vertailuaineistoissa käytettiin enimmäkseen vaaleaihoisia koehenkilöitä. He kokosivat uuden aineiston (yli 1 000 kuvaa) joka oli _tasapainoisempi_ sukupuolen ja ihotyypin suhteen. Aineistoa käytettiin kolmen sukupuolen luokittelutuotteen tarkkuuden arviointiin (Microsoftilta, IBM:ltä ja Face++:lta). 
 
-Tulokset osoittivat, että vaikka yleinen luokittelutarkkuus oli hyvä, virheprosenttien ero eri alaryhmien välillä oli huomattava - **väärä sukupuoliluokittelu** oli yleisempää naisilla tai tummaihoisilla henkilöillä, mikä viittasi vinoumaan.
+Tulokset osoittivat, että vaikka luokittelun kokonaistarkkuus oli hyvä, virheasteissa oli huomattavia eroja eri alaryhmien välillä. Esimerkiksi **sukupuolen virheellinen määrittäminen** oli yleisempää naisten ja tummaihoisten kohdalla, mikä viittasi vinoumaan.
 
-**Keskeiset tulokset:** Lisäsi tietoisuutta siitä, että data science tarvitsee enemmän _edustavia datasarjoja_ (tasapainoiset alaryhmät) ja enemmän _inklusiivisia tiimejä_ (monipuoliset taustat) tunnistamaan ja poistamaan tai lieventämään tällaisia vinoumia AI-ratkaisujen kehityksen alkuvaiheessa. Tällaiset tutkimusponnistelut ovat myös keskeisiä monille organisaatioille, jotka määrittelevät periaatteita ja käytäntöjä _vastuulliselle AI:lle_ parantaakseen oikeudenmukaisuutta AI-tuotteissaan ja -prosesseissaan.
+**Keskeiset tulokset:** Tutkimus lisäsi tietoisuutta siitä, että datatiede tarvitsee enemmän _edustavia aineistoja_ (ja tasapainoisia alaryhmiä) sekä enemmän _osallistavia tiimejä_ (ja monimuotoisia taustoja) jotta tällaiset vinoumat voidaan tunnistaa ja poistaa tai niitä voidaan lieventää aiemmin tekoälyratkaisuissa. Tällaisilla tutkimuksilla on myös tärkeä rooli, kun organisaatiot määrittelevät _vastuullisen tekoälyn_ periaatteita ja käytäntöjä oikeudenmukaisuuden parantamiseksi kaikissa tekoälytuotteissaan ja -prosesseissaan.
 
-**Haluatko oppia Microsoftin tutkimusponnisteluista?**
 
-* Tutustu [Microsoft Research Projects](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) tekoälyn alalla.
-* Tutki opiskelijaprojekteja [Microsoft Research Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
-* Tutustu [Fairlearn](https://fairlearn.org/) projektiin ja [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) aloitteisiin.
+**Haluatko tutustua Microsoftin aiheeseen liittyviin tutkimushankkeisiin??** 
 
-## Data Science + Humanistiset tieteet
+* Tutustu [Microsoft Researchin projekteihin](https://www.microsoft.com/research/research-area/artificial-intelligence/?facet%5Btax%5D%5Bmsr-research-area%5D%5B%5D=13556&facet%5Btax%5D%5Bmsr-content-type%5D%5B%5D=msr-project) tekoälyn alalla.
+* Tutustu opiskelijaprojekteihin [Microsoft Researchin datatieteen kesäkurssilla](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/).
+* Tutustu [Fairlearn](https://fairlearn.org/) -projektiin ja [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) -aloitteisiin.
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
+
+
+## Datatiede ja ihmistieteet
+
+| ![ Sketchnoten tekijä: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/20-DataScience-Humanities.1d1a155f4d12a667.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Data Science & Digitaaliset humanistiset tieteet - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Datatiede ja digitaaliset ihmistieteet – _Sketchnoten tekijä: [@nitya](https://twitter.com/nitya)_              |
 
-Digitaaliset humanistiset tieteet [on määritelty](https://digitalhumanities.stanford.edu/about-dh-stanford) "kokoelmaksi käytäntöjä ja lähestymistapoja, jotka yhdistävät laskennalliset menetelmät humanistiseen tutkimukseen". [Stanfordin projektit](https://digitalhumanities.stanford.edu/projects), kuten _"rebooting history"_ ja _"poetic thinking"_ havainnollistavat yhteyttä [digitaalisten humanististen tieteiden ja data sciencen välillä](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) - korostaen tekniikoita, kuten verkkoanalyysi, informaation visualisointi, spatiaalinen ja tekstianalyysi, jotka voivat auttaa meitä tarkastelemaan historiallisia ja kirjallisia datasarjoja uusien oivallusten ja näkökulmien saamiseksi.
 
-*Haluatko tutkia ja laajentaa projektia tällä alueella?*
+Digitaaliset ihmistieteet [on määritelty](https://digitalhumanities.stanford.edu/about-dh-stanford) ”käytäntöjen ja lähestymistapojen kokonaisuudeksi, jossa laskennalliset menetelmät yhdistyvät humanistiseen tutkimukseen”. [Stanfordin projektit](https://digitalhumanities.stanford.edu/projects) kuten _"historian uudelleenkäynnistäminen"_ ja _"runollinen ajattelu"_ havainnollistavat yhteyttä, joka vallitsee seuraavien välillä: [digitaaliset ihmistieteet ja datatiede](https://digitalhumanities.stanford.edu/digital-humanities-and-data-science) – niissä korostuvat esimerkiksi verkostoanalyysi, tiedon visualisointi, paikka- ja tekstianalyysi. Näiden avulla historiallisista ja kirjallisista aineistoista voidaan löytää uusia havaintoja ja näkökulmia.
 
-Tutustu ["Emily Dickinson and the Meter of Mood"](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671) - loistava esimerkki [Jen Looperilta](https://twitter.com/jenlooper), joka kysyy, miten voimme käyttää data sciencea tarkastelemaan uudelleen tuttua runoutta ja arvioimaan sen merkitystä ja tekijän panosta uusissa konteksteissa. Esimerkiksi, _voimmeko ennustaa vuodenajan, jolloin runo on kirjoitettu, analysoimalla sen sävyä tai tunnetta_ - ja mitä tämä kertoo tekijän mielentilasta kyseisenä ajanjaksona?
+*Haluatko tutustua tämän alan projektiin ja kehittää sitä edelleen??*
 
-Vastataksemme tähän kysymykseen seuraamme data sciencen elinkaaren vaiheita:
- * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) - kerätäksemme relevantin datasarjan analysointia varten. Vaihtoehtoja ovat esimerkiksi API:n käyttö (esim. [Poetry DB API](https://poetrydb.org/index.html)) tai verkkosivujen kaavinta (esim. [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) työkaluilla, kuten [Scrapy](https://scrapy.org/).
- * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) - selittää, miten tekstiä voidaan muotoilla, puhdistaa ja yksinkertaistaa perusvälineillä, kuten Visual Studio Code ja Microsoft Excel.
- * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) - selittää, miten voimme tuoda datasarjan "Notebooks"-ympäristöön analysointia varten Python-pakettien (kuten pandas, numpy ja matplotlib) avulla datan järjestämiseksi ja visualisoimiseksi.
- * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) - selittää, miten voimme integroida pilvipalvelut, kuten Text Analytics, käyttämällä vähäkoodisia työkaluja, kuten [Power Automate](https://flow.microsoft.com/en-us/) automatisoitujen datankäsittelytyönkulkujen luomiseen.
+Tutustu projektiin [”Emily Dickinson and the Meter of Mood”](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671), Jen Looperin laatimaan historialliseen läpikäyntiin [Jen Looper](https://twitter.com/jenlooper). Siinä tutkitaan, miten tekstianalyysin avulla voidaan esittää uusia kysymyksiä tutuista runoista, esimerkiksi vaihtelevatko eri vuodenaikoihin liittyvien runojen sentimenttipisteet. Sentimenttipiste kuvaa mallin tulkintaa tekstistä: se ei määritä kirjoittajan mielentilaa eikä osoita, että vuodenaika olisi aiheuttanut sävyn muutoksen.
 
-Tämän työnkulun avulla voimme tutkia vuodenaikojen vaikutuksia runojen sentimenttiin ja auttaa meitä muodostamaan omia näkemyksiämme tekijästä. Kokeile itse - ja laajenna notebookia kysyäksesi muita kysymyksiä tai visualisoidaksesi dataa uusilla tavoilla!
+Käytä läpikäyntiä näiden elinkaaren vaiheiden käsittelyyn sen sijaan, että pitäisit sen vanhoja palveluasetuksia nykyisinä käyttöönotto-ohjeina:
 
-> Voit käyttää joitakin työkaluja [Digital Humanities toolkit](https://github.com/Digital-Humanities-Toolkit) -kokoelmasta näiden tutkimuspolkujen edistämiseksi.
+ * [`Data Acquisition`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#acquiring-the-dataset) – kerätään analysoitava aineisto. Vaihtoehtoihin kuuluu esimerkiksi API:n käyttö ( esim. [Poetry DB API](https://poetrydb.org/index.html)) tai verkkosivujen haravointi  (esim. [Project Gutenberg](https://www.gutenberg.org/files/12242/12242-h/12242-h.htm)) työkaluilla, kuten [Scrapy.](https://scrapy.org/).
+ * [`Data Cleaning`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#clean-the-data) – selitetään, miten tekstiä voi muotoilla, puhdistaa ja yksinkertaistaa perustyökaluilla, kuten Visual Studio Codella ja Microsoft Excelillä.
+ * [`Data Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#working-with-the-data-in-a-notebook) – selitetään, miten aineisto voidaan tuoda ”Notebooks”-muistikirjoihin analysoitavaksi Python-pakettien avulla (kuten pandas, numpy ja matplotlib) aineiston järjestämiseen ja visualisointiin.
+ * [`Sentiment Analysis`](https://gist.github.com/jlooper/ce4d102efd057137bc000db796bfd671#sentiment-analysis-using-cognitive-services) – havainnollistetaan historiallista Text Analytics -integraatiota. Vertaa sen tuloksia runojen ihmistulkintoihin ja pohdi, miten kuvakieli, historiallinen konteksti ja valikoitumisharha vaikuttavat tulkintaan.
 
-## Data Science + Kestävä kehitys
+Azure Language -palvelun sentimenttianalyysi ja mielipiteiden louhinta [poistuvat käytöstä 31. maaliskuuta 2029](https://learn.microsoft.com/azure/ai-services/language-service/sentiment-opinion-mining/overview). Palvelun ohjeistus neuvoo siirtämään uudet projektit Microsoft Foundryyn. Jos haluat tutustua erikseen tähän aiheeseen, katso [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners); tämän kurssin pilvipalveluita käsittelevissä oppitunneissa käytetään edelleen perinteistä Azure Machine Learningia.
 
-| ![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/20-DataScience-Sustainability.d4097bc684431da6.webp) |
+Vertaa tekstien malleja aiemmilla oppitunneilla käsiteltyjen paikallisten analyysi- ja visualisointitekniikoiden avulla, kirjaa epävarmuustekijät ja ehdota uutta kysymystä. Tässä tehtävässä ei tarvita pilvipalveluun käyttöönottoa.
+
+> Voit käyttää joitakin seuraavan työkalupakin työkaluja [digitaalisten ihmistieteiden työkalupakki](https://github.com/Digital-Humanities-Toolkit) näiden tutkimuslinjojen edistämiseen
+
+
+## Datatiede ja kestävä kehitys
+
+Hyödynnä tässä tehtävässä elinkaarta ja visualisointia käsittelevien oppituntien sisältöä arvioidaksesi
+julkista paikkatietoihin perustuvaa esimerkkiä. Kirjaat rajatun kyselyn, tulkitset
+visualisointia ja selität sen rajoitukset. Tehtävään riittää selain; siinä
+on myös ohjeet offline-tilassa tehtävään arviointiin, jos julkista palvelua ei voi käyttää.
+
+| ![ Sketchnoten tekijä: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/20-DataScience-Sustainability.d4097bc684431da6.webp) |
 | :---------------------------------------------------------------------------------------------------------------: |
-|              Data Science & Kestävä kehitys - _Sketchnote by [@nitya](https://twitter.com/nitya)_              |
+|              Datatiede ja kestävä kehitys – _Sketchnoten tekijä: [@nitya](https://twitter.com/nitya)_              |
 
-[2030 Agenda For Sustainable Development](https://sdgs.un.org/2030agenda) - jonka kaikki Yhdistyneiden Kansakuntien jäsenet hyväksyivät vuonna 2015 - tunnistaa 17 tavoitetta, mukaan lukien tavoitteet, jotka keskittyvät **planeetan suojelemiseen** rappeutumiselta ja ilmastonmuutoksen vaikutuksilta. [Microsoft Sustainability](https://www.microsoft.com/en-us/sustainability) -aloite tukee näitä tavoitteita tutkimalla, miten teknologiaratkaisut voivat tukea ja rakentaa kestävämpiä tulevaisuuksia [keskittyen neljään tavoitteeseen](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) - olla hiilinegatiivinen, vesipositiivinen, nollajäte ja biologisesti monimuotoinen vuoteen 2030 mennessä.
+YK:n [kestävän kehityksen Agenda 2030](https://sdgs.un.org/2030agenda) – jonka kaikki YK:n jäsenvaltiot hyväksyivät vuonna 2015 – sisältää 17 tavoitetta, joista osa keskittyy seuraavaan: **maapallon suojelu** rappeutumiselta ja ilmastonmuutoksen vaikutuksilta. Microsoftin [kestävän kehityksen](https://www.microsoft.com/en-us/sustainability) aloite tukee näitä tavoitteita tutkimalla, miten teknologiaratkaisut voivat auttaa rakentamaan kestävämpää tulevaisuutta keskittymällä neljään tavoitteeseen [: neljä tavoitetta](https://dev.to/azure/a-visual-guide-to-sustainable-software-engineering-53hh) – hiilinegatiivisuus, vesipositiivisuus, jätteettömyys ja luonnon monimuotoisuuden turvaaminen vuoteen 2030 mennessä.
 
-Näiden haasteiden ratkaiseminen skaalautuvasti ja ajallaan vaatii pilvipohjaista ajattelua - ja suuria datamääriä. [Planetary Computer](https://planetarycomputer.microsoft.com/) -aloite tarjoaa neljä komponenttia, jotka auttavat data sciencen asiantuntijoita ja kehittäjiä tässä työssä:
+Näihin haasteisiin vastaaminen edellyttää huolellisia valintoja mittakaavan ja näytön suhteen.
+Aloita julkisesta [Planetary Computer Catalog](https://planetarycomputer.microsoft.com/catalog)
+ja [Explorerista](https://planetarycomputer.microsoft.com/explore), älä maksullisesta laskentaympäristöstä. Palvelun
+STAC API [avulla](https://planetarycomputer.microsoft.com/docs/reference/stac/)
+voit hakea metatietoja sijainnin ja päivämäärän perusteella. STAC on lyhenne sanoista SpatioTemporal Asset
+Catalog, ja se tarkoittaa vakiomuotoista tapaa kuvata paikkatietohavaintojen sijaintia ja ajankohtaa.
 
- * [Data Catalog](https://planetarycomputer.microsoft.com/catalog) - sisältää petatavujen verran Earth Systems -dataa (ilmainen ja Azure-isännöity).
- * [Planetary API](https://planetarycomputer.microsoft.com/docs/reference/stac/) - auttaa käyttäjiä etsimään relevanttia dataa ajan ja paikan mukaan.
- * [Hub](https://planetarycomputer.microsoft.com/docs/overview/environment/) - hallittu ympäristö tutkijoille massiivisten paikkatietoaineistojen käsittelyyn.
- * [Applications](https://planetarycomputer.microsoft.com/applications) - esittelee käyttötapauksia ja työkaluja kestävän kehityksen oivallusten tueksi.
-**Planetary Computer -projekti on tällä hetkellä esikatseluvaiheessa (syyskuu 2021)** - näin pääset alkuun ja voit osallistua kestävän kehityksen ratkaisuihin datatieteen avulla.
+Rajattuna esimerkkinä tarkastele aineistoa
+[Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2),
+valitse pieni alue Seattlen ympäriltä ja heinäkuun 2023 aikaväli sekä renderöi yksi
+kuva. Kirjaa aineistokokoelma,/kohteen tunnus, alue, päivämäärät, kaistat ja renderöintiasetukset.
+Pilvipeite, anturin resoluutio, vuodenaika ja valittu väriskaala vaikuttavat kaikki
+siihen, mitä voit päätellä. Yksi kuva ei osoita ilmaston kehityssuuntaa.
 
-* [Pyydä käyttöoikeutta](https://planetarycomputer.microsoft.com/account/request) aloittaaksesi tutkimisen ja verkostoitumisen muiden kanssa.
-* [Tutustu dokumentaatioon](https://planetarycomputer.microsoft.com/docs/overview/about) ymmärtääksesi tuetut tietoaineistot ja API:t.
-* Tutustu sovelluksiin, kuten [Ecosystem Monitoring](https://analytics-lab.org/ecosystemmonitoring/), saadaksesi inspiraatiota sovellusideoihin.
+Tehtävä [sisältää julkisen metatietokyselyn yhdelle kohteelle sekä](assignment.md) paikallisen havainnollistavan varavaihtoehdon. Kumpikaan ei edellytä Azure-tilausta tai Hub-
+tiliä. Lue kunkin aineistokokoelman lisenssi- ja lähdemerkintätiedot ennen aineistojen kopiointia
+; julkinen saatavuus ei tarkoita, että kaikkien aineistojen uudelleenkäyttöehdot olisivat samat.
+Suurten rasteriaineistojen lataamisesta, käsittelystä ja siirrosta voi silti aiheutua kustannuksia.
+11. joulukuuta 2026 julkinen luettelo-API palautti rajatun esimerkin
 
-Pohdi, kuinka voit käyttää datavisualisointia tuomaan esiin tai korostamaan merkityksellisiä havaintoja esimerkiksi ilmastonmuutoksen ja metsäkadon kaltaisista aiheista. Tai mieti, kuinka havaintoja voidaan hyödyntää uusien käyttäjäkokemusten luomisessa, jotka motivoivat käyttäytymismuutoksia kohti kestävämpää elämäntapaa.
+metatiedot, ja sen
+PNG-tiedosto noudettiin ja tarkasteltiin visuaalisesti. `rendered_preview` Tämä vahvistaa yhden kuvan julkisen API-esikatselupolun,
+ei kaikkia aineistokokoelmia eikä/vuorovaikutteista Explorer-käyttöliittymää. Luettelon
+Explorer-sivut palauttivat JavaScript-sovelluksen/rungon; pelkästään tämä ei
+vahvista **sitä** .
+[Planetary Computer Hub poistui käytöstä 6. kesäkuuta 2024](https://github.com/microsoft/PlanetaryComputer/discussions/347);
+. Käytöstäpoistoa koskevassa ilmoituksessa erotetaan tämä isännöity laskentapalvelu julkisista
+aineistoista ja API-rajapinnoista. Hubin vanhat ohjeet eivät ole tämän oppitunnin edellytys.
+  
+Mieti, miten voit käyttää datan visualisointia tuodaksesi esiin tai korostaaksesi olennaisia havaintoja esimerkiksi ilmastonmuutoksesta ja metsäkadosta. Tai mieti, miten havaintoja voidaan hyödyntää uusien käyttäjäkokemusten luomisessa, jotta ihmisiä motivoidaan muuttamaan käyttäytymistään ja elämään kestävämmin. 
 
-## Datatiede + Opiskelijat
+## Datatiede + opiskelijat
 
-Olemme keskustelleet tosielämän sovelluksista teollisuudessa ja tutkimuksessa sekä tutkineet datatieteen sovellusesimerkkejä digitaalisen humanismin ja kestävän kehityksen aloilla. Kuinka siis voit kehittää taitojasi ja jakaa asiantuntemustasi datatieteen aloittelijana?
+Olemme käsitelleet teollisuuden ja tutkimuksen käytännön sovelluksia sekä tarkastelleet datatieteen sovellusesimerkkejä digitaalisissa humanistisissa tieteissä ja kestävässä kehityksessä. Miten datatieteen aloittelijat voivat siis kehittää taitojaan ja jakaa asiantuntemustaan?
 
-Tässä muutamia esimerkkejä datatieteen opiskelijaprojekteista inspiraatioksi.
+Tässä on esimerkkejä datatieteen opiskelijaprojekteista inspiraatioksi.
 
-* [MSR Data Science Summer School](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) ja GitHub [projektit](https://github.com/msr-ds3), joissa tutkitaan aiheita kuten:
-   - [Rasistinen puolueellisuus poliisin voimankäytössä](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [Github](https://github.com/msr-ds3/stop-question-frisk)
-   - [NYC:n metrojärjestelmän luotettavuus](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [Github](https://github.com/msr-ds3/nyctransit)
-* [Materiaalisen kulttuurin digitalisointi: Sirkapin sosioekonomisten jakautumien tutkiminen](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc) - [Ornella Altunyan](https://twitter.com/ornelladotcom) ja Claremont-tiimi käyttivät [ArcGIS StoryMaps](https://storymaps.arcgis.com/).
+ * [MSR:n datatieteen kesäkoulu](https://www.microsoft.com/en-us/research/academic-program/data-science-summer-school/#!projects) ja GitHubin [projektit](https://github.com/msr-ds3) käsittelevät muun muassa seuraavia aiheita:
+    - [Rotusyrjintä poliisin voimankäytössä](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2019-replicating-an-empirical-analysis-of-racial-differences-in-police-use-of-force/) | [GitHub](https://github.com/msr-ds3/stop-question-frisk)
+    - [New Yorkin metron luotettavuus](https://www.microsoft.com/en-us/research/video/data-science-summer-school-2018-exploring-the-reliability-of-the-nyc-subway-system/) | [GitHub](https://github.com/msr-ds3/nyctransit)
+ * [Aineellisen kulttuuriperinnön digitointi: sosioekonomisten jakaumien tutkiminen Sirkapissa](https://claremont.maps.arcgis.com/apps/Cascade/index.html?appid=bdf2aef0f45a4674ba41cd373fa23afc)– [Ornella Altunyanilta](https://twitter.com/ornelladotcom) ja Claremontin tiimiltä, jotka käyttivät [ArcGIS StoryMapsia](https://storymaps.arcgis.com/).
 
 ## 🚀 Haaste
 
-Etsi artikkeleita, jotka suosittelevat datatieteen projekteja aloittelijoille - kuten [nämä 50 aihealuetta](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) tai [nämä 21 projektia](https://www.intellspot.com/data-science-project-ideas) tai [nämä 16 projektia lähdekoodilla](https://data-flair.training/blogs/data-science-project-ideas/), joita voit purkaa ja muokata. Älä unohda blogata oppimismatkastasi ja jakaa havaintojasi kanssamme.
+Etsi artikkeleita, joissa suositellaan aloittelijoille sopivia datatieteen projekteja, kuten [näitä 50 aihealuetta](https://www.upgrad.com/blog/data-science-project-ideas-topics-beginners/) tai [näitä 21 projekti-ideaa](https://www.intellspot.com/data-science-project-ideas) tai [näitä 16 lähdekoodin sisältävää projektia](https://data-flair.training/blogs/data-science-project-ideas/) joita voit purkaa osiin ja muokata edelleen. Äläkä unohda kirjoittaa oppimismatkastasi blogia ja jakaa havaintojasi meille kaikille.
 
-## Luentojälkeinen kysely
+## Luennon jälkeinen tietovisa
 
-## [Luentojälkeinen kysely](https://ff-quizzes.netlify.app/en/ds/quiz/39)
+## [Luennon jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/39)
 
-## Kertaus & Itseopiskelu
+## Kertaus ja itseopiskelu
 
-Haluatko tutkia lisää käyttötapauksia? Tässä muutamia aiheeseen liittyviä artikkeleita:
-* [17 Datatieteen sovellusta ja esimerkkiä](https://builtin.com/data-science/data-science-applications-examples) - heinäkuu 2021
-* [11 Henkeäsalpaavaa datatieteen sovellusta tosielämässä](https://myblindbird.com/data-science-applications-real-world/) - toukokuu 2021
-* [Datatiede tosielämässä](https://towardsdatascience.com/data-science-in-the-real-world/home) - artikkelikokoelma
-* [12 Tosielämän datatieteen sovellusta esimerkein](https://www.scaler.com/blog/data-science-applications/) - toukokuu 2024
-* Datatiede: [Koulutuksessa](https://data-flair.training/blogs/data-science-in-education/), [Maataloudessa](https://data-flair.training/blogs/data-science-in-agriculture/), [Rahoituksessa](https://data-flair.training/blogs/data-science-in-finance/), [Elokuvissa](https://data-flair.training/blogs/data-science-at-movies/), [Terveydenhuollossa](https://onlinedegrees.sandiego.edu/data-science-health-care/) ja muualla.
+Haluatko tutustua muihin käyttötapauksiin? Tässä muutamia aiheeseen liittyviä artikkeleita:
+
+ * [17 datatieteen sovellusta ja esimerkkiä](https://builtin.com/data-science/data-science-applications-examples) – heinäkuu 2021
+ * [11 hämmästyttävää datatieteen sovellusta todellisessa maailmassa](https://myblindbird.com/data-science-applications-real-world/) – toukokuu 2021
+ * [Datatiede todellisessa maailmassa](https://towardsdatascience.com/data-science-in-the-real-world/home) – artikkelikokoelma
+ * [12 datatieteen käytännön sovellusta esimerkkeineen](https://www.scaler.com/blog/data-science-applications/) – toukokuu 2024
+ * Datatiede ja: [koulutus](https://data-flair.training/blogs/data-science-in-education/), [maatalous](https://data-flair.training/blogs/data-science-in-agriculture/), [rahoitus](https://data-flair.training/blogs/data-science-in-finance/), [elokuvat](https://data-flair.training/blogs/data-science-at-movies/), [terveydenhuolto](https://onlinedegrees.sandiego.edu/data-science-health-care/) ja paljon muuta.
 
 ## Tehtävä
 
-[Tutki Planetary Computer -tietoaineistoa](assignment.md)
+[Tutustu Planetary Computer -aineistoon](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskääntämistä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

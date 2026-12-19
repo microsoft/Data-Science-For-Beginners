@@ -2,167 +2,192 @@
 
 |![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/da/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Visualisering af relationer - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
+|Visualisering af relationer – _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 
-Med fokus på naturen i vores forskning, lad os udforske interessante visualiseringer, der viser relationerne mellem forskellige typer honning, baseret på et datasæt fra [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php).
+Fortsæt vores eksempler med fokus på naturen, og udforsk relationerne mellem honningproduktion, antal bifamilier, udbytte og pris ved hjælp af et datasæt baseret på [USA's landbrugsministerium](https://www.nass.usda.gov/About_NASS/index.php). Rækkerne beskriver stater og år, ikke honningvarianter.
 
-Dette datasæt med omkring 600 poster viser honningproduktion i mange amerikanske stater. For eksempel kan du se på antallet af kolonier, udbytte pr. koloni, total produktion, lagre, pris pr. pund og værdien af den producerede honning i en given stat fra 1998-2012, med én række pr. år for hver stat.
+Datasættet indeholder 626 observationer fra indberettende stat/år fra 1998–2012. Kolonnerne registrerer antal bifamilier, udbytte pr. bifamilie, samlet produktion, lagre, pris pr. pund og produktionsværdi. Ikke alle stater indgår hvert år.
 
-Det vil være interessant at visualisere relationen mellem en given stats produktion pr. år og f.eks. prisen på honning i den stat. Alternativt kunne du visualisere relationen mellem staters honningudbytte pr. koloni. Denne tidsperiode dækker den ødelæggende 'CCD' eller 'Colony Collapse Disorder', som først blev observeret i 2006 (http://npic.orst.edu/envir/ccd.html), så det er et tankevækkende datasæt at studere. 🐝
+Du kan undersøge, hvordan produktion og pris varierer inden for en stat, eller sammenligne udbyttet pr. bifamilie mellem stater. Perioden overlapper med rapporter om [kolonikollapsforstyrrelse](https://npic.orst.edu/envir/ccd.html), men dette datasæt indeholder ingen direkte mål for denne forstyrrelse, sygdom eller de enkelte biers sundhed.
 
-## [Quiz før lektionen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-I denne lektion kan du bruge ggplot2, som du har brugt før, som et godt bibliotek til at visualisere relationer mellem variabler. Særligt interessant er brugen af ggplot2's `geom_point` og `qplot` funktion, der tillader scatterplots og linjediagrammer til hurtigt at visualisere '[statistiske relationer](https://ggplot2.tidyverse.org/)', hvilket giver dataforskeren en bedre forståelse af, hvordan variabler relaterer til hinanden.
+Brug ggplot2's `geom_point()` og `geom_line()` til at udforske [statistiske sammenhænge](https://ggplot2.tidyverse.org/). Begynd med de enkelte observationer, og opsummér derefter eksplicit de værdier, der skal bruges til en linje over årene.
 
-## Scatterplots
+## Spredningsdiagrammer
 
-Brug et scatterplot til at vise, hvordan prisen på honning har udviklet sig år for år pr. stat. ggplot2, ved brug af `ggplot` og `geom_point`, grupperer bekvemt data fra staterne og viser datapunkter for både kategoriske og numeriske data.
+Brug et spredningsdiagram til at vise, hvordan honningprisen har udviklet sig år for år i hver stat. ggplot2 grupperer med `ggplot` og `geom_point`praktisk nok dataene efter stat og viser datapunkter for både kategoriske og numeriske data. 
 
-Lad os starte med at importere data og Seaborn:
+Lad os begynde med at importere dataene:
+
+Start R i denne lektionsmappe med `ggplot2` allerede installeret; se [vejledningen til opsætning og validering af R](../README.md). De 626 observationer dækker 44 indberettende stater i perioden 1998–2012, med varierende dækning fra år til år. Produktionen måles i pund, udbyttet i pund pr. bifamilie og priserne i nominelle USD pr. pund (ikke inflationskorrigeret). Dette historiske datasæt kan hverken fastslå årsager til ændringer i biernes sundhed eller beskrive de aktuelle forhold.
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
-Du bemærker, at honningdataene har flere interessante kolonner, inklusive år og pris pr. pund. Lad os udforske disse data, grupperet efter amerikanske stater:
 
-| stat | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | år   |
-| ---- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
-| AL   | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
-| AZ   | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
-| AR   | 53000  | 65          | 3445000   | 1688000  | 0.59       | 2033000   | 1998 |
-| CA   | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
-| CO   | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
-| FL   | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
+Du bemærker, at honningdataene har flere interessante kolonner, herunder år og pris pr. pund. Lad os udforske disse data grupperet efter amerikansk stat:
 
-Lav et grundlæggende scatterplot for at vise relationen mellem prisen pr. pund honning og dens oprindelsesstat i USA. Gør `y`-aksen høj nok til at vise alle staterne:
+| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+| ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
+| AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
+| AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
+| AR    | 53000  | 65          | 3445000   | 1688000  | 0.59       | 2033000   | 1998 |
+| CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
+| CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
+| FL    | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
+
+
+Lav et grundlæggende spredningsdiagram, der viser sammenhængen mellem prisen pr. pund honning og den amerikanske stat, den kommer fra. Gør `y` aksen høj nok til at vise alle staterne:
 
 ```r
 library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
-![scatterplot 1](../../../../../translated_images/da/scatter1.86b8900674d88b26.webp)
 
-Vis nu de samme data med et honningfarvetema for at vise, hvordan prisen udvikler sig over årene. Du kan gøre dette ved at tilføje en 'scale_color_gradientn'-parameter for at vise ændringen år for år:
+![spredningsdiagram 1](../../../../../translated_images/da/scatter1.86b8900674d88b26.webp)
 
-> ✅ Lær mere om [scale_color_gradientn](https://www.rdocumentation.org/packages/ggplot2/versions/0.9.1/topics/scale_colour_gradientn) - prøv et smukt regnbuefarvetema!
+Brug nu år som en kontinuerlig farveskala for at vise, hvornår hver observation blev registreret:
+
+> ✅ Lær om de perceptuelt ensartede [viridis-farveskalaer](https://ggplot2.tidyverse.org/reference/scale_viridis.html), der er udviklet til fortsat at være brugbare ved almindelige former for farvesynsmangel.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
-  geom_point()+scale_color_gradientn(colours = colorspace::heat_hcl(7))
+  geom_point()+scale_color_viridis_c(name="Year")
 ```
-![scatterplot 2](../../../../../translated_images/da/scatter2.4d1cbc693bad20e2.webp)
 
-Med denne farveskemaændring kan du se, at der tydeligvis er en stærk progression over årene i forhold til honningprisen pr. pund. Faktisk, hvis du ser på et eksempel fra datasættet for at verificere (vælg en given stat, f.eks. Arizona), kan du se et mønster af prisstigninger år for år, med få undtagelser:
+![spredningsdiagram 2](../../../../../translated_images/da/scatter2.4d1cbc693bad20e2.webp)
 
-| stat | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | år   |
-| ---- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
-| AZ   | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
-| AZ   | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
-| AZ   | 40000  | 59          | 2360000   | 1322000 | 0.73       | 1723000   | 2000 |
-| AZ   | 43000  | 59          | 2537000   | 1142000 | 0.72       | 1827000   | 2001 |
-| AZ   | 38000  | 63          | 2394000   | 1197000 | 1.08       | 2586000   | 2002 |
-| AZ   | 35000  | 72          | 2520000   | 983000  | 1.34       | 3377000   | 2003 |
-| AZ   | 32000  | 55          | 1760000   | 774000  | 1.11       | 1954000   | 2004 |
-| AZ   | 36000  | 50          | 1800000   | 720000  | 1.04       | 1872000   | 2005 |
-| AZ   | 30000  | 65          | 1950000   | 839000  | 0.91       | 1775000   | 2006 |
-| AZ   | 30000  | 64          | 1920000   | 902000  | 1.26       | 2419000   | 2007 |
-| AZ   | 25000  | 64          | 1600000   | 336000  | 1.26       | 2016000   | 2008 |
-| AZ   | 20000  | 52          | 1040000   | 562000  | 1.45       | 1508000   | 2009 |
-| AZ   | 24000  | 77          | 1848000   | 665000  | 1.52       | 2809000   | 2010 |
-| AZ   | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
-| AZ   | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
+Undersøg de faktiske værdier for en stat i stedet for kun at støtte dig til farverne. Arizonas nominelle pris er højere ved periodens slutning end ved dens begyndelse, men den stiger ikke hvert år. Behold tabellen ved siden af diagrammet som en tilgængelig måde at finde de præcise værdier på:
 
-En anden måde at visualisere denne progression på er at bruge størrelse i stedet for farve. For farveblinde brugere kan dette være en bedre mulighed. Rediger din visualisering for at vise en stigning i prisen ved en stigning i prikstørrelse:
+| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+| ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
+| AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
+| AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
+| AZ    | 40000  | 59          | 2360000   | 1322000 | 0.73       | 1723000   | 2000 |
+| AZ    | 43000  | 59          | 2537000   | 1142000 | 0.72       | 1827000   | 2001 |
+| AZ    | 38000  | 63          | 2394000   | 1197000 | 1.08       | 2586000   | 2002 |
+| AZ    | 35000  | 72          | 2520000   | 983000  | 1.34       | 3377000   | 2003 |
+| AZ    | 32000  | 55          | 1760000   | 774000  | 1.11       | 1954000   | 2004 |
+| AZ    | 36000  | 50          | 1800000   | 720000  | 1.04       | 1872000   | 2005 |
+| AZ    | 30000  | 65          | 1950000   | 839000  | 0.91       | 1775000   | 2006 |
+| AZ    | 30000  | 64          | 1920000   | 902000  | 1.26       | 2419000   | 2007 |
+| AZ    | 25000  | 64          | 1600000   | 336000  | 1.26       | 2016000   | 2008 |
+| AZ    | 20000  | 52          | 1040000   | 562000  | 1.45       | 1508000   | 2009 |
+| AZ    | 24000  | 77          | 1848000   | 665000  | 1.52       | 2809000   | 2010 |
+| AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
+| AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
+
+
+En anden måde at vise år på er med prikstørrelse. Større prikker repræsenterer senere år, ikke højere priser; den vandrette position viser stadig prisen. Behold størrelsesforklaringen, så man kan skelne mellem disse visuelle kodninger.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
+
 Du kan se, at prikkerne gradvist bliver større.
 
-![scatterplot 3](../../../../../translated_images/da/scatter3.722d21e6f20b3ea2.webp)
+![spredningsdiagram 3](../../../../../translated_images/da/scatter3.722d21e6f20b3ea2.webp)
 
-Er dette et simpelt tilfælde af udbud og efterspørgsel? På grund af faktorer som klimaforandringer og kolonikollaps, er der mindre honning tilgængelig for køb år for år, og derfor stiger prisen?
-
-For at finde en korrelation mellem nogle af variablerne i dette datasæt, lad os udforske nogle linjediagrammer.
+Kan ændringer i produktionen være med til at forklare prismønstrene? Det er et spørgsmål, der bør undersøges, ikke en konklusion. Disse registreringer kan ikke i sig selv adskille udbud, efterspørgsel, inflation, ændringer i indberetninger eller miljøpåvirkninger. Begynd med at sammenligne årlige opsummeringer.
 
 ## Linjediagrammer
 
-Spørgsmål: Er der en klar stigning i prisen på honning pr. pund år for år? Du kan nemmest opdage det ved at lave et enkelt linjediagram:
+Spørgsmål: Er der en tydelig årlig stigning i prisen på honning pr. pund? Det finder du lettest ud af ved at lave ét enkelt linjediagram:
 
 ```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
-```
-Svar: Ja, med nogle undtagelser omkring året 2003:
-
-![line chart 1](../../../../../translated_images/da/line1.299b576fbb2a59e6.webp)
-
-Spørgsmål: Nå, i 2003 kan vi også se en stigning i honningforsyningen? Hvad hvis du ser på den totale produktion år for år?
-
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
+annual <- aggregate(cbind(totalprod, numcol) ~ year, honey, sum)
+prices <- aggregate(priceperlb ~ year, honey, mean)
+annual <- merge(annual, prices, by="year")
+annual$yieldpercol <- annual$totalprod / annual$numcol
+ggplot(annual, aes(year, priceperlb)) +
+  geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
 
-![line chart 2](../../../../../translated_images/da/line2.3b18fcda7176ceba.webp)
+`priceperlb` er det uvægtede gennemsnit af priser indberettet af staterne, ikke en vægtet national pris. `totalprod` og `numcol` er samlede værdier indberettet af staterne; `yieldpercol` er den samlede produktion divideret med det samlede antal bifamilier. `geom_line()` forbinder disse eksplicitte årlige opsummeringer uden udjævning eller konfidensbånd. Et interval omkring statsgennemsnit ville ikke måle usikkerheden omkring en national total.
 
-Svar: Ikke rigtig. Hvis du ser på den totale produktion, ser det faktisk ud til at være steget i det pågældende år, selvom mængden af produceret honning generelt er faldende i disse år.
+Den gennemsnitlige pris på tværs af stater stiger generelt over hele perioden, men ikke hvert år. For eksempel stiger den fra cirka $1.37/lb i 2002 til $1.49/lb i 2003 og falder derefter til $1.28/lb i 2004. Antallet af indberettende stater ændres også fra 44 til 41 i 2004.
 
-Spørgsmål: I så fald, hvad kunne have forårsaget den stigning i prisen på honning omkring 2003?
+![linjediagram 1](../../../../../translated_images/da/line1.299b576fbb2a59e6.webp)
 
-For at finde ud af dette kan du udforske et facet grid.
-
-## Facet grids
-
-Facet grids tager én facet af dit datasæt (i vores tilfælde kan du vælge 'år' for at undgå at få for mange facetter). Seaborn kan derefter lave et plot for hver af disse facetter af dine valgte x- og y-koordinater for lettere visuel sammenligning. Skiller 2003 sig ud i denne type sammenligning?
-
-Lav et facet grid ved at bruge `facet_wrap` som anbefalet af [ggplot2's dokumentation](https://ggplot2.tidyverse.org/reference/facet_wrap.html).
+Steg eller faldt honningproduktionen i de indberettende stater fra 2002 til 2003? Sammenlign årstotalerne:
 
 ```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
+ggplot(annual, aes(year, totalprod)) +
+  geom_line() + labs(x="Year", y="Reporting-state production (lb)")
 ```
-I denne visualisering kan du sammenligne udbytte pr. koloni og antal kolonier år for år, side om side med en wrap sat til 3 for kolonnerne:
 
-![facet grid](../../../../../translated_images/da/facet.491ad90d61c2a7cc.webp)
+![linjediagram 2](../../../../../translated_images/da/line2.3b18fcda7176ceba.webp)
 
-For dette datasæt skiller intet sig særligt ud med hensyn til antallet af kolonier og deres udbytte år for år og stat for stat. Er der en anden måde at finde en korrelation mellem disse to variabler?
+Produktionen steg fra 171.265.000 lb i 2002 til 181.372.000 lb i 2003, med 44 indberettende stater begge år. Både produktionen og den gennemsnitlige pris på tværs af stater steg i perioden; en simpel forklaring om, at »mindre produktion betyder højere pris«, beskriver ikke denne sammenligning.
 
-## Dual-line plots
+Denne sammenligning fastslår ikke årsagen til prisændringen. Undersøg derefter observationerne på statsniveau for at se, hvilke mønstre årstotalerne skjuler.
 
-Prøv et multiline plot ved at overlejre to linjediagrammer oven på hinanden, ved brug af R's `par` og `plot` funktion. Vi vil plotte året på x-aksen og vise to y-akser. Så vis udbytte pr. koloni og antal kolonier, overlejret:
+## Facetterede diagrammer
+
+Et **facetgitter** gentager det samme diagram i separate paneler for grupper af observationer (her ét år pr. panel). Brug de samme aksevariabler og skalaer for at gøre sammenligninger lettere. ggplot2 viser hver stats/års observation som et punkt; forbind ikke forskellige stater med en linje, da der ikke er nogen naturlig rækkefølge mellem dem på denne akse.
+
+Opret et facetgitter ved at bruge `facet_wrap` som anbefalet i [ggplot2-dokumentationen](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
-par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
-     axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
-mtext("colony yield", side = 4, line = 3)   
+ggplot(honey, aes(x=yieldpercol, y=numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol=3) +
+  labs(x="Yield per colony (lb)", y="Number of colonies")
 ```
-![superimposed plots](../../../../../translated_images/da/dual-line.fc4665f360a54018.webp)
 
-Mens intet springer i øjnene omkring året 2003, giver det os mulighed for at afslutte denne lektion på en lidt gladere note: selvom der generelt er et faldende antal kolonier, stabiliserer antallet af kolonier sig, selvom deres udbytte pr. koloni falder.
+I denne visualisering kan du sammenligne udbyttet pr. bifamilie og antallet af bifamilier år for år, side om side, med kolonnerne ombrudt efter 3:
 
-Kom så, bier, kom så!
+![facetgitter](../../../../../translated_images/da/facet.491ad90d61c2a7cc.webp)
+
+Se efter stater med usædvanligt mange bifamilier eller højt udbytte, og kontrollér interessante punkter i tabellen. Paneler, der ligner hinanden, beviser ikke, at forholdene var uændrede.
+
+## Diagrammer med to linjer
+
+Et **linjediagram med to akser** har en fælles vandret akse, men giver hver dataserie sin egen lodrette skala. R's `par()` og `plot()` lader dig sammenligne det samlede antal bifamilier med udbyttet pr. bifamilie, som har forskellige måleenheder. Aflæs hver linje på dens egen mærkede akse:
+
+
+```r
+old_par <- par(mar=c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, col="blue", type="l",
+     xlab="Year", ylab="Reporting-state colonies")
+par(new=TRUE)
+plot(annual$year, annual$yieldpercol, col="red", type="l",
+     axes=FALSE, xlab="", ylab="")
+axis(side=4, at=pretty(range(annual$yieldpercol)))
+mtext("Colony-weighted yield (lb)", side=4, line=3)
+legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
+par(old_par)
+```
+
+![overlejrede diagrammer](../../../../../translated_images/da/dual-line.fc4665f360a54018.webp)
+
+To akser bruger uafhængigt valgte skalaer; deres skæringspunkter betyder hverken ens værdier eller årsagssammenhæng. Prøv i stedet separate, lodret justerede diagrammer. De historiske billeder ovenfor stammer fra tiden før de eksplicitte totaler og facetterede spredningsdiagrammer: Fortolk den aktuelle kode, perioden 1998–2012 og den skiftende dækning af indberettende stater – ikke biernes sundhed i dag.
+
+Kom så, bier!!
 
 🐝❤️
+
 ## 🚀 Udfordring
 
-I denne lektion lærte du lidt mere om andre anvendelser af scatterplots og linjediagrammer, inklusive facet grids. Udfordr dig selv til at lave et facet grid ved brug af et andet datasæt, måske et du brugte tidligere i disse lektioner. Bemærk, hvor lang tid det tager at lave, og hvordan du skal være forsigtig med, hvor mange grids du skal tegne ved brug af disse teknikker.
-## [Quiz efter lektionen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+I denne lektion har du lært lidt mere om andre anvendelser af spredningsdiagrammer og linjegitre, herunder facetgitre. Udfordr dig selv ved at oprette et facetgitter med et andet datasæt, måske et, du brugte før disse lektioner. Læg mærke til, hvor lang tid det tager at lave, og vær opmærksom på, hvor mange gitre du skal tegne med disse teknikker.
 
-## Gennemgang & Selvstudie
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-Linjediagrammer kan være simple eller ret komplekse. Læs lidt i [ggplot2 dokumentationen](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) om de forskellige måder, du kan bygge dem på. Prøv at forbedre de linjediagrammer, du byggede i denne lektion, med andre metoder, der er nævnt i dokumentationen.
+## Gennemgang og selvstudium
+
+Linjediagrammer kan være enkle eller ret komplekse. Læs lidt i [ggplot2-dokumentationen](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) om de forskellige måder, du kan opbygge dem på. Prøv at forbedre de linjediagrammer, du lavede i denne lektion, med andre metoder, der er nævnt i dokumentationen.
+
 ## Opgave
 
-[Dyk ned i bikuben](assignment.md)
+[Dyk ned i bistadet](../../12-visualization-relationships/assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -11,6 +11,7 @@
 ## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ds/quiz/0)
 
 ## O que são dados?
+
 No nosso dia a dia, estamos constantemente rodeados de dados. O texto que está a ler agora são dados. A lista de números de telefone dos seus amigos no seu smartphone são dados, tal como a hora apresentada no seu relógio. Enquanto seres humanos, lidamos naturalmente com dados ao contar o dinheiro que temos ou ao escrever cartas aos nossos amigos.
 
 No entanto, os dados tornaram-se muito mais importantes com a criação dos computadores. A principal função dos computadores é efetuar cálculos, mas precisam de dados sobre os quais operar. Por isso, precisamos de compreender como os computadores armazenam e processam dados.
@@ -33,6 +34,7 @@ Esta definição destaca os seguintes aspetos importantes da ciência de dados:
 > Outro aspeto importante da Ciência de Dados é o estudo da forma como os dados podem ser recolhidos, armazenados e manipulados com computadores. Enquanto a estatística nos fornece fundamentos matemáticos, a ciência de dados aplica conceitos matemáticos para efetivamente extrair informações relevantes dos dados.
 
 Uma das formas (atribuída a [Jim Gray](https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist))) de encarar a ciência de dados é considerá-la um paradigma científico autónomo:
+
 * **Empírico**, em que nos baseamos sobretudo em observações e resultados de experiências
 * **Teórico**, em que surgem novos conceitos a partir do conhecimento científico existente
 * **Computacional**, em que descobrimos novos princípios com base em experiências computacionais
@@ -45,51 +47,50 @@ Como os dados estão presentes em todo o lado, a própria ciência de dados é t
 <dl>
 <dt>Bases de dados</dt>
 <dd>
-Uma questão essencial é <b>como armazenar</b> os dados, ou seja, como estruturá-los de forma a permitir um processamento mais rápido. Existem diferentes tipos de bases de dados que armazenam dados estruturados e não estruturados, que <a href="../../2-Working-With-Data/README.md">abordaremos no nosso curso</a>.
+Uma consideração crítica é <b>como armazenar</b> os dados, ou seja, como estruturá-los de forma a permitir um processamento mais rápido. Existem diferentes tipos de bases de dados que armazenam dados estruturados e não estruturados, que <a href="../../2-Working-With-Data/README.md">iremos abordar no nosso curso</a>.
 </dd>
 <dt>Big Data</dt>
 <dd>
-Muitas vezes precisamos de armazenar e processar quantidades muito grandes de dados com uma estrutura relativamente simples. Existem abordagens e ferramentas específicas para armazenar esses dados de forma distribuída num cluster de computadores e processá-los eficientemente.
+Muitas vezes, precisamos de armazenar e processar quantidades muito grandes de dados com uma estrutura relativamente simples. Existem abordagens e ferramentas especiais para armazenar esses dados de forma distribuída num cluster de computadores e processá-los de forma eficiente.
 </dd>
 <dt>Aprendizagem automática</dt>
 <dd>
-Uma forma de compreender os dados é <b>construir um modelo</b> capaz de prever um resultado pretendido. O desenvolvimento de modelos a partir de dados chama-se <b>aprendizagem automática</b>. Para saber mais, pode consultar o nosso <a href="https://aka.ms/ml-beginners">Machine Learning for Beginners</a> .
+Uma forma de compreender os dados é <b>criar um modelo</b> capaz de prever um resultado pretendido. O desenvolvimento de modelos a partir de dados chama-se <b>aprendizagem automática</b>. Talvez queira consultar o nosso <a href="https://aka.ms/ml-beginners">Currículo de Aprendizagem Automática para Principiantes</a> para saber mais sobre o assunto.
 </dd>
 <dt>Inteligência artificial</dt>
 <dd>
-A inteligência artificial (IA) também se baseia em dados e envolve a construção de modelos de elevada complexidade que imitam os processos de pensamento humanos. A aprendizagem automática é uma área da IA. Os métodos de IA permitem-nos frequentemente transformar dados não estruturados (por exemplo, linguagem natural) em informações estruturadas.
+A inteligência artificial (IA) desenvolve sistemas que executam tarefas como o raciocínio, a perceção e o processamento da linguagem. Algumas abordagens usam modelos aprendidos; outras usam regras explícitas. A aprendizagem automática é uma área da IA. Estes sistemas podem ajudar a extrair informação estruturada de texto ou imagens, mas as suas previsões não demonstram uma compreensão semelhante à humana.
 </dd>
 <dt>Visualização</dt>
 <dd>
-Grandes quantidades de dados são incompreensíveis para um ser humano, mas, quando criamos visualizações úteis com esses dados, conseguimos compreendê-los melhor e tirar algumas conclusões. Assim, é importante conhecer várias formas de visualizar informação — algo que abordaremos na <a href="../../3-Data-Visualization/README.md">Secção 3</a> do nosso curso. Os campos relacionados incluem também a <b>infografia</b>e a <b>interação humano-computador</b> em geral. 
+Grandes quantidades de dados são incompreensíveis para uma pessoa, mas, quando criamos visualizações úteis com esses dados, conseguimos compreendê-los melhor e tirar algumas conclusões. Assim, é importante conhecer muitas formas de visualizar informação — algo que iremos abordar na <a href="../../3-Data-Visualization/README.md">Secção 3</a> do nosso curso. As áreas relacionadas incluem também <b>infografia</b>, e <b>Interação Humano-Computador</b> em geral. 
 </dd>
 </dl>
 
 ## Tipos de dados
 
-Como já referimos, os dados estão em todo o lado. Só precisamos de os captar da forma correta!  É útil distinguir entre dados **estruturados** e **não estruturados** . Os primeiros são geralmente representados de uma forma bem estruturada, frequentemente numa tabela ou em várias tabelas, enquanto os segundos são apenas uma coleção de ficheiros. Por vezes, também podemos falar de dados **semiestruturados** , que possuem algum tipo de estrutura que pode variar bastante.
+Como já referimos, os dados estão por toda a parte. É útil distinguir entre **estruturados** e **não estruturados** representações. Os dados estruturados seguem um esquema definido, muitas vezes sob a forma de uma tabela ou de um conjunto de tabelas. Os conteúdos não estruturados, como prosa ou uma imagem, não seguem diretamente um esquema tabular. **semiestruturados** dados utilizam características como campos nomeados ou etiquetas, sem necessariamente partilharem uma única disposição fixa de tabela. Um ficheiro pode conter qualquer uma destas representações.
 
 | Estruturados                                                                   | Semiestruturados                                                                                | Não estruturados                            |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Lista de pessoas com os respetivos números de telefone                                      | Páginas da Wikipédia com ligações                                                                     | Texto da Encyclopedia Britannica        |
+| Lista de pessoas com os respetivos números de telefone                                      | Páginas da Wikipédia com ligações                                                                     | Texto da Encyclopaedia Britannica        |
 | Temperatura em todas as divisões de um edifício, a cada minuto, nos últimos 20 anos | Coleção de artigos científicos em formato JSON com autores, data de publicação e resumo | Partilha de ficheiros com documentos empresariais     |
-| Dados sobre a idade e o género de todas as pessoas que entram no edifício                  | Páginas da Internet                                                                                 | Fluxo de vídeo bruto de uma câmara de vigilância |
+| Número de visitantes que entram num edifício por hora                              | Páginas da Internet                                                                                 | Imagens utilizadas com autorização             |
 
 ## Onde obter dados
 
 Existem muitas fontes possíveis de dados e seria impossível enumerá-las todas! No entanto, vamos mencionar alguns dos locais habituais onde pode obter dados:
 
 * **Estruturados**
-  - **Internet das Coisas** (IoT), incluindo dados de diferentes sensores, como sensores de temperatura ou de pressão, fornece muitos dados úteis. Por exemplo, se um edifício de escritórios estiver equipado com sensores IoT, podemos controlar automaticamente o aquecimento e a iluminação para minimizar os custos. 
-  - **Inquéritos** que pedimos aos utilizadores que preencham após uma compra ou depois de visitarem um site.
-  - **A análise do comportamento** pode, por exemplo, ajudar-nos a compreender até que ponto um utilizador explora um site e qual é a razão habitual para o abandonar.
+  - **Internet das Coisas** (IoT), que, com dados provenientes de diferentes sensores, como sensores de temperatura ou de pressão, fornece muitos dados úteis. Por exemplo, se um edifício de escritórios estiver equipado com sensores IoT, podemos controlar automaticamente o aquecimento e a iluminação para minimizar os custos. 
+  - **Inquéritos** que pedimos aos utilizadores que preencham depois de uma compra ou de visitarem um sítio Web.
+  - **Análise do comportamento** pode, por exemplo, ajudar-nos a perceber até que ponto um utilizador explora um sítio e qual é o motivo mais comum para sair do sítio.
 * **Não estruturados**
-  - **Os textos** podem ser uma fonte rica de informações, como uma **pontuação geral de sentimento**, ou permitir a extração de palavras-chave e do respetivo significado semântico.
-  - **Imagens** ou **vídeo**. Um vídeo de uma câmara de vigilância pode ser usado para estimar o trânsito na estrada e informar as pessoas sobre potenciais congestionamentos.
-  - Os **registos de um servidor Web** podem ser usados para compreender quais as páginas do nosso site mais visitadas e durante quanto tempo.
-* Semiestruturados
-  - **Os grafos de redes sociais** podem ser excelentes fontes de dados sobre as personalidades dos utilizadores e a potencial eficácia na divulgação de informação.
-  - Quando temos um conjunto de fotografias de uma festa, podemos tentar extrair dados sobre a **dinâmica de grupo** construindo um grafo das pessoas que tiram fotografias umas com as outras.
+  - **Textos** podem ser uma fonte rica de informação, como uma pontuação global de **sentimento**, ou a extração de palavras-chave e do significado semântico.
+  - **Imagens** ou **vídeo**. Um vídeo de uma câmara de vigilância pode ser usado para estimar o trânsito na estrada e informar as pessoas sobre possíveis congestionamentos.
+* **Semiestruturados**
+  - Servidor Web: **registos**, como registos JSON, podem ajudar a contar os pedidos a diferentes páginas. O registo da hora de um pedido, por si só, não nos diz quanto tempo alguém leu uma página.
+  - **Registos das redes sociais** podem descrever ligações e interações. Não permitem determinar a personalidade ou as intenções de alguém. Recolha e analise dados pessoais apenas para uma finalidade adequada e com autorização.
 
 Ao conhecer diferentes fontes possíveis de dados, pode pensar em vários cenários em que as técnicas de ciência de dados podem ser aplicadas para compreender melhor a situação e melhorar os processos empresariais. 
 
@@ -100,28 +101,28 @@ Na Ciência de Dados, concentramo-nos nas seguintes etapas do percurso dos dados
 <dl>
 <dt>1) Aquisição de dados</dt>
 <dd>
-O primeiro passo é recolher os dados. Embora em muitos casos possa ser um processo simples, como quando os dados chegam a uma base de dados a partir de uma aplicação Web, por vezes precisamos de usar técnicas especiais. Por exemplo, os dados de sensores IoT podem ser excessivos, pelo que é boa prática usar pontos de entrada com armazenamento temporário, como o IoT Hub, para recolher todos os dados antes do processamento posterior.
+O primeiro passo consiste em recolher os dados. Em muitos casos, este processo pode ser simples, como quando os dados chegam a uma base de dados provenientes de uma aplicação Web; por vezes, porém, é necessário recorrer a técnicas especiais. Por exemplo, os dados provenientes de sensores IoT podem ser avassaladores, pelo que é boa prática utilizar pontos finais de buffering, como o IoT Hub, para recolher todos os dados antes de os processar.
 </dd>
 <dt>2) Armazenamento de dados</dt>
 <dd>
-Armazenar dados pode ser um desafio, sobretudo quando falamos de big data. Ao decidir como armazenar os dados, faz sentido antecipar a forma como os poderá querer consultar no futuro. Existem várias formas de armazenar dados:
+O armazenamento de dados pode ser desafiante, especialmente quando se trata de grandes volumes de dados. Ao decidir como armazenar os dados, faz sentido antecipar a forma como gostaria de os consultar no futuro. Existem várias formas de armazenar dados:
 <ul>
-<li>Uma base de dados relacional armazena uma coleção de tabelas e utiliza uma linguagem especial chamada SQL para as consultar. Normalmente, as tabelas são organizadas em diferentes grupos chamados esquemas. Em muitos casos, precisamos de converter os dados do seu formato original para que se ajustem ao esquema.</li>
-<li><a href="https://en.wikipedia.org/wiki/NoSQL">Uma base de dados NoSQL</a> como a <a href="https://azure.microsoft.com/services/cosmos-db/?WT.mc_id=academic-77958-bethanycheum">CosmosDB</a>, não impõe esquemas aos dados e permite armazenar dados mais complexos, por exemplo, documentos JSON hierárquicos ou grafos. No entanto, as bases de dados NoSQL não têm as amplas capacidades de consulta do SQL e não conseguem impor a integridade referencial, ou seja, regras sobre a forma como os dados são estruturados em tabelas e sobre as relações entre tabelas.</li>
-<li><a href="https://en.wikipedia.org/wiki/Data_lake">Data Lake</a> é uma forma de armazenamento utilizada para grandes coleções de dados em bruto e não estruturados. Os data lakes são frequentemente utilizados com big data, quando não é possível guardar todos os dados numa única máquina e estes têm de ser armazenados e processados por um cluster de servidores. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a> é um formato de dados frequentemente utilizado em conjunto com big data.</li> 
+<li>Uma base de dados relacional armazena um conjunto de tabelas e utiliza uma linguagem especial, denominada SQL, para as consultar. Normalmente, as tabelas estão organizadas em diferentes grupos denominados esquemas. Em muitos casos, é necessário converter os dados do formato original para que se ajustem ao esquema.</li>
+<li><a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> permitem armazenar documentos, pares chave-valor, grafos ou outros modelos. Por exemplo, o Azure Cosmos DB para NoSQL armazena documentos JSON e suporta consultas semelhantes a SQL. A validação de esquemas, as junções e as restrições de relações variam consoante o produto; um esquema flexível não elimina a necessidade de validar os dados.</li>
+<li>Um <a href="https://en.wikipedia.org/wiki/Data_lake">lago de dados</a> pode conter dados estruturados, semiestruturados e não estruturados, nos formatos original ou processado. Grandes conjuntos de dados podem exigir processamento distribuído. <a href="https://en.wikipedia.org/wiki/Apache_Parquet">Parquet</a>, por exemplo, é um formato orientado a colunas para dados tabulares estruturados, frequentemente armazenados num lago de dados.</li>
 </ul>
 </dd>
 <dt>3) Processamento de dados</dt>
 <dd>
-Esta é a parte mais estimulante do percurso dos dados e envolve a sua conversão do formato original para um formato que possa ser utilizado para visualização/treino de modelos. Ao lidar com dados não estruturados, como texto ou imagens, podemos precisar de usar algumas técnicas de IA para extrair <b>características</b> dos dados, convertendo-os assim para um formato estruturado.
+Esta é a parte mais entusiasmante da jornada dos dados, que envolve converter os dados do seu formato original para um formato que possa ser utilizado para visualização/treino de modelos. Ao lidar com dados não estruturados, como texto ou imagens, poderá ser necessário recorrer a técnicas de IA para extrair <b>características</b> dos dados, convertendo-os assim para um formato estruturado.
 </dd>
-<dt>4) Visualização / Interpretação humana</dt>
+<dt>4) Visualização / Perceções humanas</dt>
 <dd>
-Muitas vezes, para compreender os dados, precisamos de os visualizar. Tendo ao nosso dispor muitas técnicas de visualização diferentes, podemos encontrar a representação adequada para obter uma conclusão. Frequentemente, um cientista de dados precisa de «brincar com os dados», visualizando-os várias vezes e procurando relações. Podemos também usar técnicas estatísticas para testar uma hipótese ou demonstrar uma correlação entre diferentes conjuntos de dados.   
+Muitas vezes, para compreender os dados, é necessário visualizá-los. Diferentes visualizações podem revelar padrões, lacunas ou valores surpreendentes. As técnicas estatísticas ajudam a avaliar hipóteses e a quantificar associações, mas uma correlação observada não comprova uma relação de causa e efeito.
 </dd>
 <dt>5) Treino de um modelo preditivo</dt>
 <dd>
-Como o objetivo final da ciência de dados é permitir tomar decisões com base em dados, podemos querer usar técnicas de <a href="http://github.com/microsoft/ml-for-beginners">aprendizagem automática</a> para construir um modelo preditivo. Podemos depois utilizá-lo para fazer previsões com novos conjuntos de dados com estruturas semelhantes.
+Uma vez que o objetivo último da ciência de dados é poder tomar decisões com base nos dados, podemos querer utilizar as técnicas de <a href="http://github.com/microsoft/ml-for-beginners">Aprendizagem automática</a> para criar um modelo preditivo. Podemos então utilizá-lo para fazer previsões com novos conjuntos de dados com estruturas semelhantes.
 </dd>
 </dl>
 
@@ -139,9 +140,21 @@ Podemos começar por perguntar «O que pode ser digitalizado?». A forma mais si
 
 Quando começamos a analisar os resultados de testes de escolha múltipla, podemos tentar determinar quais os conceitos que os alunos têm dificuldade em compreender e usar essa informação para melhorar o conteúdo. Para isso, precisamos de conceber os testes de forma a que cada pergunta corresponda a um determinado conceito ou bloco de conhecimento.
 
-Se quisermos complicar ainda mais as coisas, podemos representar graficamente o tempo que demora cada módulo em função da faixa etária dos alunos. Poderemos descobrir que, para algumas faixas etárias, demora um tempo excessivamente longo a concluir o módulo, ou que os alunos desistem antes de o concluir. Isto pode ajudar-nos a recomendar faixas etárias para o módulo e a minimizar a insatisfação das pessoas causada por expectativas erradas.
+Também poderíamos comparar padrões de conclusão entre condições de aprendizagem, como o tipo de dispositivo ou o acesso a um espaço de estudo tranquilo, quando essa informação puder ser recolhida de forma adequada. O tempo de conclusão, por si só, não mede a capacidade: a experiência prévia, a acessibilidade, as interrupções e a conectividade podem afetá-lo. Combine as medições com o feedback voluntário dos aprendentes antes de alterar o curso, em vez de excluir aprendentes com base na idade ou noutra categoria demográfica.
+
+## Objetivos de aprendizagem e pré-requisitos
+
+Irá descrever o processo de ciência de dados, distinguir uma observação de uma conclusão fundamentada e acompanhar um exemplo de texto desde a aquisição até à visualização. Não são necessários conhecimentos prévios de estatística; conhecimentos básicos de Python são úteis para o notebook opcional. Consulte o diretório raiz [guia de instalação](../../INSTALLATION.md).
+
+Antes de recolher dados, defina uma finalidade, as permissões e o período de retenção. Uma análise útil pode ficar-se por uma visualização clara ou uma decisão; nem sempre é necessário treinar um modelo preditivo.
 
 ## 🚀 Desafio
+
+### Configuração e resultado esperado
+
+Siga o [guia de instalação na raiz](../../INSTALLATION.md) e instale as dependências antes de selecionar o kernel do seu notebook. Execute cada notebook a partir do respetivo diretório. Por predefinição, é necessário acesso à Wikipédia em direto; o notebook explica como fornecer um artigo HTML guardado com `WIKIPEDIA_HTML` quando estiver offline. Um artigo indisponível é uma etapa de obtenção bloqueada, não uma análise bem-sucedida com resultado vazio.
+
+O notebook produz texto de artigo não vazio, pontuações de palavras-chave, um gráfico de barras e uma nuvem de palavras em `outputs` (ou `COURSE_OUTPUT_DIR`). Nunca substitui a ilustração versionada. O [notebook de referência](solution/notebook.ipynb) analisa Machine Learning; as classificações dependem do artigo obtido. Compare pelo menos três expressões e explique por que uma pontuação de palavra-chave não é uma conclusão científica.
 
 Neste desafio, vamos tentar encontrar conceitos relevantes para a área da Ciência de Dados através da análise de textos. Vamos obter um artigo da Wikipédia sobre Ciência de Dados, descarregar e processar o texto e, em seguida, criar uma nuvem de palavras como esta:
 

@@ -1,40 +1,43 @@
-# Visualizando Proporciones
+# Visualización de proporciones
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/es/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/es/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Visualizando Proporciones - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
+|Visualización de proporciones - _Apunte visual de [@nitya](https://twitter.com/nitya)_ |
 
-En esta lección, usarás un conjunto de datos enfocado en la naturaleza para visualizar proporciones, como cuántos tipos diferentes de hongos se encuentran en un conjunto de datos sobre setas. Vamos a explorar estos fascinantes hongos utilizando un conjunto de datos obtenido de Audubon que detalla 23 especies de hongos con branquias de las familias Agaricus y Lepiota. Experimentarás con visualizaciones interesantes como:
+En esta lección, visualizarás **proporciones**: recuentos de categorías divididos entre el número total de observaciones. El conjunto de datos de hongos Agaricus/Lepiota contiene 8.124 muestras hipotéticas con 23 columnas. El número de filas no representa un recuento de especies distintas ni una estimación de su abundancia en la naturaleza.
 
-- Gráficos de pastel 🥧
-- Gráficos de dona 🍩
+Estas muestras sirven para aprender análisis de datos, no para decidir si un hongo real es seguro para comer. Compararás tres formas de mostrar partes de un todo:
+
+- Gráficos circulares 🥧
+- Gráficos de anillo 🍩
 - Gráficos de waffle 🧇
 
-> 💡 Un proyecto muy interesante llamado [Charticulator](https://charticulator.com) de Microsoft Research ofrece una interfaz gratuita de arrastrar y soltar para visualizaciones de datos. En uno de sus tutoriales también utilizan este conjunto de datos de hongos. Así que puedes explorar los datos y aprender la biblioteca al mismo tiempo: [Tutorial de Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Usa los ejemplos de ggplot2 de esta lección para explorar el conjunto de datos de hongos. El repositorio de [Charticulator](https://github.com/microsoft/charticulator) de Microsoft está archivado; sus tutoriales históricos no son una ruta de aprendizaje obligatoria ni mantenida.
 
-## [Cuestionario previo a la lección](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## Conoce tus hongos 🍄
 
-Los hongos son muy interesantes. Importemos un conjunto de datos para estudiarlos:
+Inicia R en el directorio de esta lección con `ggplot2` y `dplyr` ya instalados; consulta la [guía de configuración y validación de R](../README.md). Estas muestras hipotéticas de hongos sirven para aprender análisis, no para identificar hongos seguros o comestibles. Vamos a importarlas:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Se imprime una tabla con algunos datos excelentes para análisis:
+
+Se imprime una tabla con datos muy útiles para el análisis:
 
 
-| clase     | forma del sombrero | superficie del sombrero | color del sombrero | magulladuras | olor    | unión de las branquias | espacio entre branquias | tamaño de las branquias | color de las branquias | forma del tallo | raíz del tallo | superficie del tallo sobre el anillo | superficie del tallo bajo el anillo | color del tallo sobre el anillo | color del tallo bajo el anillo | tipo de velo | color del velo | número de anillos | tipo de anillo | color de impresión de esporas | población | hábitat |
-| --------- | ------------------ | ----------------------- | ------------------ | ------------ | ------- | ---------------------- | ----------------------- | ----------------------- | ---------------------- | --------------- | ------------- | ---------------------------------- | ---------------------------------- | ------------------------------ | ------------------------------ | ----------- | ------------- | ----------------- | ------------- | ---------------------------- | ---------- | ------- |
-| Venenoso  | Convexo            | Liso                   | Marrón            | Magulladuras | Pungente | Libre                 | Cerrado                | Estrecho               | Negro                 | Ensanchado       | Igual         | Liso                             | Liso                             | Blanco                          | Blanco                          | Parcial     | Blanco        | Uno               | Colgante      | Negro                       | Disperso   | Urbano  |
-| Comestible| Convexo            | Liso                   | Amarillo          | Magulladuras | Almendra| Libre                 | Cerrado                | Ancho                 | Negro                 | Ensanchado       | Club          | Liso                             | Liso                             | Blanco                          | Blanco                          | Parcial     | Blanco        | Uno               | Colgante      | Marrón                     | Numeroso   | Pastos  |
-| Comestible| Campana            | Liso                   | Blanco            | Magulladuras | Anís    | Libre                 | Cerrado                | Ancho                 | Marrón                | Ensanchado       | Club          | Liso                             | Liso                             | Blanco                          | Blanco                          | Parcial     | Blanco        | Uno               | Colgante      | Marrón                     | Numeroso   | Praderas|
-| Venenoso  | Convexo            | Escamoso               | Blanco            | Magulladuras | Pungente | Libre                 | Cerrado                | Estrecho              | Marrón                | Ensanchado       | Igual         | Liso                             | Liso                             | Blanco                          | Blanco                          | Parcial     | Blanco        | Uno               | Colgante      | Negro                       | Disperso   | Urbano  |
-| Comestible| Convexo            | Liso                   | Verde             | Sin magulladuras| Ninguno| Libre                 | Aglomerado             | Ancho                 | Negro                 | Estrechado       | Igual         | Liso                             | Liso                             | Blanco                          | Blanco                          | Parcial     | Blanco        | Uno               | Evanescente   | Marrón                     | Abundante  | Pastos  |
-| Comestible| Convexo            | Escamoso               | Amarillo          | Magulladuras | Almendra| Libre                 | Cerrado                | Ancho                 | Marrón                | Ensanchado       | Club          | Liso                             | Liso                             | Blanco                          | Blanco                          | Parcial     | Blanco        | Uno               | Colgante      | Negro                       | Numeroso   | Pastos  |
-
-De inmediato, notas que todos los datos son textuales. Tendrás que convertir estos datos para poder usarlos en un gráfico. De hecho, la mayoría de los datos están representados como un objeto:
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Venenoso | Convexo    | Liso      | Marrón     | Con magulladuras | Picante | Libre            | Cercano        | Estrecho    | Negro      | En expansión   | Igual      | Liso                   | Liso                   | Blanco                  | Blanco                  | Parcial   | Blanco      | Uno         | Colgante   | Negro             | Disperso  | Urbano   |
+| Comestible    | Convexo    | Liso      | Amarillo    | Con magulladuras | Almendra  | Libre            | Cercano        | Ancho     | Negro      | En expansión   | Maza       | Liso                   | Liso                   | Blanco                  | Blanco                  | Parcial   | Blanco      | Uno         | Colgante   | Marrón             | Numeroso   | Hierbas |
+| Comestible    | Campana      | Liso      | Blanco     | Con magulladuras | Anís   | Libre            | Cercano        | Ancho     | Marrón      | En expansión   | Maza       | Liso                   | Liso                   | Blanco                  | Blanco                  | Parcial   | Blanco      | Uno         | Colgante   | Marrón             | Numeroso   | Praderas |
+| Venenoso | Convexo | Escamoso | Blanco | Con magulladuras | Picante | Libre | Cercano | Estrecho | Marrón | En expansión | Igual | Liso | Liso | Blanco | Blanco | Parcial | Blanco | Uno | Colgante | Negro | Disperso | Urbano |
+| Comestible | Convexo | Liso | Verde | Sin magulladuras | Ninguno | Libre | Apiñado | Ancho | Negro | Ahusado | Igual | Liso | Liso | Blanco | Blanco | Parcial | Blanco | Uno | Efímero | Marrón | Abundante | Hierbas |
+| Comestible | Convexo | Escamoso | Amarillo | Con magulladuras | Almendra | Libre | Cercano | Ancho | Marrón | En expansión | Maza | Liso | Liso | Blanco | Blanco | Parcial | Blanco | Uno | Colgante | Negro | Numeroso | Hierbas |
+      
+Las columnas describen categorías mediante texto. Para representar proporciones, cuenta las filas de cada categoría; no necesitas asignar números arbitrarios a los nombres de las categorías. `names()` enumera los nombres de las columnas, no sus tipos de datos. De forma predeterminada, `read.csv()` cambia los guiones de los nombres de las columnas por puntos, por eso el código usa `cap.color` en lugar de `cap-color`:
 
 ```r
 names(mushrooms)
@@ -56,7 +59,8 @@ El resultado es:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Toma estos datos y convierte la columna 'clase' en una categoría:
+
+Agrupa las filas por la columna `class` y luego usa `n()` para contar las muestras de cada grupo:
 
 ```r
 library(dplyr)
@@ -65,110 +69,130 @@ grouped=mushrooms %>%
   summarise(count=n())
 ```
 
-Ahora, si imprimes los datos de los hongos, puedes ver que se han agrupado en categorías según la clase venenoso/comestible:
+
+Imprime el nuevo resumen `grouped`; las filas originales de `mushrooms` siguen disponibles:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
-| clase | cantidad |
+
+| clase | recuento |
 | --------- | --------- |
 | Comestible | 4208 |
-| Venenoso   | 3916 |
+| Venenoso| 3916 |
 
-Si sigues el orden presentado en esta tabla para crear tus etiquetas de categoría de clase, puedes construir un gráfico de pastel.
 
-## ¡Pastel!
+
+Si sigues el orden que se muestra en esta tabla para crear las etiquetas de categoría de clase, puedes crear un gráfico circular. 
+
+## Gráficos circulares!
+
+Un **gráfico circular** divide un círculo en sectores proporcionales a los recuentos. Las dos clases forman un total de 8.124 muestras: un 51,8 % comestibles y un 48,2 % venenosos. Deja la tabla junto al gráfico para que los lectores no tengan que estimar los valores a partir de los ángulos de los sectores.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, un gráfico de pastel que muestra las proporciones de estos datos según estas dos clases de hongos. Es bastante importante obtener el orden correcto de las etiquetas, especialmente aquí, así que asegúrate de verificar el orden con el que se construye el arreglo de etiquetas.
 
-![gráfico de pastel](../../../../../translated_images/es/pie1-wb.685df063673751f4.webp)
+¡Voilà! Un gráfico circular que muestra las proporciones de estos datos según estas dos clases de hongos. Es muy importante que el orden de las etiquetas sea correcto, sobre todo en este caso, así que asegúrate de verificar el orden en que se construye la matriz de etiquetas.!
 
-## ¡Donas!
+![gráfico circular](../../../../../translated_images/es/pie1-wb.685df063673751f4.webp)
 
-Un gráfico de pastel algo más visualmente interesante es un gráfico de dona, que es un gráfico de pastel con un agujero en el medio. Veamos nuestros datos usando este método.
+## Gráficos de anillo!
 
-Observa los diversos hábitats donde crecen los hongos:
+Un gráfico de anillo es un gráfico circular algo más interesante visualmente, con un agujero en el centro. Veamos nuestros datos con este método.
+
+Observa los distintos hábitats donde crecen los hongos:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-El resultado es:
-| hábitat | cantidad |
-| --------- | --------- |
-| Pastos    | 2148 |
-| Hojas     | 832 |
-| Praderas  | 292 |
-| Caminos   | 1144 |
-| Urbano    | 368 |
-| Residuos  | 192 |
-| Madera    | 3148 |
 
-Aquí, estás agrupando tus datos por hábitat. Hay 7 listados, así que usa esos como etiquetas para tu gráfico de dona:
+El resultado es:
+
+| hábitat| recuento |
+| --------- | --------- |
+| Hierbas    | 2148 |
+| Hojas| 832 |
+| Praderas    | 292 |
+| Caminos| 1144 |
+| Urbano    | 368 |
+| Desechos| 192 |
+| Madera| 3148 |
+
+
+En este caso, agrupas los datos por hábitat. Hay 7 hábitats, así que úsalos como etiquetas para el gráfico de anillo:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![gráfico de dona](../../../../../translated_images/es/donut-wb.34e6fb275da9d834.webp)
+![gráfico de anillo](../../../../../translated_images/es/donut-wb.34e6fb275da9d834.webp)
 
-Este código utiliza dos bibliotecas: ggplot2 y webr. Usando la función PieDonut de la biblioteca webr, podemos crear un gráfico de dona fácilmente.
+Este código solo usa ggplot2: una columna apilada se convierte en un anillo mediante coordenadas polares. Las etiquetas y los recuentos provienen de la misma columna de hábitat.
 
-Los gráficos de dona en R también se pueden hacer usando solo la biblioteca ggplot2. Puedes aprender más sobre esto [aquí](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) y probarlo tú mismo.
+Para siete categorías, suele ser más fácil comparar un gráfico de barras horizontal con etiquetas que comparar sectores. Mantén la tabla de recuentos de hábitats junto a cualquiera de los gráficos para que los valores estén disponibles sin depender del color.
 
-Ahora que sabes cómo agrupar tus datos y luego mostrarlos como un gráfico de pastel o dona, puedes explorar otros tipos de gráficos. Prueba un gráfico de waffle, que es solo una forma diferente de explorar cantidades.
+Ahora que sabes agrupar los datos y mostrarlos como un gráfico circular o de anillo, puedes explorar otros tipos de gráficos. Prueba un gráfico de waffle, que es simplemente otra forma de explorar cantidades.
 
-## ¡Waffles!
+## Gráficos de waffle!
 
-Un gráfico tipo 'waffle' es una forma diferente de visualizar cantidades como una matriz 2D de cuadrados. Intenta visualizar las diferentes cantidades de colores de sombrero de hongos en este conjunto de datos. Para hacerlo, necesitas instalar una biblioteca auxiliar llamada [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) y usarla para generar tu visualización:
+Un gráfico de waffle muestra proporciones como una cuadrícula de cuadrados. Podemos crearlo con ggplot2, que ya está cargado, sin instalar otro paquete durante el análisis.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-Selecciona un segmento de tus datos para agrupar:
+Selecciona un segmento de los datos para agruparlo:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Crea un gráfico de waffle creando etiquetas y luego agrupando tus datos:
+Crea un gráfico de waffle generando etiquetas y agrupando después los datos:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Usando un gráfico de waffle, puedes ver claramente las proporciones de colores de sombrero en este conjunto de datos de hongos. Curiosamente, ¡hay muchos hongos con sombreros verdes!
+El método de restos mayores empieza con mosaicos enteros y luego asigna los mosaicos restantes a las fracciones más grandes. Los 1.000 mosaicos suman el 100 %; la diferencia entre cada categoría y su proporción exacta es inferior a un mosaico. Los nombres de los colores corresponden a las categorías, no a un orden supuesto.
 
 ![gráfico de waffle](../../../../../translated_images/es/waffle.aaa75c5337735a6e.webp)
 
-En esta lección, aprendiste tres formas de visualizar proporciones. Primero, necesitas agrupar tus datos en categorías y luego decidir cuál es la mejor manera de mostrar los datos: pastel, dona o waffle. Todos son deliciosos y gratifican al usuario con una instantánea instantánea de un conjunto de datos.
+Has practicado tres formas de mostrar partes de un todo. Antes de elegir una, comprueba que las categorías no se solapen y que sus recuentos sumen el total indicado. Mantén disponibles los recuentos exactos y usa un gráfico de barras cuando las comparaciones precisas sean más importantes que mostrar la relación entre las partes y el todo.
 
 ## 🚀 Desafío
 
-Intenta recrear estos gráficos deliciosos en [Charticulator](https://charticulator.com).
+Usa ggplot2 para comparar los recuentos de las mismas categorías en un gráfico circular y uno de barras. Mantén coherentes las etiquetas y los colores de las categorías, y explica cuál de los gráficos facilita más la comparación de diferencias pequeñas.
 
-## [Cuestionario posterior a la lección](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-## Revisión y Autoestudio
+## Repaso y estudio autónomo
 
-A veces no es obvio cuándo usar un gráfico de pastel, dona o waffle. Aquí hay algunos artículos para leer sobre este tema:
+A veces no queda claro cuándo usar un gráfico circular, de anillo o de waffle. Aquí tienes algunos artículos sobre el tema:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -178,11 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Investiga un poco para encontrar más información sobre esta decisión complicada.
+Investiga para encontrar más información sobre esta difícil decisión.
 
 ## Tarea
 
-[Inténtalo en Excel](assignment.md)
+[Pruébalo en Excel](../../11-visualization-proportions/assignment.md)
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

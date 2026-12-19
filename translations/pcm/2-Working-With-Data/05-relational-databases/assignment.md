@@ -56,12 +56,31 @@ Create queries wey go show this info:
 
 ## How dem go mark am
 
-| Exemplary | Adequate | Needs Improvement |
+| E pass wetin dem expect | E dey okay | E need improvement |
 | --------- | -------- | ----------------- |
+| Four read-only queries wey fit run return the columns dem request and correct rows; e explain airports wey no match | At least three queries work, but dem need clarify the joins or wetin the results mean | Fewer than three correct queries, or one join wey no get matching key |
+
+## Queries and checks wey you fit refer to
+
+Repository don already get `airports.db`; you no need download am after you clone am. Editor wey fit handle SQLite or Python standard library `sqlite3` fit query am for your own machine. No edit the database just to make the counts match.
+
+```sql
+SELECT city FROM cities ORDER BY city;
+SELECT city FROM cities WHERE country = 'Ireland' ORDER BY city;
+SELECT airports.name, cities.city, cities.country
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+ORDER BY airports.name;
+SELECT airports.name, airports.code
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+WHERE cities.city = 'London' AND cities.country = 'United Kingdom'
+ORDER BY airports.name;
+```
+
+For di bundled version, expect **170**, **16**, **180** and **6** rows one by one. E get 181 airports, but one no get matching city; inner join dey leave am out. Find am wit one `LEFT JOIN` and `WHERE cities.id IS NULL`. Join fit also increase row counts when keys no unique, so always check keys instead of assuming say all table sizes dey equal.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important mata, na beta make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

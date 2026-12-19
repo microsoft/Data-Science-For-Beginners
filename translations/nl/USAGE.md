@@ -1,39 +1,39 @@
 # Gebruikershandleiding
 
-Deze handleiding biedt voorbeelden en veelvoorkomende workflows voor het gebruik van het curriculum Data Science voor Beginners.
+Deze handleiding bevat voorbeelden en veelgebruikte workflows voor het gebruik van het curriculum Data Science for Beginners.
 
 ## Inhoudsopgave
 
-- [Hoe gebruik je dit curriculum](../..)
-- [Werken met lessen](../..)
-- [Werken met Jupyter Notebooks](../..)
-- [De quizapplicatie gebruiken](../..)
-- [Veelvoorkomende workflows](../..)
-- [Tips voor zelfstudie](../..)
-- [Tips voor docenten](../..)
+- [Deze cursus gebruiken](#how-to-use-this-curriculum)
+- [Werken met lessen](#working-with-lessons)
+- [Werken met Jupyter-notebooks](#working-with-jupyter-notebooks)
+- [De quizapp gebruiken](#using-the-quiz-application)
+- [Veelgebruikte workflows](#common-workflows)
+- [Tips voor zelfstandig lerenden](#tips-for-self-learners)
+- [Tips voor docenten](#tips-for-teachers)
 
-## Hoe gebruik je dit curriculum
+## Deze cursus gebruiken
 
-Dit curriculum is ontworpen om flexibel te zijn en kan op verschillende manieren worden gebruikt:
+Dit curriculum is flexibel opgezet en kan op verschillende manieren worden gebruikt:
 
-- **Zelfstudie**: Werk zelfstandig door de lessen in je eigen tempo
-- **Klassikale instructie**: Gebruik het als een gestructureerde cursus met begeleide instructie
+- **Zelfstandig leren**: Werk de lessen zelfstandig en in je eigen tempo door
+- **Onderwijs in de klas**: Gebruik het als een gestructureerde cursus met begeleiding
 - **Studiegroepen**: Leer samen met anderen
-- **Workshopformaat**: Intensieve kortetermijn leersessies
+- **Workshopvorm**: Intensieve leersessies van korte duur
 
 ## Werken met lessen
 
-Elke les volgt een consistente structuur om het leren te maximaliseren:
+Elke les heeft een vaste structuur om het leren te bevorderen:
 
 ### Lesstructuur
 
-1. **Pre-les quiz**: Test je bestaande kennis
-2. **Sketchnote** (Optioneel): Visuele samenvatting van belangrijke concepten
-3. **Video** (Optioneel): Aanvullende videocontent
-4. **Geschreven les**: Kernconcepten en uitleg
-5. **Jupyter Notebook**: Praktische codeeropdrachten
-6. **Opdracht**: Oefen wat je hebt geleerd
-7. **Post-les quiz**: Versterk je begrip
+1. **Quiz voorafgaand aan de les**: Test je bestaande kennis
+2. **Sketchnote** (Optioneel): visuele samenvatting van de belangrijkste concepten
+3. **Video** (Optioneel): aanvullende video-inhoud
+4. **Geschreven les**: Belangrijkste concepten en uitleg
+5. **Jupyter-notebook**: Praktische programmeeroefeningen
+6. **Opdracht**: Oefen met wat je hebt geleerd
+7. **Quiz na afloop van de les**: Versterk je begrip
 
 ### Voorbeeldworkflow voor een les
 
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,7 +57,7 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## Werken met Jupyter Notebooks
+## Werken met Jupyter-notebooks
 
 ### Jupyter starten
 
@@ -68,16 +68,16 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
 ### Notebookcellen uitvoeren
 
-1. **Voer een cel uit**: Druk op `Shift + Enter` of klik op de knop "Run"
-2. **Voer alle cellen uit**: Selecteer "Cell" → "Run All" in het menu
-3. **Kernel herstarten**: Selecteer "Kernel" → "Restart" als je problemen ondervindt
+1. **Een cel uitvoeren**: Druk op `Shift + Enter` of klik op de knop "Run"
+2. **Alle cellen uitvoeren**: Selecteer in JupyterLab "Run" → "Run All Cells"
+3. **Kernel opnieuw starten**: Selecteer "Kernel" → "Restart" als je problemen ondervindt
 
-### Voorbeeld: Werken met data in een notebook
+### Voorbeeld: werken met gegevens in een notebook
 
 ```python
 # Import required libraries
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,20 +95,21 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
 ### Je werk opslaan
 
-- Jupyter slaat automatisch periodiek op
-- Handmatig opslaan: Druk op `Ctrl + S` (of `Cmd + S` op macOS)
-- Je voortgang wordt opgeslagen in het `.ipynb`-bestand
+- Jupyter slaat automatisch regelmatig op
+- Handmatig opslaan: druk op `Ctrl + S` (of `Cmd + S` op macOS)
+- Je voortgang wordt opgeslagen in het `.ipynb` bestand
 
-## De quizapplicatie gebruiken
+## De quizapp gebruiken
 
 ### De quizapp lokaal uitvoeren
 
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
 ### Quizzen maken
 
-1. Pre-les quizzen staan bovenaan elke les
-2. Post-les quizzen staan onderaan elke les
+1. Quizzen voorafgaand aan de les staan bovenaan elke les
+2. Quizzen na afloop van de les staan onderaan elke les
 3. Elke quiz bevat 3 vragen
-4. Quizzen zijn bedoeld om het leren te versterken, niet om uitgebreid te testen
+4. Quizzen zijn bedoeld om het geleerde te versterken, niet om je kennis volledig te toetsen
 
 ### Quiznummering
 
-- Quizzen zijn genummerd van 0-39 (40 quizzen in totaal)
-- Elke les heeft meestal een pre- en post-quiz
-- Quiz-URL's bevatten het quiznummer: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- Quizzen zijn genummerd van 0 tot en met 39 (40 quizzen in totaal)
+- Elke les heeft doorgaans een quiz vooraf en een quiz achteraf
+- De URL's van quizzen bevatten het quiznummer: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
-## Veelvoorkomende workflows
+## Veelgebruikte workflows
 
-### Workflow 1: Pad voor complete beginners
+### Workflow 1: leerroute voor complete beginners
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,7 +156,7 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### Workflow 2: Specifiek leren per onderwerp
+### Workflow 2: leren over specifieke onderwerpen
 
 Als je geïnteresseerd bent in een specifiek onderwerp:
 
@@ -171,7 +172,7 @@ cd 3-Data-Visualization
 # - Lesson 13: Meaningful Visualizations
 ```
 
-### Workflow 3: Projectgebaseerd leren
+### Workflow 3: projectmatig leren
 
 ```bash
 # 1. Review the Data Science Lifecycle lessons (14-16)
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### Workflow 4: Cloud-gebaseerde data science
+### Workflow 4: datawetenschap in de cloud
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,10 +192,16 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
-## Tips voor zelfstudie
+Deze leerroute maakt gebruik van klassieke machine learning in Azure ML Studio en de Azure ML
+SDK v2. Generatieve AI is een apart, optioneel onderwerp: gebruik
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+als inleiding tot generatieve AI en Microsoft Foundry. Dit is geen
+vereiste om deze lessen te voltooien.
+
+## Tips voor zelfstandig lerenden
 
 ### Blijf georganiseerd
 
@@ -208,19 +215,18 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### Oefen regelmatig
 
-- Reserveer elke dag of week tijd om te leren
+- Reserveer elke dag of week een vast moment
 - Voltooi minstens één les per week
-- Herhaal eerdere lessen regelmatig
+- Neem eerdere lessen regelmatig opnieuw door
 
-### Betrek jezelf bij de community
+### Doe mee met de community
 
-- Word lid van de [Discord-community](https://aka.ms/ds4beginners/discord)
-- Doe mee in het #Data-Science-for-Beginners-kanaal op Discord [Discord Discussies](https://aka.ms/ds4beginners/discord)
+- Word lid van het [speciaal hiervoor bedoelde Discord-kanaal](https://aka.ms/foundry/discord)
 - Deel je voortgang en stel vragen
 
 ### Bouw je eigen projecten
 
-Pas na het voltooien van lessen de concepten toe op persoonlijke projecten:
+Pas de concepten na het voltooien van de lessen toe op persoonlijke projecten:
 
 ```python
 # Example: Analyze your own dataset
@@ -238,38 +244,38 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ## Tips voor docenten
 
-### Klassikale opzet
+### De klas voorbereiden
 
-1. Bekijk [for-teachers.md](for-teachers.md) voor gedetailleerde richtlijnen
-2. Stel een gedeelde omgeving in (GitHub Classroom of Codespaces)
-3. Creëer een communicatiekanaal (Discord, Slack of Teams)
+1. Raadpleeg [for-teachers.md](for-teachers.md) voor gedetailleerde richtlijnen
+2. Kies een gedeelde omgeving, zoals Codespaces, en een ondersteunde tool voor opdrachtbeheer. GitHub Classroom is in augustus 2026 uitgefaseerd; zie [for-teachers.md](for-teachers.md).
+3. Stel een communicatiekanaal in (Discord, Slack of Teams)
 
-### Lesplanning
+### Lessen plannen
 
-**Voorgesteld 10-weken schema:**
+**Voorgesteld schema van 10 weken:**
 
-- **Week 1-2**: Introductie (Lessen 1-4)
-- **Week 3-4**: Werken met data (Lessen 5-8)
+- **Week 1-2**: Inleiding (Lessen 1-4)
+- **Week 3-4**: Werken met gegevens (Lessen 5-8)
 - **Week 5-6**: Datavisualisatie (Lessen 9-13)
-- **Week 7-8**: Data Science Lifecycle (Lessen 14-16)
-- **Week 9**: Cloud Data Science (Lessen 17-19)
-- **Week 10**: Toepassingen in de praktijk & eindprojecten (Les 20)
+- **Week 7-8**: Levenscyclus van datawetenschap (Lessen 14-16)
+- **Week 9**: Datawetenschap in de cloud (Lessen 17-19)
+- **Week 10**: Toepassingen uit de praktijk en eindprojecten (Les 20)
 
-### Docsify offline uitvoeren
+### Docsify uitvoeren voor offline toegang
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### Opdrachten beoordelen
 
-- Controleer studentnotebooks op voltooide oefeningen
-- Controleer begrip via quizscores
-- Beoordeel eindprojecten aan de hand van principes van de data science lifecycle
+- Controleer of de studenten de oefeningen in hun notebooks hebben voltooid
+- Controleer het begrip aan de hand van de quizscores
+- Beoordeel eindprojecten aan de hand van de principes van de levenscyclus van datawetenschap
 
 ### Opdrachten maken
 
@@ -299,6 +305,8 @@ Deliverables:
 
 ### Bronnen downloaden
 
+De meegeleverde lokale datasets en geïnstalleerde Python-bibliotheken kunnen zonder netwerkverbinding worden gebruikt. De documentatiewebsite laadt nog steeds onderdelen via een CDN, en externe notebooks, video's, quizzen die elders worden gehost en Azure-oefeningen hebben afzonderlijke netwerkvereisten. Test geplande activiteiten voor in de klas vooraf offline in plaats van ervan uit te gaan dat een kloon alle bronnen bevat.
+
 ```bash
 # Clone the entire repository
 git clone https://github.com/microsoft/Data-Science-For-Beginners.git
@@ -323,7 +331,7 @@ cd quiz-app
 npm run serve
 ```
 
-## Toegang tot vertaalde content
+## Vertaalde inhoud bekijken
 
 Vertalingen zijn beschikbaar in meer dan 40 talen:
 
@@ -335,31 +343,41 @@ cd translations/de  # German
 # ... and many more
 ```
 
-Elke vertaling behoudt dezelfde structuur als de Engelse versie.
+Elke vertaling heeft dezelfde structuur als de Engelse versie.
 
 ## Aanvullende bronnen
 
-### Verder leren
+### Ga verder met curricula van Microsoft
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Aanvullende leerpaden
+- [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners): verdiep je na de lessen over gegevensvoorbereiding in klassieke regressie, classificatie, clustering en modelevaluatie.
+- [AI for Beginners](https://github.com/microsoft/AI-For-Beginners): ontdek neurale netwerken, computervisie en taalverwerking nadat je de basisworkflow voor gegevens begrijpt.
+- [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners): ontwikkel je vaardigheden in HTML, CSS en JavaScript voordat je de interactieve visualisatie uit les 13 uitbreidt.
+
+Dit zijn optionele vervolgstappen, geen vereisten voor elke les. De cloudleerroute in deze cursus blijft gericht op **Azure Machine Learning** voor klassieke ML met tabelgegevens, met de huidige Studio-workflows en SDK v2; de cursus stapt niet over op een ander AI-platform.
+
+### Blijf leren
+
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Aanvullende leertrajecten
 - [Student Hub](https://docs.microsoft.com/learn/student-hub) - Bronnen voor studenten
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Communityforum
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Optioneel AI-communityforum, los van het klassieke Azure ML-traject van deze cursus
 
-### Gerelateerde curricula
+### Verwante curricula
 
-- [AI voor Beginners](https://aka.ms/ai-beginners)
-- [ML voor Beginners](https://aka.ms/ml-beginners)
-- [Webontwikkeling voor Beginners](https://aka.ms/webdev-beginners)
-- [Generatieve AI voor Beginners](https://aka.ms/genai-beginners)
+- [AI for Beginners](https://aka.ms/ai-beginners)
+- [ML for Beginners](https://aka.ms/ml-beginners)
+- [Web Dev for Beginners](https://aka.ms/webdev-beginners)
+- [Generative AI for Beginners](https://aka.ms/genai-beginners)
 
 ## Hulp krijgen
 
-- Bekijk [TROUBLESHOOTING.md](TROUBLESHOOTING.md) voor veelvoorkomende problemen
+- Raadpleeg [TROUBLESHOOTING.md](TROUBLESHOOTING.md) voor veelvoorkomende problemen
 - Zoek in [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 - Word lid van onze [Discord](https://aka.ms/ds4beginners/discord)
-- Bekijk [CONTRIBUTING.md](CONTRIBUTING.md) om problemen te melden of bij te dragen
+- Raadpleeg [CONTRIBUTING.md](CONTRIBUTING.md) om problemen te melden of bij te dragen
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

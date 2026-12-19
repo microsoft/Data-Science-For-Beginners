@@ -1,101 +1,125 @@
-# Introduction à la Science des Données dans le Cloud
+# Introduction à la science des données dans the Cloud
 
 |![ Sketchnote par [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fr/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Science des Données dans le Cloud : Introduction - _Sketchnote par [@nitya](https://twitter.com/nitya)_ |
+| La science des données dans le cloud : introduction - _Sketchnote de [@nitya](https://twitter.com/nitya)_ |
 
-Dans cette leçon, vous apprendrez les principes fondamentaux du Cloud, puis vous découvrirez pourquoi il peut être intéressant d'utiliser les services Cloud pour exécuter vos projets de science des données. Nous examinerons également quelques exemples de projets de science des données réalisés dans le Cloud.
 
-## [Quiz avant la leçon](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+Dans cette leçon, vous découvrirez les principes fondamentaux du cloud, puis verrez pourquoi il peut être intéressant d’utiliser des services cloud pour exécuter vos projets de science des données. Nous examinerons également quelques exemples de projets de science des données exécutés dans le cloud. 
 
-## Qu'est-ce que le Cloud ?
 
-Le Cloud, ou Cloud Computing, désigne la fourniture d'une large gamme de services informatiques à la demande, hébergés sur une infrastructure via Internet. Ces services incluent des solutions telles que le stockage, les bases de données, les réseaux, les logiciels, l'analyse et les services intelligents.
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ds/quiz/32)
 
-On distingue généralement les Clouds Publics, Privés et Hybrides comme suit :
 
-* Cloud public : un Cloud public est détenu et exploité par un fournisseur de services Cloud tiers qui met ses ressources informatiques à disposition du public via Internet.
-* Cloud privé : désigne les ressources informatiques Cloud utilisées exclusivement par une entreprise ou organisation, avec des services et une infrastructure maintenus sur un réseau privé.
-* Cloud hybride : le Cloud hybride est un système qui combine les Clouds publics et privés. Les utilisateurs optent pour un centre de données sur site tout en permettant aux données et applications de fonctionner sur un ou plusieurs Clouds publics.
+## Qu’est-ce que le cloud ?
 
-La plupart des services de Cloud Computing se répartissent en trois catégories : Infrastructure en tant que Service (IaaS), Plateforme en tant que Service (PaaS) et Logiciel en tant que Service (SaaS).
+Le cloud, ou informatique en nuage, consiste à fournir sur Internet un large éventail de services informatiques hébergés sur une infrastructure, selon un modèle de paiement à l’usage. Ces services comprennent notamment le stockage, les bases de données, les réseaux, les logiciels, l’analyse et les services intelligents. 
 
-* Infrastructure en tant que Service (IaaS) : les utilisateurs louent une infrastructure informatique telle que des serveurs, des machines virtuelles (VM), du stockage, des réseaux, des systèmes d'exploitation.
-* Plateforme en tant que Service (PaaS) : les utilisateurs louent un environnement pour développer, tester, livrer et gérer des applications logicielles. Ils n'ont pas besoin de se soucier de la configuration ou de la gestion de l'infrastructure sous-jacente des serveurs, du stockage, du réseau et des bases de données nécessaires au développement.
-* Logiciel en tant que Service (SaaS) : les utilisateurs accèdent à des applications logicielles via Internet, à la demande et généralement sur abonnement. Ils n'ont pas besoin de se soucier de l'hébergement et de la gestion de l'application logicielle, de l'infrastructure sous-jacente ou de la maintenance, comme les mises à jour logicielles et les correctifs de sécurité.
+On distingue généralement les clouds publics, privés et hybrides comme suit : 
 
-Parmi les principaux fournisseurs de Cloud figurent Amazon Web Services, Google Cloud Platform et Microsoft Azure.
+* Cloud public : un cloud public appartient à un fournisseur de services cloud tiers, qui l’exploite et met ses ressources informatiques à la disposition du public sur Internet. 
+* Cloud privé : désigne les ressources de cloud computing utilisées exclusivement par une seule entreprise ou organisation, dont les services et l’infrastructure sont gérés sur un réseau privé. 
+* Cloud hybride : relie une infrastructure de cloud privé ou sur site à des services de cloud public, ce qui permet aux organisations de choisir où héberger leurs différentes charges de travail et données.
 
-## Pourquoi choisir le Cloud pour la science des données ?
+La plupart des services de cloud computing appartiennent à trois catégories : l’infrastructure en tant que service (IaaS), la plateforme en tant que service (PaaS) et le logiciel en tant que service (SaaS).
 
-Les développeurs et les professionnels de l'informatique choisissent de travailler avec le Cloud pour de nombreuses raisons, notamment :
+* Infrastructure en tant que service (IaaS): les utilisateurs louent une infrastructure informatique, comme des serveurs et des machines virtuelles (VM), du stockage, des réseaux et des systèmes d’exploitation 
+* Plateforme en tant que service (PaaS): les utilisateurs louent un environnement pour développer, tester, fournir et gérer des applications logicielles. Ils n’ont pas à se soucier de la mise en place ou de la gestion de l’infrastructure sous-jacente — serveurs, stockage, réseau et bases de données — nécessaire au développement. 
+* Logiciel en tant que service (SaaS): les utilisateurs accèdent à des applications logicielles sur Internet, à la demande et généralement par abonnement. Ils n’ont pas à se soucier de l’hébergement et de la gestion de l’application, de l’infrastructure sous-jacente ni de la maintenance, notamment des mises à jour logicielles et des correctifs de sécurité. 
 
-* Innovation : vous pouvez alimenter vos applications en intégrant directement des services innovants créés par les fournisseurs de Cloud dans vos applications.
-* Flexibilité : vous ne payez que pour les services dont vous avez besoin et pouvez choisir parmi une large gamme de services. Vous payez généralement à l'usage et adaptez vos services en fonction de vos besoins évolutifs.
-* Budget : vous n'avez pas besoin de faire des investissements initiaux pour acheter du matériel et des logiciels, configurer et gérer des centres de données sur site. Vous payez simplement pour ce que vous utilisez.
-* Scalabilité : vos ressources peuvent évoluer en fonction des besoins de votre projet, ce qui signifie que vos applications peuvent utiliser plus ou moins de puissance de calcul, de stockage et de bande passante, en s'adaptant à des facteurs externes à tout moment.
-* Productivité : vous pouvez vous concentrer sur votre activité plutôt que de passer du temps sur des tâches qui peuvent être gérées par quelqu'un d'autre, comme la gestion des centres de données.
-* Fiabilité : le Cloud Computing offre plusieurs moyens de sauvegarder continuellement vos données et vous pouvez mettre en place des plans de reprise après sinistre pour maintenir votre activité et vos services, même en période de crise.
-* Sécurité : vous pouvez bénéficier de politiques, technologies et contrôles qui renforcent la sécurité de votre projet.
+Amazon Web Services, Google Cloud Platform et Microsoft Azure comptent parmi les plus grands fournisseurs de cloud.
 
-Ce sont quelques-unes des raisons les plus courantes pour lesquelles les gens choisissent d'utiliser les services Cloud. Maintenant que nous comprenons mieux ce qu'est le Cloud et ses principaux avantages, examinons plus spécifiquement les tâches des scientifiques des données et des développeurs travaillant avec les données, et comment le Cloud peut les aider à relever plusieurs défis auxquels ils pourraient être confrontés :
+La responsabilité est partagée : même si un fournisseur gère les serveurs et les mises à jour logicielles
+, vous devez toujours définir les autorisations de données, les contrôles d’accès,
+la configuration et les règles de conservation appropriés. Le paiement à l’usage ne constitue pas un plafond de dépenses.
+Le stockage et un point de terminaison d’inférence provisionné peuvent continuer à générer des frais même lorsqu’aucun travail d’entraînement
+n’est en cours.
 
-* Stocker de grandes quantités de données : au lieu d'acheter, de gérer et de protéger de grands serveurs, vous pouvez stocker vos données directement dans le Cloud, avec des solutions telles qu'Azure Cosmos DB, Azure SQL Database et Azure Data Lake Storage.
-* Intégration des données : l'intégration des données est une partie essentielle de la science des données, qui vous permet de passer de la collecte de données à la prise de décisions. Avec les services d'intégration de données proposés dans le Cloud, vous pouvez collecter, transformer et intégrer des données provenant de diverses sources dans un entrepôt de données unique, avec Data Factory.
-* Traitement des données : le traitement de vastes quantités de données nécessite beaucoup de puissance de calcul, et tout le monde n'a pas accès à des machines suffisamment puissantes pour cela. C'est pourquoi beaucoup choisissent d'exploiter directement la puissance de calcul massive du Cloud pour exécuter et déployer leurs solutions.
-* Utilisation des services d'analyse de données : des services Cloud comme Azure Synapse Analytics, Azure Stream Analytics et Azure Databricks vous aident à transformer vos données en informations exploitables.
-* Utilisation des services d'intelligence artificielle et d'apprentissage automatique : au lieu de partir de zéro, vous pouvez utiliser des algorithmes d'apprentissage automatique proposés par le fournisseur de Cloud, avec des services tels qu'AzureML. Vous pouvez également utiliser des services cognitifs tels que la conversion de la parole en texte, le texte en parole, la vision par ordinateur et bien plus encore.
+## Pourquoi choisir le cloud pour la science des données ? 
 
-## Exemples de science des données dans le Cloud
+Les développeurs et les professionnels de l’informatique choisissent de travailler avec le cloud pour de nombreuses raisons, notamment les suivantes :
 
-Rendons cela plus concret en examinant quelques scénarios.
+* Innovation : vous pouvez enrichir vos applications en intégrant directement des services innovants créés par les fournisseurs cloud.
+* Flexibilité : vous ne payez que les services dont vous avez besoin et pouvez choisir parmi une vaste gamme de services. En général, vous payez à l’usage et adaptez vos services à l’évolution de vos besoins. 
+* Budget : vous n’avez pas besoin d’investir au départ dans l’achat de matériel et de logiciels ni dans la mise en place et l’exploitation de centres de données sur site ; vous pouvez simplement payer ce que vous utilisez. 
+* Évolutivité : vos ressources peuvent évoluer en fonction des besoins de votre projet. Vos applications peuvent ainsi utiliser plus ou moins de puissance de calcul, de stockage et de bande passante, en s’adaptant à tout moment aux facteurs externes. 
+* Productivité : vous pouvez vous concentrer sur votre activité plutôt que de consacrer du temps à des tâches que quelqu’un d’autre peut gérer, comme l’administration des centres de données. 
+* Fiabilité : le cloud computing offre plusieurs moyens de sauvegarder continuellement vos données et vous permet de mettre en place des plans de reprise après sinistre pour assurer la continuité de votre activité et de vos services, même en temps de crise.
+* Sécurité : vous pouvez tirer parti de politiques, de technologies et de contrôles qui renforcent la sécurité de votre projet. 
 
-### Analyse en temps réel des sentiments sur les réseaux sociaux
+ Ce sont quelques-unes des raisons les plus courantes pour lesquelles les gens choisissent d’utiliser des services cloud. Maintenant que nous comprenons mieux ce qu’est le cloud et quels sont ses principaux avantages, examinons plus précisément le travail des spécialistes des données et des développeurs qui travaillent avec des données, ainsi que la façon dont le cloud peut les aider à relever plusieurs défis : 
 
-Commençons par un scénario couramment étudié par les débutants en apprentissage automatique : l'analyse des sentiments sur les réseaux sociaux en temps réel.
+* Stocker de grandes quantités de données : au lieu d’acheter, de gérer et de protéger de gros serveurs, vous pouvez stocker vos données directement dans le cloud, avec des solutions telles qu’Azure Cosmos DB, Azure SQL Database et Azure Data Lake Storage.
+* Effectuer l’intégration des données : l’intégration des données est une étape essentielle de la science des données. Elle permet de passer de la collecte des données à la prise de mesures. Grâce aux services d’intégration des données proposés dans le cloud, vous pouvez collecter, transformer et intégrer des données provenant de différentes sources dans un entrepôt de données unique, avec Data Factory. 
+* Traiter les données : le traitement de grandes quantités de données nécessite une puissance de calcul importante, et tout le monde n’a pas accès à des machines suffisamment puissantes. C’est pourquoi de nombreuses personnes choisissent d’exploiter directement l’immense puissance de calcul du cloud pour exécuter et déployer leurs solutions. 
+* Utiliser des services d’analyse de données : les services cloud tels qu’Azure Synapse Analytics, Azure Stream Analytics et Azure Databricks vous aident à transformer vos données en informations exploitables. 
+* Utiliser des services d’apprentissage automatique et d’intelligence des données : au lieu de partir de zéro, vous pouvez utiliser les algorithmes d’apprentissage automatique proposés par le fournisseur cloud, avec des services tels qu’AzureML. Vous pouvez également utiliser des services cognitifs, comme la reconnaissance vocale, la synthèse vocale, la vision par ordinateur et bien d’autres.
 
-Supposons que vous dirigez un site web d'actualités et que vous souhaitez exploiter des données en direct pour comprendre quels contenus pourraient intéresser vos lecteurs. Pour en savoir plus, vous pouvez créer un programme qui effectue une analyse des sentiments en temps réel des données provenant des publications Twitter, sur des sujets pertinents pour vos lecteurs.
+## Objectifs d’apprentissage et prérequis
 
-Les indicateurs clés que vous examinerez sont le volume de tweets sur des sujets spécifiques (hashtags) et les sentiments, établis à l'aide d'outils d'analyse qui réalisent une analyse des sentiments autour des sujets spécifiés.
+S’appuyer sur le cycle de vie des données pour expliquer quand le calcul à distance/et le stockage sont utiles,
+comparer les responsabilités et les coûts des services cloud, et déterminer quand une analyse locale suffit. Il s’agit d’une leçon de lecture et de recherche
+: aucun compte, déploiement/ni ressource payante ne sont nécessaires. Les deux leçons suivantes portent toujours sur Azure Machine
+Learning et l’apprentissage automatique classique sur données tabulaires.
+Apprentissage automatique classique sur données tabulaires.
 
-Les étapes nécessaires pour créer ce projet sont les suivantes :
+## Exemples de science des données dans le cloud 
 
-* Créer un hub d'événements pour la collecte des données en streaming, qui recueillera les données de Twitter.
-* Configurer et démarrer une application cliente Twitter, qui appellera les API de streaming de Twitter.
-* Créer un travail d'analyse de flux.
-* Spécifier les entrées et les requêtes du travail.
-* Créer un réceptacle de sortie et spécifier les résultats du travail.
-* Démarrer le travail.
+Pour rendre cela plus concret, examinons quelques scénarios. 
+ 
+### Analyse des sentiments sur les réseaux sociaux en temps réel
 
-Pour voir le processus complet, consultez la [documentation](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+Il s’agit d’une illustration historique d’architecture, et non d’un exercice à exécuter. À la date de
+la révision de ce cours, (le 11 décembre 2026), les données X/Twitter en direct nécessitent un accès à l’API vérifié séparément, le respect des conditions,
+des décisions en matière de confidentialité et de consentement, ainsi que la prise en compte des tarifs. Les ressources de diffusion en continu Azure/peuvent également entraîner des coûts. Ne les provisionnez pas pour le travail de recherche de cette leçon
+; utilisez un échantillon statique sous licence appropriée pour discuter de la conception.
+pour discuter de la conception.
 
-### Analyse des articles scientifiques
+Nous commencerons par un scénario souvent étudié par les personnes qui débutent en apprentissage automatique : l’analyse des sentiments sur les réseaux sociaux en temps réel. 
 
-Prenons un autre exemple de projet créé par [Dmitry Soshnikov](http://soshnikov.com), l'un des auteurs de ce programme.
+Imaginons que vous gériez un site d’actualités et souhaitiez exploiter des données en direct pour comprendre quels contenus pourraient intéresser vos lecteurs. Pour en savoir plus, vous pouvez créer un programme qui effectue une analyse des sentiments en temps réel à partir de publications Twitter sur des sujets pertinents pour vos lecteurs. 
 
-Dmitry a créé un outil qui analyse les articles sur le COVID. En examinant ce projet, vous verrez comment créer un outil qui extrait des connaissances des articles scientifiques, obtient des informations et aide les chercheurs à naviguer efficacement dans de grandes collections d'articles.
+Les principaux indicateurs que vous examinerez sont le volume de tweets portant sur des sujets précis ((hashtags)) et les sentiments, déterminés à l’aide d’outils d’analyse qui évaluent les sentiments associés aux sujets spécifiés. 
 
-Voyons les différentes étapes utilisées pour cela :
+Voici les étapes nécessaires à la création de ce projet : 
 
-* Extraction et prétraitement des informations avec [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Utilisation de [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) pour paralléliser le traitement.
-* Stockage et interrogation des informations avec [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
-* Création d'un tableau de bord interactif pour l'exploration et la visualisation des données avec Power BI.
+* Créer un hub d’événements pour les données entrantes en continu, qui collectera les données de Twitter 
+* Configurer et démarrer une application cliente Twitter, qui appellera les API de diffusion en continu de Twitter 
+* Créer une tâche Stream Analytics 
+* Spécifier l’entrée et la requête de la tâche 
+* Créer un récepteur de sortie et spécifier la sortie de la tâche 
+* Démarrer la tâche 
 
-Pour voir le processus complet, visitez le [blog de Dmitry](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+Pour consulter la procédure complète, consultez la [documentation](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
-Comme vous pouvez le constater, nous pouvons exploiter les services Cloud de nombreuses façons pour réaliser de la science des données.
+### Analyse d’articles scientifiques
+
+Prenons un autre exemple de projet créé par [Dmitry Soshnikov](http://soshnikov.com), l’un des auteurs de ce programme. 
+
+Dmitry a créé un outil qui analyse des articles sur la COVID. En examinant ce projet, vous verrez comment créer un outil qui extrait des connaissances d’articles scientifiques, en tire des informations utiles et aide les chercheurs à parcourir efficacement de grandes collections d’articles.
+
+Examinons les différentes étapes utilisées : 
+
+* Extraire et prétraiter les informations avec [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Utiliser [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) pour paralléliser le traitement
+* Stocker et interroger les informations avec [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* Créer un tableau de bord interactif pour explorer et visualiser les données avec Power BI
+
+Pour consulter la procédure complète, visitez le [blog de Dmitry](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Comme vous pouvez le constater, nous pouvons exploiter les services cloud de nombreuses façons pour réaliser des travaux de science des données. 
 
 ## Note de bas de page
 
 Sources :
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Quiz après la leçon
+## Quiz après le cours
 
-## [Quiz après la leçon](https://ff-quizzes.netlify.app/en/ds/quiz/33)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
 ## Devoir
 
@@ -103,5 +127,7 @@ Sources :
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de faire appel à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

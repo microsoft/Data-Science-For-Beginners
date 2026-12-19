@@ -2,15 +2,19 @@
 
 ## Pokyny
 
-Doteraz ste pracovali s datasetom vtákov z Minnesoty, aby ste objavili informácie o množstvách vtákov a hustote populácie. Precvičte si aplikáciu týchto techník na inom datasete, ktorý môžete napríklad získať z [Kaggle](https://www.kaggle.com/). Vytvorte R skript, ktorý rozpráva príbeh o tomto datasete, a nezabudnite použiť histogramy pri jeho analýze.
+Doteraz ste pracovali s údajmi o vtákoch z Minnesoty, aby ste preskúmali počty zaznamenaných druhov a rozdelenie meraní, ako sú telesná hmotnosť a rozpätie krídel. Tieto záznamy nemerajú hustotu populácie vtákov: na to by bolo potrebné počítať jednotlivé vtáky na jednotku plochy. Precvičte si tieto techniky s iným súborom údajov, ktorý môžete získať napríklad zo stránky [Kaggle](https://www.kaggle.com/). Vytvorte skript v jazyku R, ktorý vyrozpráva príbeh o súbore údajov, a pomocou histogramov vysvetlite rozdelenia jeho číselných meraní.
+
+Každú vodorovnú os označte názvom merania a jeho jednotkami a každú zvislú os označte ako počet alebo hustota pravdepodobnosti. Zaznamenajte svoje voľby intervalov. Pri porovnávaní skupín použite spoločné hranice intervalov a vysvetlite, či rozdielne veľkosti vzoriek ovplyvňujú porovnanie. Vašich päť histogramov môže znázorňovať rôzne merania alebo ukazovať, ako voľba intervalov mení to isté rozdelenie.
 
 ## Hodnotiace kritériá
 
 Vynikajúce | Dostatočné | Vyžaduje zlepšenie
---- | --- | --- |
-Skript je prezentovaný s poznámkami o tomto datasete, vrátane jeho zdroja, a používa aspoň 5 histogramov na objavenie faktov o dátach. | Skript je prezentovaný s neúplnými poznámkami alebo obsahuje chyby. | Skript je prezentovaný bez poznámok a obsahuje chyby.
+--- | --- | -- |
+Je vytvorený skript s poznámkami o tomto súbore údajov vrátane jeho zdroja, ktorý pomocou aspoň 5 histogramov odhaľuje skutočnosti o údajoch. | Je vytvorený skript s neúplnými poznámkami alebo chybami. | Je vytvorený skript bez poznámok, ktorý obsahuje chyby.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

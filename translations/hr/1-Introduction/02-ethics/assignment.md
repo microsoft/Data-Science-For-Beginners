@@ -2,25 +2,33 @@
 
 ## Upute
 
-Naučili ste o raznim [Izazovima etike podataka](README.md#2-ethics-challenges) i vidjeli primjere [Studija slučaja](README.md#3-case-studies) koji odražavaju izazove etike podataka u stvarnim kontekstima.
+Naučili ste o raznim [izazovima etike podataka](README.md#2-ethics-challenges) i vidjeli neke primjere [studija slučaja](README.md#3-case-studies) koji prikazuju izazove etike podataka u stvarnim okolnostima.
 
-U ovom zadatku napisat ćete vlastitu studiju slučaja koja odražava izazov etike podataka iz vašeg vlastitog iskustva ili iz relevantnog stvarnog konteksta s kojim ste upoznati. Samo slijedite ove korake:
+U ovom ćete zadatku napisati vlastitu studiju slučaja koja prikazuje izazov etike podataka iz vlastitog iskustva ili iz relevantnog stvarnog konteksta koji dobro poznajete. Samo slijedite ove korake:
 
-1. `Odaberite izazov etike podataka`. Pogledajte [primjere iz lekcije](README.md#2-ethics-challenges) ili istražite online primjere poput [Deon Checklist](https://deon.drivendata.org/examples/) za inspiraciju.
+1. `Pick a Data Ethics Challenge`. Pogledajte [primjere iz lekcije](README.md#2-ethics-challenges) ili istražite primjere na internetu, kao što je [Deon Checklist](https://deon.drivendata.org/examples/) kako biste dobili nadahnuće.
 
-2. `Opišite stvarni primjer`. Razmislite o situaciji za koju ste čuli (naslovi, istraživačka studija itd.) ili koju ste doživjeli (lokalna zajednica), gdje se dogodio ovaj specifični izazov. Razmislite o pitanjima etike podataka vezanim uz izazov - i raspravite o potencijalnim štetama ili nenamjernim posljedicama koje proizlaze iz ovog problema. Bonus bodovi: razmislite o potencijalnim rješenjima ili procesima koji bi se ovdje mogli primijeniti kako bi se eliminirao ili ublažio negativan utjecaj ovog izazova.
+2. `Describe a Real World Example`. Utvrdite na koje je ljude to utjecalo, koji su podaci prikupljeni, tko je donosio odluke i koje su barem dvije moguće štete. Razdvojite dokumentirane činjenice od vlastitog tumačenja. Predložite mjeru za ublažavanje svake štete, navedite tko bi je proveo i kako biste provjerili pomaže li. Raspravite o jednom preostalom riziku.
 
-3. `Pružite popis povezanih resursa`. Podijelite jedan ili više resursa (linkovi na članak, osobni blog post ili sliku, online istraživački rad itd.) kako biste dokazali da se ovo dogodilo u stvarnom svijetu. Bonus bodovi: podijelite resurse koji također prikazuju potencijalne štete i posljedice incidenta ili ističu pozitivne korake poduzete kako bi se spriječilo njegovo ponavljanje.
+3. `Provide a Related Resources list`. Podijelite jedan ili više izvora (poveznice na članak, osobnu objavu na blogu ili sliku, znanstveni rad dostupan na internetu itd.) kako biste dokazali da se to dogodilo u stvarnom svijetu. Dodatni bodovi: podijelite izvore koji također prikazuju moguće štete i posljedice incidenta ili ističu pozitivne korake poduzete kako bi se spriječilo njegovo ponavljanje.
 
 
 
-## Rubrika
+## Rubrika za ocjenjivanje
 
-Primjeran | Zadovoljavajući | Potrebno poboljšanje
+Uključite datum i barem jedan primarni izvor (na primjer, odluku regulatora ili objavljeno izvješće neke organizacije). Nemojte uključivati privatne osobne podatke iz vlastitog iskustva.
+
+Izvrsno | Zadovoljavajuće | Potrebno poboljšati
 --- | --- | -- |
-Jedan ili više izazova etike podataka su identificirani. <br/> <br/> Studija slučaja jasno opisuje stvarni incident koji odražava taj izazov i ističe neželjene posljedice ili štete koje je prouzročio. <br/><br/> Postoji barem jedan povezan resurs koji dokazuje da se to dogodilo. | Jedan izazov etike podataka je identificiran. <br/><br/> Barem jedna relevantna šteta ili posljedica je kratko raspravljena. <br/><br/> Međutim, rasprava je ograničena ili nedostaje dokaz stvarnog događaja. | Izazov etike podataka je identificiran. <br/><br/> Međutim, opis ili resursi ne adekvatno odražavaju izazov ili dokazuju da se dogodio u stvarnom svijetu. |
+Utvrđuje dionike, dvije štete, datirane dokaze, dvije provedive mjere ublažavanja i preostali rizik; razlikuje činjenice od tumačenja | Utvrđuje potkrijepljen incident, dionike, barem jednu štetu i izvedivu mjeru ublažavanja | Nedostaju potkrepljujući dokazi, pogođene osobe ili izvediva mjera ublažavanja |
+
+## Primjer pristupa navođenju izvora
+
+Za nagodbu FTC-a s Facebookom iz 2019. obrađenu u lekciji navedite odluku FTC-a, a ne pripisujte je kasnijem curenju podataka. Objasnite rizike dijeljenja podataka bez obavijesti i neučinkovitog pristanka; predložite ograničenja prikupljanja podataka i neovisno revidiran postupak pristanka. Revizijom se može provjeriti usklađenost, ali ona sama po sebi ne dokazuje da korisnici razumiju sve posljedice.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

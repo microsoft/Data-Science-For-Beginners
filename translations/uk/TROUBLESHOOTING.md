@@ -1,22 +1,22 @@
 # Посібник з усунення несправностей
 
-Цей посібник містить рішення для поширених проблем, які можуть виникнути під час роботи з навчальною програмою "Data Science for Beginners".
+У цьому посібнику наведено рішення поширених проблем, із якими ви можете зіткнутися під час роботи з навчальною програмою «Наука про дані для початківців».
 
 ## Зміст
 
-- [Проблеми з Python і Jupyter](../..)
-- [Проблеми з пакетами та залежностями](../..)
-- [Проблеми з Jupyter Notebook](../..)
-- [Проблеми з додатком для тестів](../..)
-- [Проблеми з Git і GitHub](../..)
-- [Проблеми з документацією Docsify](../..)
-- [Проблеми з даними та файлами](../..)
-- [Проблеми з продуктивністю](../..)
-- [Додаткова допомога](../..)
+- [Проблеми з Python і Jupyter](#python-and-jupyter-issues)
+- [Проблеми з пакетами та залежностями](#package-and-dependency-issues)
+- [Проблеми з блокнотами Jupyter](#jupyter-notebook-issues)
+- [Проблеми із застосунком вікторини](#quiz-application-issues)
+- [Проблеми з Git і GitHub](#git-and-github-issues)
+- [Проблеми з документацією Docsify](#docsify-documentation-issues)
+- [Проблеми з даними та файлами](#data-and-file-issues)
+- [Проблеми з продуктивністю](#performance-issues)
+- [Додаткова допомога](#getting-additional-help)
 
 ## Проблеми з Python і Jupyter
 
-### Python не знайдено або неправильна версія
+### Python не знайдено або використовується неправильна версія
 
 **Проблема:** `python: command not found` або неправильна версія Python
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Рішення для Windows:**
-1. Перевстановіть Python з [python.org](https://www.python.org/)
-2. Під час встановлення виберіть "Add Python to PATH"
+
+1. Перевстановіть Python із сайту [python.org](https://www.python.org/)
+2. Під час встановлення поставте прапорець «Add Python to PATH»
 3. Перезапустіть термінал/командний рядок
 
 ### Проблеми з активацією віртуального середовища
 
-**Проблема:** Віртуальне середовище не активується
+**Проблема:** Не вдається активувати віртуальне середовище
 
 **Рішення:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Перевірка активації:**
+**Перевірте активацію:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
 ### Проблеми з ядром Jupyter
 
-**Проблема:** "Kernel not found" або "Kernel keeps dying"
+**Проблема:** «Ядро не знайдено» або «Ядро постійно аварійно завершує роботу»
 
 **Рішення:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Проблема:** Неправильна версія Python у Jupyter
+**Проблема:** У Jupyter використовується неправильна версія Python
 
 **Рішення:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -107,7 +109,7 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 
 ### Помилки імпорту
 
-**Проблема:** `ModuleNotFoundError: No module named 'pandas'` (або інші пакети)
+**Проблема:** `ModuleNotFoundError: No module named 'pandas'` (або інших пакетів)
 
 **Рішення:**
 
@@ -120,7 +122,7 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
@@ -128,7 +130,7 @@ python -c "import pandas; print(pandas.__version__)"
 
 ### Помилки встановлення через pip
 
-**Проблема:** `pip install` завершується з помилками дозволу
+**Проблема:** `pip install` помилка через недостатні дозволи
 
 **Рішення:**
 
@@ -142,17 +144,11 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Проблема:** `pip install` завершується з помилками SSL-сертифікатів
+**Проблема:** `pip install` помилка через сертифікат SSL
 
 **Рішення:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
-
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+Перевірте системний годинник, налаштування проксі та ланцюжок сертифікатів. У керованій мережі попросіть адміністратора надати схвалені налаштування пакетів і сертифікат центру сертифікації (CA). Не вимикайте перевірку сертифікатів; не використовуйте `--trusted-host` для обходу помилки перевірки довіри. Не копіюйте адреси приватних каналів постачання пакетів або облікові дані у файли курсу.
 
 ### Конфлікти версій пакетів
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Проблеми з Jupyter Notebook
+## Проблеми з блокнотами Jupyter
 
-### Jupyter не запускається
+### Не запускається Jupyter
 
-**Проблема:** Команда `jupyter notebook` не знайдена
+**Проблема:** `jupyter lab` команду не знайдено
 
 **Рішення:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Зошит не завантажується або не зберігається
+### Блокнот не завантажується або не зберігається
 
-**Проблема:** "Notebook failed to load" або помилки збереження
+**Проблема:** «Не вдалося завантажити блокнот» або помилки збереження
 
 **Рішення:**
 
-1. Перевірте дозволи файлів
+1. Перевірте дозволи на доступ до файлу
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Перевірте на пошкодження файлів
+2. Перевірте, чи не пошкоджено файл
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Очистіть кеш Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. Збережіть копію своєї роботи, закрийте й знову відкрийте JupyterLab. Якщо сам файл містить некоректний JSON, очищення кешу браузера не допоможе; порівняйте його з оригінальною версією в репозиторії, не перезаписуючи незбережену роботу.
 
 ### Комірка не виконується
 
-**Проблема:** Комірка зависає на "In [*]" або виконується дуже довго
+**Проблема:** Комірка зависла на «In [*]» або виконується нескінченно довго
 
 **Рішення:**
 
-1. **Перервіть ядро**: Натисніть кнопку "Interrupt" або клавіші `I, I`
+1. **Перервіть роботу ядра**: Натисніть кнопку «Interrupt» або натисніть `I, I`
 2. **Перезапустіть ядро**: Меню Kernel → Restart
-3. **Перевірте код на наявність нескінченних циклів**
-4. **Очистіть вивід**: Cell → All Output → Clear
+3. **Перевірте, чи немає нескінченних циклів** у вашому коді
+4. **Очистьте вивід**: Cell → All Output → Clear
 
 ### Графіки не відображаються
 
-**Проблема:** Графіки `matplotlib` не показуються в зошиті
+**Проблема:** `matplotlib` графіки не відображаються в блокноті
 
 **Рішення:**
 
@@ -244,81 +233,67 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Альтернатива для інтерактивних графіків:**
+**Інтерактивні графіки (необов’язково):** установіть сумісний `ipympl` модуль обробки у своєму середовищі перед використанням наведеної нижче магічної команди, призначеної лише для блокнотів. Для стандартних перевірок курсу використовуються статичні графіки, тому цей модуль не потрібен.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Проблеми з додатком для тестів
+## Проблеми із застосунком вікторини
 
-### npm install завершується з помилками
+### Помилка під час виконання npm ci
 
-**Проблема:** Помилки під час виконання `npm install`
+**Проблема:** Помилки під час виконання `npm ci`
 
 **Рішення:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Додаток для тестів не запускається
+Не видаляйте файл блокування, що зберігається в репозиторії. Не видаляйте його й не використовуйте `--legacy-peer-deps` для приховування конфлікту залежностей. Якщо помилка пов’язана з автентифікацією або мережею, скористайтеся схваленими у вашій організації налаштуваннями пакетів. У запиті до служби підтримки вкажіть повний текст помилки й версії середовища виконання, але видаліть токени та відомості про приватні хости.
 
-**Проблема:** `npm run serve` завершується з помилками
+### Застосунок вікторини не запускається
+
+**Проблема:** `npm run serve` не виконується
 
 **Рішення:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Порт вже використовується
+### Порт уже використовується
 
-**Проблема:** "Port 8080 is already in use"
+**Проблема:** Порт 5173, який застосунок вікторини використовує за замовчуванням, уже зайнятий.
 
-**Рішення:**
+**Рішення:** Скористайтеся адресою, яку виводить Vite: можливо, він вибере інший порт. Або явно виберіть вільний порт. Не завершуйте роботу сторонньої програми лише для того, щоб звільнити порт.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Тест не завантажується або порожня сторінка
+### Вікторина не завантажується або сторінка порожня
 
-**Проблема:** Додаток для тестів завантажується, але показує порожню сторінку
+**Проблема:** Застосунок вікторини завантажується, але сторінка порожня
 
 **Рішення:**
 
-1. Перевірте консоль браузера на наявність помилок (F12)
-2. Очистіть кеш і файли cookie браузера
+1. Перевірте наявність помилок у консолі браузера (F12)
+2. Очистьте кеш і файли cookie браузера
 3. Спробуйте інший браузер
 4. Переконайтеся, що JavaScript увімкнено
 5. Перевірте, чи не заважають блокувальники реклами
@@ -338,12 +313,14 @@ npm run serve
 **Рішення:**
 
 **Windows:**
-- Встановіть Git з [git-scm.com](https://git-scm.com/)
-- Перезапустіть термінал після встановлення
+
+- Установіть Git із сайту [git-scm.com](https://git-scm.com/)
+- Після встановлення перезапустіть термінал
 
 **macOS:**
 
-> **Примітка:** Якщо у вас не встановлено Homebrew, дотримуйтесь інструкцій на [https://brew.sh/](https://brew.sh/) для встановлення.
+> **Примітка:** Якщо Homebrew не встановлено, виконайте інструкції на сторінці [https://brew.sh/](https://brew.sh/) щоб спочатку встановити його.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Помилки клонування
+### Не вдається клонувати репозиторій
 
-**Проблема:** `git clone` завершується з помилками автентифікації
+**Проблема:** `git clone` помилка автентифікації
 
 **Рішення:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Відмовлено в доступі (publickey)
+### У доступі відмовлено (publickey)
 
-**Проблема:** Помилки автентифікації SSH-ключа
+**Проблема:** Не вдається автентифікуватися за допомогою ключа SSH
 
 **Рішення:**
 
@@ -394,7 +372,7 @@ ssh-add ~/.ssh/id_ed25519
 
 ## Проблеми з документацією Docsify
 
-### Команда Docsify не знайдена
+### Команду Docsify не знайдено
 
 **Проблема:** `docsify: command not found`
 
@@ -420,7 +398,7 @@ export PATH="$PATH:/usr/local/bin"
 
 ### Документація не завантажується
 
-**Проблема:** Docsify запускається, але контент не завантажується
+**Проблема:** Docsify запускається, але вміст не завантажується
 
 **Рішення:**
 
@@ -439,18 +417,18 @@ docsify serve --port 3000
 
 ### Зображення не відображаються
 
-**Проблема:** Зображення показують значок зламаного посилання
+**Проблема:** Замість зображень відображається піктограма непрацюючого посилання
 
 **Рішення:**
 
-1. Перевірте, чи шляхи до зображень є відносними
-2. Переконайтеся, що файли зображень існують у репозиторії
-3. Очистіть кеш браузера
-4. Перевірте, чи збігаються розширення файлів (чутливість до регістру на деяких системах)
+1. Перевірте, чи шляхи до зображень відносні
+2. Переконайтеся, що файли зображень є в репозиторії
+3. Очистьте кеш браузера
+4. Переконайтеся, що розширення файлів збігаються (у деяких системах враховується регістр літер)
 
 ## Проблеми з даними та файлами
 
-### Помилки "Файл не знайдено"
+### Помилки «Файл не знайдено»
 
 **Проблема:** `FileNotFoundError` під час завантаження даних
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Помилки пам'яті з великими наборами даних
+### Помилки пам’яті під час роботи з великими наборами даних
 
 **Проблема:** `MemoryError` під час завантаження великих файлів
 
 **Рішення:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Проблеми з продуктивністю
 
-### Повільна робота зошитів
+### Блокнот працює повільно
 
-**Проблема:** Зошити працюють дуже повільно
+**Проблема:** Блокноти працюють дуже повільно
 
 **Рішення:**
 
-1. **Перезапустіть ядро та очистіть вивід**
+1. **Перезапустіть ядро й очистьте вивід**
    - Kernel → Restart & Clear Output
 
-2. **Закрийте невикористовувані зошити**
+2. **Закрийте невикористовувані блокноти**
 
 3. **Оптимізуйте код:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,22 +523,24 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Вибіркове використання великих наборів даних:**
+4. **Використовуйте вибірки з великих наборів даних:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Збої браузера
+### Браузер аварійно завершує роботу
 
-**Проблема:** Браузер зависає або стає нереспонсивним
+**Проблема:** Браузер аварійно завершує роботу або перестає відповідати
 
 **Рішення:**
 
 1. Закрийте невикористовувані вкладки
-2. Очистіть кеш браузера
-3. Збільште пам'ять браузера (Chrome: `chrome://settings/system`)
-4. Використовуйте JupyterLab замість:
+2. Очистьте кеш браузера
+3. Збільште обсяг пам’яті, доступний браузеру (Chrome: `chrome://settings/system`)
+4. Натомість скористайтеся JupyterLab:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -566,27 +548,28 @@ jupyter lab
 
 ## Додаткова допомога
 
-### Перед тим, як просити допомогу
+### Перш ніж звертатися по допомогу
 
-1. Перевірте цей посібник з усунення несправностей
-2. Шукайте [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Ознайомтеся з [INSTALLATION.md](INSTALLATION.md) і [USAGE.md](USAGE.md)
-4. Спробуйте знайти повідомлення про помилку в інтернеті
+1. Перегляньте цей посібник з усунення несправностей
+2. Пошукайте [у GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Перегляньте [INSTALLATION.md](INSTALLATION.md) і [USAGE.md](USAGE.md)
+4. Спробуйте пошукати текст помилки в інтернеті
 
-### Як просити допомогу
+### Як звернутися по допомогу
 
-Коли створюєте запит або просите допомогу, включіть:
+Створюючи запит або звертаючись по допомогу, вкажіть:
 
-1. **Операційна система**: Windows, macOS або Linux (який дистрибутив)
-2. **Версія Python**: Виконайте `python --version`
-3. **Повідомлення про помилку**: Скопіюйте повне повідомлення про помилку
-4. **Кроки для відтворення**: Що ви зробили перед виникненням помилки
-5. **Що ви вже пробували**: Рішення, які ви вже спробували
+1. **Операційну систему**: Windows, macOS або Linux (і дистрибутив)
+2. **Версію Python**: Виконайте команду `python --version`
+3. **Текст помилки**: Скопіюйте повний текст помилки
+4. **Кроки для відтворення**: Що ви робили до появи помилки
+5. **Що ви вже пробували**: Які рішення ви вже випробували
 
 **Приклад:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ jupyter lab
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
 ### Ресурси спільноти
 
-- **GitHub Issues**: [Створити запит](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Приєднатися до спільноти](https://aka.ms/ds4beginners/discord)
-- **Обговорення**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Форуми Q&A](https://docs.microsoft.com/answers/)
+- **GitHub Issues**: [Повідомте про відтворювану помилку в уроці або прикладі](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Ставте запитання про курс або налаштування у відповідному каналі](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Форуми запитань і відповідей](https://docs.microsoft.com/answers/)
 
-### Супутня документація
+### Пов’язана документація
 
 - [INSTALLATION.md](INSTALLATION.md) - Інструкції з налаштування
-- [USAGE.md](USAGE.md) - Як використовувати навчальну програму
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Як зробити внесок
+- [USAGE.md](USAGE.md) - Як користуватися навчальною програмою
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Як долучитися до проєкту
 - [README.md](README.md) - Огляд проєкту
 
 ---
 
-**Відмова від відповідальності**:  
-Цей документ був перекладений за допомогою сервісу автоматичного перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ на його рідній мові слід вважати авторитетним джерелом. Для критично важливої інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникають внаслідок використання цього перекладу.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Відмова від відповідальності**:
+Цей документ було перекладено за допомогою сервісу штучного інтелекту для перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ рідною мовою слід вважати авторитетним джерелом. Для критично важливої інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникли внаслідок використання цього перекладу.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

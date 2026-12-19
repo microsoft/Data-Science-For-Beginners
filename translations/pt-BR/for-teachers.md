@@ -1,40 +1,56 @@
-## Para Educadores
+## Para educadores
 
 Gostaria de usar este currículo em sua sala de aula? Fique à vontade!
 
-Na verdade, você pode utilizá-lo diretamente no GitHub, usando o GitHub Classroom.
+para compartilhar links das aulas no site do seu curso e usar repositórios do GitHub
+para distribuir o código inicial e receber os trabalhos dos alunos. Mantenha o currículo completo
+junto ou prepare um modelo menor para uma aula; um repositório separado para
+cada aula é opcional.
 
-Para isso, faça um fork deste repositório. Você precisará criar um repositório para cada aula, então será necessário extrair cada pasta para um repositório separado. Dessa forma, o [GitHub Classroom](https://classroom.github.com/classrooms) poderá identificar cada aula individualmente.
-
-Estas [instruções completas](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) darão uma ideia de como configurar sua sala de aula.
+O GitHub Classroom foi descontinuado em 28 de agosto de 2026. Os repositórios e as organizações existentes
+não serão afetados, mas os novos cursos não devem depender do serviço de tarefas. Consulte
+[o aviso de descontinuação do GitHub e as alternativas compatíveis](https://docs.github.com/education/manage-coursework-with-github-classroom)
+antes de escolher uma ferramenta de gerenciamento de tarefas.
 
 ## Usando o repositório como está
 
-Se você preferir usar este repositório no formato atual, sem utilizar o GitHub Classroom, isso também é possível. Você precisará comunicar aos seus alunos qual aula trabalhar juntos.
+Para usar este repositório diretamente, informe aos alunos qual aula abrir e qual
+atividade concluir. Eles podem ler a aula online ou trabalhar com uma cópia local.
 
-Em um formato online (Zoom, Teams ou outro), você pode criar salas de grupo para os questionários e orientar os alunos para ajudá-los a se prepararem para aprender. Depois, convide os alunos para os questionários e peça que enviem suas respostas como 'issues' em um horário determinado. Você pode fazer o mesmo com as tarefas, caso queira que os alunos trabalhem colaborativamente de forma aberta.
+No ensino online, use salas simultâneas para discutir as perguntas dos questionários e peça aos alunos
+que expliquem seu raciocínio. Você pode usar issues para discussões colaborativas, mas
+evite publicar notas ou informações privadas dos alunos em um repositório público.
 
-Se preferir um formato mais privado, peça aos seus alunos que façam o fork do currículo, aula por aula, para seus próprios repositórios privados no GitHub, e concedam acesso a você. Assim, eles podem completar os questionários e tarefas de forma privada e enviá-los para você por meio de issues no repositório da sua sala de aula.
+Se preferir um formato privado, peça aos alunos que criem repositórios privados com seus próprios trabalhos e o
+material necessário do curso, mantendo a licença. Não é possível simplesmente tornar privado um fork de um repositório público.
+Convide os colaboradores necessários para que os alunos possam
+compartilhar as atividades sem publicar seus trabalhos.
 
-Existem muitas maneiras de fazer isso funcionar em um formato de sala de aula online. Por favor, nos informe o que funciona melhor para você!
+Há muitas maneiras de fazer isso funcionar em uma sala de aula online. Conte-nos o que funciona melhor para você!
 
 ## Incluído neste currículo:
 
-20 aulas, 40 questionários e 20 tarefas. Sketchnotes acompanham as aulas para alunos que aprendem melhor visualmente. Muitas aulas estão disponíveis tanto em Python quanto em R e podem ser realizadas usando Jupyter notebooks no VS Code. Saiba mais sobre como configurar sua sala de aula para usar essa tecnologia: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+20 aulas, 40 questionários e 20 atividades. As notas visuais acompanham as aulas para quem aprende melhor visualmente. Muitas aulas estão disponíveis em Python e R e podem ser concluídas usando notebooks Jupyter no VS Code. Saiba mais sobre como configurar sua sala de aula para usar esta pilha de tecnologias: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-Todos os sketchnotes, incluindo um pôster em formato grande, estão nesta [pasta](../../sketchnotes).
+Todas as notas visuais, incluindo um pôster em formato grande, estão em [esta pasta](../../sketchnotes).
 
-Você também pode executar este currículo como um site independente e amigável para uso offline usando o [Docsify](https://docsify.js.org/#/). [Instale o Docsify](https://docsify.js.org/#/quickstart) em sua máquina local, depois, na pasta raiz da cópia local deste repositório, digite `docsify serve`. O site será servido na porta 3000 do seu localhost: `localhost:3000`.
+Você também pode disponibilizar localmente as aulas escritas usando [Docsify](https://docsify.js.org/#/).
+[Instale o Docsify](https://docsify.js.org/#/quickstart), depois execute `docsify serve`
+na raiz do repositório.
 
-Uma versão amigável para uso offline do currículo será aberta como uma página da web independente: https://localhost:3000
+Acesse o currículo hospedado localmente em http://localhost:3000. Os recursos de CDN, vídeos e atividades na nuvem ainda exigem conexão com a internet; apenas um servidor local não torna o site totalmente offline.
+
+Antes da aula, siga os guias de [instalação](INSTALLATION.md) e [validação](VALIDATION.md) em um ambiente limpo. Confira o exemplo ou a atividade que pretende usar, incluindo o diretório de trabalho e o resultado esperado. Mantenha as tarefas pendentes dos alunos separadas das soluções de referência do instrutor. Avalie análises abertas com base em evidências, pressupostos, limitações e comunicação, em vez de exigir gráficos ou conclusões idênticos.
+
+Para estudos posteriores, [Aprendizado de Máquina para Iniciantes](https://github.com/microsoft/ML-For-Beginners) aborda modelagem e avaliação clássicas, enquanto [Desenvolvimento Web para Iniciantes](https://github.com/microsoft/Web-Dev-For-Beginners) ajuda os alunos a ampliar o projeto de visualização interativa. Essas são extensões opcionais, não substituem a trilha de Azure Machine Learning deste curso.
 
 As aulas estão agrupadas em 6 partes:
 
 - 1: Introdução
-    - 1: Definindo Ciência de Dados
+    - 1: Definição de Ciência de Dados
     - 2: Ética
-    - 3: Definindo Dados
-    - 4: Visão Geral de Probabilidade e Estatística
+    - 3: Definição de Dados
+    - 4: Visão geral de Probabilidade e Estatística
 - 2: Trabalhando com Dados
     - 5: Bancos de Dados Relacionais
     - 6: Bancos de Dados Não Relacionais
@@ -52,16 +68,20 @@ As aulas estão agrupadas em 6 partes:
     - 16: Comunicação
 - 5: Ciência de Dados na Nuvem
     - 17: Introdução
-    - 18: Opções de Baixo Código
+    - 18: Opções com Pouco ou Nenhum Código
     - 19: Azure
-- 6: Ciência de Dados no Mundo Real
-    - 20: Visão Geral
+- 6: Ciência de Dados na Prática
+    - 20: Visão geral
 
-## Por favor, compartilhe suas opiniões!
+## Conte-nos o que você achou!!
 
-Queremos que este currículo funcione para você e seus alunos. Por favor, envie-nos seu feedback nos fóruns de discussão! Sinta-se à vontade para criar uma área de sala de aula nos fóruns de discussão para seus alunos.
+Queremos que este currículo funcione para você e seus alunos. Compartilhe
+seu feedback sobre o curso no [canal dedicado do Discord](https://aka.ms/foundry/discord).
+Mantenha os trabalhos e as notas privadas dos alunos no espaço privado da sua sala de aula.
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte oficial. Para informações críticas, recomenda-se a tradução profissional feita por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

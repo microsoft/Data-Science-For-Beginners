@@ -1,32 +1,51 @@
 # គម្រោងមើលឃើញទិន្នន័យ Dangerous Liaisons
 
-ដើម្បីចាប់ផ្តើម សូមដំឡើង npm និង Node.js **20.19+ or 22.12+**។ ដំឡើង dependencies (`npm ci`) រួចដំណើរការគម្រោងនៅលើម៉ាស៊ីនផ្ទាល់ខ្លួន (`npm run serve`)។
+សូមប្រើកំណែ Node.js ដែលគាំទ្រ តាមកម្រងកំណត់ទូទាំងឃ្លាំងនៅក្នុង [INSTALLATION.md](../../../INSTALLATION.md), ដែលក៏បំពេញតាមតម្រូវការម៉ាស៊ីនរបស់កម្មវិធីនេះផងដែរ។ npm មានភ្ជាប់មកជាមួយ Node.js។ ដំណើរការពាក្យបញ្ជាខាងក្រោមពី `solution` ថតនេះ។
 
 ## ការរៀបចំគម្រោង
-```
+
+```shell
 npm ci
 ```
 
 ### ចងក្រង និងផ្ទុកឡើងវិញភ្លាមៗសម្រាប់ការអភិវឌ្ឍ
-```
+
+```shell
 npm run serve
 ```
 
 ### ចងក្រង និងបង្រួមទំហំសម្រាប់ដាក់ឱ្យប្រើប្រាស់
-```
+
+```shell
 npm run build
 ```
 
 ### ពិនិត្យកូដដោយប្រើ ESLint
-```
+
+```shell
 npm run lint
 ```
 
 ### ប្ដូរការកំណត់រចនាសម្ព័ន្ធតាមបំណង
+
 សូមមើល [ឯកសារយោងការកំណត់រចនាសម្ព័ន្ធ Vite](https://vite.dev/config/)។
 ម៉ាស៊ីនមេអភិវឌ្ឍន៍ស្ដាប់តែលើ localhost ប៉ុណ្ណោះ។ ឯកសារសម្រាប់ការដាក់ឱ្យប្រើប្រាស់ត្រូវបានសរសេរទៅកាន់ `dist`។
 កំណែភាពឆបគ្នារបស់ Vue ធ្វើឱ្យសមាសភាគ `vue-d3-network` របស់មេរៀនដំណើរការ
 ដោយមិនរក្សាទុកខ្សែសង្វាក់ dependency ចាស់របស់ Vue CLI។
+
+### ផ្ទៀងផ្ទាត់ក្រាហ្វ
+
+ដំណើរការ `npm test` នៅទីនេះសម្រាប់ការត្រួតពិនិត្យអត្តសញ្ញាណលើសំណុំទិន្នន័យទាំងពីរ (អក្សរចំនួន 176 និងតួអក្សរចំនួន 15 រួមទាំងអក្សរទី 1) និងការបដិសេធឈ្មោះដែលមិនស្គាល់។ របស់ starter `createLinks()` នៅតែជាលំហាត់។ អាដាប់ទ័រ D3 ចម្លង nodes និង links ទៅក្នុងស្ថានភាព simulation ដែលមិនមាន reactivity ដើម្បីកុំឱ្យការធ្វើបច្ចុប្បន្នភាពកូអរដោនេរបស់ D3 បង្កឱ្យ Vue's input watchers ដំណើរការម្តងហើយម្តងទៀត។ callback tick របស់វាធ្វើឱ្យក្រាហ្វដែលបានបង្ហាញឡើងវិញ ហើយការដកចេញពី mount បញ្ឈប់ simulation។
+
+សម្រាប់ការត្រួតពិនិត្យកម្មវិធីរុករក សូមរៀបចំ Playwright Chromium ដោយប្រើដំណើរការដំឡើងកម្មវិធីរុករកដែលអ្នកបានអនុម័ត។ អ្នកអាចកំណត់ឱ្យប្រើ `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` ឯកសារដែលអាចប្រតិបត្តិបានរបស់ Chromium ដែលមានស្រាប់ ជំនួសឱ្យការទាញយកវា។ ពីថតឫសរបស់ឃ្លាំងកូដ សូមបង្កើតកម្មវិធីទាំងពីរនៅក្រៅថតលទ្ធផលកូដប្រភព បន្ទាប់មកដំណើរការ:
+
+```shell
+npm --prefix 3-Data-Visualization/13-meaningful-visualizations/starter run build -- --outDir ../../artifacts/starter-dist
+npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution run build -- --outDir ../../artifacts/solution-dist
+npm --prefix 3-Data-Visualization/13-meaningful-visualizations/solution run test:browser
+```
+
+ការធ្វើតេស្តចាប់ផ្តើមម៉ាស៊ីនមេដែលប្រើតែ loopback ប៉ុណ្ណោះ ទប់ស្កាត់សំណើពី browser ខាងក្រៅ និងពិនិត្យថ្នាំង/តំណភ្ជាប់ ចលនា ការប្តូរទំហំ និងការបិទបញ្ចប់ រក្សាទុករូបថតអេក្រង់នៅក្រោម `3-Data-Visualization/artifacts`, ហើយបិទ browser និងម៉ាស៊ីនមេ។ ដំឡើង dependencies នៅក្នុងថត app ទាំងពីរ មុនពេលបង្កើត; Playwright គឺជា dependency សម្រាប់ការអភិវឌ្ឍន៍របស់ solution តែប៉ុណ្ណោះ។
 
 ---
 

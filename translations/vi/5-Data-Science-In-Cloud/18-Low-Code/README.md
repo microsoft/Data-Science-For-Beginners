@@ -1,340 +1,418 @@
-# Khoa học Dữ liệu trên Đám mây: Phương pháp "Ít mã/Không mã"
-
-|![ Sketchnote của [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/vi/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Khoa học Dữ liệu trên Đám mây: Ít mã - _Sketchnote của [@nitya](https://twitter.com/nitya)_ |
-
-Mục lục:
-
-- [Khoa học Dữ liệu trên Đám mây: Phương pháp "Ít mã/Không mã"](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Câu hỏi trước bài giảng](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Giới thiệu](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Azure Machine Learning là gì?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 Dự án Dự đoán Suy tim:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 Bộ dữ liệu Suy tim:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Huấn luyện mô hình Ít mã/Không mã trong Azure ML Studio](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Tạo một không gian làm việc Azure ML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Tài nguyên tính toán](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Lựa chọn các tùy chọn phù hợp cho tài nguyên tính toán của bạn](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Tạo một cụm tính toán](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Tải bộ dữ liệu](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Huấn luyện Ít mã/Không mã với AutoML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Triển khai mô hình Ít mã/Không mã và sử dụng endpoint](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Triển khai mô hình](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Sử dụng endpoint](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Thử thách](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Câu hỏi sau bài giảng](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Ôn tập & Tự học](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Bài tập](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-
-## [Câu hỏi trước bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Giới thiệu
-### 1.1 Azure Machine Learning là gì?
-
-Nền tảng đám mây Azure bao gồm hơn 200 sản phẩm và dịch vụ đám mây được thiết kế để giúp bạn hiện thực hóa các giải pháp mới. Các nhà khoa học dữ liệu dành rất nhiều nỗ lực để khám phá và xử lý dữ liệu, thử nghiệm các thuật toán huấn luyện mô hình khác nhau để tạo ra các mô hình chính xác. Những công việc này tiêu tốn nhiều thời gian và thường sử dụng không hiệu quả phần cứng tính toán đắt đỏ.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) là một nền tảng dựa trên đám mây để xây dựng và vận hành các giải pháp học máy trên Azure. Nó bao gồm nhiều tính năng và khả năng giúp các nhà khoa học dữ liệu chuẩn bị dữ liệu, huấn luyện mô hình, xuất bản các dịch vụ dự đoán và giám sát việc sử dụng chúng. Quan trọng nhất, nó giúp tăng hiệu quả bằng cách tự động hóa nhiều công việc tốn thời gian liên quan đến huấn luyện mô hình; và cho phép sử dụng tài nguyên tính toán dựa trên đám mây có khả năng mở rộng hiệu quả, xử lý khối lượng dữ liệu lớn mà chỉ phát sinh chi phí khi thực sự sử dụng.
-
-Azure ML cung cấp tất cả các công cụ mà các nhà phát triển và nhà khoa học dữ liệu cần cho quy trình làm việc học máy của họ. Bao gồm:
-
-- **Azure Machine Learning Studio**: cổng web trong Azure Machine Learning cho các tùy chọn ít mã và không mã để huấn luyện mô hình, triển khai, tự động hóa, theo dõi và quản lý tài sản. Studio tích hợp với Azure Machine Learning SDK để mang lại trải nghiệm liền mạch.
-- **Jupyter Notebooks**: nhanh chóng tạo mẫu và kiểm tra các mô hình học máy.
-- **Azure Machine Learning Designer**: cho phép kéo-thả các module để xây dựng các thí nghiệm và triển khai pipeline trong môi trường ít mã.
-- **Giao diện học máy tự động (AutoML)**: tự động hóa các nhiệm vụ lặp lại trong phát triển mô hình học máy, cho phép xây dựng các mô hình với quy mô lớn, hiệu quả và năng suất cao, đồng thời duy trì chất lượng mô hình.
-- **Gắn nhãn dữ liệu**: công cụ học máy hỗ trợ tự động gắn nhãn dữ liệu.
-- **Tiện ích mở rộng học máy cho Visual Studio Code**: cung cấp môi trường phát triển đầy đủ tính năng để xây dựng và quản lý các dự án học máy.
-- **CLI học máy**: cung cấp các lệnh để quản lý tài nguyên Azure ML từ dòng lệnh.
-- **Tích hợp với các framework mã nguồn mở** như PyTorch, TensorFlow, Scikit-learn và nhiều hơn nữa để huấn luyện, triển khai và quản lý quy trình học máy từ đầu đến cuối.
-- **MLflow**: thư viện mã nguồn mở để quản lý vòng đời của các thí nghiệm học máy. **MLFlow Tracking** là một thành phần của MLflow ghi lại và theo dõi các chỉ số huấn luyện và các artifact mô hình, bất kể môi trường thí nghiệm của bạn.
-
-### 1.2 Dự án Dự đoán Suy tim:
-
-Không còn nghi ngờ gì rằng việc thực hiện và xây dựng các dự án là cách tốt nhất để kiểm tra kỹ năng và kiến thức của bạn. Trong bài học này, chúng ta sẽ khám phá hai cách khác nhau để xây dựng một dự án khoa học dữ liệu nhằm dự đoán các cơn suy tim trong Azure ML Studio, thông qua phương pháp Ít mã/Không mã và thông qua Azure ML SDK như được minh họa trong sơ đồ sau:
-
-![project-schema](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Mỗi cách đều có ưu và nhược điểm riêng. Phương pháp Ít mã/Không mã dễ bắt đầu hơn vì nó liên quan đến việc tương tác với giao diện đồ họa (GUI), không yêu cầu kiến thức lập trình trước. Phương pháp này cho phép kiểm tra nhanh tính khả thi của dự án và tạo POC (Bằng chứng về Khái niệm). Tuy nhiên, khi dự án phát triển và cần sẵn sàng cho sản xuất, việc tạo tài nguyên thông qua GUI không còn khả thi. Chúng ta cần tự động hóa mọi thứ bằng lập trình, từ việc tạo tài nguyên đến triển khai mô hình. Đây là lúc việc biết cách sử dụng Azure ML SDK trở nên quan trọng.
-
-|                   | Ít mã/Không mã | Azure ML SDK              |
-|-------------------|----------------|---------------------------|
-| Kiến thức lập trình | Không cần thiết | Cần thiết                 |
-| Thời gian phát triển | Nhanh và dễ dàng | Phụ thuộc vào kỹ năng lập trình |
-| Sẵn sàng sản xuất | Không           | Có                        |
-
-### 1.3 Bộ dữ liệu Suy tim:
-
-Các bệnh tim mạch (CVDs) là nguyên nhân gây tử vong hàng đầu trên toàn cầu, chiếm 31% tổng số ca tử vong trên thế giới. Các yếu tố nguy cơ môi trường và hành vi như sử dụng thuốc lá, chế độ ăn uống không lành mạnh và béo phì, ít vận động và sử dụng rượu bia có hại có thể được sử dụng làm đặc trưng cho các mô hình ước tính. Việc có thể ước tính xác suất phát triển CVD có thể rất hữu ích để ngăn ngừa các cơn suy tim ở những người có nguy cơ cao.
-
-Kaggle đã cung cấp một [bộ dữ liệu Suy tim](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data) công khai mà chúng ta sẽ sử dụng cho dự án này. Bạn có thể tải bộ dữ liệu ngay bây giờ. Đây là một bộ dữ liệu dạng bảng với 13 cột (12 đặc trưng và 1 biến mục tiêu) và 299 hàng.
-
-|    | Tên biến                 | Loại dữ liệu     | Mô tả                                                   | Ví dụ             |
-|----|---------------------------|------------------|---------------------------------------------------------|-------------------|
-| 1  | age                       | số               | Tuổi của bệnh nhân                                      | 25                |
-| 2  | anaemia                   | boolean          | Giảm số lượng hồng cầu hoặc hemoglobin                  | 0 hoặc 1          |
-| 3  | creatinine_phosphokinase  | số               | Mức độ enzyme CPK trong máu                            | 542               |
-| 4  | diabetes                  | boolean          | Bệnh nhân có bị tiểu đường không                       | 0 hoặc 1          |
-| 5  | ejection_fraction         | số               | Tỷ lệ phần trăm máu rời khỏi tim trong mỗi lần co bóp  | 45                |
-| 6  | high_blood_pressure       | boolean          | Bệnh nhân có bị cao huyết áp không                     | 0 hoặc 1          |
-| 7  | platelets                 | số               | Số lượng tiểu cầu trong máu                            | 149000            |
-| 8  | serum_creatinine          | số               | Mức độ creatinine huyết thanh trong máu                | 0.5               |
-| 9  | serum_sodium              | số               | Mức độ natri huyết thanh trong máu                     | jun               |
-| 10 | sex                       | boolean          | Giới tính (nữ hoặc nam)                                | 0 hoặc 1          |
-| 11 | smoking                   | boolean          | Bệnh nhân có hút thuốc không                           | 0 hoặc 1          |
-| 12 | time                      | số               | Thời gian theo dõi (ngày)                              | 4                 |
-|----|---------------------------|------------------|---------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Mục tiêu]    | boolean          | Bệnh nhân có tử vong trong thời gian theo dõi không    | 0 hoặc 1          |
-
-Khi bạn đã có bộ dữ liệu, chúng ta có thể bắt đầu dự án trong Azure.
-
-## 2. Huấn luyện mô hình Ít mã/Không mã trong Azure ML Studio
-### 2.1 Tạo một không gian làm việc Azure ML
-Để huấn luyện một mô hình trong Azure ML, trước tiên bạn cần tạo một không gian làm việc Azure ML. Không gian làm việc là tài nguyên cấp cao nhất cho Azure Machine Learning, cung cấp một nơi tập trung để làm việc với tất cả các artifact bạn tạo khi sử dụng Azure Machine Learning. Không gian làm việc lưu giữ lịch sử của tất cả các lần huấn luyện, bao gồm nhật ký, chỉ số, đầu ra và ảnh chụp nhanh của các script của bạn. Bạn sử dụng thông tin này để xác định lần huấn luyện nào tạo ra mô hình tốt nhất. [Tìm hiểu thêm](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-Chúng tôi khuyến nghị bạn sử dụng trình duyệt mới nhất tương thích với hệ điều hành của bạn. Các trình duyệt sau được hỗ trợ:
-
-- Microsoft Edge (Phiên bản mới nhất của Microsoft Edge, không phải Microsoft Edge cũ)
-- Safari (phiên bản mới nhất, chỉ dành cho Mac)
-- Chrome (phiên bản mới nhất)
-- Firefox (phiên bản mới nhất)
-
-Để sử dụng Azure Machine Learning, hãy tạo một không gian làm việc trong đăng ký Azure của bạn. Sau đó, bạn có thể sử dụng không gian làm việc này để quản lý dữ liệu, tài nguyên tính toán, mã, mô hình và các artifact khác liên quan đến khối lượng công việc học máy của bạn.
-
-> **_LƯU Ý:_** Đăng ký Azure của bạn sẽ bị tính một khoản phí nhỏ cho việc lưu trữ dữ liệu miễn là không gian làm việc Azure Machine Learning tồn tại trong đăng ký của bạn, vì vậy chúng tôi khuyến nghị bạn xóa không gian làm việc Azure Machine Learning khi không còn sử dụng.
-
-1. Đăng nhập vào [cổng Azure](https://ms.portal.azure.com/) bằng thông tin đăng nhập Microsoft liên kết với đăng ký Azure của bạn.
-2. Chọn **＋Tạo tài nguyên**
-   
-   ![workspace-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Tìm kiếm Machine Learning và chọn ô Machine Learning
-
-   ![workspace-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   Nhấn nút tạo
-
-   ![workspace-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Điền các cài đặt như sau:
-   - Đăng ký: Đăng ký Azure của bạn
-   - Nhóm tài nguyên: Tạo hoặc chọn một nhóm tài nguyên
-   - Tên không gian làm việc: Nhập một tên duy nhất cho không gian làm việc của bạn
-   - Khu vực: Chọn khu vực địa lý gần bạn nhất
-   - Tài khoản lưu trữ: Lưu ý tài khoản lưu trữ mới mặc định sẽ được tạo cho không gian làm việc của bạn
-   - Key vault: Lưu ý key vault mới mặc định sẽ được tạo cho không gian làm việc của bạn
-   - Application insights: Lưu ý tài nguyên application insights mới mặc định sẽ được tạo cho không gian làm việc của bạn
-   - Container registry: Không (một cái sẽ được tạo tự động lần đầu tiên bạn triển khai mô hình vào container)
-
-    ![workspace-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - Nhấn nút tạo + xem lại và sau đó nhấn nút tạo
-3. Chờ không gian làm việc của bạn được tạo (có thể mất vài phút). Sau đó, truy cập vào nó trong cổng. Bạn có thể tìm thấy nó thông qua dịch vụ Azure Machine Learning.
-4. Trên trang Tổng quan của không gian làm việc của bạn, khởi chạy Azure Machine Learning studio (hoặc mở một tab trình duyệt mới và điều hướng đến https://ml.azure.com), và đăng nhập vào Azure Machine Learning studio bằng tài khoản Microsoft của bạn. Nếu được nhắc, chọn thư mục và đăng ký Azure của bạn, và không gian làm việc Azure Machine Learning của bạn.
-   
-![workspace-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. Trong Azure Machine Learning studio, bật biểu tượng ☰ ở góc trên bên trái để xem các trang khác nhau trong giao diện. Bạn có thể sử dụng các trang này để quản lý các tài nguyên trong không gian làm việc của mình.
-
-![workspace-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-Bạn có thể quản lý không gian làm việc của mình bằng cổng Azure, nhưng đối với các nhà khoa học dữ liệu và kỹ sư vận hành học máy, Azure Machine Learning Studio cung cấp một giao diện người dùng tập trung hơn để quản lý các tài nguyên không gian làm việc.
-
-### 2.2 Tài nguyên tính toán
-
-Tài nguyên tính toán là các tài nguyên dựa trên đám mây mà bạn có thể sử dụng để chạy các quy trình huấn luyện mô hình và khám phá dữ liệu. Có bốn loại tài nguyên tính toán bạn có thể tạo:
-
-- **Compute Instances**: Các máy trạm phát triển mà các nhà khoa học dữ liệu có thể sử dụng để làm việc với dữ liệu và mô hình. Điều này bao gồm việc tạo một Máy ảo (VM) và khởi chạy một phiên bản notebook. Bạn có thể huấn luyện mô hình bằng cách gọi một cụm tính toán từ notebook.
-- **Compute Clusters**: Các cụm VM có khả năng mở rộng để xử lý mã thí nghiệm theo yêu cầu. Bạn sẽ cần nó khi huấn luyện mô hình. Các cụm tính toán cũng có thể sử dụng các tài nguyên GPU hoặc CPU chuyên dụng.
-- **Inference Clusters**: Các mục tiêu triển khai cho các dịch vụ dự đoán sử dụng mô hình đã huấn luyện của bạn.
-- **Attached Compute**: Liên kết với các tài nguyên tính toán Azure hiện có, chẳng hạn như Máy Ảo hoặc các cụm Azure Databricks.
-
-#### 2.2.1 Lựa chọn các tùy chọn phù hợp cho tài nguyên tính toán của bạn
-
-Một số yếu tố quan trọng cần xem xét khi tạo tài nguyên tính toán, và những lựa chọn này có thể là các quyết định quan trọng.
-
-**Bạn cần CPU hay GPU?**
-
-CPU (Bộ xử lý trung tâm) là mạch điện tử thực hiện các lệnh trong một chương trình máy tính. GPU (Bộ xử lý đồ họa) là một mạch điện tử chuyên dụng có thể thực thi mã liên quan đến đồ họa với tốc độ rất cao.
-
-Sự khác biệt chính giữa kiến trúc CPU và GPU là CPU được thiết kế để xử lý nhiều loại tác vụ nhanh chóng (được đo bằng tốc độ xung nhịp CPU), nhưng bị giới hạn về mức độ đồng thời của các tác vụ có thể chạy. GPU được thiết kế cho tính toán song song và do đó tốt hơn nhiều trong các tác vụ học sâu.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Ít tốn kém hơn                          | Đắt đỏ hơn                  |
-| Mức độ đồng thời thấp hơn               | Mức độ đồng thời cao hơn    |
-| Chậm hơn trong việc huấn luyện mô hình học sâu | Tối ưu cho học sâu          |
-
-**Kích thước cụm**
-
-Cụm lớn hơn sẽ đắt hơn nhưng sẽ mang lại khả năng phản hồi tốt hơn. Vì vậy, nếu bạn có thời gian nhưng không đủ tiền, bạn nên bắt đầu với một cụm nhỏ. Ngược lại, nếu bạn có tiền nhưng không có nhiều thời gian, bạn nên bắt đầu với một cụm lớn hơn.
-
-**Kích thước VM**
-
-Tùy thuộc vào các ràng buộc về thời gian và ngân sách, bạn có thể thay đổi kích thước RAM, ổ đĩa, số lõi và tốc độ xung nhịp. Tăng tất cả các thông số này sẽ tốn kém hơn, nhưng sẽ mang lại hiệu suất tốt hơn.
-
-**Phiên bản chuyên dụng hay ưu tiên thấp?**
-
-Phiên bản ưu tiên thấp có nghĩa là có thể bị gián đoạn: về cơ bản, Microsoft Azure có thể lấy các tài nguyên đó và gán chúng cho một tác vụ khác, do đó làm gián đoạn công việc. Phiên bản chuyên dụng, hoặc không bị gián đoạn, có nghĩa là công việc sẽ không bao giờ bị dừng mà không có sự cho phép của bạn. Đây là một yếu tố khác cần cân nhắc giữa thời gian và tiền bạc, vì các phiên bản có thể bị gián đoạn rẻ hơn so với các phiên bản chuyên dụng.
-
-#### 2.2.2 Tạo một cụm tính toán
-
-Trong [Azure ML workspace](https://ml.azure.com/) mà chúng ta đã tạo trước đó, vào phần Compute và bạn sẽ thấy các tài nguyên tính toán khác nhau mà chúng ta vừa thảo luận (ví dụ: compute instances, compute clusters, inference clusters và attached compute). Đối với dự án này, chúng ta sẽ cần một cụm tính toán để huấn luyện mô hình. Trong Studio, nhấp vào menu "Compute", sau đó tab "Compute cluster" và nhấp vào nút "+ New" để tạo một cụm tính toán.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Chọn các tùy chọn của bạn: Dedicated vs Low priority, CPU hoặc GPU, kích thước VM và số lõi (bạn có thể giữ các cài đặt mặc định cho dự án này).
-2. Nhấp vào nút Next.
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Đặt tên cho cụm tính toán.
-4. Chọn các tùy chọn của bạn: Số lượng nút tối thiểu/tối đa, số giây không hoạt động trước khi giảm quy mô, truy cập SSH. Lưu ý rằng nếu số lượng nút tối thiểu là 0, bạn sẽ tiết kiệm tiền khi cụm không hoạt động. Lưu ý rằng số lượng nút tối đa càng cao, thời gian huấn luyện sẽ càng ngắn. Số lượng nút tối đa được khuyến nghị là 3.  
-5. Nhấp vào nút "Create". Bước này có thể mất vài phút.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Tuyệt vời! Bây giờ chúng ta đã có một cụm tính toán, chúng ta cần tải dữ liệu lên Azure ML Studio.
-
-### 2.3 Tải tập dữ liệu
-
-1. Trong [Azure ML workspace](https://ml.azure.com/) mà chúng ta đã tạo trước đó, nhấp vào "Datasets" trong menu bên trái và nhấp vào nút "+ Create dataset" để tạo một tập dữ liệu. Chọn tùy chọn "From local files" và chọn tập dữ liệu Kaggle mà chúng ta đã tải xuống trước đó.
-   
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Đặt tên, loại và mô tả cho tập dữ liệu của bạn. Nhấp vào Next. Tải dữ liệu từ các tệp. Nhấp vào Next.
-   
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. Trong Schema, thay đổi kiểu dữ liệu thành Boolean cho các đặc điểm sau: anaemia, diabetes, high blood pressure, sex, smoking, và DEATH_EVENT. Nhấp vào Next và nhấp vào Create.
-   
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Tuyệt vời! Bây giờ tập dữ liệu đã sẵn sàng và cụm tính toán đã được tạo, chúng ta có thể bắt đầu huấn luyện mô hình!
-
-### 2.4 Huấn luyện Low code/No code với AutoML
-
-Phát triển mô hình học máy truyền thống tiêu tốn nhiều tài nguyên, đòi hỏi kiến thức chuyên môn đáng kể và thời gian để tạo và so sánh hàng chục mô hình. Học máy tự động (AutoML) là quá trình tự động hóa các tác vụ lặp đi lặp lại và tốn thời gian trong phát triển mô hình học máy. Nó cho phép các nhà khoa học dữ liệu, nhà phân tích và nhà phát triển xây dựng các mô hình ML với quy mô lớn, hiệu quả và năng suất cao, đồng thời duy trì chất lượng mô hình. Nó giảm thời gian để có được các mô hình ML sẵn sàng cho sản xuất, với sự dễ dàng và hiệu quả cao. [Tìm hiểu thêm](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. Trong [Azure ML workspace](https://ml.azure.com/) mà chúng ta đã tạo trước đó, nhấp vào "Automated ML" trong menu bên trái và chọn tập dữ liệu bạn vừa tải lên. Nhấp vào Next.
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Nhập tên thử nghiệm mới, cột mục tiêu (DEATH_EVENT) và cụm tính toán mà chúng ta đã tạo. Nhấp vào Next.
-   
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. Chọn "Classification" và nhấp vào Finish. Bước này có thể mất từ 30 phút đến 1 giờ, tùy thuộc vào kích thước cụm tính toán của bạn.
-    
-    ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. Khi quá trình chạy hoàn tất, nhấp vào tab "Automated ML", nhấp vào lần chạy của bạn và nhấp vào thuật toán trong thẻ "Best model summary".
-    
-    ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Tại đây, bạn có thể xem mô tả chi tiết về mô hình tốt nhất mà AutoML đã tạo ra. Bạn cũng có thể khám phá các mô hình khác được tạo trong tab Models. Dành vài phút để khám phá các mô hình trong nút Explanations (preview). Sau khi bạn đã chọn mô hình muốn sử dụng (ở đây chúng ta sẽ chọn mô hình tốt nhất được AutoML chọn), chúng ta sẽ xem cách triển khai nó.
-
-## 3. Triển khai mô hình Low code/No code và tiêu thụ endpoint
-### 3.1 Triển khai mô hình
-
-Giao diện học máy tự động cho phép bạn triển khai mô hình tốt nhất dưới dạng dịch vụ web chỉ trong vài bước. Triển khai là tích hợp mô hình để nó có thể đưa ra dự đoán dựa trên dữ liệu mới và xác định các khu vực tiềm năng. Đối với dự án này, triển khai thành dịch vụ web có nghĩa là các ứng dụng y tế sẽ có thể sử dụng mô hình để đưa ra dự đoán trực tiếp về nguy cơ bệnh nhân bị đau tim.
-
-Trong mô tả mô hình tốt nhất, nhấp vào nút "Deploy".
-    
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Đặt tên, mô tả, loại tính toán (Azure Container Instance), bật xác thực và nhấp vào Deploy. Bước này có thể mất khoảng 20 phút để hoàn thành. Quá trình triển khai bao gồm nhiều bước như đăng ký mô hình, tạo tài nguyên và cấu hình chúng cho dịch vụ web. Một thông báo trạng thái xuất hiện dưới Deploy status. Chọn Refresh định kỳ để kiểm tra trạng thái triển khai. Khi trạng thái là "Healthy", nghĩa là đã triển khai và đang chạy.
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. Khi đã triển khai xong, nhấp vào tab Endpoint và nhấp vào endpoint bạn vừa triển khai. Tại đây, bạn có thể tìm thấy tất cả các chi tiết cần biết về endpoint.
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Tuyệt vời! Bây giờ chúng ta đã có một mô hình được triển khai, chúng ta có thể bắt đầu tiêu thụ endpoint.
-
-### 3.2 Tiêu thụ endpoint
-
-Nhấp vào tab "Consume". Tại đây, bạn có thể tìm thấy REST endpoint và một tập lệnh Python trong tùy chọn tiêu thụ. Dành thời gian để đọc mã Python.
-
-Tập lệnh này có thể được chạy trực tiếp từ máy cục bộ của bạn và sẽ tiêu thụ endpoint của bạn.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Dành một chút thời gian để kiểm tra hai dòng mã này:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Khoa học dữ liệu trên đám mây: phương pháp ít mã/không mã
+
+## Giới thiệu
+
+Bạn đã thực hành thu thập, phân tích và truyền đạt dữ liệu. Bây giờ hãy áp dụng những
+quyết định tương tự trong **Azure Machine Learning Studio** để cấu hình một thử nghiệm AutoML dạng bảng
+cổ điển. AutoML thử các thuật toán và thiết lập; bạn vẫn
+quyết định liệu dữ liệu, mục tiêu và đánh giá có phù hợp hay không.
+
+Có thể hoàn tất khâu chuẩn bị cục bộ mà không cần tài khoản Azure. Việc huấn luyện và
+triển khai tùy chọn sử dụng tài nguyên trả phí và cần được cho phép rõ ràng.
+Việc tạo dữ liệu, huấn luyện có giới hạn, kiểm tra kết quả và đăng ký mô hình đã
+được kiểm tra đầy đủ trên trình duyệt. Tính năng phục vụ tùy chọn đã vượt qua các kiểm tra SDK và HTTPS,
+nhưng bảng Test của trình duyệt báo lỗi mạng. Bản ghi triển khai và
+xác thực bên dưới giải thích giới hạn này. Nhãn giao diện có thể khác; hãy dùng các
+hướng dẫn chính thức được liên kết và ghi lại điểm khác biệt thay vì đoán khi thực hiện
+thao tác trả phí.
+
+[Bài kiểm tra trước buổi học](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Mục tiêu học tập
+
+Bạn sẽ mô tả một bài toán phân loại, kiểm tra một tài sản dữ liệu có phiên bản,
+cấu hình một lượt tìm kiếm AutoML nhỏ và diễn giải kết quả xác thực. Những
+kỹ năng này có thể áp dụng cho quy trình SDK Python v2 trong bài 19 trên cùng nền tảng.
+
+Bạn cũng sẽ học cách tách biệt việc huấn luyện với suy luận tùy chọn và lưu lại
+bản ghi dọn dẹp. Một thao tác giao diện thành công không chứng minh mô hình
+an toàn hoặc hữu ích cho nhóm đối tượng dự kiến.
+
+## Nền tảng khái niệm
+
+Một **thử nghiệm** nhóm các công việc huấn luyện có liên quan. Một **công việc** là một lượt chạy cụ thể,
+còn các **công việc con** là những lần thử nghiệm các mô hình khác nhau. Một **tài
+sản dữ liệu** đặt tên cho tập dữ liệu và phiên bản để bạn có thể truy dấu đầu vào sau này.
+
+Ví dụ của chúng ta sử dụng bộ dữ liệu lịch sử Heart Failure Clinical Records.
+`DEATH_EVENT` là tử vong trong thời gian theo dõi ở những bệnh nhân đã bị suy tim
+—không phải đau tim hay khởi phát suy tim. Đây chỉ là bài tập học tập, không phải
+dịch vụ dự đoán y tế. Thời gian theo dõi không đồng nhất, nhóm bệnh nhân nhỏ, và
+bài tập phân loại nhị phân không thay thế cho phân tích sống còn
+hoặc xác thực lâm sàng.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-Biến `url` là REST endpoint được tìm thấy trong tab consume và biến `api_key` là khóa chính cũng được tìm thấy trong tab consume (chỉ trong trường hợp bạn đã bật xác thực). Đây là cách tập lệnh có thể tiêu thụ endpoint.
 
-18. Khi chạy tập lệnh, bạn sẽ thấy đầu ra sau:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-Điều này có nghĩa là dự đoán về nguy cơ suy tim cho dữ liệu được cung cấp là đúng. Điều này hợp lý vì nếu bạn nhìn kỹ hơn vào dữ liệu được tạo tự động trong tập lệnh, mọi thứ đều ở mức 0 và sai theo mặc định. Bạn có thể thay đổi dữ liệu với mẫu đầu vào sau:
+## 1. Tìm hiểu và chuẩn bị dữ liệu
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Trước tiên, hãy xác định những gì sẽ có sẵn tại thời điểm đưa ra dự đoán. Trong bài
+tập này, chúng ta dùng các phép đo ban đầu và loại trừ thời lượng theo dõi `time`.
+Việc đưa vào một phép đo chỉ được biết đến về sau được gọi là **rò rỉ dữ liệu tại thời điểm
+dự đoán**: điều này có thể khiến kết quả xác thực trông tốt hơn mà không giúp ích cho dự đoán thực tế.
+
+Tệp CSV gốc có 13 cột sau. Giữ các cột nhị phân dạng số ở dạng 0/1;
+và 1; không tùy tiện chuyển chúng thành chuỗi hoặc giá trị Boolean JSON giữa
+khâu huấn luyện và suy luận.
+
+| Cột | Ý nghĩa / đơn vị |
+| --- | --- |
+| `age` | Tuổi tính bằng năm |
+| `anaemia` | Suy giảm hồng cầu hoặc hemoglobin, mã hóa 0/1 |
+| `creatinine_phosphokinase` | Mức enzyme CPK, mcg/L theo mô tả nguồn |
+| `diabetes` | Chỉ báo bệnh tiểu đường, 0/1 |
+| `ejection_fraction` | Tỷ lệ máu được tim bơm ra trong mỗi lần co bóp |
+| `high_blood_pressure` | Chỉ báo tăng huyết áp, 0/1 |
+| `platelets` | Tiểu cầu, kiloplatelet/mL theo mô tả nguồn |
+| `serum_creatinine` | Creatinine huyết thanh, mg/dL |
+| `serum_sodium` | Natri huyết thanh, mEq/L |
+| `sex` | Mã hóa giới tính nhị phân của nguồn; không suy diễn thành một định nghĩa giới toàn diện |
+| `smoking` | Chỉ báo hút thuốc, 0/1 |
+| `time` | Thời gian theo dõi tính bằng ngày; loại khỏi các biến dự đoán ban đầu |
+| `DEATH_EVENT` | Tử vong trong thời gian theo dõi, 0/1; mục tiêu, không bao giờ là đặc trưng đầu vào |
+
+Sử dụng [bộ dữ liệu UCI](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([tệp ZIP tải xuống](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+Bản [sao lưu trên Kaggle](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+chỉ là nguồn thay thế nếu CSV khớp với mã checksum bên dưới.
+Giữ nguyên thông tin ghi công theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+và trích dẫn nguồn: Chicco và Jurman (2020), *Học máy có thể dự đoán
+khả năng sống còn của bệnh nhân suy tim chỉ từ creatinine huyết thanh và phân suất tống
+máu*. Nhóm bệnh nhân lâm sàng ban đầu được mô tả trong tài liệu
+bộ dữ liệu được liên kết. Tiêu đề bài báo không phải là sự chứng thực lâm sàng.
+
+Nguồn đã kiểm tra có **299 hàng, 203 nhãn mục tiêu bằng 0 và 96 nhãn bằng 1**. Mã SHA-256 của tệp CSV
+là:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Làm theo [hướng dẫn chuẩn bị cục bộ trong bài 19](../19-Azure/README.md#acquire-and-prepare-the-data)
+để có đúng phần chia gồm 239 hàng huấn luyện và/60 hàng kiểm tra. Chạy trình trợ giúp cục bộ nhỏ đó
+là bước chuẩn bị tùy chọn cho bài học ít mã này, không phải huấn luyện bằng Azure SDK.
+Giảng viên có thể cung cấp các thư mục đã chuẩn bị và tệp kê khai cho học viên
+muốn dùng hoàn toàn giao diện người dùng. Đừng âm thầm thay bằng một
+bộ dữ liệu chưa được xác minh.
+
+Chỉ tải lên thư mục `artifacts/train` mà thôi. Thư mục chứa `records.csv`, cùng với 11
+biến dự đoán ban đầu và `DEATH_EVENT`, và một tệp `MLTable` . `MLTable` là một
+tệp văn bản nhỏ chứa hướng dẫn đọc: tệp này nêu tên CSV, dấu phân cách,
+mã hóa, tiêu đề và kiểu số nguyên của `DEATH_EVENT`. Văn bản CSV không chứa
+kiểu cột. Nếu không chuyển đổi rõ ràng sang số nguyên, Studio có thể suy ra nhãn thập phân
+và từ chối chúng cho tác vụ phân loại, ngay cả khi mọi giá trị đều là 0 hoặc 1.
+Quy trình **Table (mltable)** của Studio yêu cầu tệp này nằm cùng dữ liệu;
+chỉ tải CSV lên là chưa đủ.
+
+Kiểm tra để bảo đảm thư mục này chỉ chứa hai tệp đó và `time` đã được
+xóa khỏi CSV. Giữ `artifacts/test/records.csv` và `request.json` cục bộ
+để đánh giá cuối cùng. Có 19 trường hợp dương tính trong tập kiểm tra. Đừng tải lên toàn bộ thư mục
+artifacts, vì như vậy sẽ trộn lẫn các hàng huấn luyện và kiểm tra.
+
+## 2. Cấu hình thử nghiệm nhỏ trong Studio
+
+Trước khi vào Studio, hãy thống nhất về workspace hiện có, gói đăng ký/tài nguyên
+group, khu vực, quyền đã được quản trị viên phê duyệt, hạn mức CPU, ngân sách
+và người phụ trách dọn dẹp. Đừng tạo workspace hoặc yêu cầu vai trò Owner rộng
+chỉ để vượt qua lỗi quyền. Gói đăng ký hoặc khoản tín dụng không
+đảm bảo thử nghiệm này miễn phí.
+
+Chỉ đăng nhập vào [Azure Machine Learning Studio](https://ml.azure.com) sau khi có
+phê duyệt. Hướng dẫn chính thức [dành cho quy trình không mã](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+mô tả các màn hình tạo công việc nhưng sử dụng **một bộ dữ liệu khác**. Một số ví dụ triển khai trên
+trang đó vẫn mô tả ACI/với xác thực bị tắt
+khi phục vụ; **đừng dùng các thiết lập đó ở đây**. Việc triển khai tùy chọn của chúng ta tuân theo
+hướng dẫn endpoint MLflow được quản lý hiện hành.
+
+Dùng trình duyệt đầy đủ để đăng nhập tương tác và hoàn tất mọi yêu cầu Windows Hello,
+khóa bảo mật hoặc xác thực đa yếu tố tại đó. Kiểm tra **Hồ sơ** và **Chuyển
+thư mục** để bảo đảm trình duyệt dùng đúng tài khoản, thư mục và gói đăng ký đã được phê duyệt.
+Xác thực Azure CLI là riêng biệt: phiên CLI hoạt động tốt không xác nhận
+Studio đang sử dụng tài khoản nào.
+
+1. Chọn workspace đã được phê duyệt. Đi tới **Tác giả → ML tự động → Mới
+   công việc ML tự động**. Trình hướng dẫn đã kiểm tra nhóm các thiết lập dưới **Phương thức
+   huấn luyện**, **Thiết lập cơ bản**, **Loại tác vụ và dữ liệu**, **Thiết lập tác vụ**,
+   **Tính toán** và **Xem lại**. Chọn huấn luyện tự động nếu được hỏi về phương thức.
+2. Trong phần **Thiết lập cơ bản**, đặt tên thử nghiệm, chẳng hạn `heart-failure-education`
+   và đặt cho công việc một tên duy nhất để ghi lại.
+3. Trong phần **Loại tác vụ và dữ liệu**, hãy chọn **Phân loại**. Với tài sản mới,
+   chọn **Tạo** và đặt tên là `heart-failure-baseline-studio`. Nếu tên đó
+   đã tồn tại, hãy để trình hướng dẫn công việc mở và mở danh sách **Dữ liệu**
+   của workspace trong một thẻ trình duyệt khác. Chọn tài sản hiện có và chọn
+   **Phiên bản mới** thay vì tạo một tên trùng lặp. Dù theo quy trình nào, hãy giữ
+   **Table (mltable)** làm loại tài sản, sau đó chọn **Từ tệp cục bộ**.
+4. Chọn datastore đã được phê duyệt, sau đó **Tải thư mục lên** và chỉ chọn
+   `artifacts/train`. Tệp `MLTable` phải tham chiếu đến `./records.csv` với dấu phẩy làm
+   dấu phân cách, mã hóa UTF-8, tiêu đề ở hàng đầu tiên và chuyển đổi sang số nguyên cho
+   `DEATH_EVENT`; trình trợ giúp chuẩn bị sẽ ghi các thiết lập này. Xác nhận cả hai
+   tệp tải lên hoàn tất, và
+   **Ghi đè nếu đã tồn tại** được tắt. Quy trình này dùng `MLTable`
+   hướng dẫn đọc thay vì một màn hình định dạng CSV riêng.
+5. Xem lại và tạo tài sản. Tài sản mới bắt đầu ở phiên bản `1`; một lần sửa
+   sẽ tạo phiên bản mới. Ghi lại loại, ID và phiên bản. Quay lại trình hướng dẫn
+   công việc, **Làm mới** danh sách dữ liệu rồi chọn lại tài sản một cách rõ ràng:
+   chỉ làm mới có thể vẫn giữ lựa chọn trước đó. Đừng ghi đè các tệp
+   đang làm nền tảng cho phiên bản trước. Tên riêng biệt giúp tránh nhầm với MLTable của bài 19.
+   `heart-failure-baseline-train:1` Kiểm tra tệp nguồn có 239 hàng
+   và 12 cột số, gồm cả hai lớp mục tiêu và không có `time`, rồi kiểm tra
+   các cột Studio đọc được trước khi huấn luyện.
+6. Chọn `DEATH_EVENT` làm mục tiêu và kiểm tra Studio báo kiểu số nguyên,
+   không phải **Số thập phân**. Chọn **AUCWeighted** làm chỉ số chính
+   (Cách viết trong SDK: `AUC_weighted`). Chọn **Xác thực chéo k-fold** và đặt
+   **Số lần xác thực chéo** thành **3**. Thay đổi lựa chọn dữ liệu có thể
+   đặt lại trường này, vì vậy hãy kiểm tra lại trước khi gửi. Để **Dữ liệu kiểm tra** ở trạng thái
+   **Không**; đừng dùng tệp kiểm tra được giữ riêng để chọn mô hình.
+7. Mở **Xem cài đặt cấu hình bổ sung**. Bỏ chọn **Giải thích mô hình
+   tốt nhất** và **Bật xếp chồng tổ hợp**. Tắt **Sử dụng tất cả
+   mô hình được hỗ trợ**, rồi chọn **LogisticRegression** và **RandomForest** trong
+   **Các mô hình được phép**. Để trống tùy chọn **Nhãn lớp dương** để
+   tự động chọn. Đây là thiết lập mô hình, không phải trường đăng nhập: hãy đóng
+   các gợi ý của trình quản lý mật khẩu và xóa mọi thông tin tài khoản được tự điền.
+   Lưu các thiết lập này. Ghi lại danh sách chặn tương đương nếu giao diện
+   cung cấp lựa chọn đó.
+8. Mở rộng **Giới hạn**. Đặt **Số lần thử tối đa** thành **3**, **Số lần thử đồng thời tối đa**
+   thành **1**, **Số nút tối đa** thành **1**, **Thời gian chờ thử nghiệm (phút)** thành **20**
+   và **Thời gian chờ mỗi vòng lặp (phút)** thành **15**. Giao diện Studio đã kiểm tra
+   từ chối thời gian chờ mỗi vòng lặp dưới 15 phút; đừng sao chép giới hạn năm phút trong ví dụ SDK
+   vào trường này. Kiểm tra thông báo xác thực ngay trên giao diện
+   trước khi tiếp tục.
+9. Chọn một cụm máy tính **CPU đã được phê duyệt**, tối thiểu **0**, tối đa **1** một nút,
+   với thời gian **120 giây** trước khi tự động thu nhỏ khi nhàn rỗi. Đừng dùng một phiên bản máy tính
+   luôn chạy hoặc các giá trị mặc định serverless chưa được xem xét. Chỉ chọn SKU thực tế
+   sau khi kiểm tra bộ nhớ, giá, khả năng cung cấp theo khu vực và hạn mức.
+10. Xem lại toàn bộ thiết lập trước khi **Gửi công việc huấn luyện**. Nếu giao diện hiện tại không thể
+    thể hiện các giới hạn, hãy dừng trước khi gửi và dùng cấu hình SDK v2 rõ ràng
+    trong bài 19 thay vì chấp nhận các giá trị mặc định không giới hạn.
+
+Giao diện Studio đã kiểm tra có nút bật/tắt stacking nhưng không có nút voting riêng.
+Cả hai phương thức đều kết hợp các mô hình đã huấn luyện; chỉ tắt stacking không
+chứng minh rằng voting đã bị tắt. Một công việc tổ hợp voting có thể bổ sung công việc sau
+các lượt tìm kiếm. Cấu hình SDK trong bài 19 tắt rõ ràng cả hai phương thức và
+dùng thời gian chờ năm phút cho mỗi lượt thử. Hãy chọn cấu hình phù hợp với
+ngân sách đã được phê duyệt, thay vì xem hai cấu hình này là giống hệt nhau.
+
+Theo dõi công việc và chi phí. Nếu đã đến giới hạn thời gian thực 30 phút mà lượt chạy vẫn chưa hoàn tất,
+hãy hủy trong Studio, xác minh việc hủy rồi dọn dẹp. Thời gian chờ tìm kiếm không phải
+giới hạn chi tiêu cứng: cấp phát tài nguyên, giải thích và các thao tác khác có thể làm tăng thời gian
+và chi phí. Ngân sách nhỏ có thể kết thúc hợp lệ mà không tạo được mô hình thành công.
+
+## 3. Kiểm tra kết quả, không chỉ bảng xếp hạng
+
+Sau khi công việc cha đạt trạng thái **Hoàn tất**, hãy mở **Mô hình + công việc con** và kiểm tra
+lượt thử được chọn trong **Chỉ số**. Ghi lại ID công việc cha và con, phiên bản dữ liệu
+huấn luyện, phiên bản môi trường đã phân giải, chỉ số và phương pháp xác thực.
+Xem xét ma trận nhầm lẫn và khả năng thu hồi theo từng lớp, cũng như AUC.
+
+“Tốt nhất” nghĩa là tốt nhất trong số các lượt thử đã thực hiện theo chỉ số này—không phải tốt nhất có thể,
+không thiên lệch hay hợp lệ về lâm sàng. Các giải thích đặc trưng mô tả hành vi của mô hình đã khớp,
+không phải quan hệ nhân quả. Tạo phần giải thích là công việc tùy chọn,
+được cấp ngân sách riêng.
+
+Trong phần của công việc con đã chọn **Đầu ra + nhật ký**, hãy tìm thư mục mô hình MLflow
+có chứa `MLmodel`, chữ ký của mô hình, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` và mô hình đã lưu. Đọc siêu dữ liệu thời gian chạy bên cạnh
+tên đặc trưng; môi trường thời gian chạy huấn luyện khác với môi trường Python
+cục bộ của bạn.
+
+Mở thanh công cụ của công việc con **Thêm lệnh → Đăng ký mô hình**. Chọn đầu ra có tên
+chứa thư mục đó, xác nhận loại **MLflow** và nhập tên cùng phiên bản
+mô hình. Xem lại trước khi **Đăng ký**. Theo liên kết thành công và kiểm tra
+loại, phiên bản và liên kết **Công việc tạo ra** của mô hình có khớp với công việc con đã chọn hay không.
+Nếu thiếu các tạo phẩm, hãy điều tra công việc thay vì chọn một
+pickle ngẫu nhiên. So sánh với
+[hướng dẫn đăng ký chính thức](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4. Triển khai HTTPS tùy chọn và dọn dẹp
+
+Bạn có thể hoàn thành bài học mà không cần để dịch vụ web tiếp tục chạy.
+Việc triển khai là tùy chọn và có hạn mức/quyền/và kiểm soát ngân sách riêng.
+Các phiên bản trực tuyến được quản lý có thể tính phí ngay cả khi không có yêu cầu nào được gửi đến.
+
+Để thử suy luận, hãy dùng **Điểm cuối → Điểm cuối thời gian thực → Tạo** và chọn
+mô hình MLflow đã đăng ký. Chọn **Tùy chọn khác** thay vì gửi ngay
+bảng triển khai nhanh: mặc định được đánh dấu là ba phiên bản.
+Trong **Điểm cuối**, hãy chọn tên duy nhất, **Được quản lý** điện toán và **Microsoft Entra
+dựa trên mã thông báo (Azure AD)** xác thực (`aad_token`). Xác minh rằng
+danh tính đang đăng nhập có quyền chấm điểm. Xem lại các thiết đặt triển khai và điện toán,
+bao gồm chính xác một phiên bản phục vụ đã được phê duyệt, trước khi gửi bất kỳ yêu cầu nào.
+
+Tính năng triển khai không cần mã của MLflow có thể tạo môi trường chấm điểm từ mô hình.
+Hãy xem lại các phần phụ thuộc và nguồn gói đã được tổ chức phê duyệt trước khi
+cho phép tạo bản dựng. Thay vào đó, Bài học 19 cung cấp một môi trường đã được Microsoft tuyển chọn và giải quyết
+cùng bộ điều hợp chấm điểm tường minh, đồng thời xác minh các cấu phần
+mô hình đã tải xuống.
+
+Bước **Mã + môi trường** của trình hướng dẫn nâng cao có **Tùy chỉnh môi trường
+và tập lệnh chấm điểm** chuyển đổi. Với đường dẫn tường minh đó, hãy chọn
+[bộ điều hợp chấm điểm của bài học 19](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) và chính xác phiên bản môi trường đã được tuyển chọn
+được ghi lại cho mô hình. Không thay thế bằng phiên bản mới nhất trong bộ chọn. Trong giao diện đã kiểm tra,
+được liệt kê, nhưng `ai-ml-automl:65` thì có
+lọc theo phiên bản đã giải quyết của mô hình `41` không trả về kết quả nào. Trang đăng ký
+theo phiên bản và tài liệu tham khảo SDK vẫn có thể truy cập. Nếu trình hướng dẫn không cung cấp phiên bản bắt buộc
+hoặc thiết đặt xác thực, hãy dừng lại trước khi
+**Triển khai** và dùng cấu hình SDK tường minh của bài học 19 khi được phê duyệt; không
+tắt xác thực hoặc tạo môi trường thay thế chưa được xem xét.
+
+Ghi lại việc triển khai được tạo qua Studio hay SDK. Sau đó kiểm tra
+môi trường phục vụ thực tế và chữ ký mô hình có khớp với yêu cầu 11 đặc trưng hay không.
+Chờ cho đến khi trạng thái triển khai là **Thành công**; trong giao diện đã kiểm tra
+không hiển thị **Kiểm tra** khi triển khai vẫn đang được tạo. Mở **Kiểm tra**,
+chọn rõ ràng triển khai mong muốn và dán nội dung đã chuẩn bị `request.json`.
+Ví dụ ngắn hơn này thể hiện cùng cấu trúc với một hàng:
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-Tập lệnh sẽ trả về:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Chúc mừng! Bạn vừa tiêu thụ mô hình đã triển khai và huấn luyện nó trên Azure ML!
+Hàng phía trên là dữ liệu tổng hợp, chỉ nhằm minh họa cấu trúc. Không bao giờ đưa biến mục tiêu
+hoặc thời lượng theo dõi vào yêu cầu. Phần `input_data` bao này khớp với dịch vụ MLflow không cần mã
+và bộ điều hợp của bài học 19; các tập lệnh tùy chỉnh khác có thể yêu cầu định dạng khác. Hãy xác minh rằng
+URI của điểm cuối bắt đầu bằng
+HTTPS **và**, luôn bật xác minh TLS; tuyệt đối không
+dán thông tin xác thực vào sổ tay đã lưu.
 
-> **_LƯU Ý:_** Sau khi hoàn thành dự án, đừng quên xóa tất cả các tài nguyên.
+Chọn **Kiểm tra** và xem phản hồi thực tế. Nếu bảng hiển thị
+**Lỗi mạng**, đừng coi thông báo đó là một dự đoán và cũng đừng thay đổi
+xác thực, TLS hoặc các biện pháp bảo vệ của trình duyệt để làm nó biến mất. Ghi lại lỗi trình duyệt
+riêng với mọi kiểm tra SDK HTTPS được phép. Trong quá trình/xác thực, yêu cầu một hàng từ tập kiểm tra dành riêng đã thành công qua
+HTTPS có xác thực, nhưng cùng yêu cầu đó trong Studio lại hiển thị
+Không thể kiểm tra mô hình: Lỗi mạng
+**Mỗi hàng dự kiến có một nhãn lớp, không phải một**.
 
-## 🚀 Thử thách
+chuỗi. Giá trị 0 `[true, false]` có nghĩa là mô hình đã khớp chọn lớp “không ghi nhận trường hợp tử vong trong thời gian theo dõi”;
+điều đó không chứng nhận rằng một người an toàn hoặc sẽ không bị đau tim. Hãy dùng
+các nhãn thực tế trong tập dữ liệu giữ lại đúng một lần để báo cáo độ chính xác, độ nhạy và đường cơ sở lớp đa số.
+Ghi lại độ bất định thay vì tinh chỉnh theo tập kiểm tra cuối cùng.
+Sau khi kiểm tra—hoặc sau khi triển khai thất bại—chỉ xóa
 
-Hãy xem xét kỹ các giải thích và chi tiết mô hình mà AutoML đã tạo ra cho các mô hình hàng đầu. Cố gắng hiểu tại sao mô hình tốt nhất lại tốt hơn các mô hình khác. Những thuật toán nào đã được so sánh? Sự khác biệt giữa chúng là gì? Tại sao mô hình tốt nhất lại hoạt động tốt hơn trong trường hợp này?
+điểm cuối và các triển khai **của bài tập này. Hủy các tác vụ chưa hoàn tất, xóa cụm huấn luyện chuyên dụng**
+và dừng
+xóa mọi phiên bản điện toán được tạo riêng. Xác minh rằng các/tên đó không còn tồn tại và không có nút nào đang chạy. Ghi lại biên nhận dọn dẹp. Dữ liệu đã tải lên,
+tài sản mô hình, bộ lưu trữ, ảnh đăng ký và nhật ký vẫn có thể bị tính phí;
+lưu trữ tài sản không đồng nghĩa với xóa dữ liệu của chúng. Chỉ xóa toàn bộ nhóm tài nguyên
+khi đã xác nhận riêng rằng mọi tài nguyên đều thuộc bài tập này.
+Thời gian lưu giữ xóa mềm của Azure ML có thể giữ chỗ tên không gian làm việc đã xóa; hãy dùng
+tên mới cho bài tập dùng một lần tiếp theo thay vì khôi phục hoặc xóa vĩnh viễn
+một không gian làm việc mà bạn chưa xác minh quyền sở hữu.
+Kết hợp các phần
 
-## [Câu hỏi sau bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+## Studio và SDK v2 thể hiện cùng các quyết định ML, ngay cả khi trình hướng dẫn tài sản dữ liệu
 
-## Ôn tập & Tự học
+của chúng khác nhau. Lưu giữ hàm băm dữ liệu gốc, tệp kê khai phân tách đã chuẩn bị,
+các ID tài sản chính xác,
+phiên bản, tác vụ,/môi trường,/ID mô hình, đánh giá và thông tin dọn dẹp cùng nhau./Vào ngày 11 tháng 12 năm 2026, hướng dẫn thực hiện đầy đủ trên trình duyệt đã tải lên dữ liệu huấn luyện đã chuẩn bị,
 
-Trong bài học này, bạn đã học cách huấn luyện, triển khai và tiêu thụ một mô hình để dự đoán nguy cơ suy tim theo cách Low code/No code trên đám mây. Nếu bạn chưa làm, hãy đi sâu hơn vào các giải thích mô hình mà AutoML đã tạo ra cho các mô hình hàng đầu và cố gắng hiểu tại sao mô hình tốt nhất lại tốt hơn các mô hình khác.
+tạo phiên bản tài sản có mục tiêu số nguyên đã được chỉnh sửa và gửi một tác vụ Studio có giới hạn.
+Tác vụ hoàn tất trong khoảng 12 phút. Bảng xếp hạng có hai lần thử RandomForest
+và một VotingEnsemble chiến thắng, với AUC có trọng số
+theo xác thực chéo là
+Các chỉ số của mô hình chiến thắng, tệp MLflow và siêu dữ liệu thời gian chạy **0.7644**. đã được kiểm tra trước khi đăng ký mô hình qua Studio.
+Ma trận nhầm lẫn thô gộp ba phân vùng xác thực. Hàng là
 
-Bạn có thể tìm hiểu thêm về AutoML Low code/No code bằng cách đọc [tài liệu này](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+nhãn thực tế và cột là nhãn dự đoán:
+Lớp thực tế
 
-## Bài tập
+| Dự đoán 0 | Dự đoán 1 | Với lớp 1, |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
 
-[Dự án Khoa học Dữ liệu Low code/No code trên Azure ML](assignment.md)
+độ nhạy **là tỷ lệ các trường hợp dương tính thực tế được phát hiện:** là
+`38 / (39 + 38)`, hay **49.35%**. Điều đó cảnh báo hữu ích rằng không nên đánh giá
+mô hình chỉ dựa trên AUC. Các số đếm này mô tả những hàng xác thực chéo trong dữ liệu huấn luyện,
+không phải tập kiểm tra 60 hàng được giữ lại. Các tỷ lệ tính từ số đếm gộp cũng có thể
+khác với giá trị trung bình các chỉ số theo từng phân vùng của Studio.
+
+Trình hướng dẫn điểm cuối đã được kiểm tra riêng: có xác thực Entra và tập lệnh chấm điểm tùy chỉnh,
+nhưng không liệt kê thời gian chạy đã tuyển chọn chính xác.
+Phương án dự phòng SDK được phê duyệt đã triển khai mô hình đăng ký trong Studio bằng bộ điều hợp
+của khóa học và thời gian chạy chính xác. Cả lời gọi SDK lẫn HTTPS có xác thực đều trả về
+cùng 60 dự đoán cho tập dữ liệu giữ lại. Yêu cầu thiếu cột và số nguyên quá lớn
+bị từ chối với HTTP 424 và trạng thái mô hình 400, không được tính là dự đoán.
+
+Trên tập dữ liệu giữ lại chưa từng đụng đến đó, độ chính xác là **71.67%**, so với **68.33%**
+đường cơ sở lớp đa số. Độ nhạy của lớp tử vong là **26.32%** (5 trên 19 trường hợp);
+độ nhạy của lớp không tử vong là **92.68%** (38 trên 41). Đây là các hàng và
+chỉ số khác với kết quả xác thực chéo ở trên. Chỉ thu thập nhãn lớp,
+nên không tính AUC cho tập dữ liệu giữ lại.
+
+Thẻ Kiểm tra gốc được xem xét sau khi triển khai. Một yêu cầu do người dùng khởi chạy
+hiển thị **Không thể kiểm tra mô hình: Lỗi mạng**, vì vậy suy luận trên trình duyệt vẫn
+chưa được xác minh dù các kiểm tra dịch vụ đã thành công. Đây không phải là khẳng định rằng
+việc triển khai chỉ qua giao diện người dùng hoặc giao diện người dùng đầu cuối đã thành công. Xem bài học 19 để biết kết quả riêng
+của mô hình được huấn luyện bằng SDK. Bạn vẫn cần xác minh hạn mức, quyền, khả năng tương thích
+môi trường, việc triển khai, chi phí và dọn dẹp của chính mình; một lần
+kiểm tra trước đó không phải là sự bảo đảm hay xác nhận lâm sàng.
+
+## Thời gian thực hành
+
+Hoàn thành [bài tập](assignment.md). Nếu không thể truy cập đám mây, hãy nộp
+hợp đồng dữ liệu và kế hoạch cấu hình có chú thích, đồng thời ghi rõ các bước trực tiếp bị chặn;
+đừng tạo ảnh chụp màn hình hoặc số liệu giả.
+
+Để tìm hiểu thêm về ML cổ điển, xem chương trình học
+[ML for Beginners về phân loại](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+của Microsoft. Chương trình này bổ sung kiến thức về đánh giá mà không thay đổi nền tảng của bài học.
+
+Để tìm hiểu một chủ đề tùy chọn riêng biệt, hãy khám phá
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
+của Microsoft. Các bài học về ứng dụng AI tạo sinh không thay thế thử nghiệm Azure ML
+Studio về ML cổ điển này hoặc bổ sung yêu cầu cho bài tập.
+
+## Hướng dẫn lời giải
+
+So sánh cấu hình của bạn với bảng và thiết đặt tác vụ có giới hạn trong
+[bài học 19](../19-Azure/README.md). Tài liệu tham khảo của bài học bao gồm kiểm tra yêu cầu cục bộ
+và quy trình Azure có bảo vệ tùy chọn. Bản thân việc thuật toán chiến thắng hoặc
+dự đoán khác đi không phải là lỗi.
+
+Thay vào đó, hãy kiểm tra xem các đặc trưng/có chính xác không, tập kiểm tra có được giữ riêng không,
+các chỉ số có hữu hạn không, dòng dõi có được ghi lại không và việc dọn dẹp đã được xác minh chưa. Nếu thiếu hạn mức
+hoặc lần chạy huấn luyện không thành công, hãy ghi lại trung thực.
+
+## Kiểm tra kiến thức
+
+1. Vì sao cần loại phép đo theo dõi khỏi dự đoán đường cơ sở?
+2. Vì sao AUC xác thực cao không chứng minh được tính hữu ích lâm sàng?
+
+## Tóm tắt chương
+
+Bạn đã liên kết các quyết định về tập dữ liệu với quy trình AutoML của Studio và học cách
+phân biệt một thử nghiệm giáo dục nhỏ với một hệ thống vận hành. Trong
+bài học tiếp theo, bạn sẽ thể hiện những quyết định tương tự bằng SDK v2 được hỗ trợ.
+
+[Bài kiểm tra sau bài giảng](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+
+## Ôn tập và tự học
+
+Các nguồn được xem xét ngày 11 tháng 12 năm 2026:
+
+- [Cấu hình AutoML](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Điểm cuối MLflow được quản lý và định dạng đầu vào](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Xác thực điểm cuối trực tuyến](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [Bộ dữ liệu UCI và ghi nhận nguồn](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
+
+Ảnh chụp màn hình cũ trong kho lưu trữ chỉ là minh họa lịch sử, không phải bằng chứng
+về hành vi hiện tại của giao diện. Không có hàm ý rằng Azure Container Instances sắp ngừng hoạt động;
+khóa học này hiện chọn các điểm cuối được quản lý có xác thực.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc sự không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn tham khảo chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

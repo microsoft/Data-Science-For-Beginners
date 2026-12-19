@@ -1,41 +1,41 @@
-# Průvodce použitím
+# Průvodce používáním
 
-Tento průvodce poskytuje příklady a běžné pracovní postupy pro použití kurikula Data Science for Beginners.
+Tento průvodce uvádí příklady a běžné postupy při používání vzdělávacího kurikula Data Science for Beginners.
 
 ## Obsah
 
-- [Jak používat toto kurikulum](../..)
-- [Práce s lekcemi](../..)
-- [Práce s Jupyter Notebooks](../..)
-- [Použití aplikace pro kvízy](../..)
-- [Běžné pracovní postupy](../..)
-- [Tipy pro samouky](../..)
-- [Tipy pro učitele](../..)
+- [Jak používat toto kurikulum](#how-to-use-this-curriculum)
+- [Práce s lekcemi](#working-with-lessons)
+- [Práce s notebooky Jupyter](#working-with-jupyter-notebooks)
+- [Používání kvízové aplikace](#using-the-quiz-application)
+- [Běžné pracovní postupy](#common-workflows)
+- [Tipy pro samouky](#tips-for-self-learners)
+- [Tipy pro učitele](#tips-for-teachers)
 
 ## Jak používat toto kurikulum
 
-Toto kurikulum je navrženo tak, aby bylo flexibilní a mohlo být použito různými způsoby:
+Toto kurikulum je navrženo tak, aby bylo flexibilní a dalo se používat různými způsoby:
 
-- **Samostudium**: Procházejte lekce nezávisle vlastním tempem
-- **Výuka ve třídě**: Použijte jako strukturovaný kurz s vedenou výukou
-- **Studijní skupiny**: Učte se společně s kolegy
-- **Workshopový formát**: Intenzivní krátkodobé vzdělávací sezení
+- **Samostatné studium**: Procházejte lekce samostatně a vlastním tempem
+- **Výuka ve třídě**: Použijte je jako strukturovaný kurz s výukou pod vedením učitele
+- **Studijní skupiny**: Učte se společně s ostatními
+- **Forma workshopu**: Intenzivní krátkodobé studijní lekce
 
 ## Práce s lekcemi
 
-Každá lekce má konzistentní strukturu, která maximalizuje učení:
+Každá lekce má jednotnou strukturu, která podporuje co nejefektivnější učení:
 
 ### Struktura lekce
 
-1. **Kvíz před lekcí**: Otestujte své stávající znalosti
-2. **Sketchnote** (volitelné): Vizuální shrnutí klíčových konceptů
-3. **Video** (volitelné): Doplňkový video obsah
-4. **Psaná lekce**: Základní koncepty a vysvětlení
-5. **Jupyter Notebook**: Praktická cvičení v kódování
-6. **Úkol**: Procvičte si, co jste se naučili
-7. **Kvíz po lekci**: Posilte své porozumění
+1. **Kvíz před lekcí**: Ověřte si své dosavadní znalosti
+2. **Vizuální poznámky** (Nepovinné): Vizuální shrnutí klíčových pojmů
+3. **Video** (Nepovinné): Doplňující videoobsah
+4. **Písemná lekce**: Základní pojmy a vysvětlení
+5. **Notebook Jupyter**: Praktická cvičení programování
+6. **Zadání**: Procvičte si, co jste se naučili
+7. **Kvíz po lekci**: Upevněte si své znalosti
 
-### Příklad pracovního postupu pro lekci
+### Příklad postupu při lekci
 
 ```bash
 # 1. Navigate to the lesson directory
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,7 +57,7 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## Práce s Jupyter Notebooks
+## Práce s notebooky Jupyter
 
 ### Spuštění Jupyteru
 
@@ -68,14 +68,14 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
-### Spouštění buněk v notebooku
+### Spouštění buněk notebooku
 
-1. **Spuštění buňky**: Stiskněte `Shift + Enter` nebo klikněte na tlačítko "Run"
-2. **Spuštění všech buněk**: Vyberte "Cell" → "Run All" v menu
-3. **Restartování kernelu**: Vyberte "Kernel" → "Restart", pokud narazíte na problémy
+1. **Spustit buňku**: Stiskněte `Shift + Enter` nebo klikněte na tlačítko „Run“
+2. **Spustit všechny buňky**: V JupyterLabu vyberte „Run“ → „Run All Cells“
+3. **Restartovat jádro**: Pokud narazíte na problémy, vyberte „Kernel“ → „Restart“
 
 ### Příklad: Práce s daty v notebooku
 
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,22 +95,23 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
 ### Ukládání práce
 
-- Jupyter automaticky ukládá pravidelně
-- Ruční uložení: Stiskněte `Ctrl + S` (nebo `Cmd + S` na macOS)
-- Váš pokrok je uložen v souboru `.ipynb`
+- Jupyter automaticky ukládá v pravidelných intervalech
+- Uložit ručně: stiskněte `Ctrl + S` (nebo `Cmd + S` v systému macOS)
+- Váš pokrok se ukládá do souboru `.ipynb` soubor
 
-## Použití aplikace pro kvízy
+## Používání kvízové aplikace
 
-### Spuštění aplikace pro kvízy lokálně
+### Místní spuštění kvízové aplikace
 
 ```bash
 # Navigate to quiz app directory
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
-### Absolvování kvízů
+### Vyplňování kvízů
 
-1. Kvízy před lekcí jsou uvedeny na začátku každé lekce
-2. Kvízy po lekci jsou uvedeny na konci každé lekce
+1. Odkazy na kvízy před lekcí jsou v horní části každé lekce
+2. Odkazy na kvízy po lekci jsou v dolní části každé lekce
 3. Každý kvíz obsahuje 3 otázky
-4. Kvízy jsou navrženy tak, aby posilovaly učení, nikoli aby vyčerpávajícím způsobem testovaly
+4. Kvízy jsou určeny k upevnění znalostí, nikoli k vyčerpávajícímu testování
 
 ### Číslování kvízů
 
-- Kvízy jsou očíslovány 0-39 (celkem 40 kvízů)
-- Každá lekce obvykle obsahuje kvíz před a po lekci
-- URL kvízů obsahují číslo kvízu: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- Kvízy jsou očíslovány od 0 do 39 (Celkem 40 kvízů)
+- Každá lekce má obvykle kvíz před lekcí i po ní
+- Adresy URL kvízů obsahují jejich číslo: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
 ## Běžné pracovní postupy
 
-### Pracovní postup 1: Cesta pro úplné začátečníky
+### Postup 1: Cesta pro úplné začátečníky
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,7 +156,7 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### Pracovní postup 2: Učení zaměřené na konkrétní téma
+### Postup 2: Studium konkrétního tématu
 
 Pokud vás zajímá konkrétní téma:
 
@@ -171,7 +172,7 @@ cd 3-Data-Visualization
 # - Lesson 13: Meaningful Visualizations
 ```
 
-### Pracovní postup 3: Učení založené na projektech
+### Postup 3: Učení založené na projektech
 
 ```bash
 # 1. Review the Data Science Lifecycle lessons (14-16)
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### Pracovní postup 4: Data Science v cloudu
+### Postup 4: Datová věda v cloudu
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
+
+Tato cesta využívá klasické strojové učení v Azure ML Studio a Azure ML
+SDK v2. Generativní AI je samostatné nepovinné téma: použijte
+[Generativní AI pro začátečníky](https://github.com/microsoft/generative-ai-for-beginners)
+jako úvod do generativní AI a Microsoft Foundry. Není to
+předpoklad pro dokončení těchto lekcí.
 
 ## Tipy pro samouky
 
-### Zůstaňte organizovaní
+### Udržujte si přehled
 
 ```bash
 # Create a learning journal
@@ -208,19 +215,18 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### Pravidelně procvičujte
 
-- Vyhraďte si každý den nebo týden čas na učení
+- Vyhraďte si každý den nebo týden čas na studium
 - Dokončete alespoň jednu lekci týdně
 - Pravidelně si opakujte předchozí lekce
 
 ### Zapojte se do komunity
 
-- Připojte se k [Discord komunitě](https://aka.ms/ds4beginners/discord)
-- Účastněte se kanálu #Data-Science-for-Beginners na Discordu [Diskuze na Discordu](https://aka.ms/ds4beginners/discord)
-- Sdílejte svůj pokrok a kladte otázky
+- Připojte se na [vyhrazený kanál na Discordu](https://aka.ms/foundry/discord)
+- Sdílejte svůj pokrok a pokládejte otázky
 
 ### Vytvářejte vlastní projekty
 
-Po dokončení lekcí aplikujte koncepty na osobní projekty:
+Po dokončení lekcí uplatněte získané poznatky ve vlastních projektech:
 
 ```python
 # Example: Analyze your own dataset
@@ -238,22 +244,22 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ## Tipy pro učitele
 
-### Nastavení třídy
+### Příprava výuky
 
-1. Projděte si [for-teachers.md](for-teachers.md) pro podrobné pokyny
-2. Nastavte sdílené prostředí (GitHub Classroom nebo Codespaces)
-3. Zaveďte komunikační kanál (Discord, Slack nebo Teams)
+1. Projděte si [for-teachers.md](for-teachers.md) s podrobnými pokyny
+2. Zvolte sdílené prostředí, například Codespaces, a podporovaný nástroj pro správu zadání. GitHub Classroom byl vyřazen v srpnu 2026; viz [for-teachers.md](for-teachers.md).
+3. Zřiďte komunikační kanál (Discord, Slack nebo Teams)
 
 ### Plánování lekcí
 
-**Navrhovaný 10týdenní rozvrh:**
+**Doporučený plán na 10 týdnů:**
 
-- **Týden 1-2**: Úvod (Lekce 1-4)
-- **Týden 3-4**: Práce s daty (Lekce 5-8)
-- **Týden 5-6**: Vizualizace dat (Lekce 9-13)
-- **Týden 7-8**: Životní cyklus Data Science (Lekce 14-16)
-- **Týden 9**: Data Science v cloudu (Lekce 17-19)
-- **Týden 10**: Reálné aplikace & závěrečné projekty (Lekce 20)
+- **1.–2. týden**: Úvod (Lekce 1–4)
+- **3.–4. týden**: Práce s daty (Lekce 5–8)
+- **5.–6. týden**: Vizualizace dat (Lekce 9–13)
+- **7.–8. týden**: Životní cyklus datové vědy (Lekce 14–16)
+- **9. týden**: Datová věda v cloudu (Lekce 17–19)
+- **10. týden**: Aplikace v reálném světě a závěrečné projekty (Lekce 20)
 
 ### Spuštění Docsify pro offline přístup
 
@@ -262,16 +268,16 @@ my_data = pd.read_csv('my-project/data.csv')
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
-### Hodnocení úkolů
+### Hodnocení zadání
 
-- Projděte studentské notebooky s dokončenými cvičeními
-- Ověřte porozumění pomocí výsledků kvízů
-- Hodnoťte závěrečné projekty podle principů životního cyklu Data Science
+- Zkontrolujte, zda studenti dokončili cvičení v noteboocích
+- Ověřte porozumění podle výsledků kvízů
+- Zhodnoťte závěrečné projekty podle principů životního cyklu datové vědy
 
-### Vytváření úkolů
+### Vytváření zadání
 
 ```python
 # Example custom assignment template
@@ -297,7 +303,9 @@ Deliverables:
 
 ## Práce offline
 
-### Stažení zdrojů
+### Stažení prostředků
+
+Přibalené místní datové sady a nainstalované knihovny Pythonu lze používat bez připojení k síti. Web dokumentace stále načítá prostředky ze sítí CDN a vzdálené notebooky, videa, kvízy hostované jinde i cvičení Azure mají vlastní požadavky na připojení. Předem si offline vyzkoušejte plánované aktivity ve třídě a nepředpokládejte, že klon obsahuje všechny potřebné prostředky.
 
 ```bash
 # Clone the entire repository
@@ -307,7 +315,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Most datasets are included in the repository
 ```
 
-### Spuštění dokumentace lokálně
+### Místní spuštění dokumentace
 
 ```bash
 # Serve with Docsify
@@ -316,7 +324,7 @@ docsify serve
 # Access at localhost:3000
 ```
 
-### Spuštění aplikace pro kvízy lokálně
+### Místní spuštění kvízové aplikace
 
 ```bash
 cd quiz-app
@@ -325,7 +333,7 @@ npm run serve
 
 ## Přístup k přeloženému obsahu
 
-Překlady jsou dostupné ve více než 40 jazycích:
+Překlady jsou k dispozici ve více než 40 jazycích:
 
 ```bash
 # Access translated lessons
@@ -339,27 +347,37 @@ Každý překlad zachovává stejnou strukturu jako anglická verze.
 
 ## Další zdroje
 
+### Pokračujte ve studiu s kurikuly Microsoftu
+
+- [Strojové učení pro začátečníky](https://github.com/microsoft/ML-For-Beginners): po lekcích o přípravě dat si prohloubíte znalosti klasické regrese, klasifikace, shlukování a vyhodnocování modelů.
+- [AI pro začátečníky](https://github.com/microsoft/AI-For-Beginners): po osvojení základních postupů práce s daty prozkoumáte neuronové sítě, počítačové vidění a zpracování jazyka.
+- [Vývoj webových aplikací pro začátečníky](https://github.com/microsoft/Web-Dev-For-Beginners): osvojte si HTML, CSS a JavaScript, než rozšíříte interaktivní vizualizaci z lekce 13.
+
+Jde o nepovinné další kroky, nikoli o předpoklady pro každou lekci. Cloudová cesta v tomto kurzu nadále využívá **Azure Machine Learning** pro klasické tabulkové strojové učení s aktuálními postupy v Studio a SDK v2; nepřechází na jinou platformu AI.
+
 ### Pokračujte v učení
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Další vzdělávací cesty
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - Zdroje pro studenty
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Komunitní fórum
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Další studijní cesty
+- [Studentské centrum](https://docs.microsoft.com/learn/student-hub) - Zdroje pro studenty
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Nepovinné komunitní fórum o AI, oddělené od klasické cesty Azure ML v tomto kurzu
 
 ### Související kurikula
 
-- [AI for Beginners](https://aka.ms/ai-beginners)
-- [ML for Beginners](https://aka.ms/ml-beginners)
-- [Web Dev for Beginners](https://aka.ms/webdev-beginners)
-- [Generative AI for Beginners](https://aka.ms/genai-beginners)
+- [AI pro začátečníky](https://aka.ms/ai-beginners)
+- [Strojové učení pro začátečníky](https://aka.ms/ml-beginners)
+- [Vývoj webových aplikací pro začátečníky](https://aka.ms/webdev-beginners)
+- [Generativní AI pro začátečníky](https://aka.ms/genai-beginners)
 
-## Získání pomoci
+## Kde získat pomoc
 
-- Projděte si [TROUBLESHOOTING.md](TROUBLESHOOTING.md) pro běžné problémy
-- Vyhledejte [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-- Připojte se k našemu [Discordu](https://aka.ms/ds4beginners/discord)
-- Projděte si [CONTRIBUTING.md](CONTRIBUTING.md) pro hlášení problémů nebo přispění
+- Podívejte se do souboru [TROUBLESHOOTING.md](TROUBLESHOOTING.md) s běžnými problémy
+- Prohledejte [problémy na GitHubu](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+- Připojte se na [Discord](https://aka.ms/ds4beginners/discord)
+- Projděte si soubor [CONTRIBUTING.md](CONTRIBUTING.md) a nahlaste problémy nebo přispějte
 
 ---
 
-**Upozornění**:  
-Tento dokument byl přeložen pomocí služby AI pro překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nejsme zodpovědní za jakékoli nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

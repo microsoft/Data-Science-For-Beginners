@@ -1,13 +1,14 @@
 # クイズ
 
 これらのクイズは、次のデータサイエンスカリキュラムの講義前後に使用するクイズです： https://aka.ms/datascience-beginners
+
 ## 翻訳済みクイズセットの追加
 
-対応するクイズの構造を作成して、クイズの翻訳を追加します。作成先のフォルダー： `assets/translations` 。正規のクイズの保存先： `assets/translations/en`。クイズはいくつかのグループに分かれています。番号が適切なクイズセクションに対応するようにしてください。このカリキュラムには全部で40のクイズがあり、番号は0から始まります。
+対応するクイズ構造を作成して、クイズの翻訳を追加します。 `src/assets/translations` フォルダにあります。正規のクイズは `src/assets/translations/en`にあります。クイズはいくつかのグループに分かれています。番号が適切なクイズセクションと一致するようにしてください。このカリキュラムにはクイズが全部で40個あり、カウントは0から始まります。
 
 翻訳を編集したら、翻訳フォルダー内のindex.jsファイルを編集し、次の規則に従ってすべてのファイルをインポートします： `en`.
 
-次のファイル： `index.js` 。その保存先： `assets/translations` 。このファイルを編集して、新しく翻訳したファイルをインポートします。
+編集する `index.js` ファイルを `src/assets/translations` にある新しい翻訳済みファイルをインポートするには
 
 次に、このアプリのドロップダウンを編集して言語を追加します。対象： `App.vue` 。言語のローカライズされた略称を、その言語のフォルダー名と一致させてください。
 
@@ -17,8 +18,9 @@
 
 ## プロジェクトのセットアップ
 
-Node.js 22.13.0以上 (22.x), 24+ (24.x)、または26以上とnpmを使用してください。
-次の場所からこれらのコマンドを実行します： `quiz-app`:
+Node.js 22.22.2+を使用 (22.x), 24.15.0+ (24.x)、または26+とnpm。
+共有デリバリーのチェックは、Node.js 22.24.0で実行しました。
+次のコマンドを次のディレクトリから実行します `quiz-app`:
 
 ```sh
 npm ci
@@ -26,13 +28,15 @@ npm ci
 
 ### 開発用にコンパイルし、ホットリロードする
 
-```
+```sh
 npm run serve
 ```
 
+通常は Vite が表示したアドレスを開きます `http://localhost:5173`.
+
 ### 本番用にコンパイルし、最小化する
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-テストでは、クイズのルーティング、ロケール選択、回答のフィードバック、完了処理を検証します。
+テストでは、英語クイズの全40個のIDと正答、および各設問の
+誤答/再試行/完了時の動作、無効なIDからの復帰、ロケール選択を検証します。
+各クイズのデータに従って設問が進み、
+ハードコードされた設問数には依存しません。完了すると解答ボタンは非表示になります。
 
 ### 設定のカスタマイズ
 
@@ -60,99 +67,56 @@ npm audit
 不要になりました。クイズデータは引き続き次の場所にあり `src/assets/translations`、vue-i18nのメッセージテンプレートとしてコンパイルされず、
 プレーンテキストとして表示されます。
 
-デフォルトの公開ベースパス： `/`。サブパスにデプロイする場合は、次を実行します：
+デフォルトの公開ベースは `/`。サブパスにデプロイする場合は、
 `npm run build -- --base=/quizzes/` (または `npm run serve -- --base=/quizzes/`
-をローカル開発用に使用します)。ルーターの履歴とアセットのURLには同じベースパスが使用されます。
-次のような履歴ルート： `index.html` に対して次のファイルを返すよう、ホストを設定します： `/quiz/0`;
-サブパスにデプロイする場合は、このフォールバックの範囲もサブパスに限定してください。
-既存の `public/routes.json` とfaviconは、次の場所に `dist` 変更されずにコピーされます。
-デプロイするのは次のディレクトリです： `dist`。ソースフォルダーではありません。追跡対象の `dist` ファイルは次のコマンドで再生成されます：
-。 `npm run build`依存関係やソースを変更した後は再ビルドしてください。
+ローカル開発用に)。ルーターの履歴とアセットのURLには、同じベースが使用されます。
+ホストを設定して `index.html` を、次のような履歴ルートに対して配信するようにします `/quiz/0`;
+サブパスにデプロイする場合は、そのフォールバックの適用範囲もサブパスに限定してください。
+`public/staticwebapp.config.json` ルートデプロイメント用の Azure Static
+Web Apps の履歴フォールバックを提供します。アセットは除外されるため、存在しないファイルは404を返します。
+サブパスにデプロイする場合は、ホストのフォールバック先を変更して `/quizzes/index.html`.
+非推奨の `routes.json` 設定は使用されません。
+デプロイするのは `dist`であり、ソースフォルダーではありません。追跡対象の `dist` ファイルは再生成されます
+次のコマンドで `npm run build`。依存関係またはソースに変更を加えた後は、再ビルドしてください。
 
-`?loc=en`, `?loc=es`、および既存の部分的な `?loc=fr` 翻訳は引き続き
-サポートされます。不明なロケールパラメーターや重複したロケールパラメーターが指定された場合は、英語にフォールバックします。
-ホームとクイズのリンクでは、選択したロケールが維持されます。
+`?loc=en`, `?loc=es`, 既存の部分的な `?loc=fr` 翻訳は引き続き
+サポートされます。不明なロケールパラメーターや重複したロケールパラメーターは英語にフォールバックします。
+ホームとクイズのリンクでは選択したロケールが維持されます。
+無効なクイズIDの場合、空のクイズカードではなく復帰用のリンクが表示されます。
+
+リポジトリのルートから、 `npm run test:browser` 分離された本番環境用の
+コピーを〜向けに `/` および `/quizzes/`をテストし、Chromium で直接読み込みと再読み込みをテストしてから、
+Docsify のサイドバーとローカル画像を確認します。ビルド時のコピーを削除し、
+失敗した場合でもローカルサーバーを停止し、追跡対象の `dist` ファイルを置き換えません。
+Docsify の部分では、固定された CDN アセットが置かれている `index.html`.
 
 謝辞：このクイズアプリのオリジナル版に感謝します： https://github.com/arpan45/simple-quiz-vue
 
 ## Azureへのデプロイ
 
-以下は、作業を始めるための手順です。
+Azure へのデプロイは任意です。カリキュラムとローカルクイズには、有料の
+クラウドリソースは必要ありません。まず選択したプラン、権限、費用を確認してください。
 
-1. GitHubリポジトリをフォークする
-静的WebアプリのコードがGitHubリポジトリにあることを確認してください。このリポジトリをフォークします。
+現在の [Azure Static Web Apps クイックスタートに従って](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+自分が管理するリポジトリを接続するには、このアプリに次のビルド設定を使用します：
 
-2. Azure Static Web Appを作成する
-- 次のアカウントを作成します： [Azureアカウント](http://azure.microsoft.com)
-- 次のポータルに移動します： [Azureポータル](https://portal.azure.com) 
-- 「リソースの作成」をクリックし、「Static Web App」を検索します。
-- 「作成」をクリックします。
+| 設定 | 値 |
+| --- | --- |
+| アプリの場所 | `quiz-app` |
+| APIの場所 | 空欄のままにします。このクイズアプリにはAPIがありません |
+| 出力先 | `dist` |
+| ビルドコマンド | `npm run build` |
 
-3. Static Web Appを設定する
-- 基本：サブスクリプション：Azureサブスクリプションを選択します。
-- リソースグループ：新しいリソースグループを作成するか、既存のものを使用します。
-- 名前：静的Webアプリの名前を入力します。
-- リージョン：ユーザーに最も近いリージョンを選択します。
+デプロイ用に生成されたワークフローを確認し、古い
+ワークフローのテンプレートをコピーするのではなく。デプロイ用の認証情報は GitHub Actions のシークレットに保存し、決して
+ソースファイルやノートブックの出力に保存しないでください。上記で説明されているサポート対象の Node.js バージョンを使用し、依存関係を
+次のコマンドでインストールします `npm ci`.
 
-- #### デプロイの詳細：
-- ソース：「GitHub」を選択します。
-- GitHubアカウント：AzureによるGitHubアカウントへのアクセスを許可します。
-- 組織：GitHubの組織を選択します。
-- リポジトリ：静的Webアプリを含むリポジトリを選択します。
-- ブランチ：デプロイ元のブランチを選択します。
-
-- #### ビルドの詳細：
-- ビルドプリセット：アプリの構築に使用したフレームワークを選択します (例：React、Angular、Vueなど).
-- アプリの場所：アプリのコードを含むフォルダーを指定します (例： / ルートにある場合).
-- APIの場所：APIがある場合は、その場所を指定します (任意).
-- 出力場所：ビルド出力が生成されるフォルダーを指定します (例：buildまたはdist).
-
-4. 確認して作成する
-設定を確認し、「作成」をクリックします。Azureが必要なリソースをセットアップし、リポジトリにGitHub Actionsワークフローを作成します。
-
-5. GitHub Actionsワークフロー
-Azureは、リポジトリ内にGitHub Actionsワークフローファイルを自動的に作成します (.github/workflows/azure-static-web-apps-<name>.yml)。このワークフローがビルドとデプロイの処理を行います。
-
-6. デプロイを監視する
-GitHubリポジトリの「Actions」タブに移動します。
-ワークフローが実行されていることを確認できます。このワークフローは静的Webアプリをビルドし、Azureにデプロイします。
-ワークフローが完了すると、提供されたAzureのURLでアプリが公開されます。
-
-### ワークフローファイルの例
-
-GitHub Actionsワークフローファイルの例を以下に示します：
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### その他のリソース
-- [Azure Static Web Appsドキュメント](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actionsドキュメント](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+ビルドでは `public/staticwebapp.config.json` を `dist`にコピーします。最新の
+[設定リファレンス](https://learn.microsoft.com/azure/static-web-apps/configuration)
+を参照して、ナビゲーションのフォールバックとサブパスへのデプロイについて確認してください。デプロイ後、開いてから
+次のようなクイズの直接URLを再読み込みし `/quiz/0?loc=en`。存在しないアセットのURLが
+HTMLのエントリーポイントではなく404を返すことを確認してください。
 
 ---
 

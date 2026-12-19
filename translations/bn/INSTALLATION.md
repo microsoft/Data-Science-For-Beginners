@@ -1,55 +1,58 @@
-# ইনস্টলেশন গাইড
+# ইনস্টলেশন নির্দেশিকা
 
-এই গাইডটি আপনাকে Data Science for Beginners কারিকুলামের জন্য আপনার পরিবেশ সেট আপ করতে সাহায্য করবে।
+এই নির্দেশিকা আপনাকে Data Science for Beginners পাঠ্যক্রম নিয়ে কাজ করার জন্য আপনার পরিবেশ সেটআপ করতে সাহায্য করবে।
 
 ## সূচিপত্র
 
-- [প্রয়োজনীয়তা](../..)
-- [দ্রুত শুরু করার বিকল্প](../..)
-- [লোকাল ইনস্টলেশন](../..)
-- [আপনার ইনস্টলেশন যাচাই করুন](../..)
+- [পূর্বশর্ত](#prerequisites)
+- [দ্রুত শুরু করার বিকল্প](#quick-start-options)
+- [স্থানীয় ইনস্টলেশন](#local-installation)
+- [ইনস্টলেশন যাচাই](#verify-your-installation)
 
-## প্রয়োজনীয়তা
+## পূর্বশর্ত
 
-শুরু করার আগে আপনার যা থাকা উচিত:
+শুরু করার আগে আপনার থাকতে হবে:
 
-- কমান্ড লাইন/টার্মিনালের সাথে মৌলিক পরিচিতি
-- একটি GitHub অ্যাকাউন্ট (ফ্রি)
+- কমান্ড লাইনের প্রাথমিক ধারণা/টার্মিনাল
+- একটি GitHub অ্যাকাউন্ট (বিনামূল্যে)
 - প্রাথমিক সেটআপের জন্য স্থিতিশীল ইন্টারনেট সংযোগ
 
 ## দ্রুত শুরু করার বিকল্প
 
-### বিকল্প ১: GitHub Codespaces (শুরুকারীদের জন্য সুপারিশকৃত)
+### বিকল্প ১: GitHub Codespaces
 
-শুরু করার সবচেয়ে সহজ উপায় হল GitHub Codespaces ব্যবহার করা, যা আপনার ব্রাউজারে একটি সম্পূর্ণ ডেভেলপমেন্ট পরিবেশ প্রদান করে।
+GitHub Codespaces আপনার ব্রাউজারে একটি ডেভেলপমেন্ট মেশিন দেয়। এই রিপোজিটরিতে কোনো কাস্টম Dev Container কনফিগারেশন নেই, তাই Codespace খুললে কোর্সের নির্ভরতাগুলো **ইনস্টল** হয় না।
 
-1. [রিপোজিটরি](https://github.com/microsoft/Data-Science-For-Beginners) এ যান
-2. **Code** ড্রপডাউন মেনুতে ক্লিক করুন
-3. **Codespaces** ট্যাব নির্বাচন করুন
-4. **Create codespace on main** এ ক্লিক করুন
-5. পরিবেশটি ইনিশিয়ালাইজ হওয়ার জন্য অপেক্ষা করুন (২-৩ মিনিট)
+1. এখানে যান: [রিপোজিটরি](https://github.com/microsoft/Data-Science-For-Beginners)
+2. ক্লিক করুন **Code** ড্রপডাউন মেনুতে
+3. নির্বাচন করুন **Codespaces** ট্যাব
+4. ক্লিক করুন **Create codespace on main**
+5. পরিবেশটি প্রস্তুত হওয়া পর্যন্ত অপেক্ষা করুন, তারপর এর টার্মিনালে নিচের ৩–৫ নম্বর ধাপ অনুসরণ করুন।
 
-আপনার পরিবেশ এখন সমস্ত ডিপেনডেন্সি প্রি-ইনস্টলড অবস্থায় প্রস্তুত!
+আপনার অ্যাকাউন্টের Codespaces ব্যবহারের সীমা যাচাই করুন এবং কাজ শেষ হলে Codespace বন্ধ করুন। ব্রাউজার-ভিত্তিক ডেভেলপমেন্ট সুবিধাজনক, তবে ব্যবহারের সীমার অতিরিক্ত কম্পিউটিং খরচ হতে পারে।
 
-### বিকল্প ২: লোকাল ডেভেলপমেন্ট
+### বিকল্প ২: স্থানীয়ভাবে ডেভেলপমেন্ট
 
-আপনার নিজের কম্পিউটারে কাজ করার জন্য নিচের বিস্তারিত নির্দেশনা অনুসরণ করুন।
+নিজের কম্পিউটারে কাজ করতে, নিচের বিস্তারিত নির্দেশাবলি অনুসরণ করুন।
 
-## লোকাল ইনস্টলেশন
+## স্থানীয় ইনস্টলেশন
 
 ### ধাপ ১: Git ইনস্টল করুন
 
-রিপোজিটরি ক্লোন করতে এবং আপনার পরিবর্তনগুলি ট্র্যাক করতে Git প্রয়োজন।
+রিপোজিটরি ক্লোন করতে এবং আপনার পরিবর্তনগুলো ট্র্যাক করতে Git প্রয়োজন।
 
 **Windows:**
-- [git-scm.com](https://git-scm.com/download/win) থেকে ডাউনলোড করুন
-- ডিফল্ট সেটিংস দিয়ে ইনস্টলার চালান
+
+- ডাউনলোড করুন [git-scm.com থেকে](https://git-scm.com/download/win)
+- ডিফল্ট সেটিংস ব্যবহার করে ইনস্টলারটি চালান
 
 **macOS:**
-- Homebrew ব্যবহার করে ইনস্টল করুন: `brew install git`
-- অথবা [git-scm.com](https://git-scm.com/download/mac) থেকে ডাউনলোড করুন
+
+- Homebrew দিয়ে ইনস্টল করুন: `brew install git`
+- অথবা ডাউনলোড করুন [git-scm.com থেকে](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -74,100 +77,123 @@ cd Data-Science-For-Beginners
 
 ### ধাপ ৩: Python এবং Jupyter ইনস্টল করুন
 
-ডেটা সায়েন্স লেসনের জন্য Python 3.7 বা তার বেশি প্রয়োজন।
+পুনরুৎপাদনযোগ্য শিক্ষণ-ভিত্তি হলো **CPython 3.13.5**. কোর্সের নির্ভরতা
+প্রোফাইলে Python 3.12 এবং Python 3.13-এর বর্তমান রক্ষণাবেক্ষণ সংস্করণও সমর্থিত;
+CI Linux ও Windows-এ এগুলোর পাশাপাশি নির্দিষ্ট ভিত্তি সংস্করণটিও পরীক্ষা করে।
+
+**নিরাপত্তা-সংক্রান্ত নোট:** 3.13.5 একটি পুরোনো প্যাচ সংস্করণ, সর্বশেষ নিরাপত্তা
+সংস্করণ নয়। শুধু
+পাঠ অনুসরণ করার জন্য বিদ্যমান রক্ষণাবেক্ষণাধীন পরিবেশকে পুরোনো সংস্করণে নামিয়ে আনবেন না। নতুন দৈনন্দিন কাজের জন্য সমর্থিত 3.13-এর বর্তমান প্যাচ সংস্করণ ব্যবহার করুন; এই নির্দিষ্ট শিক্ষণ-ভিত্তি পুনরুৎপাদনের জন্য আলাদা 3.13.5 পরিবেশ ব্যবহার করুন।
+এই নির্দিষ্ট শিক্ষণ-ভিত্তি পুনরুৎপাদনের জন্য আলাদা 3.13.5 পরিবেশ ব্যবহার করুন।
+এখানে [3.13.5 সংস্করণের পৃষ্ঠা](https://www.python.org/downloads/release/python-3135/)
+এর আনুষ্ঠানিক ইনস্টলারগুলো পাওয়া যাবে।
+
+কোর্সের নির্ভরতাগুলো পুরোনো গ্লোবাল Python পরিবেশের সঙ্গে একত্র করবেন না।
+Azure Machine Learning পাঠগুলোর জন্য আলাদা পরিবেশ এবং অনুমতি
+চেকলিস্ট রয়েছে [পাঠ ১৯-এ](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. [python.org](https://www.python.org/downloads/) থেকে Python ডাউনলোড করুন
-2. ইনস্টলেশনের সময় "Add Python to PATH" চেক করুন
+
+1. সমর্থিত Python 3.13 ইনস্টলার ডাউনলোড করুন [python.org থেকে](https://www.python.org/downloads/)অথবা উপরে লিংক করা নির্দিষ্ট ভিত্তি সংস্করণটি ব্যবহার করুন।
+2. ইনস্টলেশনের সময়, “Add Python to PATH” নির্বাচন করুন
 3. ইনস্টলেশন যাচাই করুন:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
 
-### ধাপ ৪: Python পরিবেশ সেট আপ করুন
+যদি এটি সমর্থিত 3.12–/3.13 সীমার বাইরে হয়, তাহলে সমর্থিত ইন্টারপ্রেটার ইনস্টল করুন
+আপনার ডিস্ট্রিবিউশনের নির্দেশনা বা অনুমোদিত সংস্করণ ব্যবস্থাপক ব্যবহার করে।
+অপারেটিং সিস্টেমের নিজস্ব Python প্রতিস্থাপন করবেন না। macOS বা/Linux-এ, ব্যবহার করুন
+যাচাইকৃত ইন্টারপ্রেটারের কমান্ডটি (যেমন `python3.13`) এর পরিবর্তে `python`
+নিচে ভার্চুয়াল পরিবেশ তৈরি করতে।
 
-ডিপেনডেন্সিগুলি আলাদা রাখতে ভার্চুয়াল পরিবেশ ব্যবহার করার সুপারিশ করা হয়।
+### ধাপ ৪: Python পরিবেশ সেটআপ করুন
+
+নির্ভরতাগুলো আলাদা রাখতে ভার্চুয়াল পরিবেশ ব্যবহার করার পরামর্শ দেওয়া হয়।
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**কমান্ড প্রম্পট:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
+আপনার প্রতিষ্ঠান PowerShell অ্যাক্টিভেশন সীমাবদ্ধ করলে, এর নীতি পরিবর্তন করবেন না: ব্যবহার করুন `.\venv\Scripts\python.exe` এর পরিবর্তে `python` পরবর্তী কমান্ডগুলোতে।
+
 ### ধাপ ৫: Python প্যাকেজ ইনস্টল করুন
 
-প্রয়োজনীয় ডেটা সায়েন্স লাইব্রেরিগুলি ইনস্টল করুন:
+ভার্চুয়াল পরিবেশে রিপোজিটরিতে অন্তর্ভুক্ত নির্ভরতা-প্রোফাইলটি ইনস্টল করুন:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### ধাপ ৬: Node.js এবং npm ইনস্টল করুন (কুইজ অ্যাপের জন্য)
+`requirements.in` সরাসরি নির্ভরতাগুলোর তালিকা দেয়; `requirements.txt` নির্ধারিত সংস্করণগুলো নথিভুক্ত করে। আপনার প্রতিষ্ঠানের প্যাকেজ কনফিগারেশন এই রিপোজিটরির বাইরে রাখুন। প্রকল্পের ফাইলে টোকেন বা ব্যক্তিগত রেজিস্ট্রি ঠিকানা কপি করবেন না। R পাঠগুলোর জন্য আলাদা R ইনস্টলেশন এবং সেগুলোর [সেটআপ নির্দেশিকায়](3-Data-Visualization/R/README.md)তালিকাভুক্ত প্যাকেজ প্রয়োজন; Python প্যাকেজ ইনস্টল করলে R ইনস্টল হয় না।
 
-কুইজ অ্যাপ্লিকেশনের জন্য Node.js এবং npm প্রয়োজন।
+### ধাপ ৬: Node.js এবং npm ইনস্টল করুন (Quiz App-এর জন্য)
+
+ব্যবহার করুন **Node.js 22.24 অথবা সমর্থিত নতুন LTS সংস্করণ, যা প্রতিটি অ্যাপের `engines` প্রয়োজনীয়তা**, পূরণ করে, সঙ্গে npm। কুইজ, ভিজ্যুয়ালাইজেশন ওয়েব প্রকল্প এবং PDF রপ্তানির জন্য Node দরকার, প্রাথমিক Python স্ক্রিপ্টগুলোর জন্য নয়।
 
 **Windows/macOS:**
-- [nodejs.org](https://nodejs.org/) থেকে ডাউনলোড করুন (LTS সংস্করণ সুপারিশকৃত)
-- ইনস্টলার চালান
+
+- ডাউনলোড করুন [nodejs.org থেকে](https://nodejs.org/) (LTS সংস্করণ ব্যবহারের পরামর্শ দেওয়া হয়)
+- ইনস্টলারটি চালান
 
 **Linux:**
+অনুসরণ করুন [Node.js-এর আনুষ্ঠানিক ইনস্টলেশন নির্দেশাবলি](https://nodejs.org/en/download)
+আপনার ডিস্ট্রিবিউশনের জন্য অথবা অনুমোদিত সংস্করণ ব্যবস্থাপক ব্যবহার করুন। নির্বাচিত
+সংস্করণটি প্রকল্পের `engines` প্রয়োজনীয়তা পূরণ করে কি না যাচাই করুন; ডিস্ট্রিবিউশনের ডিফল্ট
+প্যাকেজটি পুরোনো হতে পারে। পর্যালোচনা না করা ডাউনলোড প্রিভিলেজপ্রাপ্ত শেলে পাইপ করবেন না।
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### ধাপ ৭: কুইজ অ্যাপ ডিপেনডেন্সি ইনস্টল করুন
+### ধাপ ৭: Quiz App-এর নির্ভরতা ইনস্টল করুন
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
@@ -175,13 +201,15 @@ cd ..
 
 ### ধাপ ৮: Docsify ইনস্টল করুন (ঐচ্ছিক)
 
-ডকুমেন্টেশনের অফলাইন অ্যাক্সেসের জন্য:
+ডকুমেন্টেশন স্থানীয়ভাবে পরিবেশন করতে:
 
 ```bash
 npm install -g docsify-cli
 ```
 
-## আপনার ইনস্টলেশন যাচাই করুন
+স্থানীয় হোস্টিং অফলাইনে চালানোর সমান নয়: Docsify-এর CDN অ্যাসেট, ভিডিও, বাহ্যিক লিংক এবং ক্লাউড পরিষেবা ব্যবহার করতে এখনও নেটওয়ার্ক সংযোগ দরকার।
+
+## ইনস্টলেশন যাচাই
 
 ### Python এবং Jupyter পরীক্ষা করুন
 
@@ -192,11 +220,21 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-আপনার ব্রাউজারটি Jupyter ইন্টারফেস সহ খুলবে। এখন আপনি যেকোনো লেসনের `.ipynb` ফাইল নেভিগেট করতে পারেন।
+আপনার ব্রাউজারে Jupyter ইন্টারফেস খুলবে। কোনো পাঠের `.ipynb` ফাইল খুলে ভার্চুয়াল পরিবেশের Python কার্নেল নির্বাচন করুন। চালানোর আগে কার্নেল পুনরায় চালু করুন **সবগুলো চালান**. পাঠের কার্যকরী-ডিরেক্টরি সংক্রান্ত নির্দেশনা অনুসরণ করুন: অনেক নোটবুক তাদের নিজস্ব ডিরেক্টরির সাপেক্ষে ডেটা লোড করে।
+
+রিপোজিটরির মূল ডিরেক্টরি থেকে প্রাথমিক উদাহরণগুলো যাচাই করুন:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+দেখুন [VALIDATION.md](VALIDATION.md) ইংরেজি নোটবুক, R, ওয়েব এবং ক্লাউড যাচাইয়ের সীমাবদ্ধতাগুলো জানতে। স্থানীয় পরীক্ষায় সফল ফল দেখালেই অর্থপ্রদত্ত Azure কার্যক্রম যাচাই হয়ে যায় না।
 
 ### কুইজ অ্যাপ্লিকেশন পরীক্ষা করুন
 
@@ -208,7 +246,7 @@ cd quiz-app
 npm run serve
 ```
 
-কুইজ অ্যাপটি `http://localhost:8080` (অথবা যদি 8080 ব্যস্ত থাকে তবে অন্য পোর্টে) উপলব্ধ হওয়া উচিত।
+Vite যে ঠিকানাটি দেখায় সেটি খুলুন, সাধারণত `http://localhost:5173`। ওই পোর্টটি ব্যস্ত থাকলে Vite অন্য পোর্ট বেছে নিতে পারে।
 
 ### ডকুমেন্টেশন সার্ভার পরীক্ষা করুন
 
@@ -217,36 +255,33 @@ npm run serve
 docsify serve
 ```
 
-ডকুমেন্টেশনটি `http://localhost:3000` এ উপলব্ধ হওয়া উচিত।
+ডকুমেন্টেশনটি এখানে পাওয়া যাবে `http://localhost:3000`.
 
-## VS Code Dev Containers ব্যবহার করা
+## VS Code ব্যবহার
 
-যদি আপনার Docker ইনস্টল করা থাকে, আপনি VS Code Dev Containers ব্যবহার করতে পারেন:
+VS Code-এর Python এবং Jupyter এক্সটেনশন ইনস্টল করুন, রিপোজিটরি খুলুন এবং এর ভেতরের ইন্টারপ্রেটার নির্বাচন করুন `venv`। উপরের স্থানীয় ইনস্টলেশনের মতো একই কমান্ড ব্যবহার করতে পারেন।
 
-1. [Docker Desktop](https://www.docker.com/products/docker-desktop) ইনস্টল করুন
-2. [Visual Studio Code](https://code.visualstudio.com/) ইনস্টল করুন
-3. [Remote - Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) ইনস্টল করুন
-4. রিপোজিটরি VS Code-এ খুলুন
-5. `F1` চাপুন এবং "Remote-Containers: Reopen in Container" নির্বাচন করুন
-6. কন্টেইনারটি তৈরি হওয়ার জন্য অপেক্ষা করুন (শুধুমাত্র প্রথমবার)
+রিপোজিটরিতে অন্তর্ভুক্ত কোনো `.devcontainer` কনফিগারেশন নেই। আপনি নিজে তৈরি করতে চাইলে একই নির্ভরতা-প্রোফাইল ইনস্টল করে অন্যদের সঙ্গে শেয়ার করার আগে সেটি যাচাই করুন; শুধু “Reopen in Container” নির্বাচন করলেই কোর্সের সম্পূর্ণ সেটআপ হয় না।
 
 ## পরবর্তী পদক্ষেপ
 
-- কারিকুলামের ওভারভিউয়ের জন্য [README.md](README.md) অন্বেষণ করুন
-- সাধারণ ওয়ার্কফ্লো এবং উদাহরণের জন্য [USAGE.md](USAGE.md) পড়ুন
-- যদি কোনো সমস্যা হয় তবে [TROUBLESHOOTING.md](TROUBLESHOOTING.md) পরীক্ষা করুন
-- অবদান রাখতে চাইলে [CONTRIBUTING.md](CONTRIBUTING.md) পর্যালোচনা করুন
+- দেখুন [README.md](README.md) পাঠ্যক্রমের সারসংক্ষেপের জন্য
+- পড়ুন [USAGE.md](USAGE.md) সাধারণ কর্মপ্রবাহ ও উদাহরণের জন্য
+- দেখুন [TROUBLESHOOTING.md](TROUBLESHOOTING.md) সমস্যায় পড়লে
+- দেখুন [CONTRIBUTING.md](CONTRIBUTING.md) অবদান রাখতে চাইলে
 
-## সাহায্য পাওয়া
+## সহায়তা নিন
 
-যদি কোনো সমস্যা হয়:
+সমস্যায় পড়লে:
 
-1. [TROUBLESHOOTING.md](TROUBLESHOOTING.md) গাইড পরীক্ষা করুন
-2. বিদ্যমান [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) অনুসন্ধান করুন
-3. আমাদের [Discord কমিউনিটি](https://aka.ms/ds4beginners/discord) এ যোগ দিন
-4. আপনার সমস্যার বিস্তারিত তথ্য সহ একটি নতুন ইস্যু তৈরি করুন
+1. দেখুন [TROUBLESHOOTING.md](TROUBLESHOOTING.md) নির্দেশিকাটি
+2. খুঁজুন [GitHub Issues-এ আগে থেকে থাকা বিষয়গুলো](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. যোগ দিন [আমাদের Discord কমিউনিটিতে](https://aka.ms/ds4beginners/discord)
+4. আপনার সমস্যার বিস্তারিত তথ্য দিয়ে একটি নতুন ইস্যু তৈরি করুন
 
 ---
 
-**অস্বীকৃতি**:  
-এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনুবাদ করা হয়েছে। আমরা যথাসাধ্য সঠিকতা নিশ্চিত করার চেষ্টা করি, তবে অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল ভাষায় থাকা নথিটিকে প্রামাণিক উৎস হিসেবে বিবেচনা করা উচিত। গুরুত্বপূর্ণ তথ্যের জন্য, পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদ ব্যবহারের ফলে কোনো ভুল বোঝাবুঝি বা ভুল ব্যাখ্যা হলে আমরা দায়বদ্ধ থাকব না।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

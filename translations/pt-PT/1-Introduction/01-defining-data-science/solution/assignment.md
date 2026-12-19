@@ -1,37 +1,20 @@
-# Tarefa: Cenários de Ciência de Dados
+# Referência: Cenários de ciência de dados
 
-Nesta primeira tarefa, pedimos que pense em algum processo ou problema da vida real em diferentes domínios de problemas, e como pode melhorá-lo utilizando o processo de Ciência de Dados. Pense no seguinte:
+Estas são abordagens possíveis, não instruções para recolher dados pessoais. Uma resposta útil começa com uma pergunta e recolhe apenas o necessário para lhe responder.
 
-1. Que dados pode recolher?
-1. Como os recolheria?
-1. Como armazenaria os dados? Qual seria o provável volume dos dados?
-1. Que insights poderia obter a partir desses dados? Que decisões poderíamos tomar com base nos dados?
+| Domínio | Pergunta e dados mínimos | Recolha e armazenamento | Possíveis conclusões e limitações | Salvaguardas |
+|---|---|---|---|---|
+| Educação | Que conceitos precisam de explicações mais claras? Recolha feedback anónimo facultativo e agregue os resultados por pergunta do questionário. | Disponibilize formulários de feedback acessíveis; armazene contagens agregadas numa tabela de acesso restrito e elimine as respostas em bruto após a análise. | Identifique os conceitos difíceis, não os «alunos com fraco aproveitamento». A assiduidade e as notas, por si só, não permitem estabelecer a causa; o trabalho, a deficiência e as responsabilidades de prestação de cuidados podem afetar a participação. | Não utilize reconhecimento facial, rastreio de dispositivos ou classificações públicas de assiduidade. Evite grupos pequenos que possam revelar identidades; disponibilize um método de resposta não digital. |
+| Vacinação | Quais são os horários de consulta com procura insuficiente? Utilize o número agregado de marcações, a disponibilidade e os tempos de espera por áreas suficientemente grandes. | Utilize resumos autorizados das clínicas; mantenha os dados operacionais separados, com acesso restrito e um período de conservação definido. | Ajuste o horário das clínicas ou disponibilize transporte acessível; um número reduzido de marcações não permite concluir que as pessoas não querem ser vacinadas. | Não publique registos individuais de saúde nem penalize pessoas com base no estado de vacinação inferido. Analise os obstáculos ao acesso com a comunidade. |
+| Produtividade | Quando sinto que consigo concentrar-me melhor? Registe voluntariamente a duração das tarefas e uma avaliação geral do nível de energia. | Uma folha de cálculo pessoal guardada localmente, analisada semanalmente e eliminada quando deixar de ser útil. | Compare os meus próprios padrões sem afirmar que existe um horário universalmente melhor ou que há um efeito causal. | Não monitorize os ecrãs, as mensagens ou os dispositivos dos colegas; evite registar dados de outras pessoas. |
 
-Tente pensar em 3 problemas/processos diferentes e descreva cada um dos pontos acima para cada domínio de problema.
+## Avaliação
 
-Aqui estão alguns domínios de problemas e questões que podem ajudá-lo a começar a pensar:
+Uma resposta completa aborda três domínios, justifica a recolha e o armazenamento e indica o que os dados **não podem** estabelecer, incluindo consentimento, minimização, acessibilidade e conservação. São bem-vindas soluções alternativas, desde que expliquem as respetivas vantagens e desvantagens.
 
-1. Como pode usar dados para melhorar o processo educativo das crianças nas escolas?
-1. Como pode usar dados para controlar a vacinação durante a pandemia?
-1. Como pode usar dados para garantir que está a ser produtivo no trabalho?
+---
 
-## Instruções
-
-Preencha a tabela seguinte (substitua os domínios de problemas sugeridos pelos seus próprios, se necessário):
-
-| Domínio do Problema | Problema | Que dados recolher | Como armazenar os dados | Que insights/decisões podemos tomar | 
-|----------------------|----------|--------------------|--------------------------|-------------------------------------|
-| Educação | Na universidade, temos tipicamente baixa frequência às aulas, e temos a hipótese de que os estudantes que assistem às aulas, em média, têm melhor desempenho nos exames. Queremos estimular a frequência e testar a hipótese. | Podemos monitorizar a frequência através de fotografias tiradas pela câmara de segurança na sala de aula, ou rastreando os endereços bluetooth/wifi dos telemóveis dos estudantes na sala. Os dados dos exames já estão disponíveis na base de dados da universidade. | Caso monitorizemos imagens da câmara de segurança - precisamos armazenar algumas (5-10) fotografias durante a aula (dados não estruturados), e depois usar IA para identificar os rostos dos estudantes (converter os dados para formato estruturado). | Podemos calcular a frequência média de cada estudante e verificar se há alguma correlação com as notas dos exames. Falaremos mais sobre correlação na secção de [probabilidade e estatística](../../04-stats-and-probability/README.md). Para estimular a frequência dos estudantes, podemos publicar a classificação semanal de frequência no portal da escola e sortear prémios entre os que tiverem maior frequência. |
-| Vacinação | | | | |
-| Produtividade | | | | |
-
-> *Fornecemos apenas uma resposta como exemplo, para que possa ter uma ideia do que é esperado nesta tarefa.*
-
-## Rubrica
-
-Exemplar | Adequado | Precisa de Melhorias
---- | --- | --- |
-Foi capaz de identificar fontes de dados razoáveis, formas de armazenar os dados e possíveis decisões/insights para todos os domínios de problemas | Alguns aspetos da solução não estão detalhados, o armazenamento de dados não é discutido, pelo menos 2 domínios de problemas são descritos | Apenas partes da solução de dados são descritas, apenas um domínio de problema é considerado.
-
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

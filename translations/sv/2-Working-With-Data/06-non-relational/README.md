@@ -1,62 +1,70 @@
-# Arbeta med data: Icke-relationell data
+# Arbeta med data: icke-relationellal Data
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/06-NoSQL.42a91ea0cd5769fe.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sv/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|Arbeta med NoSQL-data - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+|Arbeta med NoSQL-data – _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 
-## [Quiz före föreläsning](https://ff-quizzes.netlify.app/en/ds/quiz/10)
+## [Förberedande quiz](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-Data är inte begränsat till relationsdatabaser. Den här lektionen fokuserar på icke-relationell data och kommer att täcka grunderna i kalkylblad och NoSQL.
+Data är inte begränsade till relationsdatabaser. Den här lektionen fokuserar på icke-relationella data och går igenom grunderna i kalkylblad och NoSQL.
+
+## Lärandemål och förkunskaper
+
+Bygg vidare på lektion 05 genom att jämföra tabellbaserade arbetsböcker med JSON-dokument, beräkna vinst med cellreferenser och filtrera dokumentfält. Kalkylbladsövningen kräver Excel eller LibreOffice Calc. Den valfria lokala Cosmos DB-övningen har plattformsspecifika krav som anges nedan och kräver ingen Azure-prenumeration.
 
 ## Kalkylblad
 
-Kalkylblad är ett populärt sätt att lagra och utforska data eftersom det kräver mindre arbete att komma igång. I den här lektionen kommer du att lära dig de grundläggande komponenterna i ett kalkylblad, samt formler och funktioner. Exemplen kommer att illustreras med Microsoft Excel, men de flesta delar och ämnen kommer att ha liknande namn och steg jämfört med annan kalkylbladsprogramvara.
+Kalkylblad är ett välbekant sätt att lagra och utforska data utan att först konfigurera en databas. I den här lektionen får du lära dig deras grundläggande komponenter, formler och funktioner. Exemplen använder Microsoft Excel; andra kalkylbladsprogram har ofta liknande funktioner, ibland under andra namn.
 
-![Ett tomt Microsoft Excel-arbetsbok med två kalkylblad](../../../../2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png)
+![En tom Microsoft Excel-arbetsbok med två kalkylblad](../../../../translated_images/sv/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-Ett kalkylblad är en fil och kommer att vara tillgänglig i filsystemet på en dator, enhet eller molnbaserat filsystem. Själva programvaran kan vara webbläsarbaserad eller en applikation som måste installeras på en dator eller laddas ner som en app. I Excel definieras dessa filer också som **arbetsböcker**, och denna terminologi kommer att användas resten av lektionen.
+Ett kalkylblad är en fil som är tillgänglig i filsystemet på en dator eller enhet, eller i ett molnbaserat filsystem. Programvaran kan vara webbläsarbaserad eller ett program som måste installeras på en dator eller hämtas som en app. I Excel kallas dessa filer också **arbetsböcker** och den här terminologin används under resten av lektionen.
 
-En arbetsbok innehåller ett eller flera **kalkylblad**, där varje kalkylblad är märkt med flikar. Inom ett kalkylblad finns rektanglar som kallas **celler**, som innehåller den faktiska datan. En cell är skärningspunkten mellan en rad och en kolumn, där kolumnerna är märkta med alfabetiska tecken och raderna är numrerade. Vissa kalkylblad innehåller rubriker i de första raderna för att beskriva datan i en cell.
+En arbetsbok innehåller ett eller flera **kalkylblad**, som vart och ett identifieras av en flik. Ett kalkylblad innehåller **celler**, som innehåller värden eller formler. En cell är skärningspunkten mellan en rad och en kolumn: kolumner märks med bokstäver och rader med siffror. Till exempel är `B3` cellen i kolumn B, rad 3. Rubrikceller beskriver vad värdena i en rad eller kolumn betyder.
 
-Med dessa grundläggande element i en Excel-arbetsbok kommer vi att använda ett exempel från [Microsoft Templates](https://templates.office.com/) som fokuserar på ett lager för att gå igenom några ytterligare delar av ett kalkylblad.
+För att öva på de här begreppen använder vi det medföljande inventarieexemplet, som ursprungligen distribuerades via [Microsoft-mallar](https://templates.office.com/).
 
-### Hantera ett lager
+### Hantera ett inventarium 
 
-Kalkylbladsfilen "InventoryExample" är ett formaterat kalkylblad med artiklar i ett lager som innehåller tre kalkylblad, där flikarna är märkta "Inventory List", "Inventory Pick List" och "Bin Lookup". Rad 4 i kalkylbladet Inventory List är rubriken, som beskriver värdet av varje cell i rubrikkolumnen.
+Kalkylbladsfilen med namnet "InventoryExample" är ett formaterat kalkylblad över inventarieartiklar och innehåller tre kalkylblad med flikarna "Inventory List", "Inventory Pick List" och "Bin Lookup". Rad 4 i kalkylbladet Inventory List är rubrikraden, som beskriver värdet i varje cell i rubrikkolumnen.
 
-![En markerad formel från ett exempel på lagerlista i Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/formula-excel.png)
+Öppna en kopia av `InventoryExample.xltm` i Excel med **makron inaktiverade**. Formelövningen kräver ingen VBA. I LibreOffice Calc kan du granska formlerna, men räkna med vissa skillnader i formateringen. Varken det faktum att filen läses in eller att ett cachelagrat värde visas verifierar att beräkningen har gjorts om.
 
-Det finns tillfällen där en cell är beroende av värdena i andra celler för att generera sitt värde. Kalkylbladet Inventory List håller reda på kostnaden för varje artikel i lagret, men vad händer om vi behöver veta värdet av allt i lagret? [**Formler**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) utför åtgärder på celldata och används för att beräkna lagervärdet i detta exempel. Kalkylbladet använder en formel i kolumnen Inventory Value för att beräkna värdet av varje artikel genom att multiplicera kvantiteten under rubriken QTY med kostnaden under rubriken COST. Genom att dubbelklicka eller markera en cell visas formeln. Du kommer att märka att formler börjar med ett likhetstecken, följt av beräkningen eller operationen.
+![En markerad formel från ett inventarieexempel i Microsoft Excel](../../../../translated_images/sv/formula-excel.ad1068c220892f5e.webp)
 
-![En markerad funktion från ett exempel på lagerlista i Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/function-excel.png)
+Ibland beror värdet i en cell på värdena i andra celler. Kalkylbladet Inventory List håller reda på kostnaden för varje artikel i inventariet, men tänk om vi vill veta det sammanlagda värdet av allt i inventariet? [**Formler**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) utför åtgärder på celldata och används i det här exemplet för att beräkna inventariets värde. I det här kalkylbladet används en formel i kolumnen Inventory Value för att beräkna värdet på varje artikel genom att multiplicera antalet under rubriken QTY med kostnaderna i cellerna under rubriken COST. Om du dubbelklickar på eller markerar en cell visas formeln. Du ser att formler börjar med ett likhetstecken, följt av beräkningen eller åtgärden. 
 
-Vi kan använda en annan formel för att lägga till alla värden i Inventory Value för att få det totala värdet. Detta kan beräknas genom att lägga till varje cell för att generera summan, men det kan vara en tidskrävande uppgift. Excel har [**funktioner**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89), eller fördefinierade formler för att utföra beräkningar på celldata. Funktioner kräver argument, vilket är de värden som behövs för att utföra beräkningarna. När funktioner kräver mer än ett argument måste de listas i en viss ordning, annars kanske funktionen inte beräknar rätt värde. Detta exempel använder funktionen SUM och använder värdena i Inventory Value som argument för att generera summan som listas under rad 3, kolumn B (även kallad B3).
+![En markerad funktion från ett inventarieexempel i Microsoft Excel](../../../../translated_images/sv/function-excel.be2ae4feddc10ca0.webp)
+
+Om du vill summera kolumnen Inventory Value använder du Excels [**SUM-funktion**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89). En funktion är en namngiven beräkning; dess **argument** är de värden eller cellområden som den använder. Till exempel `=SUM(D5:D10)` summerar värdena i cellerna D5 till D10. I inventarieexemplet kan du granska formeln i `B3` för att se vilka celler med inventarievärden som ingår i summan.
 
 ## NoSQL
 
-NoSQL är ett paraplybegrepp för olika sätt att lagra icke-relationell data och kan tolkas som "non-SQL", "icke-relationell" eller "inte bara SQL". Dessa typer av databassystem kan kategoriseras i fyra typer.
+NoSQL är ett samlingsbegrepp för olika sätt att lagra icke-relationella data och kan tolkas som "non-SQL", "icke-relationellt" eller "inte bara SQL". Sådana databassystem kan delas in i fyra typer.
 
-![Grafisk representation av en nyckel-värde databas som visar 4 unika numeriska nycklar associerade med 4 olika värden](../../../../2-Working-With-Data/06-non-relational/images/kv-db.png)
-> Källa från [Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
+![Grafisk framställning av ett nyckel-värde-datalager med fyra unika numeriska nycklar som är kopplade till fyra olika värden](../../../../translated_images/sv/kv-db.e8f2b75686bbdfcb.webp)
+> Källa: [Michał Białeckis blogg](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-[Nyckel-värde](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) databaser parar unika nycklar, som är en unik identifierare associerad med ett värde. Dessa par lagras med en [hash-tabell](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) med en lämplig hash-funktion.
+[Nyckel-värde-](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) databaser kopplar ihop unika nycklar, som är unika identifierare kopplade till ett värde. Dessa par lagras med hjälp av en [hashtabell](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) med en lämplig hashfunktion.
 
-![Grafisk representation av en grafdatabas som visar relationer mellan personer, deras intressen och platser](../../../../2-Working-With-Data/06-non-relational/images/graph-db.png)
-> Källa från [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-[Graf](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) databaser beskriver relationer i data och representeras som en samling noder och kanter. En nod representerar en entitet, något som existerar i verkligheten, såsom en student eller ett bankutdrag. Kanter representerar relationen mellan två entiteter. Varje nod och kant har egenskaper som ger ytterligare information om varje nod och kant.
+![Grafisk framställning av ett grafdatalager som visar relationerna mellan personer, deras intressen och platser](../../../../translated_images/sv/graph-db.d13629152f79a9da.webp)
+> Källa: [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-![Grafisk representation av en kolumnär databas som visar en kunddatabas med två kolumnfamiljer kallade Identity och Contact Info](../../../../2-Working-With-Data/06-non-relational/images/columnar-db.png)
+[Graf-](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) databaser beskriver relationer i data och representeras som en samling noder och kanter. En nod representerar en entitet, något som finns i den verkliga världen, till exempel en student eller ett kontoutdrag. Kanter representerar relationen mellan två entiteter. Varje nod och kant har egenskaper som ger ytterligare information om noderna och kanterna.
 
-[Kolumnär](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) databas organiserar data i kolumner och rader som en relationell datastruktur, men varje kolumn är uppdelad i grupper som kallas kolumnfamiljer, där all data under en kolumn är relaterad och kan hämtas och ändras som en enhet.
+![Grafisk framställning av ett kolumnbaserat datalager med en kunddatabas som har två kolumnfamiljer med namnen Identity och Contact Info](../../../../translated_images/sv/columnar-db.ffcfe73c3e9063a8.webp)
 
-### Dokumentdatabaser med Azure Cosmos DB
+[Kolumnbaserade](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) datalager organiserar data i kolumner och rader, ungefär som en relationsdatastruktur, men varje kolumn delas in i grupper som kallas kolumnfamiljer. All data i en kolumnfamilj hör ihop och kan hämtas och ändras som en enhet. 
 
-[Dokument](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) databaser bygger på konceptet med en nyckel-värde databas och består av en serie fält och objekt. Den här sektionen kommer att utforska dokumentdatabaser med Cosmos DB-emulatorn.
 
-En Cosmos DB-databas passar definitionen av "Inte bara SQL", där Cosmos DB:s dokumentdatabas förlitar sig på SQL för att fråga data. [Föregående lektion](../05-relational-databases/README.md) om SQL täcker grunderna i språket, och vi kommer att kunna tillämpa några av samma frågor på en dokumentdatabas här. Vi kommer att använda Cosmos DB Emulator, som låter oss skapa och utforska en dokumentdatabas lokalt på en dator. Läs mer om Emulatorn [här](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21).
+### Dokumentdatalager med Azure Cosmos DB 
 
-Ett dokument är en samling av fält och objektvärden, där fälten beskriver vad objektvärdet representerar. Nedan är ett exempel på ett dokument.
+[Dokument-](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) datalager bygger vidare på idén om ett nyckel-värde-datalager och består av en serie fält och objekt. I det här avsnittet utforskar vi dokumentdatabaser med Cosmos DB-emulatorn. 
+
+Azure Cosmos DB for NoSQL lagrar JSON-dokument och stöder ett SQL-liknande frågespråk. `SELECT` och `WHERE` kommer att kännas bekant från [förra lektionen](../05-relational-databases/README.md), men det är inte samma SQL-dialekt eller relationsmodell. Cosmos DB-kopplingar fungerar till exempel inom ett objekt, inte mellan containrar på det sätt som relationskopplingar fungerar mellan tabeller. Vi använder den lokala Cosmos DB Emulator för att öva på dokumentimporter och frågor.
+
+Ett dokument är en samling fält och objektvärden, där fälten beskriver vad objektvärdet representerar. Nedan visas ett exempel på ett dokument.
 
 ```json
 {
@@ -71,37 +79,39 @@ Ett dokument är en samling av fält och objektvärden, där fälten beskriver v
 }
 ```
 
-De intressanta fälten i detta dokument är: `firstname`, `id` och `age`. Resten av fälten med understreck genererades av Cosmos DB.
+Fälten av intresse i det här dokumentet är: `firstname`, `id`och `age`. De övriga fälten med understreck genererades av Cosmos DB.
 
 #### Utforska data med Cosmos DB Emulator
 
-Du kan ladda ner och installera emulatorn [för Windows här](https://aka.ms/cosmosdb-emulator). Se denna [dokumentation](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos) för alternativ om hur du kör Emulatorn för macOS och Linux.
+Använd **Azure Cosmos DB for NoSQL** emulator lokalt, inte ett Azure-konto som kostar pengar. Den [officiella installationsguiden](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) innehåller ett installationsprogram för Windows (64-bitars Windows 10/11 eller Windows Server 2019, installation med administratörsbehörighet, minst 2 GB RAM och 10 GB diskutrymme). Följ guiden för att starta emulatorn och öppna dess lokala Data Explorer. Installera den bara på en dator där du har behörighet att ändra certifikat och brandväggsregler.
 
-Emulatorn öppnar ett webbläsarfönster, där Explorer-vyn låter dig utforska dokument.
+Linux- och/macOS-användare bör läsa igenom [emulatorvarianterna och deras begränsningar](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) samt [dokumentationen för Linux-emulatorn](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux), i stället för att anta att stegen för Windows fungerar oförändrade. Varianterna skiljer sig åt vad gäller plattformar och funktioner. Följ anvisningarna för att importera certifikat; inaktivera inte TLS-validering. De här källinstruktionerna granskades i december 2026. Emulatorns användargränssnitt testades inte vid den här uppdateringen.
 
-![Explorer-vyn i Cosmos DB Emulator](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png)
+Emulatorn öppnar ett webbläsarfönster där Explorer-vyn gör det möjligt att utforska dokument.
 
-Om du följer med, klicka på "Start with Sample" för att generera en exempel-databas kallad SampleDB. Om du expanderar SampleDB genom att klicka på pilen hittar du en container kallad `Persons`. En container innehåller en samling av objekt, som är dokumenten inom containern. Du kan utforska de fyra individuella dokumenten under `Items`.
+![Explorer-vyn i Cosmos DB Emulator](../../../../translated_images/sv/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
 
-![Utforska exempeldata i Cosmos DB Emulator](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png)
+Skapa en lokal databas med namnet `SampleDB` och en container med namnet `Persons` med partitionsnyckeln `/id`. En container innehåller dokument. Använd de sex posterna från `PersonsData.json`, **inte** en datamängd för "Start with Sample" som kan variera mellan versioner, så att resultaten blir reproducerbara. Med **New Item**, klistrar du in ett objekt i taget och lägger till en unik sträng `id` (`"person-1"` till och med `"person-6"`), och sparar sedan. Klistra inte in den yttre JSON-arrayen som ett enda objekt. Om du använder ett gränssnitt för massuppladdning ska du kontrollera att det importerar sex separata dokument och skapar eller behåller unika sträng-ID:n.
+
+![Utforska exempeldata i Cosmos DB Emulator](../../../../translated_images/sv/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
 #### Fråga dokumentdata med Cosmos DB Emulator
 
-Vi kan också fråga exempeldata genom att klicka på knappen för ny SQL-fråga (andra knappen från vänster).
+Du kan också fråga exempeldata genom att klicka på den nya knappen SQL Query, (den andra knappen från vänster,).
 
-`SELECT * FROM c` returnerar alla dokument i containern. Låt oss lägga till en where-sats och hitta alla som är yngre än 40.
+`SELECT * FROM c` som returnerar alla dokument i containern. Lägg till en where-sats och hitta alla som är yngre än 40.
 
 `SELECT * FROM c where c.age < 40`
 
-![Kör en SELECT-fråga på exempeldata i Cosmos DB Emulator för att hitta dokument med ett age-fältvärde mindre än 40](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png)
+ ![Kör en SELECT-fråga på exempeldata i Cosmos DB Emulator för att hitta dokument där värdet i åldersfältet är mindre än 40](../../../../translated_images/sv/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-Frågan returnerar två dokument, notera att age-värdet för varje dokument är mindre än 40.
+Med de sex medföljande personerna returnerar frågan **fyra** dokument: Christophe, Prema, Arthur och Zoe. Den äldre skärmbilden visar ett annat exempel; resultatet ska motsvara de medföljande posterna.
 
 #### JSON och dokument
 
-Om du är bekant med JavaScript Object Notation (JSON) kommer du att märka att dokument ser ut som JSON. Det finns en `PersonsData.json`-fil i denna katalog med mer data som du kan ladda upp till containern Persons i Emulatorn via knappen `Upload Item`.
+JSON representerar objekt, arrayer och primitiva värden. Filen `PersonsData.json` innehåller de sex objekt som används ovan. Kontrollera att ID:n är unika strängar och att partitionsnyckeln är korrekt innan importen; ett JSON-svar är inte automatiskt ett giltigt databasobjekt.
 
-I de flesta fall kan API:er som returnerar JSON-data direkt överföras och lagras i dokumentdatabaser. Nedan är ett annat dokument, det representerar tweets från Microsofts Twitter-konto som hämtades med Twitter API och sedan infogades i Cosmos DB.
+Ett API:s JSON-svar kan behöva förberedas innan det blir ett databasobjekt: kontrollera dess struktur, identifierare, partitionsnyckel och reserverade fält. Det historiska exemplet nedan visar en tweet som hämtats från Microsofts Twitter-konto och lagrats som ett dokument.
 
 ```json
 {
@@ -113,37 +123,72 @@ I de flesta fall kan API:er som returnerar JSON-data direkt överföras och lagr
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-De intressanta fälten i detta dokument är: `created_at`, `id` och `text`.
+Fälten av intresse i det här dokumentet är: `created_at`, `id`och `text`.
+
+Det här är en **historisk ögonblicksbild från Twitter från 2021**, inte en instruktion om att anropa dagens X/Twitter API. Inget API-konto behövs. Behåll strängvärdena för `id`, `text` och `created_at`när du importerar de medföljande tweet-objekten; utelämna Cosmos-genererade `_rid`, `_self`, `_etag`, `_attachments` och `_ts` fält. Emulatorn genererar sina egna metadata.
 
 ## 🚀 Utmaning
 
-Det finns en `TwitterData.json`-fil som du kan ladda upp till SampleDB-databasen. Det rekommenderas att du lägger till den i en separat container. Detta kan göras genom att:
 
-1. Klicka på knappen för ny container uppe till höger
-1. Välja den befintliga databasen (SampleDB) och skapa ett container-id för containern
-1. Ställa in partitionsnyckeln till `/id`
-1. Klicka på OK (du kan ignorera resten av informationen i denna vy eftersom detta är en liten dataset som körs lokalt på din dator)
-1. Öppna din nya container och ladda upp Twitter Data-filen med knappen `Upload Item`
+Använd de tio historiska posterna i `TwitterData.json` i en separat container:
 
-Försök att köra några SELECT-frågor för att hitta dokument som har Microsoft i textfältet. Tips: försök använda [LIKE-nyckelordet](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character).
+1. Skapa en separat arbetskopia av JSON-filen. Behåll följande för varje objekt: `id`, `text` och `created_at`; ta bort de Cosmos-genererade fält som anges ovan.
+1. Välj **New Container**, välj den befintliga `SampleDB` databasen och ge containern namnet `Tweets`.
+1. Ange partitionsnyckeln `/id`. Kontrollera att du använder **den lokala emulatorn**, och inte ett Azure-konto som debiteras.
+1. Öppna `Tweets` och använd **Upload Item** för att importera den rensade kopian. Om din emulatorvariant saknar massuppladdning använder du **New Item** för varje objekt.
+1. Kör `SELECT * FROM c` och kontrollera att det finns **tio separata objekt**, med sina ursprungliga unika strängvärden för `id`. Spara inte den yttre arrayen som ett enda objekt.
 
-## [Quiz efter föreläsning](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+Försök att köra några SELECT-frågor för att hitta dokument som innehåller Microsoft i textfältet. Tips: prova att använda nyckelordet [LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
 
-## Granskning & Självstudier
+Referensfråga: `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`. Följ skiftläget som visas här: sex av de tio medföljande tweet-objekten innehåller `Microsoft`. Om emulatorn inte är tillgänglig kan du ändå granska JSON-filen och använda ett motsvarande Python-filter (`'Microsoft' in item['text']`) för att förstå data, men detta **validerar inte** körningen av Cosmos-frågan.
 
-- Det finns ytterligare formateringar och funktioner som har lagts till i detta kalkylblad som inte täcks i denna lektion. Microsoft har ett [stort bibliotek med dokumentation och videor](https://support.microsoft.com/excel) om Excel om du är intresserad av att lära dig mer.
+### Validering av körmiljön (valfri)
 
-- Denna arkitekturdokumentation beskriver egenskaperna hos de olika typerna av icke-relationell data: [Icke-relationell data och NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+Underhållarens hjälpprogram [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) utför dessa importer och frågor mot en redan körande **NoSQL** slutpunkt. I emulatorläge skapar det en unikt namngiven valideringsdatabas, kontrollerar partitionsnycklar och dokumentrundturer och tar sedan bort endast den databasen. Det kontrollerar också att ett duplicerat objekt avvisas med HTTP 409 och en felaktig fråga med HTTP 400. Det installerar inte någon emulator, skapar inget Azure-konto och validerar inte Data Explorer-gränssnittet. `/id` Från lagringsplatsens rot installerar du de valfria beroendena i en isolerad miljö:
 
-- Cosmos DB är en molnbaserad icke-relationell databas som också kan lagra de olika NoSQL-typerna som nämns i denna lektion. Läs mer om dessa typer i denna [Cosmos DB Microsoft Learn-modul](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
+Innan du kör programmet anger du
+
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+privat via din miljö och ställer in `COSMOS_KEY` till emulatorns HTTPS-slutpunkt `COSMOS_ENDPOINT` standardvärdet är (. Följ de officiella anvisningarna för att importera certifikat; `https://localhost:8081/`)kan peka på en betrodd PEM-certifikatbunt. Inaktivera aldrig TLS-verifiering och checka aldrig in nycklar. Förväntade antal är `COSMOS_CA_BUNDLE` 6 personer, 4 under 40, 10 tweets och 6 skiftlägeskänsliga Microsoft-träffar **. Saknade beroenden eller konfiguration rapporteras som en blockerad kontroll, inte som godkänd.**. Missing dependencies or configuration report a blocked check, not a pass.
+
+Molntestning är en separat, uttryckligen auktoriserad underhållarväg och använder **nyckellös Microsoft Entra-autentisering**, inte `COSMOS_KEY`dedikerat `dsbeg-validate-*` NoSQL-konto, en `dsbeg-validation-*` databas och tomma `Persons`/`Tweets` containrar med partitionsnyckeln `/id` via Azures hanterings-API:er. Entra-dataplanbehörigheter ersätter inte hanteringsbehörigheter för att skapa databaser och containrar. Använd [vägledningen om inbyggda Cosmos DB-dataplanroller](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control)och begränsa den inbyggda rollen Data Contributor till den dedikerade databasen.
+
+När du har bekräftat den inloggade CLI-identiteten och prenumerationen anger du slutpunkten privat och kör:
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+I det här läget importerar och frågar hjälpprogrammet bara efter data; det skapar eller tar inte bort den förberedda databasen. Resursägaren måste ta bort det dedikerade kontots/resursgrupp i en `finally` rutin för rensning och självständigt verifiera att den saknas, även om valideringen misslyckas. En lyckad API-rapport bekräftar inte att rensningen har utförts. Ge aldrig prenumerationsomfattande behörigheter för den här kontrollen.
+
+Molntestning kan medföra kostnader, och resultatet bevisar inte att den lokala emulatorn eller dess användargränssnitt fungerar. Vanliga pull-förfrågningar får inte etablera molnresurser eller få Azure-autentiseringsuppgifter. De kan köra standardbibliotekets fixtur- och isoleringstester med `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
+
+## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+
+
+
+## Repetition och självstudier
+
+- Det finns ytterligare formateringar och funktioner i det här kalkylbladet som den här lektionen inte tar upp. Microsoft har ett [stort bibliotek med dokumentation och videor](https://support.microsoft.com/excel) om Excel om du vill lära dig mer.
+
+- Den här arkitekturdokumentationen beskriver egenskaperna hos olika typer av icke-relationella data: [Icke-relationella data och NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+
+- Cosmos DB är en molnbaserad icke-relationell databas som också kan lagra de olika NoSQL-typer som nämns i den här lektionen. Läs mer om dessa typer i den här [Microsoft Learn-modulen om Cosmos DB](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
 
 ## Uppgift
 
-[Soda Profits](assignment.md)
+[Sodavinster](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,340 +1,418 @@
-# Data Science in the Cloud: The "Low code/No code" way 
-
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/en/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Data Science In The Cloud: Low Code - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
-
-Table of contents:
-
-- [Data Science in the Cloud: The "Low code/No code" way](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Pre-Lecture quiz](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Introduction](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 What is Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 The Heart Failure Prediction Project:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 The Heart Failure Dataset:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Low code/No code training of a model in Azure ML Studio](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Create an Azure ML workspace](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Compute Resources](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 Choosing the right options for your compute resources](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Creating a compute cluster](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Loading the Dataset](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Low code/No Code training with AutoML](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Low code/No Code model deployment and endpoint consumption](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Model deployment](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Endpoint consumption](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Challenge](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Post-Lecture Quiz](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Review & Self Study](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Assignment](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [Pre-Lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Introduction
-### 1.1 What is Azure Machine Learning?
-
-The Azure cloud platform offers over 200 products and services designed to help you create innovative solutions. Data scientists spend a significant amount of time exploring and preparing data, as well as testing various model-training algorithms to achieve accurate results. These tasks can be time-intensive and often lead to inefficient use of costly compute resources.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) is a cloud-based platform for developing and managing machine learning solutions in Azure. It provides a variety of tools and features to help data scientists prepare data, train models, deploy predictive services, and monitor their usage. Most importantly, it automates many of the time-consuming tasks involved in model training and allows for scalable cloud-based compute resources, enabling efficient handling of large datasets while incurring costs only when resources are used.
-
-Azure ML offers a comprehensive suite of tools for developers and data scientists, including:
-
-- **Azure Machine Learning Studio**: A web-based portal for low-code and no-code options for model training, deployment, automation, tracking, and asset management. It integrates seamlessly with the Azure Machine Learning SDK.
-- **Jupyter Notebooks**: For quickly prototyping and testing machine learning models.
-- **Azure Machine Learning Designer**: A drag-and-drop interface for building experiments and deploying pipelines in a low-code environment.
-- **Automated machine learning UI (AutoML)**: Automates repetitive tasks in model development, enabling high-scale, efficient, and productive model creation while maintaining quality.
-- **Data Labeling**: A tool that assists in automatically labeling data.
-- **Machine learning extension for Visual Studio Code**: A full-featured development environment for managing machine learning projects.
-- **Machine learning CLI**: Command-line tools for managing Azure ML resources.
-- **Integration with open-source frameworks**: Compatibility with PyTorch, TensorFlow, Scikit-learn, and more for end-to-end machine learning processes.
-- **MLflow**: An open-source library for managing the lifecycle of machine learning experiments. **MLFlow Tracking** logs and tracks metrics and artifacts from training runs, regardless of the experiment's environment.
-
-### 1.2 The Heart Failure Prediction Project:
-
-Building projects is one of the best ways to test your skills and knowledge. In this lesson, we will explore two approaches to creating a data science project for predicting heart failure in Azure ML Studio: the Low code/No code method and the Azure ML SDK method, as illustrated in the following diagram:
-
-![project-schema](../../../../translated_images/en/project-schema.736f6e403f321eb4.webp)
-
-Each approach has its advantages and disadvantages. The Low code/No code method is beginner-friendly, as it relies on a graphical user interface (GUI) and requires no prior coding knowledge. This method is ideal for quickly testing a project's feasibility and creating a Proof of Concept (POC). However, as the project scales and requires production-level readiness, relying solely on the GUI becomes impractical. At this stage, programmatic automation of tasks—such as resource creation and model deployment—becomes essential, making the Azure ML SDK a critical tool.
-
-|                   | Low code/No code | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| Expertise in code | Not required     | Required                  |
-| Time to develop   | Fast and easy    | Depends on code expertise |
-| Production ready  | No               | Yes                       |
-
-### 1.3 The Heart Failure Dataset: 
-
-Cardiovascular diseases (CVDs) are the leading cause of death worldwide, accounting for 31% of all global deaths. Factors such as tobacco use, unhealthy diets, obesity, physical inactivity, and excessive alcohol consumption can serve as features for predictive models. Estimating the likelihood of developing CVDs can be instrumental in preventing heart attacks among high-risk individuals.
-
-Kaggle provides a publicly available [Heart Failure dataset](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data), which we will use for this project. You can download the dataset now. It is a tabular dataset with 13 columns (12 features and 1 target variable) and 299 rows.
-
-|    | Variable name             | Type            | Description                                               | Example           |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 1  | age                       | numerical       | Age of the patient                                        | 25                |
-| 2  | anaemia                   | boolean         | Decrease in red blood cells or hemoglobin                 | 0 or 1            |
-| 3  | creatinine_phosphokinase  | numerical       | Level of CPK enzyme in the blood                          | 542               |
-| 4  | diabetes                  | boolean         | Whether the patient has diabetes                          | 0 or 1            |
-| 5  | ejection_fraction         | numerical       | Percentage of blood leaving the heart per contraction     | 45                |
-| 6  | high_blood_pressure       | boolean         | Whether the patient has hypertension                      | 0 or 1            |
-| 7  | platelets                 | numerical       | Platelet count in the blood                               | 149000            |
-| 8  | serum_creatinine          | numerical       | Level of serum creatinine in the blood                    | 0.5               |
-| 9  | serum_sodium              | numerical       | Level of serum sodium in the blood                        | 137               |
-| 10 | sex                       | boolean         | Gender (0 for female, 1 for male)                         | 0 or 1            |
-| 11 | smoking                   | boolean         | Whether the patient smokes                                | 0 or 1            |
-| 12 | time                      | numerical       | Follow-up period (in days)                                | 4                 |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 13 | DEATH_EVENT [Target]      | boolean         | Whether the patient died during the follow-up period      | 0 or 1            |
-
-Once you have the dataset, we can begin the project in Azure.
-
-## 2. Low code/No code training of a model in Azure ML Studio
-### 2.1 Create an Azure ML workspace
-To train a model in Azure ML, you first need to create an Azure ML workspace. The workspace is the central resource for Azure Machine Learning, where you can manage all the artifacts created during your machine learning workflows. It keeps a record of all training runs, including logs, metrics, outputs, and snapshots of your scripts. This information helps you identify which training run produced the best model. [Learn more](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-It is recommended to use the latest browser version compatible with your operating system. Supported browsers include:
-
-- Microsoft Edge (latest version, not legacy)
-- Safari (latest version, Mac only)
-- Chrome (latest version)
-- Firefox (latest version)
-
-To use Azure Machine Learning, create a workspace in your Azure subscription. This workspace will allow you to manage data, compute resources, code, models, and other artifacts related to your machine learning projects.
-
-> **_NOTE:_** Your Azure subscription will incur a small charge for data storage as long as the Azure Machine Learning workspace exists. It is recommended to delete the workspace when it is no longer needed.
-
-1. Sign in to the [Azure portal](https://ms.portal.azure.com/) using the Microsoft credentials associated with your Azure subscription.
-2. Select **＋Create a resource**.
-   
-   ![workspace-1](../../../../translated_images/en/workspace-1.ac8694d60b073ed1.webp)
-
-   Search for Machine Learning and select the Machine Learning tile.
-
-   ![workspace-2](../../../../translated_images/en/workspace-2.ae7c486db8796147.webp)
-
-   Click the create button.
-
-   ![workspace-3](../../../../translated_images/en/workspace-3.398ca4a5858132cc.webp)
-
-   Fill in the settings as follows:
-   - Subscription: Your Azure subscription
-   - Resource group: Create or select a resource group
-   - Workspace name: Enter a unique name for your workspace
-   - Region: Select the geographical region closest to you
-   - Storage account: Note the default new storage account that will be created for your workspace
-   - Key vault: Note the default new key vault that will be created for your workspace
-   - Application insights: Note the default new application insights resource that will be created for your workspace
-   - Container registry: None (one will be created automatically the first time you deploy a model to a container)
-
-    ![workspace-4](../../../../translated_images/en/workspace-4.bac87f6599c4df63.webp)
-
-   - Click **Review + create**, then click the **Create** button.
-3. Wait for your workspace to be created (this may take a few minutes). Once ready, navigate to it in the portal. You can find it under the Machine Learning Azure service.
-4. On the Overview page for your workspace, launch Azure Machine Learning Studio (or open a new browser tab and go to https://ml.azure.com). Sign in using your Microsoft account. If prompted, select your Azure directory, subscription, and workspace.
-   
-![workspace-5](../../../../translated_images/en/workspace-5.a6eb17e0a5e64200.webp)
-
-5. In Azure Machine Learning Studio, click the ☰ icon at the top left to explore the various pages in the interface. These pages allow you to manage the resources in your workspace.
-
-![workspace-6](../../../../translated_images/en/workspace-6.8dd81fe841797ee1.webp)
-
-While you can manage your workspace through the Azure portal, Azure Machine Learning Studio provides a more user-friendly interface tailored for data scientists and machine learning engineers.
-
-### 2.2 Compute Resources
-
-Compute resources are cloud-based environments where you can run model training and data exploration tasks. There are four types of compute resources you can create:
-
-- **Compute Instances**: Development workstations for data scientists to work with data and models. This involves creating a Virtual Machine (VM) and launching a notebook instance. Models can then be trained by calling a compute cluster from the notebook.
-- **Compute Clusters**: Scalable clusters of VMs for running experiment code on demand. These are essential for model training and can include specialized GPU or CPU resources.
-- **Inference Clusters**: Deployment targets for predictive services using trained models.
-- **Attached Compute**: Links to existing Azure compute resources, such as Virtual Machines or Azure Databricks clusters.
-
-#### 2.2.1 Choosing the right options for your compute resources
-
-There are several important factors to consider when creating a compute resource, and these choices can be critical decisions.
-
-**Do you need CPU or GPU?**
-
-A CPU (Central Processing Unit) is the electronic circuitry that executes instructions in a computer program. A GPU (Graphics Processing Unit) is a specialized electronic circuit designed to execute graphics-related code at a very high rate.
-
-The main difference between CPU and GPU architecture is that a CPU is optimized for handling a wide range of tasks quickly (as measured by CPU clock speed), but it has limited concurrency for running tasks. GPUs, on the other hand, are designed for parallel computing and are much better suited for deep learning tasks.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Less expensive                          | More expensive              |
-| Lower level of concurrency              | Higher level of concurrency |
-| Slower in training deep learning models | Optimal for deep learning   |
-
-**Cluster Size**
-
-Larger clusters are more expensive but provide better responsiveness. If you have time but limited funds, start with a small cluster. Conversely, if you have funds but limited time, opt for a larger cluster.
-
-**VM Size**
-
-Depending on your time and budget constraints, you can adjust the size of your RAM, disk, number of cores, and clock speed. Increasing these parameters will be more expensive but will result in better performance.
-
-**Dedicated or Low-Priority Instances?**
-
-A low-priority instance is interruptible, meaning Microsoft Azure can reassign those resources to another task, interrupting your job. A dedicated instance, or non-interruptible instance, ensures your job will not be terminated without your permission. This is another consideration of time versus cost, as interruptible instances are less expensive than dedicated ones.
-
-#### 2.2.2 Creating a compute cluster
-
-In the [Azure ML workspace](https://ml.azure.com/) we created earlier, navigate to the "Compute" section to view the different compute resources we discussed (e.g., compute instances, compute clusters, inference clusters, and attached compute). For this project, we need a compute cluster for model training. In the Studio, click on the "Compute" menu, then the "Compute cluster" tab, and click the "+ New" button to create a compute cluster.
-
-![22](../../../../translated_images/en/cluster-1.b78cb630bb543729.webp)
-
-1. Choose your options: Dedicated vs Low priority, CPU or GPU, VM size, and core number (you can keep the default settings for this project).
-2. Click the "Next" button.
-
-![23](../../../../translated_images/en/cluster-2.ea30cdbc9f926bb9.webp)
-
-3. Assign a name to the cluster.
-4. Choose your options: Minimum/Maximum number of nodes, idle seconds before scale-down, SSH access. Note that setting the minimum number of nodes to 0 will save money when the cluster is idle. A higher maximum number of nodes will shorten training time. The recommended maximum number of nodes is 3.  
-5. Click the "Create" button. This step may take a few minutes.
-
-![29](../../../../translated_images/en/cluster-3.8a334bc070ec173a.webp)
-
-Great! Now that we have a compute cluster, we need to load the data into Azure ML Studio.
-
-### 2.3 Loading the Dataset
-
-1. In the [Azure ML workspace](https://ml.azure.com/) we created earlier, click on "Datasets" in the left menu and then click the "+ Create dataset" button to create a dataset. Choose the "From local files" option and select the Kaggle dataset we downloaded earlier.
-   
-   ![24](../../../../translated_images/en/dataset-1.e86ab4e10907a6e9.webp)
-
-2. Assign a name, type, and description to your dataset. Click "Next." Upload the data from files. Click "Next."
-   
-   ![25](../../../../translated_images/en/dataset-2.f58de1c435d5bf9c.webp)
-
-3. In the Schema section, change the data type to Boolean for the following features: anaemia, diabetes, high blood pressure, sex, smoking, and DEATH_EVENT. Click "Next" and then "Create."
-   
-   ![26](../../../../translated_images/en/dataset-3.58db8c0eb783e892.webp)
-
-Fantastic! Now that the dataset is ready and the compute cluster is created, we can start training the model!
-
-### 2.4 Low code/No Code training with AutoML 
-
-Traditional machine learning model development is resource-intensive, requiring significant domain knowledge and time to produce and compare dozens of models. Automated machine learning (AutoML) automates the time-consuming, iterative tasks of machine learning model development. It enables data scientists, analysts, and developers to build ML models at scale, efficiently, and productively, while maintaining model quality. AutoML reduces the time needed to create production-ready ML models with ease and efficiency. [Learn more](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. In the [Azure ML workspace](https://ml.azure.com/) we created earlier, click on "Automated ML" in the left menu and select the dataset you just uploaded. Click "Next."
-
-   ![27](../../../../translated_images/en/aml-1.67281a85d3a1e2f3.webp)
-
-2. Enter a new experiment name, the target column (DEATH_EVENT), and the compute cluster we created. Click "Next."
-   
-   ![28](../../../../translated_images/en/aml-2.c9fb9cffb39ccbbe.webp)
-
-3. Choose "Classification" and click "Finish." This step may take between 30 minutes to 1 hour, depending on your compute cluster size.
-    
-    ![30](../../../../translated_images/en/aml-3.a7952e4295f38cc6.webp)
-
-4. Once the run is complete, click on the "Automated ML" tab, select your run, and click on the algorithm in the "Best model summary" card.
-    
-    ![31](../../../../translated_images/en/aml-4.7a627e09cb6f16d0.webp)
-
-Here, you can view a detailed description of the best model AutoML generated. You can also explore other models in the "Models" tab. Take a few minutes to explore the models in the "Explanations (preview)" section. Once you've chosen the model you want to use (in this case, we'll select the best model chosen by AutoML), we'll proceed to deploy it.
-
-## 3. Low code/No Code model deployment and endpoint consumption
-### 3.1 Model deployment
-
-The automated machine learning interface allows you to deploy the best model as a web service in just a few steps. Deployment integrates the model so it can make predictions based on new data and identify potential opportunities. For this project, deploying to a web service means medical applications can use the model to make live predictions about patients' risk of heart failure.
-
-In the best model description, click the "Deploy" button.
-    
-![deploy-1](../../../../translated_images/en/deploy-1.ddad725acadc84e3.webp)
-
-15. Assign a name, description, compute type (Azure Container Instance), enable authentication, and click "Deploy." This step may take about 20 minutes to complete. The deployment process involves several steps, including registering the model, generating resources, and configuring them for the web service. A status message appears under "Deploy status." Select "Refresh" periodically to check the deployment status. The status will show "Healthy" once the deployment is complete and running.
-
-![deploy-2](../../../../translated_images/en/deploy-2.94dbb13f23908647.webp)
-
-16. Once deployed, click on the "Endpoint" tab and select the endpoint you just deployed. Here, you can find all the details about the endpoint.
-
-![deploy-3](../../../../translated_images/en/deploy-3.fecefef070e8ef3b.webp)
-
-Amazing! Now that the model is deployed, we can start consuming the endpoint.
-
-### 3.2 Endpoint consumption
-
-Click on the "Consume" tab. Here, you'll find the REST endpoint and a Python script in the consumption section. Take some time to review the Python code.
-
-This script can be run directly from your local machine to consume your endpoint.
-
-![35](../../../../translated_images/en/consumption-1.700abd196452842a.webp)
-
-Take a moment to review these two lines of code: 
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
+# Data Science in the Cloud: the Low-Code/No-Code way
+
+## Introduction
+
+You have practiced capturing, analyzing and communicating data. Now use those
+same decisions in **Azure Machine Learning Studio** to configure a classical
+tabular AutoML experiment. AutoML tries algorithms and settings; you still
+decide whether the data, target and evaluation are appropriate.
+
+The local preparation can be completed without an Azure account. Training and
+optional deployment use paid resources and require explicit authorization.
+Data creation, bounded training, result inspection and model registration have
+been checked in a full browser. Optional serving passed SDK and HTTPS checks,
+but the browser's Test panel reported a network error. The deployment and
+validation record below explains that boundary. UI labels may vary; use the
+linked official guides and record differences rather than guessing through a
+paid operation.
+
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Learning Objectives
+
+You will describe a classification problem, inspect a versioned data asset,
+configure a small AutoML search and interpret its validation results. These
+skills transfer to lesson 19's Python SDK v2 workflow on the same platform.
+
+You will also learn to separate training from optional inference and to keep a
+cleanup record. A successful interface action is not evidence that a model is
+safe or useful for its proposed population.
+
+## Concept Foundation
+
+An **experiment** groups related training jobs. A **job** is a particular run,
+and its **child jobs** are the trials that test different models. A **data
+asset** names a dataset and version so you can trace the inputs later.
+
+Our example uses the historical Heart Failure Clinical Records dataset.
+`DEATH_EVENT` is death during follow-up among patients who already had heart
+failure—not a heart attack and not onset of heart failure. This is a learning
+exercise only, not a medical prediction service. Follow-up periods vary, the
+cohort is small, and a binary classification exercise does not replace survival
+analysis or clinical validation.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
 ```
-The `url` variable contains the REST endpoint found in the "Consume" tab, and the `api_key` variable contains the primary key also found in the "Consume" tab (only if authentication is enabled). This is how the script consumes the endpoint.
 
-18. Running the script should produce the following output:
-    ```python
-    b'"{\\"result\\": [true]}"'
-    ```
-This indicates that the prediction of heart failure for the given data is true. This makes sense because, by default, all values in the script are set to 0 and false. You can modify the data using the following input sample:
+## 1. Understand and prepare the data
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+Begin by deciding what would be available when a prediction is made. For this
+exercise we use baseline measurements and exclude follow-up duration `time`.
+Including a measurement that becomes known only later is **prediction-time
+leakage**: it can make validation look better without helping a real prediction.
+
+The original CSV has these 13 columns. Keep numeric binary columns as 0/1;
+do not arbitrarily convert them to strings or Boolean JSON values between
+training and inference.
+
+| Column | Meaning / units |
+| --- | --- |
+| `age` | Age in years |
+| `anaemia` | Decrease in red blood cells or hemoglobin, coded 0/1 |
+| `creatinine_phosphokinase` | CPK enzyme level, mcg/L in the source description |
+| `diabetes` | Diabetes indicator, 0/1 |
+| `ejection_fraction` | Percentage of blood leaving the heart at each contraction |
+| `high_blood_pressure` | Hypertension indicator, 0/1 |
+| `platelets` | Platelets, kiloplatelets/mL in the source description |
+| `serum_creatinine` | Serum creatinine, mg/dL |
+| `serum_sodium` | Serum sodium, mEq/L |
+| `sex` | Source's binary sex coding; do not infer a comprehensive gender definition |
+| `smoking` | Smoking indicator, 0/1 |
+| `time` | Follow-up period in days; exclude from baseline predictors |
+| `DEATH_EVENT` | Death during follow-up, 0/1; target, never an input feature |
+
+Use the [UCI dataset](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([download ZIP](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+The [Kaggle mirror](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+is an alternative source only if the CSV matches the checksum below.
+Preserve the [CC BY 4.0 attribution](https://creativecommons.org/licenses/by/4.0/)
+and cite the source: Chicco and Jurman (2020), *Machine learning can predict
+survival of patients with heart failure from serum creatinine and ejection
+fraction alone*. The original clinical cohort is described in the linked
+dataset documentation. The paper title is not a clinical endorsement.
+
+The checked source contains **299 rows, 203 target zeros and 96 ones**. Its CSV
+SHA-256 is:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Use [lesson 19's local preparation instructions](../19-Azure/README.md#acquire-and-prepare-the-data)
+to obtain the exact 239-row training/60-row test split. Running that small local
+helper is optional preparation for this low-code lesson, not Azure SDK training.
+An instructor can supply the prepared folders and manifest to learners who
+prefer the entirely UI-based path. Do not silently substitute an unverified
+dataset.
+
+Upload only the `artifacts/train` folder. It contains `records.csv`, with 11
+baseline predictors and `DEATH_EVENT`, and an `MLTable` file. `MLTable` is a small
+text file of reading instructions: it names the CSV and specifies its delimiter,
+encoding, headers and the integer type of `DEATH_EVENT`. CSV text does not carry
+column types. Without an explicit integer conversion, Studio can infer decimal
+labels and reject them for classification, even when every value is 0 or 1.
+Studio's **Table (mltable)** workflow requires this file alongside the data;
+uploading the CSV alone is not sufficient.
+
+Check that this folder contains only those two files and that `time` has been
+removed from the CSV. Keep `artifacts/test/records.csv` and `request.json` local
+for final evaluation. There are 19 positive test cases. Do not upload the whole
+artifacts folder, which would mix train and test rows.
+
+## 2. Configure a small Studio experiment
+
+Before entering Studio, agree an existing workspace, subscription/resource
+group, region, administrator-approved permissions, CPU quota, monetary budget
+and cleanup owner. Do not create a workspace or request a broad Owner role
+just to bypass a permission failure. A subscription offer or credit does not
+guarantee that this experiment is free.
+
+Sign in to [Azure Machine Learning Studio](https://ml.azure.com) only after
+approval. The [official no-code tutorial](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+documents the job creation screens but uses a **different dataset**. Some of
+that page's deployment examples still describe ACI/authentication-disabled
+serving; **do not use those settings here**. Our optional deployment follows the
+current managed MLflow endpoint guide instead.
+
+Use a full browser for interactive sign-in and complete any Windows Hello,
+security-key or multifactor prompt there. Check **Profile** and **Switch
+Directory** so the browser uses the approved account, directory and subscription.
+Azure CLI authentication is separate: a working CLI session does not confirm
+which account Studio is using.
+
+1. Select the approved workspace. Go to **Authoring → Automated ML → New
+   Automated ML job**. The checked wizard groups its settings under **Training
+   method**, **Basic settings**, **Task type & data**, **Task settings**,
+   **Compute** and **Review**. Choose automated training if prompted for a method.
+2. In **Basic settings**, name an experiment such as `heart-failure-education`
+   and give the job a unique name that you record.
+3. Under **Task type & data**, choose **Classification**. For a new asset,
+   choose **Create** and name it `heart-failure-baseline-studio`. If that name
+   already exists, keep the job wizard open and open the workspace's **Data**
+   list in another browser tab. Select the existing asset and choose
+   **New version** instead of creating a duplicate name. In either flow, keep
+   **Table (mltable)** as its type, then choose **From local files**.
+4. Select the approved datastore, then **Upload folder** and choose only
+   `artifacts/train`. Its `MLTable` must reference `./records.csv` with a comma
+   delimiter, UTF-8 encoding, first-row headers and an integer conversion for
+   `DEATH_EVENT`; the preparation helper writes these settings. Confirm both
+   files finish uploading, with
+   **Overwrite if already exists** left off. This flow uses the `MLTable`
+   reading instructions rather than a separate CSV-format screen.
+5. Review and create the asset. A new asset starts at version `1`; a correction
+   creates a new version. Record its type, ID and version. Return to the job
+   wizard, **Refresh** the data list and explicitly select the asset again:
+   refreshing alone can retain the earlier selection. Do not overwrite files
+   backing an earlier version. The distinct name avoids confusing it with lesson 19's
+   `heart-failure-baseline-train:1` MLTable. Check the source file has 239 rows
+   and 12 numeric columns, with both target classes and no `time`, and inspect
+   the columns Studio reads before training.
+6. Select `DEATH_EVENT` as the target and check that Studio reports an integer
+   type, not **Decimal**. Choose **AUCWeighted** as the primary metric
+   (SDK spelling: `AUC_weighted`). Select **k-fold cross validation** and set
+   **Number of cross validations** to **3**. Changing the data selection can
+   reset this field, so recheck it before submission. Leave **Test data** as
+   **None**; do not use the held-out test file for model selection.
+7. Open **View additional configuration settings**. Clear **Explain best
+   model** and **Enable ensemble stacking**. Turn off **Use all supported
+   models**, then select **LogisticRegression** and **RandomForest** under
+   **Allowed models**. Leave the optional **Positive class label** blank for
+   automatic selection. It is a model setting, not a sign-in field: dismiss
+   password-manager suggestions and remove any autofilled account details.
+   Save these settings. Record an equivalent blocklist if your interface
+   offers that instead.
+8. Expand **Limits**. Set **Max trials** to **3**, **Max concurrent trials**
+   to **1**, **Max nodes** to **1**, **Experiment timeout (minutes)** to **20**
+   and **Iteration timeout (minutes)** to **15**. The checked Studio interface
+   rejects iteration timeouts below 15 minutes; do not copy the SDK example's
+   five-minute limit into this field. Check for inline validation messages
+   before continuing.
+9. Select an approved CPU **compute cluster**, minimum **0**, maximum **1** node,
+   with **120 seconds** before idle scale-down. Do not use a permanently running
+   compute instance or unreviewed serverless defaults. Choose the actual SKU
+   only after checking memory, price, regional capacity and quota.
+10. Review all settings before **Submit training job**. If the current UI cannot
+    express the limits, stop before submission and use the explicit SDK v2
+    configuration in lesson 19 rather than accepting unrestricted defaults.
+
+The checked Studio interface exposes a stacking switch, but no separate voting
+switch. Both methods combine trained models; disabling stacking alone does not
+prove that voting is disabled. A voting-ensemble job may add work after the
+search trials. Lesson 19's SDK profile explicitly disables both methods and
+uses five-minute trial timeouts. Choose the profile that fits your approved
+budget rather than treating the two configurations as identical.
+
+Monitor the job and cost. At a 30-minute wall-clock limit, cancel an unfinished
+run in Studio, verify cancellation, then clean up. Search timeouts are not a
+hard spending cap: provisioning, explanations and other operations may add time
+and cost. A small budget can legitimately end without a successful model.
+
+## 3. Inspect the result, not just the leaderboard
+
+After the parent reaches **Completed**, open **Models + child jobs** and inspect
+the chosen trial's **Metrics**. Record the parent and child job IDs, training
+data version, resolved environment version, metric and validation method.
+Review the confusion matrix and class-specific recall as well as AUC.
+
+“Best” means best among the attempted trials under this metric—not best possible,
+unbiased or clinically valid. Feature explanations describe the fitted model's
+behavior, not causal relationships. Generating explanations is an optional,
+separately budgeted job.
+
+In the selected child's **Outputs + logs**, find the MLflow model folder
+containing `MLmodel`, its signature, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` and the saved model. Read the runtime metadata as well as
+the feature names; the training runtime is separate from your local Python
+environment.
+
+Open the child's toolbar **More commands → Register model**. Select the named
+output containing that folder, confirm the **MLflow** type, and enter a model
+name and version. Review before **Register**. Follow the success link and check
+the model's type, version and **Created by job** link against the selected child.
+If the artifacts are missing, investigate the job rather than selecting a
+random pickle. Compare with
+[the official registration guide](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4. Optional HTTPS deployment and cleanup
+
+You can finish the training lesson without leaving a web service running.
+Deployment is optional and has a separate quota/permissions/budget gate.
+Managed online instances can bill when no requests are arriving.
+
+To try inference, use **Endpoints → Real-time endpoints → Create** and select
+the registered MLflow model. Choose **More options** rather than immediately
+submitting the quick-deployment panel: its checked default was three instances.
+In **Endpoint**, choose a unique name, **Managed** compute and **Microsoft Entra
+token-based (Azure AD)** authentication (`aad_token`). Verify the signed-in
+identity has scoring permission. Review the deployment and compute settings,
+including exactly one approved serving instance, before any submission.
+
+MLflow no-code deployment can generate a scoring environment from the model.
+Review its dependencies and your organization's approved package sources before
+allowing a build. Lesson 19 instead supplies a resolved Microsoft-curated
+environment with an explicit scoring adapter and verifies the downloaded model
+artifacts.
+
+The advanced wizard's **Code + environment** step has a **Customize environment
+and scoring script** switch. For that explicit path, select
+[lesson 19's scoring adapter](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) and the exact curated
+environment version recorded for the model. Do not substitute the picker's
+newest version. In the checked interface, `ai-ml-automl:65` was listed, but
+filtering for the model's resolved version `41` returned no results. The
+versioned registry page and SDK reference remained available. When the required
+version or authentication settings are unavailable in the wizard, stop before
+**Deploy** and use lesson 19's explicit SDK configuration with approval; do not
+disable authentication or build an unreviewed replacement environment.
+
+Record whether deployment was created through Studio or the SDK. Then check
+the actual serving environment and the model signature against the 11-feature
+request. Wait for the deployment to reach **Succeeded**; the checked interface
+did not show **Test** while it was still creating the deployment. Open **Test**,
+select the intended deployment explicitly, and paste the prepared `request.json`.
+This shorter example shows the same structure with one row:
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
 ```
-The script should return:
-    ```python
-    b'"{\\"result\\": [true, false]}"'
-    ```
 
-Congratulations! You've successfully consumed the deployed model and trained it on Azure ML!
+The row above is synthetic and demonstrates shape only. Never include the target
+or follow-up duration in the request. This `input_data` envelope matches MLflow
+no-code serving and lesson 19's adapter; other custom scripts can require a
+different format. Verify
+the endpoint URI starts with **HTTPS**, keep TLS verification on, and never
+paste credentials into a saved notebook.
 
-> **_NOTE:_** Once you're done with the project, don't forget to delete all the resources.
+Select **Test** and inspect the actual response. If the panel reports
+**Network Error**, do not count that message as a prediction or change
+authentication, TLS or browser protections to make it disappear. Record the
+browser failure separately from any authorized SDK/HTTPS checks. During
+validation, a one-row request from the reserved test set succeeded through
+authenticated HTTPS, but the same request in Studio displayed
+**Failed to test model: Network Error**.
 
-## 🚀 Challenge
+Expect one class label per row, not a guaranteed `[true, false]` sequence. A zero
+means the fitted model selected the “no recorded death during follow-up” class;
+it does not certify that a person is safe or will not have a heart attack. Use
+the actual held-out labels once to report accuracy, recall and a majority-class
+baseline. Document uncertainty rather than tuning to the final test set.
 
-Examine the model explanations and details AutoML generated for the top models. Try to understand why the best model outperformed the others. What algorithms were compared? What are the differences between them? Why is the best model performing better in this case?
+After testing—or after a failed deployment—delete **only this exercise's**
+endpoint and deployments. Cancel unfinished jobs, delete the dedicated training
+cluster, and stop/delete any separately created compute instance. Verify those
+names are absent and no nodes are running. Record a cleanup receipt. Uploaded
+data, model assets, storage, registry images and logs may remain billable;
+archiving assets is not deleting their bytes. Whole resource-group deletion
+requires separate confirmation that all resources belong to this exercise.
+Azure ML's soft-delete retention can reserve a removed workspace name; use a
+fresh name for a new disposable exercise rather than recovering or purging a
+workspace whose ownership you have not verified.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+## Putting It Together
+
+Studio and SDK v2 express the same ML decisions, even when their data-asset
+wizards differ. Keep the original data hash, prepared split manifest, exact
+asset IDs/versions, job/environment/model IDs, evaluation and cleanup together.
+
+On 11 December 2026, the full-browser walkthrough uploaded the prepared training
+data, created a corrected integer-target asset version and submitted one bounded
+Studio job. It completed in about 12 minutes. Its leaderboard contained two
+RandomForest trials and one winning VotingEnsemble, with cross-validation
+weighted AUC **0.7644**. The winner's metrics, MLflow files and runtime metadata
+were inspected before registering it through Studio.
+
+The raw confusion matrix pooled the three validation folds. Rows are true
+labels and columns are predicted labels:
+
+| True class | Predicted 0 | Predicted 1 |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+For class 1, **recall** is the fraction of actual positives found:
+`38 / (39 + 38)`, or **49.35%**. That is a useful warning against judging the
+model by AUC alone. These counts describe the training cross-validation rows,
+not the held-out 60-row test set. Ratios calculated from pooled counts can also
+differ from Studio's averages of per-fold metrics.
+
+The endpoint wizard was inspected separately: Entra authentication and a custom
+scoring script were available, but the exact curated runtime was not listed.
+The approved SDK fallback deployed the Studio-registered model with the course
+adapter and exact runtime. Both SDK invocation and authenticated HTTPS returned
+the same 60 held-out predictions. Missing-column and oversized-integer requests
+were rejected with HTTP 424 and model status 400, not counted as predictions.
+
+On that untouched holdout, accuracy was **71.67%**, compared with a **68.33%**
+majority-class baseline. Death-class recall was **26.32%** (5 of 19 cases);
+non-death-class recall was **92.68%** (38 of 41). These are different rows and
+metrics from the cross-validation results above. Only class labels were
+collected, so no held-out AUC was calculated.
+
+The native Test tab was inspected after deployment. A user-triggered request
+displayed **Failed to test model: Network Error**, so browser inference remains
+unverified despite the successful service checks. This is not a claim of
+UI-only deployment or end-to-end UI success. See lesson 19 for the distinct
+SDK-trained model's results. Your own quota, permissions, environment
+compatibility, deployment, cost and cleanup still need to be verified; an
+earlier check is not a guarantee or clinical validation.
+
+## Practice Time
+
+Complete the [assignment](assignment.md). If cloud access is unavailable, submit
+a data contract and annotated configuration plan with the live steps explicitly
+marked blocked; do not invent screenshots or metrics.
+
+For more classical-ML background, see Microsoft's
+[ML for Beginners classification curriculum](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+It supplements evaluation concepts without changing this lesson's platform.
+
+For a separate optional topic, explore Microsoft's
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners).
+Its generative-AI application lessons do not replace this classical Azure ML
+Studio experiment or add requirements to the assignment.
+
+## Solution Walkthrough
+
+Compare your configuration with the table and bounded job settings in
+[lesson 19](../19-Azure/README.md). Its reference includes local request checks
+and an optional guarded Azure workflow. A different winning algorithm or
+prediction is not an error by itself.
+
+Check instead that the target/features are correct, the test set was held out,
+metrics are finite, lineage is recorded and cleanup is verified. Missing quota
+or an unsuccessful training run should be documented honestly.
+
+## Knowledge Check
+
+1. Why should a follow-up measurement be excluded from a baseline prediction?
+2. Why does a high validation AUC not demonstrate clinical usefulness?
+
+## Chapter Recap
+
+You connected dataset decisions to Studio's AutoML workflow and learned to
+distinguish a small educational experiment from an operational system. In the
+next lesson you will express those same decisions using the supported SDK v2.
+
+[Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/35)
 
 ## Review & Self Study
 
-In this lesson, you learned how to train, deploy, and consume a model to predict heart failure risk using a Low code/No code approach in the cloud. If you haven't already, dive deeper into the model explanations AutoML generated for the top models and try to understand why the best model is better than the others.
+Sources reviewed 11 December 2026:
 
-Explore more about Low code/No code AutoML by reading this [documentation](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+- [Configure AutoML](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Managed MLflow endpoints and input format](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Authenticate online endpoints](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [UCI dataset and attribution](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
 
-## Assignment
-
-[Low code/No code Data Science project on Azure ML](assignment.md)
+The repository's older screenshots are historical illustrations, not evidence
+of current UI behavior. No retirement of Azure Container Instances is implied;
+this course now chooses authenticated managed endpoints.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

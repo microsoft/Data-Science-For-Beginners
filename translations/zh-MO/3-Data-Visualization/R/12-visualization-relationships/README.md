@@ -1,32 +1,35 @@
-# 視覺化關係：蜂蜜的故事 🍯
+# 視覺化關係：所有 About Honey 🍯
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/zh-MO/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
+|![ Sketchn筆記由 [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/zh-MO/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|視覺化關係 - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|視覺化關係 - _繪圖筆記由 [@nitya](https://twitter.com/nitya)_ |
 
-延續我們研究的自然主題，讓我們探索一些有趣的視覺化方式，來展示不同種類蜂蜜之間的關係。這些數據集來自[美國農業部](https://www.nass.usda.gov/About_NASS/index.php)。
+延續以自然為主題的例子，使用一個由 [美國農業部](https://www.nass.usda.gov/About_NASS/index.php)衍生的資料集，探索蜂蜜產量、蜂群數、每群產量與價格之間的關係。各列描述的是州份和年份，而非蜂蜜品種。
 
-這個包含約600項的數據集展示了美國各州的蜂蜜生產情況。例如，您可以查看每個州在1998年至2012年間的蜂群數量、每群產量、總產量、庫存、每磅價格以及蜂蜜的生產價值，每年每州一行數據。
+此資料集包含 626 筆以回報州份為單位的/年份觀測值（1998–2012）。各欄記錄蜂群數、每群產量、總產量、存貨、每磅價格及產值。並非每個州份在每一年都有資料。
 
-我們可以視覺化某州每年的生產量與該州蜂蜜價格之間的關係。或者，您可以視覺化各州每群蜂蜜產量之間的關係。這段時間涵蓋了2006年首次出現的毀滅性“蜂群崩潰症”（CCD，Colony Collapse Disorder）（http://npic.orst.edu/envir/ccd.html），因此這是一個值得研究的數據集。🐝
+你可以探討同一州份內產量與價格如何變化，或比較不同州份的每群產量。這段期間與有關 [蜂群崩壞失調症](https://npic.orst.edu/envir/ccd.html)的報告重疊，但此資料集沒有直接記錄該失調症、疾病或個別蜜蜂健康狀況的指標。
 
-## [課前測驗](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [課前小測驗](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-在本課中，您可以使用 ggplot2，這是一個您之前使用過的優秀庫，用於視覺化變量之間的關係。特別有趣的是使用 ggplot2 的 `geom_point` 和 `qplot` 函數，這些函數可以快速生成散點圖和折線圖，幫助數據科學家更好地理解變量之間的關係。[統計關係](https://ggplot2.tidyverse.org/)的視覺化是非常有價值的。
+使用 ggplot2 的 `geom_point()` 和 `geom_line()` 來探索 [統計關係](https://ggplot2.tidyverse.org/)。先查看個別觀測值，然後明確彙總繪製年度折線所需的數值。
 
-## 散點圖
+## 散佈圖
 
-使用散點圖展示蜂蜜價格如何隨年份在各州演變。ggplot2 的 `ggplot` 和 `geom_point` 可以方便地將州數據分組，並顯示分類和數值數據的數據點。
+使用散佈圖展示各州份蜂蜜價格逐年如何變化。ggplot2 配合 `ggplot` 和 `geom_point`可方便地按州份分組資料，並同時顯示類別與數值資料的資料點。 
 
-讓我們先導入數據和 Seaborn：
+先匯入資料：
+
+在本課程目錄中啟動 R，並確保已安裝 `ggplot2` ；請參閱 [R 設定與驗證指南](../README.md)。這 626 筆觀測值涵蓋 1998–2012 年的 44 個回報州份，各年的資料覆蓋範圍不一。產量以磅計，每群產量以每群蜂的磅數計，價格則以每磅名義美元計 (未經通脹調整)。這份歷史資料集無法確定蜜蜂健康變化的成因，也不能反映目前狀況。
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
-您會注意到蜂蜜數據中有幾個有趣的列，包括年份和每磅價格。讓我們按美國各州分組來探索這些數據：
 
-| 州   | 蜂群數量 | 每群產量 | 總產量   | 庫存     | 每磅價格 | 生產價值 | 年份 |
+你會發現蜂蜜資料有幾個有趣的欄位，包括年份和每磅價格。讓我們按美國州份分組來探索這些資料：
+
+| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -35,28 +38,31 @@ head(honey)
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 | FL    | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
 
-創建一個基本散點圖，展示蜂蜜每磅價格與其來源州之間的關係。讓 `y` 軸足夠高以顯示所有州：
+
+繪製基本散佈圖，展示蜂蜜每磅價格與其美國原產州份之間的關係。把 `y` 軸設得足夠高，以顯示所有州份：
 
 ```r
 library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
-![scatterplot 1](../../../../../translated_images/zh-MO/scatter1.86b8900674d88b26.webp)
 
-現在，使用蜂蜜色彩方案展示價格如何隨年份演變。您可以通過添加 'scale_color_gradientn' 參數來展示年份的變化：
+![散佈圖 1](../../../../../translated_images/zh-MO/scatter1.86b8900674d88b26.webp)
 
-> ✅ 了解更多關於 [scale_color_gradientn](https://www.rdocumentation.org/packages/ggplot2/versions/0.9.1/topics/scale_colour_gradientn) 的信息 - 試試美麗的彩虹色方案！
+現在將年份映射至連續色階，以顯示每筆觀測值的記錄年份：
+
+> ✅ 了解具備感知均勻特性的 [viridis 色階](https://ggplot2.tidyverse.org/reference/scale_viridis.html)，即使在常見的色覺缺陷情況下仍然易於辨識。
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
-  geom_point()+scale_color_gradientn(colours = colorspace::heat_hcl(7))
+  geom_point()+scale_color_viridis_c(name="Year")
 ```
-![scatterplot 2](../../../../../translated_images/zh-MO/scatter2.4d1cbc693bad20e2.webp)
 
-通過這種色彩方案的改變，您可以明顯看到蜂蜜每磅價格在多年來的強烈增長趨勢。事實上，如果您查看數據中的樣本集（例如選擇亞利桑那州），您可以看到價格逐年上漲的模式，僅有少數例外：
+![散佈圖 2](../../../../../translated_images/zh-MO/scatter2.4d1cbc693bad20e2.webp)
 
-| 州   | 蜂群數量 | 每群產量 | 總產量   | 庫存     | 每磅價格 | 生產價值 | 年份 |
+查看州份的實際數值，不要只依賴顏色。亞利桑那州在這段期間結束時的名義價格高於開始時，但價格並非每年都上升。請將表格與圖表一併保留，方便以無障礙方式查閱確切數值：
+
+| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -74,97 +80,114 @@ ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-另一種視覺化這種進展的方法是使用大小而非顏色。對於色盲用戶，這可能是一個更好的選擇。編輯您的視覺化，通過點的圓周大小來展示價格的增長：
+
+另一種編碼年份的方法是使用點的大小。較大的點代表較晚的年份，而非較高的價格；水平位置仍表示價格。保留大小圖例，以便分辨這些編碼方式。
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
-您可以看到點的大小逐漸增大。
 
-![scatterplot 3](../../../../../translated_images/zh-MO/scatter3.722d21e6f20b3ea2.webp)
+你可以看到點的大小逐漸增加。
 
-這是否是一個簡單的供需問題？由於氣候變化和蜂群崩潰等因素，是否每年可供購買的蜂蜜減少，導致價格上漲？
+![散佈圖 3](../../../../../translated_images/zh-MO/scatter3.722d21e6f20b3ea2.webp)
 
-為了探索數據集中某些變量之間的相關性，讓我們來看看一些折線圖。
+產量變化能否解釋價格模式？這是值得探討的問題，而非結論。單憑這些紀錄，無法區分供應、需求、通脹、回報方式變化或環境影響。先比較各年的摘要資料。
 
 ## 折線圖
 
-問題：蜂蜜每磅價格是否隨年份逐年明顯上升？您可以通過創建一個單一折線圖來最容易地發現這一點：
+問題：蜂蜜每磅價格是否逐年明顯上升？最簡單的探索方法是繪製單一折線圖：
 
 ```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
-```
-答案：是的，但在2003年左右有一些例外：
-
-![line chart 1](../../../../../translated_images/zh-MO/line1.299b576fbb2a59e6.webp)
-
-問題：那麼在2003年，我們是否也能看到蜂蜜供應的激增？如果您查看總產量逐年變化呢？
-
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
+annual <- aggregate(cbind(totalprod, numcol) ~ year, honey, sum)
+prices <- aggregate(priceperlb ~ year, honey, mean)
+annual <- merge(annual, prices, by="year")
+annual$yieldpercol <- annual$totalprod / annual$numcol
+ggplot(annual, aes(year, priceperlb)) +
+  geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
 
-![line chart 2](../../../../../translated_images/zh-MO/line2.3b18fcda7176ceba.webp)
+`priceperlb` 是回報州份價格的未加權平均值，而非按權重計算的全國價格。 `totalprod` 和 `numcol` 是回報州份的總數； `yieldpercol` 是總產量除以蜂群總數。 `geom_line()` 將這些明確彙總的年度數值連接起來，不作平滑處理或繪製信賴帶。州份平均值的區間並不能衡量全國總量的不確定性。
 
-答案：並不完全。如果您查看總產量，實際上在那一年似乎有所增加，儘管總體而言蜂蜜的生產量在這些年中呈下降趨勢。
+整段期間的州份平均價格普遍上升，但並非每年都上升。例如，價格由 2002 年的約 $1.37/美元／磅升至 $1.49/美元／磅，然後在 2004 年跌至 $1.28/美元／磅。2004 年的回報州份數亦由 44 個變為 41 個。
 
-問題：在這種情況下，2003年蜂蜜價格的激增可能是什麼原因？
+![折線圖 1](../../../../../translated_images/zh-MO/line1.299b576fbb2a59e6.webp)
 
-為了探索這一點，您可以使用分面網格。
+2002 至 2003 年的回報州份蜂蜜產量是增加還是減少？比較各年的總量：
+
+```r
+ggplot(annual, aes(year, totalprod)) +
+  geom_line() + labs(x="Year", y="Reporting-state production (lb)")
+```
+
+![折線圖 2](../../../../../translated_images/zh-MO/line2.3b18fcda7176ceba.webp)
+
+產量由 2002 年的 171,265,000 磅增加至 2003 年的 181,372,000 磅，兩年均有 44 個回報州份。在這段期間，產量和州份平均價格都上升；簡單以「產量減少令價格上升」來解釋，並不適用於這項比較。
+
+這項比較無法確定價格變化的成因。接下來查看州份層面的觀測值，看看哪些模式被年度總量掩蓋。
 
 ## 分面網格
 
-分面網格可以選擇數據集的一個方面（在我們的例子中，您可以選擇“年份”，以避免生成過多的分面）。Seaborn 可以為您選擇的 x 和 y 坐標生成每個分面的圖表，方便比較。2003年是否在這種比較中顯得突出？
+一個 <strong>分面網格</strong> 會將同一圖表重複顯示在不同面板中，並按觀測值群組劃分 (此處每個面板代表一年)。使用相同的座標軸變數和刻度，讓比較更容易。ggplot2 會將每個州份/年度觀測值繪製成一個點；不要用折線連接不同州份，因為它們在這條軸上沒有自然的排列次序。
 
-使用 `facet_wrap` 創建分面網格，這是 [ggplot2 文檔](https://ggplot2.tidyverse.org/reference/facet_wrap.html)推薦的方法。
+按照 `facet_wrap` 的建議，使用 [ggplot2 文件](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
 
 ```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
+ggplot(honey, aes(x=yieldpercol, y=numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol=3) +
+  labs(x="Yield per colony (lb)", y="Number of colonies")
 ```
-在此視覺化中，您可以比較每群產量和蜂群數量逐年變化，並將列數設置為3：
 
-![facet grid](../../../../../translated_images/zh-MO/facet.491ad90d61c2a7cc.webp)
+建立分面網格。在此視覺化中，你可以並排比較每群產量和蜂群數；欄數設定為 3，並以換行方式排列：
 
-對於此數據集，逐年和逐州比較蜂群數量和每群產量，並未顯示出特別突出的情況。是否有其他方式來尋找這兩個變量之間的相關性？
+![分面網格](../../../../../translated_images/zh-MO/facet.491ad90d61c2a7cc.webp)
+
+留意蜂群數或每群產量異常高的州份，並對照表格核實感興趣的資料點。面板看起來相似，並不能證明狀況沒有改變。
 
 ## 雙折線圖
 
-嘗試使用 R 的 `par` 和 `plot` 函數，通過疊加兩個折線圖來創建多折線圖。我們將在 x 軸上繪製年份，並顯示兩個 y 軸。展示每群產量和蜂群數量的變化：
+雙軸折線圖 <strong>雙軸折線圖</strong> 共用一條水平軸，但為每個資料序列設定獨立的垂直刻度。R 的 `par()` 和 `plot()` 讓你可以比較蜂群總數與每群產量，兩者的單位不同。請根據各自標示的座標軸讀取每條線：
+
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
-par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
-     axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
-mtext("colony yield", side = 4, line = 3)   
+old_par <- par(mar=c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, col="blue", type="l",
+     xlab="Year", ylab="Reporting-state colonies")
+par(new=TRUE)
+plot(annual$year, annual$yieldpercol, col="red", type="l",
+     axes=FALSE, xlab="", ylab="")
+axis(side=4, at=pretty(range(annual$yieldpercol)))
+mtext("Colony-weighted yield (lb)", side=4, line=3)
+legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
+par(old_par)
 ```
-![superimposed plots](../../../../../translated_images/zh-MO/dual-line.fc4665f360a54018.webp)
 
-雖然在2003年並未有明顯的異常，但這讓我們可以以一個稍微樂觀的結論結束本課：儘管蜂群數量總體上在下降，但蜂群數量正在穩定，即使每群產量在減少。
+![重疊圖](../../../../../translated_images/zh-MO/dual-line.fc4665f360a54018.webp)
 
-加油，蜜蜂們！
+雙軸使用各自選定的刻度；兩條線交叉並不代表數值相等或存在因果關係。你也可以改用垂直對齊的獨立圖表。上方的歷史圖片早於明確的總量及散佈圖分面；請以目前的程式碼、1998–2012 年期間及回報州份數的變化作解讀，而非據此判斷今日的蜜蜂健康狀況。
+
+蜜蜂，加油！!
 
 🐝❤️
+
 ## 🚀 挑戰
 
-在本課中，您學到了更多關於散點圖和折線網格的其他用途，包括分面網格。挑戰自己使用不同的數據集（可能是您之前使用過的數據集）來創建分面網格。注意創建所需的時間，以及如何謹慎選擇需要繪製的網格數量。
+在本課程中，你進一步了解了散佈圖和折線圖網格的其他用途，包括分面網格。挑戰自己使用另一個資料集建立分面網格，也許可以選用你在本課程之前用過的資料集。留意建立這些圖需要多少時間，並注意使用這些技巧時需要繪製多少個網格。
 
-## [課後測驗](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+## [課後小測驗](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## 回顧與自學
+## 複習與自學
 
-折線圖可以是簡單的，也可以是非常複雜的。閱讀 [ggplot2 文檔](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together)，了解構建折線圖的各種方法。嘗試使用文檔中列出的其他方法來增強您在本課中構建的折線圖。
+折線圖可以很簡單，也可以相當複雜。不妨閱讀 [ggplot2 文件](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) ，了解建立折線圖的各種方法。試用文件列出的其他方法，改進你在本課程中製作的折線圖。
 
 ## 作業
 
-[深入蜂巢](assignment.md)
+[深入蜂巢](../../12-visualization-relationships/assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解讀概不負責。  
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

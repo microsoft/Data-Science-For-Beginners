@@ -1,41 +1,41 @@
 # Kasutusjuhend
 
-See juhend sisaldab näiteid ja tavapäraseid töövooge algajatele mõeldud andmeteaduse õppekava kasutamiseks.
+See juhend sisaldab näiteid ja levinud töövooge andmeteaduse algajatele mõeldud õppekava kasutamiseks.
 
 ## Sisukord
 
-- [Kuidas seda õppekava kasutada](../..)
-- [Töö tundidega](../..)
-- [Töö Jupyter Notebookidega](../..)
-- [Küsimustiku rakenduse kasutamine](../..)
-- [Tavapärased töövood](../..)
-- [Nõuanded iseseisvatele õppijatele](../..)
-- [Nõuanded õpetajatele](../..)
+- [Õppekava kasutamine](#how-to-use-this-curriculum)
+- [Õppetundidega töötamine](#working-with-lessons)
+- [Jupyteri märkmike kasutamine](#working-with-jupyter-notebooks)
+- [Viktoriinirakenduse kasutamine](#using-the-quiz-application)
+- [Levinud töövood](#common-workflows)
+- [Näpunäiteid iseseisvaks õppimiseks](#tips-for-self-learners)
+- [Näpunäiteid õpetajatele](#tips-for-teachers)
 
-## Kuidas seda õppekava kasutada
+## Õppekava kasutamine
 
-See õppekava on loodud paindlikuks ja seda saab kasutada mitmel viisil:
+See õppekava on paindlik ja seda saab kasutada mitmel viisil:
 
-- **Iseseisev õppimine**: Töötage tundidega iseseisvalt omas tempos
-- **Klassiõpe**: Kasutage struktureeritud kursusena juhendatud õpetusega
-- **Õpperühmad**: Õppige koostöös kaaslastega
-- **Töötoa formaat**: Intensiivsed lühiajalised õppesessioonid
+- **Iseseisev õpe**: Läbi õppetunnid iseseisvalt ja endale sobivas tempos
+- **Õppetöö klassiruumis**: Kasuta seda juhendatud õppega struktureeritud kursusena
+- **Õpperühmad**: Õpi koos kaasõppijatega
+- **Töötoa vormis**: Intensiivsed lühiajalised õppesessioonid
 
-## Töö tundidega
+## Õppetundidega töötamine
 
-Iga tund järgib järjepidevat struktuuri, et maksimeerida õppimist:
+Iga õppetund järgib õppimise maksimeerimiseks ühtset ülesehitust:
 
-### Tunni struktuur
+### Õppetunni ülesehitus
 
-1. **Eeltest**: Kontrollige oma olemasolevaid teadmisi
-2. **Visuaalne kokkuvõte** (valikuline): Oluliste mõistete visuaalne kokkuvõte
-3. **Video** (valikuline): Täiendav videomaterjal
-4. **Kirjalik tund**: Põhimõisted ja selgitused
-5. **Jupyter Notebook**: Praktilised kodeerimisharjutused
-6. **Ülesanne**: Harjutage õpitut
-7. **Järeltest**: Kinnistage oma arusaamist
+1. **Õppetunni-eelne viktoriin**: Pane proovile oma olemasolevad teadmised
+2. **Sketšmärkmik** (Valikuline): põhimõistete visuaalne kokkuvõte
+3. **Video** (Valikuline): täiendav videosisu
+4. **Kirjalik õppetund**: Põhimõisted ja selgitused
+5. **Jupyteri märkmik**: Praktilised kodeerimisharjutused
+6. **Ülesanne**: Harjuta õpitut
+7. **Õppetunni-järgne viktoriin**: Kinnista oma arusaamist
 
-### Näide tunni töövoost
+### Õppetunni näidistöövoog
 
 ```bash
 # 1. Navigate to the lesson directory
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,7 +57,7 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## Töö Jupyter Notebookidega
+## Jupyteri märkmike kasutamine
 
 ### Jupyteri käivitamine
 
@@ -68,16 +68,16 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
-### Notebooki lahtrite käivitamine
+### Märkmiku lahtrite käivitamine
 
-1. **Lahtri käivitamine**: Vajutage `Shift + Enter` või klõpsake "Run" nuppu
-2. **Kõigi lahtrite käivitamine**: Valige menüüst "Cell" → "Run All"
-3. **Tuuma taaskäivitamine**: Valige "Kernel" → "Restart", kui tekib probleeme
+1. **Käivita lahter**: Vajuta `Shift + Enter` või klõpsa nuppu "Run"
+2. **Käivita kõik lahtrid**: Vali JupyterLabis "Run" → "Run All Cells"
+3. **Taaskäivita kernel**: Probleemide korral vali "Kernel" → "Restart"
 
-### Näide: Andmetega töötamine Notebookis
+### Näide: andmetega töötamine märkmikus
 
 ```python
 # Import required libraries
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,22 +95,23 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
-### Oma töö salvestamine
+### Töö salvestamine
 
 - Jupyter salvestab automaatselt perioodiliselt
-- Käsitsi salvestamine: Vajutage `Ctrl + S` (või `Cmd + S` macOS-is)
-- Teie edusammud salvestatakse `.ipynb` faili
+- Salvesta käsitsi: vajuta `Ctrl + S` (või `Cmd + S` macOS-is)
+- Sinu edenemine salvestatakse `.ipynb` faili
 
-## Küsimustiku rakenduse kasutamine
+## Viktoriinirakenduse kasutamine
 
-### Küsimustiku rakenduse käivitamine kohapeal
+### Viktoriinirakenduse käivitamine kohalikus arvutis
 
 ```bash
 # Navigate to quiz app directory
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
-### Küsimustike täitmine
+### Viktoriinide lahendamine
 
-1. Eeltestid on lingitud iga tunni alguses
-2. Järeltestid on lingitud iga tunni lõpus
-3. Igas testis on 3 küsimust
-4. Testid on mõeldud õppimise kinnistamiseks, mitte põhjalikuks hindamiseks
+1. Õppetunni-eelsete viktoriinide lingid asuvad iga õppetunni alguses
+2. Õppetunni-järgsete viktoriinide lingid asuvad iga õppetunni lõpus
+3. Igas viktoriinis on 3 küsimust
+4. Viktoriinide eesmärk on õpitut kinnistada, mitte teadmisi ammendavalt kontrollida
 
-### Küsimustike nummerdamine
+### Viktoriinide nummerdus
 
-- Küsimustikud on nummerdatud 0-39 (kokku 40 küsimustikku)
-- Igal tunnil on tavaliselt eel- ja järeltest
-- Küsimustiku URL-id sisaldavad küsimustiku numbrit: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- Viktoriinid on nummerdatud vahemikus 0–39 (Kokku 40 viktoriini)
+- Igal õppetunnil on tavaliselt õppetunni-eelne ja -järgne viktoriin
+- Viktoriini URL sisaldab selle numbrit: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
-## Tavapärased töövood
+## Levinud töövood
 
-### Töövoog 1: Algaja tee
+### Töövoog 1: algaja täielik õpitee
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,9 +156,9 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### Töövoog 2: Teemaspetsiifiline õppimine
+### Töövoog 2: teemakohane õpe
 
-Kui olete huvitatud konkreetsest teemast:
+Kui sind huvitab mõni konkreetne teema:
 
 ```bash
 # Example: Focus on Data Visualization
@@ -171,7 +172,7 @@ cd 3-Data-Visualization
 # - Lesson 13: Meaningful Visualizations
 ```
 
-### Töövoog 3: Projektipõhine õppimine
+### Töövoog 3: projektipõhine õpe
 
 ```bash
 # 1. Review the Data Science Lifecycle lessons (14-16)
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### Töövoog 4: Pilvepõhine andmeteadus
+### Töövoog 4: pilvepõhine andmeteadus
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
-## Nõuanded iseseisvatele õppijatele
+Sellel õpiteel kasutatakse klassikalist masinõpet Azure ML Studios ja Azure ML
+SDK v2-s. Generatiivne tehisintellekt on eraldi valikuline teema: kasuta
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+generatiivse tehisintellekti ja Microsoft Foundry tutvustamiseks. See ei ole
+nende õppetundide läbimise eeltingimus.
 
-### Olge organiseeritud
+## Näpunäiteid iseseisvaks õppimiseks
+
+### Hoia end organiseerituna
 
 ```bash
 # Create a learning journal
@@ -206,21 +213,20 @@ mkdir my-learning-journal
 echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 ```
 
-### Harjutage regulaarselt
+### Harjuta regulaarselt
 
-- Pühendage iga päev või nädal kindel aeg õppimisele
-- Täitke vähemalt üks tund nädalas
-- Korrake varasemaid tunde perioodiliselt
+- Leia iga päev või nädal kindel aeg õppimiseks
+- Läbi vähemalt üks õppetund nädalas
+- Vaata aeg-ajalt varasemad õppetunnid üle
 
-### Suhelge kogukonnaga
+### Osale kogukonna tegevuses
 
-- Liituge [Discordi kogukonnaga](https://aka.ms/ds4beginners/discord)
-- Osalege #Data-Science-for-Beginners kanalil Discordis [Discordi arutelud](https://aka.ms/ds4beginners/discord)
-- Jagage oma edusamme ja esitage küsimusi
+- Liitu [selleks loodud Discordi kanaliga](https://aka.ms/foundry/discord)
+- Jaga oma edusamme ja esita küsimusi
 
-### Looge oma projektid
+### Loo ise projekte
 
-Pärast tundide läbimist rakendage mõisteid isiklikes projektides:
+Pärast õppetundide läbimist rakenda õpitut isiklikes projektides:
 
 ```python
 # Example: Analyze your own dataset
@@ -236,24 +242,24 @@ my_data = pd.read_csv('my-project/data.csv')
 # - Analysis (Lesson 15)
 ```
 
-## Nõuanded õpetajatele
+## Näpunäiteid õpetajatele
 
 ### Klassiruumi ettevalmistamine
 
-1. Vaadake [for-teachers.md](for-teachers.md) üksikasjalike juhiste saamiseks
-2. Seadistage jagatud keskkond (GitHub Classroom või Codespaces)
-3. Looge suhtluskanal (Discord, Slack või Teams)
+1. Vaata üle [for-teachers.md](for-teachers.md) üksikasjalike juhiste saamiseks
+2. Vali ühine keskkond, näiteks Codespaces, ja toetatud ülesannete haldamise tööriist. GitHub Classroom lõpetati 2026. aasta augustis; vaata [for-teachers.md](for-teachers.md).
+3. Loo suhtluskanal (Discord, Slack või Teams)
 
-### Tunni planeerimine
+### Õppetundide kavandamine
 
-**Soovitatav 10-nädalane ajakava:**
+**Soovituslik 10-nädalane ajakava:**
 
-- **1.-2. nädal**: Sissejuhatus (tunnid 1-4)
-- **3.-4. nädal**: Töö andmetega (tunnid 5-8)
-- **5.-6. nädal**: Andmete visualiseerimine (tunnid 9-13)
-- **7.-8. nädal**: Andmeteaduse elutsükkel (tunnid 14-16)
-- **9. nädal**: Pilvepõhine andmeteadus (tunnid 17-19)
-- **10. nädal**: Päriselu rakendused ja lõppprojektid (tund 20)
+- **1.–2. nädal**: Sissejuhatus (Õppetunnid 1–4)
+- **3.–4. nädal**: Andmetega töötamine (Õppetunnid 5–8)
+- **5.–6. nädal**: Andmete visualiseerimine (Õppetunnid 9–13)
+- **7.–8. nädal**: Andmeteaduse elutsükkel (Õppetunnid 14–16)
+- **9. nädal**: Pilvepõhine andmeteadus (Õppetunnid 17–19)
+- **10. nädal**: Rakendused pärismaailmas ja lõpp-projektid (Õppetund 20)
 
 ### Docsify käivitamine võrguühenduseta kasutamiseks
 
@@ -262,14 +268,14 @@ my_data = pd.read_csv('my-project/data.csv')
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### Ülesannete hindamine
 
-- Vaadake õpilaste notebooke, et kontrollida harjutuste täitmist
-- Kontrollige arusaamist testide tulemuste kaudu
-- Hinnake lõppprojekte andmeteaduse elutsükli põhimõtete alusel
+- Vaata õpilaste märkmikud üle, et kontrollida harjutuste sooritamist
+- Kontrolli arusaamist viktoriinide tulemuste põhjal
+- Hinda lõpp-projekte andmeteaduse elutsükli põhimõtete alusel
 
 ### Ülesannete loomine
 
@@ -295,9 +301,11 @@ Deliverables:
 """
 ```
 
-## Töö võrguühenduseta
+## Võrguühenduseta töötamine
 
-### Ressursside allalaadimine
+### Laadi ressursid alla
+
+Komplekti kuuluvate kohalike andmestike ja paigaldatud Pythoni teekidega saab töötada võrguühenduseta. Dokumentatsiooni veebisait laadib siiski CDN-i varasid ning kaugmärkmikel, mujal majutatud videotel ja viktoriinidel ning Azure'i harjutustel on eraldi võrguühenduse nõuded. Katseta kavandatud klassiruumi tegevusi enne võrguühenduseta kasutamist, selle asemel et eeldada, et kloon sisaldab kõiki ressursse.
 
 ```bash
 # Clone the entire repository
@@ -307,7 +315,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Most datasets are included in the repository
 ```
 
-### Dokumentatsiooni käivitamine kohapeal
+### Käivita dokumentatsioon kohalikus arvutis
 
 ```bash
 # Serve with Docsify
@@ -316,7 +324,7 @@ docsify serve
 # Access at localhost:3000
 ```
 
-### Küsimustiku rakenduse käivitamine kohapeal
+### Käivita viktoriinirakendus kohalikus arvutis
 
 ```bash
 cd quiz-app
@@ -335,31 +343,41 @@ cd translations/de  # German
 # ... and many more
 ```
 
-Iga tõlge säilitab sama struktuuri nagu ingliskeelne versioon.
+Iga tõlge säilitab ingliskeelse versiooniga sama ülesehituse.
 
-## Täiendavad ressursid
+## Lisamaterjalid
 
-### Õppimise jätkamine
+### Jätka Microsofti õppekavadega
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Täiendavad õppeprogrammid
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - Ressursid õpilastele
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Kogukonna foorum
+- [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners): süvene klassikalisse regressiooni, klassifitseerimisse, klasterdamisse ja mudelite hindamisse pärast andmete ettevalmistamise õppetunde.
+- [AI for Beginners](https://github.com/microsoft/AI-For-Beginners): tutvu närvivõrkude, arvutinägemise ja keeletöötlusega pärast seda, kui oled omandanud andmetöövoo põhialused.
+- [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners): arenda HTML-i, CSS-i ja JavaScripti oskusi enne 13. õppetunni interaktiivse visualiseeringu täiendamist.
+
+Need on valikulised järgmised sammud, mitte iga õppetunni eeltingimused. Selle kursuse pilvepõhine õpitee kasutab endiselt **Azure Machine Learningut** klassikalise tabelandmete masinõppe jaoks ning praeguseid Studio töövooge ja SDK v2-te; see ei lähe üle mõnele muule tehisintellekti platvormile.
+
+### Jätka õppimist
+
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - täiendavad õpirajad
+- [Student Hub](https://docs.microsoft.com/learn/student-hub) - õppijatele mõeldud materjalid
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - valikuline tehisintellekti kogukonnafoorum, mis on selle kursuse klassikalisest Azure ML-i õpiteest eraldi
 
 ### Seotud õppekavad
 
-- [AI algajatele](https://aka.ms/ai-beginners)
-- [ML algajatele](https://aka.ms/ml-beginners)
-- [Veebiarendus algajatele](https://aka.ms/webdev-beginners)
-- [Generatiivne AI algajatele](https://aka.ms/genai-beginners)
+- [AI for Beginners](https://aka.ms/ai-beginners)
+- [ML for Beginners](https://aka.ms/ml-beginners)
+- [Web Dev for Beginners](https://aka.ms/webdev-beginners)
+- [Generative AI for Beginners](https://aka.ms/genai-beginners)
 
 ## Abi saamine
 
-- Vaadake [TROUBLESHOOTING.md](TROUBLESHOOTING.md) levinud probleemide lahendamiseks
-- Otsige [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-- Liituge meie [Discordiga](https://aka.ms/ds4beginners/discord)
-- Vaadake [CONTRIBUTING.md](CONTRIBUTING.md), et raporteerida probleeme või panustada
+- Vaata [TROUBLESHOOTING.md](TROUBLESHOOTING.md) levinud probleemide lahendamiseks
+- Otsi [GitHubi probleemide loendist](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+- Liitu meiega [Discordis](https://aka.ms/ds4beginners/discord)
+- Vaata üle [CONTRIBUTING.md](CONTRIBUTING.md) probleemidest teatamiseks või panuse andmiseks
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,43 +1,103 @@
-# Explore Planetary Computer Dataset
+# Explore wan planetary computer dataset
 
 ## Instructions
 
-For dis lesson, we don talk about different area wey data science fit work - we go deep inside example wey relate to research, sustainability, and digital humanities. For dis assignment, you go look one of dis example well well, and use wetin you don learn about data visualizations and analysis to find insight about sustainability data.
+Use di public [Catalog](https://planetarycomputer.microsoft.com/catalog) and
+[Explorer](https://planetarycomputer.microsoft.com/explore) make una check one
+small, wey person fit repeat, sustainability example. No Azure subscription, account
+application or managed Hub no dey needed for dis main activity.
 
-Di [Planetary Computer](https://planetarycomputer.microsoft.com/) project get datasets and APIs wey you fit use if you get account - apply for account if you wan try di bonus part of dis assignment. Di site also get one [Explorer](https://planetarycomputer.microsoft.com/explore) feature wey you fit use even if you no get account.
+1. Read di [Explorer guide](https://planetarycomputer.microsoft.com/docs/overview/explorer/)
+   and di description, license, providers, units and resolution for one collection.
+2. Choose [Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2)
+   or another collection wey dem document. For one example wey get clear boundary, use Seattle
+   area (longitude -122.4 to -122.2; latitude 47.5 to 47.7) and July 2023.
+3. Render one scene before you expand the query. Record di collection/item ID,
+   bounding box, dates, bands wey you select/color scale and date wey you access am. No
+   download one whole collection.
+4. Add screenshot and text description of the same evidence wey dey visible.
+   Separate wetin you observe from hypotheses wey need more data.
 
-`Steps:`  
-Di Explorer interface (wey dey show for di screenshot below) go allow you choose dataset (from di options wey dem provide), preset query (to filter di data) and rendering option (to create di correct visualization). For dis assignment, your work na to:
+### Another option wey you fit use for public metadata
 
-1. Read di [Explorer documentation](https://planetarycomputer.microsoft.com/docs/overview/explorer/) - understand di options wey dey.  
-2. Check di dataset [Catalog](https://planetarycomputer.microsoft.com/catalog) - learn wetin each one dey do.  
-3. Use di Explorer - choose one dataset wey you like, pick query wey make sense & rendering option wey go fit am.  
+Dis standard-library Python example dey read no more than one page wit one
+item. E need internet, but e no need sign-in or paid compute. E no download
+satellite rasters or prove say Explorer render dem.
 
-![Di Planetary Computer Explorer](../../../../translated_images/pcm/planetary-computer-explorer.c1e95a9b053167d6.webp)
+```python
+import json
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
-`Your Task:`  
-Now look di visualization wey show for di browser and answer dis questions:  
-* Wetin be di _features_ wey dey di dataset?  
-* Wetin be di _insights_ or result wey di visualization dey show?  
-* Wetin be di _implications_ of di insights to di sustainability goals of di project?  
-* Wetin be di _limitations_ of di visualization (like wetin insight you no fit get)?  
-* If you fit get di raw data, wetin be di _alternative visualizations_ wey you go create, and why?  
+parameters = urlencode({
+    "collections": "landsat-c2-l2",
+    "bbox": "-122.4,47.5,-122.2,47.7",
+    "datetime": "2023-07-01T00:00:00Z/2023-07-31T23:59:59Z",
+    "limit": 1,
+})
+url = "https://planetarycomputer.microsoft.com/api/stac/v1/search?" + parameters
+with urlopen(url, timeout=30) as response:
+    items = json.load(response)["features"]
+for item in items:
+    print(item["id"], item["properties"]["datetime"], item["bbox"])
+    preview = item["assets"].get("rendered_preview")
+    if preview:
+        print(preview["href"])
+```
 
-`Bonus Points:`  
-Apply for account - and login when dem accept you.  
-* Use di _Launch Hub_ option to open di raw data inside Notebook.  
-* Check di data well well, and do di alternative visualizations wey you think of.  
-* Now analyze di custom visualizations wey you do - you fit find di insights wey you miss before?  
+Dis query return `LC08_L2SP_046027_20230731_02_T1` during 11 December 2026
+review. Order or contents for catalog fit change; write down the actual item wey you
+receive instead of forcing that ID. Footprint of one scene fit extend pass the
+bounding box wey dem request. Metadata dey describe wetin dem observe, no be environmental
+conclusion.
+
+Open di HTTPS preview link wey dem return to see dat one scene without downloading
+im full-resolution raster bands. Dem retrieve di example 1.24 MB PNG and
+inspect am visually during review: e show water, developed areas, vegetation,
+mountains and bright clouds wey scatter/snow. Wetin dem observe no prove
+say land-use change or climate trend don happen. Record di selected red/green/blue bands and
+color settings for di returned link; interactive Explorer acceptance still remain one
+separate check.
+
+### Fallback wey dey work offline
+
+If service, browser or network no dey available, use this bundled historical
+Explorer illustration. Label am **historical illustration, no be fresh query**.
+Talk only wetin dey visible; mark collection wey no dey known/date/band details as
+wey no dey known and explain wetin you go need check. You fit answer the same five
+questions, but you no fit claim say na new environmental measurement or current UI
+validation.
+
+![Interface of Historical Planetary Computer Explorer wey dem use for di offline critique](../../../../translated_images/pcm/planetary-computer-explorer.c1e95a9b053167d6.webp)
+
+## Wetin you need do
+
+Tɔ́nsɔ gbogbo ibeere márùn-ún:
+
+1. Dataset náà ní àwọn feature, unit àti spatial/àti temporal coverage wo?
+2. Àwọn observation wo ni visualization náà ń support, èwo sì ṣì jẹ́ hypothesis?
+3. Báwo ni àwọn observation yẹn ṣe lè ran lọ́wọ́ láti dáhùn ìbéèrè sustainability?
+4. Àwọn limitation wo ló wáyé nítorí resolution, awọsánmà, sampling, date range tàbí rendering?
+5. Visualization mìíràn wo ló máa ràn wá lọ́wọ́, àti data míì wo ló máa nílò?
+
+## Extension wey no compulsory
+
+Use the sample notebook wey dem document for the collection for **your own computer** to
+check small part and create another way to visualize am. First read the
+requirements for dependencies, download size, and license. Signed asset URLs
+fit expire; use the documented Planetary Computer signing process instead of
+publishing tokens. Cloud processing no dey required, and this assignment no authorize am
+at all.
 
 ## Rubric
 
-Exemplary | Adequate | Needs Improvement  
---- | --- | -- |  
-Di student answer all di five core questions. Di student explain well how di current and alternative visualizations fit show insight about sustainability objectives or outcomes. | Di student answer at least di top 3 questions well, e show say dem don use di Explorer well. | Di student no answer plenty questions, or di answer no get enough detail - e show say dem no really try di project. |  
+| Top-class | E okay | E need improvement |
+| --- | --- | --- |
+| E answer all five questions; e record query wey person fit reproduce/render choices or e clearly mark the offline fallback; e cite license/provider; e distinguish wetin dem observe, wetin no sure, and sustainability hypotheses; e provide text alternative. | E answer all five questions with one source and some limitations, but reproducibility or interpretation need more detail. | E leave out questions or attribution, present the historical image as fresh evidence, or draw conclusions wey the visualization no support. |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say machine translation fit get mistake or no too accurate. Di original docu for di language wey dem first write am na di main correct one. If na important information, e go better make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

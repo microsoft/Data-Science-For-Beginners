@@ -1,16 +1,20 @@
-# Mga Linya, Scatter, at Bar
+# Mga Line Chart, Scatterplot, at Bar Chart
 
-## Mga Panuto
+## Mga Tagubilin
 
-Sa araling ito, gumamit ka ng line charts, scatterplots, at bar charts upang ipakita ang mga kawili-wiling impormasyon tungkol sa dataset na ito. Sa gawaing ito, masusing pag-aralan ang dataset upang matuklasan ang isang impormasyon tungkol sa isang uri ng ibon. Halimbawa, gumawa ng notebook na nagpapakita ng lahat ng kawili-wiling datos na maaari mong matuklasan tungkol sa Snow Geese. Gamitin ang tatlong uri ng grap na nabanggit sa itaas upang magkuwento sa iyong notebook.
+Sa araling ito, sinuri mo ang mga line chart, scatterplot, at bar chart. Pumili ngayon ng isang pangkat ng mga species, gaya ng mga gansa, at ihambing ang mga naitalang sukat ng mga ito sa isang notebook. Kumakatawan ang bawat row sa isang species, kaya hindi nagbibigay ang iisang species, gaya ng Snow Goose, ng mga paulit-ulit na obserbasyon para sa isang distribusyon o trend sa paglipas ng panahon.
 
-## Rubric
+Gamitin ang tatlong uri ng plot upang maglahad ng kuwento, ipaliwanag kung ano ang sinusukat ng bawat axis, at isama ang mga yunit. Para sa line chart, pagbukud-bukurin ayon sa isang numerikong sukat at ipaliwanag kung bakit kapaki-pakinabang ang pagkonekta ng mga punto; huwag ipahiwatig na kumakatawan sa panahon ang alpabetikong pagkakasunod-sunod ng mga species. Banggitin ang isang limitasyon ng dataset at magbigay ng maikling buod ng iyong mga natuklasan.
 
-Natitirang Gawa | Katanggap-tanggap | Kailangan ng Pagbuti
+## Rubrik
+
+Napakahusay | Katamtaman | Nangangailangan ng Pagpapahusay
 --- | --- | -- |
-Ang notebook ay may mahusay na anotasyon, solidong pagkukuwento, at kaakit-akit na mga grap | Ang notebook ay kulang ng isa sa mga elementong ito | Ang notebook ay kulang ng dalawa sa mga elementong ito
+Inilahad ang notebook na may mahuhusay na anotasyon, mahusay na pagkukuwento, at kaakit-akit na mga graph | May kulang na isa sa mga elementong ito sa notebook | May kulang na dalawa sa mga elementong ito sa notebook
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

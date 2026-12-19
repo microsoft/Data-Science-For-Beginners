@@ -1,39 +1,20 @@
-# Ödev: Veri Bilimi Senaryoları
+# Başvuru: Veri Bilimi Senaryoları
 
-Bu ilk ödevde, farklı problem alanlarında gerçek hayattaki bir süreç veya problemi düşünmenizi ve Veri Bilimi sürecini kullanarak bunu nasıl geliştirebileceğinizi değerlendirmenizi istiyoruz. Şunları düşünün:
+Bunlar olası yaklaşımlardır; kişisel veri toplama talimatı değildir. Yararlı bir yanıt, bir soruyla başlar ve yalnızca bu soruyu yanıtlamak için gereken verileri toplar.
 
-1. Hangi verileri toplayabilirsiniz?
-1. Bu verileri nasıl toplarsınız?
-1. Veriyi nasıl saklarsınız? Verinin boyutu ne kadar büyük olabilir?
-1. Bu verilerden hangi içgörüler elde edilebilir? Verilere dayanarak hangi kararlar alınabilir?
+| Alan | Soru ve gerekli asgari veri | Toplama ve depolama | Olası çıkarım ve sınırlamalar | Güvenceler |
+|---|---|---|---|---|
+| Eğitim | Hangi kavramların daha açık anlatılması gerekiyor? İsteğe bağlı, anonim geri bildirim ve sınav sorularının toplu sonuçlarını toplayın. | Erişilebilir geri bildirim formları sunun; toplu sayımları erişimi kısıtlı bir tabloda saklayın ve ham yanıtları incelemeden sonra silin. | “Başarısız öğrencileri” değil, anlaşılması güç kavramları belirleyin. Yalnızca devam ve notlar nedenleri ortaya koyamaz; iş, engellilik ve bakım sorumlulukları katılımı etkileyebilir. | Yüz tanıma, cihaz takibi veya herkese açık devam sıralamaları kullanmayın. Kimlikleri açığa çıkarabilecek küçük gruplardan kaçının; dijital olmayan bir yanıt yöntemi sunun. |
+| Aşılama | Hangi klinik randevu saatlerinde hizmet yetersiz kalıyor? Yeterince büyük bölgeler bazında toplu randevu, müsaitlik ve bekleme süresi verilerini kullanın. | Yetkili klinik özetlerini kullanın; operasyonel verileri ayrı tutun, erişimi kısıtlayın ve belirli bir saklama süresi tanımlayın. | Klinik saatlerini veya erişilebilir ulaşım seçeneklerini düzenleyin; düşük randevu sayıları, kişilerin aşı olmak istemediğini göstermez. | Bireysel sağlık kayıtlarını yayımlamayın veya çıkarımla belirlenen aşı durumuna dayanarak kişileri cezalandırmayın. Erişim engellerini toplumla birlikte değerlendirin. |
+| Verimlilik | En iyi ne zaman odaklanabildiğimi hissediyorum? İsteğe bağlı olarak, kendi kaydettiğiniz görev sürelerini ve kabaca enerji düzeyinizi tutun. | Kişisel, yerel bir elektronik tablo; haftalık olarak gözden geçirin ve artık işe yaramadığında silin. | Herkes için geçerli en iyi bir program veya nedensel bir etki olduğunu ileri sürmeden, kendi örüntülerinizi karşılaştırın. | İş arkadaşlarınızın ekranlarını, mesajlarını veya cihazlarını izlemeyin; başkalarına ait bilgileri kaydetmekten kaçının. |
 
-3 farklı problem/süreç düşünmeye çalışın ve her bir problem alanı için yukarıdaki noktaları açıklayın.
+## Değerlendirme
 
-İşte düşünmeye başlamanız için bazı problem alanları ve problemler:
-
-1. Veriyi nasıl kullanarak okullardaki çocuklar için eğitim sürecini geliştirebilirsiniz?
-1. Veriyi nasıl kullanarak pandemi sırasında aşılamayı kontrol edebilirsiniz?
-1. Veriyi nasıl kullanarak işte verimli olduğunuzdan emin olabilirsiniz?
-
-## Talimatlar
-
-Aşağıdaki tabloyu doldurun (gerekirse önerilen problem alanlarını kendi alanlarınızla değiştirin):
-
-| Problem Alanı | Problem | Hangi veriler toplanacak | Veriyi nasıl saklayacağız | Hangi içgörüler/kararlar alınabilir | 
-|----------------|---------|--------------------------|---------------------------|-------------------------------------|
-| Eğitim | Üniversitede genellikle derslere düşük katılım oluyor ve derslere katılan öğrencilerin sınavlarda daha iyi performans gösterdiği hipotezimiz var. Katılımı teşvik etmek ve hipotezi test etmek istiyoruz. | Katılımı sınıftaki güvenlik kamerası tarafından çekilen fotoğraflar veya sınıftaki öğrenci mobil telefonlarının bluetooth/wifi adreslerini takip ederek izleyebiliriz. Sınav verileri zaten üniversite veritabanında mevcut. | Güvenlik kamerası görüntülerini takip edersek - sınıf sırasında birkaç (5-10) fotoğraf saklamamız gerekir (yapılandırılmamış veri) ve ardından öğrencilerin yüzlerini tanımlamak için yapay zeka kullanırız (veriyi yapılandırılmış forma dönüştürürüz). | Her öğrenci için ortalama katılım verilerini hesaplayabilir ve sınav notlarıyla herhangi bir korelasyon olup olmadığını görebiliriz. Korelasyon hakkında daha fazla bilgiyi [olasılık ve istatistik](../../04-stats-and-probability/README.md) bölümünde konuşacağız. Öğrenci katılımını teşvik etmek için haftalık katılım sıralamasını okul portalında yayınlayabilir ve en yüksek katılıma sahip olanlar arasında ödüller dağıtabiliriz. |
-| Aşılama | | | | |
-| Verimlilik | | | | |
-
-> *Sadece bir cevabı örnek olarak sağlıyoruz, böylece bu ödevde ne beklendiğini anlayabilirsiniz.*
-
-## Değerlendirme Ölçütleri
-
-Örnek Niteliğinde | Yeterli | Geliştirme Gerekiyor
---- | --- | -- |
-Tüm problem alanları için makul veri kaynakları, veri saklama yöntemleri ve olası kararlar/içgörüler belirlenmiş | Çözümün bazı yönleri detaylandırılmamış, veri saklama tartışılmamış, en az 2 problem alanı açıklanmış | Veri çözümünün sadece bazı bölümleri açıklanmış, sadece bir problem alanı ele alınmış.
+Eksiksiz bir yanıt üç alanı kapsar, veri toplama ve depolama gerekçesini açıklar, verilerin **kanıtlayamayacağını** belirtir ve rıza, veri minimizasyonu, erişilebilirlik ve saklama süresini içerir. Alternatif çözümler, ödünleşimleri açıklandığı sürece kabul edilir.
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belgenin kendi dilindeki hali, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,34 @@
-## Andika Uchunguzi wa Kesi ya Maadili ya Takwimu
+## Andika Uchunguzi Kifani wa Maadili ya Data
 
 ## Maelekezo
 
-Umejifunza kuhusu [Changamoto za Maadili ya Takwimu](README.md#2-ethics-challenges) na umeona mifano ya [Uchunguzi wa Kesi](README.md#3-case-studies) inayoonyesha changamoto za maadili ya takwimu katika muktadha wa maisha halisi.
+Umejifunza kuhusu [Changamoto za Maadili ya Data](README.md#2-ethics-challenges) na umeona baadhi ya mifano ya [Uchunguzi Kifani](README.md#3-case-studies) inayoakisi changamoto za maadili ya data katika mazingira halisi.
 
-Katika kazi hii, utaandika uchunguzi wako wa kesi unaoonyesha changamoto ya maadili ya takwimu kutoka kwa uzoefu wako mwenyewe, au kutoka kwa muktadha wa maisha halisi unaoufahamu. Fuata tu hatua hizi:
+Katika kazi hii, utaandika uchunguzi kifani wako mwenyewe unaoangazia changamoto ya maadili ya data kutokana na uzoefu wako binafsi, au kutoka katika mazingira halisi unayoyafahamu. Fuata tu hatua hizi:
 
-1. `Chagua Changamoto ya Maadili ya Takwimu`. Angalia [mifano ya somo](README.md#2-ethics-challenges) au tafuta mifano mtandaoni kama [Orodha ya Deon](https://deon.drivendata.org/examples/) ili kupata msukumo.
+1. `Pick a Data Ethics Challenge`. Angalia [mifano ya somo](README.md#2-ethics-challenges) au tafuta mifano mtandaoni kama vile [Orodha Hakiki ya Deon](https://deon.drivendata.org/examples/) ili kupata mawazo.
 
-2. `Eleza Mfano wa Maisha Halisi`. Fikiria kuhusu hali ambayo umesikia (vichwa vya habari, utafiti wa kisayansi n.k.) au umepitia (jamii ya karibu), ambapo changamoto hii maalum ilitokea. Fikiria kuhusu maswali ya maadili ya takwimu yanayohusiana na changamoto hiyo - na jadili madhara au matokeo yasiyotarajiwa yanayotokana na suala hili. Alama za ziada: fikiria kuhusu suluhisho au michakato inayoweza kutumika hapa kusaidia kuondoa au kupunguza athari mbaya za changamoto hii.
+2. `Describe a Real World Example`. Bainisha watu walioathiriwa, data iliyokusanywa, waliokuwa wakifanya maamuzi, na angalau madhara mawili yanayoweza kutokea. Tofautisha ukweli uliothibitishwa na tafsiri yako. Pendekeza hatua ya kupunguza kila madhara, bainisha atakayeitekeleza, na jinsi utakavyoangalia ikiwa inasaidia. Jadili hatari moja inayobaki.
 
-3. `Toa Orodha ya Rasilimali Zinazohusiana`. Shiriki rasilimali moja au zaidi (viungo vya makala, chapisho la blogu ya kibinafsi au picha, karatasi ya utafiti mtandaoni n.k.) ili kuthibitisha kuwa hili lilitokea katika maisha halisi. Alama za ziada: shiriki rasilimali zinazoonyesha madhara na matokeo kutoka tukio hilo, au kuonyesha hatua chanya zilizochukuliwa ili kuzuia kurudiwa kwake.
+3. `Provide a Related Resources list`. Shiriki nyenzo moja au zaidi (viungo vya makala, chapisho la blogu binafsi au picha, makala ya utafiti mtandaoni, n.k.) ili kuthibitisha kuwa tukio hili lilitokea katika ulimwengu halisi. Alama za ziada: shiriki nyenzo zinazoonyesha pia madhara na matokeo yanayoweza kutokana na tukio hilo, au zinazoangazia hatua chanya zilizochukuliwa kuzuia lisijirudie.
 
 
 
-## Rubric
+## Vigezo vya Tathmini
 
-Bora Zaidi | Inayotosheleza | Inahitaji Kuboresha
+Jumuisha tarehe na angalau chanzo kimoja cha msingi (kwa mfano, uamuzi wa mdhibiti au ripoti iliyochapishwa na shirika). Usijumuishe data binafsi ya faragha kutokana na uzoefu wako mwenyewe.
+
+Bora kabisa | Inatosha | Inahitaji Kuboresha
 --- | --- | -- |
-Changamoto moja au zaidi za maadili ya takwimu zimetambuliwa. <br/> <br/> Uchunguzi wa kesi unaeleza wazi tukio la maisha halisi linaloonyesha changamoto hiyo, na linaangazia matokeo yasiyofaa au madhara yaliyosababishwa. <br/><br/> Kuna angalau rasilimali moja iliyounganishwa kuthibitisha hili lilitokea. | Changamoto moja ya maadili ya takwimu imetambuliwa. <br/><br/> Angalau madhara au matokeo moja yanayohusiana yamejadiliwa kwa ufupi. <br/><br/> Hata hivyo, mjadala ni mdogo au unakosa uthibitisho wa tukio la maisha halisi. | Changamoto ya takwimu imetambuliwa. <br/><br/> Hata hivyo, maelezo au rasilimali hazionyeshi vya kutosha changamoto hiyo au kuthibitisha tukio lake katika maisha halisi. |
+Anabainisha wadau, madhara mawili, ushahidi wenye tarehe, hatua mbili zinazotekelezeka za kupunguza madhara na hatari iliyobaki; anatofautisha ukweli na tafsiri | Anabainisha tukio lenye ushahidi, wadau, angalau madhara moja na hatua inayotekelezeka ya kupunguza madhara | Haina ushahidi wa kutosha, watu walioathiriwa, au hatua inayotekelezeka ya kupunguza madhara |
+
+## Mfano wa mbinu ya kurejelea vyanzo
+
+Kwa makubaliano ya FTC na Facebook ya mwaka 2019 ya kusuluhisha shauri, rejelea uamuzi wa FTC badala ya kuyahusisha na uvujaji wa data uliotokea baadaye. Eleza hatari za kushiriki data bila kufichua na za ridhaa isiyofaa; pendekeza kuweka mipaka ya ukusanyaji wa data na mchakato wa ridhaa unaokaguliwa kwa kujitegemea. Ukaguzi unaweza kuthibitisha uzingatiaji wa masharti, lakini wenyewe hauwezi kuthibitisha kuwa watumiaji wanaelewa kila matokeo.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

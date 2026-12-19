@@ -4,225 +4,241 @@
 |:---:|
 | Statistika in verjetnost - _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_ |
 
-Teorija statistike in verjetnosti sta dve tesno povezani področji matematike, ki sta zelo pomembni za podatkovno znanost. Čeprav je mogoče delati s podatki brez poglobljenega matematičnega znanja, je vseeno koristno poznati vsaj osnovne koncepte. Tukaj bomo predstavili kratek uvod, ki vam bo pomagal začeti.
+Statistika in teorija verjetnosti sta tesno povezani področji matematike, ki sta zelo pomembni za podatkovno znanost. S podatki je mogoče delati tudi brez poglobljenega znanja matematike, vendar je vseeno dobro poznati vsaj nekaj osnovnih pojmov. Tukaj bomo predstavili kratek uvod, ki vam bo pomagal začeti.
 
-[![Uvodni video](../../../../translated_images/sl/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
+[![Uvodni videoposnetek](../../../../translated_images/sl/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
 
-## [Predavanje - kviz](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-## Verjetnost in naključne spremenljivke
+## Učni cilji in predznanje
 
-**Verjetnost** je število med 0 in 1, ki izraža, kako verjeten je določen **dogodek**. Definirana je kot število pozitivnih izidov (ki vodijo do dogodka), deljeno s skupnim številom možnih izidov, ob predpostavki, da so vsi izidi enako verjetni. Na primer, ko vržemo kocko, je verjetnost, da dobimo sodo število, 3/6 = 0,5.
+Uporabite povprečja in grafe za povzemanje podatkov, previdno interpretirajte intervale zaupanja in vrednosti p ter razlikujte med linearno korelacijo in vzročnostjo. Za branje zadostujeta poznavanje lekcije 03 in osnovnega računanja. Za vajo v Pythonu upoštevajte osrednji [vodnik za namestitev](../../INSTALLATION.md) in zaženite glavni zvezek iz tega imenika (referenčna naloga iz `solution`).
 
-Ko govorimo o dogodkih, uporabljamo **naključne spremenljivke**. Na primer, naključna spremenljivka, ki predstavlja število, dobljeno pri metanju kocke, bi imela vrednosti od 1 do 6. Množica števil od 1 do 6 se imenuje **vzorec**. Lahko govorimo o verjetnosti, da naključna spremenljivka dobi določeno vrednost, na primer P(X=3)=1/6.
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
-Naključna spremenljivka v prejšnjem primeru se imenuje **diskretna**, ker ima števno vzorčno množico, tj. obstajajo ločene vrednosti, ki jih lahko naštejemo. Obstajajo pa tudi primeri, ko je vzorčna množica razpon realnih števil ali celotna množica realnih števil. Takšne spremenljivke imenujemo **zvezne**. Dober primer je čas prihoda avtobusa.
+## Verjetnost in slučajne spremenljivke
 
-## Porazdelitev verjetnosti
+**Verjetnost** je število med 0 in 1, ki izraža, kako verjeten je **dogodek** . Določimo jo kot število ugodnih izidov (ki vodijo do dogodka), deljeno s skupnim številom izidov, če so vsi izidi enako verjetni. Če na primer vržemo kocko, je verjetnost, da dobimo sodo število, 3/6 = 0.5.
 
-V primeru diskretnih naključnih spremenljivk je enostavno opisati verjetnost vsakega dogodka s funkcijo P(X). Za vsako vrednost *s* iz vzorčne množice *S* bo podala število med 0 in 1, tako da bo vsota vseh vrednosti P(X=s) za vse dogodke enaka 1.
+Ko govorimo o dogodkih, uporabljamo **slučajne spremenljivke**. Slučajna spremenljivka, ki predstavlja število, dobljeno pri metu kocke, bi na primer zavzela vrednosti od 1 do 6. Množico števil od 1 do 6 imenujemo **vzorčni prostor**. Govorimo lahko o verjetnosti, da slučajna spremenljivka zavzame določeno vrednost, na primer P(X=3)=1/6.
 
-Najbolj znana diskretna porazdelitev je **enakomerna porazdelitev**, pri kateri ima vzorčna množica N elementov, z enako verjetnostjo 1/N za vsakega od njih.
+Slučajna spremenljivka v prejšnjem primeru je **diskretna**, ker ima števni vzorčni prostor, tj. obstajajo posamezne vrednosti, ki jih lahko naštejemo. Včasih je vzorčni prostor interval realnih števil ali celotna množica realnih števil. Takšne spremenljivke imenujemo **zvezne**. Dober primer je čas prihoda avtobusa.
 
-Težje je opisati porazdelitev verjetnosti zvezne spremenljivke, katere vrednosti so izbrane iz intervala [a,b] ali celotne množice realnih števil ℝ. Razmislimo o primeru časa prihoda avtobusa. Pravzaprav je za vsak točen čas prihoda *t* verjetnost, da avtobus pride točno ob tem času, enaka 0!
+## Verjetnostna porazdelitev
 
-> Zdaj veste, da se dogodki z verjetnostjo 0 zgodijo, in to zelo pogosto! Vsaj vsakič, ko avtobus prispe!
+Pri diskretnih slučajnih spremenljivkah lahko verjetnost vsakega dogodka preprosto opišemo s funkcijo P(X). Za vsako vrednost *s* iz vzorčnega prostora *S* vrne število od 0 do 1, tako da je vsota vseh vrednosti P(X=s) za vse dogodke enaka 1.
 
-Lahko govorimo le o verjetnosti, da spremenljivka pade v določen interval vrednosti, npr. P(t<sub>1</sub>≤X<t<sub>2</sub>). V tem primeru je porazdelitev verjetnosti opisana z **gostotno funkcijo verjetnosti** p(x), tako da
+Najbolj znana diskretna porazdelitev je **enakomerna porazdelitev**, pri kateri ima vzorčni prostor N elementov, verjetnost vsakega od njih pa je enaka 1/N. 
+
+Težje je opisati verjetnostno porazdelitev zvezne spremenljivke, katere vrednosti prihajajo iz nekega intervala [a,b]ali celotne množice realnih števil &Ropf;. Oglejmo si čas prihoda avtobusa. Za vsak natančno določen čas prihoda *t*, je verjetnost, da avtobus prispe natanko takrat, dejansko enaka 0!
+
+> Zdaj veste, da se dogodki z verjetnostjo 0 zgodijo, in to zelo pogosto! Vsaj ob vsakem prihodu avtobusa!
+
+Govorimo lahko le o verjetnosti, da vrednost spremenljivke pade v dani interval, npr. P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). V tem primeru je verjetnostna porazdelitev opisana s **funkcijo gostote verjetnosti** p(x), tako da velja
 
 ![P(t_1\le X<t_2)=\int_{t_1}^{t_2}p(x)dx](../../../../translated_images/sl/probability-density.a8aad29f17a14afb.webp)
-
-Zvezni analog enakomerne porazdelitve se imenuje **zvezna enakomerna porazdelitev**, ki je definirana na končnem intervalu. Verjetnost, da vrednost X pade v interval dolžine l, je sorazmerna z l in se povečuje do 1.
+  
+Zvezni ustreznici enakomerne porazdelitve pravimo **zvezna enakomerna porazdelitev**, ki je definirana na končnem intervalu. Verjetnost, da vrednost X pade v interval dolžine l, je sorazmerna z l in narašča do 1.
 
 Druga pomembna porazdelitev je **normalna porazdelitev**, o kateri bomo podrobneje govorili spodaj.
 
 ## Povprečje, varianca in standardni odklon
 
-Predpostavimo, da vzamemo zaporedje n vzorcev naključne spremenljivke X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. **Povprečje** (ali **aritmetična sredina**) zaporedja lahko definiramo na tradicionalen način kot (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. Ko povečujemo velikost vzorca (tj. vzamemo mejo pri n→∞), dobimo povprečje (imenovano tudi **pričakovana vrednost**) porazdelitve. Pričakovano vrednost označimo z **E**(x).
+Recimo, da opazujemo n vrednosti slučajne spremenljivke X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Njihovo **povprečje** (ali **aritmetična sredina**) je (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. Povprečju populacije pravimo tudi **pričakovana vrednost**, označena z **E**(X). Ob ustreznih predpostavkah o vzorčenju se vzorčno povprečje z večanjem vzorca približuje tej pričakovani vrednosti; k tem predpostavkam se bomo vrnili pri zakonu velikih števil.
 
-> Dokazano je, da za katerokoli diskretno porazdelitev z vrednostmi {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} in ustreznimi verjetnostmi p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, pričakovana vrednost ustreza E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
+> Pokazati je mogoče, da je za katero koli diskretno porazdelitev z vrednostmi {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} in pripadajočimi verjetnostmi p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>pričakovana vrednost enaka E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-Za ugotavljanje, kako razpršene so vrednosti, lahko izračunamo varianco σ<sup>2</sup> = ∑(x<sub>i</sub> - μ)<sup>2</sup>/n, kjer je μ povprečje zaporedja. Vrednost σ imenujemo **standardni odklon**, σ<sup>2</sup> pa **varianca**.
+Da ugotovimo, kako razpršene so vrednosti, lahko izračunamo varianco &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, kjer je &mu; povprečje zaporedja. Vrednost &sigma; imenujemo **standardni odklon**, vrednost &sigma;<sup>2</sup> pa imenujemo **varianca**.
+
+Ta formula opisuje varianco opazovanih vrednosti (privzeta možnost v NumPy). Ko iz vzorca ocenjujemo varianco populacije, uporabimo vzorčno varianco z imenovalcem `n - 1`; pandas `var()` in `std()` privzeto uporabljata ta dogovor. Varianca ima kvadratne enote, standardni odklon pa prvotne enote.
 
 ## Modus, mediana in kvartili
 
-Včasih povprečje ne predstavlja ustrezno "tipične" vrednosti za podatke. Na primer, kadar obstajajo ekstremne vrednosti, ki so povsem izven dosega, lahko vplivajo na povprečje. Druga dobra mera je **mediana**, vrednost, pri kateri je polovica podatkov nižja, druga polovica pa višja.
+Povprečje včasih ne predstavlja ustrezno »tipične« vrednosti: nekaj skrajnih opazovanj ga lahko precej spremeni. **Mediana** je srednja vrednost po razvrščanju; pri sodem številu opazovanj običajno izračunamo povprečje obeh srednjih vrednosti. Vsaj polovica opazovanj je manjših od mediane ali enakih njej in vsaj polovica je večjih od nje ali enakih njej.
 
-Za boljše razumevanje porazdelitve podatkov je koristno govoriti o **kvartilih**:
+Za razumevanje porazdelitve podatkov je koristno govoriti o **kvartilih**:
 
-* Prvi kvartil ali Q1 je vrednost, pri kateri je 25 % podatkov nižjih od nje.
-* Tretji kvartil ali Q3 je vrednost, pri kateri je 75 % podatkov nižjih od nje.
+* Prvi kvartil oziroma Q1 je vrednost, pod katero leži 25 % podatkov
+* Tretji kvartil oziroma Q3 je vrednost, pod katero leži 75 % podatkov
 
-Grafično lahko razmerje med mediano in kvartili predstavimo v diagramu, imenovanem **škatlasti diagram**:
+Razmerje med mediano in kvartili lahko grafično prikažemo z diagramom, imenovanim **škatlasti diagram**:
 
-<img src="../../../../translated_images/sl/boxplot_explanation.4039b7de08780fd4.webp" alt="Razlaga škatlastega diagrama" width="50%">
+<img src="../../../../translated_images/sl/boxplot_explanation.4039b7de08780fd4.webp" alt="Box Plot Explanation" width="50%">
 
-Tukaj prav tako izračunamo **interkvartilni razpon** IQR=Q3-Q1 in tako imenovane **izstopajoče vrednosti** - vrednosti, ki ležijo zunaj meja [Q1-1.5*IQR, Q3+1.5*IQR].
+Tukaj izračunamo tudi **interkvartilni razmik** IQR=Q3-Q1 in tako imenovane **osamelce** – vrednosti, ki ležijo zunaj meja [Q1-1.5*IQR,Q3+1.5*IQR].
 
-Za končno porazdelitev, ki vsebuje majhno število možnih vrednosti, je dobra "tipična" vrednost tista, ki se pojavi najpogosteje, in jo imenujemo **modus**. Pogosto se uporablja za kategorialne podatke, kot so barve. Na primer, če imamo dve skupini ljudi - eno, ki močno preferira rdečo, in drugo, ki preferira modro. Če barve kodiramo s številkami, bi povprečna vrednost za najljubšo barvo padla nekje v oranžno-zeleni spekter, kar ne bi ustrezalo dejanskim preferencam nobene skupine. Modus pa bi bil ena od barv ali obe barvi, če je število ljudi, ki glasujejo za njiju, enako (v tem primeru vzorec imenujemo **multimodalen**).
+Najpogosteje opažena vrednost je **modus** ki je uporaben za kategorične podatke, kot so najljubše barve. Če je rdeča kodirana z 1, modra pa z 2, povprečje teh kod ne opisuje smiselne najljubše barve, saj so kode poljubne oznake. Modus je najbolj priljubljena barva. Če si največjo pogostost delita dve ali več barv, obstaja več modusov.
 
 ## Podatki iz resničnega sveta
 
-Ko analiziramo podatke iz resničnega življenja, ti pogosto niso naključne spremenljivke v pravem pomenu besede, saj ne izvajamo eksperimentov z neznanim izidom. Na primer, razmislimo o ekipi igralcev baseballa in njihovih telesnih podatkih, kot so višina, teža in starost. Te številke niso povsem naključne, vendar lahko še vedno uporabimo iste matematične koncepte. Na primer, zaporedje tež igralcev lahko obravnavamo kot zaporedje vrednosti, izbranih iz neke naključne spremenljivke. Spodaj je zaporedje tež dejanskih igralcev baseballa iz [Major League Baseball](http://mlb.mlb.com/index.jsp), vzeto iz [tega nabora podatkov](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (za vašo udobje je prikazanih le prvih 20 vrednosti):
+Ko analiziramo podatke iz resničnega življenja, ti pogosto niso slučajne spremenljivke v pravem pomenu besede, saj ne izvajamo poskusov z neznanim rezultatom. Oglejmo si na primer ekipo igralcev bejzbola in njihove telesne podatke, kot so višina, teža in starost. Ta števila niso povsem naključna, vendar lahko še vedno uporabimo iste matematične pojme. Zaporedje telesnih tež ljudi lahko na primer obravnavamo kot zaporedje vrednosti neke slučajne spremenljivke. Spodaj je zaporedje tež dejanskih igralcev bejzbola iz lige [Major League Baseball](http://mlb.mlb.com/index.jsp), povzeto iz [te podatkovne zbirke](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (zaradi preglednosti je prikazanih le prvih 20 vrednosti):
 
-```
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
-> **Opomba**: Če želite videti primer dela s tem naborom podatkov, si oglejte [priloženi zvezek](notebook.ipynb). V tej lekciji je tudi več izzivov, ki jih lahko rešite z dodajanjem kode v ta zvezek. Če niste prepričani, kako delati s podatki, ne skrbite - k delu s podatki v Pythonu se bomo vrnili kasneje. Če ne veste, kako zagnati kodo v Jupyter Notebooku, si oglejte [ta članek](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> **Opomba**: Primer dela s to podatkovno zbirko si oglejte v [priloženem zvezku](notebook.ipynb). V tej lekciji je tudi več izzivov, ki jih lahko rešite tako, da v zvezek dodate kodo. Če niste prepričani, kako delati s podatki, ne skrbite – k delu s podatki v Pythonu se bomo vrnili pozneje. Če ne veste, kako zagnati kodo v Jupyter Notebooku, si oglejte [ta članek](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-Tukaj je škatlasti diagram, ki prikazuje povprečje, mediano in kvartile za naše podatke:
+Tukaj je škatlasti diagram, ki prikazuje povprečje, mediano in kvartile naših podatkov:
 
-![Škatlasti diagram teže](../../../../translated_images/sl/weight-boxplot.1dbab1c03af26f8a.webp)
+![Škatlasti diagram telesnih tež](../../../../translated_images/sl/weight-boxplot.1dbab1c03af26f8a.webp)
 
-Ker naši podatki vsebujejo informacije o različnih **vlogah** igralcev, lahko naredimo tudi škatlasti diagram po vlogah - to nam omogoča vpogled v to, kako se vrednosti parametrov razlikujejo med vlogami. Tokrat bomo obravnavali višino:
+Ker naši podatki vsebujejo informacije o različnih **vlogah**, igralcev, lahko izdelamo tudi škatlasti diagram po vlogah – tako dobimo predstavo o tem, kako se vrednosti parametrov razlikujejo med vlogami. Tokrat bomo obravnavali višino:
 
 ![Škatlasti diagram po vlogah](../../../../translated_images/sl/boxplot_byrole.036b27a1c3f52d42.webp)
 
-Ta diagram nakazuje, da je povprečna višina igralcev na prvi bazi višja od višine igralcev na drugi bazi. Kasneje v tej lekciji se bomo naučili, kako lahko to hipotezo formalneje preverimo in kako pokažemo, da so naši podatki statistično pomembni za to trditev.
+Ta diagram kaže, da so igralci na prvi bazi v tem vzorcu v povprečju višji od igralcev na drugi bazi. Pozneje bomo razliko preverili bolj formalno ter navedli predpostavke in omejitve te primerjave.
 
-> Pri delu s podatki iz resničnega sveta predpostavljamo, da so vse točke vzorci, izbrani iz neke porazdelitve verjetnosti. Ta predpostavka nam omogoča uporabo tehnik strojnega učenja in gradnjo delujočih napovednih modelov.
+> Verjetnostni model nam lahko pomaga razmišljati o opazovanjih, vendar moramo upoštevati, kako so bili podatki zbrani. Zapisi so lahko odvisni ali nereprezentativni. Uporaba statistične metode sama po sebi še ne zagotavlja zanesljivosti napovedi.
 
-Da bi videli, kakšna je porazdelitev naših podatkov, lahko narišemo graf, imenovan **histogram**. X-os bo vsebovala število različnih intervalov teže (tako imenovanih **razredov**), Y-os pa bo prikazovala število primerov, ko je vzorec naključne spremenljivke padel v določen interval.
+Porazdelitev naših podatkov lahko prikažemo z grafom, imenovanim **histogram**. Vodoravna os prikazuje več različnih intervalov telesne teže (tako imenovanih **razredov**), navpična os pa kaže, kolikokrat je vrednost vzorca naše slučajne spremenljivke padla v posamezni interval. 
 
 ![Histogram podatkov iz resničnega sveta](../../../../translated_images/sl/weight-histogram.bfd00caf7fc30b14.webp)
 
-Iz tega histograma lahko vidimo, da so vse vrednosti skoncentrirane okoli določenega povprečja teže, in bolj ko se oddaljujemo od tega povprečja, manj pogosto se pojavljajo teže te vrednosti. To pomeni, da je zelo malo verjetno, da bi bila teža igralca baseballa zelo različna od povprečne teže. Varianca tež prikazuje, v kolikšni meri se teže verjetno razlikujejo od povprečja.
+Iz tega histograma je razvidno, da so vse vrednosti zgoščene okoli določene povprečne teže in da se z oddaljevanjem od nje takšne vrednosti pojavljajo vse redkeje. Zelo malo verjetno je torej, da bi se teža igralca bejzbola močno razlikovala od povprečne teže. Varianca tež kaže, v kolikšni meri se teže verjetno razlikujejo od povprečja.
 
-> Če bi vzeli teže drugih ljudi, ki niso iz baseball lige, bi bila porazdelitev verjetno drugačna. Vendar bi bila oblika porazdelitve enaka, le povprečje in varianca bi se spremenila. Če torej naš model treniramo na igralcih baseballa, bo verjetno dal napačne rezultate, ko ga uporabimo na študentih univerze, ker je osnovna porazdelitev drugačna.
-
+> Druga populacija, na primer univerzitetni študenti, ima lahko drugačno povprečje, varianco **in obliko porazdelitve**. Model, naučen na igralcih bejzbola, ni samodejno primeren za to populacijo. To je eden od razlogov, zakaj moramo preveriti, kdo je zastopan v podatkovni zbirki.
+>
 ## Normalna porazdelitev
 
-Porazdelitev tež, ki smo jo videli zgoraj, je zelo tipična, in veliko meritev iz resničnega sveta sledi istemu tipu porazdelitve, vendar z različnim povprečjem in varianco. Ta porazdelitev se imenuje **normalna porazdelitev** in igra zelo pomembno vlogo v statistiki.
+Zgoraj prikazana porazdelitev tež je zelo značilna in številne meritve iz resničnega sveta sledijo enaki vrsti porazdelitve, vendar z drugačnim povprečjem in varianco. Ta porazdelitev se imenuje **normalna porazdelitev**, in ima zelo pomembno vlogo v statistiki.
 
-Uporaba normalne porazdelitve je pravilen način za generiranje naključnih tež potencialnih igralcev baseballa. Ko poznamo povprečno težo `mean` in standardni odklon `std`, lahko generiramo 1000 vzorcev teže na naslednji način:
+Normalna porazdelitev je uporaben približek za nekatere meritve, ne pa pravilo, ki mu sledijo vse meritve. Ko preverimo ustreznost tega približka, lahko simuliramo teže z uporabo opazovanega povprečja in standardnega odklona:
+
 ```python
 samples = np.random.normal(mean,std,1000)
-```
+``` 
 
-Če narišemo histogram generiranih vzorcev, bomo videli sliko, zelo podobno zgornji. Če povečamo število vzorcev in število razredov, lahko ustvarimo sliko normalne porazdelitve, ki je bližje idealni:
+Če narišemo histogram ustvarjenih vzorcev, dobimo sliko, zelo podobno zgornji. Če povečamo število vzorcev in razredov, lahko dobimo sliko normalne porazdelitve, ki je še bližje idealni:
 
-![Normalna porazdelitev s povprečjem=0 in std.odklonom=1](../../../../translated_images/sl/normal-histogram.dfae0d67c202137d.webp)
+![Normalna porazdelitev s povprečjem 0 in standardnim odklonom 1](../../../../translated_images/sl/normal-histogram.dfae0d67c202137d.webp)
 
-*Normalna porazdelitev s povprečjem=0 in std.odklonom=1*
+*Normalna porazdelitev s povprečjem 0 in standardnim odklonom 1*
 
 ## Intervali zaupanja
 
-Ko govorimo o težah igralcev baseballa, predpostavljamo, da obstaja določena **naključna spremenljivka W**, ki ustreza idealni porazdelitvi verjetnosti tež vseh igralcev baseballa (tako imenovana **populacija**). Naše zaporedje tež ustreza podmnožici vseh igralcev baseballa, ki jo imenujemo **vzorec**. Zanimivo vprašanje je, ali lahko poznamo parametre porazdelitve W, tj. povprečje in varianco populacije?
+Ko govorimo o težah igralcev bejzbola, predpostavljamo, da obstaja neka **slučajna spremenljivka W** ki ustreza idealni verjetnostni porazdelitvi tež vseh igralcev bejzbola (tako imenovane **populacije**). Naše zaporedje tež ustreza podmnožici vseh igralcev bejzbola, ki jo imenujemo **vzorec**. Zanimivo vprašanje je, ali lahko poznamo parametre porazdelitve W, tj. povprečje in varianco populacije.
 
-Najlažji odgovor bi bil izračunati povprečje in varianco našega vzorca. Vendar se lahko zgodi, da naš naključni vzorec ne predstavlja natančno celotne populacije. Zato je smiselno govoriti o **intervalu zaupanja**.
+Najpreprostejši odgovor bi bil, da izračunamo povprečje in varianco našega vzorca. Vendar se lahko zgodi, da naš naključni vzorec ne predstavlja natančno celotne populacije. Zato je smiselno govoriti o **intervalu zaupanja**.
 
-> **Interval zaupanja** je ocena pravega povprečja populacije glede na naš vzorec, ki je točna z določeno verjetnostjo (ali **stopnjo zaupanja**).
+> Postopek za **95-odstotni interval zaupanja** bi ob izpolnjenih predpostavkah pri približno 95 % ponovljenih neodvisnih vzorcev ustvaril interval, ki vsebuje nespremenljivo povprečje populacije. To ne pomeni, da je 95 % igralcev znotraj intervala ali da že izračunani interval z 95-odstotno verjetnostjo vsebuje povprečje.
 
-Predpostavimo, da imamo vzorec X...
+Pri ponovljenih vzorcih se vzorčno povprečje in krajišči intervala spreminjajo; povprečje populacije &mu; pa ne. Potrebujemo reprezentativen postopek vzorčenja in ustrezne predpostavke o neodvisnosti. Ozek interval ne more odpraviti pristranskosti pri vzorčenju.
 
-1</sub>, ..., X<sub>n</sub> iz naše porazdelitve. Vsakič, ko vzamemo vzorec iz naše porazdelitve, dobimo drugačno povprečno vrednost μ. Tako lahko μ obravnavamo kot naključno spremenljivko. **Interval zaupanja** z zaupanjem p je par vrednosti (L<sub>p</sub>,R<sub>p</sub>), tako da **P**(L<sub>p</sub>≤μ≤R<sub>p</sub>) = p, torej verjetnost, da izmerjena povprečna vrednost pade v interval, je enaka p.
+Zvezek uporablja **Studentov interval t**. Pri neodvisnih normalno porazdeljenih opazovanjih standardizirano vzorčno povprečje, izračunano z ocenjenim standardnim odklonom, sledi Studentovi porazdelitvi t. Pri drugih populacijah je to lahko približek; preverite velikost vzorca, asimetrijo in odvisnost.
 
-Podrobna razlaga, kako se ti intervali zaupanja izračunajo, presega naš kratek uvod. Več podrobnosti najdete [na Wikipediji](https://en.wikipedia.org/wiki/Confidence_interval). Na kratko, definiramo porazdelitev izračunanega vzorčnega povprečja glede na pravo povprečje populacije, kar imenujemo **studentova porazdelitev**.
+> **Zanimivost**: Studentova porazdelitev je poimenovana po matematiku Williamu Sealyju Gossetu, ki je svoj članek objavil pod psevdonimom »Student«. Delal je v pivovarni Guinness in po eni od razlag njegov delodajalec ni želel, da bi širša javnost izvedela, da za ugotavljanje kakovosti surovin uporabljajo statistične teste.
 
-> **Zanimivo dejstvo**: Studentova porazdelitev je poimenovana po matematiku Williamu Sealyju Gossetu, ki je svoje delo objavil pod psevdonimom "Student". Delal je v pivovarni Guinness, in po eni od različic njegov delodajalec ni želel, da bi širša javnost vedela, da uporabljajo statistične teste za določanje kakovosti surovin.
+Za stopnjo zaupanja p vzamemo pozitivni `(1+p)/2` kvantil Studentove t-porazdelitve z `n-1` stopnjami prostosti. Interval je X&pm;A*D/&radic;n, kjer je X vzorčno povprečje, D pa vzorčni standardni odklon.
 
-Če želimo oceniti povprečje μ naše populacije z zaupanjem p, moramo vzeti *(1-p)/2-ti percentil* studentove porazdelitve A, ki ga lahko pridobimo iz tabel ali izračunamo z vgrajenimi funkcijami statistične programske opreme (npr. Python, R itd.). Nato je interval za μ podan z X±A*D/√n, kjer je X pridobljeno povprečje vzorca, D pa standardni odklon.
+> **Opomba**: Izpuščamo tudi razpravo o pomembnem pojmu [stopnje prostosti](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), ki je pomemben v povezavi s Studentovo porazdelitvijo. Za poglobljeno razumevanje tega pojma si lahko ogledate obširnejše učbenike statistike.
 
-> **Opomba**: Prav tako izpuščamo razpravo o pomembnem konceptu [stopnje prostosti](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), ki je pomemben v povezavi s studentovo porazdelitvijo. Za globlje razumevanje tega koncepta se lahko obrnete na bolj celovite knjige o statistiki.
+Primer izračuna intervala zaupanja za uteži in višine je podan v [priloženih zvezkih](notebook.ipynb).
 
-Primer izračuna intervala zaupanja za težo in višino je podan v [priloženih zvezkih](notebook.ipynb).
-
-| p | Povprečje teže |
+| p | Povprečna teža |
 |-----|-----------|
-| 0.85 | 201.73±0.94 |
-| 0.90 | 201.73±1.08 |
-| 0.95 | 201.73±1.28 |
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
-Opazimo, da je višja verjetnost zaupanja, širši je interval zaupanja.
+Uteži so podane v funtih, višine pa v palcih. Priložena datoteka TSV vsebuje **višino pred težo**. Manjkajočo utež izpustimo, namesto da bi si izmislili vrednost na podlagi predhodnega igralca; v te intervale je vključenih 1.033 izmerjenih uteži.
 
-## Testiranje hipotez
+Opazimo, da je interval zaupanja širši, čim višja je stopnja zaupanja. 
 
-V našem naboru podatkov o igralcih baseballa obstajajo različne vloge igralcev, ki jih lahko povzamemo spodaj (glejte [priložen zvezek](notebook.ipynb), da vidite, kako se ta tabela lahko izračuna):
+## Preizkušanje hipotez 
+
+V našem naboru podatkov o igralcih bejzbola so igralci razdeljeni v različne vloge, ki so povzete spodaj (oglejte si [priloženi zvezek](notebook.ipynb) in si oglejte, kako je mogoče izračunati to tabelo):
 
 | Vloga | Višina | Teža | Število |
 |------|--------|--------|-------|
-| Lovec | 72.723684 | 204.328947 | 76 |
-| Določeni udarec | 74.222222 | 220.888889 | 18 |
-| Prvi bazni igralec | 74.000000 | 213.109091 | 55 |
-| Zunanji igralec | 73.010309 | 199.113402 | 194 |
-| Rezervni metalec | 74.374603 | 203.517460 | 315 |
-| Drugi bazni igralec | 71.362069 | 184.344828 | 58 |
-| Kratki igralec | 71.903846 | 182.923077 | 52 |
-| Začetni metalec | 74.719457 | 205.163636 | 221 |
-| Tretji bazni igralec | 73.044444 | 200.955556 | 45 |
+| Catcher | 72.723684 | 204.328947 | 76 |
+| Designated_Hitter | 74.222222 | 220.888889 | 18 |
+| First_Baseman | 74.000000 | 213.109091 | 55 |
+| Outfielder | 73.010309 | 199.113402 | 194 |
+| Relief_Pitcher | 74.374603 | 203.517460 | 315 |
+| Second_Baseman | 71.362069 | 184.344828 | 58 |
+| Shortstop | 71.903846 | 182.923077 | 52 |
+| Starting_Pitcher | 74.719457 | 205.163636 | 221 |
+| Third_Baseman | 73.044444 | 200.955556 | 45 |
 
-Opazimo lahko, da je povprečna višina prvih baznih igralcev višja od povprečne višine drugih baznih igralcev. Tako bi lahko sklepali, da so **prvi bazni igralci višji od drugih baznih igralcev**.
+Opazimo lahko, da je povprečna višina igralcev na prvi bazi večja kot pri igralcih na drugi bazi. Zato bi nas lahko zamikalo skleniti, da so **igralci na prvi bazi višji od igralcev na drugi bazi**.
 
-> Ta izjava se imenuje **hipoteza**, ker ne vemo, ali je dejstvo dejansko resnično ali ne.
+> Ta trditev se imenuje **hipoteza**, ker ne vemo, ali je dejansko resnična.
 
-Vendar ni vedno očitno, ali lahko to zaključimo. Iz zgornje razprave vemo, da ima vsako povprečje pripadajoči interval zaupanja, zato je lahko ta razlika zgolj statistična napaka. Potrebujemo bolj formalni način za testiranje naše hipoteze.
+Vendar ni vedno očitno, ali lahko pridemo do takega sklepa. Iz zgornje razprave vemo, da je z vsakim povprečjem povezan interval zaupanja, zato je ta razlika lahko zgolj statistična napaka. Za preizkušanje hipoteze potrebujemo bolj formalno metodo.
 
-Izračunajmo intervale zaupanja ločeno za višine prvih in drugih baznih igralcev:
+Ločeno izračunajmo intervala zaupanja za višine igralcev na prvi in drugi bazi:
 
-| Zaupanje | Prvi bazni igralci | Drugi bazni igralci |
+| Stopnja zaupanja | Igralci na prvi bazi | Igralci na drugi bazi |
 |------------|---------------|----------------|
 | 0.85 | 73.62..74.38 | 71.04..71.69 |
 | 0.90 | 73.56..74.44 | 70.99..71.73 |
 | 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-Vidimo, da se pri nobenem zaupanju intervali ne prekrivajo. To dokazuje našo hipotezo, da so prvi bazni igralci višji od drugih baznih igralcev.
+Prikazana intervala se ne prekrivata, kar nakazuje razliko. Primerjava ločenih intervalov ni enaka preizkušanju razlike in nobeden od teh pristopov ne dokazuje trditve o vseh igralcih ali celotni populaciji.
 
-Bolj formalno, problem, ki ga rešujemo, je ugotoviti, ali sta **dve porazdelitvi verjetnosti enaki**, ali imata vsaj enake parametre. Glede na porazdelitev moramo za to uporabiti različne teste. Če vemo, da sta naši porazdelitvi normalni, lahko uporabimo **[Studentov t-test](https://en.wikipedia.org/wiki/Student%27s_t-test)**.
+Natančneje, preveriti želimo, ali sta **dve verjetnostni porazdelitvi enaki**, ali pa imata vsaj enake parametre. Glede na porazdelitev moramo za to uporabiti različne preizkuse. Če vemo, da sta naši porazdelitvi normalni, lahko uporabimo **[Studentov t-preizkus](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-Pri Studentovem t-testu izračunamo tako imenovano **t-vrednost**, ki kaže razliko med povprečji ob upoštevanju variance. Dokazano je, da t-vrednost sledi **studentovi porazdelitvi**, kar nam omogoča pridobitev mejne vrednosti za dano raven zaupanja **p** (to lahko izračunamo ali poiščemo v numeričnih tabelah). Nato primerjamo t-vrednost s to mejno vrednostjo, da potrdimo ali zavrnemo hipotezo.
+Tukaj uporabimo **Welchov t-preizkus za dva vzorca**, ki ne predpostavlja enakih varianc populacij. Njegova ničelna hipoteza pravi, da sta povprečni višini obeh populacij enaki. Vrednost t-statistike izraža opaženo razliko povprečij glede na ocenjeno standardno napako.
 
-V Pythonu lahko uporabimo paket **SciPy**, ki vključuje funkcijo `ttest_ind` (poleg mnogih drugih uporabnih statističnih funkcij!). Ta funkcija za nas izračuna t-vrednost in tudi obraten izračun p-vrednosti zaupanja, tako da lahko preprosto pogledamo zaupanje in sprejmemo zaključek.
+Funkcija `ttest_ind(..., equal_var=False)` iz knjižnice SciPy vrne t-statistiko in dvostransko vrednost p. Vrednost p je verjetnost, **ob predpostavki, da velja ničelna hipoteza in da so izpolnjene predpostavke preizkusa,**, da dobimo rezultat, ki je vsaj tako skrajen kot opaženi. To ni verjetnost, da je ničelna hipoteza resnična. Stopnjo značilnosti izberite pred preizkusom ter poleg vrednosti p navedite tudi razliko v palcih.
 
-Na primer, naša primerjava med višinami prvih in drugih baznih igralcev nam daje naslednje rezultate: 
+Primerjava višin igralcev na prvi in drugi bazi nam na primer da naslednje rezultate: 
+
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
-V našem primeru je p-vrednost zelo nizka, kar pomeni, da obstajajo močni dokazi, ki podpirajo, da so prvi bazni igralci višji.
 
-Obstajajo tudi različne druge vrste hipotez, ki jih morda želimo testirati, na primer:
-* Dokazati, da dani vzorec sledi neki porazdelitvi. V našem primeru smo predpostavili, da so višine normalno porazdeljene, vendar to zahteva formalno statistično preverjanje.
-* Dokazati, da povprečna vrednost vzorca ustreza neki predhodno določeni vrednosti.
-* Primerjati povprečja več vzorcev (npr. kakšna je razlika v ravni sreče med različnimi starostnimi skupinami).
+Majhna vrednost p je ob upoštevanju predpostavk preizkusa dokaz proti enakosti povprečnih višin. Igralci na prvi bazi so v tem vzorcu v povprečju približno 2,64 palca višji. Ta opazovalna primerjava ne dokazuje, da igranje na določenem položaju povzroča razliko v višini.
+
+Preizkusiti bi morda želeli tudi različne druge hipoteze, na primer:
+
+* Preveriti, ali so opaženi podatki skladni z določeno porazdelitvijo; če ničelne hipoteze ne zavrnemo, to še ne dokazuje, da je porazdelitev ustrezna.
+* Preizkusiti populacijsko povprečje glede na določeno vrednost
+* Primerjati povprečja več vzorcev (npr. kakšna je razlika v ravni sreče med različnimi starostnimi skupinami)
 
 ## Zakon velikih števil in centralni limitni izrek
 
-Eden od razlogov, zakaj je normalna porazdelitev tako pomembna, je tako imenovani **centralni limitni izrek**. Predpostavimo, da imamo velik vzorec neodvisnih N vrednosti X<sub>1</sub>, ..., X<sub>N</sub>, vzorčenih iz katere koli porazdelitve s povprečjem μ in varianco σ<sup>2</sup>. Nato, za dovolj veliko N (z drugimi besedami, ko N→∞), bo povprečje Σ<sub>i</sub>X<sub>i</sub> normalno porazdeljeno, s povprečjem μ in varianco σ<sup>2</sup>/N.
+Izrek **centralne limite** pojasnjuje, zakaj se pri povprečjih pojavijo normalni približki. Za neodvisna, enako porazdeljena opazovanja s končnim povprečjem &mu; in končno pozitivno varianco &sigma;<sup>2</sup>, standardizirano vzorčno povprečje z naraščanjem N konvergira k normalni porazdelitvi. Pri dovolj velikem N je vzorčno povprečje `(X₁ + ... + Xₙ)/N` približno normalno porazdeljeno s povprečjem &mu; in varianco &sigma;<sup>2</sup>/N.
 
-> Drug način interpretacije centralnega limitnega izreka je, da ne glede na porazdelitev, ko izračunate povprečje vsote vrednosti katere koli naključne spremenljivke, dobite normalno porazdelitev.
+> To se nanaša na porazdelitev ponavljajočih se vzorčnih povprečij, ne pa na porazdelitev izvornih opazovanj. Brez dodatnih pogojev ne velja za poljubna odvisna opazovanja ali porazdelitve z neskončno varianco.
 
-Iz centralnega limitnega izreka prav tako sledi, da, ko N→∞, verjetnost, da bo vzorčno povprečje enako μ, postane 1. To je znano kot **zakon velikih števil**.
+Zakon **velikih števil** je drugačen rezultat: ob ustreznih predpostavkah se vzorčno povprečje poljubno približa vrednosti &mu; z naraščanjem velikosti vzorca. Ne zagotavlja natančne enakosti pri končnem vzorcu.
 
 ## Kovarianca in korelacija
 
-Ena od stvari, ki jih počne podatkovna znanost, je iskanje povezav med podatki. Pravimo, da se dve zaporedji **korelirata**, ko kažeta podobno vedenje ob istem času, tj. se bodisi hkrati dvigujeta/padata, bodisi eno zaporedje narašča, ko drugo pada, in obratno. Z drugimi besedami, zdi se, da obstaja neka povezava med dvema zaporedjema.
+Ena od nalog podatkovne znanosti je iskanje povezav med podatki. Rečemo, da dve zaporedji **korelirata,** kadar se obnašata podobno, tj. se njune vrednosti bodisi hkrati povečujejo/zmanjšujejo ali pa se vrednost enega zaporedja povečuje, ko se vrednost drugega zmanjšuje, in obratno. Z drugimi besedami, zdi se, da obstaja neka povezava med zaporedjema.
 
-> Korelacija ne pomeni nujno vzročne povezave med dvema zaporedjema; včasih lahko obe spremenljivki odvisni od nekega zunanjega vzroka, ali pa je zgolj naključje, da se dve zaporedji korelirata. Vendar pa je močna matematična korelacija dober pokazatelj, da sta dve spremenljivki nekako povezani.
+> Korelacija sama po sebi ne dokazuje vzročne povezave. Povezavo lahko povzročijo moteče spremenljivke, pristranskost pri izbiri ali naključje. Pred razlago korelacije prikažite podatke in preverite, kako so bili zbrani.
 
-Matematično je glavni koncept, ki kaže povezavo med dvema naključnima spremenljivkama, **kovarianca**, ki se izračuna takole: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Izračunamo odklon obeh spremenljivk od njihovih povprečnih vrednosti in nato produkt teh odklonov. Če obe spremenljivki odstopata skupaj, bo produkt vedno pozitivna vrednost, ki bo prispevala k pozitivni kovarianci. Če obe spremenljivki odstopata neusklajeno (tj. ena pade pod povprečje, ko druga naraste nad povprečje), bomo vedno dobili negativne številke, ki bodo prispevale k negativni kovarianci. Če odkloni niso odvisni, se bodo približno sešteli na nič.
+ V matematiki je glavni pojem, ki izraža povezavo med dvema slučajnima spremenljivkama, **kovarianca**, ki se izračuna takole: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Izračunamo odmik obeh spremenljivk od njunih povprečnih vrednosti in nato zmnožek teh odklonov. Če obe spremenljivki odstopata v isto smer, je zmnožek vedno pozitiven, kar sešteje v pozitivno kovarianco. Če spremenljivki odstopata neusklajeno, (tj. ena pade pod povprečje, ko se druga dvigne nad povprečje,)dobimo vedno negativne vrednosti, ki se seštejejo v negativno kovarianco. Če odmika nista odvisna, se njuna zmnožka seštejejo v vrednost približno nič.
 
-Absolutna vrednost kovariance nam ne pove veliko o tem, kako velika je korelacija, ker je odvisna od velikosti dejanskih vrednosti. Da jo normaliziramo, lahko kovarianco delimo s standardnim odklonom obeh spremenljivk, da dobimo **korelacijo**. Dobro je, da je korelacija vedno v razponu [-1,1], kjer 1 označuje močno pozitivno korelacijo med vrednostmi, -1 močno negativno korelacijo, in 0 - nobene korelacije (spremenljivki sta neodvisni).
+Kovarianca je odvisna od merskih enot. Če jo delimo z obema standardnima odklonoma, dobimo **Pearsonov korelacijski koeficient**, med -1 in 1, kadar imata obe spremenljivki neničelno varianco. Vrednosti 1 in -1 pomenita popolno pozitivno oziroma negativno linearno povezavo; 0 pomeni, da linearne povezave ni, **ne pa neodvisnosti**. Na primer, spremenljivki X in X² sta lahko pri simetrični porazdelitvi spremenljivke X nekorelirani, vendar odvisni.
 
-**Primer**: Korelacijo med težo in višino igralcev baseballa iz zgoraj omenjenega nabora podatkov lahko izračunamo:
+**Primer**: Izračunamo lahko korelacijo med težo in višino igralcev bejzbola iz zgoraj omenjenega nabora podatkov:
+
 ```python
-print(np.corrcoef(weights,heights))
-```
-Kot rezultat dobimo **korelacijsko matriko**, kot je ta:
-```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+complete = df[['Weight', 'Height']].dropna()
+print(complete.corr().to_numpy())
 ```
 
-> Korelacijsko matriko C lahko izračunamo za poljubno število vhodnih zaporedij S<sub>1</sub>, ..., S<sub>n</sub>. Vrednost C<sub>ij</sub> je korelacija med S<sub>i</sub> in S<sub>j</sub>, diagonalni elementi pa so vedno 1 (kar je tudi samokorelacija S<sub>i</sub>).
+Dobimo **korelacijsko matriko,** kot je ta:
 
-V našem primeru vrednost 0.53 kaže, da obstaja neka korelacija med težo in višino osebe. Prav tako lahko naredimo razpršeni diagram ene vrednosti proti drugi, da vizualno vidimo povezavo:
+```text
+[[1.         0.53188586]
+ [0.53188586 1.        ]]
+```
+
+> V korelacijski matriki C je C<sub>ij</sub> korelacija med spremenljivkama S<sub>i</sub> in S<sub>j</sub>. Diagonalni elementi so enaki 1, kadar ima spremenljivka neničelno varianco in dovolj veljavnih opazovanj. Pri konstantnih stolpcih ali stolpcih z nezadostnim številom opazovanj so lahko vrednosti (`NaN`) nedoločene.
+
+V našem primeru vrednost 0,53 kaže, da sta teža in višina osebe nekoliko korelirani. Povezavo lahko tudi ponazorimo z razsevnim diagramom ene vrednosti glede na drugo:
 
 ![Povezava med težo in višino](../../../../translated_images/sl/weight-height-relationship.3f06bde4ca2aba99.webp)
 
@@ -230,42 +246,45 @@ V našem primeru vrednost 0.53 kaže, da obstaja neka korelacija med težo in vi
 
 ## Zaključek
 
-V tem poglavju smo se naučili:
+V tem razdelku smo spoznali:
 
-* osnovnih statističnih lastnosti podatkov, kot so povprečje, varianca, modus in kvartili
-* različnih porazdelitev naključnih spremenljivk, vključno z normalno porazdelitvijo
-* kako najti korelacijo med različnimi lastnostmi
-* kako uporabiti matematični in statistični aparat za dokazovanje hipotez
-* kako izračunati intervale zaupanja za naključno spremenljivko glede na vzorec podatkov
+* osnovne statistične lastnosti podatkov, kot so povprečje, varianca, modus in kvartili
+* različne porazdelitve slučajnih spremenljivk, vključno z normalno porazdelitvijo
+* kako ugotoviti korelacijo med različnimi lastnostmi
+* kako s statističnimi preizkusi oceniti dokaze za hipoteze, ne da bi jih razglasili za dokazane,
+* kako iz vzorčnih podatkov izračunati intervale zaupanja za slučajno spremenljivko
 
-Čeprav to ni izčrpen seznam tem, ki obstajajo znotraj verjetnosti in statistike, bi moralo biti dovolj, da vam omogoči dober začetek tega tečaja.
+Čeprav to nikakor ni izčrpen seznam tem s področja verjetnosti in statistike, bi moralo zadostovati za dober začetek tega predmeta.
 
 ## 🚀 Izziv
 
-Uporabite vzorčno kodo v zvezku za testiranje drugih hipotez:
-1. Prvi bazni igralci so starejši od drugih baznih igralcev
-2. Prvi bazni igralci so višji od tretjih baznih igralcev
-3. Kratki igralci so višji od drugih baznih igralcev
+Uporabite vzorčno kodo v zvezku za preizkus drugih hipotez: 
 
-## [Kvizi po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/7)
+1. Igralci na prvi bazi so starejši od igralcev na drugi bazi
+2. Igralci na prvi bazi so višji od igralcev na tretji bazi
+3. Igralci na kratkem polju so višji od igralcev na drugi bazi
 
-## Pregled in samostojno učenje
+## [Preverjanje znanja po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/7)
 
-Verjetnost in statistika sta tako široki temi, da si zaslužita svoj tečaj. Če želite iti globlje v teorijo, lahko nadaljujete z branjem nekaterih naslednjih knjig:
+## Ponovitev in samostojno učenje
 
-1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) z New York University ima odlične zapiske predavanj [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (na voljo na spletu)
-1. [Peter in Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[vzorec kode v R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
-1. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[vzorec kode v R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
+Verjetnost in statistika sta tako obsežni področji, da si zaslužita lasten predmet. Če želite poglobiti teoretično znanje, lahko nadaljujete z branjem nekaterih naslednjih knjig:
+
+1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) z Univerze v New Yorku ima odlične zapiske s predavanj [Verjetnost in statistika za podatkovno znanost](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (na voljo na spletu)
+1. [Peter in Andrew Bruce. Praktična statistika za podatkovne znanstvenike.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[vzorčna koda v R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
+1. [James D. Miller. Statistika za podatkovno znanost](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[vzorčna koda v R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
 
 ## Naloga
 
-[Majhna študija o diabetesu](assignment.md)
+[Majhna študija o sladkorni bolezni](assignment.md)
 
 ## Zasluge
 
-To lekcijo je z ljubeznijo napisal [Dmitry Soshnikov](http://soshnikov.com)
+To učno lekcijo je z ljubeznijo pripravil [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da se zavedate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

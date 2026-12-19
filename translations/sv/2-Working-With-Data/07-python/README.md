@@ -9,9 +9,9 @@
 Medan databaser erbjuder mycket effektiva sätt att lagra data och fråga efter dem med frågespråk, är det mest flexibla sättet att bearbeta data att skriva ditt eget program för att manipulera data. I många fall skulle en databasfråga vara ett mer effektivt sätt. Men i vissa fall när mer komplex databehandling behövs kan det inte enkelt göras med SQL.
 Databearbetning kan programmeras i vilket programspråk som helst, men det finns vissa språk som är på högre nivå när det gäller att arbeta med data. Dataforskare föredrar vanligtvis ett av följande språk:
 
-* **[Python](https://www.python.org/)**, ett general purpose-programmeringsspråk, som ofta anses vara ett av de bästa alternativen för nybörjare tack vare sin enkelhet. Python har många tilläggsbibliotek som kan hjälpa dig lösa många praktiska problem, som att extrahera data från ZIP-arkiv eller konvertera bilder till gråskala. Utöver datavetenskap används Python också ofta för webbprogrammering.
-* **[R](https://www.r-project.org/)** är ett traditionellt verktyg utvecklat med statistisk databehandling i fokus. Det innehåller också ett stort bibliotek av paket (CRAN), vilket gör det till ett bra val för datahantering. Dock är R inte ett general purpose-programmeringsspråk och används sällan utanför datavetenskapsdomänen.
-* **[Julia](https://julialang.org/)** är ett annat språk som är utvecklat särskilt för datavetenskap. Det är avsett att ge bättre prestanda än Python, vilket gör det till ett utmärkt verktyg för vetenskapliga experiment.
+* **[Python](https://www.python.org/)**, ett allmänspråk som ofta anses vara ett av de bästa alternativen för nybörjare tack vare sin enkelhet. Python har många ytterligare bibliotek som kan hjälpa dig att lösa praktiska problem, till exempel att extrahera data från ZIP-arkiv eller konvertera bilder till gråskala. Förutom inom datavetenskap används Python också ofta för webbutveckling. 
+* **[R](https://www.r-project.org/)** är ett programmeringsspråk och en miljö utformad för statistisk beräkning och grafik. CRAN:s paketarkiv erbjuder många verktyg för analys.
+* **[Julia](https://julialang.org/)** är ett allmänspråk utformat för numeriska beräkningar med hög prestanda. Prestandan beror på implementationen och arbetsbelastningen, inte bara på språket.
 
 I denna lektion kommer vi att fokusera på att använda Python för enkel databehandling. Vi förutsätter grundläggande bekantskap med språket. Om du vill ha en djupare genomgång av Python kan du hänvisa till någon av följande resurser:
 
@@ -28,24 +28,31 @@ Vi kommer att fokusera på några exempel på databehandling istället för att 
 
 ## [Förkunskapstest](https://ff-quizzes.netlify.app/en/ds/quiz/12)
 
+## Lärandemål och förkunskaper
+
+Du kommer att justera Series efter index, filtrera och gruppera DataFrames, hantera tidsindexerade antal och extrahera enkla samförekomster mellan termer. Grundläggande Python och kraven i rotkatalogen är förkunskaper. Kör notebooks från den här lektionskatalogen; använd de lokala historiska/syntetiska indata innan du försöker använda externa data som tillval.
+
 ## Tabulär data och Dataframes
 
 Du har redan stött på tabulär data när vi pratade om relationsdatabaser. När du har mycket data och den är innehållen i många olika länkade tabeller, är det definitivt vettigt att använda SQL för att arbeta med det. Men det finns många fall där vi har en datatabell och behöver få lite **förståelse** eller **insikter** om denna data, som fördelning, korrelation mellan värden etc. Inom datavetenskap finns det många fall där vi behöver utföra transformationssteg på ursprungsdata följt av visualisering. Båda dessa steg kan enkelt göras med Python.
 
 Det finns två mest använda bibliotek i Python som kan hjälpa dig hantera tabulär data:
+
 * **[Pandas](https://pandas.pydata.org/)** låter dig manipulera så kallade **Dataframes**, som är analoga med relationsdatabastabeller. Du kan ha namngivna kolumner och utföra olika operationer på rader, kolumner och i allmänhet på dataframes.
 * **[Numpy](https://numpy.org/)** är ett bibliotek för att arbeta med **tensors**, dvs. flerdimensionella **arrayer**. En array har värden av samma underliggande typ och är enklare än dataframe, men erbjuder fler matematiska operationer och skapar mindre overhead.
 
 Det finns också ett par andra bibliotek som är bra att känna till:
+
 * **[Matplotlib](https://matplotlib.org/)** är ett bibliotek som används för datavisualisering och att plotta diagram
 * **[SciPy](https://www.scipy.org/)** är ett bibliotek med ytterligare vetenskapliga funktioner. Vi har redan stött på detta bibliotek när vi pratade om sannolikhet och statistik
 
 Här är en kodsnutt som man typiskt använder för att importera dessa bibliotek i början av ditt Pythonprogram:
+
 ```python
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy import ... # du behöver ange exakt vilka underpaket du behöver
+from scipy import stats
 ``` 
 
 Pandas är centrerat kring några grundläggande begrepp.
@@ -66,46 +73,58 @@ print(f"Length of index is {len(idx)}")
 items_sold = pd.Series(np.random.randint(25,50,size=len(idx)),index=idx)
 items_sold.plot()
 ```
+
 ![Tidsserie-plot](../../../../translated_images/sv/timeseries-1.80de678ab1cf727e.webp)
 
 Anta nu att vi varje vecka anordnar en fest för vänner och tar med ytterligare 10 paket glass till festen. Vi kan skapa en annan series, indexerad på veckor, för att demonstrera det:
+
 ```python
 additional_items = pd.Series(10,index=pd.date_range(start_date,end_date,freq="W"))
 ```
+
 När vi adderar två serier får vi totalt antal:
+
 ```python
 total_items = items_sold.add(additional_items,fill_value=0)
 total_items.plot()
 ```
+
 ![Tidsserie-plot](../../../../translated_images/sv/timeseries-2.aae51d575c55181c.webp)
 
-> **Notera** att vi inte använder den enkla syntaxen `total_items+additional_items`. Om vi gjorde det hade vi fått många `NaN` (*Not a Number*) värden i den resulterande serien. Detta beror på att det finns saknade värden för vissa indexpunkter i serien `additional_items`, och att addera `NaN` till något ger `NaN`. Därför behöver vi specificera parametern `fill_value` vid addition.
+> **Observera** att `items_sold + additional_items` skulle ge `NaN` (*Inte ett tal*) för datum som saknas i `additional_items`. pandas justerar de två Series efter deras datumetiketter. Här `fill_value=0` är lämpligt eftersom en veckopost som saknas betyder noll extra förpackningar, inte ett okänt antal försäljningar.
 
 På tidsserier kan vi även **resampla** serien med olika tidsintervall. Till exempel, anta att vi vill beräkna medelförsäljningsvolym per månad. Vi kan använda följande kod:
+
 ```python
-monthly = total_items.resample("1M").mean()
+monthly = total_items.resample("1ME").mean()
 ax = monthly.plot(kind='bar')
 ```
+
 ![Månadsvisa tidsseriemedelvärden](../../../../translated_images/sv/timeseries-3.f3147cbc8c624881.webp)
 
 ### DataFrame
 
 En DataFrame är i huvudsak en samling av serier med samma index. Vi kan kombinera flera serier ihop till en DataFrame:
+
 ```python
 a = pd.Series(range(1,10))
-b = pd.Series(["I","like","to","play","games","and","will","not","change"],index=range(0,9))
+b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
+
 Detta skapar en horisontell tabell som denna:
+
 |     | 0   | 1    | 2   | 3   | 4      | 5   | 6      | 7    | 8    |
 | --- | --- | ---- | --- | --- | ------ | --- | ------ | ---- | ---- |
 | 0   | 1   | 2    | 3   | 4   | 5      | 6   | 7      | 8    | 9    |
 | 1   | I   | like | to  | use | Python | and | Pandas | very | much |
 
 Vi kan även använda Series som kolumner och specificera kolumnnamn med hjälp av en ordbok:
+
 ```python
 df = pd.DataFrame({ 'A' : a, 'B' : b })
 ```
+
 Detta ger oss en tabell som denna:
 
 |     | A   | B      |
@@ -121,9 +140,11 @@ Detta ger oss en tabell som denna:
 | 8   | 9   | much   |
 
 **Observera** att vi också kan få denna tabellayout genom att transponera den tidigare tabellen, t.ex. genom att skriva
+
 ```python
 df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 ```
+
 Här betyder `.T` transponeringsoperationen av DataFrame, det vill säga att rader och kolumner byter plats, och `rename`-operationen tillåter oss att byta namn på kolumner för att matcha föregående exempel.
 
 Här är några av de viktigaste operationerna vi kan göra på DataFrames:
@@ -135,17 +156,22 @@ Här är några av de viktigaste operationerna vi kan göra på DataFrames:
 > **Notera**: Så här fungerar filtreringen. Uttrycket `df['A']<5` returnerar en boolesk Series som anger om uttrycket är `True` eller `False` för varje element i den ursprungliga serien `df['A']`. När en boolesk serie används som index returneras en delmängd av rader i DataFrame. Därför är det inte möjligt att använda godtyckliga Python-boolska uttryck, till exempel skulle `df[df['A']>5 and df['A']<7]` vara felaktigt. Istället bör du använda den speciella `&` operationen på booleska serier, skriva `df[(df['A']>5) & (df['A']<7)]` (*parenteserna är viktiga här*).
 
 **Skapa nya beräkningsbara kolumner.** Vi kan enkelt skapa nya beräkningsbara kolumner för vår DataFrame genom att använda intuitiva uttryck som detta:
+
 ```python
 df['DivA'] = df['A']-df['A'].mean() 
 ``` 
+
 Detta exempel beräknar avvikelsen för A från dess medelvärde. Vad som faktiskt händer här är att vi beräknar en Series och sedan tilldelar denna Series till vänster sida, vilket skapar en ny kolumn. Därför kan vi inte använda operationer som inte är kompatibla med Series, t.ex. koden nedan är felaktig:
+
 ```python
 # Fel kod -> df['ADescr'] = "Låg" om df['A'] < 5 annars "Hög"
 df['LenB'] = len(df['B']) # <- Fel resultat
 ``` 
+
 Det senare exemplet, även om det är syntaktiskt korrekt, ger oss ett felaktigt resultat eftersom det tilldelar längden av serien `B` till alla värden i kolumnen, och inte längden på individuella element som vi avsåg.
 
 Om vi behöver beräkna komplexa uttryck som detta kan vi använda funktionen `apply`. Det sista exemplet kan skrivas så här:
+
 ```python
 df['LenB'] = df['B'].apply(lambda x : len(x))
 # eller
@@ -167,20 +193,25 @@ Efter ovanstående operationer får vi följande DataFrame:
 | 8   | 9   | much   | 4.0  | 4    |
 
 **Välja rader baserat på nummer** kan göras med hjälp av konstruktionen `iloc`. Till exempel för att välja de första 5 raderna från DataFrame:
+
 ```python
 df.iloc[:5]
 ```
 
 **Gruppering** används ofta för att få ett resultat liknande *pivot-tabeller* i Excel. Anta att vi vill beräkna medelvärdet av kolumn `A` för varje givet värde av `LenB`. Då kan vi gruppera vår DataFrame efter `LenB` och kalla `mean`:
+
 ```python
 df.groupby(by='LenB')[['A','DivA']].mean()
 ```
+
 Om vi vill beräkna medelvärde och antalet element i gruppen kan vi använda den mer avancerade funktionen `aggregate`:
+
 ```python
 df.groupby(by='LenB') \
  .aggregate({ 'DivA' : len, 'A' : lambda x: x.mean() }) \
  .rename(columns={ 'DivA' : 'Count', 'A' : 'Mean'})
 ```
+
 Detta ger oss följande tabell:
 
 | LenB | Count | Mean     |
@@ -193,11 +224,12 @@ Detta ger oss följande tabell:
 
 ### Hämta data
 
+Vi har sett hur man skapar Series och DataFrames från Python-objekt. Data kan också hämtas från en CSV-fil. Kör följande kommando från den här lektionens katalog för att läsa in den medföljande honungsdatauppsättningen:
 
-Vi har sett hur enkelt det är att konstruera Series och DataFrames från Python-objekt. Data kommer dock vanligtvis i form av en textfil eller en Exceltabell. Som tur är erbjuder Pandas oss ett enkelt sätt att ladda data från disk. Till exempel är det lika enkelt att läsa en CSV-fil som detta:
 ```python
-df = pd.read_csv('file.csv')
+df = pd.read_csv('../../data/honey.csv')
 ```
+
 Vi kommer att se fler exempel på laddning av data, inklusive att hämta det från externa webbplatser, i avsnittet "Challenge"
 
 
@@ -211,7 +243,7 @@ Den här översikten täcker de viktigaste koncepten inom Pandas, men biblioteke
 
 ## 🚀 Utmaning 1: Analysera spridningen av COVID
 
-Det första problemet vi ska fokusera på är modellering av epidemispridning av COVID-19. För att göra detta kommer vi att använda data om antalet infekterade individer i olika länder, tillhandahållna av [Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE) vid [Johns Hopkins University](https://jhu.edu/). Datasetet finns tillgängligt i [denna GitHub-repositorium](https://github.com/CSSEGISandData/COVID-19).
+Utforska först **historiskt rapporterade fall av covid-19**, med hjälp av den medföljande ögonblicksbilden från Johns Hopkins CSSE som täcker **22 januari–15 juni 2020**. Det [uppströmsrepositoryt](https://github.com/CSSEGISandData/COVID-19) slutade med dagliga uppdateringar den 10 mars 2023. Detta är rapporterade antal, inte alla infektioner eller aktuell övervakning. Anteckningsboken skriver ut datumintervallet och läser den lokala befolkningsuppslagstabellen, så standardanalysen fungerar offline.
 
 Eftersom vi vill visa hur man hanterar data, inbjuder vi dig att öppna [`notebook-covidspread.ipynb`](notebook-covidspread.ipynb) och läsa det från början till slut. Du kan också köra celler och göra några utmaningar som vi har lämnat till dig i slutet.
 
@@ -223,17 +255,17 @@ Eftersom vi vill visa hur man hanterar data, inbjuder vi dig att öppna [`notebo
 
 Även om data ofta kommer i tabellform måste vi i vissa fall hantera mindre strukturerad data, till exempel text eller bilder. I sådana fall, för att tillämpa de databehandlingstekniker vi sett ovan, behöver vi på något sätt **extrahera** strukturerad data. Här är några exempel:
 
-* Extrahera nyckelord från text och se hur ofta dessa nyckelord förekommer
-* Använda neurala nätverk för att extrahera information om objekt på en bild
-* Få information om människors känslor via videoövervakning
+* Extrahera nyckelord ur text och se hur ofta de förekommer
+* Använda neurala nätverk för att extrahera information om objekt i bilden
+* Extrahera bildmått eller objektetiketter samtidigt som behörigheter och osäkerhet kontrolleras
 
 ## 🚀 Utmaning 2: Analysera COVID-artiklar
 
-I denna utmaning fortsätter vi med ämnet COVID-pandemin och fokuserar på att bearbeta vetenskapliga artiklar om ämnet. Det finns en [CORD-19 Dataset](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) med mer än 7000 (vid skrivande stund) artiklar om COVID, tillgängliga med metadata och abstrakt (och för ungefär hälften av dem finns även fulltext tillgänglig).
+Öva textbearbetning med åtta **påhittade abstrakt** inbäddade i anteckningsboken. Den här lilla testuppsättningen, som omfattas av kodförrådets licens, gör standardövningen reproducerbar utan en stor nedladdning. Det är inte en verklig biomedicinsk korpus och kan inte ligga till grund för behandlingsrekommendationer.
 
-Ett fullständigt exempel på att analysera detta dataset med hjälp av [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health/?WT.mc_id=academic-77958-bethanycheum) kognitiva tjänst beskrivs [i detta blogginlägg](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). Vi kommer att diskutera en förenklad version av denna analys.
+Den valfria sökvägen för verkliga data använder det historiska [CORD-19-datasetet](https://github.com/allenai/cord19). Dess sista utgåva var **2 juni 2022**, med över en miljon indexerade artiklar enligt dess förvaltare. Hämta `metadata.csv` från de officiella instruktionerna för utgåvan eller Kaggle (registrering kan krävas), granska datasetet och licenserna för enskilda artiklar och ange `CORD19_METADATA` till en lokal CSV-sökväg. Dokumentera källans URL, utgivningsdatum, storlek i byte och SHA-256-kontrollsumma. Det sista kompletta arkivet anges vara **18,7 GB**; undvik att ladda ned fulltexter enbart för att få metadata. Ingen extern nedladdning sker automatiskt.
 
-> **NOTERA**: Vi tillhandahåller inte en kopia av datasetet som en del av detta repository. Du kan först behöva ladda ner [`metadata.csv`](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv) filen från [detta dataset på Kaggle](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge). Registrering hos Kaggle kan krävas. Du kan också ladda ner datasetet utan registrering [härifrån](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html), men det inkluderar alla fulltexter tillsammans med metadatafilen.
+Båda sökvägarna kräver `abstract` och `publish_time` kolumner. Saknade sammanfattningar blir tom text; datum som inte går att tolka rapporteras och utelämnas från daterade analyser, men inte från alla termräkningar. Anteckningsboken räknar omnämnanden av hela ord och producerar en **11 × 7 icke-negativ samförekomstmatris**. Att två termer nämns tillsammans är inte belägg för att ett läkemedel behandlar ett tillstånd; negationer, publikationsbias och förändrade publikationsvolymer spelar roll. Januariantal raderas inte för att göra diagrammen jämnare.
 
 Öppna [`notebook-papers.ipynb`](notebook-papers.ipynb) och läs det från början till slut. Du kan också köra celler och göra några av de utmaningar vi har lämnat till dig i slutet.
 
@@ -243,15 +275,13 @@ Ett fullständigt exempel på att analysera detta dataset med hjälp av [Text An
 
 Nyligen har mycket kraftfulla AI-modeller utvecklats som gör det möjligt för oss att förstå bilder. Det finns många uppgifter som kan lösas med hjälp av förtränade neurala nätverk eller molntjänster. Några exempel är:
 
-* **Bildklassificering**, som kan hjälpa dig att kategorisera en bild i en av fördefinierade klasser. Du kan enkelt träna dina egna bildklassificerare med tjänster som [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum)
-* **Objektdetektering** för att upptäcka olika objekt i bilden. Tjänster som [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum) kan upptäcka ett antal vanliga objekt, och du kan träna en [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum) modell för att detektera vissa specifika objekt av intresse.
-* **Ansiktsdetektion**, inklusive ålder-, köns- och känsledetektering. Detta kan göras via [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum).
+* **Bildklassificering** tilldelar en bild en fördefinierad kategori.
+* **Objektdetektering** lokaliserar objekt och förutsäger deras kategorier.
+* **Ansiktsdetektering** lokaliserar ansikten; det är något annat än att identifiera en person och fastställer inte personens känslor, könsidentitet eller ålder.
 
-Alla dessa molntjänster kan anropas med hjälp av [Python SDK:er](https://docs.microsoft.com/samples/azure-samples/cognitive-services-python-sdk-samples/cognitive-services-python-sdk-samples/?WT.mc_id=academic-77958-bethanycheum) och kan därför enkelt integreras i din datautforskningsprocess.
+Detta är valfria koncept, inte ett krav på att tillhandahålla en molntjänst. [lektionerna i datorseende i AI för nybörjare](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/4-ComputerVision) erbjuder en kompletterande konceptuell lärväg. Den här kursen behåller klassisk datavetenskap och Azure Machine Learning för sina senare molnövningar.
 
-Här är några exempel på att utforska data från bilddatakällor:
-* I blogginlägget [How to Learn Data Science without Coding](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/) utforskar vi Instagram-foton och försöker förstå vad som får människor att ge fler likes till en bild. Vi extraherar först så mycket information som möjligt från bilder med hjälp av [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum), och använder sedan [Azure Machine Learning AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum) för att bygga en tolkbar modell.
-* I [Facial Studies Workshop](https://github.com/CloudAdvocacy/FaceStudies) använder vi [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum) för att extrahera känslor hos människor på fotografier från event, för att försöka förstå vad som gör människor lyckliga.
+**Servicemeddelande (granskad i december 2026):** Face API:s [attributdokumentation](https://learn.microsoft.com/en-us/azure/ai-services/face/concept-face-detection) anger att funktionerna för känslor och kön har tagits bort och att åldersrelaterade funktioner är begränsade. Följ inte äldre workshops som utlovar obegränsad inferens. Läs [den aktuella översikten](https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity) och [policyn för begränsad åtkomst](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/limited-access-identity) innan du överväger en biometrisk tjänst. Funktioner för igenkänning omfattas av behörighets- och godkännandekrav. Inhämta lämpligt samtycke, minimera lagringstiden och undvik att dra slutsatser om människors inre tillstånd utifrån deras utseende.
 
 ## Avslutning
 
@@ -262,13 +292,33 @@ Oavsett om du redan har strukturerad eller ostrukturerad data kan du med Python 
 ## Repetition & Självstudier
 
 **Böcker**
+
 * [Wes McKinney. Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython](https://www.amazon.com/gp/product/1491957662)
 
 **Online-resurser**
-* Officiell [10 minuter till Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) handledning
-* [Dokumentation om Pandas Visualisering](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+
+* Officiell [10 minuter med Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) handledning
+* [Dokumentation om visualisering i Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+* [ML för nybörjare: förbereda data för regression](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) kopplar samman dessa tabeller och diagram med klassisk prediktion; det är ett komplement, inte en ersättning för den här lektionen.
+
+### Konfiguration och referensresultat
+
+Använd rotens [installationsguide](../../INSTALLATION.md) och krav och kör sedan Python-notebookar från den här lektionskatalogen. Ingen notebook installerar paket. Det grundläggande grupperingsexemplet väljer numeriska `A` och `DivA` kolumner uttryckligen; gruppantalet summerar till nio. `ME` är omsamplingsfrekvensen vid månadsslut. Sökvägarna för COVID och synthetic-papers kräver ingen nätverksanslutning.
+
+Den valfria [R-anteckningsboken](R/notebook.ipynb) använder en R-kärna och paketen `dplyr`, `ggplot2`, `lubridate`, `xts`, `stringr`, och `repr` paket. Kör den från `R`; den använder genererade data och har inte validerats genom en Python-körning. Installera R-beroenden utanför anteckningsboken enligt instruktionerna för din R-miljö.
+
+Med `Rscript` och de sex paketen redan tillgängliga, kör valideringssteget utan installation från repositoryts rot:
+
+```shell
+python 2-Working-With-Data/tests/validate_r.py
+```
+
+Köraren använder endast Pythons standardbibliotek för att extrahera varje R-kodcell oförändrad och anropar `Rscript --vanilla` med den här anteckningsbokens `R` katalog som arbetskatalog. Den kontrollerar datum under skottår, 52 söndagstillägg, hantering av saknade värden, månadsmedelvärden, gruppmedelvärden/antal och fem ensidiga PDF-diagram. Synliga ggplot-uttryck skrivs ut uttryckligen, i enlighet med hur anteckningsboken visas. Den fyller aldrig i övningar, installerar paket eller redigerar anteckningsboken.
+
+Artefakter lagras i en unik katalog under `2-Working-With-Data/tests/artifacts`; använd `--output-dir <directory>` för att välja en annan rotkatalog för artefakter. Om R eller paket saknas rapporteras **BLOCKED** med status som inte är noll, inte som godkända. Körningen har en tidsgräns på 180 sekunder. De strukturella testerna kan köras utan R med hjälp av `python -m unittest discover -s 2-Working-With-Data/tests -p test_r_runner.py -v`, men de ger **inte** belägg för att R-exemplen körs.
 
 **Lär dig Python**
+
 * [Lär dig Python på ett roligt sätt med Turtle Graphics och Fraktaler](https://github.com/shwars/pycourse)
 * [Ta dina första steg med Python](https://docs.microsoft.com/learn/paths/python-first-steps/?WT.mc_id=academic-77958-bethanycheum) lärandestig på [Microsoft Learn](http://learn.microsoft.com/?WT.mc_id=academic-77958-bethanycheum)
 

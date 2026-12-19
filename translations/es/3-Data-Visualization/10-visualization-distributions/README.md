@@ -1,17 +1,18 @@
-# Visualizando Distribuciones
+# Visualización de distribuciones
 
-|![ Sketchnote por [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/es/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Visualizando Distribuciones - _Sketchnote por [@nitya](https://twitter.com/nitya)_ |
+| Visualización de distribuciones - _Apunte visual de [@nitya](https://twitter.com/nitya)_ |
 
-En la lección anterior, aprendiste algunos datos interesantes sobre un conjunto de datos acerca de las aves de Minnesota. Encontraste datos erróneos visualizando valores atípicos y observaste las diferencias entre las categorías de aves según su longitud máxima.
+En la lección anterior, investigaste valores sospechosos de envergadura y comparaste las categorías de aves por longitud. Aquí explorarás cómo se distribuyen las mediciones entre las especies enumeradas. Un valor sospechoso merece investigarse; un valor atípico no es automáticamente un error.
 
 ## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/18)
+
 ## Explora el conjunto de datos de aves
 
-Otra forma de analizar los datos es observando su distribución, o cómo los datos están organizados a lo largo de un eje. Tal vez, por ejemplo, te gustaría aprender sobre la distribución general, para este conjunto de datos, de la envergadura máxima o la masa corporal máxima de las aves de Minnesota.
+Otra forma de profundizar en los datos es observar su distribución, es decir, cómo se organizan a lo largo de un eje. Por ejemplo, quizá quieras conocer la distribución general, en este conjunto de datos, de la envergadura máxima o la masa corporal máxima de las aves de Minnesota. 
 
-Descubramos algunos datos sobre las distribuciones de los datos en este conjunto. En el archivo _notebook.ipynb_ en la raíz de esta carpeta de lección, importa Pandas, Matplotlib y tus datos:
+Descubramos algunos datos sobre las distribuciones de este conjunto de datos. En el archivo _notebook.ipynb_ en la raíz de la carpeta de esta lección, importa Pandas, Matplotlib y tus datos:
 
 ```python
 import pandas as pd
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | Nombre                       | NombreCientífico       | Categoría             | Orden        | Familia  | Género      | EstadoConservación | MinLongitud | MaxLongitud | MinMasaCorporal | MaxMasaCorporal | MinEnvergadura | MaxEnvergadura |
-| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------:   | --------:   | ----------:     | ----------:     | ----------:    | ----------:    |
-|    0 | Pato silbador vientre negro  | Dendrocygna autumnalis | Patos/Gansos/Aves acuáticas | Anseriformes | Anatidae | Dendrocygna | LC                 |        47   |        56   |         652     |        1020     |          76    |          94    |
-|    1 | Pato silbador fulvo          | Dendrocygna bicolor    | Patos/Gansos/Aves acuáticas | Anseriformes | Anatidae | Dendrocygna | LC                 |        45   |        53   |         712     |        1050     |          85    |          93    |
-|    2 | Ganso de las nieves          | Anser caerulescens     | Patos/Gansos/Aves acuáticas | Anseriformes | Anatidae | Anser       | LC                 |        64   |        79   |        2050     |        4050     |         135    |         165    |
-|    3 | Ganso de Ross                | Anser rossii           | Patos/Gansos/Aves acuáticas | Anseriformes | Anatidae | Anser       | LC                 |      57.3   |        64   |        1066     |        1567     |         113    |         116    |
-|    4 | Ganso de frente blanca mayor | Anser albifrons        | Patos/Gansos/Aves acuáticas | Anseriformes | Anatidae | Anser       | LC                 |        64   |        81   |        1930     |        3310     |         130    |         165    |
+|      | Nombre                         | Nombre científico         | Categoría              | Orden        | Familia   | Género       | Estado de conservación | Longitud mínima | Longitud máxima | Masa corporal mínima | Masa corporal máxima | Envergadura mínima | Envergadura máxima |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Pato silbón de vientre negro | Dendrocygna autumnalis | Patos/Gansos/Aves acuáticas | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Pato silbón canelo       | Dendrocygna bicolor    | Patos/Gansos/Aves acuáticas | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Ánsar nival                   | Anser caerulescens     | Patos/Gansos/Aves acuáticas | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ánsar de Ross                 | Anser rossii           | Patos/Gansos/Aves acuáticas | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Ánsar careto grande  | Anser albifrons        | Patos/Gansos/Aves acuáticas | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-En general, puedes observar rápidamente cómo se distribuyen los datos utilizando un gráfico de dispersión como hicimos en la lección anterior:
+
+En general, puedes observar rápidamente cómo se distribuyen los datos mediante un gráfico de dispersión, como hicimos en la lección anterior:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![longitud máxima por orden](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-Esto da una visión general de la distribución de la longitud corporal por Orden de aves, pero no es la forma óptima de mostrar distribuciones reales. Esa tarea generalmente se maneja creando un Histograma.
+![longitud máxima por orden](../../../../translated_images/es/scatter-wb.9d98b0ed7f0388af.webp)
 
-## Trabajando con histogramas
+Cada punto representa la longitud máxima, en centímetros, de una especie, agrupada por orden biológico. Para ver cuántas especies hay en cada intervalo de una medición, usa un histograma.
 
-Matplotlib ofrece muy buenas formas de visualizar la distribución de datos utilizando Histogramas. Este tipo de gráfico es como un gráfico de barras donde la distribución se puede observar a través del aumento y la caída de las barras. Para construir un histograma, necesitas datos numéricos. Para construir un Histograma, puedes graficar un gráfico definiendo el tipo como 'hist' para Histograma. Este gráfico muestra la distribución de MaxBodyMass para el rango completo de datos numéricos del conjunto de datos. Dividiendo el arreglo de datos en pequeños intervalos, puede mostrar la distribución de los valores de los datos:
+## Trabajar con histogramas
 
-```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
-plt.show()
-```
-![distribución en todo el conjunto de datos](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
-
-Como puedes ver, la mayoría de las más de 400 aves en este conjunto de datos caen en el rango de menos de 2000 para su Masa Corporal Máxima. Obtén más información sobre los datos cambiando el parámetro `bins` a un número mayor, algo como 30:
+Un **histograma** divide los valores numéricos en intervalos llamados **clases**, y luego cuenta las observaciones de cada intervalo. A diferencia de un gráfico de barras de categorías con nombre, su eje horizontal sigue una escala numérica. Aquí, `kind='hist'` dibuja un histograma de la masa corporal máxima; cada fila cuenta una especie, no un ave individual.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![distribución en todo el conjunto de datos con mayor parámetro de bins](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-Este gráfico muestra la distribución de manera un poco más detallada. Un gráfico menos sesgado hacia la izquierda podría crearse asegurándote de seleccionar solo datos dentro de un rango dado:
+![distribución de todo el conjunto de datos](../../../../translated_images/es/dist1-wb.0d0cac82e2974fbb.webp)
 
-Filtra tus datos para obtener solo aquellas aves cuya masa corporal sea menor a 60, y muestra 40 `bins`:
+La mayoría de las especies enumeradas tienen una masa corporal máxima inferior a 2.000 g. Prueba con 30 clases en lugar de 10 para ver más detalles. La elección de las clases cambia la visualización, no las observaciones subyacentes:
+
+```python
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
+plt.show()
+```
+
+![distribución de todo el conjunto de datos con un parámetro de clases más grande](../../../../translated_images/es/dist2-wb.2c0a7a3499b2fbf5.webp)
+
+La distribución completa está **sesgada a la derecha**: la mayoría de las observaciones se encuentran en el extremo inferior, con una larga cola hacia masas mayores. Para estudiar las especies más pequeñas, selecciona un subconjunto, pero describe claramente el filtro, porque el nuevo gráfico ya no representa a todas las especies.
+
+Selecciona las especies cuya masa corporal máxima sea superior a 1 g e inferior a 60 g y usa 40 clases:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![histograma filtrado](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ Prueba algunos otros filtros y puntos de datos. Para ver la distribución completa de los datos, elimina el filtro `['MaxBodyMass']` para mostrar distribuciones etiquetadas.
+![histograma filtrado](../../../../translated_images/es/dist3-wb.64b88db7f9780200.webp)
 
-El histograma ofrece algunas mejoras agradables de color y etiquetado para probar también:
+✅ Para volver a la distribución completa, representa `birds['MaxBodyMass']` en lugar de `filteredBirds['MaxBodyMass']`. Seleccionar una columna y filtrar filas son operaciones distintas.
 
-Crea un histograma 2D para comparar la relación entre dos distribuciones. Comparemos `MaxBodyMass` vs. `MaxLength`. Matplotlib ofrece una forma integrada de mostrar convergencia utilizando colores más brillantes:
+El histograma también ofrece algunas mejoras de color y etiquetado que puedes probar:
+
+Un **histograma 2D** divide dos ejes numéricos en clases rectangulares. El color de cada rectángulo muestra cuántas observaciones corresponden a ese par de intervalos. Compara la masa corporal máxima en gramos con la longitud máxima en centímetros:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,60 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-Parece haber una correlación esperada entre estos dos elementos a lo largo de un eje esperado, con un punto particularmente fuerte de convergencia:
 
-![gráfico 2D](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+La barra de colores indica el número de especies, no la intensidad de una correlación. Observa dónde se agrupan las observaciones y luego comprueba si la relación aparente se mantiene con distintas elecciones de clases.
 
-Los histogramas funcionan bien por defecto para datos numéricos. ¿Qué pasa si necesitas ver distribuciones según datos de texto?
+![gráfico 2D](../../../../translated_images/es/2D-wb.ae22fdd33936507a.webp)
 
-## Explora el conjunto de datos para distribuciones usando datos de texto 
+Los histogramas funcionan bien de forma predeterminada con datos numéricos. ¿Qué pasa si necesitas ver distribuciones según datos de texto? 
 
-Este conjunto de datos también incluye buena información sobre la categoría de las aves y su género, especie y familia, así como su estado de conservación. Analicemos esta información de conservación. ¿Cuál es la distribución de las aves según su estado de conservación?
+## Explora las distribuciones del conjunto de datos usando datos de texto 
 
-> ✅ En el conjunto de datos, se utilizan varios acrónimos para describir el estado de conservación. Estos acrónimos provienen de las [Categorías de la Lista Roja de la UICN](https://www.iucnredlist.org/), una organización que cataloga el estado de las especies.
+Este conjunto de datos también incluye información útil sobre la categoría y el género, la especie y la familia de cada ave, así como su estado de conservación. Profundicemos en esta información sobre conservación. ¿Cómo se distribuyen las aves según su estado de conservación?
+
+> ✅ En el conjunto de datos se utilizan varias siglas para describir el estado de conservación. Estas siglas provienen de la [Lista Roja de Categorías de la UICN](https://www.iucnredlist.org/), una organización que cataloga el estado de las especies.
 > 
-> - CR: En Peligro Crítico
-> - EN: En Peligro
-> - EX: Extinto
-> - LC: Preocupación Menor
-> - NT: Casi Amenazado
+> - CR: En peligro crítico
+> - EN: En peligro
+> - EX: Extinta
+> - LC: Preocupación menor
+> - NT: Casi amenazada
 > - VU: Vulnerable
 
-Estos son valores basados en texto, por lo que necesitarás hacer una transformación para crear un histograma. Usando el dataframe filteredBirds, muestra su estado de conservación junto con su Envergadura Mínima. ¿Qué observas?
+Agrupa las envergaduras mínimas numéricas por estado de conservación. Usa los mismos límites de clase para cada grupo, de modo que las cantidades sean comparables. Aquí **apilamos** las cantidades: la altura total cuenta todas las especies de esa clase. En cambio, una **superposición**, dibuja barras transparentes unas sobre otras sin sumar sus alturas. El eje y muestra un recuento, no una envergadura ni una masa.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![envergadura y estado de conservación](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![envergadura y agrupación por estado de conservación](../../../../translated_images/es/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-No parece haber una buena correlación entre la envergadura mínima y el estado de conservación. Prueba otros elementos del conjunto de datos utilizando este método. También puedes probar diferentes filtros. ¿Encuentras alguna correlación?
+La muestra filtrada contiene 179 especies LC, 10 NT, 3 VU y 1 EN; EX y CR no tienen observaciones. Por tanto, los recuentos brutos reflejan principalmente el grupo LC, y no constituyen evidencia de que la envergadura prediga el estado de conservación. Compara proporciones o aplica otros filtros antes de sacar conclusiones. La ilustración histórica anterior es anterior a la versión apilada con clases compartidas; el gráfico actual debe tener las etiquetas y los recuentos especificados en el código.
 
 ## Gráficos de densidad
 
-Es posible que hayas notado que los histogramas que hemos visto hasta ahora son 'escalonados' y no fluyen suavemente en un arco. Para mostrar un gráfico de densidad más suave, puedes probar un gráfico de densidad.
+Una **estimación de densidad kernel (KDE)** representa una estimación suavizada de una distribución numérica. Su eje vertical es la densidad de probabilidad, no un recuento: el área bajo una curva normalizada es 1. Esto no está relacionado con la densidad poblacional de aves, que requeriría recuentos de aves individuales por unidad de área.
 
 Para trabajar con gráficos de densidad, familiarízate con una nueva biblioteca de gráficos, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-Cargando Seaborn, prueba un gráfico de densidad básico:
+Carga Seaborn y prueba un gráfico de densidad básico:
 
 ```python
 import seaborn as sns
@@ -145,59 +150,73 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Gráfico de densidad](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-Puedes ver cómo el gráfico refleja el anterior para los datos de Envergadura Mínima; es solo un poco más suave. Según la documentación de Seaborn, "En comparación con un histograma, KDE puede producir un gráfico que es menos desordenado y más interpretable, especialmente al dibujar múltiples distribuciones. Pero tiene el potencial de introducir distorsiones si la distribución subyacente está limitada o no es suave. Al igual que un histograma, la calidad de la representación también depende de la selección de buenos parámetros de suavizado." [fuente](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) En otras palabras, los valores atípicos, como siempre, harán que tus gráficos se comporten mal.
+![Gráfico de densidad](../../../../translated_images/es/density1.8801043bd4af2567.webp)
 
-Si quisieras revisar esa línea irregular de MaxBodyMass en el segundo gráfico que construiste, podrías suavizarla muy bien recreándola usando este método:
+La curva resume los mismos valores de envergadura mínima que el histograma, pero su altura no se puede comparar directamente con la altura de una barra de recuento. Como explica la [documentación de Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) , el suavizado puede ocultar estructuras o extenderse más allá de los límites válidos. Las observaciones inusuales son motivo para investigar los datos, no para eliminarlas automáticamente.
+
+Ahora estima la distribución de la masa corporal máxima. Esto estima la densidad a partir de las observaciones originales; no suaviza las alturas de un histograma existente:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![línea de masa corporal suave](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-Si quisieras una línea suave, pero no demasiado suave, edita el parámetro `bw_adjust`: 
+![línea suavizada de masa corporal](../../../../translated_images/es/density2.8e7647257060ff54.webp)
+
+El **ancho de banda** controla el suavizado. Un valor menor `bw_adjust` revela más variación local; un valor mayor suaviza más. Ninguna de las dos opciones es automáticamente más precisa:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![línea de masa corporal menos suave](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ Lee sobre los parámetros disponibles para este tipo de gráfico y experimenta.
+![línea menos suavizada de masa corporal](../../../../translated_images/es/density3.84ae27da82f31e6b.webp)
 
-Este tipo de gráfico ofrece visualizaciones explicativas muy atractivas. Con unas pocas líneas de código, por ejemplo, puedes mostrar la densidad de masa corporal máxima por Orden de aves:
+✅ Lee sobre los parámetros disponibles para este tipo de gráfico y experimenta!
+
+Compara las distribuciones de masa corporal por orden biológico. Con `common_norm=False`, la curva de cada grupo tiene un área de 1, por lo que comparas las formas y no el tamaño de los grupos. Incluye junto al gráfico una tabla de recuentos para mostrar cuántos datos respaldan cada curva:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![masa corporal por orden](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![masa corporal por orden](../../../../translated_images/es/density4.e9d6c033f15c500f.webp)
 
-También puedes mapear la densidad de varias variables en un solo gráfico. Prueba la MaxLength y MinLength de un ave en comparación con su estado de conservación:
+También puedes comparar dos variables. Una estimación de densidad kernel (KDE) requiere suficientes observaciones variables. Mantén todas las especies como puntos, pero estima la densidad solo para los grupos con al menos cinco observaciones y una covarianza no singular (variación en ambas direcciones). Esta salvaguarda didáctica no garantiza la fiabilidad estadística.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![densidades múltiples, superpuestas](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![varias densidades superpuestas](../../../../translated_images/es/multi.56548caa9eae8d0f.webp)
 
-Tal vez valga la pena investigar si el grupo de aves 'Vulnerables' según sus longitudes es significativo o no.
+Las tres observaciones de especies vulnerables y la única observación de una especie en peligro siguen siendo visibles como puntos, no como contornos de densidad poco fiables. Investiga si una muestra mayor respaldaría la agrupación aparente antes de interpretarla.
 
 ## 🚀 Desafío
 
-Los histogramas son un tipo de gráfico más sofisticado que los gráficos de dispersión, gráficos de barras o gráficos de líneas básicos. Busca en internet buenos ejemplos del uso de histogramas. ¿Cómo se utilizan, qué demuestran y en qué campos o áreas de investigación tienden a utilizarse?
+Busca ejemplos de histogramas utilizados en otro campo. ¿Qué medición se representa, qué cuenta cada clase y cómo afecta el ancho de clase a la interpretación? Un gráfico más complejo no es automáticamente más útil.
 
 ## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Repaso y Autoestudio
+## Repaso y autoestudio
 
-En esta lección, utilizaste Matplotlib y comenzaste a trabajar con Seaborn para mostrar gráficos más sofisticados. Investiga sobre `kdeplot` en Seaborn, una "curva de densidad de probabilidad continua en una o más dimensiones". Lee la [documentación](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) para entender cómo funciona.
+En esta lección, usaste Matplotlib y empezaste a trabajar con Seaborn para crear gráficos más sofisticados. Investiga `kdeplot` en Seaborn, una «curva continua de densidad de probabilidad en una o más dimensiones». Lee [la documentación](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) para entender cómo funciona.
 
 ## Tarea
 
@@ -205,5 +224,7 @@ En esta lección, utilizaste Matplotlib y comenzaste a trabajar con Seaborn para
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

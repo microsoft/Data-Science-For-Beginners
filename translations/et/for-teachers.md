@@ -1,41 +1,57 @@
-## Haridustöötajatele
+## Õpetajatele
 
-Kas soovite seda õppekava oma klassiruumis kasutada? Palun tehke seda julgelt!
+Kas soovite seda õppekava oma klassiruumis kasutada? Võite julgelt!
 
-Tegelikult saate seda kasutada otse GitHubis, kasutades GitHub Classroomi.
+Jagage tunni linke oma kursuse veebisaidi kaudu ja kasutage GitHubi hoidlaid
+algkoodi levitamiseks ja õpilastööde vastuvõtmiseks. Hoidke kogu õppekava
+koos või koostage ühe tunni jaoks väiksem mall; iga tunni jaoks eraldi hoidla
+loomine on vabatahtlik.
 
-Selleks tehke selle repositooriumi kahvel. Teil on vaja luua iga õppetunni jaoks eraldi repositoorium, seega peate iga kausta eraldama eraldi repositooriumiks. Nii saab [GitHub Classroom](https://classroom.github.com/classrooms) iga õppetunni eraldi üles võtta.
+GitHub Classroom lõpetati 28. augustil 2026. Olemasolevaid hoidlaid ja organisatsioone
+see ei mõjuta, kuid uued kursused ei tohiks selle ülesannete jagamise teenusele tugineda. Vaadake
+[GitHubi lõpetamisteadet ja toetatud alternatiive](https://docs.github.com/education/manage-coursework-with-github-classroom)
+enne ülesannete haldamise tööriista valimist.
 
-Need [täielikud juhised](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) annavad teile ülevaate, kuidas oma klassiruumi seadistada.
+## Hoidla kasutamine muutmata kujul
 
-## Repositooriumi kasutamine praegusel kujul
+Selle hoidla otse kasutamiseks öelge õpilastele, milline tund avada ja milline
+ülesanne täita. Nad saavad tundi veebis lugeda või töötada kohaliku koopiaga.
 
-Kui soovite kasutada seda repositooriumi sellisena, nagu see praegu on, ilma GitHub Classroomi kasutamata, on see samuti võimalik. Teil tuleb oma õpilastele edastada, millist õppetundi koos läbi töötada.
+Veebipõhise õppe korral kasutage viktoriiniküsimuste arutamiseks rühmaruume ja paluge õpilastel
+oma arutluskäiku selgitada. Koostöiseks aruteluks võite kasutada probleeme, kuid
+ärge postitage avalikku hoidlasse hindeid ega õpilaste privaatset teavet.
 
-Veebipõhises formaadis (Zoom, Teams või muu) võite moodustada väiksemaid rühmi viktoriinide jaoks ja juhendada õpilasi, et nad oleksid valmis õppima. Seejärel kutsuge õpilased viktoriinidele ja paluge neil esitada oma vastused kindlal ajal "issues" kaudu. Sama võite teha ka ülesannetega, kui soovite, et õpilased töötaksid avalikult ja koostöös.
+Kui eelistate privaatset vormi, paluge õpilastel luua privaatsed hoidlad, mis sisaldavad nende endi töid ja
+nõutavat kursusematerjali, säilitades selle litsentsi. Avaliku hoidla haru
+ei saa lihtsalt privaatseks muuta. Kutsuge vajalikud kaastöötajad, et õpilased saaksid
+ülesandeid jagada ilma oma töid avaldamata.
 
-Kui eelistate privaatsemat formaati, paluge õpilastel teha õppekava kahvel, õppetundide kaupa, oma GitHubi repositooriumidesse kui privaatsetesse repositooriumidesse, ja andke teile juurdepääs. Seejärel saavad nad viktoriinid ja ülesanded privaatselt täita ning esitada need teile "issues" kaudu teie klassiruumi repositooriumis.
+Veebipõhises klassiruumis saab seda korraldada mitmel moel. Palun andke meile teada, mis teile kõige paremini sobib!
 
-Veebipõhises klassiruumis on palju võimalusi, kuidas see tööle panna. Palun andke meile teada, mis teie jaoks kõige paremini toimib!
+## See õppekava sisaldab:
 
-## Õppekavas sisalduv:
+20 õppetundi, 40 viktoriini ja 20 ülesannet. Õppetundidega kaasnevad visuaalsed konspektid, mis sobivad visuaalsetele õppijatele. Paljud õppetunnid on saadaval nii Pythonis kui ka R-is ning neid saab läbida Jupyter notebook’ide abil VS Code’is. Lisateavet selle tehnoloogiakomplekti kasutamiseks klassiruumi seadistamise kohta leiate siit: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 õppetundi, 40 viktoriini ja 20 ülesannet. Õppetundidega kaasnevad visuaalsetele õppijatele mõeldud visandmärkmed. Paljud õppetunnid on saadaval nii Pythonis kui ka R-is ning neid saab täita Jupyteri märkmike abil VS Code'is. Lisateavet selle tehnoloogiapaketi kasutamiseks klassiruumi seadistamise kohta leiate siit: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Kõik visuaalsed konspektid, sealhulgas suureformaadiline plakat, asuvad [selles kaustas](../../sketchnotes).
 
-Kõik visandmärkmed, sealhulgas suureformaadiline plakat, asuvad [selles kaustas](../../sketchnotes).
+Kirjalikke õppetunde saab ka kohapeal kuvada, kasutades [Docsifyt](https://docsify.js.org/#/).
+[Installige Docsify](https://docsify.js.org/#/quickstart), seejärel käivitage `docsify serve`
+hoidla juurkataloogist.
 
-Seda õppekava saab käivitada ka iseseisva, võrguühenduseta veebisaidina, kasutades [Docsify](https://docsify.js.org/#/). [Installige Docsify](https://docsify.js.org/#/quickstart) oma kohalikku masinasse, seejärel tippige oma kohaliku repositooriumi juurkaustas `docsify serve`. Veebisait avatakse pordil 3000 teie localhostis: `localhost:3000`.
+Avage kohapeal majutatud õppekava aadressil http://localhost:3000. CDN-i varad, videod ja pilvetegevused vajavad endiselt võrguühendust; ainult kohalik server ei muuda saiti täielikult võrguühenduseta kasutatavaks.
 
-Võrguühenduseta versioon õppekavast avaneb iseseisva veebilehena: https://localhost:3000
+Enne tundi järgige [paigaldus-](INSTALLATION.md) ja [valideerimis](VALIDATION.md) juhiseid puhtas keskkonnas. Kontrollige näidet või ülesannet, mida kavatsete kasutada, sealhulgas selle töökataloogi ja oodatavat väljundit. Hoidke õpilaste TODO-ülesanded juhendaja näidislahendustest eraldi. Hinnake avatud analüüsi tõendite, eelduste, piirangute ja esituse põhjal, mitte nõudes kõigilt identseid diagramme või järeldusi.
 
-Õppetunnid on jaotatud 6 osaks:
+Jätkuõppeks pakub [Masinõpe algajatele](https://github.com/microsoft/ML-For-Beginners) klassikaliste mudelite koostamise ja hindamise käsitlust, samas kui [Veebiarendus algajatele](https://github.com/microsoft/Web-Dev-For-Beginners) aitab õppijatel interaktiivse visualiseerimisprojekti edasiarendamisel. Need on valikulised lisavõimalused, mitte selle kursuse Azure Machine Learningu suuna asendajad.
+
+Õppetunnid on jaotatud kuueks osaks:
 
 - 1: Sissejuhatus
     - 1: Andmeteaduse määratlemine
     - 2: Eetika
     - 3: Andmete määratlemine
     - 4: Tõenäosuse ja statistika ülevaade
-- 2: Töö andmetega
+- 2: Andmetega töötamine
     - 5: Relatsioonilised andmebaasid
     - 6: Mitterelatsioonilised andmebaasid
     - 7: Python
@@ -43,25 +59,29 @@ Võrguühenduseta versioon õppekavast avaneb iseseisva veebilehena: https://loc
 - 3: Andmete visualiseerimine
     - 9: Koguste visualiseerimine
     - 10: Jaotuste visualiseerimine
-    - 11: Proportsioonide visualiseerimine
-    - 12: Suhete visualiseerimine
-    - 13: Tähenduslikud visualiseeringud
+    - 11: Osakaalude visualiseerimine
+    - 12: Seoste visualiseerimine
+    - 13: Mõtestatud visualiseeringud
 - 4: Andmeteaduse elutsükkel
     - 14: Sissejuhatus
     - 15: Analüüsimine
     - 16: Kommunikatsioon
 - 5: Andmeteadus pilves
     - 17: Sissejuhatus
-    - 18: Madala koodiga valikud
+    - 18: Vähese koodiga lahendused
     - 19: Azure
-- 6: Andmeteadus looduses
+- 6: Andmeteadus praktikas
     - 20: Ülevaade
 
-## Palun jagage oma mõtteid!
+## Jagage meiega oma mõtteid!
 
-Me soovime, et see õppekava töötaks teie ja teie õpilaste jaoks. Palun andke meile tagasisidet arutelutahvlitel! Võite luua arutelutahvlitel oma õpilastele klassiruumi ala.
+Soovime, et see õppekava sobiks teile ja teie õpilastele. Palun jagage
+kursuse tagasisidet [selleks loodud Discordi kanalis](https://aka.ms/foundry/discord).
+Hoidke õpilaste privaatsed tööd ja hinded oma klassiruumi privaatses keskkonnas.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

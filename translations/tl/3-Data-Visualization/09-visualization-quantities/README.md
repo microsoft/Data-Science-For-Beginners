@@ -1,44 +1,46 @@
-# Pagpapakita ng Dami
+# Paglalarawan ng mga Dami
 
 |![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Pagpapakita ng Dami - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+| Paglalarawan ng mga Dami - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-Sa araling ito, matutuklasan mo kung paano gamitin ang isa sa maraming Python libraries upang matutunan kung paano gumawa ng mga kawili-wiling visualisasyon na may kaugnayan sa konsepto ng dami. Gamit ang isang nalinis na dataset tungkol sa mga ibon ng Minnesota, maaari kang matuto ng maraming kawili-wiling impormasyon tungkol sa lokal na wildlife.
+Sa araling ito, gagamit ka ng Python upang paghambingin ang mga sukat at bilangin ang mga kategorya sa isang dataset ng mga uri ng ibon sa Minnesota. Bawat isa sa 443 row ay naglalarawan ng isang uri ng ibon, hindi ng isang indibidwal na ibon o ng isang sarbey sa populasyon. Sisiyasatin mo rin ang mga kahina-hinalang sukat sa halip na ipagpalagay na walang mali ang inihandang dataset.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/16)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-## Obserbahan ang wingspan gamit ang Matplotlib
+## Suriin ang lawak ng pakpak gamit ang Matplotlib
 
-Ang [Matplotlib](https://matplotlib.org/stable/index.html) ay isang mahusay na library para gumawa ng parehong simple at sopistikadong mga plot at chart ng iba't ibang uri. Sa pangkalahatan, ang proseso ng pag-plot ng data gamit ang mga library na ito ay kinabibilangan ng pagtukoy sa mga bahagi ng iyong dataframe na nais mong i-target, pagsasagawa ng anumang transformasyon sa data na kinakailangan, pag-assign ng mga x at y axis values, pagpapasya kung anong uri ng plot ang ipapakita, at pagkatapos ay ipakita ang plot. Nag-aalok ang Matplotlib ng malawak na uri ng visualisasyon, ngunit para sa araling ito, mag-focus tayo sa mga pinakaangkop para sa pagpapakita ng dami: line charts, scatterplots, at bar plots.
+Isang mahusay na library para gumawa ng mga simple at sopistikadong plot at chart ng iba't ibang uri ay ang [Matplotlib](https://matplotlib.org/stable/index.html). Sa pangkalahatan, kabilang sa proseso ng pag-plot ng datos gamit ang mga library na ito ang pagtukoy sa mga bahagi ng iyong dataframe na gusto mong suriin, pagsasagawa ng mga kinakailangang pagbabago sa datos na iyon, pagtatalaga ng mga halaga sa x at y axis nito, pagpapasya kung anong uri ng plot ang ipapakita, at pagkatapos ay pagpapakita nito. Nag-aalok ang Matplotlib ng maraming uri ng visualization, ngunit sa araling ito, pagtuunan natin ang mga pinakanaaangkop sa paglalarawan ng dami: mga line chart, scatterplot, at bar plot.
 
-> ✅ Gumamit ng pinakamahusay na chart na angkop sa istruktura ng iyong data at sa kwentong nais mong ipakita.  
-> - Para suriin ang mga trend sa paglipas ng panahon: line  
-> - Para ikumpara ang mga halaga: bar, column, pie, scatterplot  
-> - Para ipakita kung paano nauugnay ang mga bahagi sa kabuuan: pie  
-> - Para ipakita ang distribusyon ng data: scatterplot, bar  
-> - Para ipakita ang mga trend: line, column  
-> - Para ipakita ang relasyon sa pagitan ng mga halaga: line, scatterplot, bubble  
+> ✅ Piliin ang chart na pinakanaaangkop sa estruktura ng iyong datos at sa kuwentong nais mong sabihin. 
+>
+> - Para suriin ang mga trend sa paglipas ng panahon: line
+> - Para paghambingin ang mga halaga ng kategorya: bar o column
+> - Para ipakita kung paano nauugnay ang mga bahagi sa kabuuan: pie
+> - Para ipakita ang distribusyon ng mga numerikal na halaga: histogram o box plot
+> - Para ipakita ang ugnayan sa pagitan ng dalawang sukat: scatterplot
 
-Kung mayroon kang dataset at kailangang tukuyin kung gaano karami ang isang partikular na item, isa sa mga unang hakbang na gagawin mo ay inspeksyunin ang mga halaga nito.
+Kung mayroon kang dataset at kailangan mong alamin kung gaano karami ang isang partikular na bagay, isa sa mga unang dapat mong gawin ay suriin ang mga halaga nito. 
 
-✅ Mayroong napakagandang 'cheat sheets' para sa Matplotlib [dito](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
+✅ May napakahuhusay na “cheat sheet” para sa Matplotlib na makikita sa [dito](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-## Gumawa ng line plot tungkol sa mga halaga ng wingspan ng ibon
+## Gumawa ng line plot ng mga halaga ng lawak ng pakpak ng mga ibon
 
-Buksan ang `notebook.ipynb` file sa root ng folder ng araling ito at magdagdag ng cell.
+Buksan ang `notebook.ipynb` file sa root folder ng folder ng araling ito at magdagdag ng cell.
 
-> Tandaan: ang data ay nakaimbak sa root ng repo na ito sa `/data` folder.
+> Tandaan: nakaimbak ang datos sa root folder ng repo na ito, sa `/data` folder.
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
-```  
-Ang data na ito ay halo ng teksto at mga numero:
+```
 
-|      | Pangalan                     | ScientificName         | Kategorya             | Order        | Pamilya  | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+Halo ng teksto at mga numero ang datos na ito:
+
+
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
 |    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
 |    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
@@ -46,21 +48,22 @@ Ang data na ito ay halo ng teksto at mga numero:
 |    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
 |    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Simulan natin sa pag-plot ng ilang numeric data gamit ang isang basic line plot. Halimbawa, gusto mong makita ang maximum wingspan ng mga kawili-wiling ibon na ito.
+I-plot natin ang pinakamalalaking halaga ng lawak ng pakpak. Iniuugnay ng unang linyang ito ang mga row ayon sa pagkakasunod-sunod ng mga ito sa dataset, hindi ayon sa panahon: demonstrasyon lamang sa pag-plot ang mga nagdurugtong na segment, hindi katibayan ng trend. Itinuturing na sentimetro ang haba at lawak ng pakpak (cm), at gramo naman ang bigat ng katawan (g), at sisiyasatin sa ibaba ang mga kahina-hinalang halaga.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
-```  
-![Max Wingspan](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png)
-
-Ano ang napansin mo agad? Mukhang mayroong hindi bababa sa isang outlier - napakalaki ng wingspan! Ang 2300 sentimetro na wingspan ay katumbas ng 23 metro - may mga Pterodactyl ba sa Minnesota? Suriin natin.
-
-Bagama't maaari kang gumawa ng mabilis na sort sa Excel upang mahanap ang mga outlier na ito, na malamang ay mga typo, ipagpatuloy ang proseso ng visualisasyon sa pamamagitan ng pagtatrabaho mula sa loob ng plot.
-
-Magdagdag ng mga label sa x-axis upang ipakita kung anong uri ng mga ibon ang pinag-uusapan:
-
 ```
+
+![Pinakamalaking lawak ng pakpak](../../../../translated_images/tl/max-wingspan-02.e79fd847b2640b89.webp)
+
+Ano ang agad mong napansin? Mukhang may kahit isang outlier—napakalaki ng lawak ng pakpak na iyon! Ang lawak ng pakpak na 2300 sentimetro ay katumbas ng 23 metro—may mga Pterodactyl ba na gumagala sa Minnesota? Siyasatin natin.
+
+Maaari mong ayusin ang mga sukat sa Excel upang makita ang mga di-pangkaraniwang halagang ito. Dito, ipagpatuloy ang pagsisiyasat sa mga ito nang direkta sa plot; huwag itama ang mga ito nang hindi muna sinusuri ang pinagmulan at mga yunit.
+
+Magdagdag ng mga label sa x-axis upang ipakita kung anong uri ng mga ibon ang tinutukoy:
+
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -71,10 +74,11 @@ y = birds['MaxWingspan']
 plt.plot(x, y)
 
 plt.show()
-```  
-![wingspan with labels](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png)
+```
 
-Kahit na ang mga label ay naka-rotate sa 45 degrees, masyado pa rin silang mahirap basahin. Subukan natin ang ibang estratehiya: lagyan ng label ang mga outlier lamang at ilagay ang mga label sa loob ng chart. Maaari kang gumamit ng scatter chart upang magkaroon ng mas maraming espasyo para sa pag-label:
+![lawak ng pakpak na may mga label](../../../../translated_images/tl/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Kahit nakatakda sa 45 digri ang pag-ikot ng mga label, napakarami pa rin ng mga ito para mabasa. Subukan natin ang ibang paraan: lagyan lamang ng label ang mga outlier at ilagay ang mga label sa loob ng chart. Gumamit ng scatter chart upang magkaroon ng mas maraming espasyo para sa mga label:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -89,16 +93,17 @@ for i in range(len(birds)):
         plt.text(x, y * (1 - 0.05), birds['Name'][i], fontsize=12)
     
 plt.show()
-```  
-Ano ang nangyayari dito? Ginamit mo ang `tick_params` upang itago ang mga label sa ibaba at pagkatapos ay gumawa ng loop sa iyong dataset ng mga ibon. Sa pag-plot ng chart gamit ang maliliit na bilog na asul na tuldok gamit ang `bo`, sinuri mo ang anumang ibon na may maximum wingspan na higit sa 500 at ipinakita ang kanilang label sa tabi ng tuldok kung mayroon. In-offset mo ang mga label nang kaunti sa y axis (`y * (1 - 0.05)`) at ginamit ang pangalan ng ibon bilang label.
+```
+
+Ano ang nangyayari rito? Ginamit mo ang `tick_params` upang itago ang mga label sa ibaba, at pagkatapos ay gumawa ka ng loop sa dataset ng mga ibon. Sa pag-plot ng chart gamit ang maliliit at bilog na asul na tuldok sa pamamagitan ng `bo`, sinuri mo kung may ibong may pinakamalaking lawak ng pakpak na higit sa 500 at, kung mayroon, ipinakita ang label nito sa tabi ng tuldok. Inilipat mo nang kaunti ang mga label sa y axis (`y * (1 - 0.05)`) at ginamit mo ang pangalan ng ibon bilang label.
 
 Ano ang natuklasan mo?
 
-![outliers](../../../../3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png)
+![mga outlier](../../../../translated_images/tl/labeled-wingspan-02.6110e2d2401cd523.webp)
 
-## I-filter ang iyong data
+## Salain ang iyong datos
 
-Ang Bald Eagle at Prairie Falcon, bagama't malamang na napakalaking ibon, ay mukhang mali ang label, na may dagdag na `0` sa kanilang maximum wingspan. Hindi malamang na makakakita ka ng Bald Eagle na may 25 metrong wingspan, ngunit kung sakali, ipaalam mo sa amin! Gumawa tayo ng bagong dataframe na walang dalawang outlier na ito:
+Di-pangkaraniwang laki ang nakatalang lawak ng pakpak ng Bald eagle at Prairie falcon. Ang **outlier** ay halagang malayo sa karamihan ng iba pang halaga; maaaring sanhi ito ng hindi pagtutugma ng mga yunit, pagkakamali sa pagtatala, o tunay na obserbasyon. Hindi masasabi ng chart lamang kung alin dito ang dahilan. Bilang paghahambing, gumuhit ng plot na pansamantalang hindi isinasama ang dalawang uri ng ibong ito:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -111,103 +116,107 @@ for i in range(len(birds)):
     if birds['Name'][i] not in ['Bald eagle', 'Prairie falcon']:
         plt.plot(x, y, 'bo')
 plt.show()
-```  
+```
 
-Sa pag-filter ng mga outlier, ang iyong data ay mas cohesive at mas madaling maunawaan.
+Pansamantalang hindi isinama sa plot na ito ang dalawang kahina-hinalang sukat ng lawak ng pakpak; hindi nito binabago ang `birds`. Tiyakin ang mga yunit batay sa pinagmulan bago itama ang mga sukat. Isama pa rin ang lahat ng ibon sa mga bilang at sukat ng haba, na hindi nakadepende sa mga sukat ng lawak ng pakpak na ito.
 
-![scatterplot of wingspans](../../../../3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png)
+![scatterplot ng lawak ng pakpak](../../../../translated_images/tl/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Ngayon na mayroon tayong mas malinis na dataset, hindi bababa sa mga wingspan, tuklasin natin ang higit pa tungkol sa mga ibon na ito.
+Ngayong mas madaling paghambingin ang natitirang mga sukat ng lawak ng pakpak, bumalik tayo sa kumpletong dataset para sa iba pang tanong.
 
-Bagama't ang line at scatter plots ay maaaring magpakita ng impormasyon tungkol sa mga halaga ng data at kanilang distribusyon, nais nating pag-isipan ang mga halaga na likas sa dataset na ito. Maaari kang gumawa ng mga visualisasyon upang sagutin ang mga sumusunod na tanong tungkol sa dami:
+Maaaring magpakita ng impormasyon tungkol sa mga halaga ng datos at sa mga distribusyon ng mga ito ang mga line at scatter plot, pero gusto nating pag-isipan ang mga halagang likas na makikita sa dataset na ito. Maaari kang gumawa ng mga visualization upang masagot ang mga sumusunod na tanong tungkol sa dami:
 
-> Ilan ang mga kategorya ng ibon, at ano ang kanilang bilang?  
-> Ilan ang mga ibon na extinct, endangered, rare, o common?  
-> Ilan ang iba't ibang genus at orders sa terminolohiya ni Linnaeus?  
+> - Ilang nakalistang uri ng ibon ang kabilang sa bawat kategorya ng ibon?
+> - Ilang nakalistang uri ng ibon ang may bawat naitalang estado ng konserbasyon?
+> - Ilang nakalistang uri ng ibon ang kabilang sa bawat genus o order (mga pangkat sa biyolohikal na klasipikasyon)?
 
-## Tuklasin ang bar charts
+## Suriin ang mga bar chart
 
-Ang bar charts ay praktikal kapag kailangan mong ipakita ang mga grupo ng data. Tuklasin natin ang mga kategorya ng ibon na umiiral sa dataset na ito upang makita kung alin ang pinakakaraniwan batay sa bilang.
+Praktikal gamitin ang mga bar chart kapag kailangan mong magpakita ng mga pangkat ng datos. Suriin natin ang mga kategorya ng mga ibong nasa dataset na ito upang malaman kung alin ang pinakamarami.
 
-Sa notebook file, gumawa ng basic bar chart.
+Gumawa ng payak na bar chart sa notebook file.
 
-✅ Tandaan, maaari mong i-filter ang dalawang outlier na ibon na natukoy natin sa nakaraang seksyon, i-edit ang typo sa kanilang wingspan, o iwanan sila para sa mga exercise na ito na hindi nakadepende sa mga halaga ng wingspan.
+✅ Gamitin ang mga tala ng lahat ng 443 uri ng ibon sa pagbibilang ng mga kategorya. Hindi nawawalan ng bisa ang kategorya ng isang uri ng ibon dahil lamang sa kahina-hinalang sukat ng lawak ng pakpak nito.
 
-Kung nais mong gumawa ng bar chart, maaari mong piliin ang data na nais mong pagtuunan. Ang bar charts ay maaaring gawin mula sa raw data:
-
-```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
-
-```  
-![full data as a bar chart](../../../../3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png)
-
-Gayunpaman, ang bar chart na ito ay hindi mababasa dahil masyadong maraming hindi naka-group na data. Kailangan mong piliin lamang ang data na nais mong i-plot, kaya't tingnan natin ang haba ng mga ibon batay sa kanilang kategorya.
-
-I-filter ang iyong data upang isama lamang ang kategorya ng ibon.
-
-✅ Pansinin na ginagamit mo ang Pandas upang pamahalaan ang data, at pagkatapos ay hayaan ang Matplotlib na gawin ang pag-chart.
-
-Dahil maraming kategorya, maaari mong ipakita ang chart na ito nang patayo at i-adjust ang taas nito upang ma-accommodate ang lahat ng data:
+Pumili ng daming may iisang malinaw na yunit. Bilangin ang mga uri ng ibon sa bawat kategorya sa halip na pagsamahin ang haba at bigat, na walang makabuluhang paraan para idagdag:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
+
+```
+
+Siksikan ang pahalang na axis sa dami ng pangalan ng kategorya. Gawing pahalang ang mga bar upang mas madaling basahin ang mga label nang hindi binabago ang mga bilang.
+
+✅ Pansinin na ginagamit mo ang Pandas upang pamahalaan ang datos, at pagkatapos ay ipinauubaya mo sa Matplotlib ang paggawa ng chart.
+
+Dahil maraming kategorya, ilagay ang mga label ng mga ito sa patayong axis at gumamit ng mga pahalang na bar:
+
+```python
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
-```  
-![category and length](../../../../3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png)
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
+```
 
-Ang bar chart na ito ay nagpapakita ng magandang view ng bilang ng mga ibon sa bawat kategorya. Sa isang sulyap, makikita mo na ang pinakamalaking bilang ng mga ibon sa rehiyong ito ay nasa kategoryang Ducks/Geese/Waterfowl. Ang Minnesota ay 'land of 10,000 lakes' kaya't hindi ito nakakagulat!
+![kategorya at haba](../../../../translated_images/tl/category-counts-02.0b9a0a4de42275ae.webp)
 
-✅ Subukan ang iba pang mga bilang sa dataset na ito. Mayroon bang anumang bagay na nakakagulat sa iyo?
+Ang Ducks/Geese/Waterfowl ang kategoryang may pinakamaraming nakalistang uri ng ibon: 45. Hindi ito nangangahulugang dito kabilang ang pinakamaraming indibidwal na ibon sa Minnesota; hindi sinusukat ng dataset ang dami ng populasyon. Isama ang mga bilang ng kategorya sa isang talahanayan sa tabi ng chart upang makita ng mga mambabasa ang eksaktong mga halaga nang hindi umaasa sa larawan.
 
-## Paghahambing ng data
+✅ Subukan ang iba pang pagbibilang gamit ang dataset na ito. May ikinagulat ka ba?
 
-Maaari kang mag-eksperimento sa iba't ibang paghahambing ng grouped data sa pamamagitan ng paggawa ng bagong axes. Subukan ang paghahambing ng MaxLength ng isang ibon, batay sa kanyang kategorya:
+## Paghahambing ng datos
+
+Maaari mong subukan ang iba't ibang paghahambing ng pinangkat na datos sa pamamagitan ng paggawa ng mga bagong axes. Subukang paghambingin ang MaxLength ng isang ibon batay sa kategorya nito:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
-```  
-![comparing data](../../../../3-Data-Visualization/09-visualization-quantities/images/category-length-02.png)
+```
 
-Walang nakakagulat dito: ang mga hummingbird ay may pinakamaliit na MaxLength kumpara sa Pelicans o Geese. Maganda kapag ang data ay may lohikal na kahulugan!
+![paghahambing ng datos](../../../../translated_images/tl/category-length-02.7304bf519375c980.webp)
 
-Maaari kang gumawa ng mas kawili-wiling visualisasyon ng bar charts sa pamamagitan ng pag-superimpose ng data. I-superimpose natin ang Minimum at Maximum Length sa isang partikular na kategorya ng ibon:
+Paghambingin ang mga halaga sa inaasahan mo tungkol sa mga ibong ito, ngunit tingnan ang talahanayan bago tanggapin ang resulta. Hindi patunay na tama ang mga sukat sa likod ng datos ang isang chart na mukhang kapani-paniwala.
+
+Makakagawa ka ng mas kawili-wiling mga visualization ng bar chart sa pamamagitan ng pagpapatong-patong ng datos. Pagpatung-patungin natin ang Minimum at Maximum Length para sa isang kategorya ng ibon:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
-```  
-Sa plot na ito, makikita mo ang range per bird category ng Minimum Length at Maximum Length. Maaari mong ligtas na sabihin na, batay sa data na ito, mas malaki ang ibon, mas malawak ang range ng haba nito. Nakakatuwa!
+```
 
-![superimposed values](../../../../3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png)
+May isang bar ang bawat kategorya para sa pinakamataas na maximum at isa pa para sa pinakamababang minimum. Maaaring magmula sa magkakaibang uri ng ibon ang mga sukdulang halagang ito, kaya hindi ang agwat ng mga ito ang saklaw ng paglaki ng isang indibidwal na ibon. Ipinapakita ng mga makasaysayang larawan ang mga naunang bersyon; gamitin ang tahasang aggregation at legend sa kasalukuyang code.
+
+![mga pinatong na halaga](../../../../translated_images/tl/superimposed-02.f03058536baeb2ed.webp)
 
 ## 🚀 Hamon
 
-Ang dataset ng ibon na ito ay nag-aalok ng maraming impormasyon tungkol sa iba't ibang uri ng ibon sa loob ng isang partikular na ecosystem. Maghanap sa internet at tingnan kung makakahanap ka ng iba pang mga dataset na may kaugnayan sa ibon. Magpraktis sa paggawa ng mga chart at graph tungkol sa mga ibon upang matuklasan ang mga bagay na hindi mo inaasahan.
+Napakaraming impormasyong maiaalok ng dataset ng mga ibong ito tungkol sa iba't ibang uri ng ibon sa isang partikular na ekosistema. Maghanap sa internet ng iba pang dataset tungkol sa mga ibon. Magsanay gumawa ng mga chart at graph tungkol sa mga ibong ito upang makatuklas ng mga bagay na hindi mo pa alam.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/17)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Ang unang araling ito ay nagbigay sa iyo ng impormasyon tungkol sa kung paano gamitin ang Matplotlib upang mag-visualize ng dami. Mag-research tungkol sa iba pang paraan ng pagtatrabaho sa mga dataset para sa visualisasyon. [Plotly](https://github.com/plotly/plotly.py) ay isa na hindi natin tatalakayin sa mga araling ito, kaya't tingnan kung ano ang maiaalok nito.
+Nagbigay sa iyo ang unang araling ito ng ilang impormasyon tungkol sa paggamit ng Matplotlib sa paglalarawan ng mga dami. Magsaliksik tungkol sa iba pang paraan ng paggamit ng mga dataset para sa visualization. [Plotly](https://github.com/plotly/plotly.py) ay isa sa mga hindi natin tatalakayin sa mga araling ito, kaya tingnan kung ano ang maiaalok nito.
 
-## Takdang-Aralin
+## Takdang-aralin
 
-[Lines, Scatters, and Bars](assignment.md)
+[Mga Linya, Scatter, at Bar](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

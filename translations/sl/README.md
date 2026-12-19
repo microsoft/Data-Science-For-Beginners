@@ -2,10 +2,10 @@
 
 [![Odpri v GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=344191198)
 
-[![Licenca GitHub](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/master/LICENSE)
+[![Licenca GitHub](https://img.shields.io/github/license/microsoft/Data-Science-For-Beginners.svg)](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/LICENSE)
 [![Sodelavci GitHub](https://img.shields.io/github/contributors/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/graphs/contributors/)
 [![Težave GitHub](https://img.shields.io/github/issues/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/issues/)
-[![Zahtevki za združitev GitHub](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
+[![Zahteve za združitev GitHub](https://img.shields.io/github/issues-pr/microsoft/Data-Science-For-Beginners.svg)](https://GitHub.com/microsoft/Data-Science-For-Beginners/pulls/)
 [![Prispevki dobrodošli](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
 [![Opazovalci GitHub](https://img.shields.io/github/watchers/microsoft/Data-Science-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/Data-Science-For-Beginners/watchers/)
@@ -17,27 +17,27 @@
 
 [![Forum za razvijalce Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
-Zagovorniki za oblak Azure pri Microsoftu z veseljem ponujajo 10-tedenski učni načrt z 20 lekcijami o podatkovni znanosti. Vsaka lekcija vključuje kvize pred lekcijo in po njej, pisna navodila za izvedbo lekcije, rešitev in nalogo. Naša projektno zasnovana pedagogika vam omogoča učenje med ustvarjanjem, kar je preverjen način, da se nova znanja »zasidrajo«.
+Azure Cloud Advocates pri Microsoftu z veseljem ponujajo 10-tedenski učni načrt z 20 lekcijami o podatkovni znanosti. Vsaka lekcija vključuje kvize pred lekcijo in po njej, pisna navodila za izvedbo lekcije, rešitev in nalogo. Naša projektno zasnovana pedagogika vam omogoča učenje med ustvarjanjem, kar je preverjen način, da se novo znanje »usidri«.
 
 **Iskrena zahvala našim avtorjem:** [Jasmine Greenaway](https://www.twitter.com/paladique), [Dmitry Soshnikov](http://soshnikov.com), [Nitya Narasimhan](https://twitter.com/nitya), [Jalen McGee](https://twitter.com/JalenMcG), [Jen Looper](https://twitter.com/jenlooper), [Maud Levy](https://twitter.com/maudstweets), [Tiffany Souterre](https://twitter.com/TiffanySouterre), [Christopher Harrison](https://www.twitter.com/geektrainer).
 
-**🙏 Posebna zahvala 🙏 našim avtorjem, recenzentom in sodelavcem pri vsebinah, ki so [Microsoftovi študentski ambasadorji](https://studentambassadors.microsoft.com/),** zlasti Aaryanu Arori, [Adityi Gargu](https://github.com/AdityaGarg00), [Alondri Sanchez](https://www.linkedin.com/in/alondra-sanchez-molina/), [Ankiti Singh](https://www.linkedin.com/in/ankitasingh007), [Anupamu Mishri](https://www.linkedin.com/in/anupam--mishra/), [Arpiti Das](https://www.linkedin.com/in/arpitadas01/), ChhailBihariju Dubeyju, [Dibri Nsofor](https://www.linkedin.com/in/dibrinsofor), [Dishiti Bhasin](https://www.linkedin.com/in/dishita-bhasin-7065281bb), [Majdu Safiju](https://www.linkedin.com/in/majd-s/), [Maxu Blumu](https://www.linkedin.com/in/max-blum-6036a1186/), [Miguelu Correi](https://www.linkedin.com/in/miguelmque/), [Mohammu Iftekherju (Iftu) Ebne Jalalu](https://twitter.com/iftu119), [Nawrin Tabassum](https://www.linkedin.com/in/nawrin-tabassum), [Raymondu Wangsi Putri](https://www.linkedin.com/in/raymond-wp/), [Rohitu Yadavu](https://www.linkedin.com/in/rty2423), Samridhi Sharmi, [Sanyi Sinha](https://www.linkedin.com/mwlite/in/sanya-sinha-13aab1200),
-[Sheeni Naruli](https://www.linkedin.com/in/sheena-narua-n/), [Tauqeerju Ahmadu](https://www.linkedin.com/in/tauqeerahmad5201/), Yogendrasinghu Pawarju , [Vidushi Gupta](https://www.linkedin.com/in/vidushi-gupta07/), [Jasleen Sondhi](https://www.linkedin.com/in/jasleen-sondhi/)
+**🙏 Posebna zahvala 🙏 našemu [Microsoftovemu študentskemu ambasadorju](https://studentambassadors.microsoft.com/) avtorjem, recenzentom in sodelavcem pri vsebini,** zlasti Aaryanu Arori, [Aditya Garg](https://github.com/AdityaGarg00), [Alondra Sanchez](https://www.linkedin.com/in/alondra-sanchez-molina/), [Ankita Singh](https://www.linkedin.com/in/ankitasingh007), [Anupam Mishra](https://www.linkedin.com/in/anupam--mishra/), [Arpita Das](https://www.linkedin.com/in/arpitadas01/), ChhailBihari Dubey, [Dibri Nsofor](https://www.linkedin.com/in/dibrinsofor), [Dishita Bhasin](https://www.linkedin.com/in/dishita-bhasin-7065281bb), [Majd Safi](https://www.linkedin.com/in/majd-s/), [Max Blum](https://www.linkedin.com/in/max-blum-6036a1186/), [Miguel Correa](https://www.linkedin.com/in/miguelmque/), [Mohamma Iftekher (Iftu) Ebne Jalal](https://twitter.com/iftu119), [Nawrin Tabassum](https://www.linkedin.com/in/nawrin-tabassum), [Raymond Wangsa Putra](https://www.linkedin.com/in/raymond-wp/), [Rohit Yadav](https://www.linkedin.com/in/rty2423), Samridhi Sharma, [Sanya Sinha](https://www.linkedin.com/mwlite/in/sanya-sinha-13aab1200),
+[Sheena Narula](https://www.linkedin.com/in/sheena-narua-n/), [Tauqeer Ahmad](https://www.linkedin.com/in/tauqeerahmad5201/), Yogendrasingh Pawar, [Vidushi Gupta](https://www.linkedin.com/in/vidushi-gupta07/), [Jasleen Sondhi](https://www.linkedin.com/in/jasleen-sondhi/)
 
-|![Sketchnote avtorja @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Title.png)|
+|![Sketchnote: @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Title.png)|
 |:---:|
-| Podatkovna znanost za začetnike - _Sketchnote avtorice [@nitya](https://twitter.com/nitya)_ |
+| Podatkovna znanost za začetnike – _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_ |
 
-### 🌐 Podpora za več jezikov
+## 🌐 Podpora za več jezikov
 
-#### Prevodi, vzdrževani s [prevajalnikom Co-op](https://github.com/Azure/co-op-translator)
+### Prevode vzdržuje [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[arabščina](../ar/README.md) | [bengalščina](../bn/README.md) | [bolgarščina](../bg/README.md) | [burmanščina (mjanmarščina)](../my/README.md) | [kitajščina (poenostavljena)](../zh-CN/README.md) | [kitajščina (tradicionalna, Hongkong)](../zh-HK/README.md) | [kitajščina (tradicionalna, Makav)](../zh-MO/README.md) | [kitajščina (tradicionalna, Tajvan)](../zh-TW/README.md) | [hrvaščina](../hr/README.md) | [češčina](../cs/README.md) | [danščina](../da/README.md) | [nizozemščina](../nl/README.md) | [estonščina](../et/README.md) | [finščina](../fi/README.md) | [francoščina](../fr/README.md) | [nemščina](../de/README.md) | [grščina](../el/README.md) | [hebrejščina](../he/README.md) | [hindijščina](../hi/README.md) | [madžarščina](../hu/README.md) | [indonezijščina](../id/README.md) | [italijanščina](../it/README.md) | [japonščina](../ja/README.md) | [kanadščina](../kn/README.md) | [kmerščina](../km/README.md) | [korejščina](../ko/README.md) | [litovščina](../lt/README.md) | [malajščina](../ms/README.md) | [malajalamščina](../ml/README.md) | [maratščina](../mr/README.md) | [nepalščina](../ne/README.md) | [nigerijska pidžinščina](../pcm/README.md) | [norveščina](../no/README.md) | [perzijščina (farsi)](../fa/README.md) | [poljščina](../pl/README.md) | [portugalščina (Brazilija)](../pt-BR/README.md) | [portugalščina (Portugalska)](../pt-PT/README.md) | [pandžabščina (gurmuki)](../pa/README.md) | [romunščina](../ro/README.md) | [ruščina](../ru/README.md) | [srbščina (cirilica)](../sr/README.md) | [slovaščina](../sk/README.md) | [slovenščina](./README.md) | [španščina](../es/README.md) | [svahilščina](../sw/README.md) | [švedščina](../sv/README.md) | [tagalogščina (filipinščina)](../tl/README.md) | [tamilščina](../ta/README.md) | [telugujščina](../te/README.md) | [tajščina](../th/README.md) | [turščina](../tr/README.md) | [ukrajinščina](../uk/README.md) | [urdujščina](../ur/README.md) | [vietnamščina](../vi/README.md)
+[Arabščina](../ar/README.md) | [Bengalščina](../bn/README.md) | [Bolgarščina](../bg/README.md) | [Burmanščina (Mjanmar)](../my/README.md) | [Kitajščina (poenostavljena)](../zh-CN/README.md) | [Kitajščina (tradicionalna, Hongkong)](../zh-HK/README.md) | [Kitajščina (tradicionalna, Makav)](../zh-MO/README.md) | [Kitajščina (tradicionalna, Tajvan)](../zh-TW/README.md) | [Hrvaščina](../hr/README.md) | [Češčina](../cs/README.md) | [Danščina](../da/README.md) | [Nizozemščina](../nl/README.md) | [Estonščina](../et/README.md) | [Finščina](../fi/README.md) | [Francoščina](../fr/README.md) | [Nemščina](../de/README.md) | [Grščina](../el/README.md) | [Hebrejščina](../he/README.md) | [Hindijščina](../hi/README.md) | [Madžarščina](../hu/README.md) | [Indonezijščina](../id/README.md) | [Italijanščina](../it/README.md) | [Japonščina](../ja/README.md) | [Kannada](../kn/README.md) | [Kmerščina](../km/README.md) | [Korejščina](../ko/README.md) | [Litovščina](../lt/README.md) | [Malajščina](../ms/README.md) | [Malajalščina](../ml/README.md) | [Maratščina](../mr/README.md) | [Nepalščina](../ne/README.md) | [Nigerijska pidžinščina](../pcm/README.md) | [Norveščina](../no/README.md) | [Perzijščina (farsijščina)](../fa/README.md) | [Poljščina](../pl/README.md) | [Portugalščina (Brazilija)](../pt-BR/README.md) | [Portugalščina (Portugalska)](../pt-PT/README.md) | [Pandžabščina (gurmukhi)](../pa/README.md) | [Romunščina](../ro/README.md) | [Ruščina](../ru/README.md) | [Srbščina (cirilica)](../sr/README.md) | [Slovaščina](../sk/README.md) | [Slovenščina](./README.md) | [Španščina](../es/README.md) | [Svahilščina](../sw/README.md) | [Švedščina](../sv/README.md) | [Tagalogščina (filipinščina)](../tl/README.md) | [Tamilščina](../ta/README.md) | [Telugujščina](../te/README.md) | [Tajščina](../th/README.md) | [Turščina](../tr/README.md) | [Ukrajinščina](../uk/README.md) | [Urdujščina](../ur/README.md) | [Vietnamščina](../vi/README.md)
 
-> **Raje klonirate lokalno?**
+> **Raje klonirate lokalno??**
 >
-> To skladišče vključuje prevode v več kot 50 jezikov, kar znatno poveča velikost prenosa. Če želite klonirati brez prevodov, uporabite delno odjavo:
+> To skladišče vsebuje prevode v več kot 50 jezikov, kar znatno poveča velikost prenosa. Če želite klonirati brez prevodov, uporabite delni prevzem:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -53,89 +53,93 @@ Zagovorniki za oblak Azure pri Microsoftu z veseljem ponujajo 10-tedenski učni 
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Tako boste dobili vse, kar potrebujete za dokončanje tečaja, prenos pa bo precej hitrejši.
+> Tako boste dobili vse, kar potrebujete za dokončanje tečaja, prenos pa bo veliko hitrejši.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
 **Če želite dodatne prevode, so podprti jeziki navedeni [tukaj](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
 
 #### Pridružite se naši skupnosti 
+
 [![Discord Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Na Discordu trenutno poteka serija učenja z umetno inteligenco; več o njej izveste in se nam pridružite na [Seriji učenja z umetno inteligenco](https://aka.ms/learnwithai/discord) od 18. do 30. septembra 2025. Spoznali boste namige in trike za uporabo GitHub Copilota pri podatkovni znanosti.
+Aktualna srečanja skupnosti in razprave o učenju najdete prek [Učite se z umetno inteligenco](https://aka.ms/learnwithai/discord). Pred pridružitvijo preverite datum in predpogoje posameznega dogodka.
 
-![Serija učenja z umetno inteligenco](../../translated_images/sl/1.2b28cdc6205e26fe.webp)
+## Ste študent?
 
-# Ste študent?
+Začnite z naslednjimi viri:
 
-Začnite s temi viri:
+- [Središče Microsoft Learn za študente](https://learn.microsoft.com/training/student-hub/) ponuja učne poti za začetnike in vire za študente. Preverite trenutno upravičenost in razpoložljivost morebitnih študentskih ponudb.
+- [Microsoftovi študentski ambasadorji](https://studentambassadors.microsoft.com/) so skupnost, v kateri lahko študenti razvijajo tehnična znanja in vodstvene veščine. Pred prijavo preverite trenutne zahteve programa.
 
-- [Stran Student Hub](https://docs.microsoft.com/en-gb/learn/student-hub?WT.mc_id=academic-77958-bethanycheum) Na tej strani boste našli vire za začetnike, pakete Student in celo načine, kako pridobiti brezplačen bon za certifikat. To stran si velja dodati med zaznamke in jo občasno preveriti, saj vsebino zamenjamo vsaj enkrat na mesec.
-- [Microsoftovi študentski ambasadorji Learn](https://studentambassadors.microsoft.com?WT.mc_id=academic-77958-bethanycheum) Pridružite se globalni skupnosti študentskih ambasadorjev; to je lahko vaša pot do Microsofta.
+## Začetek
 
-# Začetek
+### 📚 Dokumentacija
 
-## 📚 Dokumentacija
+- **[Učni priročnik](study_guide.md)** – desettedenska učna pot, kontrolne točke in vodena vaja
+- **[Priročnik za namestitev](INSTALLATION.md)** – navodila za namestitev po korakih za začetnike
+- **[Priročnik za uporabo](USAGE.md)** – primeri in običajni poteki dela
+- **[Odpravljanje težav](TROUBLESHOOTING.md)** – rešitve pogostih težav
+- **[Priročnik za prispevke](CONTRIBUTING.md)** – kako prispevati k temu projektu
+- **[Za učitelje](for-teachers.md)** – smernice za poučevanje in viri za učilnico
+- **[Priročnik za preverjanje](VALIDATION.md)** – ponovitev preverjanj angleških vzorcev in razumevanje ročnih/omejitev preverjanja v oblaku
+- **[Dnevnik sprememb](CHANGELOG.md)** – spremembe angleškega učnega načrta in njegovega preverjanja
 
-- **[Navodila za namestitev](INSTALLATION.md)** - Navodila za nastavitev po korakih za začetnike
-- **[Navodila za uporabo](USAGE.md)** - Primeri in pogosti poteki dela
-- **[Odpravljanje težav](TROUBLESHOOTING.md)** - Rešitve pogostih težav
-- **[Navodila za prispevanje](CONTRIBUTING.md)** - Kako prispevati k temu projektu
-- **[Za učitelje](for-teachers.md)** - Smernice za poučevanje in viri za učilnico
-
-## 👨‍🎓 Za študente
-> **Popolni začetniki**: Ste novi v podatkovni znanosti? Začnite z našimi [primeri, prijaznimi do začetnikov](examples/README.md)! Ti preprosti in dobro komentirani primeri vam bodo pomagali razumeti osnove, preden se lotite celotnega učnega načrta.
-> **[Študenti](https://aka.ms/student-page)**: če želite ta učni načrt opraviti sami, razcepite celotno skladišče in samostojno rešite vaje, začenši s kvizom pred predavanjem. Nato preberite predavanje in opravite preostale dejavnosti. Projekte poskusite ustvariti tako, da razumete lekcije, namesto da kopirate kodo rešitve; ta koda pa je na voljo v mapah /solutions pri vsaki lekciji, usmerjeni v projekt. Lahko tudi oblikujete študijsko skupino s prijatelji in skupaj predelate vsebino. Za nadaljnje učenje priporočamo [Microsoft Learn](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/qprpajyoy3x0g7?WT.mc_id=academic-77958-bethanycheum).
+### 👨‍🎓 Za študente
+>
+> **Popolni začetniki**: Ste novi v podatkovni znanosti? Začnite z našimi [primeri, prijaznimi začetnikom](examples/README.md)! Ti preprosti, dobro komentirani primeri vam bodo pomagali razumeti osnove, preden se lotite celotnega učnega načrta.
+> **[Študenti](https://aka.ms/student-page)**: če želite ta učni načrt opraviti sami, ustvarite razcep celotnega skladišča in samostojno rešujte vaje, začenši s kvizom pred predavanjem. Nato preberite predavanje in opravite preostale dejavnosti. Projekte poskusite ustvariti tako, da razumete lekcije, namesto da kopirate kodo rešitev; ta koda pa je na voljo v /mapah z rešitvami v vsaki projektno zasnovani lekciji. Lahko pa s prijatelji ustanovite študijsko skupino in skupaj predelate vsebino. Za nadaljnje učenje priporočamo [Microsoft Learn](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/qprpajyoy3x0g7?WT.mc_id=academic-77958-bethanycheum).
 
 **Hitri začetek:**
-1. Oglejte si [Navodila za namestitev](INSTALLATION.md) in nastavite svoje okolje
-2. Preberite [Navodila za uporabo](USAGE.md), da se naučite delati z učnim načrtom
+
+1. Oglejte si [Priročnik za namestitev](INSTALLATION.md) za nastavitev svojega okolja
+2. Uporabite [Učni priročnik](study_guide.md) za načrtovanje učne poti in [Priročnik za uporabo](USAGE.md) za praktične poteke dela
 3. Začnite s prvo lekcijo in nadaljujte po vrsti
-4. Za podporo se pridružite naši [skupnosti Discord](https://aka.ms/ds4beginners/discord)
+4. Vprašanja o tečaju ali nastavitvi zastavite v [namenskem kanalu Discord](https://aka.ms/foundry/discord)
 
-## 👩‍🏫 Za učitelje
+### 👩‍🏫 Za učitelje
 
-> **Učitelji**: [vključili smo nekaj predlogov](for-teachers.md) za uporabo tega učnega načrta. Veseli bomo vaših povratnih informacij [na našem forumu za razprave](https://github.com/microsoft/Data-Science-For-Beginners/discussions)!
+> **Učitelji**: pripravili smo [nekaj predlogov](for-teachers.md) o uporabi tega učnega načrta. Veseli bomo vaših povratnih informacij [v namenskem kanalu Discord](https://aka.ms/foundry/discord)!
 
 ## Spoznajte ekipo
 
-[![Promocijski videoposnetek](../../ds-for-beginners.gif)](https://youtu.be/8mzavjQSMM4 "Promocijski videoposnetek")
+[![Promocijski video](../../ds-for-beginners.gif)](https://youtu.be/8mzavjQSMM4 "Promo video")
 
-**Gif avtorja** [Mohit Jaisal](https://www.linkedin.com/in/mohitjaisal)
+**GIF:** [Mohit Jaisal](https://www.linkedin.com/in/mohitjaisal)
 
-> 🎥 Kliknite zgornjo sliko za videoposnetek o projektu in ljudeh, ki so ga ustvarili!
+> 🎥 Kliknite zgornjo sliko za ogled videa o projektu in ljudeh, ki so ga ustvarili!
 
 ## Pedagogika
 
-Pri pripravi tega učnega načrta smo izbrali dve pedagoški načeli: zagotoviti, da temelji na projektih, in vključevati pogoste kvize. Ob koncu te serije bodo študenti poznali osnovna načela podatkovne znanosti, vključno z etičnimi koncepti, pripravo podatkov, različnimi načini dela s podatki, vizualizacijo podatkov, analizo podatkov, primeri uporabe podatkovne znanosti v resničnem svetu in še več.
+Pri pripravi tega učnega načrta smo izbrali dve pedagoški načeli: zagotoviti, da temelji na projektih, in vključiti pogoste kvize. Do konca te serije bodo študenti spoznali osnovna načela podatkovne znanosti, vključno z etičnimi vidiki, pripravo podatkov, različnimi načini dela s podatki, vizualizacijo podatkov, analizo podatkov, primeri uporabe podatkovne znanosti v resničnem svetu in še več.
 
-Poleg tega kviz z nizkim tveganjem pred poukom študenta usmeri k učenju teme, drugi kviz po pouku pa poskrbi za boljše pomnjenje. Ta učni načrt je bil zasnovan tako, da je prilagodljiv in zabaven ter ga je mogoče opraviti v celoti ali po delih. Projekti so sprva preprosti, do konca 10-tedenskega cikla pa postajajo vse zahtevnejši.
+Poleg tega kviz z majhnim vložkom pred poukom študenta usmeri k učenju določene teme, drugi kviz po pouku pa pripomore k boljšemu ohranjanju znanja. Učni načrt je zasnovan tako, da je prilagodljiv in zabaven, opravite pa ga lahko v celoti ali po delih. Projekti so sprva preprosti, do konca desettedenskega cikla pa postajajo vse zahtevnejši.
 
-> Poiščite naše smernice za [kodeks ravnanja](CODE_OF_CONDUCT.md), [prispevanje](CONTRIBUTING.md) in [prevajanje](CONTRIBUTING.md#for-translations). Veseli bomo vaših konstruktivnih povratnih informacij!
+> Oglejte si naš [Kodeks ravnanja](CODE_OF_CONDUCT.md), [Prispevanje](CONTRIBUTING.md), [Prevod](CONTRIBUTING.md#for-translations) smernice. Veseli bomo vaših konstruktivnih povratnih informacij!
 
 ## Vsaka lekcija vključuje:
 
-- Izbirno sketchnote gradivo
-- Izbirni dodatni videoposnetek
+- Neobvezna sketchnote ilustracija
+- Neobvezni dodatni videoposnetek
 - Uvodni kviz pred lekcijo
-- Pisno lekcijo
-- Pri projektno zasnovanih lekcijah navodila po korakih za izdelavo projekta
+- Pisna lekcija
+- Pri projektnih lekcijah: vodniki po korakih za izdelavo projekta
 - Preverjanje znanja
 - Izziv
 - Dodatno branje
 - Naloga
 - [Kviz po lekciji](https://ff-quizzes.netlify.app/en/)
 
-> **Opomba o kvizih**: Vsi kvizi so v mapi Quiz-App; skupaj jih je 40, vsak ima tri vprašanja. Povezave do njih so vključene v lekcije, aplikacijo za kvize pa lahko zaženete lokalno ali namestite v Azure; sledite navodilom v mapi `quiz-app`. Postopoma jih lokaliziramo.
+> **Opomba o kvizih**: Vsi kvizi so v mapi Quiz-App; skupaj jih je 40, vsak pa vsebuje tri vprašanja. Povezave do njih so vključene v lekcije, vendar lahko aplikacijo za kvize zaženete lokalno ali jo namestite v Azure; upoštevajte navodila v mapi `quiz-app` . Postopoma jih lokaliziramo.
 
-## 🎓 Primeri, primerni za začetnike
+## 🎓 Primeri, prijazni začetnikom
 
-**Ste novi v podatkovni znanosti?** Ustvarili smo poseben [imenik s primeri](examples/README.md) s preprosto, dobro komentirano kodo, ki vam bo pomagala začeti:
+**Se šele spoznavate s podatkovno znanostjo?** Ustvarili smo poseben [imenik s primeri](examples/README.md) s preprosto, dobro komentirano kodo, ki vam bo pomagala začeti:
 
-- 🌟 **Pozdravljen, svet** - Vaš prvi program za podatkovno znanost
-- 📂 **Nalaganje podatkov** - Naučite se brati in raziskovati podatkovne zbirke
-- 📊 **Preprosta analiza** - Izračunajte statistične podatke in poiščite vzorce
-- 📈 **Osnovna vizualizacija** - Ustvarite diagrame in grafe
-- 🔬 **Projekt iz resničnega sveta** - Celoten potek dela od začetka do konca
+- 🌟 **Pozdravljen, svet** – Vaš prvi program za podatkovno znanost
+- 📂 **Nalaganje podatkov** – Naučite se brati in raziskovati nabore podatkov
+- 📊 **Preprosta analiza** – Izračunajte statistiko in poiščite vzorce
+- 📈 **Osnovna vizualizacija** – Ustvarite diagrame in grafe
+- 🔬 **Projekt iz resničnega sveta** – Celoten potek dela od začetka do konca
 
 Vsak primer vključuje podrobne komentarje, ki pojasnjujejo vsak korak, zato je kot nalašč za popolne začetnike!
 
@@ -144,98 +148,90 @@ Vsak primer vključuje podrobne komentarje, ki pojasnjujejo vsak korak, zato je 
 ## Lekcije
 
 
-|![ Sketchnote avtorja @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Roadmap.png)|
+|![ Sketchnote: @sketchthedocs https://sketchthedocs.dev](./sketchnotes/00-Roadmap.png)|
 |:---:|
-| Podatkovna znanost za začetnike: načrt - _Sketchnote avtorice [@nitya](https://twitter.com/nitya)_ |
+| Podatkovna znanost za začetnike: načrt – _Sketchnote: [@nitya](https://twitter.com/nitya)_ |
 
 
 | Številka lekcije | Tema | Skupina lekcij | Učni cilji | Povezana lekcija | Avtor |
 | :-----------: | :----------------------------------------: | :--------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------: | :----: |
-| 01 | Opredelitev podatkovne znanosti | [Uvod](1-Introduction/README.md) | Spoznajte osnovne koncepte podatkovne znanosti in njeno povezavo z umetno inteligenco, strojnim učenjem in velepodatki. | [lekcija](1-Introduction/01-defining-data-science/README.md) [video](https://youtu.be/beZ7Mb_oz9I) | [Dmitry](http://soshnikov.com) |
+| 01 | Opredelitev podatkovne znanosti | [Uvod](1-Introduction/README.md) | Spoznajte osnovne koncepte podatkovne znanosti in njeno povezavo z umetno inteligenco, strojnim učenjem ter velikimi podatki. | [lekcija](1-Introduction/01-defining-data-science/README.md) [videoposnetek](https://youtu.be/beZ7Mb_oz9I) | [Dmitry](http://soshnikov.com) |
 | 02 | Etika podatkovne znanosti | [Uvod](1-Introduction/README.md) | Koncepti, izzivi in okviri etike podatkov. | [lekcija](1-Introduction/02-ethics/README.md) | [Nitya](https://twitter.com/nitya) |
-| 03 | Opredelitev podatkov | [Uvod](1-Introduction/README.md) | Kako so podatki razvrščeni in kateri so njihovi pogosti viri. | [lekcija](1-Introduction/03-defining-data/README.md) | [Jasmine](https://www.twitter.com/paladique) |
-| 04 | Uvod v statistiko in verjetnost | [Uvod](1-Introduction/README.md) | Matematične tehnike verjetnosti in statistike za razumevanje podatkov. | [lekcija](1-Introduction/04-stats-and-probability/README.md) [video](https://youtu.be/Z5Zy85g4Yjw) | [Dmitry](http://soshnikov.com) |
-| 05 | Delo z relacijskimi podatki | [Delo s podatki](2-Working-With-Data/README.md) | Uvod v relacijske podatke ter osnove raziskovanja in analiziranja relacijskih podatkov z jezikom SQL (Structured Query Language), ki se izgovarja »si-kvel«. | [lekcija](2-Working-With-Data/05-relational-databases/README.md) | [Christopher](https://www.twitter.com/geektrainer) | | |
-| 06 | Delo s podatki NoSQL | [Delo s podatki](2-Working-With-Data/README.md) | Uvod v nerelacijske podatke, njihove različne vrste ter osnove raziskovanja in analiziranja dokumentnih podatkovnih zbirk. | [lekcija](2-Working-With-Data/06-non-relational/README.md) | [Jasmine](https://twitter.com/paladique)|
-| 07 | Delo s Pythonom | [Delo s podatki](2-Working-With-Data/README.md) | Osnove uporabe Pythona za raziskovanje podatkov s knjižnicami, kot je Pandas. Priporočeno je osnovno poznavanje programiranja v Pythonu. | [lekcija](2-Working-With-Data/07-python/README.md) [video](https://youtu.be/dZjWOGbsN4Y) | [Dmitry](http://soshnikov.com) |
-| 08 | Priprava podatkov | [Delo s podatki](2-Working-With-Data/README.md) | Tehnike čiščenja in preoblikovanja podatkov za reševanje težav z manjkajočimi, netočnimi ali nepopolnimi podatki. | [lekcija](2-Working-With-Data/08-data-preparation/README.md) | [Jasmine](https://www.twitter.com/paladique) |
-| 09 | Vizualizacija količin | [Vizualizacija podatkov](3-Data-Visualization/README.md) | Naučite se uporabljati Matplotlib za vizualizacijo podatkov o pticah 🦆 | [lekcija](3-Data-Visualization/09-visualization-quantities/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 03 | Opredelitev podatkov | [Uvod](1-Introduction/README.md) | Kako razvrščamo podatke in kateri so njihovi pogosti viri. | [lekcija](1-Introduction/03-defining-data/README.md) | [Jasmine](https://www.twitter.com/paladique) |
+| 04 | Uvod v statistiko in verjetnost | [Uvod](1-Introduction/README.md) | Matematične tehnike verjetnosti in statistike za razumevanje podatkov. | [lekcija](1-Introduction/04-stats-and-probability/README.md) [videoposnetek](https://youtu.be/Z5Zy85g4Yjw) | [Dmitry](http://soshnikov.com) |
+| 05 | Delo z relacijskimi podatki | [Delo s podatki](2-Working-With-Data/README.md) | Uvod v relacijske podatke ter osnove raziskovanja in analiziranja relacijskih podatkov z jezikom SQL (Structured Query Language) (izgovori se »si-kvel«). | [lekcija](2-Working-With-Data/05-relational-databases/README.md) | [Christopher](https://www.twitter.com/geektrainer) |
+| 06 | Delo s podatki NoSQL | [Delo s podatki](2-Working-With-Data/README.md) | Uvod v nerelacijske podatke, njihove različne vrste ter osnove raziskovanja in analiziranja dokumentnih zbirk podatkov. | [lekcija](2-Working-With-Data/06-non-relational/README.md) | [Jasmine](https://twitter.com/paladique)|
+| 07 | Delo s Pythonom | [Delo s podatki](2-Working-With-Data/README.md) | Osnove uporabe Pythona za raziskovanje podatkov s knjižnicami, kot je Pandas. Priporočeno je osnovno poznavanje programiranja v Pythonu. | [lekcija](2-Working-With-Data/07-python/README.md) [videoposnetek](https://youtu.be/dZjWOGbsN4Y) | [Dmitry](http://soshnikov.com) |
+| 08 | Priprava podatkov | [Delo s podatki](2-Working-With-Data/README.md) | Tehnike čiščenja in preoblikovanja podatkov za obravnavo manjkajočih, netočnih ali nepopolnih podatkov. | [lekcija](2-Working-With-Data/08-data-preparation/README.md) | [Jasmine](https://www.twitter.com/paladique) |
+| 09 | Vizualizacija količin | [Vizualizacija podatkov](3-Data-Visualization/README.md) | Naučite se z Matplotlibom vizualizirati podatke o pticah 🦆 | [lekcija](3-Data-Visualization/09-visualization-quantities/README.md) | [Jen](https://twitter.com/jenlooper) |
 | 10 | Vizualizacija porazdelitev podatkov | [Vizualizacija podatkov](3-Data-Visualization/README.md) | Vizualizacija opazovanj in trendov znotraj intervala. | [lekcija](3-Data-Visualization/10-visualization-distributions/README.md) | [Jen](https://twitter.com/jenlooper) |
 | 11 | Vizualizacija deležev | [Vizualizacija podatkov](3-Data-Visualization/README.md) | Vizualizacija diskretnih in združenih odstotkov. | [lekcija](3-Data-Visualization/11-visualization-proportions/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 12 | Vizualizacija odnosov | [Vizualizacija podatkov](3-Data-Visualization/README.md) | Vizualizacija povezav in korelacij med skupinami podatkov in njihovimi spremenljivkami. | [lekcija](3-Data-Visualization/12-visualization-relationships/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 13 | Pomenljive vizualizacije | [Vizualizacija podatkov](3-Data-Visualization/README.md) | Tehnike in napotki za ustvarjanje uporabnih vizualizacij, ki omogočajo učinkovito reševanje problemov in pridobivanje vpogledov. | [lekcija](3-Data-Visualization/13-meaningful-visualizations/README.md) | [Jen](https://twitter.com/jenlooper) |
-| 14 | Uvod v življenjski cikel podatkovne znanosti | [Življenjski cikel](4-Data-Science-Lifecycle/README.md) | Uvod v življenjski cikel podatkovne znanosti in njegov prvi korak: pridobivanje in ekstrakcija podatkov. | [lekcija](4-Data-Science-Lifecycle/14-Introduction/README.md) | [Jasmine](https://twitter.com/paladique) |
-| 15 | Analiza | [Življenjski cikel](4-Data-Science-Lifecycle/README.md) | Ta faza življenjskega cikla podatkovne znanosti se osredotoča na tehnike za analizo podatkov. | [lekcija](4-Data-Science-Lifecycle/15-analyzing/README.md) | [Jasmine](https://twitter.com/paladique) | | |
-| 16 | Komunikacija | [Življenjski cikel](4-Data-Science-Lifecycle/README.md) | Ta faza življenjskega cikla podatkovne znanosti se osredotoča na predstavitev vpogledov iz podatkov na način, ki odločevalcem olajša njihovo razumevanje. | [lekcija](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) | | |
+| 12 | Vizualizacija odnosov | [Vizualizacija podatkov](3-Data-Visualization/README.md) | Vizualizacija povezav in korelacij med nabori podatkov in njihovimi spremenljivkami. | [lekcija](3-Data-Visualization/12-visualization-relationships/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 13 | Smiselne vizualizacije | [Vizualizacija podatkov](3-Data-Visualization/README.md) | Tehnike in napotki za ustvarjanje uporabnih vizualizacij, ki omogočajo učinkovito reševanje problemov in pridobivanje vpogledov. | [lekcija](3-Data-Visualization/13-meaningful-visualizations/README.md) | [Jen](https://twitter.com/jenlooper) |
+| 14 | Uvod v življenjski cikel podatkovne znanosti | [Življenjski cikel](4-Data-Science-Lifecycle/README.md) | Uvod v življenjski cikel podatkovne znanosti in njegov prvi korak: pridobivanje in zajem podatkov. | [lekcija](4-Data-Science-Lifecycle/14-Introduction/README.md) | [Jasmine](https://twitter.com/paladique) |
+| 15 | Analiziranje | [Življenjski cikel](4-Data-Science-Lifecycle/README.md) | Ta faza življenjskega cikla podatkovne znanosti se osredotoča na tehnike analiziranja podatkov. | [lekcija](4-Data-Science-Lifecycle/15-analyzing/README.md) | [Jasmine](https://twitter.com/paladique) |
+| 16 | Komuniciranje | [Življenjski cikel](4-Data-Science-Lifecycle/README.md) | Ta faza življenjskega cikla podatkovne znanosti se osredotoča na predstavitev vpogledov iz podatkov na način, ki odločevalcem olajša njihovo razumevanje. | [lekcija](4-Data-Science-Lifecycle/16-communication/README.md) | [Jalen](https://twitter.com/JalenMcG) |
 | 17 | Podatkovna znanost v oblaku | [Podatki v oblaku](5-Data-Science-In-Cloud/README.md) | Ta sklop lekcij predstavlja podatkovno znanost v oblaku in njene prednosti. | [lekcija](5-Data-Science-In-Cloud/17-Introduction/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) in [Maud](https://twitter.com/maudstweets) |
-| 18 | Podatkovna znanost v oblaku | [Podatki v oblaku](5-Data-Science-In-Cloud/README.md) | Učenje modelov z uporabo orodij z malo programiranja. |[lekcija](5-Data-Science-In-Cloud/18-Low-Code/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) in [Maud](https://twitter.com/maudstweets) |
+| 18 | Podatkovna znanost v oblaku | [Podatki v oblaku](5-Data-Science-In-Cloud/README.md) | Učenje modelov z orodji Low Code. |[lekcija](5-Data-Science-In-Cloud/18-Low-Code/README.md) | [Tiffany](https://twitter.com/TiffanySouterre) in [Maud](https://twitter.com/maudstweets) |
 | 19 | Podatkovna znanost v oblaku | [Podatki v oblaku](5-Data-Science-In-Cloud/README.md) | Nameščanje modelov z orodjem Azure Machine Learning Studio. | [lekcija](5-Data-Science-In-Cloud/19-Azure/README.md)| [Tiffany](https://twitter.com/TiffanySouterre) in [Maud](https://twitter.com/maudstweets) |
-| 20 | Podatkovna znanost v praksi | [V praksi](6-Data-Science-In-Wild/README.md) | Projekti, ki temeljijo na podatkovni znanosti v resničnem svetu. | [lekcija](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
+| 20 | Podatkovna znanost v praksi | [V praksi](6-Data-Science-In-Wild/README.md) | Projekti iz resničnega sveta, ki temeljijo na podatkovni znanosti. | [lekcija](6-Data-Science-In-Wild/20-Real-World-Examples/README.md) | [Nitya](https://twitter.com/nitya) |
 
 ## GitHub Codespaces
 
-Za odpiranje tega vzorčnega projekta v okolju Codespace sledite tem korakom:
+Za odpiranje tega vzorca v okolju Codespace upoštevajte te korake:
+
 1. Kliknite spustni meni Code in izberite možnost Open with Codespaces.
 2. Na dnu podokna izberite + New codespace.
-Za več informacij si oglejte [dokumentacijo GitHub](https://docs.github.com/en/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository#creating-a-codespace).
+Več informacij najdete v [dokumentaciji za GitHub](https://docs.github.com/en/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository#creating-a-codespace).
 
 ## VSCode Remote - Containers
-Sledite tem korakom, da odprete to skladišče v vsebniku z lokalnim računalnikom in VSCode ter razširitvijo VS Code Remote - Containers:
 
-1. Če razvojni vsebnik uporabljate prvič, se prepričajte, da vaš sistem izpolnjuje predpogoje (npr. da je nameščen Docker), navedene v [dokumentaciji za začetek](https://code.visualstudio.com/docs/devcontainers/containers#_getting-started).
+Če želite ta repozitorij odpreti v vsebniku z lokalnim računalnikom in VSCode ter razširitvijo VS Code Remote - Containers, upoštevajte te korake:
 
-To skladišče lahko uporabite tako, da ga odprete v izoliranem nosilcu Docker:
-
-**Opomba**: V ozadju bo uporabljen ukaz Remote-Containers: **Clone Repository in Container Volume...**, ki izvorno kodo klonira v nosilec Docker namesto v lokalni datotečni sistem. [Nosilci](https://docs.docker.com/storage/volumes/) so priporočeni način za ohranjanje podatkov vsebnika.
-
-Lahko pa odprete lokalno klonirano ali preneseno različico skladišča:
-
-- Klonirajte to skladišče v lokalni datotečni sistem.
-- Pritisnite F1 in izberite ukaz **Remote-Containers: Open Folder in Container...**.
-- Izberite klonirano kopijo te mape, počakajte, da se vsebnik zažene, in preizkusite.
+Uporabite razširitvi Python in Jupyter za VS Code z okoljem iz [vodnika za namestitev](INSTALLATION.md). Ta repozitorij ne vključuje konfiguracije `.devcontainer` . Če ustvarite vsebnik po meri, namestite enak profil odvisnosti za tečaj in ga preverite, preden ga uporabite z udeleženci; že samo odpiranje repozitorija v vsebniku še ne namesti tečaja.
 
 ## Dostop brez povezave
 
-To dokumentacijo lahko uporabljate brez povezave z orodjem [Docsify](https://docsify.js.org/#/). Razvejite to skladišče, [namestite Docsify](https://docsify.js.org/#/quickstart) v lokalni računalnik, nato v korenski mapi tega skladišča vnesite `docsify serve`. Spletno mesto bo na voljo na vratih 3000 v vašem lokalnem gostitelju: `localhost:3000`.
+To dokumentacijo lahko lokalno strežete z orodjem [Docsify](https://docsify.js.org/#/). Klonirajte repozitorij, [namestite Docsify](https://docsify.js.org/#/quickstart)in nato iz korenske mape zaženite `docsify serve` ter odprite `http://localhost:3000`. Sredstva CDN, videoposnetki, zunanji nabori podatkov in vaje v oblaku še vedno zahtevajo internetno povezavo. Nameščene knjižnice Python in priložene nabore podatkov lahko uporabljate brez povezave; izbrane dejavnosti preizkusite pred izvedbo tečaja brez povezave.
 
-> Upoštevajte, da Docsify ne upodablja zvezkov, zato zvezek zaženite ločeno v VS Code z jedrom Python.
+> Upoštevajte, da Docsify ne prikazuje zvezkov, zato jih morate, kadar jih želite zagnati, odpreti ločeno v VS Code z jedrom Python.
 
 ### Izvoz učnega načrta v PDF
 
-Z Node.js 22.12 ali novejšo različico zaženite te ukaze iz korenske mape skladišča:
+Z Node.js 22.12 ali novejšo različico zaženite te ukaze iz korenske mape repozitorija:
 
 ```sh
 npm ci
 npm run convert
 ```
 
-Vzdrževalnik [`md-to-pdf`](https://github.com/simonhaenisch/md-to-pdf)
-upodabljalnik uporablja Puppeteer za ustvarjanje `pdf/readme.pdf`. Namestitev prenese Chrome za
-Testing, zato sta potrebna dostop do interneta in [sistemske odvisnosti za Chrome](https://pptr.dev/guides/system-requirements).
-Če želite namesto tega uporabiti že nameščen združljiv Chrome, nastavite
+Vzdrževani [`md-to-pdf`](https://github.com/simonhaenisch/md-to-pdf) upodabljalnik
+za izdelavo uporablja Puppeteer `pdf/readme.pdf`. Namestitev prenese Chrome za
+preizkušanje, zato sta potrebna internetna povezava in [sistemske odvisnosti za Chrome](https://pptr.dev/guides/system-requirements)
+. Če želite namesto tega uporabiti že nameščen združljiv Chrome, nastavite
 `PUPPETEER_SKIP_DOWNLOAD=true` pred namestitvijo in
 `PUPPETEER_EXECUTABLE_PATH` na pot do njegove izvršne datoteke pred pretvorbo.
 
-`docsifytopdf.js` ostaja konfiguracijska datoteka: `contents` navaja datoteke stranske vrstice,
-katerih lokalne povezave Markdown se razširijo po vrsti; `pathToPublic` določa cilj
-PDF-ja; `pdfOptions` posreduje možnosti PDF za Puppeteer (vključno z robovi);
-`emulateMedia` izbere `print` ali `screen`. Slike Markdown in HTML, navedene glede na posamezno lekcijo,
-se razrešijo glede na vsako lekcijo, povezave med izvoženimi poglavji pa postanejo
-notranje povezave PDF-ja. Povezave do drugih lokalnih datotek se nanašajo na izvorno kopijo. Oddaljene
-slike zahtevajo dostop do interneta. Izvoz vključuje Markdown lekcij, ne pa zvezkov ali
+`docsifytopdf.js` ostane konfiguracijska datoteka: `contents` navaja datoteke stranske vrstice
+katerih lokalne povezave Markdown se razširijo po vrsti; `pathToPublic` izbere cilj
+PDF; `pdfOptions` posreduje možnosti PDF za Puppeteer, (vključno z robovi;);
+`emulateMedia` izbere `print` ali `screen`. Relativne povezave Markdown in HTML do slik
+se razrešijo glede na posamezno lekcijo, povezave med izvoženimi poglavji pa postanejo notranje povezave v
+PDF-ju. Povezave do drugih lokalnih datotek se nanašajo na lokalno kopijo repozitorija. Oddaljene
+slike zahtevajo internetno povezavo. Izvoz vključuje Markdown lekcij, ne pa zvezkov ali
 vtičnikov Docsify.
 
-Z `removeTemp: true` se vmesne datoteke ne zapišejo; nastavite ga na `false`, da
-poleg PDF-ja za pregled ohranite sestavljeni HTML. Če manjkajo lokalna poglavja
-ali slike, so uporabljene nepodprte možnosti konfiguracije ali pride do napak pri upodabljanju, se ukaz
-konča z neničelno izhodno kodo. Pretvarjajte samo zaupanja vredno vsebino skladišča:
-Markdown lahko vsebuje HTML, upodabljalnik pa skladišče za kratek čas streže lokalno.
+Z nastavitvijo `removeTemp: true`se ne ustvarijo vmesne datoteke; nastavite jo na `false` če želite
+ob PDF-ju ohraniti sestavljeni HTML za pregled. Če manjkajo lokalna poglavja
+ali slike, so uporabljene nepodprte možnosti konfiguracije ali pride do napak pri upodabljanju, se ukaz konča
+z izhodno kodo, ki ni enaka nič. Pretvarjajte samo zaupanja vredno vsebino repozitorija:
+Markdown lahko vsebuje HTML, upodabljalnik pa lokalno streže kopijo repozitorija za kratek čas.
 Če želite uporabiti drugo konfiguracijo, zaženite `npm run convert -- path/to/config.js`
-(vse konfigurirane poti ostanejo relativne glede na korensko mapo skladišča).
+(vse konfigurirane poti ostanejo relativne glede na korensko mapo repozitorija).
 
-Zaženite `npm run test:pdf` za ciljno usmerjene preizkuse adapterja in preizkus pretvorbe
-v PDF z resnično lokalno sliko. Ustvarjeni PDF-ji in ohranjene datoteke HTML so lokalni artefakti; ne
-pošiljajte jih v skladišče.
+Zaženite `npm run test:pdf` za namenske preizkuse prilagojevalnika in preizkus izdelave PDF-ja z lokalno sliko
+pretvorbe. Ustvarjeni PDF-ji in ohranjene datoteke HTML so lokalni artefakti; ne
+oddajte jih v repozitorij.
 
 ## Drugi učni načrti
 
@@ -258,9 +254,9 @@ Naša ekipa pripravlja tudi druge učne načrte! Oglejte si:
  
 ### Serija o generativni umetni inteligenci
 [![Generativna umetna inteligenca za začetnike](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Generativna UI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-[![Generativna UI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
-[![Generativna UI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
+[![Generativna umetna inteligenca (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
+[![Generativna umetna inteligenca (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
+[![Generativna umetna inteligenca (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
@@ -276,20 +272,27 @@ Naša ekipa pripravlja tudi druge učne načrte! Oglejte si:
 ---
  
 ### Serija Copilot
-[![Copilot za programiranje v paru z UI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot za programiranje v paru z umetno inteligenco](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot za C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Pustolovščina s Copilotom](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilotova pustolovščina](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ## Pomoč
 
-**Imate težave?** Oglejte si naš [vodnik za odpravljanje težav](TROUBLESHOOTING.md), kjer najdete rešitve za pogoste težave.
+**Imate težave?** Oglejte si naš [vodnik za odpravljanje težav](TROUBLESHOOTING.md) z rešitvami za pogoste težave.
 
-Če se zataknete ali imate kakršna koli vprašanja o ustvarjanju aplikacij z UI, se pridružite drugim udeležencem in izkušenim razvijalcem v razpravah o MCP. To je podporna skupnost, kjer so vprašanja dobrodošla, znanje pa se prosto deli.
+Za vprašanja o tečaju ali nastavitvi vprašajte v [namenskem kanalu Discord](https://aka.ms/foundry/discord).
+Če naletite na ponovljivo napako v lekciji ali vzorcu, [prijavite težavo](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+ter navedite lekcijo, korake in različice okolja; ne vključujte poverilnic ali zasebnih podatkov.
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+Ta učni načrt se osredotoča na podatkovno znanost in klasično strojno učenje. Če
+želite ločen uvod v generativno umetno inteligenco in Microsoft Foundry, nadaljujte s tečajem
+[Generativna umetna inteligenca za začetnike](https://github.com/microsoft/generative-ai-for-beginners).
+Naslednje povezave skupnosti so neobvezni viri za to razširitev:
 
-Če želite poslati povratne informacije o izdelku ali prijaviti napake med ustvarjanjem, obiščite:
+[![Discord za Microsoft Foundry](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
+
+Za povratne informacije o izdelku Microsoft Foundry obiščite:
 
 [![Forum za razvijalce Microsoft Foundry](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 

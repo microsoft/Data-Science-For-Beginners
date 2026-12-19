@@ -1,592 +1,575 @@
-# មគ្គុទេសក៍ដោះស្រាយបញ្ហា
+# មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា
 
-មគ្គុទេសក៍នេះផ្តល់ដំណោះស្រាយចំពោះបញ្ហាទូទៅដែលអ្នកអាចជួបប្រទៈនៅពេលធ្វើការជាមួយមេរៀន Data Science សម្រាប់អ្នកដើម។
+មគ្គុទ្ទេសក៍នេះផ្តល់ដំណោះស្រាយចំពោះបញ្ហាទូទៅដែលអ្នកអាចជួបប្រទះនៅពេលធ្វើការជាមួយកម្មវិធីសិក្សា Data Science for Beginners។
 
 ## តារាងមាតិកា
 
-- [បញ្ហា Python និង Jupyter](#បញ្ហា-python-និង-jupyter)
-- [បញ្ហា Package និង Dependency](#បញ្ហា-package-និង-dependency)
-- [បញ្ហា Jupyter Notebook](#បញ្ហា-jupyter-notebook)
-- [បញ្ហាកម្មវិធី Quiz](#បញ្ហាកម្មវិធី-quiz)
-- [បញ្ហា Git និង GitHub](#បញ្ហា-git-និង-github)
-- [បញ្ហា Docsify Documentation](#បញ្ហា-docsify-documentation)
-- [បញ្ហារបស់ Data និង File](#បញ្ហារបស់-data-និង-file)
-- [បញ្ហាសមត្ថភាព](#បញ្ហាសមត្ថភាព)
-- [ការទទួលបានជំនួយបន្ថែម](#ការទទួលបានជំនួយបន្ថែម)
+- [បញ្ហា Python និង Jupyter](#python-and-jupyter-issues)
+- [បញ្ហាកញ្ចប់ និងភាពអាស្រ័យ](#package-and-dependency-issues)
+- [បញ្ហា Jupyter Notebook](#jupyter-notebook-issues)
+- [បញ្ហាកម្មវិធីសំណួរ](#quiz-application-issues)
+- [បញ្ហា Git និង GitHub](#git-and-github-issues)
+- [បញ្ហាឯកសារ Docsify](#docsify-documentation-issues)
+- [បញ្ហាទិន្នន័យ និងឯកសារ](#data-and-file-issues)
+- [បញ្ហាដំណើរការ](#performance-issues)
+- [ទទួលបានជំនួយបន្ថែម](#getting-additional-help)
 
 ## បញ្ហា Python និង Jupyter
 
-### មិនឃើញ Python ឬ ជំនាន់មិនត្រឹមត្រូវ
+### រកមិនឃើញ Python ឬមានកំណែខុស
 
-**បញ្ហា:** `python: command not found` ឬ ជំនាន់ Python មិនត្រឹមត្រូវ
+**បញ្ហា:** `python: command not found` ឬកំណែ Python ខុស
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# ពិនិត្យ​ប្រភេទ Python
+# Check Python version
 python --version
 python3 --version
 
-# បើ python3 បានដំឡើងជា 'python3', បង្កើត alias
-# លើ macOS/Linux, បន្ថែមទៅ ~/.bashrc ឬ ~/.zshrc:
+# If Python 3 is installed as 'python3', create an alias
+# On macOS/Linux, add to ~/.bashrc or ~/.zshrc:
 alias python=python3
 alias pip=pip3
 
-# ឬ​ប្រើ python3 យ៉ាងបញ្ជាក់
+# Or use python3 explicitly
 python3 -m pip install jupyter
 ```
 
 **ដំណោះស្រាយសម្រាប់ Windows:**
-1. តម្លើង Python ពី [python.org](https://www.python.org/)
-2. នៅពេលតម្លើង សូមពិនិត្យ "Add Python to PATH"
-3. បើកបញ្ចាញបញ្ជា/Terminal ឡើងវិញ
 
-### បញ្ហាចាប់ផ្តើម Virtual Environment
+1. ដំឡើង Python ឡើងវិញពី [python.org](https://www.python.org/)
+2. ក្នុងអំឡុងពេលដំឡើង សូមធីក «Add Python to PATH»
+3. ចាប់ផ្តើមស្ថានីយរបស់អ្នកឡើងវិញ/ប្រអប់បញ្ចូលពាក្យបញ្ជា
 
-**បញ្ហា:** Virtual environment មិនអាចចាប់ផ្តើមបាន
+### បញ្ហាបើកដំណើរការបរិស្ថាននិម្មិត
+
+**បញ្ហា:** មិនអាចបើកដំណើរការបរិស្ថាននិម្មិតបានទេ
 
 **ដំណោះស្រាយ:**
 
 **Windows:**
-```bash
-# ប្រសិនបើអ្នកទទួលមានកំហុសគោលនយោបាយអនុវត្ត
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# បន្ទាប់មកបើកអ្នក
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# បញ្ចាក់ឲ្យបានថា script បើកដំណើរការអាចប្រតិបត្តិបាន
-chmod +x venv/bin/activate
 
-# បន្ទាប់មកបើកដំណើរការ
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**ตรวจสอบการเปิดใช้งาน:**
+**ផ្ទៀងផ្ទាត់ថាបានបើកដំណើរការ:**
+
 ```bash
-# បញ្ជាក់របស់អ្នកគួរតែបង្ហាញ (venv)
-# ពិនិត្យទីតាំង Python
-which python  # គួរតែចង្អុលទៅ venv
+# Your prompt should show (venv)
+# Check Python location
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### បញ្ហា Kernel Jupyter
+### បញ្ហា Jupyter Kernel
 
-**បញ្ហា:** "Kernel not found" ឬ "Kernel keeps dying"
+**បញ្ហា:** «រកមិនឃើញ Kernel» ឬ «Kernel ឈប់ដំណើរការម្តងហើយម្តងទៀត»
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# ដំឡើង kernel ថ្មី
+# Reinstall kernel
 python -m ipykernel install --user --name=datascience --display-name="Python (Data Science)"
 
-# ឬប្រើ kernel លំនាំដើម
+# Or use the default kernel
 python -m ipykernel install --user
 
-# ចាប់ផ្ដើម Jupyter ថ្មីម្តង
-jupyter notebook
+# Restart Jupyter
+jupyter lab
 ```
 
-**បញ្ហា:** ជំនាន់ Python មិនត្រឹមត្រូវនៅក្នុង Jupyter
+**បញ្ហា:** កំណែ Python ខុសនៅក្នុង Jupyter
 
 **ដំណោះស្រាយ:**
-```bash
-# តំឡើង Jupyter នៅក្នុងបរិបទវីរុសរបស់អ្នក
-source venv/bin/activate  # បើកដំណើរការជាមុន
-pip install jupyter ipykernel
 
-# ចុះឈ្មោះកណ្តុរពហុ
+```bash
+# Install Jupyter in your virtual environment
+source venv/bin/activate  # Activate first
+python -m pip install -r requirements.txt
+
+# Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 
-# នៅក្នុង Jupyter, ជ្រើស Kernel -> ប្ដូរកណ្តុរពហុ -> Python (venv)
+# In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## បញ្ហា Package និង Dependency
+## បញ្ហាកញ្ចប់ និងភាពអាស្រ័យ
 
-### បញ្ហា Import
+### កំហុសពេលនាំចូល
 
-**បញ្ហា:** `ModuleNotFoundError: No module named 'pandas'` (ឬ package ផ្សេង)
+**បញ្ហា:** `ModuleNotFoundError: No module named 'pandas'` (ឬកញ្ចប់ផ្សេងទៀត)
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# ប្រាកដថាបរិយាកាសពិតត្រូវបានបើកបរ
+# Ensure virtual environment is activated
 source venv/bin/activate  # macOS/Linux
-venv\Scripts\activate     # វីនដូ
+venv\Scripts\activate     # Windows
 
-# ដំឡើងផ្នែកបាក់កេសដែលខ្វះ
+# Install missing package
 pip install pandas
 
-# ដំឡើងផ្នែកបាក់កេសទូទៅទាំងអស់
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install all common packages
+python -m pip install -r requirements.txt
 
-# បញ្ជាក់ការដំឡើង
+# Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### បិទការតម្លើង Pip
+### ការដំឡើង Pip បរាជ័យ
 
-**បញ្ហា:** `pip install` បរាជ័យដោយសារមានបញ្ហារបស់ការអនុញ្ញាត
+**បញ្ហា:** `pip install` បរាជ័យដោយសារកំហុសសិទ្ធិប្រើប្រាស់
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# ប្រើទង់ដង់ --user
+# Use --user flag
 pip install --user package-name
 
-# ឬប្រើបរិយាកាសវត្ថុសូរ (ណែនាំ)
+# Or use virtual environment (recommended)
 python -m venv venv
 source venv/bin/activate
 pip install package-name
 ```
 
-**បញ្ហា:** `pip install` បរាជ័យដោយសារត្រូវបាន SSL certificate
+**បញ្ហា:** `pip install` បរាជ័យដោយសារកំហុសវិញ្ញាបនបត្រ SSL
+
+**ដំណោះស្រាយ:**
+
+ពិនិត្យម៉ោងប្រព័ន្ធ ការកំណត់ប្រូកស៊ី និងខ្សែសង្វាក់វិញ្ញាបនបត្រ។ ប្រសិនបើប្រើបណ្តាញដែលគ្រប់គ្រងដោយស្ថាប័ន សូមសួរអ្នកគ្រប់គ្រងអំពីការកំណត់កញ្ចប់ និងវិញ្ញាបនបត្រ CA ដែលបានអនុម័ត។ សូមទុកការផ្ទៀងផ្ទាត់វិញ្ញាបនបត្រឱ្យបើកដំណើរការ កុំប្រើ `--trusted-host` ដើម្បីរំលងការត្រួតពិនិត្យភាពជឿទុកចិត្តដែលបរាជ័យ។ កុំចម្លងអាសយដ្ឋានមតិព័ត៌មានឯកជន ឬព័ត៌មានសម្ងាត់ទៅក្នុងឯកសារវគ្គសិក្សា។
+
+### កំណែកញ្ចប់មានទំនាស់គ្នា
+
+**បញ្ហា:** កំណែកញ្ចប់មិនឆបគ្នា
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# បន្ទាន់សម័យ pip ជាមុនសិន
-python -m pip install --upgrade pip
-
-# សាកល្បងដំឡើងជាមួយម៉ាស៊ីនឧបត្ថម្ភដែលទុកចិត្តបាន (វិធីជួយបណ្តោះអាសន្ន)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
-
-### បញ្ហា Package មានជំនាន់ផ្ទុះ
-
-**បញ្ហា:** ជំនាន់ package មិនត្រូវគ្នា
-
-**ដំណោះស្រាយ:**
-
-```bash
-# បង្កើតបរិបទវើឌឺជាទំនើប
+# Create fresh virtual environment
 python -m venv venv-new
-source venv-new/bin/activate  # ឬ venv-new\Scripts\activate នៅលើប្រព័ន្ធប្រតិបត្តិការ Windows
+source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# ដំឡើងកញ្ចប់ជាមួយនឹងកំណែជាក់លាក់ ប្រសិនបើចាំបាច់
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# ឬអនុញ្ញាតឲ្យ pip បញ្ចេញទំនាក់ទំនងដែលត្រូវការ
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ## បញ្ហា Jupyter Notebook
 
 ### Jupyter មិនចាប់ផ្តើម
 
-**បញ្ហា:** ពាក្យបញ្ជា `jupyter notebook` មិនឃើញ
+**បញ្ហា:** `jupyter lab` រកមិនឃើញពាក្យបញ្ជា
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# ដំឡើង Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
-# ឬប្រើ python -m
-python -m jupyter notebook
-
-# បន្ថែមទៅ PATH ប្រសិនបើចាំបាច់ (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+# Or use python -m
+python -m jupyter lab
 ```
 
-### Notebook មិនផ្ទុក ឬ មិនរក្សាទុក
+### Notebook មិនផ្ទុក ឬរក្សាទុក
 
-**បញ្ហា:** "Notebook failed to load" ឬ បញ្ហាក្នុងការរក្សាទុក
+**បញ្ហា:** «Notebook មិនអាចផ្ទុកបាន» ឬមានកំហុសពេលរក្សាទុក
 
 **ដំណោះស្រាយ:**
 
-1. ពិនិត្យសិទ្ធិលើ File
+1. ពិនិត្យសិទ្ធិប្រើប្រាស់ឯកសារ
+
 ```bash
-# ត្រូវប្រាកដថាអ្នកមានសិទ្ធិសរសេរ
+# Make sure you have write permissions
 ls -l notebook.ipynb
-chmod 644 notebook.ipynb  # ប្រសិនបើត្រូវការ
+chmod 644 notebook.ipynb  # If needed
 ```
 
-2. ពិនិត្យការខូចខាតនៅលើ File
+2. ពិនិត្យមើលថាឯកសារខូចឬអត់
+
 ```bash
-# សាកល្បងបើកនៅកម្មវិធីកែសម្រួលអត្ថបទដើម្បីត្រួតពិនិត្យរចនាសម្ព័ន្ធ JSON
-# បញ្ចូលមាតិកាទៅកាន់សៀវភៅកំណត់ត្រាថ្មី ប្រសិនបើខូចខាត
+# Try opening in text editor to check JSON structure
+# Copy content to new notebook if corrupted
 ```
 
-3. សម្អាត cache Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. រក្សាទុកច្បាប់ចម្លងការងាររបស់អ្នក រួចបិទ និងបើក JupyterLab ឡើងវិញ។ ប្រសិនបើឯកសារខ្លួនវាមានទម្រង់ JSON មិនត្រឹមត្រូវ ការលុបឃ្លាំងសម្ងាត់កម្មវិធីរុករកនឹងមិនអាចជួសជុលវាបានទេ។ សូមប្រៀបធៀបវាជាមួយកំណែដើមនៅក្នុងឃ្លាំងដោយមិនសរសេរជាន់លើការងារដែលមិនទាន់បានរក្សាទុក។
 
-### Cell មិនអាចសម្រឹងបាន
+### ក្រឡាកូដមិនដំណើរការ
 
-**បញ្ហា:** Cell ឈរនៅ "In [*]" ឬ ប្រើពេលយូរ
+**បញ្ហា:** ក្រឡាជាប់គាំងនៅ «In [*]» ឬចំណាយពេលយូរខ្លាំង
 
 **ដំណោះស្រាយ:**
 
-1. **ដកចេញ kernel**: ចុចប៊ូតុង "Interrupt" ឬចុច `I, I`
-2. **ចាប់ផ្តើម kernel ម្តងទៀត**: របារទំព័រ Kernel → Restart
-3. **ពិនិត្យរក loop មិនចប់** ក្នុង code របស់អ្នក
-4. **សម្អាតចេញលទ្ធផល**: Cell → All Output → Clear
+1. **បញ្ឈប់ Kernel**: ចុចប៊ូតុង «Interrupt» ឬចុច `I, I`
+2. **ចាប់ផ្តើម Kernel ឡើងវិញ**: ម៉ឺនុយ Kernel → Restart
+3. **ពិនិត្យរករង្វិលជុំគ្មានទីបញ្ចប់** នៅក្នុងកូដរបស់អ្នក
+4. **សម្អាតលទ្ធផល**: Cell → All Output → Clear
 
-### ការបង្ហាញផ្ទាំងរេចតាមប្រព័ន្ធមិនបង្ហាញ
+### ក្រាហ្វមិនបង្ហាញ
 
-**បញ្ហា:** `matplotlib` បង្ហាញគូលនៅក្នុង notebook មិនបាន
+**បញ្ហា:** `matplotlib` ក្រាហ្វមិនបង្ហាញក្នុង notebook
 
 **ដំណោះស្រាយ:**
 
 ```python
-# បន្ថែមពាក្យបញ្ជាមន្តអោយនៅកំពូលសៀវភៅកំណត់ត្រា
+# Add magic command at the top of notebook
 %matplotlib inline
 
 import matplotlib.pyplot as plt
 
-# បង្កើតផ្លុក
+# Create plot
 plt.plot([1, 2, 3, 4])
-plt.show()  # បញ្ជាក់អោយហៅ show()
+plt.show()  # Make sure to call show()
 ```
 
-**ជម្រើសផ្សេងសម្រាប់ផ្ទាំងរេចតាមប្រព័ន្ធអន្តរកម្ម:**
+**ក្រាហ្វអន្តរកម្មជាជម្រើស:** ដំឡើង `ipympl` backend ដែលឆបគ្នានៅក្នុងបរិស្ថានរបស់អ្នក មុនពេលប្រើ magic ដែលមានសម្រាប់ notebook តែប៉ុណ្ណោះដូចខាងក្រោម។ ការត្រួតពិនិត្យស្តង់ដាររបស់វគ្គសិក្សាប្រើក្រាហ្វឋិតិវន្ត ហើយមិនត្រូវការវាទេ។
+
 ```python
-%matplotlib notebook
-# ឬ
 %matplotlib widget
 ```
 
-## បញ្ហាកម្មវិធី Quiz
+## បញ្ហាកម្មវិធីសំណួរ
 
-### ការតម្លើង npm បរាជ័យ
+### npm ci បរាជ័យ
 
-**បញ្ហា:** មានកំហុសនៅពេល `npm install`
+**បញ្ហា:** កំហុសកំឡុងពេល `npm ci`
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# សម្អាត cache npm
-npm cache clean --force
-
-# យក node_modules និង package-lock.json ចេញ
-rm -rf node_modules package-lock.json
-
-# ដំឡើងឡើងវិញ
-npm install
-
-# ប្រសិនបើនៅតែបរាជ័យ សូមសាកល្បងជាមួយ legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### កម្មវិធី Quiz មិនចាប់ផ្តើម
+រក្សាទុក lockfile ដែលបានដាក់បញ្ចូលក្នុងឃ្លាំង។ កុំលុបវា ឬប្រើ `--legacy-peer-deps` ដើម្បីលាក់បាំងភាពទាស់ទែងគ្នានៃភាពអាស្រ័យ។ ប្រសិនបើកំហុសពាក់ព័ន្ធនឹងការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ ឬបណ្តាញ សូមប្រើការកំណត់កញ្ចប់ដែលស្ថាប័នរបស់អ្នកបានអនុម័ត។ បញ្ចូលកំហុសពេញលេញ និងកំណែ runtime ក្នុងសំណើសុំជំនួយ ប៉ុន្តែត្រូវដក token និងព័ត៌មានលម្អិតអំពីម៉ាស៊ីនឯកជនចេញ។
+
+### កម្មវិធីសំណួរមិនចាប់ផ្តើម
 
 **បញ្ហា:** `npm run serve` បរាជ័យ
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# ពិនិត្យកំណែ Node.js
-node --version  # គួរតែជាកំណែ 12.x ឬខ្ពស់ជាងនេះ
+# Check Node.js version
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
-# ដំឡើងតម្រូវការឡើងវិញ
+# Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
-# សាកល្បងច្រកផ្សេងទៀត
-npm run serve -- --port 8081
+# Try different port
+npm run serve -- --port 5174
 ```
 
-### ច្រក (Port) មានការប្រើប្រាស់រួចហើយ
+### ច្រកកំពុងត្រូវបានប្រើរួច
 
-**បញ្ហា:** "Port 8080 is already in use"
+**បញ្ហា:** ច្រកលំនាំដើមរបស់កម្មវិធីសំណួរ គឺ 5173 កំពុងត្រូវបានប្រើរួច។
+
+**ដំណោះស្រាយ:** ប្រើអាសយដ្ឋានដែល Vite បង្ហាញ ព្រោះវាអាចជ្រើសច្រកផ្សេងទៀត ឬជ្រើសច្រកដែលមិនទាន់ប្រើដោយផ្ទាល់។ កុំបញ្ឈប់កម្មវិធីផ្សេងដែលមិនពាក់ព័ន្ធ គ្រាន់តែដើម្បីទំនេរច្រកមួយ។
+
+```bash
+# From quiz-app
+npm run serve -- --port 5174
+```
+
+### សំណួរមិនផ្ទុក ឬបង្ហាញទំព័រទទេ
+
+**បញ្ហា:** កម្មវិធីសំណួរផ្ទុកឡើង ប៉ុន្តែបង្ហាញទំព័រទទេ
 
 **ដំណោះស្រាយ:**
 
-```bash
-# ស្វែងរក និងបាញ់បណ្តាលដំណើរការនៅលើព្រលង់ 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# ឬប្រើព្រលង់ផ្សេងទៀត
-npm run serve -- --port 8081
-```
-
-### កម្មវិធី Quiz មិនផ្ទុក ឬ ទំព័របង្ហាញទទេ
-
-**បញ្ហា:** កម្មវិធី Quiz ផ្ទុកប៉ុន្តែនៅទំព័រទទេ
-
-**ដំណោះស្រាយ:**
-
-1. ពិនិត្យ console របស់ browser សម្រាប់កំហុស (F12)
-2. សម្អាត cache និង cookies របស់ browser
-3. សាក browser ផ្សេងទៀត
-4. ធានាបានថា JavaScript បានបើក
-5. ពិនិត្យថាមិនមានកម្មវិធីរារាំងផ្សាយពាណិជ្ជកម្ម (ad blocker) រារាំង
+1. ពិនិត្យកំហុសនៅក្នុងកុងសូលកម្មវិធីរុករក (F12)
+2. សម្អាតឃ្លាំងសម្ងាត់ និងខូគីរបស់កម្មវិធីរុករក
+3. សាកល្បងកម្មវិធីរុករកផ្សេង
+4. ប្រាកដថា JavaScript បានបើកដំណើរការ
+5. ពិនិត្យមើលថាកម្មវិធីទប់ស្កាត់ការផ្សាយពាណិជ្ជកម្មរំខានឬអត់
 
 ```bash
-# សាងសង់កម្មវិធីឡើងវិញ
+# Rebuild the app
 npm run build
 npm run serve
 ```
 
 ## បញ្ហា Git និង GitHub
 
-### មិនកំណត់ស្គាល់ git
+### មិនស្គាល់ Git
 
 **បញ្ហា:** `git: command not found`
 
 **ដំណោះស្រាយ:**
 
 **Windows:**
-- តម្លើង Git ពី [git-scm.com](https://git-scm.com/)
-- បើក terminal ម្តងទៀតបន្ទាប់ពីតម្លើង
+
+- ដំឡើង Git ពី [git-scm.com](https://git-scm.com/)
+- ចាប់ផ្តើមស្ថានីយឡើងវិញបន្ទាប់ពីដំឡើង
 
 **macOS:**
 
-> **ចំណាំ:** ប្រសិនបើអ្នកមិនមាន Homebrew ត្រូវធ្វើតាមការណែនាំនៅ [https://brew.sh/](https://brew.sh/) ដើម្បីតម្លើងជាមុន។
+> **ចំណាំ:** ប្រសិនបើអ្នកមិនទាន់បានដំឡើង Homebrew ទេ សូមធ្វើតាមការណែនាំនៅ [https://brew.sh/](https://brew.sh/) ដើម្បីដំឡើងវាជាមុន។
+
 ```bash
-# ដំឡើងតាមរយៈ Homebrew
+# Install via Homebrew
 brew install git
 
-# ឬដំឡើងឧបករណ៍បញ្ជារបន្ទាត់ Xcode
+# Or install Xcode Command Line Tools
 xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### ការចម្លង clone បរាជ័យ
+### ការក្លូនបរាជ័យ
 
-**បញ្ហា:** `git clone` បរាជ័យដោយសារការផ្ទៀងផ្ទាត់មិនបាន
+**បញ្ហា:** `git clone` បរាជ័យដោយសារកំហុសផ្ទៀងផ្ទាត់អត្តសញ្ញាណ
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# ប្រើ URL HTTPS
+# Use HTTPS URL
 git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 
-# ប្រសិនបើអ្នកបានបើក 2FA នៅលើ GitHub សូមប្រើ Personal Access Token
-# បង្កើត token នៅ: https://github.com/settings/tokens
-# ប្រើ token ជាពាក្យសម្ងាត់នៅពេលដែលត្រូវបានស្នើសុំ
+# If you have 2FA enabled on GitHub, use Personal Access Token
+# Create token at: https://github.com/settings/tokens
+# Use token as password when prompted
 ```
 
-### សិទ្ធិដាក់បដិសេធ (publickey)
+### បដិសេធសិទ្ធិចូលប្រើ (publickey)
 
-**បញ្ហា:** ការផ្ទៀងផ្ទាត់សោ SSH បរាជ័យ
+**បញ្ហា:** ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណតាម SSH key បរាជ័យ
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# បង្កើតកូនសោ SSH
+# Generate SSH key
 ssh-keygen -t ed25519 -C "your_email@example.com"
 
-# បញ្ចូលកូនសោទៅ ssh-agent
+# Add key to ssh-agent
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 
-# បន្ថែមកូនសោសាធារណៈទៅ GitHub
-# ចម្លងកូនសោៈ cat ~/.ssh/id_ed25519.pub
-# បន្ថែមនៅ៖ https://github.com/settings/keys
+# Add public key to GitHub
+# Copy key: cat ~/.ssh/id_ed25519.pub
+# Add at: https://github.com/settings/keys
 ```
 
-## បញ្ហា Docsify Documentation
+## បញ្ហាឯកសារ Docsify
 
-### ពាក្យបញ្ជា Docsify មិនឃើញ
+### រកមិនឃើញពាក្យបញ្ជា Docsify
 
 **បញ្ហា:** `docsify: command not found`
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# ដំឡើងជាសកល
+# Install globally
 npm install -g docsify-cli
 
-# ប្រសិនបើមានកំហុសសិទ្ធិលើ macOS/Linux
+# If permission error on macOS/Linux
 sudo npm install -g docsify-cli
 
-# ផ្ទៀងផ្ទាត់ការដំឡើង
+# Verify installation
 docsify --version
 
-# ប្រសិនបើនៅតែមិនបានរកឃើញ ចូរបន្ថែមផ្លូវ npm ជាសកល
-# រកផ្លូវ npm ជាសកល
+# If still not found, add npm global path
+# Find npm global path
 npm config get prefix
 
-# បន្ថែមទៅ PATH (បន្ថែមចូលក្នុង ~/.bashrc ឬ ~/.zshrc)
+# Add to PATH (add to ~/.bashrc or ~/.zshrc)
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### ការរចនាឯកសារ មិនផ្ទុក
+### ឯកសារមិនផ្ទុក
 
-**បញ្ហា:** Docsify ប្រើប្រាស់បាន ប៉ុន្តែមាតិកាមិនផ្ទុក
+**បញ្ហា:** Docsify បង្ហាញឯកសារ ប៉ុន្តែខ្លឹមសារមិនផ្ទុក
 
 **ដំណោះស្រាយ:**
 
 ```bash
-# ការធានាថាអ្នកនៅក្នុងឫសកន្លែងបញ្ជូន
+# Ensure you're in the repository root
 cd Data-Science-For-Beginners
 
-# ពិនិត្យមើលសម្រាប់ index.html
+# Check for index.html
 ls index.html
 
-# បម្រើជាមួយព័រត់ជាក់លាក់
+# Serve with specific port
 docsify serve --port 3000
 
-# ពិនិត្យមើលកុងសូលកម្មវិធីរុករកសម្រាប់កំហុស (F12)
+# Check browser console for errors (F12)
 ```
 
 ### រូបភាពមិនបង្ហាញ
 
-**បញ្ហា:** រូបភាពបង្ហាញការខូចខាត
+**បញ្ហា:** រូបភាពបង្ហាញរូបតំណាងតំណខូច
 
 **ដំណោះស្រាយ:**
 
-1. ពិនិត្យវិថីរូបភាពគឺជាវិថីនិបាត
-2. ធានាថារូបភាពមាននៅក្នុងធរណីមួយ
-3. សម្អាត cache របស់ browser
-4. ពិនិត្យឱ្យប្រាកដថាគ្មានកំហុសនៅក្នុងបន្ថែមទីបញ្ចូលឯកសារ (case-sensitive នៅលើប្រព័ន្ធខ្លះ)
+1. ពិនិត្យថាផ្លូវទៅកាន់រូបភាពជាផ្លូវធៀប
+2. ប្រាកដថាឯកសាររូបភាពមាននៅក្នុងឃ្លាំង
+3. សម្អាតឃ្លាំងសម្ងាត់កម្មវិធីរុករក
+4. ផ្ទៀងផ្ទាត់ថាកន្ទុយឯកសារត្រូវគ្នា (ប្រព័ន្ធខ្លះប្រកាន់អក្សរធំតូចខុសគ្នា)
 
-## បញ្ហារបស់ Data និង File
+## បញ្ហាទិន្នន័យ និងឯកសារ
 
-### កំហុសមិនឃើញ File
+### កំហុសរកមិនឃើញឯកសារ
 
-**បញ្ហា:** `FileNotFoundError` ពេលដំណើរការទិន្នន័យ
+**បញ្ហា:** `FileNotFoundError` នៅពេលផ្ទុកទិន្នន័យ
 
 **ដំណោះស្រាយ:**
 
 ```python
 import os
 
-# ពិនិត្យថាតើថតកំពុងធ្វើការបច្ចុប្បន្ន
+# Check current working directory
 print(os.getcwd())
 
-# ប្រើផ្លូវដាច់ដោយឡែក
+# Use absolute path
 data_path = os.path.join(os.getcwd(), 'data', 'filename.csv')
 df = pd.read_csv(data_path)
 
-# ឬប្រើផ្លូវទាក់ទងពីទីតាំងសៀវភៅសរសេរ
+# Or use relative path from notebook location
 df = pd.read_csv('../data/filename.csv')
 
-# ផ្ទៀងផ្ទាត់ឯកសារមាននៅ
+# Verify file exists
 print(os.path.exists('data/filename.csv'))
 ```
 
-### កំហុសអាន CSV
+### កំហុសពេលអាន CSV
 
-**បញ្ហា:** កំហុសនៅពេលអានឯកសារ CSV
+**បញ្ហា:** កំហុសពេលអានឯកសារ CSV
 
 **ដំណោះស្រាយ:**
 
 ```python
 import pandas as pd
 
-# ព្យាយាមការបង្កូតផ្សេងៗ
+# Try different encodings
 df = pd.read_csv('file.csv', encoding='utf-8')
-# ឬ
+# or
 df = pd.read_csv('file.csv', encoding='latin-1')
-# ឬ
+# or
 df = pd.read_csv('file.csv', encoding='ISO-8859-1')
 
-# គ្រប់គ្រងតម្លៃដែលបាត់បង់
+# Handle missing values
 df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 
-# បញ្ជាក់អថេរបំបែក ប្រសិនបើមិនមែនជាក្បៀសកុម្ភៈ
+# Specify delimiter if not comma
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### កំហុសម៉ឺម៉ូរីជាមួយឯកសារច្រើន
+### កំហុសអង្គចងចាំជាមួយសំណុំទិន្នន័យធំ
 
-**បញ្ហា:** `MemoryError` ពេលដំណើរការឯកសារធំ
+**បញ្ហា:** `MemoryError` នៅពេលផ្ទុកឯកសារធំ
 
 **ដំណោះស្រាយ:**
 
 ```python
-# អានជាផ្នែកៗ
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # ដំណើរការផ្នែក
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
-# ឬអានតែជួរឈរពិសេសប៉ុណ្ណោះ
+# Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 
-# ប្រើប្រភេទទិន្នន័យដែលមានប្រសិទ្ធភាពច្រើនជាង
+# Use more efficient data types
 df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 ```
 
-## បញ្ហាសមត្ថភាព
+## បញ្ហាដំណើរការ
 
-### សមត្ថភាព Notebook យឺត
+### ដំណើរការ Notebook យឺត
 
-**បញ្ហា:** Notebook ធ្វើការយឺតខ្លាំង
+**បញ្ហា:** Notebook ដំណើរការយឺតខ្លាំង
 
 **ដំណោះស្រាយ:**
 
-1. **ចាប់ផ្តើម kernel ម្តងទៀត និងសម្អាតលទ្ធផល**
+1. **ចាប់ផ្តើម Kernel ឡើងវិញ និងសម្អាតលទ្ធផល**
    - Kernel → Restart & Clear Output
 
-2. **បិទ notebooks ដែលមិនប្រើប្រាស់**
+2. **បិទ notebook ដែលមិនប្រើ**
 
-3. **បង្កើនប្រសិទ្ធភាព code:**
+3. **បង្កើនប្រសិទ្ធភាពកូដ:**
+
 ```python
-# ប្រើប្រតិបត្តិការវិចទ័រជំនួសការលោត
-# អាក្រក់:
+# Use vectorized operations instead of loops
+# Bad:
 result = []
 for x in data:
     result.append(x * 2)
 
-# ល្អ:
-result = data * 2  # វិចទ័រកម្ម NumPy/Pandas
+# Good:
+result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **យកតែទិន្នន័យគំរូពី dataset ធំៗ:**
+4. **យកសំណាកពីសំណុំទិន្នន័យធំ:**
+
 ```python
-# ធ្វើការជាមួយ​គំរូក្នុងអំឡុងពេលអភិវឌ្ឍន៍
-df_sample = df.sample(n=1000)  # ឬ df.head(1000)
+# Work with sample during development
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Browser ធ្លាក់ឬមិនចាប់ផ្តើមបាន
+### កម្មវិធីរុករកគាំង
 
-**បញ្ហា:** Browser ធ្លាក់ ឬមិនប្រតិបត្តិការក្នុងលក្ខខណ្ឌល្អ
+**បញ្ហា:** កម្មវិធីរុករកគាំង ឬឈប់ឆ្លើយតប
 
 **ដំណោះស្រាយ:**
 
-1. បិទផ្ទាំងបើកមិនប្រើប្រាស់
-2. សម្អាត cache របស់ browser
-3. បង្កើនម៉ឺម៉ូរី browser (Chrome: `chrome://settings/system`)
-4. ប្រើ JupyterLab ជំនួស:
+1. បិទផ្ទាំងដែលមិនប្រើ
+2. សម្អាតឃ្លាំងសម្ងាត់កម្មវិធីរុករក
+3. បង្កើនអង្គចងចាំកម្មវិធីរុករក (Chrome៖ `chrome://settings/system`)
+4. ប្រើ JupyterLab ជំនួសវិញ៖
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## ការទទួលបានជំនួយបន្ថែម
+## ទទួលបានជំនួយបន្ថែម
 
-### មុនសុំជំនួយ
+### មុនពេលស្នើសុំជំនួយ
 
-1. សូមពិនិត្យមើលមគ្គុទេសក៍ដោះស្រាយបញ្ហានេះ
-2. ស្វែងរកនៅ [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. ពិនិត្យឯកសារ [INSTALLATION.md](INSTALLATION.md) និង [USAGE.md](USAGE.md)
-4. សាកសួរពាក្យកំហុសនៅលើអ៊ីនធើណេត
+1. ពិនិត្យមើលមគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហានេះ
+2. ស្វែងរក [បញ្ហានៅលើ GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. ពិនិត្យមើល [INSTALLATION.md](INSTALLATION.md) និង [USAGE.md](USAGE.md)
+4. សាកល្បងស្វែងរកសារកំហុសតាមអ៊ីនធឺណិត
 
-### របៀបសុំជំនួយ
+### របៀបស្នើសុំជំនួយ
 
-ពេលបង្កើតបញ្ហា ឬសុំជំនួយ សូមបញ្ចូល:
+នៅពេលបង្កើតបញ្ហា ឬស្នើសុំជំនួយ សូមបញ្ចូលព័ត៌មានដូចខាងក្រោម៖
 
-1. **ប្រព័ន្ធប្រតិបត្តិការ**: Windows, macOS, ឬ Linux (ចុះដឹងប្រភេទ)
-2. **ជំនាន់ Python**: រត់ `python --version`
-3. **សារកំហុស**: ចម្លងសារបញ្ហាពេញលេញ
-4. **ជំហានដែលបានធ្វើ**: ការប្រតិបត្តិមុនកើតកំហុស
-5. **អ្វីដែលបានសាកល្បង**: ដំណោះស្រាយដែលអ្នកបានព្យាយាមរួច
+1. **ប្រព័ន្ធប្រតិបត្តិការ**: Windows, macOS ឬ Linux (ការចែកចាយមួយណា)
+2. **កំណែ Python**: ដំណើរការ `python --version`
+3. **សារកំហុស**: ចម្លងសារកំហុសទាំងមូល
+4. **ជំហានដើម្បីបង្កើតបញ្ហាឡើងវិញ**: អ្វីដែលអ្នកបានធ្វើមុនពេលកំហុសកើតឡើង
+5. **អ្វីដែលអ្នកបានសាកល្បង**: ដំណោះស្រាយដែលអ្នកបានសាកល្បងរួចហើយ
 
 **ឧទាហរណ៍:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,27 +577,26 @@ jupyter lab
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### ប្រភពធនធានសហគមន៍
+### ធនធានសហគមន៍
 
-- **GitHub Issues**: [បង្កើតបញ្ហា](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [ចូលរួមសហគមន៍](https://aka.ms/ds4beginners/discord)
-- **Discussions**: [ការ​ពិភាក្សា GitHub](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [កន្លែងសួរសំណួរ Q&A](https://docs.microsoft.com/answers/)
+- **បញ្ហានៅលើ GitHub**: [រាយការណ៍កំហុសដែលអាចបង្កើតឡើងវិញបានក្នុងមេរៀន ឬឧទាហរណ៍](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [សួរសំណួរអំពីវគ្គសិក្សា ឬការដំឡើងនៅក្នុងឆានែលដែលបានកំណត់](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [វេទិកាសំណួរ និងចម្លើយ](https://docs.microsoft.com/answers/)
 
 ### ឯកសារពាក់ព័ន្ធ
 
-- [INSTALLATION.md](INSTALLATION.md) - មគ្គុទេសក៍ដំឡើង
-- [USAGE.md](USAGE.md) - របៀបប្រើប្រាស់មេរៀន
-- [CONTRIBUTING.md](CONTRIBUTING.md) - របៀបចូលរួម
-- [README.md](README.md) - ពត៌មានសង្ខេបគម្រោង
+- [INSTALLATION.md](INSTALLATION.md) - ការណែនាំអំពីការដំឡើង
+- [USAGE.md](USAGE.md) - របៀបប្រើកម្មវិធីសិក្សា
+- [CONTRIBUTING.md](CONTRIBUTING.md) - របៀបចូលរួមចំណែក
+- [README.md](README.md) - ទិដ្ឋភាពទូទៅនៃគម្រោង
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ**៖
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ បើទោះបីយើងខិតខំកទ្រឹងភាពត្រឹមត្រូវ ក៏ដោយ សូមជ្រាបថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុសឬមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសា​ដើមគួរត្រូវបានគិតថាជាឯកសារដែលមានភាពអប់រំខ្ពស់បំផុត។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើការបកប្រែដោយអ្នកជំនាញមនុស្សវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំនឹងឬការបោះពុម្ពអត់ត្រឹមត្រូវណាមួយដែលកើតឡើងពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

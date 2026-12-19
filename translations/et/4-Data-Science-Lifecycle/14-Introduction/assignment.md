@@ -1,27 +1,34 @@
-# Andmehulga hindamine
+# Andmestiku hindamine
 
-Klient on pöördunud teie meeskonna poole, et uurida taksoklientide hooajalisi kulutamisharjumusi New Yorgis.
+Klient pöördus teie meeskonna poole palvega uurida New Yorgi taksokliendi hooajalisi kulutamisharjumusi.
 
-Nad tahavad teada: **Kas New Yorgi kollase takso reisijad annavad talvel või suvel juhile rohkem jootraha?**
+Nad tahavad teada: **Kas New Yorgi kollaste taksode reisijad jätavad juhtidele talvel või suvel rohkem jootraha?**
 
-Teie meeskond on andmeteaduse elutsükli [Kogumise](Readme.md#Capturing) etapis ja teie vastutate andmehulga käsitlemise eest. Teile on antud märkmik ja [andmed](../../../../data/taxi.csv), mida uurida.
+Teie meeskond on andmeteaduse elutsükli [andmete kogumise](README.md#capturing) etapis ning teie ülesanne on andmestikuga tegeleda. Teile on antud märkmik ja [andmed](../../../../data/taxi.csv) uurimiseks.
 
-Selles kataloogis on [märkmik](notebook.ipynb), mis kasutab Pythoni, et laadida kollase takso sõiduandmeid [NYC Taxi & Limousine Commission](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets) andmebaasist. Samuti saate taksoandmete faili avada tekstiredaktoris või tabelarvutustarkvaras nagu Excel.
+Selles kataloogis on [märkmik](notebook.ipynb) mis kasutab Pythoni kollaste taksode sõiduandmete laadimiseks allikast [NYC Taxi & Limousine Commission](https://learn.microsoft.com/azure/open-datasets/dataset-taxi-yellow).
+Taksiandmete faili saate avada ka tekstiredaktoris või tabelarvutustarkvaras, näiteks Excelis.
 
 ## Juhised
 
-- Hinnake, kas selle andmehulga andmed aitavad küsimusele vastata.
-- Uurige [NYC Open Data kataloogi](https://data.cityofnewyork.us/browse?sortBy=most_accessed&utf8=%E2%9C%93). Leidke täiendav andmehulk, mis võiks olla kasulik kliendi küsimusele vastamiseks.
-- Koostage 3 küsimust, mida küsiksite kliendilt, et saada probleemist paremini aru ja selgitusi.
+- Hinnake, kas selle andmestiku andmed aitavad küsimusele vastata.
+- Tutvuge [NYC Open Data kataloogiga](https://data.cityofnewyork.us/browse). Tuvastage täiendav andmestik, mis võiks aidata kliendi küsimusele vastata.
+- Kirjutage kolm küsimust, mida esitaksite kliendile probleemi täpsustamiseks.
 
-Lisainformatsiooni andmete kohta leiate [andmehulga sõnastikust](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) ja [kasutusjuhendist](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf).
+Vaadake [andmesõnastikku](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) ja [kasutusjuhendit](https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) lisateabe saamiseks.
 
 ## Hindamiskriteeriumid
 
-Silmapaistev | Piisav | Vajab parandamist  
---- | --- | ---
+| Kriteerium | Suurepärane | Piisav | Vajab parandamist |
+| --- | --- | --- | --- |
+| Andmete sobivus | Kontrollib kuupäevi, ühikuid, puuduvaid väärtusi ja 200-realist valimit; eristab seda valimit kõigist NYC sõitudest. Selgitab, et registreeritud jootrahad ei hõlma sularahas antud jootraha. | Kontrollib kuupäevi ja asjakohaseid veerge; toob välja vähemalt ühe piirangu. | Eeldab kontrollimata, et valim esindab kõiki sõite. |
+| Täiendavad tõendid | Viitab täiendavale andmestikule ning selgitab selle ühendusvõtmeid, katvust ja seda, kuidas see aitaks küsimusele vastata. | Tuvastab asjakohase andmestiku ja selgitab selle otstarvet. | Ei esita allikat või seost küsimusega. |
+| Sidusrühma küsimused | Esitab kolm eri küsimust, mis käsitlevad mõiste „rohkem” tähendust (summa või protsendina), sihtrühma/, ajavahemikku ja kavandatavat otsust. | Esitab kolm asjakohast küsimust, mis osaliselt kattuvad. | Esitab vähem kui kolm asjakohast küsimust. |
+| Järeldus | Põhjendab, kas on vaja täiendavaid tõendeid, väitmata, et hooajalisusel on põhjuslik mõju. | Esitab järelduse koos piirangu kirjeldusega. | Väidab põhjendamatult, kummal aastaajal jäetakse rohkem jootraha. |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

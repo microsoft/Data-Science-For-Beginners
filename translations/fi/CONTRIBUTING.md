@@ -1,94 +1,102 @@
-# Osallistuminen Data Science for Beginners -projektiin
+# Osallistuminen Data Science for Beginners -opetussuunnitelmaan
 
-Kiitos kiinnostuksestasi osallistua Data Science for Beginners -opetussuunnitelmaan! Otamme mielellämme vastaan yhteisön panoksia.
+Kiitos, että olet kiinnostunut osallistumaan Data Science for Beginners -opetussuunnitelman kehittämiseen! Yhteisön panos on tervetullutta.
 
 ## Sisällysluettelo
 
-- [Toimintaohjeet](../..)
-- [Kuinka voin osallistua?](../..)
-- [Aloittaminen](../..)
-- [Osallistumisohjeet](../..)
-- [Pull Request -prosessi](../..)
-- [Tyyliohjeet](../..)
-- [Osallistujan lisenssisopimus](../..)
+- [Toimintaohjeet](#code-of-conduct)
+- [Miten voin osallistua?](#how-can-i-contribute)
+- [Aloittaminen](#getting-started)
+- [Osallistumisohjeet](#contribution-guidelines)
+- [Pull request -prosessin vaiheet](#pull-request-process)
+- [Tyyliä koskevat ohjeet](#style-guidelines)
+- [Avustajan lisenssisopimus](#contributor-license-agreement)
 
 ## Toimintaohjeet
 
-Tämä projekti on omaksunut [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-Lisätietoja saat [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) -sivulta
-tai ottamalla yhteyttä [opencode@microsoft.com](mailto:opencode@microsoft.com), jos sinulla on kysymyksiä tai kommentteja.
+Tässä projektissa noudatetaan [Microsoftin avoimen lähdekoodin toimintaohjeita](https://opensource.microsoft.com/codeofconduct/).
+Lisätietoja on [toimintaohjeiden UKK:ssa](https://opensource.microsoft.com/codeofconduct/faq/)
+tai ota yhteyttä osoitteeseen [opencode@microsoft.com](mailto:opencode@microsoft.com) jos sinulla on muita kysymyksiä tai kommentteja.
 
-## Kuinka voin osallistua?
+## Miten voin osallistua?
 
-### Virheiden raportointi
+### Virheistä ilmoittaminen
 
-Ennen kuin luot virheraportin, tarkista olemassa olevat ongelmat välttääksesi päällekkäisyyksiä. Kun luot virheraportin, sisällytä mahdollisimman paljon yksityiskohtia:
+Kurssia tai käyttöönottoa koskevat kysymykset voi esittää
+[asiaankuuluvalla Discord-kanavalla](https://aka.ms/foundry/discord).
+Jos kyseessä on toistettavissa oleva oppitunnin tai esimerkin virhe, tarkista ensin olemassa olevat
+[ongelmat](https://github.com/microsoft/Data-Science-For-Beginners/issues) päällekkäisten ilmoitusten välttämiseksi.
+Jos et ole varma, onko kyseessä virhe, kysy Discordissa ja kerro, mitä olet kokeillut.
+Kun teet virheilmoituksen, lisää siihen mahdollisimman paljon tietoja:
 
 - **Käytä selkeää ja kuvaavaa otsikkoa**
 - **Kuvaile tarkat vaiheet ongelman toistamiseksi**
-- **Anna konkreettisia esimerkkejä** (koodinpätkiä, kuvakaappauksia)
-- **Kuvaile havaittua käyttäytymistä ja odotuksiasi**
-- **Sisällytä ympäristötiedot** (käyttöjärjestelmä, Python-versio, selain)
+- **Anna konkreettisia esimerkkejä** (koodikatkelmia, kuvakaappauksia)
+- **Kuvaile havaitsemasi toiminta ja se, mitä odotit tapahtuvan**
+- **Kerro ympäristösi tiedot** (käyttöjärjestelmä, Python-versio, selain)
 
-### Parannusehdotusten tekeminen
+Älä sisällytä ilmoituksiin tai kuvakaappauksiin tunnistetietoja tai yksityisiä tietoja. Ilmoita epäillyistä
+tietoturva-aukosta luottamuksellisesti kohdassa [SECURITY.md](SECURITY.md).
+
+### Parannusehdotukset
 
 Parannusehdotukset ovat tervetulleita! Kun ehdotat parannuksia:
 
 - **Käytä selkeää ja kuvaavaa otsikkoa**
-- **Anna yksityiskohtainen kuvaus ehdotetusta parannuksesta**
-- **Selitä, miksi tämä parannus olisi hyödyllinen**
-- **Listaa vastaavia ominaisuuksia muissa projekteissa, jos sovellettavissa**
+- **Kuvaile ehdotettua parannusta yksityiskohtaisesti**
+- **Kerro, miksi tästä parannuksesta olisi hyötyä**
+- **Luettele vastaavat ominaisuudet muissa projekteissa, jos niitä on**
 
-### Dokumentaation parantaminen
+### Dokumentaatioon osallistuminen
 
-Dokumentaation parannukset ovat aina arvostettuja:
+Dokumentaation parannukset ovat aina tervetulleita:
 
 - **Korjaa kirjoitus- ja kielioppivirheet**
-- **Paranna selitysten selkeyttä**
+- **Selkeytä selityksiä**
 - **Lisää puuttuvaa dokumentaatiota**
-- **Päivitä vanhentunutta tietoa**
+- **Päivitä vanhentuneet tiedot**
 - **Lisää esimerkkejä tai käyttötapauksia**
 
-### Koodin kontribuointi
+### Koodiin osallistuminen
 
-Otamme mielellämme vastaan koodipanoksia, kuten:
+Koodiin liittyvät panokset, kuten seuraavat, ovat tervetulleita:
 
-- **Uusia oppitunteja tai harjoituksia**
-- **Virheiden korjauksia**
-- **Parannuksia olemassa oleviin muistikirjoihin**
-- **Uusia tietoaineistoja tai esimerkkejä**
-- **Visailusovelluksen parannuksia**
+- **Uudet oppitunnit tai harjoitukset**
+- **Virheenkorjaukset**
+- **Olemassa olevien muistikirjojen parannukset**
+- **Uudet tietojoukot tai esimerkit**
+- **Tietovisäsovelluksen parannukset**
 
 ## Aloittaminen
 
-### Esivaatimukset
+### Edellytykset
 
-Ennen osallistumista varmista, että sinulla on:
+Varmista ennen osallistumista, että sinulla on:
 
 1. GitHub-tili
 2. Git asennettuna järjestelmääsi
-3. Python 3.7+ ja Jupyter asennettuna
-4. Node.js ja npm (visailusovelluksen kontribuutioita varten)
-5. Tuntemus opetussuunnitelman rakenteesta
+3. Python 3.12 tai 3.13 sekä juurihakemiston `requirements.txt` ympäristö paikallisia Python-oppitunteja varten
+4. Node.js ja npm (tietovisäsovellukseen osallistumista varten)
+5. Opetussuunnitelman rakenteen tuntemus
 
-Katso [INSTALLATION.md](INSTALLATION.md) yksityiskohtaisia asennusohjeita varten.
+Katso [INSTALLATION.md](INSTALLATION.md) josta löydät yksityiskohtaiset käyttöönotto-ohjeet.
 
-### Haaroita ja kloonaa
+### Haarauta ja kloonaa
 
-1. **Haaroita arkisto** GitHubissa
-2. **Kloonaa haarasi** paikallisesti:
+1. **Haarauta tietovarasto** GitHubissa
+2. **Kloonaa haarauttamasi tietovarasto** paikallisesti:
    ```bash
    git clone https://github.com/YOUR-USERNAME/Data-Science-For-Beginners.git
    cd Data-Science-For-Beginners
    ```
-3. **Lisää upstream-remote**:
+3. **Lisää alkuperäinen etätietovarasto**:
    ```bash
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
 
 ### Luo haara
 
-Luo uusi haara työllesi:
+Luo työtäsi varten uusi haara:
 
 ```bash
 git checkout -b feature/your-feature-name
@@ -96,45 +104,46 @@ git checkout -b feature/your-feature-name
 git checkout -b fix/your-bug-fix
 ```
 
-Haaran nimeämiskäytännöt:
+Haarojen nimeämiskäytännöt:
+
 - `feature/` - Uudet ominaisuudet tai oppitunnit
-- `fix/` - Virheiden korjaukset
+- `fix/` - Virheenkorjaukset
 - `docs/` - Dokumentaatiomuutokset
 - `refactor/` - Koodin uudelleenjärjestely
 
 ## Osallistumisohjeet
 
-### Oppituntisisällön osalta
+### Oppituntien sisältö
 
-Kun osallistut oppitunteihin tai muokkaat olemassa olevia:
+Kun lisäät oppitunteja tai muokkaat olemassa olevia:
 
 1. **Noudata olemassa olevaa rakennetta**:
-   - README.md oppituntisisällön kanssa
-   - Jupyter-muistikirja harjoituksilla
-   - Tehtävä (jos sovellettavissa)
-   - Linkki ennen ja jälkeen visailuihin
+   - README.md, jossa on oppitunnin sisältö
+   - Jupyter-muistikirja, jossa on harjoituksia
+   - Tehtävä (tarvittaessa)
+   - Linkki ennakko- ja jälkivisoihin
 
-2. **Sisällytä nämä elementit**:
+2. **Sisällytä seuraavat osat**:
    - Selkeät oppimistavoitteet
    - Vaiheittaiset selitykset
-   - Koodiesimerkit kommentteineen
-   - Harjoituksia harjoittelua varten
+   - Kommentoidut koodiesimerkit
+   - Harjoituksia
    - Linkkejä lisäresursseihin
 
 3. **Varmista saavutettavuus**:
-   - Käytä selkeää, yksinkertaista kieltä
-   - Lisää alt-tekstiä kuviin
-   - Sisällytä koodikommentteja
+   - Käytä selkeää ja yksinkertaista kieltä
+   - Lisää kuville vaihtoehtoinen teksti
+   - Lisää koodikommentteja
    - Huomioi erilaiset oppimistyylit
 
-### Jupyter-muistikirjojen osalta
+### Jupyter-muistikirjat
 
-1. **Tyhjennä kaikki tulosteet** ennen sitoutumista:
+1. **Tyhjennä kaikki tulosteet** ennen muutosten tekemistä
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
 
-2. **Sisällytä markdown-solut** selityksillä
+2. **Sisällytä Markdown-soluja** selityksineen
 
 3. **Käytä johdonmukaista muotoilua**:
    ```python
@@ -150,9 +159,9 @@ Kun osallistut oppitunteihin tai muokkaat olemassa olevia:
 
 4. **Testaa muistikirjasi** kokonaan ennen lähettämistä
 
-### Python-koodin osalta
+### Python-koodi
 
-Noudata [PEP 8](https://www.python.org/dev/peps/pep-0008/) -tyyliohjeita:
+Noudata [PEP 8:n](https://www.python.org/dev/peps/pep-0008/) tyyliohjeita:
 
 ```python
 # Good practices
@@ -170,40 +179,40 @@ def calculate_mean(data):
     return sum(data) / len(data)
 ```
 
-### Visailusovelluksen kontribuutioiden osalta
+### Tietovisäsovellukseen osallistuminen
 
-Kun muokkaat visailusovellusta:
+Kun muokkaat tietovisäsovellusta:
 
 1. **Testaa paikallisesti**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
 
-2. **Aja linter**:
+2. **Suorita linteri**:
    ```bash
    npm run lint
    ```
 
-3. **Rakenna onnistuneesti**:
+3. **Varmista, että koonti onnistuu**:
    ```bash
    npm run build
    ```
 
-4. **Noudata Vue.js-tyyliohjeita** ja olemassa olevia malleja
+4. **Noudata Vue.js:n tyyliopasta** ja olemassa olevia käytäntöjä
 
-### Käännösten osalta
+### Käännökset
 
 Kun lisäät tai päivität käännöksiä:
 
-1. Noudata rakennetta `translations/`-kansiossa
-2. Käytä kielikoodia kansion nimenä (esim. `fi` suomelle)
+1. Noudata kohteessa `translations/` kansiossa
+2. Käytä kansion nimenä kielikoodia (esim. `fr` ranskalle)
 3. Säilytä sama tiedostorakenne kuin englanninkielisessä versiossa
-4. Päivitä visailulinkit sisältämään kieliparametri: `?loc=fi`
+4. Päivitä tietovisalinkit sisältämään kieliparametri: `?loc=fr`
 5. Testaa kaikki linkit ja muotoilu
 
-## Pull Request -prosessi
+## Pull request -prosessi
 
 ### Ennen lähettämistä
 
@@ -214,69 +223,70 @@ Kun lisäät tai päivität käännöksiä:
    ```
 
 2. **Testaa muutoksesi**:
-   - Aja kaikki muokatut muistikirjat
-   - Testaa visailusovellus, jos sitä on muokattu
+   - Suorita kaikki muokatut muistikirjat
+   - Testaa tietovisäsovellus, jos muokkasit sitä
    - Varmista, että kaikki linkit toimivat
-   - Tarkista oikeinkirjoitus- ja kielioppivirheet
+   - Tarkista kirjoitus- ja kielioppivirheet
 
-3. **Sitouta muutoksesi**:
+3. **Tee muutoksistasi commit**:
    ```bash
    git add .
    git commit -m "Brief description of changes"
    ```
    
-   Kirjoita selkeät commit-viestit:
-   - Käytä preesensmuotoa ("Lisää ominaisuus" ei "Lisätty ominaisuus")
-   - Käytä imperatiivimuotoa ("Siirrä kursori..." ei "Siirtää kursoria...")
-   - Rajoita ensimmäinen rivi 72 merkkiin
-   - Viittaa ongelmiin ja pull requesteihin, kun se on olennaista
+   Kirjoita selkeitä commit-viestejä:
+   - Käytä preesensiä ("Add feature", ei "Added feature")
+   - Käytä imperatiivimuotoa ("Move cursor to...", ei "Moves cursor to...")
+   - Rajaa ensimmäinen rivi 72 merkkiin
+   - Viittaa tarvittaessa ongelmiin ja pull requesteihin
 
-4. **Puske haarasi**:
+4. **Vie muutokset omaan haarautettuun tietovarastoosi**:
    ```bash
    git push origin feature/your-feature-name
    ```
 
-### Pull Requestin luominen
+### Pull requestin luominen
 
-1. Siirry [arkistoon](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Klikkaa "Pull requests" → "New pull request"
-3. Klikkaa "compare across forks"
-4. Valitse haarasi ja haara
-5. Klikkaa "Create pull request"
+1. Siirry [tietovarastoon](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Valitse "Pull requests" → "New pull request"
+3. Valitse "compare across forks"
+4. Valitse haarauttamasi tietovarasto ja haara
+5. Valitse "Create pull request"
 
-### PR-otsikon muoto
+### Pull requestin otsikon muoto
 
-Käytä selkeitä, kuvaavia otsikoita seuraavan mallin mukaisesti:
+Käytä selkeitä ja kuvaavia otsikoita seuraavassa muodossa:
 
-```
+```text
 [Component] Brief description
 ```
 
 Esimerkkejä:
-- `[Lesson 7] Korjaa Python-muistikirjan tuontivirhe`
-- `[Quiz App] Lisää saksankielinen käännös`
-- `[Docs] Päivitä README uusilla esivaatimuksilla`
-- `[Fix] Korjaa datan polku visualisointitehtävässä`
 
-### PR-kuvaus
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
-Sisällytä PR-kuvaukseesi:
+### Pull requestin kuvaus
+
+Sisällytä pull requestin kuvaukseen:
 
 - **Mitä**: Mitä muutoksia teit?
 - **Miksi**: Miksi nämä muutokset ovat tarpeellisia?
-- **Miten**: Kuinka toteutit muutokset?
-- **Testaus**: Kuinka testasit muutokset?
-- **Kuvakaappaukset**: Sisällytä kuvakaappauksia visuaalisista muutoksista
-- **Liittyvät ongelmat**: Linkitä liittyviin ongelmiin (esim. "Fixes #123")
+- **Miten**: Miten toteutit muutokset?
+- **Testaus**: Miten testasit muutokset?
+- **Kuvakaappaukset**: Lisää kuvakaappauksia visuaalisista muutoksista
+- **Liittyvät ongelmat**: Linkitä asiaankuuluviin ongelmiin (esim. "Korjaa #123")
 
 ### Tarkistusprosessi
 
-1. **Automaattiset tarkistukset** suoritetaan PR:ssäsi
-2. **Ylläpitäjät tarkistavat** kontribuutiosi
-3. **Vastaa palautteeseen** tekemällä lisäsitoutumisia
-4. Kun PR hyväksytään, **ylläpitäjä yhdistää** sen
+1. **Automaattiset tarkistukset** suoritetaan pull requestillesi
+2. **Ylläpitäjät tarkistavat** panoksesi
+3. **Käsittele palautetta** tekemällä lisämuutoksia
+4. Kun pull request on hyväksytty, **ylläpitäjä yhdistää** pull requestisi
 
-### PR:n yhdistämisen jälkeen
+### Pull requestin yhdistämisen jälkeen
 
 1. Poista haarasi:
    ```bash
@@ -284,34 +294,34 @@ Sisällytä PR-kuvaukseesi:
    git push origin --delete feature/your-feature-name
    ```
 
-2. Päivitä haarasi:
+2. Päivitä haarauttamasi tietovarasto:
    ```bash
    git checkout main
    git pull upstream main
    git push origin main
    ```
 
-## Tyyliohjeet
+## Tyyliä koskevat ohjeet
 
 ### Markdown
 
-- Käytä johdonmukaisia otsikkotasoja
-- Sisällytä tyhjiä rivejä osioiden väliin
-- Käytä koodilohkoja kielimäärityksillä:
+- Käytä otsikkotasoja johdonmukaisesti
+- Jätä osioiden väliin tyhjä rivi
+- Käytä koodilohkoissa kielen määrittelyä:
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-- Lisää alt-tekstiä kuviin: `![Alt-teksti](../../translated_images/fi/kuva.a2a8c9070e65ff3c7c6a6dc945dcd333c7807f900cd4709e93198d0022bd0d3d.png)`
-- Pidä rivien pituudet kohtuullisina (noin 80-100 merkkiä)
+- Lisää kuville vaihtoehtoinen teksti: `![Alt text](image.png)`
+- Pidä rivien pituus kohtuullisena (noin 80–100 merkkiä)
 
 ### Python
 
-- Noudata PEP 8 -tyyliohjeita
-- Käytä merkityksellisiä muuttujanimiä
-- Lisää docstringit funktioihin
-- Sisällytä tyyppivihjeet tarvittaessa:
+- Noudata PEP 8 -tyyliopasta
+- Käytä kuvaavia muuttujanimiä
+- Lisää funktioihin docstring-kuvaukset
+- Lisää tyyppivihjeitä tarvittaessa:
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
@@ -320,29 +330,35 @@ Sisällytä PR-kuvaukseesi:
 
 ### JavaScript/Vue.js
 
-- Noudata Vue.js 2 -tyyliohjeita
-- Käytä annettua ESLint-konfiguraatiota
-- Kirjoita modulaarisia, uudelleenkäytettäviä komponentteja
-- Lisää kommentteja monimutkaiselle logiikalle
+- Noudata olemassa olevia Vue.js 3 -komponenttikäytäntöjä
+- Käytä annettua ESLint-määritystä
+- Kirjoita modulaarisia ja uudelleenkäytettäviä komponentteja
+- Kommentoi monimutkainen logiikka
 
-### Tiedostojen organisointi
+### Tiedostojen järjestäminen
 
-- Pidä liittyvät tiedostot yhdessä
+- Pidä toisiinsa liittyvät tiedostot yhdessä
 - Käytä kuvaavia tiedostonimiä
 - Noudata olemassa olevaa hakemistorakennetta
-- Älä sitouta tarpeettomia tiedostoja (.DS_Store, .pyc, node_modules, jne.)
+- Älä lisää tietovarastoon tarpeettomia tiedostoja (.DS_Store, .pyc, node_modules, jne.)
 
-## Osallistujan lisenssisopimus
+## Avustajan lisenssisopimus
 
-Tämä projekti toivottaa tervetulleeksi kontribuutiot ja ehdotukset. Useimmat kontribuutiot vaativat, että hyväksyt Contributor License Agreement (CLA) -sopimuksen, jossa vakuutat, että sinulla on oikeus antaa meille oikeudet käyttää kontribuutiotasi. Lisätietoja saat osoitteesta https://cla.microsoft.com.
+Tämä projekti toivottaa tervetulleiksi osallistumisen ja ehdotukset. Useimpien osallistumistapojen yhteydessä sinun on
+hyväksyttävä avustajan lisenssisopimus ((CLA)) ja vahvistettava, että sinulla on oikeus
+ja että todella myönnät meille oikeuden käyttää panostasi. Lisätietoja on osoitteessa
+https://cla.microsoft.com.
 
-Kun lähetät pull requestin, CLA-bot määrittää automaattisesti, tarvitsetko CLA:n ja merkitsee PR:n asianmukaisesti (esim. etiketti, kommentti). Seuraa yksinkertaisesti botin antamia ohjeita. Sinun tarvitsee tehdä tämä vain kerran kaikissa arkistoissa, jotka käyttävät CLA:ta.
+Kun lähetät pull requestin, CLA-botti määrittää automaattisesti, onko sinun
+toimitettava CLA, ja merkitsee pull requestin asianmukaisesti (esim. tunnisteella tai kommentilla). Noudata vain botin
+antamia ohjeita. Tämä tarvitsee tehdä vain kerran kaikissa tietovarastoissa, joissa CLA-sopimustamme käytetään.
 
-## Kysymyksiä?
+## Kysyttävää?
 
-- Tarkista [Discord-kanavamme #data-science-for-beginners](https://aka.ms/ds4beginners/discord)
-- Liity [Discord-yhteisöömme](https://aka.ms/ds4beginners/discord)
-- Tarkista olemassa olevat [ongelmat](https://github.com/microsoft/Data-Science-For-Beginners/issues) ja [pull requestit](https://github.com/microsoft/Data-Science-For-Beginners/pulls)
+Kurssia tai käyttöönottoa koskevaa apua saa kysyä
+[asiaankuuluvalta Discord-kanavalta](https://aka.ms/foundry/discord).
+Katso [SUPPORT.md](SUPPORT.md) käyttöönotto-ohjeet ja
+ohjeet toistettavissa olevista virheistä ilmoittamiseen tai ominaisuuksien pyytämiseen.
 
 ## Kiitos!
 
@@ -350,5 +366,7 @@ Panoksesi tekee tästä opetussuunnitelmasta paremman kaikille. Kiitos, että k�
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

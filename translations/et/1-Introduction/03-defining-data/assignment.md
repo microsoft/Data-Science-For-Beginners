@@ -1,70 +1,82 @@
-# Andmekogumite klassifitseerimine
+# Andmestike klassifitseerimine
 
 ## Juhised
 
-Järgige selle ülesande juhiseid, et tuvastada ja klassifitseerida andmed ühega järgmistest andmetüüpidest:
+Järgi selles ülesandes esitatud juhiseid, et tuvastada ja klassifitseerida andmed, kasutades igaüht järgmistest andmetüüpide paaridest:
 
-**Struktuuri tüübid**: Struktureeritud, Poolstruktureeritud või Struktureerimata
+**Struktuuritüübid**: Struktureeritud, poolstruktureeritud või struktureerimata
 
-**Väärtuse tüübid**: Kvalitatiivne või Kvantitatiivne
+**Väärtustüübid**: Kvalitatiivne või kvantitatiivne 
 
-**Allika tüübid**: Esmane või Teisene
+**Allikatüübid**: Primaarne või sekundaarne
 
-1. Ettevõte on omandatud ja nüüd on sellel emaettevõte. Andmeteadlased on saanud emaettevõttelt tabeli, mis sisaldab klientide telefoninumbreid.
+Ütle, kelle vaatenurgast lähtud ja milliseid välju klassifitseerid. Põhjenda iga valikut ühe lausega; võimalikud on nii eri tüüpi väljad kui ka põhjendatavad alternatiivid. Faililaiend üksi vastust ei määra.
 
-Struktuuri tüüp:
+1. Ettevõte on omandatud ja sellel on nüüd emaettevõte. Andmeteadlased on saanud emaettevõttelt klientide telefoninumbrite tabeli. 
 
-Väärtuse tüüp:
+Struktuuritüüp:
 
-Allika tüüp:
+Väärtustüüp: 
 
----
-
-2. Nutikell on kogunud oma kandja pulsisageduse andmeid ja toorandmed on JSON-formaadis.
-
-Struktuuri tüüp:
-
-Väärtuse tüüp:
-
-Allika tüüp:
+Allikatüüp: 
 
 ---
 
-3. Töökohal on läbi viidud töötajate moraali uuring, mille tulemused on salvestatud CSV-faili.
+2. Nutikell on kogunud selle kandja südame löögisageduse andmeid ning algandmed on JSON-vormingus.
 
-Struktuuri tüüp:
+Struktuuritüüp:
 
-Väärtuse tüüp:
+Väärtustüüp: 
 
-Allika tüüp:
-
----
-
-4. Astrofüüsikud pääsevad ligi galaktikate andmebaasile, mille on kogunud kosmosesond. Andmed sisaldavad iga galaktika planeetide arvu.
-
-Struktuuri tüüp:
-
-Väärtuse tüüp:
-
-Allika tüüp:
+Allikatüüp: 
 
 ---
 
-5. Isikliku rahanduse rakendus kasutab API-sid, et ühendada kasutaja finantskontodega, et arvutada nende netoväärtus. Kasutaja saab näha kõiki oma tehinguid ridade ja veergudena, mis näevad välja nagu tabel.
+3. Töötajate töörahulolu küsitlus, mis on salvestatud CSV-failina. 
 
-Struktuuri tüüp:
+Struktuuritüüp:
 
-Väärtuse tüüp:
+Väärtustüüp: 
 
-Allika tüüp:
+Allikatüüp: 
+
+---
+
+4. Astrofüüsikud kasutavad kosmosesondi kogutud galaktikate andmebaasi. Andmed sisaldavad igas galaktikas olevate planeetide arvu.
+
+Struktuuritüüp:
+
+Väärtustüüp: 
+
+Allikatüüp: 
+
+---
+
+5. Isikliku rahanduse rakendus kasutab API-sid kasutaja finantskontodega ühenduse loomiseks, et arvutada tema netoväärtus. Kasutaja näeb kõiki oma tehinguid ridade ja veergudena, arvutustabeliga sarnases vormingus.
+
+Struktuuritüüp:
+
+Väärtustüüp: 
+
+Allikatüüp: 
 
 ## Hindamiskriteeriumid
 
 Suurepärane | Piisav | Vajab parandamist
 --- | --- | -- |
-Määrab õigesti kõik struktuuri, väärtuse ja allika tüübid | Määrab õigesti 3 struktuuri, väärtuse ja allika tüüpi | Määrab õigesti 2 või vähem struktuuri, väärtuse ja allika tüüpi |
+Klassifitseerib kõik viis stsenaariumi, selgitab välja tüübiga seotud valikuid ja uurija vaatenurka ning põhjendab mitmetimõistetavust | Esitab vähemalt kolme stsenaariumi kohta põhjendatavad klassifikatsioonid ja põhjendused | Esitab põhjendamata liigitusi või käsitleb vähem kui kolme stsenaariumi |
+
+## Näidispõhjendused
+
+1. **Kliendi telefoninumbrid**: struktureeritud arvutustabel; kvalitatiivsed tunnused; andmeid saavate analüütikute jaoks sekundaarsed. Telefoninumbritega aritmeetiliste tehete tegemisel pole mõtet.
+2. **Kella näidud**: poolstruktureeritud JSON (või struktureeritud, kui kasutatakse kindlaksmääratud skeemi); kvantitatiivne südame löögisagedus koos ajaliste ajatemplitega; kandja jaoks primaarsed, kui ta kogub näite selle uuringu tarbeks, ja sekundaarsed uurija jaoks, kes kasutab neid uuesti.
+3. **Töörahulolu küsitlus**: struktureeritud CSV; hindamisskaalade järjestuslikud kategooriad ja kvalitatiivne vabas vormis tekst. Hinded vajavad põhjendatud analüüsi; ei tohiks eeldada, et kategooriatevahelised kaugused on võrdsed. Küsitlust korraldava meeskonna jaoks primaarsed, hilisemal taaskasutamisel sekundaarsed.
+4. **Galaktikate andmebaas**: struktureeritud tabel; kvantitatiivsed loendused ja kvalitatiivsed galaktikate tunnused; andmeid koguva missiooni uuringu jaoks primaarsed, teiste analüütikute jaoks sekundaarsed. See, kas mõõtmised tegelikult toetavad esitatud planeetide arvu, on eraldi andmekvaliteedi küsimus.
+5. **Finantsrakendus**: struktureeritud tehingutabel, mis sisaldab kvantitatiivseid summasid, kvalitatiivseid kontotunnuseid ja ajalisi kuupäevi. Rakenduse analüüsi jaoks on need tavaliselt sekundaarsed, sest tehingud kogus pank.
 
 ---
 
-**Vastutusest loobumine**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

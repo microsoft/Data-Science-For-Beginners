@@ -1,94 +1,102 @@
-# Doprinos Data Science for Beginners
+# Doprinos projektu Data Science for Beginners
 
-Hvala vam na interesu za doprinos kurikulumu Data Science for Beginners! Pozdravljamo doprinose iz zajednice.
+Hvala vam na interesu za doprinos kurikulumu Data Science for Beginners! Dobrodošli su doprinosi zajednice.
 
 ## Sadržaj
 
-- [Kodeks ponašanja](../..)
-- [Kako mogu doprinijeti?](../..)
-- [Početak rada](../..)
-- [Smjernice za doprinos](../..)
-- [Proces podnošenja Pull Requesta](../..)
-- [Smjernice za stil](../..)
-- [Ugovor o licenci za doprinos](../..)
+- [Kodeks ponašanja](#code-of-conduct)
+- [Kako mogu doprinijeti?](#how-can-i-contribute)
+- [Početak rada](#getting-started)
+- [Smjernice za doprinose](#contribution-guidelines)
+- [Postupak za zahtjev za povlačenje promjena](#pull-request-process)
+- [Smjernice za stil](#style-guidelines)
+- [Ugovor o licenci za doprinositelje](#contributor-license-agreement)
 
 ## Kodeks ponašanja
 
-Ovaj projekt usvojio je [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-Za više informacija pogledajte [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
-ili kontaktirajte [opencode@microsoft.com](mailto:opencode@microsoft.com) s dodatnim pitanjima ili komentarima.
+Ovaj je projekt prihvatio [Microsoftov kodeks ponašanja za otvoreni kod](https://opensource.microsoft.com/codeofconduct/).
+Dodatne informacije potražite u [čestim pitanjima o Kodeksu ponašanja](https://opensource.microsoft.com/codeofconduct/faq/)
+ili se obratite na adresu [opencode@microsoft.com](mailto:opencode@microsoft.com) ako imate dodatnih pitanja ili komentara.
 
 ## Kako mogu doprinijeti?
 
-### Prijava grešaka
+### Prijava pogrešaka
 
-Prije nego što prijavite grešku, provjerite postojeće probleme kako biste izbjegli dupliciranje. Kada prijavljujete grešku, uključite što više detalja:
+Pitanja o tečaju ili postavljanju okruženja postavite u
+[namjenskom Discord kanalu](https://aka.ms/foundry/discord).
+Ako se pogreška može reproducirati u lekciji ili primjeru, provjerite postojeće
+[prijave](https://github.com/microsoft/Data-Science-For-Beginners/issues) kako biste izbjegli duplikate.
+Ako niste sigurni je li problem pogreška, pitajte na Discordu i navedite što ste pokušali.
+Pri izradi prijave pogreške navedite što više pojedinosti:
 
-- **Koristite jasan i opisni naslov**
+- **Upotrijebite jasan i opisni naslov**
 - **Opišite točne korake za reprodukciju problema**
-- **Pružite konkretne primjere** (isječci koda, snimke zaslona)
-- **Opišite ponašanje koje ste primijetili i ono što ste očekivali**
-- **Uključite detalje o vašem okruženju** (OS, verzija Pythona, preglednik)
+- **Navedite konkretne primjere** (isječke koda, snimke zaslona)
+- **Opišite ponašanje koje ste uočili i ono koje ste očekivali**
+- **Navedite pojedinosti o svojem okruženju** (operacijski sustav, verziju Pythona, preglednik)
 
-### Predlaganje poboljšanja
+U prijave ili snimke zaslona nemojte uključivati vjerodajnice ni privatne podatke. Sumnju na
+sigurnosne ranjivosti prijavite privatno, kako je opisano u datoteci [SECURITY.md](SECURITY.md).
 
-Prijedlozi za poboljšanja su dobrodošli! Kada predlažete poboljšanja:
+### Prijedlozi poboljšanja
 
-- **Koristite jasan i opisni naslov**
-- **Pružite detaljan opis predloženog poboljšanja**
-- **Objasnite zašto bi ovo poboljšanje bilo korisno**
-- **Navedite slične značajke u drugim projektima, ako je primjenjivo**
+Prijedlozi poboljšanja dobrodošli su! Pri predlaganju poboljšanja:
+
+- **Upotrijebite jasan i opisni naslov**
+- **Navedite detaljan opis predloženog poboljšanja**
+- **Objasnite zašto bi to poboljšanje bilo korisno**
+- **Navedite slične značajke u drugim projektima, ako postoje**
 
 ### Doprinos dokumentaciji
 
-Poboljšanja dokumentacije uvijek su cijenjena:
+Poboljšanja dokumentacije uvijek su dobrodošla:
 
-- **Ispravite pravopisne i gramatičke pogreške**
+- **Ispravite tipfelere i gramatičke pogreške**
 - **Poboljšajte jasnoću objašnjenja**
-- **Dodajte nedostajuću dokumentaciju**
+- **Dodajte dokumentaciju koja nedostaje**
 - **Ažurirajte zastarjele informacije**
 - **Dodajte primjere ili slučajeve upotrebe**
 
 ### Doprinos kodu
 
-Pozdravljamo doprinose kodu, uključujući:
+Dobrodošli su doprinosi kodu, uključujući:
 
 - **Nove lekcije ili vježbe**
-- **Ispravke grešaka**
+- **Ispravke pogrešaka**
 - **Poboljšanja postojećih bilježnica**
 - **Nove skupove podataka ili primjere**
-- **Poboljšanja aplikacije za kvizove**
+- **Poboljšanja aplikacije za kviz**
 
 ## Početak rada
 
 ### Preduvjeti
 
-Prije nego što doprinesete, osigurajte da imate:
+Prije doprinosa provjerite imate li:
 
 1. GitHub račun
-2. Git instaliran na vašem sustavu
-3. Python 3.7+ i Jupyter instaliran
-4. Node.js i npm (za doprinose aplikaciji za kvizove)
+2. Git instaliran na sustavu
+3. Python 3.12 ili 3.13 i root `requirements.txt` okruženje za lokalne lekcije iz Pythona
+4. Node.js i npm (za doprinose aplikaciji za kviz)
 5. Poznavanje strukture kurikuluma
 
-Pogledajte [INSTALLATION.md](INSTALLATION.md) za detaljne upute o postavljanju.
+Pogledajte [INSTALLATION.md](INSTALLATION.md) za detaljne upute za postavljanje.
 
-### Fork i kloniranje
+### Izrada račve i kloniranje
 
-1. **Forkajte repozitorij** na GitHubu
-2. **Klonirajte svoj fork** lokalno:
+1. **Izradite račvu repozitorija** na GitHubu
+2. **Klonirajte svoju račvu** lokalno:
    ```bash
    git clone https://github.com/YOUR-USERNAME/Data-Science-For-Beginners.git
    cd Data-Science-For-Beginners
    ```
-3. **Dodajte upstream remote**:
+3. **Dodajte udaljeni repozitorij izvornog projekta**:
    ```bash
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
 
-### Kreiranje grane
+### Izrada grane
 
-Kreirajte novu granu za svoj rad:
+Izradite novu granu za svoj rad:
 
 ```bash
 git checkout -b feature/your-feature-name
@@ -96,47 +104,48 @@ git checkout -b feature/your-feature-name
 git checkout -b fix/your-bug-fix
 ```
 
-Konvencije za imenovanje grana:
+Pravila imenovanja grana:
+
 - `feature/` - Nove značajke ili lekcije
-- `fix/` - Ispravke grešaka
-- `docs/` - Promjene u dokumentaciji
+- `fix/` - Ispravci pogrešaka
+- `docs/` - Promjene dokumentacije
 - `refactor/` - Refaktoriranje koda
 
-## Smjernice za doprinos
+## Smjernice za doprinose
 
-### Za sadržaj lekcija
+### Sadržaj lekcija
 
-Kada doprinosite lekcijama ili mijenjate postojeće:
+Pri dodavanju lekcija ili izmjeni postojećih:
 
-1. **Pratite postojeću strukturu**:
+1. **Slijedite postojeću strukturu**:
    - README.md sa sadržajem lekcije
-   - Jupyter bilježnica s vježbama
+   - Jupyter bilježnicu s vježbama
    - Zadatak (ako je primjenjivo)
-   - Link na kvizove prije i poslije lekcije
+   - Poveznicu na kvizove prije i nakon lekcije
 
-2. **Uključite ove elemente**:
-   - Jasni ciljevi učenja
+2. **Uključite sljedeće elemente**:
+   - Jasne ciljeve učenja
    - Objašnjenja korak po korak
-   - Primjeri koda s komentarima
-   - Vježbe za praksu
-   - Linkovi na dodatne resurse
+   - Primjere koda s komentarima
+   - Vježbe za uvježbavanje
+   - Poveznice na dodatne resurse
 
 3. **Osigurajte pristupačnost**:
-   - Koristite jasan, jednostavan jezik
-   - Pružite alt tekst za slike
-   - Uključite komentare u kodu
-   - Razmotrite različite stilove učenja
+   - Upotrebljavajte jasan i jednostavan jezik
+   - Dodajte zamjenski tekst slikama
+   - Uključite komentare u kod
+   - Uzmite u obzir različite stilove učenja
 
-### Za Jupyter bilježnice
+### Jupyter bilježnice
 
-1. **Očistite sve izlaze** prije nego što ih pošaljete:
+1. **Očistite sve izlazne podatke** prije predaje promjena:
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
 
-2. **Uključite markdown ćelije** s objašnjenjima
+2. **Uključite Markdown ćelije** s objašnjenjima
 
-3. **Koristite dosljedno formatiranje**:
+3. **Dosljedno oblikujte sadržaj**:
    ```python
    # Import libraries at the top
    import pandas as pd
@@ -148,11 +157,11 @@ Kada doprinosite lekcijama ili mijenjate postojeće:
    # Follow PEP 8 style guidelines
    ```
 
-4. **Testirajte svoju bilježnicu** u potpunosti prije slanja
+4. **Testirajte bilježnicu** u cijelosti prije slanja
 
-### Za Python kod
+### Python kod
 
-Pratite [PEP 8](https://www.python.org/dev/peps/pep-0008/) smjernice za stil:
+Slijedite smjernice za stil [PEP 8](https://www.python.org/dev/peps/pep-0008/) :
 
 ```python
 # Good practices
@@ -170,14 +179,14 @@ def calculate_mean(data):
     return sum(data) / len(data)
 ```
 
-### Za doprinose aplikaciji za kvizove
+### Doprinosi aplikaciji za kviz
 
-Kada mijenjate aplikaciju za kvizove:
+Pri izmjeni aplikacije za kviz:
 
 1. **Testirajte lokalno**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
 
@@ -186,28 +195,28 @@ Kada mijenjate aplikaciju za kvizove:
    npm run lint
    ```
 
-3. **Uspješno izgradite**:
+3. **Uspješno izgradite projekt**:
    ```bash
    npm run build
    ```
 
-4. **Pratite Vue.js smjernice za stil** i postojeće obrasce
+4. **Slijedite vodič za stil Vue.js** i postojeće obrasce
 
-### Za prijevode
+### Prijevodi
 
-Kada dodajete ili ažurirate prijevode:
+Pri dodavanju ili ažuriranju prijevoda:
 
-1. Pratite strukturu u mapi `translations/`
-2. Koristite kod jezika kao naziv mape (npr. `fr` za francuski)
-3. Održavajte istu strukturu datoteka kao engleska verzija
-4. Ažurirajte linkove kvizova da uključuju parametar jezika: `?loc=fr`
-5. Testirajte sve linkove i formatiranje
+1. Slijedite strukturu u mapi `translations/` folder
+2. Naziv mape neka bude jezična oznaka (npr. `fr` za francuski)
+3. Zadržite istu strukturu datoteka kao u engleskoj verziji
+4. Ažurirajte poveznice kviza tako da uključuju parametar jezika: `?loc=fr`
+5. Testirajte sve poveznice i oblikovanje
 
-## Proces podnošenja Pull Requesta
+## Postupak za zahtjev za povlačenje promjena
 
 ### Prije slanja
 
-1. **Ažurirajte svoju granu** s najnovijim promjenama:
+1. **Ažurirajte svoju granu** najnovijim promjenama:
    ```bash
    git fetch upstream
    git rebase upstream/main
@@ -215,76 +224,77 @@ Kada dodajete ili ažurirate prijevode:
 
 2. **Testirajte svoje promjene**:
    - Pokrenite sve izmijenjene bilježnice
-   - Testirajte aplikaciju za kvizove ako je izmijenjena
-   - Provjerite da svi linkovi rade
+   - Testirajte aplikaciju za kviz ako ste je izmijenili
+   - Provjerite rade li sve poveznice
    - Provjerite pravopisne i gramatičke pogreške
 
-3. **Pošaljite svoje promjene**:
+3. **Predajte svoje promjene**:
    ```bash
    git add .
    git commit -m "Brief description of changes"
    ```
    
-   Napišite jasne poruke commit-a:
-   - Koristite sadašnje vrijeme ("Dodaj značajku" umjesto "Dodano značajku")
-   - Koristite imperativni način ("Pomakni kursor na..." umjesto "Pomakne kursor na...")
-   - Ograničite prvu liniju na 72 znaka
-   - Referencirajte probleme i pull requestove kada je relevantno
+   Pišite jasne poruke za predaju:
+   - Upotrebljavajte prezent („Add feature”, a ne „Added feature”)
+   - Upotrebljavajte imperativ („Move cursor to...”, a ne „Moves cursor to...”)
+   - Ograničite prvi redak na 72 znaka
+   - Po potrebi navedite povezane prijave i zahtjeve za povlačenje promjena
 
-4. **Pushajte na svoj fork**:
+4. **Pošaljite promjene u svoju račvu**:
    ```bash
    git push origin feature/your-feature-name
    ```
 
-### Kreiranje Pull Requesta
+### Izrada zahtjeva za povlačenje promjena
 
-1. Idite na [repozitorij](https://github.com/microsoft/Data-Science-For-Beginners)
-2. Kliknite "Pull requests" → "New pull request"
-3. Kliknite "compare across forks"
-4. Odaberite svoj fork i granu
-5. Kliknite "Create pull request"
+1. Otvorite [repozitorij](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Kliknite „Pull requests” → „New pull request”
+3. Kliknite „compare across forks”
+4. Odaberite svoju račvu i granu
+5. Kliknite „Create pull request”
 
-### Format naslova PR-a
+### Oblik naslova zahtjeva za povlačenje promjena
 
-Koristite jasne, opisne naslove prema ovom formatu:
+Upotrijebite jasne, opisne naslove u sljedećem obliku:
 
-```
+```text
 [Component] Brief description
 ```
 
 Primjeri:
-- `[Lekcija 7] Ispravi grešku uvoza u Python bilježnici`
-- `[Aplikacija za kvizove] Dodaj prijevod na njemački`
-- `[Dokumentacija] Ažuriraj README s novim preduvjetima`
-- `[Ispravak] Ispravi putanju podataka u lekciji o vizualizaciji`
 
-### Opis PR-a
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
-Uključite u opis PR-a:
+### Opis zahtjeva za povlačenje promjena
+
+U opis zahtjeva za povlačenje promjena uključite:
 
 - **Što**: Koje ste promjene napravili?
-- **Zašto**: Zašto su ove promjene potrebne?
+- **Zašto**: Zašto su te promjene potrebne?
 - **Kako**: Kako ste implementirali promjene?
 - **Testiranje**: Kako ste testirali promjene?
 - **Snimke zaslona**: Uključite snimke zaslona za vizualne promjene
-- **Povezani problemi**: Link na povezane probleme (npr. "Fixes #123")
+- **Povezane prijave**: Poveznica na povezane prijave (npr. „Fixes #123")
 
-### Proces pregleda
+### Postupak pregleda
 
-1. **Automatske provjere** će se pokrenuti na vašem PR-u
+1. **Automatizirane provjere** pokrenut će se za vaš zahtjev za povlačenje promjena
 2. **Održavatelji će pregledati** vaš doprinos
-3. **Odgovorite na povratne informacije** dodavanjem dodatnih commitova
-4. Kada bude odobreno, **održavatelj će spojiti** vaš PR
+3. **Uzmite u obzir povratne informacije** tako da dodate nove predaje
+4. Nakon odobrenja, **održavatelj će spojiti** vaš zahtjev za povlačenje promjena
 
-### Nakon što je vaš PR spojen
+### Nakon spajanja zahtjeva za povlačenje promjena
 
-1. Obrišite svoju granu:
+1. Izbrišite svoju granu:
    ```bash
    git branch -d feature/your-feature-name
    git push origin --delete feature/your-feature-name
    ```
 
-2. Ažurirajte svoj fork:
+2. Ažurirajte svoju račvu:
    ```bash
    git checkout main
    git pull upstream main
@@ -295,23 +305,23 @@ Uključite u opis PR-a:
 
 ### Markdown
 
-- Koristite dosljedne razine naslova
-- Uključite prazne linije između sekcija
-- Koristite blokove koda s oznakama jezika:
+- Dosljedno upotrebljavajte razine naslova
+- Između odjeljaka ostavite prazne retke
+- Upotrebljavajte blokove koda s oznakama jezika:
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-- Dodajte alt tekst slikama: `![Alt tekst](../../translated_images/hr/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`
-- Održavajte razumnu duljinu linija (oko 80-100 znakova)
+- Dodajte zamjenski tekst slikama: `![Alt text](image.png)`
+- Održavajte razumnu duljinu redaka (oko 80–100 znakova)
 
 ### Python
 
-- Pratite PEP 8 smjernice za stil
-- Koristite smislena imena varijabli
+- Slijedite stilski vodič PEP 8
+- Upotrebljavajte smislene nazive varijabli
 - Dodajte docstringove funkcijama
-- Uključite tipne oznake gdje je primjenjivo:
+- Po potrebi uključite naznake tipova:
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
@@ -320,40 +330,43 @@ Uključite u opis PR-a:
 
 ### JavaScript/Vue.js
 
-- Pratite Vue.js 2 smjernice za stil
-- Koristite pruženu ESLint konfiguraciju
-- Pišite modularne, ponovno upotrebljive komponente
+- Slijedite postojeće obrasce komponenti za Vue.js 3
+- Upotrebljavajte priloženu konfiguraciju ESLinta
+- Pišite modularne komponente koje se mogu ponovno upotrijebiti
 - Dodajte komentare za složenu logiku
 
 ### Organizacija datoteka
 
-- Držite povezane datoteke zajedno
-- Koristite opisne nazive datoteka
-- Pratite postojeću strukturu direktorija
-- Nemojte slati nepotrebne datoteke (.DS_Store, .pyc, node_modules, itd.)
+- Povezane datoteke držite zajedno
+- Upotrebljavajte opisne nazive datoteka
+- Slijedite postojeću strukturu direktorija
+- Nemojte predavati nepotrebne datoteke (.DS_Store, .pyc, node_modules, itd.)
 
-## Ugovor o licenci za doprinos
+## Ugovor o licenci za doprinositelje
 
-Ovaj projekt pozdravlja doprinose i prijedloge. Većina doprinosa zahtijeva da
-pristanete na Ugovor o licenci za doprinos (CLA) kojim izjavljujete da imate pravo,
-i zapravo dajete prava za korištenje vašeg doprinosa. Za detalje, posjetite
+Ovaj projekt pozdravlja doprinose i prijedloge. Za većinu doprinosa potrebno je
+prihvatiti Ugovor o licenci za doprinositelje (CLA) kojim izjavljujete da imate pravo
+i da nam doista dajete prava na upotrebu svojeg doprinosa. Pojedinosti potražite na
 https://cla.microsoft.com.
 
-Kada pošaljete pull request, CLA-bot će automatski odrediti trebate li
-pružiti CLA i označiti PR na odgovarajući način (npr. oznaka, komentar). Jednostavno slijedite
-upute koje pruža bot. To ćete morati učiniti samo jednom za sve repozitorije koji koriste naš CLA.
+Kada pošaljete zahtjev za povlačenje promjena, bot za CLA automatski će utvrditi trebate li
+dostaviti CLA i u skladu s tim označiti zahtjev za povlačenje promjena (npr. oznakom, komentarom). Jednostavno slijedite
+upute koje je bot dao. To ćete trebati učiniti samo jednom za sve repozitorije koji upotrebljavaju naš CLA.
 
-## Pitanja?
+## Imate pitanja?
 
-- Provjerite naš [Discord kanal #data-science-for-beginners](https://aka.ms/ds4beginners/discord)
-- Pridružite se našoj [Discord zajednici](https://aka.ms/ds4beginners/discord)
-- Pregledajte postojeće [probleme](https://github.com/microsoft/Data-Science-For-Beginners/issues) i [pull requestove](https://github.com/microsoft/Data-Science-For-Beginners/pulls)
+Za pomoć s tečajem ili postavljanjem okruženja pitajte u
+[namjenskom Discord kanalu](https://aka.ms/foundry/discord).
+Pogledajte [SUPPORT.md](SUPPORT.md) za vodiče za postavljanje i
+upute za prijavu pogrešaka koje se mogu reproducirati ili predlaganje novih značajki.
 
 ## Hvala!
 
-Vaši doprinosi čine ovaj kurikulum boljim za sve. Hvala vam što ste odvojili vrijeme za doprinos!
+Vaši doprinosi čine ovaj kurikulum boljim za sve. Hvala vam što ste odvojili vrijeme za doprinos.!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,28 +1,38 @@
-# Ülesanne: Andmetöötlus Pythonis
+# Pythoni andmetöötluse ülesanne
 
-Selles ülesandes palume teil täiendada koodi, mida oleme väljakutsetes alustanud. Ülesanne koosneb kahest osast:
+Selles ülesandes palume teil täiendada koodi, mille arendamist alustasime oma ülesannetes. Ülesanne koosneb kahest osast:
 
 ## COVID-19 leviku modelleerimine
 
- - [ ] Joonistage *R<sub>t</sub>* graafikud 5-6 erineva riigi kohta ühel graafikul võrdluseks või mitmel graafikul kõrvuti.
- - [ ] Uurige, kuidas surmade ja paranemiste arv korreleerub nakatunute arvuga.
- - [ ] Selgitage välja, kui kaua tüüpiline haigus kestab, visuaalselt korreleerides nakatumise määra ja surmade määra ning otsides anomaaliaid. Selleks võib olla vajalik vaadata erinevaid riike.
- - [ ] Arvutage suremusmäär ja kuidas see aja jooksul muutub. *Võite arvestada haiguse kestust päevades, et nihutada ühte ajaseeriat enne arvutuste tegemist.*
+ - [ ] Joonistage märkmiku nelja päeva teatatud juhtude kasvusuhe 5–6 riigi kohta samadel kuupäevadel; märkige, et see on ligikaudne näitaja, mitte valideeritud Rₜ hinnang
+ - [ ] Vaadake, kuidas surmade ja paranemiste arv korreleerub nakatunute arvuga.
+ - [ ] Võrrelge nihkega juhtude/ja surmade kõveraid ning arutlege teatamise viivituste ja anomaaliate üle. Selgitage, miks koondkõverate põhjal ei saa kindlaks teha ühe inimese haiguse kestust.
+ - [ ] Arvutage kirjeldav teatatud surmade/ja teatatud juhtude suhtarv, käsitledes nulli/ja puuduvate väärtuste juhtumeid selgesõnaliselt. Selgitage, miks see ei ole nakkuse suremusmäär ning kuidas juhtude mittetäielik tuvastamine ja jälgimine seda mõjutavad.
 
-## COVID-19 teadusartiklite analüüs
+## COVID-19 artiklite analüüs
 
-- [ ] Koostage erinevate ravimite koosesinemise maatriks ja uurige, millised ravimid esinevad sageli koos (st mainitud ühes abstraktis). Võite kohandada koodi ravimite ja diagnooside koosesinemise maatriksi koostamiseks.
+- [ ] Koostage eri ravimite koosesinemismaatriks ja vaadake, millised ravimid esinevad sageli koos (st neid mainitakse samas abstraktis). Saate muuta ravimite ja diagnooside koosesinemismaatriksi koostamise koodi.
 - [ ] Visualiseerige see maatriks soojuskaardina.
-- [ ] Lisatööna visualiseerige ravimite koosesinemine [akorddiagrammi](https://en.wikipedia.org/wiki/Chord_diagram) abil. [See teek](https://pypi.org/project/chord/) võib aidata teil akorddiagrammi joonistada.
-- [ ] Teise lisatööna ekstraheerige erinevate ravimite annused (näiteks **400mg** fraasis *võtke 400mg klorokviini päevas*) regulaaravaldiste abil ja koostage andmeraamistik, mis näitab erinevaid annuseid erinevate ravimite jaoks. **Märkus**: arvestage numbrilisi väärtusi, mis asuvad ravimi nime läheduses tekstis.
+- [ ] Lisaväljakutsena visualiseerige ravimite koosesinemist, kasutades [akorddiagrammi](https://en.wikipedia.org/wiki/Chord_diagram). [See teek](https://pypi.org/project/chord/) võib aidata teil akorddiagrammi joonistada.
+- [ ] Teise lisaväljakutsena eraldage eri ravimite annused (näiteks **400 mg** väljendist *võta iga päev 400 mg klorokiini*) regulaaravaldiste abil ning koostage andmeraamistik, mis näitab eri ravimite erinevaid annuseid. **Märkus**: arvestage arvväärtustega, mis asuvad teksti sees ravimi nimetuse vahetus läheduses.
 
 ## Hindamiskriteeriumid
 
-Silmapaistev | Piisav | Vajab parandamist
+Suurepärane | Piisav | Vajab parandamist
 --- | --- | -- |
-Kõik ülesanded on täidetud, graafiliselt illustreeritud ja selgitatud, sealhulgas vähemalt üks kahest lisatööst | Rohkem kui 5 ülesannet on täidetud, lisatöid ei ole tehtud või tulemused ei ole selged | Vähem kui 5 (kuid rohkem kui 3) ülesannet on täidetud, visualisatsioonid ei aita punkti selgitada
+Täidab kõik neli aegridade ülesannet ja ravimite koosesinemise/soojuskaardi ülesande, kirjeldab sisendandmete päritolu ja piiranguid ning kontrollib oluliste invariantide kehtivust | Täidab vähemalt neli põhiülesannet, koostab loetavad joonised ja kirjeldab mõningaid piiranguid | Vähem kui neli põhiülesannet või meditsiinilised/põhjuslikud järeldused, mida need andmed ei toeta |
+
+Lisaväljakutsed on valikulised ja nende täitmine pole täispunktide saamiseks vajalik. Kasutage vaikimisi sünteetilisi abstrakte või selgesõnaliselt tuvastatud CORD-19 tegelikku väljalaset; ärge esitage sünteetilisi tulemusi kunagi biomeditsiiniliste leidudena.
+
+## Kontrollid
+
+Ravimite/koosesinemise korral moodustage binaarne esinemismaatriks `present = df[medications].gt(0).to_numpy(dtype=int)` ja arvutage `present.T @ present`. Tulemuseks on 11 × 11 maatriks, mis on sümmeetriline ja mittenegatiivne ning mille diagonaal võrdub iga ravimit mainivate abstraktide arvuga. Ühes abstraktis korduvad mainimised lähevad arvesse ainult üks kord.
+
+COVID-19 puhul peab iga riigi/kuupäevapõhine koondnäitaja võrduma selle provintside ridade summaga. Jätke kasvusuhte aknad puuduvaks, kui nimetaja on null või teatatud väärtust on negatiivse paranduse tõttu muudetud. Esitage tegelikud andmestiku väljavõtte kuupäevad ning eristage ajaloolisi teatatud arve praegusest olukorrast. Ebakindluse hea selgitus on olulisem kui visuaalselt sujuv kõver.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

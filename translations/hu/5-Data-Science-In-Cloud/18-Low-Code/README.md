@@ -1,331 +1,418 @@
-# Adattudomány a felhőben: A "Low code/No code" megközelítés
-
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/hu/18-DataScience-Cloud.3a7292e8182b74eb.webp)|
-|:---:|
-| Adattudomány a felhőben: Low Code - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
-
-Tartalomjegyzék:
-
-- [Adattudomány a felhőben: A "Low code/No code" megközelítés](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Előadás előtti kvíz](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [1. Bevezetés](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.1 Mi az Azure Machine Learning?](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.2 A szívelégtelenség előrejelzési projekt:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [1.3 A szívelégtelenség adatállomány:](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [2. Low code/No code modell tanítása az Azure ML Studio-ban](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.1 Azure ML munkaterület létrehozása](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.2 Számítási erőforrások](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.1 A megfelelő számítási erőforrások kiválasztása](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-      - [2.2.2 Számítási klaszter létrehozása](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.3 Adatállomány betöltése](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [2.4 Low code/No Code tanítás AutoML segítségével](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [3. Low code/No Code modell telepítése és végpont fogyasztása](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.1 Modell telepítése](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-    - [3.2 Végpont fogyasztása](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [🚀 Kihívás](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Előadás utáni kvíz](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Áttekintés és önálló tanulás](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  - [Feladat](../../../../5-Data-Science-In-Cloud/18-Low-Code)
-  
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
-
-## 1. Bevezetés
-### 1.1 Mi az Azure Machine Learning?
-
-Az Azure felhőplatform több mint 200 terméket és felhőszolgáltatást kínál, amelyek segítenek új megoldások létrehozásában. Az adattudósok rengeteg időt töltenek az adatok feltárásával, előfeldolgozásával, valamint különböző modell-tanítási algoritmusok kipróbálásával, hogy pontos modelleket hozzanak létre. Ezek a feladatok időigényesek, és gyakran nem hatékonyan használják ki a drága számítási hardvereket.
-
-[Azure ML](https://docs.microsoft.com/azure/machine-learning/overview-what-is-azure-machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) egy felhőalapú platform, amely gépi tanulási megoldások létrehozására és működtetésére szolgál az Azure-ban. Számos funkciót és képességet kínál, amelyek segítik az adattudósokat az adatok előkészítésében, modellek tanításában, prediktív szolgáltatások közzétételében és használatuk nyomon követésében. Legfontosabb előnye, hogy növeli a hatékonyságot azáltal, hogy automatizálja a modellek tanításával kapcsolatos időigényes feladatokat, és lehetővé teszi a felhőalapú számítási erőforrások hatékony skálázását, nagy mennyiségű adat kezelésére, költségeket csak tényleges használat esetén generálva.
-
-Az Azure ML az összes szükséges eszközt biztosítja a fejlesztők és adattudósok számára a gépi tanulási munkafolyamatokhoz. Ezek közé tartoznak:
-
-- **Azure Machine Learning Studio**: egy webes portál az Azure Machine Learning-ben, amely alacsony kódú és kódmentes lehetőségeket kínál modell tanítására, telepítésére, automatizálására, nyomon követésére és eszközkezelésére. A stúdió integrálódik az Azure Machine Learning SDK-val a zökkenőmentes élmény érdekében.
-- **Jupyter Notebooks**: gyors prototípusok és ML modellek tesztelése.
-- **Azure Machine Learning Designer**: modulok húzása és ejtése kísérletek létrehozásához, majd alacsony kódú környezetben történő telepítéséhez.
-- **Automated machine learning UI (AutoML)**: automatizálja a gépi tanulási modellek fejlesztésének iteratív feladatait, lehetővé téve nagy skálájú, hatékony és produktív ML modellek létrehozását, miközben fenntartja a modell minőségét.
-- **Adatcímkézés**: egy segített ML eszköz az adatok automatikus címkézéséhez.
-- **Gépi tanulási kiterjesztés a Visual Studio Code-hoz**: teljes funkcionalitású fejlesztési környezetet biztosít ML projektek létrehozásához és kezeléséhez.
-- **Gépi tanulási CLI**: parancsokat biztosít az Azure ML erőforrások parancssorból történő kezeléséhez.
-- **Integráció nyílt forráskódú keretrendszerekkel**, mint például PyTorch, TensorFlow, Scikit-learn és sok más, a gépi tanulási folyamatok végponttól végpontig történő kezeléséhez.
-- **MLflow**: egy nyílt forráskódú könyvtár a gépi tanulási kísérletek életciklusának kezelésére. Az **MLFlow Tracking** az MLflow egy komponense, amely naplózza és nyomon követi a tanítási futások metrikáit és modell artefaktumait, függetlenül a kísérlet környezetétől.
-
-### 1.2 A szívelégtelenség előrejelzési projekt:
-
-Nem kétséges, hogy a projektek készítése és építése a legjobb módja annak, hogy próbára tegyük készségeinket és tudásunkat. Ebben a leckében két különböző módot fogunk megvizsgálni egy adattudományi projekt létrehozására, amely a szívelégtelenség előrejelzésére szolgál az Azure ML Studio-ban, alacsony kódú/kódmentes megközelítéssel és az Azure ML SDK-val, ahogy az alábbi séma mutatja:
-
-![project-schema](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/project-schema.PNG)
-
-Mindkét megközelítésnek megvannak a maga előnyei és hátrányai. Az alacsony kódú/kódmentes megközelítés könnyebb kezdésként, mivel egy grafikus felhasználói felülettel (GUI) való interakciót igényel, előzetes kódolási ismeretek nélkül. Ez a módszer lehetővé teszi a projekt életképességének gyors tesztelését és egy POC (Proof Of Concept) létrehozását. Azonban, ahogy a projekt növekszik és a dolgok gyártásra készen állnak, nem célszerű erőforrásokat létrehozni GUI-n keresztül. Programozottan kell mindent automatizálni, az erőforrások létrehozásától kezdve a modell telepítéséig. Itt válik kulcsfontosságúvá az Azure ML SDK használatának ismerete.
-
-|                   | Low code/No code | Azure ML SDK              |
-|-------------------|------------------|---------------------------|
-| Kódolási szakértelem | Nem szükséges   | Szükséges                 |
-| Fejlesztési idő   | Gyors és egyszerű | A kódolási szakértelemtől függ |
-| Gyártásra kész    | Nem              | Igen                      |
-
-### 1.3 A szívelégtelenség adatállomány: 
-
-A szív- és érrendszeri betegségek (CVD-k) világszerte a halálozás első számú okai, az összes haláleset 31%-át teszik ki. Környezeti és viselkedési kockázati tényezők, mint például a dohányzás, egészségtelen étrend és elhízás, fizikai inaktivitás és az alkohol káros használata, felhasználhatók becslési modellek jellemzőiként. A CVD kialakulásának valószínűségének becslése nagy segítséget jelenthet a magas kockázatú emberek támadásainak megelőzésében.
-
-A Kaggle nyilvánosan elérhetővé tett egy [szívelégtelenség adatállományt](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data), amelyet ebben a projektben fogunk használni. Most letöltheti az adatállományt. Ez egy táblázatos adatállomány, amely 13 oszlopot (12 jellemző és 1 célváltozó) és 299 sort tartalmaz. 
-
-|    | Változó neve              | Típus           | Leírás                                                    | Példa             |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 1  | age                       | numerikus       | a páciens életkora                                        | 25                |
-| 2  | anaemia                   | logikai         | A vörösvérsejtek vagy hemoglobin csökkenése               | 0 vagy 1          |
-| 3  | creatinine_phosphokinase  | numerikus       | A CPK enzim szintje a vérben                              | 542               |
-| 4  | diabetes                  | logikai         | Ha a páciens cukorbeteg                                   | 0 vagy 1          |
-| 5  | ejection_fraction         | numerikus       | A szívből kilépő vér százaléka minden összehúzódáskor     | 45                |
-| 6  | high_blood_pressure       | logikai         | Ha a páciens hipertóniás                                 | 0 vagy 1          |
-| 7  | platelets                 | numerikus       | Vérlemezkék a vérben                                      | 149000            |
-| 8  | serum_creatinine          | numerikus       | A szérum kreatinin szintje a vérben                       | 0.5               |
-| 9  | serum_sodium              | numerikus       | A szérum nátrium szintje a vérben                         | jun               |
-| 10 | sex                       | logikai         | nő vagy férfi                                             | 0 vagy 1          |
-| 11 | smoking                   | logikai         | Ha a páciens dohányzik                                    | 0 vagy 1          |
-| 12 | time                      | numerikus       | követési időszak (napok)                                  | 4                 |
-|----|---------------------------|-----------------|-----------------------------------------------------------|-------------------|
-| 21 | DEATH_EVENT [Cél]         | logikai         | ha a páciens meghal a követési időszak alatt              | 0 vagy 1          |
-
-Miután megvan az adatállomány, elkezdhetjük a projektet az Azure-ban.
-
-## 2. Low code/No code modell tanítása az Azure ML Studio-ban
-### 2.1 Azure ML munkaterület létrehozása
-Ahhoz, hogy modellt tanítsunk az Azure ML-ben, először létre kell hoznunk egy Azure ML munkaterületet. A munkaterület az Azure Machine Learning legfelső szintű erőforrása, amely központi helyet biztosít az összes artefaktum kezeléséhez, amelyet az Azure Machine Learning használata során létrehozunk. A munkaterület nyilvántartást vezet az összes tanítási futásról, beleértve a naplókat, metrikákat, kimeneteket és a szkriptek pillanatképét. Ezt az információt használjuk annak meghatározására, hogy melyik tanítási futás eredményezi a legjobb modellt. [További információ](https://docs.microsoft.com/azure/machine-learning/concept-workspace?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-Ajánlott a legfrissebb, operációs rendszerével kompatibilis böngésző használata. A következő böngészők támogatottak:
-
-- Microsoft Edge (Az új Microsoft Edge, legfrissebb verzió. Nem a Microsoft Edge legacy)
-- Safari (legfrissebb verzió, csak Mac)
-- Chrome (legfrissebb verzió)
-- Firefox (legfrissebb verzió)
-
-Az Azure Machine Learning használatához hozzon létre egy munkaterületet az Azure előfizetésében. Ezután ezt a munkaterületet használhatja az adatok, számítási erőforrások, kódok, modellek és más, gépi tanulási munkaterhelésekkel kapcsolatos artefaktumok kezelésére.
-
-> **_MEGJEGYZÉS:_** Az Azure előfizetése kis összeget fog felszámítani az adattárolásért, amíg az Azure Machine Learning munkaterület létezik az előfizetésében, ezért javasoljuk, hogy törölje az Azure Machine Learning munkaterületet, amikor már nem használja.
-
-1. Jelentkezzen be az [Azure portálra](https://ms.portal.azure.com/) az Azure előfizetéséhez kapcsolódó Microsoft hitelesítő adatokkal.
-2. Válassza ki a **＋Erőforrás létrehozása** lehetőséget
-   
-   ![workspace-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-1.PNG)
-
-   Keressen rá a Machine Learning-re, és válassza ki a Machine Learning csempét
-
-   ![workspace-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-2.PNG)
-
-   Kattintson a létrehozás gombra
-
-   ![workspace-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-3.PNG)
-
-   Töltse ki a beállításokat az alábbiak szerint:
-   - Előfizetés: Az Azure előfizetése
-   - Erőforráscsoport: Hozzon létre vagy válasszon egy erőforráscsoportot
-   - Munkaterület neve: Adjon meg egy egyedi nevet a munkaterületéhez
-   - Régió: Válassza ki a földrajzilag legközelebbi régiót
-   - Tárolási fiók: Jegyezze fel az új tárolási fiókot, amelyet a munkaterületéhez hoznak létre
-   - Kulcstartó: Jegyezze fel az új kulcstartót, amelyet a munkaterületéhez hoznak létre
-   - Alkalmazás-elemzések: Jegyezze fel az új alkalmazás-elemzési erőforrást, amelyet a munkaterületéhez hoznak létre
-   - Konténer-regisztráció: Nincs (automatikusan létrejön az első alkalommal, amikor modellt telepít egy konténerbe)
-
-    ![workspace-4](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-4.PNG)
-
-   - Kattintson a létrehozás + áttekintés, majd a létrehozás gombra
-3. Várja meg, amíg a munkaterület létrejön (ez néhány percet vehet igénybe). Ezután keresse meg a portálon. Az Azure Machine Learning szolgáltatáson keresztül találhatja meg.
-4. A munkaterület áttekintő oldalán indítsa el az Azure Machine Learning stúdiót (vagy nyisson meg egy új böngészőlapot, és navigáljon ide: https://ml.azure.com), és jelentkezzen be az Azure Machine Learning stúdióba Microsoft fiókjával. Ha szükséges, válassza ki az Azure könyvtárát és előfizetését, valamint az Azure Machine Learning munkaterületét.
-   
-![workspace-5](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-5.PNG)
-
-5. Az Azure Machine Learning stúdióban kapcsolja be a ☰ ikont a bal felső sarokban, hogy megtekintse az interfész különböző oldalait. Ezeket az oldalakat használhatja a munkaterület erőforrásainak kezelésére.
-
-![workspace-6](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/workspace-6.PNG)
-
-A munkaterületet az Azure portálon keresztül is kezelheti, de az adattudósok és gépi tan
-- **Csatolt számítás**: Kapcsolódás meglévő Azure számítási erőforrásokhoz, például virtuális gépekhez vagy Azure Databricks klaszterekhez.
-
-#### 2.2.1 A megfelelő opciók kiválasztása számítási erőforrásokhoz
-
-Néhány kulcsfontosságú tényezőt érdemes figyelembe venni számítási erőforrás létrehozásakor, mivel ezek kritikus döntések lehetnek.
-
-**CPU-ra vagy GPU-ra van szükséged?**
-
-A CPU (Central Processing Unit) az elektronikus áramkör, amely végrehajtja a számítógépes program utasításait. A GPU (Graphics Processing Unit) egy speciális elektronikus áramkör, amely grafikai kódot képes nagyon nagy sebességgel végrehajtani.
-
-A CPU és GPU architektúrája közötti fő különbség az, hogy a CPU-t széles körű feladatok gyors kezelésére tervezték (amit a CPU órajele mér), de korlátozott a párhuzamosan futó feladatok száma. A GPU-k párhuzamos számításra vannak tervezve, ezért sokkal jobbak a mélytanulási feladatokban.
-
-| CPU                                     | GPU                         |
-|-----------------------------------------|-----------------------------|
-| Kevésbé drága                           | Drágább                    |
-| Alacsonyabb szintű párhuzamosság        | Magasabb szintű párhuzamosság |
-| Lassabb a mélytanulási modellek tanításában | Optimális mélytanuláshoz    |
-
-**Klaszter mérete**
-
-A nagyobb klaszterek drágábbak, de jobb válaszidőt eredményeznek. Ezért, ha van időd, de kevés pénzed, kezdj egy kisebb klaszterrel. Ha viszont van pénzed, de kevés időd, kezdj egy nagyobb klaszterrel.
-
-**VM mérete**
-
-Az idő- és költségkereted függvényében változtathatod a RAM, a lemez, a magok számát és az órajel sebességét. Ezeknek a paramétereknek a növelése drágább lesz, de jobb teljesítményt eredményez.
-
-**Dedikált vagy alacsony prioritású példányok?**
-
-Az alacsony prioritású példány azt jelenti, hogy megszakítható: lényegében a Microsoft Azure elveheti ezeket az erőforrásokat, és más feladathoz rendelheti őket, megszakítva ezzel a munkát. A dedikált példány, vagyis nem megszakítható, azt jelenti, hogy a munkát soha nem szakítják meg a te engedélyed nélkül. Ez ismét egy idő vs pénz kérdés, mivel a megszakítható példányok olcsóbbak, mint a dedikáltak.
-
-#### 2.2.2 Számítási klaszter létrehozása
-
-Az [Azure ML munkaterületen](https://ml.azure.com/), amelyet korábban létrehoztunk, menj a számítás menüpontra, és láthatod azokat a különböző számítási erőforrásokat, amelyeket éppen megbeszéltünk (pl. számítási példányok, számítási klaszterek, következtetési klaszterek és csatolt számítás). Ehhez a projekthez számítási klaszterre lesz szükségünk a modell tanításához. A Studio-ban kattints a "Compute" menüre, majd a "Compute cluster" fülre, és kattints a "+ New" gombra egy számítási klaszter létrehozásához.
-
-![22](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-1.PNG)
-
-1. Válaszd ki az opciókat: Dedikált vagy alacsony prioritású, CPU vagy GPU, VM méret és magok száma (ehhez a projekthez megtarthatod az alapértelmezett beállításokat).
-2. Kattints a Tovább gombra.
-
-![23](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-2.PNG)
-
-3. Adj nevet a klaszternek.
-4. Válaszd ki az opciókat: Minimum/Maximum csomópontok száma, üresjárati másodpercek a leállítás előtt, SSH hozzáférés. Ne feledd, hogy ha a minimum csomópontok száma 0, pénzt takaríthatsz meg, amikor a klaszter üresjáratban van. Ne feledd, hogy minél magasabb a maximum csomópontok száma, annál rövidebb lesz a tanítási idő. Az ajánlott maximum csomópontok száma 3.
-5. Kattints a "Create" gombra. Ez a lépés néhány percet vehet igénybe.
-
-![29](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/cluster-3.PNG)
-
-Szuper! Most, hogy van egy számítási klaszterünk, be kell töltenünk az adatokat az Azure ML Studio-ba.
-
-### 2.3 Adatkészlet betöltése
-
-1. Az [Azure ML munkaterületen](https://ml.azure.com/), amelyet korábban létrehoztunk, kattints a bal oldali menüben a "Datasets" menüpontra, majd a "+ Create dataset" gombra egy adatkészlet létrehozásához. Válaszd a "From local files" opciót, és válaszd ki a korábban letöltött Kaggle adatkészletet.
-
-   ![24](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-1.PNG)
-
-2. Adj nevet, típust és leírást az adatkészletnek. Kattints a Tovább gombra. Töltsd fel az adatokat fájlokból. Kattints a Tovább gombra.
-
-   ![25](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-2.PNG)
-
-3. A séma részben változtasd meg az adattípust Boolean-ra a következő jellemzőknél: anaemia, diabetes, high blood pressure, sex, smoking, és DEATH_EVENT. Kattints a Tovább gombra, majd a Create gombra.
-
-   ![26](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/dataset-3.PNG)
-
-Nagyszerű! Most, hogy az adatkészlet a helyén van, és a számítási klaszter létrejött, elkezdhetjük a modell tanítását!
-
-### 2.4 Kevés kód/Nincs kód tanítás AutoML segítségével
-
-A hagyományos gépi tanulási modellek fejlesztése erőforrás-igényes, jelentős szaktudást és időt igényel több tucat modell előállításához és összehasonlításához. Az automatizált gépi tanulás (AutoML) a gépi tanulási modellek fejlesztésének időigényes, iteratív feladatainak automatizálása. Lehetővé teszi adatkutatók, elemzők és fejlesztők számára, hogy nagy léptékben, hatékonyan és produktívan építsenek ML modelleket, miközben fenntartják a modell minőségét. Csökkenti az időt, amely a gyártásra kész ML modellek előállításához szükséges, nagy könnyedséggel és hatékonysággal. [További információ](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-
-1. Az [Azure ML munkaterületen](https://ml.azure.com/), amelyet korábban létrehoztunk, kattints a bal oldali menüben az "Automated ML" menüpontra, és válaszd ki az éppen feltöltött adatkészletet. Kattints a Tovább gombra.
-
-   ![27](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-1.PNG)
-
-2. Adj meg egy új kísérletnevet, a céloszlopot (DEATH_EVENT) és a számítási klasztert, amelyet létrehoztunk. Kattints a Tovább gombra.
-
-   ![28](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-2.PNG)
-
-3. Válaszd a "Classification" opciót, majd kattints a Befejezés gombra. Ez a lépés 30 perctől 1 óráig tarthat, a számítási klaszter méretétől függően.
-
-   ![30](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-3.PNG)
-
-4. Miután a futtatás befejeződött, kattints az "Automated ML" fülre, kattints a futtatásodra, majd kattints az algoritmusra a "Best model summary" kártyán.
-
-   ![31](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/aml-4.PNG)
-
-Itt részletes leírást láthatsz az AutoML által generált legjobb modellről. Felfedezheted a többi modellt is a Models fülön. Szánj néhány percet a modellek magyarázatainak (előnézet gomb) felfedezésére. Miután kiválasztottad a használni kívánt modellt (itt az AutoML által kiválasztott legjobb modellt választjuk), megnézzük, hogyan lehet telepíteni.
-
-## 3. Kevés kód/Nincs kód modell telepítése és végpont fogyasztása
-### 3.1 Modell telepítése
-
-Az automatizált gépi tanulási felület lehetővé teszi a legjobb modell webszolgáltatásként való telepítését néhány lépésben. A telepítés a modell integrációja, hogy az új adatok alapján előrejelzéseket készítsen, és azonosítsa a potenciális lehetőségeket. Ehhez a projekthez a webszolgáltatásra való telepítés azt jelenti, hogy az orvosi alkalmazások képesek lesznek fogyasztani a modellt, hogy élő előrejelzéseket készítsenek a betegek szívroham kockázatáról.
-
-A legjobb modell leírásában kattints a "Deploy" gombra.
-
-![deploy-1](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-1.PNG)
-
-15. Adj neki nevet, leírást, számítási típust (Azure Container Instance), engedélyezd az autentikációt, és kattints a Deploy gombra. Ez a lépés körülbelül 20 percet vehet igénybe. A telepítési folyamat több lépést foglal magában, beleértve a modell regisztrálását, erőforrások generálását és azok konfigurálását a webszolgáltatáshoz. Egy állapotüzenet jelenik meg a Deploy státusz alatt. Időnként frissítsd az állapotot ellenőrizve. A telepítés sikeres és fut, ha az állapot "Healthy".
-
-![deploy-2](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-2.PNG)
-
-16. Miután telepítve lett, kattints az Endpoint fülre, majd kattints az éppen telepített végpontra. Itt megtalálhatod az összes részletet, amit tudnod kell a végpontról.
-
-![deploy-3](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/deploy-3.PNG)
-
-Csodás! Most, hogy van egy telepített modellünk, elkezdhetjük a végpont fogyasztását.
-
-### 3.2 Végpont fogyasztása
-
-Kattints a "Consume" fülre. Itt megtalálhatod a REST végpontot és egy Python szkriptet a fogyasztási opcióban. Szánj időt a Python kód elolvasására.
-
-Ez a szkript közvetlenül a helyi gépedről futtatható, és fogyasztja a végpontot.
-
-![35](../../../../5-Data-Science-In-Cloud/18-Low-Code/images/consumption-1.PNG)
-
-Szánj egy pillanatot ennek a két kódsornak az ellenőrzésére:
-
-```python
-url = 'http://98e3715f-xxxx-xxxx-xxxx-9ec22d57b796.centralus.azurecontainer.io/score'
-api_key = '' # Replace this with the API key for the web service
-```  
-Az `url` változó a REST végpont, amelyet a fogyasztási fülön találhatsz, és az `api_key` változó az elsődleges kulcs, amely szintén a fogyasztási fülön található (csak akkor, ha engedélyezted az autentikációt). Így fogyasztja a szkript a végpontot.
-
-18. A szkript futtatásakor a következő kimenetet kell látnod:  
-```python
-    b'"{\\"result\\": [true]}"'
-    ```  
-Ez azt jelenti, hogy a szívbetegség előrejelzése az adott adatok alapján igaz. Ez logikus, mert ha közelebbről megnézed a szkriptben automatikusan generált adatokat, minden alapértelmezés szerint 0 és hamis. Az adatokat a következő mintával módosíthatod:
-
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "0",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "0",
-            'diabetes': "false",
-            'ejection_fraction': "0",
-            'high_blood_pressure': "false",
-            'platelets': "0",
-            'serum_creatinine': "0",
-            'serum_sodium': "0",
-            'sex': "false",
-            'smoking': "false",
-            'time': "0",
-        },
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
+# Adattudomány a felhőben: a low-code/no-code megközelítés
+
+## Bevezetés
+
+Már gyakorolta az adatok rögzítését, elemzését és bemutatását. Most alkalmazza ezeket
+a döntéseket az **Azure Machine Learning Studio** használatával egy klasszikus
+táblázatos AutoML-kísérlet beállításához. Az AutoML algoritmusokat és beállításokat próbál ki; Ön továbbra is
+eldönti, hogy az adatok, a célváltozó és az értékelés megfelelő-e.
+
+A helyi előkészítés Azure-fiók nélkül is elvégezhető. A betanításhoz és az
+opcionális üzembe helyezéshez fizetős erőforrások szükségesek, és ezekhez kifejezett engedély kell.
+Az adatok létrehozását, a korlátozott betanítást, az eredmények megtekintését és a modell regisztrálását
+teljes böngészőben ellenőriztük. Az opcionális kiszolgálás megfelelt az SDK- és HTTPS-ellenőrzéseknek,
+de a böngésző Teszt panelje hálózati hibát jelzett. Az alábbi üzembehelyezési és
+érvényesítési feljegyzés bemutatja ezt a határt. A felületi címkék eltérhetnek; használja a
+hivatkozott hivatalos útmutatókat, és találgatás helyett jegyezze fel a különbségeket egy
+fizetős művelet végrehajtása előtt.
+
+[Óra előtti kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/34)
+
+## Tanulási célok
+
+Le fog írni egy osztályozási problémát, megvizsgál egy verziózott adateszközt,
+beállít egy kis AutoML-keresést, és értelmezi annak érvényesítési eredményeit. Ezek a
+készségek átvihetők a 19. lecke Python SDK v2-munkafolyamatára ugyanazon a platformon.
+
+Azt is megtanulja, hogyan különítse el a betanítást az opcionális következtetéstől, és hogyan vezessen
+takarítási nyilvántartást. Egy sikeres felületi művelet nem bizonyítja, hogy egy modell
+biztonságos vagy hasznos a javasolt populáció számára.
+
+## Fogalmi alapok
+
+Egy **kísérlet** kapcsolódó betanítási feladatokat fog össze. Egy **feladat** egy adott futtatás,
+és a **gyermekfeladatok** azok a próbák, amelyek különböző modelleket tesztelnek. Egy **adat
+eszköz** adathalmazt és verziót nevez meg, így később nyomon követheti a bemeneteket.
+
+Példánk a Heart Failure Clinical Records történeti adathalmazát használja.
+`DEATH_EVENT` a követés során bekövetkező halál olyan betegeknél, akiknek már volt
+szívelégtelenségük – nem szívroham és nem a szívelégtelenség kialakulása. Ez csak tanulási
+gyakorlat, nem orvosi előrejelző szolgáltatás. A követési időszakok eltérnek, a
+kohorsz kicsi, és egy bináris osztályozási gyakorlat nem helyettesíti a túlélési
+elemzést vagy a klinikai validálást.
+
+```text
+Define prediction time → validate data → separate final test rows
+→ configure AutoML → inspect validation results → record lineage
+→ optionally test HTTPS inference → verify cleanup
+```
+
+## 1. Az adatok megértése és előkészítése
+
+Kezdje azzal, hogy eldönti, milyen adatok állnának rendelkezésre az előrejelzés készítésekor. Ehhez a
+gyakorlathoz kiindulási méréseket használunk, és kizárjuk az utánkövetés időtartamát `time`.
+A később ismertté váló mérések bevonása **előrejelzési
+adatszivárgás:**: javíthatja az érvényesítés eredményét anélkül, hogy egy valós előrejelzés hasznára válna.
+
+Az eredeti CSV 13 oszloppal rendelkezik. A numerikus bináris oszlopokat tartsa 0/1;
+értékűként, ne alakítsa át őket önkényesen karakterlánccá vagy logikai JSON-értékké a
+betanítás és a következtetés között.
+
+| Oszlop | Jelentés / mértékegységek |
+| --- | --- |
+| `age` | Életkor években |
+| `anaemia` | A vörösvérsejtek vagy a hemoglobin csökkenése, kódolása: 0/1 |
+| `creatinine_phosphokinase` | CPK-enzimszint, mcg/L a forrás leírása szerint |
+| `diabetes` | Cukorbetegség-jelző, 0/1 |
+| `ejection_fraction` | A szívből minden összehúzódáskor távozó vér százalékos aránya |
+| `high_blood_pressure` | Magasvérnyomás-jelző, 0/1 |
+| `platelets` | Vérlemezkék, kilovérlemezke/mL a forrás leírása szerint |
+| `serum_creatinine` | Szérumkreatinin, mg/dL |
+| `serum_sodium` | Szérumnátrium, mEq/L |
+| `sex` | A forrás bináris nemkódolása; ne következtessen belőle átfogó nemi identitásra |
+| `smoking` | Dohányzásjelző, 0/1 |
+| `time` | Követési időszak napokban; zárja ki a kiindulási prediktorok közül |
+| `DEATH_EVENT` | Halál a követési időszak alatt, 0/1; célváltozó, soha nem bemeneti jellemző |
+
+Használja az [UCI adathalmazt](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records)
+([ZIP-fájl letöltése](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)).
+A [Kaggle-tükör](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data)
+csak akkor alternatív forrás, ha a CSV megfelel az alábbi ellenőrzőösszegnek.
+Tartsa meg a [CC BY 4.0 szerinti forrásmegjelölést](https://creativecommons.org/licenses/by/4.0/)
+és hivatkozzon a forrásra: Chicco és Jurman (2020), *A gépi tanulás képes előre jelezni
+a szívelégtelenségben szenvedő betegek túlélését kizárólag a szérumkreatinin és a kilökődési
+frakció alapján*. Az eredeti klinikai kohorsz leírása a hivatkozott
+adathalmaz-dokumentációban található. A tanulmány címe nem jelent klinikai ajánlást.
+
+Az ellenőrzött forrás **299 sort, 203 nulla és 96 egy célértéket tartalmaz**. A CSV
+SHA-256-ellenőrzőösszege:
+
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
+```
+
+Használja [a 19. lecke helyi előkészítési útmutatóját](../19-Azure/README.md#acquire-and-prepare-the-data)
+a pontos, 239 soros betanítási/és 60 soros tesztfelosztás létrehozásához. A kis helyi
+segédprogram futtatása opcionális előkészítés ehhez a low-code leckéhez, nem Azure SDK-s betanítás.
+Az oktató átadhatja az előkészített mappákat és jegyzéket azoknak a tanulóknak, akik
+a teljesen felületalapú megközelítést részesítik előnyben. Ne helyettesítse észrevétlenül egy nem ellenőrzött
+adathalmazzal.
+
+Csak a `artifacts/train` mappát töltse fel. Ez a következőket tartalmazza `records.csv`, 11
+kiindulási prediktorral és `DEATH_EVENT`valamint egy `MLTable` fájllal. `MLTable` egy kis méretű
+szövegfájl olvasási útmutatókkal: megadja a CSV nevét, valamint az elválasztójelet, a
+kódolást, a fejléceket és a `DEATH_EVENT`egész típusát. A CSV-szöveg nem tartalmaz
+oszloptípusokat. Kifejezett egész típusú átalakítás nélkül a Studio decimális
+címkéket következtethet ki, és elutasíthatja őket osztályozásnál, még akkor is, ha minden érték 0 vagy 1.
+A Studio **Table (mltable)** munkafolyamatához erre a fájlra is szükség van az adatok mellett;
+önmagában a CSV feltöltése nem elegendő.
+
+Ellenőrizze, hogy ez a mappa csak ezt a két fájlt tartalmazza, és hogy a `time` fájl
+el lett távolítva a CSV-ből. A `artifacts/test/records.csv` és a `request.json` helyi fájlt
+tartsa meg a végső értékeléshez. A tesztkészletben 19 pozitív eset van. Ne töltse fel a teljes
+artifacts mappát, amely összekeverné a betanítási és tesztsorokat.
+
+## 2. Kis Studio-kísérlet beállítása
+
+Mielőtt belép a Studióba, egyeztessen egy meglévő munkaterületet, előfizetést,/erőforrás-
+csoportot, régiót, rendszergazda által jóváhagyott engedélyeket, CPU-kvótát, pénzügyi keretet
+és takarításért felelős személyt. Ne hozzon létre munkaterületet, és ne kérjen széles körű Tulajdonos szerepkört
+csak azért, hogy megkerüljön egy engedélyezési hibát. Egy előfizetési ajánlat vagy kredit nem
+garantálja, hogy ez a kísérlet ingyenes lesz.
+
+Jelentkezzen be a [Azure Machine Learning Studio-ba](https://ml.azure.com) csak a
+jóváhagyás után. A [hivatalos no-code oktatóanyag](https://learn.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?view=azureml-api-2)
+dokumentálja a feladat létrehozására szolgáló képernyőket, de egy **másik adathalmazt**. használ. Az
+oldal néhány üzembehelyezési példája még mindig az ACI-t ismerteti/hitelesítés nélküli
+kiszolgáláshoz; **itt ne használja ezeket a beállításokat**. Az opcionális üzembe helyezésünk ehelyett a
+jelenlegi felügyelt MLflow-végpont útmutatóját követi.
+
+Az interaktív bejelentkezéshez használjon teljes böngészőt, és ott végezze el az összes Windows Hello-,
+biztonsági kulcsos vagy többtényezős hitelesítési lépést. Ellenőrizze a **Profil** és a **Könyvtár
+váltása** beállítást, hogy a böngésző a jóváhagyott fiókot, könyvtárat és előfizetést használja.
+Az Azure CLI-hitelesítés különálló: a működő CLI-munkamenet nem erősíti meg,
+hogy a Studio melyik fiókot használja.
+
+1. Válassza ki a jóváhagyott munkaterületet. Nyissa meg ezt: **Szerzőkészítés → Automatizált ML → Új
+   automatizált ML-feladat**. Az ellenőrzött varázsló a beállításokat ezekbe a csoportokba rendezi: **Betanítási
+   módszer**, **Alapbeállítások**, **Feladattípus és adatok**, **Feladatbeállítások**,
+   **Számítás** és **Ellenőrzés**. Ha a rendszer módszer kiválasztását kéri, válassza az automatizált betanítást.
+2. Az **Alapbeállítások**, résznél adjon nevet a kísérletnek, például `heart-failure-education`
+   és adjon a feladatnak egyedi nevet, amelyet feljegyez.
+3. A **Feladattípus és adatok**, résznél válassza a **Osztályozás**. lehetőséget. Új eszköz
+   létrehozásához válassza a **Létrehozás** lehetőséget, és nevezze el `heart-failure-baseline-studio`néven. Ha ez a név
+   már létezik, hagyja nyitva a feladatvarázslót, és nyissa meg egy másik böngészőlapon a munkaterület **Adatok**
+   listáját. Válassza ki a meglévő eszközt, majd válassza az
+   **Új verzió** lehetőséget az azonos nevű másolat létrehozása helyett. Mindkét folyamatban tartsa meg a
+   **Table (mltable)** típust, majd válassza a **Helyi fájlokból**.
+4. lehetőséget. Válassza ki a jóváhagyott adattárat, majd válassza a **Mappa feltöltése** lehetőséget, és csak ezt válassza ki:
+   `artifacts/train`. A benne lévő `MLTable` hivatkozzon erre: `./records.csv` vessző
+   elválasztó, UTF-8 kódolás, első sorban található fejlécek és egész típusú átalakítás a
+   `DEATH_EVENT`mezőhöz; az előkészítő segédprogram ezeket a beállításokat írja be. Ellenőrizze, hogy mindkét
+   fájl feltöltése befejeződött, és a
+   **Felülírás, ha már létezik** beállítás ki van kapcsolva. Ez a folyamat az `MLTable`
+   olvasási útmutatót használja külön CSV-formátumbeállító képernyő helyett.
+5. Ellenőrizze és hozza létre az eszközt. Az új eszköz az `1`verzióval indul; javítás esetén
+   új verzió készül. Jegyezze fel a típusát, azonosítóját és verzióját. Térjen vissza a feladat
+   varázslójához, **frissítse** az adatok listáját, majd válassza ki újra kifejezetten az eszközt:
+   a frissítés önmagában megtarthatja a korábbi kijelölést. Ne írja felül a korábbi verzióhoz
+   tartozó fájlokat. Az eltérő név segít elkerülni, hogy összekeverje a 19. lecke
+   `heart-failure-baseline-train:1` MLTable-eszközével. Ellenőrizze, hogy a forrásfájl 239 sort
+   és 12 numerikus oszlopot tartalmaz, mindkét célosztállyal, és nincs benne `time`mező; vizsgálja meg azt is,
+   milyen oszlopokat olvas be a Studio a betanítás előtt.
+6. Válassza ki a `DEATH_EVENT` mezőt célváltozóként, és ellenőrizze, hogy a Studio egész
+   típust jelez, nem pedig **Decimális**. értéket. Válassza a **AUCWeighted** metrikát elsődleges metrikaként
+   (SDK-beli írásmód: `AUC_weighted`). Válassza a **k-fold keresztvalidációt** és állítsa a
+   **Keresztvalidációk száma** értékét erre: **3**. Az adatkijelölés módosítása
+   visszaállíthatja ezt a mezőt, ezért beküldés előtt ellenőrizze újra. A **Tesztadatok** legyen
+   **Nincs**; ne használja a visszatartott tesztfájlt a modell kiválasztásához.
+7. Nyissa meg a **További konfigurációs beállítások megtekintése**. lehetőséget. Kapcsolja ki az **A legjobb modell
+   magyarázata** és az **Együttes veremképzésének engedélyezése**. beállítást. Kapcsolja ki az **Összes támogatott modell
+   használata**, beállítást, majd válassza ki a **LogisticRegression** és a **RandomForest** modelleket az
+   **Engedélyezett modellek**. közül. Hagyja üresen az opcionális **Pozitív osztály címkéje** mezőt az
+   automatikus kiválasztáshoz. Ez modellbeállítás, nem bejelentkezési mező: zárja be
+   a jelszókezelő javaslatait, és távolítson el minden automatikusan kitöltött fiókadatot.
+   Mentse ezeket a beállításokat. Jegyezzen fel egy egyenértékű tiltólistát, ha a felület
+   ezt a lehetőséget kínálja.
+8. Bontsa ki a **Korlátok**. részt. Állítsa a **Próbák maximális száma** értékét erre: **3**, **Párhuzamos próbák maximális száma**
+   értékét erre: **1**, **Csomópontok maximális száma** értékét erre: **1**, **Kísérlet időkorlátja (perc)** értékét erre: **20**
+   és az **Iteráció időkorlátja (perc)** értékét erre: **15**. Az ellenőrzött Studio-felület
+   elutasítja a 15 percnél rövidebb iterációs időkorlátokat; ne másolja be az SDK-példa
+   ötperces korlátját ebbe a mezőbe. Továbblépés előtt ellenőrizze a beágyazott érvényesítési üzeneteket.
+   a folytatás előtt.
+9. Válasszon egy jóváhagyott CPU- **számítási fürtöt**, minimális **0**, és maximális **1** csomópontszámmal,
+   és állítson be **120 másodperces** üresjárati leállítási időt. Ne használjon folyamatosan futó
+   számítási példányt vagy felül nem vizsgált kiszolgáló nélküli alapértelmezéseket. A tényleges SKU-t csak a
+   memória, az ár, a regionális kapacitás és a kvóta ellenőrzése után válassza ki.
+10. Beküldés előtt ellenőrizze az összes beállítást a **Betanítási feladat beküldése**. lehetőségnél. Ha a jelenlegi felhasználói felületen nem lehet
+    megadni a korlátokat, álljon meg a beküldés előtt, és használja a 19. leckében szereplő kifejezett SDK v2-
+    konfigurációt a korlátozás nélküli alapértelmezések elfogadása helyett.
+
+Az ellenőrzött Studio-felületen van veremképzési kapcsoló, de külön szavazási
+kapcsoló nincs. Mindkét módszer betanított modelleket kombinál; önmagában a veremképzés kikapcsolása nem
+bizonyítja, hogy a szavazásos együttes módszer ki van kapcsolva. Egy szavazásos együttes feladat a
+keresési próbák után további munkát végezhet. A 19. lecke SDK-profilja kifejezetten letiltja mindkét módszert, és
+ötperces próba-időkorlátokat használ. A jóváhagyott
+költségkeretének megfelelő profilt válassza, ne tekintse azonosnak a két konfigurációt.
+
+Kövesse nyomon a feladatot és a költségeket. 30 perces eltelt időkorlát esetén mondja le a be nem fejezett
+futtatást a Studióban, ellenőrizze a lemondást, majd végezze el a takarítást. A keresési időkorlát nem jelent
+szigorú költségplafont: az erőforrások kiépítése, a magyarázatok és más műveletek további időt
+és költséget okozhatnak. Egy kis költségkeret jogosan eredményezheti azt, hogy nem készül sikeres modell.
+
+## 3. Ne csak a ranglistát, hanem az eredményt is vizsgálja meg
+
+Miután a szülőfeladat állapota **Befejeződött**, lett, nyissa meg a **Modellek + gyermekfeladatok** részt, és vizsgálja meg
+a kiválasztott próba **metrikáit**. Jegyezze fel a szülő- és gyermekfeladat-azonosítókat, a betanítási
+adatverziót, a feloldott környezetverziót, a metrikát és az érvényesítési módszert.
+Tekintse át a zavarodási mátrixot és az osztályonkénti visszahívást az AUC mellett.
+
+A „legjobb” a kipróbált próbák közül a metrika alapján legjobbat jelenti – nem a lehető legjobbat,
+nem torzítatlant vagy klinikailag érvényeset. A jellemzőmagyarázatok a betanított modell
+viselkedését írják le, nem ok-okozati kapcsolatokat. A magyarázatok létrehozása opcionális,
+külön költségkeretből finanszírozott feladat.
+
+A kiválasztott gyermekfeladat **Kimenetek + naplók**, részében keresse meg az MLflow-modellmappát,
+amely tartalmazza a `MLmodel`fájlt, az aláírását, `conda.yaml`, `python_env.yaml`,
+`requirements.txt` és a mentett modellt. A futásidejű metaadatokat is olvassa el, ne csak
+a jellemzőneveket; a betanítási futtatókörnyezet különálló a helyi Python-
+környezettől.
+
+Nyissa meg a gyermekfeladat eszköztárán a **További parancsok → Modell regisztrálása**. lehetőséget. Válassza ki a megnevezett
+kimenetet, amely ezt a mappát tartalmazza, erősítse meg az **MLflow** típust, majd adjon meg egy modellnevet és
+verziót. A **Regisztrálás**. előtt ellenőrizze. A sikeres művelet után nyissa meg a hivatkozást, és ellenőrizze
+a modell típusát, verzióját és a **Létrehozó feladat** hivatkozást a kiválasztott gyermekfeladathoz képest.
+Ha hiányoznak az összetevők, vizsgálja meg a feladatot, ne válasszon ki egy
+véletlenszerű pickle. Hasonlítsa össze a következővel
+[a hivatalos regisztrációs útmutató](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+
+## 4. Opcionális HTTPS-telepítés és takarítás
+
+A webes szolgáltatás futtatása nélkül is befejezheti a tananyagot.
+A telepítés opcionális, és külön kvóta-/engedélyekkel/és költségkeret-korláttal jár.
+A felügyelt online példányok akkor is számlázási költséget okozhatnak, ha nem érkezik hozzájuk kérés.
+
+A következtetés kipróbálásához használja a **Végpontok → Valós idejű végpontok → Létrehozás** lehetőséget, majd válassza ki
+a regisztrált MLflow-modellt. Válassza a **További lehetőségek** lehetőséget ahelyett, hogy azonnal
+beküldené a gyors telepítési panelt: az alapértelmezés szerint három példány volt bejelölve.
+A **Végpont**, részben válasszon egy egyedi nevet, **Felügyelt** számítási kapacitást és **Microsoft Entra
+tokenalapú (Azure AD)** hitelesítést (`aad_token`). Ellenőrizze, hogy a bejelentkezett
+identitás rendelkezik-e pontozási jogosultsággal. Beküldés előtt tekintse át a telepítési és számítási beállításokat,
+és győződjön meg róla, hogy pontosan egy jóváhagyott kiszolgálópéldány van megadva.
+
+Az MLflow kód nélküli telepítése a modellből pontozási környezetet hozhat létre.
+A build engedélyezése előtt tekintse át a függőségeket és a szervezet által jóváhagyott csomagforrásokat.
+A 19. lecke ehelyett egy feloldott, Microsoft által összeállított
+környezetet biztosít explicit pontozási adapterrel, és ellenőrzi a letöltött modell
+összetevőit.
+
+A speciális varázsló **Kód + környezet** lépésében található egy **Környezet testreszabása
+és pontozási szkript** kapcsoló. Ehhez a kifejezett eljáráshoz válassza ki
+[a 19. lecke pontozási adapterét](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) és a pontosan megadott, összeállított
+környezetverziót, amelyet a modellhez rögzítettek. Ne válassza ki a választó
+legújabb verzióját. Az ellenőrzött felületen a `ai-ml-automl:65` szerepelt a listán, de a
+modell feloldott verziójára szűrve `41` nem jelent meg találat. A
+verziózott regiszteroldal és az SDK-referencia továbbra is elérhető volt. Ha a varázslóban nem érhető el a szükséges
+verzió vagy hitelesítési beállítás, álljon meg a
+**Telepítés** előtt, és jóváhagyással használja a 19. lecke explicit SDK-konfigurációját; ne
+kapcsolja ki a hitelesítést, és ne hozzon létre felülvizsgálat nélküli helyettesítő környezetet.
+
+Rögzítse, hogy a telepítés a Studióból vagy az SDK-val készült-e. Ezután ellenőrizze
+a tényleges kiszolgálási környezetet és a modell szignatúráját a 11 jellemzőből álló
+kéréshez. Várja meg, amíg a telepítés állapota **Succeeded**; állapotba kerül. Az ellenőrzött felületen
+nem jelent meg a **Teszt** lehetőség, amíg a telepítés még folyamatban volt. Nyissa meg a **Teszt**,
+lehetőséget, válassza ki kifejezetten a kívánt telepítést, és illessze be az előkészített `request.json`.
+Ez a rövidebb példa ugyanezt a szerkezetet mutatja be egyetlen sorral:
+
+```json
+{
+  "input_data": {
+    "columns": [
+      "age", "anaemia", "creatinine_phosphokinase",
+      "diabetes", "ejection_fraction", "high_blood_pressure",
+      "platelets", "serum_creatinine", "serum_sodium", "sex", "smoking"
     ],
+    "index": [0],
+    "data": [[60, 0, 582, 0, 35, 1, 265000, 1.2, 137, 1, 0]]
+  }
 }
-```  
-A szkriptnek ezt kell visszaadnia:  
-```python
-    b'"{\\"result\\": [true, false]}"'
-    ```  
+```
 
-Gratulálok! Éppen fogyasztottad a telepített modellt, és tanítottad az Azure ML-en!
+A fenti sor szintetikus, és kizárólag a formátumot szemlélteti. Soha ne szerepeljen a célváltozó
+vagy az utánkövetési időtartam a kérésben. Ez a `input_data` formátum megfelel az MLflow
+kód nélküli kiszolgálásának és a 19. lecke adapterének; más egyéni szkriptek eltérő formátumot igényelhetnek. Ellenőrizze, hogy
+a végpont URI-je ezzel kezdődik:
+HTTPS **TLS-ellenőrzés legyen bekapcsolva, és soha ne**, illesszen be hitelesítő adatokat mentett jegyzetfüzetbe.
+Válassza a
 
-> **_MEGJEGYZÉS:_** Miután befejezted a projektet, ne felejtsd el törölni az összes erőforrást.  
-## 🚀 Kihívás
+Teszt **lehetőséget, és vizsgálja meg a tényleges választ. Ha a panel** Network Error
+**hibát jelez,**, ne tekintse ezt az üzenetet előrejelzésnek, és ne módosítsa
+a hitelesítést, a TLS-t vagy a böngésző védelmi beállításait azért, hogy eltűnjön. A
+böngésző hibáját külön rögzítse az engedélyezett SDK-s/HTTPS-ellenőrzésektől. Az
+ellenőrzés során a fenntartott tesztkészletből érkező egysoros kérés hitelesített
+HTTPS-en keresztül sikeres volt, de ugyanaz a kérés a Studióban a következő üzenetet jelenítette meg:
+**Failed to test model: Network Error**.
 
-Nézd meg alaposan az AutoML által generált modellmagyarázatokat és részleteket a legjobb modellekhez. Próbáld megérteni, miért jobb a legjobb modell a többihez képest. Milyen algoritmusokat hasonlítottak össze? Mik a különbségek közöttük? Miért teljesít jobban a legjobb ebben az esetben?
+Minden sorhoz egy osztálycímke tartozik, nem pedig garantált `[true, false]` sorrend. A nulla
+azt jelenti, hogy az illesztett modell a „követés során nem rögzítettek halálesetet” osztályt választotta;
+nem tanúsítja, hogy egy személy biztonságban van, vagy nem kap szívrohamot. Használja fel
+egyszer a tényleges, visszatartott címkéket a pontosság, a visszahívás és a többségi osztályra épülő
+alapérték jelentéséhez. A bizonytalanságot dokumentálja, ne hangolja a modellt a végső tesztkészlethez.
 
-## [Utóelőadás kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/35)
+A tesztelés után — vagy sikertelen telepítést követően — törölje **csak ennek a gyakorlatnak a**
+végpontját és telepítéseit. Szakítsa meg a befejezetlen feladatokat, törölje a dedikált betanítási
+fürtöt, és állítsa le,/illetve törölje a külön létrehozott számítási példányokat. Ellenőrizze, hogy ezek a nevek nem találhatók, és egyetlen csomópont sem fut. Rögzítse a takarítás igazolását. A feltöltött
+adatok, modellösszetevők, tárhely, regiszterképek és naplók továbbra is számlázási költséget okozhatnak;
+az összetevők archiválása nem törli az adataikat. Az egész erőforráscsoport törléséhez
+külön meg kell erősíteni, hogy minden erőforrás ehhez a gyakorlathoz tartozik.
+Az Azure ML helyreállítható törlési megőrzési ideje miatt a törölt munkaterület neve foglalt maradhat; használjon
+új nevet egy új, eldobható gyakorlathoz ahelyett, hogy helyreállítana vagy véglegesen törölne egy olyan
+munkaterületet, amelynek tulajdonjogát nem ellenőrizte.
+Mindezt összeillesztve
+
+## A Studio és az SDK v2 ugyanazokat az ML-döntéseket fejezi ki, még akkor is, ha az adateszközök
+
+varázslói eltérnek. Őrizze meg együtt az eredeti adatok hash-ét, az előkészített felosztási jegyzéket, a pontos
+adateszköz-azonosítókat
+és verziókat, a feladat/környezetét,/a modellazonosítókat, az értékelést és a takarítás adatait./2026. december 11-én a teljes böngészős végigvezetés feltöltötte az előkészített betanítási
+
+adatokat, létrehozta a javított, egész típusú célváltozóval rendelkező eszközverziót, és beküldött egy korlátozott
+Studio-feladatot. A feladat körülbelül 12 perc alatt befejeződött. A ranglistán két
+RandomForest-próba és egy győztes VotingEnsemble szerepelt, keresztvalidációs
+súlyozott AUC-értéke
+0.7644 volt. A győztes metrikáit, MLflow-fájljait és futásidejű metaadatait **0.7644**. megvizsgálták, mielőtt a Studión keresztül regisztrálták.
+A nyers zavarossági mátrix a három validációs hajtás eredményeit összegezte. A sorok a tényleges,
+
+az oszlopok az előre jelzett címkéket mutatják:
+Tényleges osztály
+
+| Előre jelzett 0 | Előre jelzett 1 | Az 1. osztály esetén a |
+| --- | --- | --- |
+| 0 | 143 | 19 |
+| 1 | 39 | 38 |
+
+visszahívás **az észlelt tényleges pozitív esetek aránya:** 49,35%, azaz
+`38 / (39 + 38)`Ez hasznos figyelmeztetés arra, hogy ne csak az **49.35%**. AUC alapján ítéljük meg a modellt. Ezek a darabszámok a betanítás keresztvalidációs sorait írják le,
+nem a 60 soros, visszatartott tesztkészletet. Az összevont darabszámokból számított arányok
+eltérhetnek a Studio által a hajtásonkénti metrikákból számított átlagoktól is.
+A végpontvarázslót külön vizsgálták meg: az Entra-hitelesítés és az egyéni
+
+pontozási szkript elérhető volt, de a pontos, összeállított futtatókörnyezet nem szerepelt a listán.
+A jóváhagyott SDK-s tartalékmegoldás a Studióban regisztrált modellt telepítette a kurzus
+adapterével és a pontos futtatókörnyezettel. Az SDK-meghívás és a hitelesített HTTPS is ugyanazt a 60 visszatartott előrejelzést adta vissza. A hiányzó oszlopokat tartalmazó és a túl nagy egész számokat küldő kéréseket
+HTTP 424-es és 400-as modellállapottal utasította el a rendszer; ezek nem számítottak előrejelzésnek.
+Az érintetlen visszatartott tesztkészleten a pontosság
+71,67% volt,
+
+szemben a **71.67%**, 68,33%-os többségi osztályra épülő alapértékkel. A haláleset osztályának visszahívása **68.33%**
+26,32% ( **26.32%** (5 eset a 19-ből););
+a haláleset nélküli osztályé **92.68%** (92,68% ()38 a 41-ből). Ezek eltérő sorokra vonatkozó
+és a fenti keresztvalidációs eredményektől különböző metrikák. Csak az osztálycímkéket
+gyűjtötték össze, ezért nem számítottak visszatartott AUC-értéket.
+
+A natív Teszt lapot a telepítés után vizsgálták meg. A felhasználó által indított kérés
+a következő üzenetet jelenítette meg: **Failed to test model: Network Error**, ezért a böngészőből végzett következtetés
+a sikeres szolgáltatásellenőrzések ellenére továbbra sem igazolt. Ez nem jelenti azt, hogy
+a telepítés csak a felületen történt, vagy hogy a teljes folyamat sikeres volt a felületen. A különálló
+SDK-val betanított modell eredményeit lásd a 19. leckében. A saját kvótát, jogosultságokat, környezet
+kompatibilitását, telepítését, költségeit és takarítását továbbra is ellenőrizni kell; egy
+korábbi ellenőrzés nem jelent garanciát vagy klinikai validációt.
+
+## Gyakorlás
+
+Végezze el a [feladatot](assignment.md). Ha nincs felhőhozzáférése, nyújtson be
+adatkezelési szerződést és megjegyzésekkel ellátott konfigurációs tervet, és jelölje kifejezetten blokkoltként az éles lépéseket;
+ne találjon ki képernyőképeket vagy metrikákat.
+
+További háttérismeretekért a klasszikus gépi tanulásról tekintse meg a Microsoft
+[ML for Beginners osztályozási tananyagát](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+. Ez kiegészíti az értékelési fogalmakat, de nem módosítja a lecke platformját.
+
+Egy különálló, opcionális témaként fedezze fel a Microsoft
+[Generative AI for Beginners tananyagát](https://github.com/microsoft/generative-ai-for-beginners).
+. A generatív MI-alkalmazásokról szóló leckéi nem helyettesítik ezt a klasszikus Azure ML
+Studio-kísérletet, és nem egészítik ki a feladat követelményeit.
+
+## Megoldás végigvezetése
+
+Hasonlítsa össze a konfigurációját a táblázattal és a 19. leckében található, korlátozott feladatbeállításokkal
+[a 19. leckében](../19-Azure/README.md). A referencia helyi kérésellenőrzéseket
+és egy opcionális, védett Azure-munkafolyamatot is tartalmaz. Egy másik győztes algoritmus vagy
+előrejelzés önmagában nem hiba.
+
+Ehelyett ellenőrizze, hogy a célváltozó/és a jellemzők helyesek-e, a tesztkészletet valóban visszatartották-e,
+a metrikák véges értékűek-e, rögzítették-e a származási adatokat, és ellenőrizték-e a takarítást. A hiányzó kvótát
+vagy a sikertelen betanítási futást őszintén dokumentálni kell.
+
+## Tudásellenőrzés
+
+1. Miért kell kihagyni az utánkövetéses mérést az alapmodell előrejelzéséből?
+2. Miért nem bizonyítja a magas validációs AUC a klinikai hasznosságot?
+
+## A fejezet összefoglalása
+
+Összekapcsolta az adatkészlettel kapcsolatos döntéseket a Studio AutoML-munkafolyamatával, és megtanulta
+megkülönböztetni a kis oktatási kísérletet az éles rendszertől. A
+következő leckében ugyanezeket a döntéseket a támogatott SDK v2 használatával fejezi ki.
+
+[Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ds/quiz/35)
 
 ## Áttekintés és önálló tanulás
 
-Ebben a leckében megtanultad, hogyan kell tanítani, telepíteni és fogyasztani egy modellt, hogy előre jelezze a szívbetegség kockázatát kevés kód/Nincs kód módszerrel a felhőben. Ha még nem tetted meg, merülj el mélyebben az AutoML által generált modellmagyarázatokban, és próbáld megérteni, miért jobb a legjobb modell a többihez képest.
+A források áttekintése: 2026. december 11.:
 
-Tovább is léphetsz a kevés kód/Nincs kód AutoML témában, ha elolvasod ezt a [dokumentációt](https://docs.microsoft.com/azure/machine-learning/tutorial-first-experiment-automated-ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+- [Az AutoML konfigurálása](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2).
+- [Felügyelt MLflow-végpontok és bemeneti formátum](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2).
+- [Online végpontok hitelesítése](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2).
+- [UCI-adatkészlet és forrásmegjelölés](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records).
 
-## Feladat
-
-[Kevés kód/Nincs kód adatkutatási projekt az Azure ML-en](assignment.md)
+A tár régebbi képernyőképei történeti illusztrációk, nem bizonyítékai a jelenlegi
+felületi viselkedésnek. Ez nem jelenti az Azure Container Instances kivezetését;
+a kurzus mostantól hitelesített, felügyelt végpontokat választ.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

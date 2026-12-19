@@ -1,22 +1,24 @@
-# डाटासँग काम गर्ने
+# डेटासँग काम गर्ने
 
-![data love](../../../translated_images/ne/data-love.a22ef29e6742c852.webp)
-> फोटो: <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">एलेक्जेन्डर सिन</a> द्वारा <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">अनस्प्ल्यास</a> मा उपलब्ध
+![डेटाप्रेम](../../../translated_images/ne/data-love.a22ef29e6742c852.webp)
+> तस्बिर खिच्ने <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexander Sinn</a> मा <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+  
+यी पाठहरूमा, तपाईंले अनुप्रयोगहरूमा डेटा व्यवस्थापन, परिमार्जन र प्रयोग गर्न सकिने केही तरिकाहरूबारे सिक्नुहुनेछ। तपाईंले रिलेसनल र नन-रिलेसनल डाटाबेसहरूबारे र तिनमा डेटा कसरी भण्डारण गर्न सकिन्छ भन्नेबारे सिक्नुहुनेछ। डेटा व्यवस्थापन गर्न Python प्रयोग गर्ने आधारभूत कुराहरू सिक्नुहुनेछ, र Python प्रयोग गरेर डेटा व्यवस्थापन तथा विश्लेषण गर्ने विभिन्न तरिकाहरूबारे जान्नुहुनेछ। 
 
-यी पाठहरूमा, तपाईंले डाटालाई व्यवस्थापन, हेरफेर, र अनुप्रयोगहरूमा प्रयोग गर्न सकिने केही तरिकाहरू सिक्नुहुनेछ। तपाईंले सम्बन्धात्मक (relational) र गैर-सम्बन्धात्मक (non-relational) डाटाबेसहरूको बारेमा सिक्नुहुनेछ र तिनमा डाटा कसरी भण्डारण गर्न सकिन्छ भन्ने कुरा बुझ्नुहुनेछ। तपाईंले डाटालाई व्यवस्थापन गर्न Python प्रयोग गर्ने आधारभूत कुराहरू सिक्नुहुनेछ, साथै Python प्रयोग गरेर डाटालाई व्यवस्थापन र खनन गर्ने विभिन्न तरिकाहरू पत्ता लगाउनुहुनेछ।
+## विषयसूची
 
-### विषयवस्तुहरू
+1. [रिलेसनल डाटाबेसहरू](05-relational-databases/README.md)
+2. [नन-रिलेसनल डाटाबेसहरू](06-non-relational/README.md)
+3. [Python सँग काम गर्ने](07-python/README.md)
+4. [डेटा तयार पार्ने](08-data-preparation/README.md)
 
-1. [सम्बन्धात्मक डाटाबेसहरू](05-relational-databases/README.md)
-2. [गैर-सम्बन्धात्मक डाटाबेसहरू](06-non-relational/README.md)
-3. [Python प्रयोग गरेर काम गर्ने](07-python/README.md)
-4. [डाटालाई तयार पार्ने](08-data-preparation/README.md)
+## श्रेय
 
-### श्रेय
-
-यी पाठहरू ❤️ का साथ [क्रिस्टोफर ह्यारिसन](https://twitter.com/geektrainer), [दिमित्री सोश्निकोभ](https://twitter.com/shwars) र [ज्यास्मिन ग्रीनअवे](https://twitter.com/paladique) द्वारा लेखिएका हुन्।
+यी पाठहरू ❤️ सहित लेखिएका हुन्: [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) र [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**अस्वीकरण**:  
-यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरी अनुवाद गरिएको हो। हामी यथासम्भव शुद्धताको प्रयास गर्छौं, तर कृपया ध्यान दिनुहोस् कि स्वचालित अनुवादमा त्रुटि वा अशुद्धता हुन सक्छ। यसको मूल भाषामा रहेको मूल दस्तावेज़लाई आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि, व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न हुने कुनै पनि गलतफहमी वा गलत व्याख्याका लागि हामी जिम्मेवार हुने छैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी सही हुन प्रयास गर्छौं, तर कृपया जानकार हुनुस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। मूल दस्तावेज़ यसको मूल भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा त्रुटिको लागि हामी जिम्मेवार छैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

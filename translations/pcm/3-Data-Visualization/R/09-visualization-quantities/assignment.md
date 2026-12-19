@@ -2,7 +2,9 @@
 
 ## Instructions
 
-For dis lesson, you don work wit line charts, scatterplots, and bar charts to show interestin tins wey dey dis dataset. For dis assignment, make you look well well inside di dataset to find one fact about one type of bird. Example, you fit create one script wey go show all di interestin data wey you fit find about Snow Geese. Use di three plots wey dem mention above to tell one story for your notebook.
+For dis lesson, you don explore line charts, scatterplots, and bar charts. Now choose one group of species, like geese, and compare the measurements wey dem record for dem inside an R script. Each row represent one species, so one species alone, like Snow Goose, no get repeated observations wey fit show distribution or trend over time.
+
+Use the three kinds of plot to tell a story, explain wetin each axis dey measure, and include units. For line chart, arrange am by numerical measurement and explain why e dey useful to connect the points; no make am sound like say alphabetical order of species na time. State one limitation of the dataset and give short text summary of wetin you find as comments or for one document wey go with am.
 
 ## Rubric
 
@@ -13,6 +15,6 @@ Di script dey show well wit better annotations, correct storytelling, and fine g
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go trust. For important mata, e good make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

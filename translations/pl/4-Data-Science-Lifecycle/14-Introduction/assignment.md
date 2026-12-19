@@ -1,26 +1,34 @@
-# Ocena Zbioru Danych
+# Ocena zbioru danych
 
-Klient zwrócił się do Twojego zespołu o pomoc w zbadaniu sezonowych nawyków wydatkowych klientów taksówek w Nowym Jorku.
+Klient zwrócił się do Twojego zespołu o pomoc w zbadaniu sezonowych zwyczajów dotyczących napiwków u klientów taksówek w Nowym Jorku.
 
-Chcą wiedzieć: **Czy pasażerowie żółtych taksówek w Nowym Jorku dają większe napiwki kierowcom zimą czy latem?**
+Chcą wiedzieć: **Czy pasażerowie żółtych taksówek w Nowym Jorku dają kierowcom większe napiwki zimą czy latem?**
 
-Twój zespół znajduje się w etapie [Zbierania](Readme.md#Capturing) Cyklu Życia Data Science, a Ty jesteś odpowiedzialny za obsługę zbioru danych. Otrzymałeś notebook oraz [dane](../../../../data/taxi.csv) do analizy.
+Twój zespół znajduje się na [etapie pozyskiwania danych](README.md#capturing) w cyklu życia nauki o danych, a Ty odpowiadasz za obsługę zbioru danych. Udostępniono Ci notatnik i [dane](../../../../data/taxi.csv) do analizy.
 
-W tym katalogu znajduje się [notebook](../../../../4-Data-Science-Lifecycle/14-Introduction/notebook.ipynb), który wykorzystuje Pythona do ładowania danych o przejazdach żółtymi taksówkami z [Komisji Taksówek i Limuzyn NYC](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets). 
-Możesz również otworzyć plik z danymi taksówek w edytorze tekstu lub oprogramowaniu do arkuszy kalkulacyjnych, takim jak Excel.
+W tym katalogu znajduje się [notatnik](notebook.ipynb) wykorzystujący Pythona do wczytania danych o przejazdach żółtymi taksówkami z [Komisji ds. Taksówek i Limuzyn w Nowym Jorku](https://learn.microsoft.com/azure/open-datasets/dataset-taxi-yellow).
+Plik z danymi o taksówkach możesz też otworzyć w edytorze tekstu lub arkuszu kalkulacyjnym, takim jak Excel.
 
 ## Instrukcje
 
 - Oceń, czy dane w tym zbiorze mogą pomóc odpowiedzieć na pytanie.
-- Przejrzyj [katalog danych otwartych NYC](https://data.cityofnewyork.us/browse?sortBy=most_accessed&utf8=%E2%9C%93). Zidentyfikuj dodatkowy zbiór danych, który mógłby być pomocny w odpowiedzi na pytanie klienta.
-- Napisz 3 pytania, które zadałbyś klientowi, aby uzyskać więcej wyjaśnień i lepsze zrozumienie problemu.
+- Zapoznaj się z [katalogiem NYC Open Data](https://data.cityofnewyork.us/browse). Wskaż dodatkowy zbiór danych, który mógłby pomóc odpowiedzieć na pytanie klienta.
+- Zapisz trzy pytania, które zadałbyś klientowi, aby doprecyzować problem.
 
-Zapoznaj się ze [słownikiem zbioru danych](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) oraz [przewodnikiem użytkownika](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf), aby uzyskać więcej informacji o danych.
+Skorzystaj ze [słownika danych](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) i [podręcznika użytkownika](https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) , aby uzyskać więcej informacji.
 
 ## Kryteria oceny
 
-Wzorowe | Adekwatne | Wymaga poprawy
---- | --- | ---
+| Kryterium | Wzorowo | Zadowalająco | Wymaga poprawy |
+| --- | --- | --- | --- |
+| Przydatność danych | Sprawdza daty, jednostki, brakujące wartości i próbkę 200 wierszy; odróżnia tę próbkę od wszystkich przejazdów w Nowym Jorku. Wyjaśnia, że zarejestrowane napiwki nie obejmują napiwków wręczanych gotówką. | Sprawdza daty i istotne kolumny; wskazuje co najmniej jedno ograniczenie. | Zakłada, że próbka reprezentuje wszystkie przejazdy, nie sprawdzając tego. |
+| Dodatkowe dane | Podaje dodatkowy zbiór danych i wyjaśnia, jak można go połączyć z obecnym zbiorem, jaki jest jego zakres i jak pomógłby odpowiedzieć na pytanie. | Wskazuje odpowiedni zbiór danych i jego przeznaczenie. | Nie podaje źródła ani związku z pytaniem. |
+| Pytania do interesariusza | Zadaje trzy odrębne pytania dotyczące znaczenia słowa „więcej” (kwota lub odsetek), populacja/okres i zamierzona decyzja. | Zadaje trzy istotne pytania, które częściowo się pokrywają. | Zadaje mniej niż trzy istotne pytania. |
+| Wniosek | Uzasadnia, czy potrzebne są dodatkowe dane, nie twierdząc, że pora roku ma przyczynowy wpływ na wysokość napiwków. | Formułuje wniosek, wskazując jedno ograniczenie. | Bezpodstawnie wskazuje porę roku, w której napiwki są wyższe. |
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

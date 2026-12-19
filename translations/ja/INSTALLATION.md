@@ -1,55 +1,58 @@
 # インストールガイド
 
-このガイドでは、Data Science for Beginners カリキュラムを使用するための環境設定方法を説明します。
+このガイドでは、Data Science for Beginners カリキュラムに取り組むための環境設定について説明します。
 
 ## 目次
 
-- [前提条件](../..)
-- [クイックスタートオプション](../..)
-- [ローカルインストール](../..)
-- [インストールの確認](../..)
+- [前提条件](#prerequisites)
+- [クイックスタートの方法](#quick-start-options)
+- [ローカルインストール](#local-installation)
+- [インストールの確認](#verify-your-installation)
 
 ## 前提条件
 
-始める前に以下を準備してください：
+始める前に、次のものを用意してください。
 
-- コマンドライン/ターミナルの基本的な操作に慣れていること
-- GitHubアカウント（無料）
-- 初期設定のための安定したインターネット接続
+- コマンドライン/ターミナルの基本的な知識
+- GitHubアカウント (無料)
+- 初期設定に必要な安定したインターネット接続
 
-## クイックスタートオプション
+## クイックスタートの方法
 
-### オプション1: GitHub Codespaces（初心者におすすめ）
+### 方法1：GitHub Codespaces
 
-最も簡単に始められる方法は、ブラウザ上で完全な開発環境を提供するGitHub Codespacesを利用することです。
+GitHub Codespaces を使うと、ブラウザー上で開発マシンを利用できます。このリポジトリにはカスタムの Dev Container 設定が含まれていないため、Codespace を開いてもコースの依存関係は <strong>インストールされ</strong> ません。
 
-1. [リポジトリ](https://github.com/microsoft/Data-Science-For-Beginners)に移動します
-2. **Code** ドロップダウンメニューをクリックします
-3. **Codespaces** タブを選択します
-4. **Create codespace on main** をクリックします
-5. 環境が初期化されるまで待ちます（2～3分）
+1. 次の場所に移動します： [リポジトリ](https://github.com/microsoft/Data-Science-For-Beginners)
+2. 「 **Code** ドロップダウンメニュー
+3. 「 **Codespaces** 」タブを選択します
+4. 「 **Create codespace on main**
+5. 」をクリックします
 
-これで、すべての依存関係が事前にインストールされた状態で環境が準備完了です！
+環境が初期化されるまで待ち、その後、ターミナルで以下の手順3～5を実行します。
 
-### オプション2: ローカル開発
+### アカウントの Codespaces 利用枠を確認し、作業が終わったら Codespace を停止してください。ブラウザーで開発できるのは便利ですが、利用枠を超えると料金が発生する場合があります。
 
-自分のコンピュータで作業する場合は、以下の詳細な手順に従ってください。
+自分のコンピューターで作業する場合は、以下の詳しい手順に従ってください。
 
 ## ローカルインストール
 
-### ステップ1: Gitのインストール
+### 手順1：Gitをインストールする
 
-Gitはリポジトリをクローンし、変更を追跡するために必要です。
+リポジトリのクローン作成や変更の追跡には Git が必要です。
 
 **Windows:**
-- [git-scm.com](https://git-scm.com/download/win) からダウンロード
-- インストーラーをデフォルト設定で実行
+
+- 次のサイトからダウンロードします： [git-scm.com](https://git-scm.com/download/win)
+- 既定の設定でインストーラーを実行します
 
 **macOS:**
-- Homebrewを使用してインストール: `brew install git`
-- または [git-scm.com](https://git-scm.com/download/mac) からダウンロード
+
+- Homebrew でインストールします： `brew install git`
+- または次のサイトからダウンロードします： [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### ステップ2: リポジトリのクローン
+### 手順2：リポジトリをクローンする
 
 ```bash
 # Clone the repository
@@ -72,118 +75,143 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### ステップ3: PythonとJupyterのインストール
+### 手順3：PythonとJupyterをインストールする
 
-データサイエンスのレッスンにはPython 3.7以上が必要です。
+再現可能な授業環境の基準バージョンは **CPython 3.13.5**. です。コースの依存関係
+プロファイルは Python 3.12 と、現在提供されている Python 3.13 のメンテナンスリリースにも対応しています。
+CI では、Linux と Windows 上でこれらのバージョンと正確な基準バージョンを併せて確認します。
+
+**セキュリティに関する注意:** 3.13.5 は古いパッチリリースであり、最新のセキュリティ
+リリースではありません。レッスンに従うためだけに、既存のメンテナンス対象環境を
+ダウングレードしないでください。新しい日常的な作業には、現在サポートされている 3.13 の最新パッチを使用してください。
+正確な授業環境を再現する場合は、分離された 3.13.5 環境を使用してください。
+公式インストーラーは、 [3.13.5 のリリースページ](https://www.python.org/downloads/release/python-3135/)
+から入手できます。
+
+コースの依存関係を古いグローバル Python 環境と組み合わせないでください。
+Azure Machine Learning のレッスンには、別の環境と権限の
+チェックリストがあります。 [レッスン19](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. [python.org](https://www.python.org/downloads/) からPythonをダウンロード
-2. インストール時に「Add Python to PATH」をチェック
-3. インストールを確認：
+
+1. サポート対象の Python 3.13 インストーラーを次のサイトからダウンロードします： [python.org](https://www.python.org/downloads/)または、上記のリンク先にある基準バージョンのリリースを使用します。
+2. インストール中に「Add Python to PATH」にチェックを入れます
+3. インストールを確認します：
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
 
-### ステップ4: Python環境のセットアップ
+サポート対象の 3.12～/3.13 の範囲外の場合は、
+ディストリビューションの手順または承認済みのバージョンマネージャーを使って、サポート対象のインタープリターをインストールしてください。
+オペレーティングシステム独自の Python を置き換えないでください。macOS や/Linux では、
+確認済みのインタープリターのコマンドを、 (たとえば `python3.13`) 以下の仮想環境を作成するコマンドの `python`
+代わりに使用してください。
 
-依存関係を分離するために仮想環境を使用することを推奨します。
+### 手順4：Python環境をセットアップする
+
+依存関係を分離するため、仮想環境の使用をおすすめします。
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**コマンドプロンプト:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
-### ステップ5: Pythonパッケージのインストール
+組織によって PowerShell の有効化が制限されている場合は、ポリシーを変更せず、 `.\venv\Scripts\python.exe` 以降のコマンドでは `python` の代わりに使用してください。
 
-必要なデータサイエンスライブラリをインストールします：
+### 手順5：Pythonパッケージをインストールする
+
+仮想環境に、リポジトリに含まれている依存関係プロファイルをインストールします：
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### ステップ6: Node.jsとnpmのインストール（クイズアプリ用）
+`requirements.in` 直接依存するパッケージを一覧表示し、 `requirements.txt` 解決済みのバージョンを記録します。組織のパッケージ設定は、このリポジトリの外部に保管してください。トークンや非公開レジストリのアドレスをプロジェクトファイルにコピーしないでください。R のレッスンには別途 R のインストールと、 [セットアップガイド](3-Data-Visualization/R/README.md)に記載されているパッケージが必要です。Python パッケージをインストールしても R はインストールされません。
 
-クイズアプリケーションにはNode.jsとnpmが必要です。
+### 手順6：Node.jsとnpmをインストールする (クイズアプリの場合)
+
+各アプリの **要件を満たす Node.js 22.24 または、それ以降のサポート対象の LTS バージョンと、 `engines` npm**, を使用してください。Node はクイズ、可視化の Web プロジェクト、PDF エクスポートに必要ですが、入門用 Python スクリプトには必要ありません。
 
 **Windows/macOS:**
-- [nodejs.org](https://nodejs.org/) からダウンロード（LTSバージョン推奨）
-- インストーラーを実行
+
+- 次のサイトからダウンロードします： [nodejs.org](https://nodejs.org/) (LTS バージョンを推奨)
+- インストーラーを実行します
 
 **Linux:**
+お使いのディストリビューションまたは承認済みのバージョンマネージャーに応じた、 [Node.js の公式インストール手順](https://nodejs.org/en/download)
+に従ってください。選択したバージョンがプロジェクトの
+要件 `engines` を満たしていることを確認してください。ディストリビューションの既定の
+パッケージは古い場合があります。確認していないダウンロードを、特権付きのシェルにパイプしないでください。
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### ステップ7: クイズアプリの依存関係をインストール
+### 手順7：クイズアプリの依存関係をインストールする
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### ステップ8: Docsifyのインストール（オプション）
+### 手順8：Docsifyをインストールする (任意)
 
-ドキュメントをオフラインで利用するために：
+ドキュメントをローカルで提供するには：
 
 ```bash
 npm install -g docsify-cli
 ```
 
+ローカルでホストすることは、オフラインで利用できるという意味ではありません。Docsify の CDN アセット、動画、外部リンク、クラウドサービスには引き続きネットワーク接続が必要です。
+
 ## インストールの確認
 
-### PythonとJupyterのテスト
+### PythonとJupyterをテストする
 
 ```bash
 # Activate your virtual environment if not already activated
@@ -192,13 +220,23 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-ブラウザが開き、Jupyterインターフェイスが表示されます。任意のレッスンの`.ipynb`ファイルに移動できます。
+ブラウザーで Jupyter インターフェースが開きます。レッスンの `.ipynb` ファイルを開き、仮想環境の Python カーネルを選択します。実行する前にカーネルを再起動してください。 <strong>すべて実行</strong>. レッスンに記載された作業ディレクトリの手順に従ってください。多くのノートブックは、自身のディレクトリを基準にデータを読み込みます。
 
-### クイズアプリケーションのテスト
+リポジトリのルートから、入門用のサンプルを確認します：
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+英語のノートブック、R、Web、クラウドに関する検証の範囲については、 [VALIDATION.md](VALIDATION.md) を参照してください。ローカルでのチェックが成功しても、有料の Azure 操作が検証されたことにはなりません。
+
+### クイズアプリをテストする
 
 ```bash
 # Navigate to quiz app
@@ -208,45 +246,42 @@ cd quiz-app
 npm run serve
 ```
 
-クイズアプリは`http://localhost:8080`（8080ポートが使用中の場合は別のポート）で利用可能です。
+Vite が表示したアドレスを開きます。通常は `http://localhost:5173`です。そのポートが使用中の場合、Vite は別のポートを選択することがあります。
 
-### ドキュメントサーバーのテスト
+### ドキュメントサーバーをテストする
 
 ```bash
 # From the root directory of the repository
 docsify serve
 ```
 
-ドキュメントは`http://localhost:3000`で利用可能です。
+ドキュメントは次のアドレスで利用できます： `http://localhost:3000`.
 
-## VS Code Dev Containersの使用
+## VS Codeを使用する
 
-Dockerがインストールされている場合、VS Code Dev Containersを使用できます：
+VS Code の Python 拡張機能と Jupyter 拡張機能をインストールしてリポジトリを開き、 `venv`内にあるインタープリターを選択します。上記のローカルインストールと同じコマンドを使用できます。
 
-1. [Docker Desktop](https://www.docker.com/products/docker-desktop) をインストール
-2. [Visual Studio Code](https://code.visualstudio.com/) をインストール
-3. [Remote - Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) をインストール
-4. VS Codeでリポジトリを開く
-5. `F1`を押して「Remote-Containers: Reopen in Container」を選択
-6. コンテナのビルドを待つ（初回のみ）
+リポジトリには `.devcontainer` 設定ファイルが含まれていません。作成する場合は、同じ依存関係プロファイルをインストールし、クラスで共有する前に動作を確認してください。「コンテナーで再度開く」だけでは、コースのセットアップは完了しません。
 
 ## 次のステップ
 
-- カリキュラムの概要については [README.md](README.md) を参照
-- 一般的なワークフローや例については [USAGE.md](USAGE.md) を読む
-- 問題が発生した場合は [TROUBLESHOOTING.md](TROUBLESHOOTING.md) を確認
-- 貢献したい場合は [CONTRIBUTING.md](CONTRIBUTING.md) をレビュー
+- カリキュラムの概要については、 [README.md](README.md) を確認してください
+- 一般的なワークフローと例については、 [USAGE.md](USAGE.md) をお読みください
+- 問題が発生した場合は、 [TROUBLESHOOTING.md](TROUBLESHOOTING.md) を確認してください
+- コントリビュートする場合は、 [CONTRIBUTING.md](CONTRIBUTING.md) を確認してください
 
-## ヘルプを得る
+## ヘルプを受ける
 
 問題が発生した場合：
 
-1. [TROUBLESHOOTING.md](TROUBLESHOOTING.md) ガイドを確認
-2. 既存の [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) を検索
-3. [Discordコミュニティ](https://aka.ms/ds4beginners/discord) に参加
-4. 問題の詳細情報を記載して新しいIssueを作成
+1. 次の [TROUBLESHOOTING.md](TROUBLESHOOTING.md) ガイドを確認してください
+2. 既存の [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. を検索してください [Discordコミュニティ](https://aka.ms/ds4beginners/discord)
+4. に参加するか、問題の詳細を記載して新しい Issue を作成してください
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

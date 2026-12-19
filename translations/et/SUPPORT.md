@@ -1,15 +1,29 @@
 # Tugi
-## Kuidas esitada probleeme ja saada abi  
 
-Selle projekti jaoks kasutatakse GitHub Issues, et jälgida vigu ja funktsioonisoove. Enne uue probleemi esitamist otsige olemasolevaid probleeme, et vältida duplikaate. Uute probleemide korral esitage oma viga või funktsioonisoov uue probleemina.
+## Kuidas probleemidest teada anda ja abi saada
 
-Abi ja küsimuste korral selle projekti kasutamise kohta esitage probleem.
+Kursuse või seadistamise küsimuste korral küsige
+[selleks mõeldud Discordi kanalist](https://aka.ms/foundry/discord).
+Võite vaadata ka [paigaldusjuhendit](INSTALLATION.md)
+ja [tõrkeotsingu juhendit](TROUBLESHOOTING.md) alustamise kohta abi saamiseks.
 
-## Microsofti tugipoliitika  
+Konkreetse õppetunni või näidisprojekti vea korral otsige olemasolevaid
+[probleeme](https://github.com/microsoft/Data-Science-For-Beginners/issues) enne uue avamist.
+Lisage õppetund, fail, vea taasesitamise sammud ning oodatud ja tegelik käitumine,
+samuti keskkonna versioonid. Kui te pole kindel, kas tegu on veaga, küsige
+Discordis ja jagage, mida proovisite.
 
-Selle hoidla tugi piirdub ülaltoodud ressurssidega.
+Ka funktsioonisoovitused on probleemide jaotises teretulnud. Ärge lisage probleemikirjeldustesse, Discordi sõnumitesse ega ekraanipiltidele sisselogimisandmeid ega privaatseid
+andmeid. Teatage kahtlustatavatest turvaaukudest
+privaatselt, nagu on kirjeldatud failis [SECURITY.md](SECURITY.md).
+
+## Microsofti tugiteenuse eeskirjad
+
+Selle hoidla tugi piirdub eespool loetletud ressurssidega.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

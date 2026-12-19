@@ -4,9 +4,9 @@ You have been provided a [database](https://raw.githubusercontent.com/Microsoft/
 
 ## Instructions
 
-To get started with the assignment, you'll need to perform a couple of steps. You'll need to install a bit of tooling and download the sample database.
+To get started with the assignment, you'll need to perform a couple of steps. You'll need to install some tools and download the sample database.
 
-### Setup your system
+### Set up your system
 
 You can use Visual Studio Code and the SQLite extension to interact with the database.
 
@@ -30,7 +30,7 @@ Once open, the new query window can be used to run SQL statements against the da
 
 ## Database schema
 
-A database's schema is its table design and structure. The **airports** database has two tables, `cities`, which contains a list of cities in the United Kingdom and Ireland, and `airports`, which contains the list of all airports. Because some cities may have multiple airports, two tables were created to store the information. In this exercise, you will use joins to display information for different cities.
+A database's schema is its table design and structure. The **airports** database has two tables, `cities`, which contains a list of cities in the United Kingdom and Ireland, and `airports`, which contains a list of all airports. Because some cities may have multiple airports, two tables were created to store the information. In this exercise, you will use joins to display information for different cities.
 
 | Cities           |
 | ---------------- |
@@ -58,8 +58,29 @@ Create queries to return the following information:
 
 | Exemplary | Adequate | Needs Improvement |
 | --------- | -------- | ----------------- |
+| Four executable read-only queries return the requested columns and correct rows; explains unmatched airports | At least three queries work, but joins or interpretation need clarification | Fewer than three correct queries or a join without a matching key |
+
+## Reference queries and checks
+
+The repository already includes `airports.db`; no download is needed after cloning. A SQLite-capable editor or Python's standard-library `sqlite3` can query it locally. Do not edit the database to make counts match.
+
+```sql
+SELECT city FROM cities ORDER BY city;
+SELECT city FROM cities WHERE country = 'Ireland' ORDER BY city;
+SELECT airports.name, cities.city, cities.country
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+ORDER BY airports.name;
+SELECT airports.name, airports.code
+FROM airports INNER JOIN cities ON airports.city_id = cities.id
+WHERE cities.city = 'London' AND cities.country = 'United Kingdom'
+ORDER BY airports.name;
+```
+
+For the bundled version, expect **170**, **16**, **180** and **6** rows respectively. There are 181 airports, but one has no matching city; an inner join excludes it. Find it with a `LEFT JOIN` and `WHERE cities.id IS NULL`. A join can also increase row counts when keys are not unique, so always inspect keys rather than assuming equal table sizes.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

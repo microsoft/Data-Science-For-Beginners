@@ -1,46 +1,49 @@
-# Visualisoi osuuksia
+# Osuuksien visualisointi
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/fi/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Piirrosmuistiinpanot: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/fi/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Osuuksien visualisointi - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Osuuksien visualisointi – _Piirrosmuistiinpanot: [@nitya](https://twitter.com/nitya)_ |
 
-Tässä oppitunnissa käytät luontoon keskittyvää datasettiä visualisoidaksesi osuuksia, kuten kuinka monta erilaista sienityyppiä esiintyy datasetissä, joka käsittelee sieniä. Tutustutaan näihin kiehtoviin sieniin käyttämällä Audubonin lähdedataa, joka sisältää tietoja 23 kiduksellisen sienen lajista Agaricus- ja Lepiota-heimoista. Kokeilet herkullisia visualisointeja, kuten:
+Tässä oppitunnissa visualisoit **osuuksia**: luokkien havaintomäärät jaettuna havaintojen kokonaismäärällä. Agaricus/Lepiota-sieniaineisto sisältää 8 124 hypoteettista näytettä ja 23 saraketta. Rivien määrä ei kerro eri lajien määrää eikä ole arvio niiden runsaudesta luonnossa.
 
-- Piirakkakaavioita 🥧
-- Donitsikaavioita 🍩
-- Vohvelikaavioita 🧇
+Nämä näytteet on tarkoitettu data-analyysin harjoitteluun, ei sen ratkaisemiseen, onko oikea sieni turvallista syödä. Vertailet kolmea tapaa esittää kokonaisuuden osia:
 
-> 💡 Microsoft Researchin [Charticulator](https://charticulator.com) on erittäin mielenkiintoinen projekti, joka tarjoaa ilmaisen vedä ja pudota -käyttöliittymän datavisualisointeihin. Yhdessä heidän tutoriaaleistaan käytetään myös tätä sienidatasettiä! Voit siis tutkia dataa ja oppia kirjaston käytön samanaikaisesti: [Charticulator-tutoriaali](https://charticulator.com/tutorials/tutorial4.html).
+- Ympyräkaaviot 🥧
+- Donitsikaaviot 🍩
+- Vohvelikaaviot 🧇
 
-## [Esiluennon kysely](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+> 💡 Tutustu sieniaineistoon tämän oppitunnin ggplot2-esimerkkien avulla. Microsoftin [Charticulator-arkisto](https://github.com/microsoft/charticulator) on arkistoitu; sen historialliset opetusohjelmat eivät ole pakollinen tai ylläpidetty oppimispolku.
 
-## Tutustu sieniin 🍄
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-Sienet ovat erittäin mielenkiintoisia. Tuodaan datasetti niiden tutkimiseksi:
+## Tutustutaan sieniin 🍄
+
+Käynnistä R tämän oppitunnin hakemistossa komennolla `ggplot2` ja `dplyr` valmiiksi asennettuna; katso [R:n asennus- ja validointiopas](../README.md). Nämä hypoteettiset sieninäytteet opettavat analysointia, eivät turvallista tunnistamista tai syötävyyden arviointia. Tuodaan aineisto:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Taulukko tulostetaan, ja siinä on loistavaa dataa analysoitavaksi:
+
+Tulostuu taulukko, jossa on hienoa analysoitavaa dataa:
 
 
-| luokka    | lakin muoto | lakin pinta | lakin väri | mustelmat | haju    | kidusten kiinnitys | kidusten väli | kidusten koko | kidusten väri | jalan muoto | jalan juuri | jalan pinta renkaan yläpuolella | jalan pinta renkaan alapuolella | jalan väri renkaan yläpuolella | jalan väri renkaan alapuolella | verhon tyyppi | verhon väri | renkaiden määrä | renkaan tyyppi | itiöiden väri | populaatio | elinympäristö |
-| --------- | ----------- | ----------- | ---------- | --------- | ------- | ------------------ | ------------- | ------------- | ------------- | ----------- | ---------- | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------- | ---------- | --------------- | ------------- | ------------- | ---------- | ------------- |
-| Myrkyllinen | Kupera    | Sileä       | Ruskea     | Mustelmat | Pistävä | Vapaa              | Tiivis        | Kapea         | Musta         | Laajeneva   | Tasainen   | Sileä                         | Sileä                         | Valkoinen                      | Valkoinen                      | Osittainen    | Valkoinen  | Yksi            | Riippuva      | Musta         | Hajallaan  | Kaupunki      |
-| Syötävä    | Kupera    | Sileä       | Keltainen  | Mustelmat | Manteli | Vapaa              | Tiivis        | Leveä         | Musta         | Laajeneva   | Nuija      | Sileä                         | Sileä                         | Valkoinen                      | Valkoinen                      | Osittainen    | Valkoinen  | Yksi            | Riippuva      | Ruskea        | Lukuisia   | Ruohikko      |
-| Syötävä    | Kellomainen | Sileä      | Valkoinen  | Mustelmat | Anis    | Vapaa              | Tiivis        | Leveä         | Ruskea        | Laajeneva   | Nuija      | Sileä                         | Sileä                         | Valkoinen                      | Valkoinen                      | Osittainen    | Valkoinen  | Yksi            | Riippuva      | Ruskea        | Lukuisia   | Niitty        |
-| Myrkyllinen | Kupera    | Suomuinen   | Valkoinen  | Mustelmat | Pistävä | Vapaa              | Tiivis        | Kapea         | Ruskea        | Laajeneva   | Tasainen   | Sileä                         | Sileä                         | Valkoinen                      | Valkoinen                      | Osittainen    | Valkoinen  | Yksi            | Riippuva      | Musta         | Hajallaan  | Kaupunki      |
-| Syötävä    | Kupera    | Sileä       | Vihreä     | Ei mustelmia | Ei hajua | Vapaa            | Ahdas         | Leveä         | Musta         | Kapeneva    | Tasainen   | Sileä                         | Sileä                         | Valkoinen                      | Valkoinen                      | Osittainen    | Valkoinen  | Yksi            | Häviävä       | Ruskea        | Runsas     | Ruohikko      |
-| Syötävä    | Kupera    | Suomuinen   | Keltainen  | Mustelmat | Manteli | Vapaa              | Tiivis        | Leveä         | Ruskea        | Laajeneva   | Nuija      | Sileä                         | Sileä                         | Valkoinen                      | Valkoinen                      | Osittainen    | Valkoinen  | Yksi            | Riippuva      | Musta         | Lukuisia   | Ruohikko      |
-
-Heti huomaat, että kaikki data on tekstimuotoista. Sinun täytyy muuntaa tämä data, jotta voit käyttää sitä kaaviossa. Suurin osa datasta on itse asiassa esitetty objektina:
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
+| --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
+      
+Sarakkeet kuvaavat luokkia tekstimuodossa. Piirtääksesi osuuksia laske kunkin luokan rivit; luokkien nimille ei tarvitse antaa mielivaltaisia lukuja. `names()` luettelee sarakkeiden nimet, ei niiden tietotyyppejä. Oletusarvoisesti `read.csv()` muuttaa sarakkeiden nimissä olevat yhdysmerkit pisteiksi, minkä vuoksi koodissa käytetään `cap.color` eikä `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-Tulostus näyttää tältä:
+Tuloste on seuraava:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ Tulostus näyttää tältä:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Muunna 'luokka'-sarake kategorioiksi:
+
+Ryhmittele rivit sarakkeen `class` mukaan ja laske sitten kunkin ryhmän näytteet komennolla `n()` :
 
 ```r
 library(dplyr)
@@ -65,109 +69,130 @@ grouped=mushrooms %>%
   summarise(count=n())
 ```
 
-Kun tulostat sienidatan, näet, että se on ryhmitelty kategorioihin myrkyllisten/syötävien luokkien mukaan:
+
+Tulosta uusi yhteenveto `grouped`; alkuperäiset rivit `mushrooms` ovat edelleen käytettävissä:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
-| luokka | määrä |
+
+| class | count |
 | --------- | --------- |
-| Syötävä | 4208 |
-| Myrkyllinen | 3916 |
+| Edible | 4208 |
+| Poisonous| 3916 |
 
-Jos noudatat tämän taulukon järjestystä luodessasi luokkakategorioiden tunnisteita, voit rakentaa piirakkakaavion.
 
-## Piirakka!
+
+Jos käytät luokkakategorioiden luomiseen tämän taulukon järjestystä, voit muodostaa ympyräkaavion. 
+
+## Ympyräkaaviot!
+
+Ympyräkaavio **jakaa ympyrän viipaleisiin, joiden koot ovat verrannollisia lukumääriin. Nämä kaksi luokkaa muodostavat yhteensä 8 124 näytteen kokonaisuuden: 51,8 % on syötäviä ja 48,2 % myrkyllisiä. Pidä taulukko kaavion vieressä, jotta lukijoiden ei tarvitse arvioida arvoja viipaleiden kulmista.** Näin syntyy ympyräkaavio, joka näyttää näiden sieniluokkien osuudet aineistossa. Tunnisteiden järjestys on tässä erityisen tärkeä, joten varmista, missä järjestyksessä tunnistetaulukko muodostetaan
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, piirakkakaavio, joka näyttää tämän datan osuudet näiden kahden sieniluokan mukaan. On erittäin tärkeää saada tunnisteiden järjestys oikein, erityisesti tässä, joten varmista tunnisteiden järjestys ennen kaavion rakentamista!
 
-![piirakkakaavio](../../../../../translated_images/fi/pie1-wb.685df063673751f4.webp)
+Voilà, ympyräkaavio näyttää tämän aineiston osuudet näiden kahden sieniluokan mukaan. Tunnisteiden järjestys on erityisen tärkeä tässä, joten varmista tunnistetaulukon muodostamisjärjestys!
+
+![ympyräkaavio](../../../../../translated_images/fi/pie1-wb.685df063673751f4.webp)
 
 ## Donitsit!
 
-Hieman visuaalisesti kiinnostavampi piirakkakaavio on donitsikaavio, joka on piirakkakaavio, jossa on reikä keskellä. Tarkastellaan dataa tällä menetelmällä.
+Visuaalisesti hieman kiinnostavampi ympyräkaavio on donitsikaavio, jossa ympyräkaavion keskellä on reikä. Tarkastellaan aineistoa tällä menetelmällä.
 
-Tutustu sienien eri elinympäristöihin:
+Tutki erilaisia elinympäristöjä, joissa sieniä kasvaa:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Tulostus näyttää tältä:
-| elinympäristö | määrä |
-| --------- | --------- |
-| Ruohikko    | 2148 |
-| Lehdet | 832 |
-| Niityt    | 292 |
-| Polut | 1144 |
-| Kaupunki    | 368 |
-| Jäte | 192 |
-| Puu | 3148 |
 
-Tässä ryhmitellään data elinympäristön mukaan. Niitä on 7, joten käytä niitä tunnisteina donitsikaaviossa:
+Tuloste on seuraava:
+
+| habitat| count |
+| --------- | --------- |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
+
+
+Tässä ryhmittelet datan elinympäristön mukaan. Elinympäristöjä on seitsemän, joten käytä niitä donitsikaavion tunnisteina:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
 ![donitsikaavio](../../../../../translated_images/fi/donut-wb.34e6fb275da9d834.webp)
 
-Tämä koodi käyttää kahta kirjastoa - ggplot2 ja webr. Käyttämällä webr-kirjaston PieDonut-funktiota voimme helposti luoda donitsikaavion!
+Tässä koodissa käytetään vain ggplot2:ta: pinotusta pylväästä muodostuu rengas napakoordinaatistossa. Tunnisteet saadaan samasta elinympäristösarakkeesta kuin lukumäärät.
 
-Donitsikaavioita R:ssä voidaan tehdä myös pelkästään ggplot2-kirjastolla. Voit oppia lisää siitä [täältä](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) ja kokeilla itse.
+Seitsemän luokan tapauksessa tunnisteellinen vaakasuuntainen pylväskaavio on usein helpompi tapa vertailla luokkia kuin viipaleet. Pidä elinympäristöjen lukumäärät sisältävä taulukko kaavion vieressä, jotta arvot ovat nähtävillä väreihin tukeutumatta.
 
-Kun tiedät, miten ryhmitellä dataa ja esittää se piirakkana tai donitsina, voit tutkia muita kaaviotyyppejä. Kokeile vohvelikaaviota, joka on vain erilainen tapa tutkia määriä.
+Nyt kun osaat ryhmitellä dataa ja esittää sen ympyrä- tai donitsikaaviona, voit tutustua muunlaisiin kaavioihin. Kokeile vohvelikaaviota, joka tarjoaa toisen tavan tarkastella määriä.
 
-## Vohvelit!
+## Vohvelikaaviot!
 
-'Vohveli'-tyyppinen kaavio on erilainen tapa visualisoida määriä 2D-ruudukon neliöinä. Kokeile visualisoida eri sienilakkien värien määriä tässä datasetissä. Tätä varten sinun täytyy asentaa apukirjasto nimeltä [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) ja käyttää sitä visualisoinnin luomiseen:
+Vohvelikaavio esittää osuudet neliöruudukkona. Voimme luoda sen jo ladatulla ggplot2:lla asentamatta analyysin aikana toista pakettia.
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-Valitse segmentti datastasi ryhmittelyä varten:
+Valitse datastasi osa ryhmittelyä varten:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Luo vohvelikaavio luomalla tunnisteet ja ryhmittelemällä data:
+Luo vohvelikaavio muodostamalla tunnisteet ja ryhmittelemällä data:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Vohvelikaaviota käyttämällä voit selkeästi nähdä sienilakkien värien osuudet tässä datasetissä. Mielenkiintoista on, että on paljon vihreälakkisia sieniä!
+Suurimman jakojäännöksen menetelmä aloittaa kokonaisista ruuduista ja jakaa jäljelle jäävät ruudut suurimmille murto-osille. Tuhat ruutua vastaa yhteensä 100 prosenttia; kunkin kategorian osuus poikkeaa tarkasta osuudestaan alle yhden ruudun verran. Värien nimet on yhdistetty kategorioihin, ei oletettuun lajittelujärjestykseen.
 
 ![vohvelikaavio](../../../../../translated_images/fi/waffle.aaa75c5337735a6e.webp)
 
-Tässä oppitunnissa opit kolme tapaa visualisoida osuuksia. Ensin sinun täytyy ryhmitellä data kategorioihin ja sitten päättää, mikä on paras tapa esittää data - piirakka, donitsi tai vohveli. Kaikki ovat herkullisia ja tarjoavat käyttäjälle välittömän katsauksen datasettiin.
+Olet harjoitellut kolmea tapaa esittää kokonaisuuden osia. Ennen kuin valitset niistä yhden, varmista, etteivät kategoriat ole päällekkäisiä ja että niiden lukumäärät summautuvat ilmoitettuun kokonaismäärään. Pidä tarkat lukumäärät saatavilla ja käytä pylväskaaviota, kun tarkat vertailut ovat tärkeämpiä kuin osien esittäminen kokonaisuudesta.
 
 ## 🚀 Haaste
 
-Kokeile luoda nämä herkulliset kaaviot uudelleen [Charticulatorissa](https://charticulator.com).
-## [Jälkiluennon kysely](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Vertaa ggplot2:lla samoja kategoriamääriä ympyräkaaviossa ja pylväskaaviossa. Käytä kategorioissa samoja tunnisteita ja värejä ja selitä, kummasta kaaviosta pienet erot on helpompi havaita.
 
-## Kertaus & Itseopiskelu
+## [Jälkikysely](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Joskus ei ole selvää, milloin käyttää piirakka-, donitsi- tai vohvelikaaviota. Tässä muutamia artikkeleita aiheesta:
+## Kertaus ja itseopiskelu
+
+Aina ei ole selvää, milloin kannattaa käyttää ympyrä-, donitsi- tai vohvelikaaviota. Tässä on aiheesta luettavaa:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -177,13 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Tee tutkimusta löytääksesi lisää tietoa tästä hankalasta päätöksestä.
+Etsi lisätietoa tästä hankalasta valinnasta.
 
 ## Tehtävä
 
-[Kokeile Excelissä](assignment.md)
+[Kokeile Excelissä](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,15 +2,19 @@
 
 ## Upute
 
-Do sada ste radili s datasetom o pticama iz Minnesote kako biste otkrili informacije o količinama ptica i gustoći populacije. Vježbajte primjenu ovih tehnika koristeći neki drugi dataset, možda preuzet s [Kaggle](https://www.kaggle.com/). Napravite R skriptu koja priča priču o ovom datasetu i obavezno koristite histogram prilikom analize.
+Dosad ste radili sa skupom podataka o pticama iz Minnesote kako biste istražili brojnost navedenih vrsta i raspodjele mjerenja kao što su tjelesna masa i raspon krila. Ti zapisi ne mjere gustoću populacije ptica: za to bi trebalo prebrojiti pojedinačne ptice po jedinici površine. Uvježbajte ove tehnike na drugom skupu podataka, možda preuzetom s platforme [Kaggle](https://www.kaggle.com/). Izradite R skriptu koja pripovijeda priču o skupu podataka i pomoću histograma objasnite raspodjele njegovih numeričkih mjerenja.
 
-## Rubrika
+Označite svaku vodoravnu os mjerenjem i mjernim jedinicama, a svaku okomitu os brojem ili gustoćom vjerojatnosti. Zabilježite odabrane širine razreda. Pri usporedbi skupina koristite iste granice razreda i objasnite utječu li različite veličine uzoraka na usporedbu. Vaših pet histograma može prikazivati različita mjerenja ili pokazati kako odabir širine razreda mijenja istu raspodjelu.
+
+## Kriteriji ocjenjivanja
 
 Izvrsno | Zadovoljavajuće | Potrebno poboljšanje
 --- | --- | -- |
-Predstavljena je skripta s bilješkama o ovom datasetu, uključujući njegov izvor, i koristi najmanje 5 histograma za otkrivanje činjenica o podacima. | Predstavljena je skripta s nepotpunim bilješkama ili greškama. | Predstavljena je skripta bez bilješki i sadrži greške.
+Priložena je skripta s komentarima o ovom skupu podataka, uključujući njegov izvor, koja sadrži najmanje 5 histograma za otkrivanje činjenica o podacima. | Priložena je skripta s nepotpunim komentarima ili pogreškama. | Priložena je skripta bez komentara i s pogreškama.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

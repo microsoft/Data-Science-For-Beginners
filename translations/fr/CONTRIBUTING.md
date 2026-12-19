@@ -1,142 +1,151 @@
-# Contribuer à Data Science pour les Débutants
+# Contribuer à Data Science for Beginners
 
-Merci de votre intérêt pour contribuer au programme Data Science pour les Débutants ! Nous accueillons les contributions de la communauté.
+Merci de l’intérêt que vous portez au programme Data Science for Beginners! Nous accueillons avec plaisir les contributions de la communauté.
 
-## Table des Matières
+## Table des matières
 
-- [Code de Conduite](../..)
-- [Comment Puis-je Contribuer ?](../..)
-- [Premiers Pas](../..)
-- [Directives de Contribution](../..)
-- [Processus de Pull Request](../..)
-- [Directives de Style](../..)
-- [Accord de Licence du Contributeur](../..)
+- [Code de conduite](#code-of-conduct)
+- [Comment contribuer ?](#how-can-i-contribute)
+- [Pour commencer](#getting-started)
+- [Consignes de contribution](#contribution-guidelines)
+- [Processus de demande de tirage](#pull-request-process)
+- [Consignes de style](#style-guidelines)
+- [Contrat de licence de contributeur](#contributor-license-agreement)
 
-## Code de Conduite
+## Code de conduite
 
-Ce projet a adopté le [Code de Conduite Open Source de Microsoft](https://opensource.microsoft.com/codeofconduct/).  
-Pour plus d'informations, consultez la [FAQ sur le Code de Conduite](https://opensource.microsoft.com/codeofconduct/faq/) ou contactez [opencode@microsoft.com](mailto:opencode@microsoft.com) pour toute question ou commentaire supplémentaire.
+Ce projet a adopté le [Code de conduite Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/).
+Pour en savoir plus, consultez la [FAQ du Code de conduite](https://opensource.microsoft.com/codeofconduct/faq/)
+ou contactez [opencode@microsoft.com](mailto:opencode@microsoft.com) pour toute question ou remarque supplémentaire.
 
-## Comment Puis-je Contribuer ?
+## Comment contribuer ?
 
-### Signaler des Bugs
+### Signaler des bogues
 
-Avant de créer des rapports de bugs, veuillez vérifier les problèmes existants pour éviter les doublons. Lorsque vous créez un rapport de bug, incluez autant de détails que possible :
+Pour toute question sur le cours ou son installation, posez-la dans le
+[canal Discord dédié](https://aka.ms/foundry/discord).
+Pour signaler un bogue reproductible dans une leçon ou un exemple, vérifiez les
+[problèmes](https://github.com/microsoft/Data-Science-For-Beginners/issues) existants afin d’éviter les doublons.
+Si vous ne savez pas si le problème est un bogue, posez la question sur Discord et expliquez ce que vous avez essayé.
+Lorsque vous créez un rapport de bogue, fournissez autant de détails que possible :
 
-- **Utilisez un titre clair et descriptif**
-- **Décrivez les étapes exactes pour reproduire le problème**
-- **Fournissez des exemples spécifiques** (extraits de code, captures d'écran)
-- **Décrivez le comportement observé et celui attendu**
-- **Incluez les détails de votre environnement** (OS, version de Python, navigateur)
+- **Choisissez un titre clair et descriptif**
+- **Décrivez précisément les étapes permettant de reproduire le problème**
+- **Fournissez des exemples précis** (extraits de code, captures d’écran)
+- **Décrivez le comportement observé et celui auquel vous vous attendiez**
+- **Indiquez les détails de votre environnement** (système d’exploitation, version de Python, navigateur)
 
-### Suggérer des Améliorations
+N’incluez pas d’identifiants ni de données privées dans les rapports ou les captures d’écran. Signalez les éventuelles
+failles de sécurité en privé, comme indiqué dans [SECURITY.md](SECURITY.md).
 
-Les suggestions d'améliorations sont les bienvenues ! Lors de la proposition d'améliorations :
+### Proposer des améliorations
 
-- **Utilisez un titre clair et descriptif**
-- **Fournissez une description détaillée de l'amélioration suggérée**
-- **Expliquez pourquoi cette amélioration serait utile**
-- **Listez les fonctionnalités similaires dans d'autres projets, si applicable**
+Les suggestions d’amélioration sont les bienvenues! Lorsque vous proposez des améliorations :
 
-### Contribuer à la Documentation
+- **Choisissez un titre clair et descriptif**
+- **Décrivez en détail l’amélioration proposée**
+- **Expliquez en quoi cette amélioration serait utile**
+- **Mentionnez les fonctionnalités similaires dans d’autres projets, le cas échéant**
+
+### Contribuer à la documentation
 
 Les améliorations de la documentation sont toujours appréciées :
 
 - **Corrigez les fautes de frappe et les erreurs grammaticales**
 - **Améliorez la clarté des explications**
-- **Ajoutez de la documentation manquante**
+- **Ajoutez la documentation manquante**
 - **Mettez à jour les informations obsolètes**
-- **Ajoutez des exemples ou des cas d'utilisation**
+- **Ajoutez des exemples ou des cas d’utilisation**
 
-### Contribuer au Code
+### Contribuer au code
 
 Nous accueillons les contributions au code, notamment :
 
 - **Nouvelles leçons ou exercices**
-- **Corrections de bugs**
+- **Corrections de bogues**
 - **Améliorations des notebooks existants**
-- **Nouveaux ensembles de données ou exemples**
-- **Améliorations de l'application de quiz**
+- **Nouveaux jeux de données ou exemples**
+- **Améliorations de l’application de quiz**
 
-## Premiers Pas
+## Pour commencer
 
 ### Prérequis
 
-Avant de contribuer, assurez-vous d'avoir :
+Avant de contribuer, vérifiez que vous disposez de :
 
 1. Un compte GitHub
 2. Git installé sur votre système
-3. Python 3.7+ et Jupyter installés
-4. Node.js et npm (pour les contributions à l'application de quiz)
-5. Une bonne compréhension de la structure du programme
+3. Python 3.12 ou 3.13 et l’environnement racine `requirements.txt` pour les leçons Python en local
+4. Node.js et npm (pour contribuer à l’application de quiz)
+5. Une bonne connaissance de la structure du programme
 
-Consultez [INSTALLATION.md](INSTALLATION.md) pour des instructions détaillées sur la configuration.
+Consultez [INSTALLATION.md](INSTALLATION.md) pour obtenir des instructions détaillées sur l’installation.
 
-### Fork et Clone
+### Créer un fork et cloner le dépôt
 
-1. **Forkez le dépôt** sur GitHub  
-2. **Clonez votre fork** localement :  
+1. **Créez un fork du dépôt** sur GitHub
+2. **Clonez votre fork** en local :
    ```bash
    git clone https://github.com/YOUR-USERNAME/Data-Science-For-Beginners.git
    cd Data-Science-For-Beginners
    ```
-  
-3. **Ajoutez un remote upstream** :  
+3. **Ajoutez le dépôt distant en amont**:
    ```bash
    git remote add upstream https://github.com/microsoft/Data-Science-For-Beginners.git
    ```
-  
 
-### Créer une Branche
+### Créer une branche
 
-Créez une nouvelle branche pour votre travail :  
+Créez une nouvelle branche pour votre travail :
+
 ```bash
 git checkout -b feature/your-feature-name
 # or
 git checkout -b fix/your-bug-fix
 ```
-  
-Conventions de nommage des branches :  
-- `feature/` - Nouvelles fonctionnalités ou leçons  
-- `fix/` - Corrections de bugs  
-- `docs/` - Modifications de la documentation  
-- `refactor/` - Refactorisation du code  
 
-## Directives de Contribution
+Conventions de nommage des branches :
 
-### Pour le Contenu des Leçons
+- `feature/` - Nouvelles fonctionnalités ou leçons
+- `fix/` - Corrections de bogues
+- `docs/` - Modifications de la documentation
+- `refactor/` - Refactorisation du code
 
-Lors de la contribution ou de la modification des leçons existantes :
+## Consignes de contribution
 
-1. **Suivez la structure existante** :  
-   - README.md avec le contenu de la leçon  
-   - Notebook Jupyter avec des exercices  
-   - Devoir (si applicable)  
-   - Lien vers les quiz avant et après  
+### Pour le contenu des leçons
 
-2. **Incluez ces éléments** :  
-   - Objectifs d'apprentissage clairs  
-   - Explications étape par étape  
-   - Exemples de code avec commentaires  
-   - Exercices pour la pratique  
-   - Liens vers des ressources supplémentaires  
+Lorsque vous contribuez à des leçons ou que vous en modifiez :
 
-3. **Assurez l'accessibilité** :  
-   - Utilisez un langage clair et simple  
-   - Fournissez du texte alternatif pour les images  
-   - Ajoutez des commentaires dans le code  
-   - Prenez en compte différents styles d'apprentissage  
+1. **Respectez la structure existante**:
+   - README.md avec le contenu de la leçon
+   - Notebook Jupyter avec des exercices
+   - Devoir (le cas échéant)
+   - Lien vers les quiz avant et après la leçon
 
-### Pour les Notebooks Jupyter
+2. **Incluez les éléments suivants**:
+   - Des objectifs pédagogiques clairs
+   - Des explications étape par étape
+   - Des exemples de code commentés
+   - Des exercices pratiques
+   - Des liens vers des ressources supplémentaires
 
-1. **Effacez toutes les sorties** avant de valider :  
+3. **Veillez à l’accessibilité**:
+   - Employez un langage clair et simple
+   - Ajoutez un texte de remplacement aux images
+   - Incluez des commentaires dans le code
+   - Tenez compte des différents styles d’apprentissage
+
+### Pour les notebooks Jupyter
+
+1. **Effacez toutes les sorties** avant de valider vos modifications :
    ```bash
    jupyter nbconvert --clear-output --inplace notebook.ipynb
    ```
-  
-2. **Ajoutez des cellules markdown** avec des explications  
 
-3. **Utilisez un formatage cohérent** :  
+2. **Incluez des cellules Markdown** avec des explications
+
+3. **Utilisez une mise en forme cohérente**:
    ```python
    # Import libraries at the top
    import pandas as pd
@@ -147,12 +156,13 @@ Lors de la contribution ou de la modification des leçons existantes :
    # Add comments for complex operations
    # Follow PEP 8 style guidelines
    ```
-  
-4. **Testez complètement votre notebook** avant de le soumettre  
 
-### Pour le Code Python
+4. **Testez complètement votre notebook** avant de le soumettre
 
-Suivez les directives de style [PEP 8](https://www.python.org/dev/peps/pep-0008/) :  
+### Pour le code Python
+
+Respectez les [PEP 8](https://www.python.org/dev/peps/pep-0008/) consignes de style :
+
 ```python
 # Good practices
 import pandas as pd
@@ -168,189 +178,195 @@ def calculate_mean(data):
     """
     return sum(data) / len(data)
 ```
-  
 
-### Pour les Contributions à l'Application de Quiz
+### Pour les contributions à l’application de quiz
 
-Lors de la modification de l'application de quiz :
+Lorsque vous modifiez l’application de quiz :
 
-1. **Testez localement** :  
+1. **Effectuez des tests en local**:
    ```bash
    cd quiz-app
-   npm install
+   npm ci
    npm run serve
    ```
-  
-2. **Exécutez le linter** :  
+
+2. **Exécutez le linter**:
    ```bash
    npm run lint
    ```
-  
-3. **Construisez avec succès** :  
+
+3. **Vérifiez que la compilation réussit**:
    ```bash
    npm run build
    ```
-  
-4. **Suivez le guide de style Vue.js** et les modèles existants  
 
-### Pour les Traductions
+4. **Respectez le guide de style Vue.js** et les modèles existants
 
-Lors de l'ajout ou de la mise à jour des traductions :
+### Pour les traductions
 
-1. Suivez la structure du dossier `translations/`  
-2. Utilisez le code langue comme nom de dossier (par ex., `fr` pour le français)  
-3. Maintenez la même structure de fichiers que la version anglaise  
-4. Mettez à jour les liens des quiz pour inclure le paramètre de langue : `?loc=fr`  
-5. Testez tous les liens et le formatage  
+Lorsque vous ajoutez ou mettez à jour des traductions :
 
-## Processus de Pull Request
+1. Respectez la structure du dossier `translations/` du dossier
+2. Utilisez le code de langue comme nom de dossier (par ex., `fr` pour le français)
+3. Conservez la même structure de fichiers que la version anglaise
+4. Mettez à jour les liens des quiz pour inclure le paramètre de langue : `?loc=fr`
+5. Testez tous les liens et la mise en forme
 
-### Avant de Soumettre
+## Processus de demande de tirage
 
-1. **Mettez à jour votre branche** avec les dernières modifications :  
+### Avant de soumettre
+
+1. **Mettez à jour votre branche** avec les dernières modifications :
    ```bash
    git fetch upstream
    git rebase upstream/main
    ```
-  
-2. **Testez vos modifications** :  
-   - Exécutez tous les notebooks modifiés  
-   - Testez l'application de quiz si modifiée  
-   - Vérifiez que tous les liens fonctionnent  
-   - Corrigez les fautes d'orthographe et de grammaire  
 
-3. **Validez vos modifications** :  
+2. **Testez vos modifications**:
+   - Exécutez tous les notebooks modifiés
+   - Testez l’application de quiz si elle a été modifiée
+   - Vérifiez que tous les liens fonctionnent
+   - Vérifiez l’orthographe et la grammaire
+
+3. **Validez vos modifications**:
    ```bash
    git add .
    git commit -m "Brief description of changes"
    ```
-  
-   Rédigez des messages de commit clairs :  
-   - Utilisez le présent ("Ajoute une fonctionnalité" et non "Ajouté une fonctionnalité")  
-   - Utilisez l'impératif ("Déplace le curseur vers..." et non "Déplace le curseur vers...")  
-   - Limitez la première ligne à 72 caractères  
-   - Faites référence aux problèmes et pull requests lorsque pertinent  
+   
+   Rédigez des messages de commit clairs :
+   - Employez le présent (« Add feature » plutôt que « Added feature »)
+   - Employez l’impératif (« Move cursor to... » plutôt que « Moves cursor to... »)
+   - Limitez la première ligne à 72 caractères
+   - Faites référence aux problèmes et aux demandes de tirage, le cas échéant
 
-4. **Poussez sur votre fork** :  
+4. **Envoyez vos modifications vers votre fork**:
    ```bash
    git push origin feature/your-feature-name
    ```
-  
 
-### Créer la Pull Request
+### Créer la demande de tirage
 
-1. Allez sur le [dépôt](https://github.com/microsoft/Data-Science-For-Beginners)  
-2. Cliquez sur "Pull requests" → "New pull request"  
-3. Cliquez sur "compare across forks"  
-4. Sélectionnez votre fork et branche  
-5. Cliquez sur "Create pull request"  
+1. Accédez au [dépôt](https://github.com/microsoft/Data-Science-For-Beginners)
+2. Cliquez sur « Pull requests » → « New pull request »
+3. Cliquez sur « compare across forks »
+4. Sélectionnez votre fork et votre branche
+5. Cliquez sur « Create pull request »
 
-### Format du Titre de la PR
+### Format du titre de la demande de tirage
 
-Utilisez des titres clairs et descriptifs suivant ce format :  
-```
+Utilisez des titres clairs et descriptifs suivant ce format :
+
+```text
 [Component] Brief description
 ```
-  
-Exemples :  
-- `[Leçon 7] Corrige l'erreur d'importation dans le notebook Python`  
-- `[Application de Quiz] Ajoute la traduction en allemand`  
-- `[Docs] Met à jour le README avec les nouveaux prérequis`  
-- `[Fix] Corrige le chemin des données dans la leçon de visualisation`  
 
-### Description de la PR
+Exemples :
 
-Incluez dans la description de votre PR :  
-- **Quoi** : Quelles modifications avez-vous apportées ?  
-- **Pourquoi** : Pourquoi ces modifications sont-elles nécessaires ?  
-- **Comment** : Comment avez-vous implémenté les modifications ?  
-- **Tests** : Comment avez-vous testé les modifications ?  
-- **Captures d'écran** : Ajoutez des captures d'écran pour les modifications visuelles  
-- **Problèmes liés** : Lien vers les problèmes liés (par ex., "Fixes #123")  
+- `[Lesson 7] Fix Python notebook import error`
+- `[Quiz App] Add German translation`
+- `[Docs] Update README with new prerequisites`
+- `[Fix] Correct data path in visualization lesson`
 
-### Processus de Revue
+### Description de la demande de tirage
 
-1. **Des vérifications automatisées** seront exécutées sur votre PR  
-2. **Les mainteneurs examineront** votre contribution  
-3. **Répondez aux commentaires** en apportant des commits supplémentaires  
-4. Une fois approuvée, un **mainteneur fusionnera** votre PR  
+Incluez les éléments suivants dans la description de votre demande de tirage :
 
-### Après la Fusion de Votre PR
+- **Quoi**: Quelles modifications avez-vous apportées ?
+- **Pourquoi**: Pourquoi ces modifications sont-elles nécessaires ?
+- **Comment**: Comment avez-vous mis en œuvre les modifications ?
+- **Tests**: Comment avez-vous testé les modifications ?
+- **Captures d’écran**: Ajoutez des captures d’écran pour les modifications visuelles
+- **Problèmes associés**: Lien vers les problèmes associés (par ex. « Corrige #123")
 
-1. Supprimez votre branche :  
+### Processus de révision
+
+1. **Les vérifications automatisées** seront exécutées sur votre demande de tirage
+2. **Les responsables du projet examineront** votre contribution
+3. **Tenez compte des commentaires** en apportant des commits supplémentaires
+4. Une fois la demande approuvée, un **responsable du projet fusionnera** votre demande de tirage
+
+### Après la fusion de votre demande de tirage
+
+1. Supprimez votre branche :
    ```bash
    git branch -d feature/your-feature-name
    git push origin --delete feature/your-feature-name
    ```
-  
-2. Mettez à jour votre fork :  
+
+2. Mettez à jour votre fork :
    ```bash
    git checkout main
    git pull upstream main
    git push origin main
    ```
-  
 
-## Directives de Style
+## Consignes de style
 
 ### Markdown
 
-- Utilisez des niveaux de titres cohérents  
-- Ajoutez des lignes vides entre les sections  
-- Utilisez des blocs de code avec spécificateurs de langage :  
+- Utilisez des niveaux de titre cohérents
+- Laissez des lignes vides entre les sections
+- Utilisez des blocs de code avec des identifiants de langage :
   ````markdown
   ```python
   import pandas as pd
   ```
   ````
-  
-- Ajoutez du texte alternatif aux images : `![Texte alternatif](../../translated_images/fr/image.4ee84a82b5e4c9e6651b13fd27dcf615e427ec584929f2cef7167aa99151a77a.png)`  
-- Gardez des longueurs de ligne raisonnables (environ 80-100 caractères)  
+- Ajoutez un texte de remplacement aux images : `![Alt text](image.png)`
+- Veillez à ce que les lignes ne soient pas trop longues (environ 80 à 100 caractères)
 
 ### Python
 
-- Suivez le guide de style PEP 8  
-- Utilisez des noms de variables significatifs  
-- Ajoutez des docstrings aux fonctions  
-- Incluez des annotations de type lorsque c'est approprié :  
+- Respectez le guide de style PEP 8
+- Utilisez des noms de variables explicites
+- Ajoutez des docstrings aux fonctions
+- Ajoutez des annotations de type lorsque cela est approprié :
   ```python
   def process_data(df: pd.DataFrame) -> pd.DataFrame:
       """Process the input dataframe."""
       return df
   ```
-  
 
 ### JavaScript/Vue.js
 
-- Suivez le guide de style Vue.js 2  
-- Utilisez la configuration ESLint fournie  
-- Écrivez des composants modulaires et réutilisables  
-- Ajoutez des commentaires pour les logiques complexes  
+- Respectez les modèles de composants Vue.js 3 existants
+- Utilisez la configuration ESLint fournie
+- Écrivez des composants modulaires et réutilisables
+- Ajoutez des commentaires pour les logiques complexes
 
-### Organisation des Fichiers
+### Organisation des fichiers
 
-- Regroupez les fichiers liés  
-- Utilisez des noms de fichiers descriptifs  
-- Suivez la structure de répertoires existante  
-- Ne validez pas de fichiers inutiles (.DS_Store, .pyc, node_modules, etc.)  
+- Regroupez les fichiers associés
+- Utilisez des noms de fichiers descriptifs
+- Respectez la structure de répertoires existante
+- Ne validez pas de fichiers inutiles (.DS_Store, .pyc, node_modules, etc.)
 
-## Accord de Licence du Contributeur
+## Contrat de licence de contributeur
 
-Ce projet accueille les contributions et suggestions. La plupart des contributions nécessitent que vous acceptiez un Accord de Licence du Contributeur (CLA) déclarant que vous avez le droit, et que vous accordez effectivement, les droits nécessaires pour utiliser votre contribution. Pour plus de détails, visitez [https://cla.microsoft.com](https://cla.microsoft.com).
+Ce projet accueille les contributions et les suggestions. La plupart des contributions nécessitent que vous
+acceptiez un contrat de licence de contributeur (CLA) déclarant que vous êtes en droit de nous accorder
+et que vous nous accordez effectivement les droits d’utiliser votre contribution. Pour en savoir plus, consultez
+https://cla.microsoft.com.
 
-Lorsque vous soumettez une pull request, un bot CLA déterminera automatiquement si vous devez fournir un CLA et annotera la PR en conséquence (par ex., étiquette, commentaire). Suivez simplement les instructions fournies par le bot. Vous n'aurez à le faire qu'une seule fois pour tous les dépôts utilisant notre CLA.
+Lorsque vous soumettez une demande de tirage, un bot CLA déterminera automatiquement si vous devez
+fournir un CLA et ajoutera les informations appropriées à la demande de tirage (par ex., étiquette, commentaire). Il vous suffit de suivre les
+instructions fournies par le bot. Vous n’aurez à le faire qu’une seule fois dans l’ensemble des dépôts utilisant notre CLA.
 
-## Questions ?
+## Des questions ?
 
-- Consultez notre [Canal Discord #data-science-for-beginners](https://aka.ms/ds4beginners/discord)  
-- Rejoignez notre [communauté Discord](https://aka.ms/ds4beginners/discord)  
-- Consultez les [problèmes existants](https://github.com/microsoft/Data-Science-For-Beginners/issues) et les [pull requests](https://github.com/microsoft/Data-Science-For-Beginners/pulls)  
+Pour obtenir de l’aide sur le cours ou son installation, posez votre question dans le
+[canal Discord dédié](https://aka.ms/foundry/discord).
+Consultez [SUPPORT.md](SUPPORT.md) pour obtenir des guides d’installation et des
+instructions pour signaler des bogues reproductibles ou demander des fonctionnalités.
 
-## Merci !
+## Merci!
 
-Vos contributions rendent ce programme meilleur pour tout le monde. Merci de prendre le temps de contribuer !
+Vos contributions améliorent ce programme pour tout le monde. Merci d’avoir pris le temps de contribuer!
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

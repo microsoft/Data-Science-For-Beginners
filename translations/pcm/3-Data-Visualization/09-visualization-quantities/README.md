@@ -4,20 +4,21 @@
 |:---:|
 | Visualizing Quantities - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-For dis lesson, you go learn how to use one Python library wey dey available to sabi how to create better visualizations wey dey focus on quantity. Using one clean dataset about birds wey dey Minnesota, you fit learn plenty interesting things about di local wildlife.  
+For dis lesson, you go use Python compare measurements and count categories for dataset of bird species for Minnesota. Each of the 443 rows dey describe one species, no be one individual bird or population survey. You go also check measurements wey look suspicious, instead of just assuming say prepared dataset no get error.
+
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
 ## Check wingspan with Matplotlib
 
 One correct library wey fit help you create simple and advanced plots and charts na [Matplotlib](https://matplotlib.org/stable/index.html). Di general way to plot data with dis library na to first identify di part of your dataframe wey you wan use, do any transform wey di data need, assign di x and y axis values, decide di kind plot wey you wan show, and then show di plot. Matplotlib get plenty types of visualizations, but for dis lesson, we go focus on di ones wey dey good for visualizing quantity: line charts, scatterplots, and bar plots.
 
-> ✅ Use di best chart wey go fit di structure of your data and di story wey you wan tell.  
-> - To check trends wey dey happen over time: line  
-> - To compare values: bar, column, pie, scatterplot  
-> - To show how parts dey relate to di whole: pie  
-> - To show how data dey spread: scatterplot, bar  
-> - To show trends: line, column  
-> - To show relationships between values: line, scatterplot, bubble  
+> ✅ Use di best chart wey go suit di structure of your data and di story wey you wan tell. 
+>
+> - To analyze trends over time: line chart
+> - To compare category values: bar or column chart
+> - To show how parts relate to one whole: pie chart
+> - To show how numbers spread: histogram or box plot
+> - To show relationships between two measurements: scatterplot
 
 If you get dataset and you wan find out how much of one item dey inside, di first thing wey you go do na to check di values.
 
@@ -35,7 +36,9 @@ import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
+
 Dis data na mix of text and numbers:
+
 
 |      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
@@ -45,21 +48,22 @@ Dis data na mix of text and numbers:
 |    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
 |    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Make we start by plotting some of di numeric data using one basic line plot. Suppose you wan see di maximum wingspan for dis birds.
+Make we plot the maximum wingspan values. This first line dey connect rows according to the order wey dem dey for their dataset, no be time order: the connecting segments na just to demonstrate plotting, no be evidence of any trend. Dem dey treat lengths and wingspans as centimeters (cm), and body mass as grams (g), with values wey look suspicious dem go investigate below.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
 ```
+
 ![Max Wingspan](../../../../translated_images/pcm/max-wingspan-02.e79fd847b2640b89.webp)
 
 Wetin you notice quick quick? E be like say one bird get wingspan wey dey very big - dat one na outlier! 2300 centimeter wingspan na 23 meters - abi na Pterodactyl dey fly for Minnesota? Make we check am.
 
-Even though you fit use Excel to sort di data quick quick find di outliers, we go continue di visualization process from di plot.
+You fit sort the measurements for Excel to find these unusual values. For here, continue to investigate dem directly for the plot; no correct dem without checking the source and units.
 
 Add labels to di x-axis to show di kind birds wey dey di data:
 
-```
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -71,6 +75,7 @@ plt.plot(x, y)
 
 plt.show()
 ```
+
 ![wingspan with labels](../../../../translated_images/pcm/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
 
 Even though we rotate di labels to 45 degrees, e still too much to read. Make we try another way: label only di outliers and put di labels inside di chart. You fit use scatter chart to get more space for di labeling:
@@ -89,14 +94,16 @@ for i in range(len(birds)):
     
 plt.show()
 ```
+
 Wetindey happen here? You use `tick_params` to hide di bottom labels and then loop through di birds dataset. You plot di chart with small round blue dots by using `bo`, check for any bird wey get maximum wingspan wey pass 500, and display di label next to di dot. You shift di labels small for di y axis (`y * (1 - 0.05)`) and use di bird name as di label.
 
 Wetin you discover?
 
 ![outliers](../../../../translated_images/pcm/labeled-wingspan-02.6110e2d2401cd523.webp)
+
 ## Filter your data
 
-Di Bald Eagle and di Prairie Falcon, even though dem be big birds, e be like say di wingspan wey dem get na typo, dem add extra `0`. E no dey possible say Bald Eagle go get 25 meter wingspan, but if e dey possible, abeg tell us! Make we create new dataframe wey no go include di two outliers:
+Bald eagle and Prairie falcon get unusually big wingspan wey dem don record. One **outlier** na value wey far from most other values; e fit show say units no match, na recording error, or na true observation. The chart by itself no fit tell us which one. To compare, draw plot wey leave out these two species for now:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -111,52 +118,49 @@ for i in range(len(birds)):
 plt.show()
 ```
 
-By removing di outliers, di data go dey more clear and easy to understand.
+Dis plot temporarily leave out two suspicious wingspans; e no change `birds`. Check di units against di source before you correct di measurements. Keep all di birds for counts and lengths, wey no depend on these wingspans.
 
 ![scatterplot of wingspans](../../../../translated_images/pcm/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Now wey di dataset don clean for di wingspan part, make we learn more about di birds.
+Now wey e don easier to compare the remaining wingspans, go back to the complete dataset for other questions.
 
 Even though line and scatter plots fit show information about data values and how dem dey spread, we go wan think about di values wey dey di dataset. You fit create visualizations to answer dis questions about quantity:
 
-> How many categories of birds dey, and how many dey each category?  
-> How many birds dey extinct, endangered, rare, or common?  
-> How many dey di different genus and orders for Linnaeus's terminology?  
+> - How many species wey dem list dey for each bird category?
+> - How many species wey dem list get each recorded conservation status?
+> - How many species wey dem list dey for each genus or order (groups for biological classification)?
+
 ## Explore bar charts
 
 Bar charts dey useful when you wan show groupings of data. Make we check di categories of birds wey dey dis dataset to see which one dey plenty pass.
 
-For di notebook file, create one basic bar chart.
+For di notebook file, make one basic bar chart.
 
-✅ Note, you fit either remove di two outlier birds wey we find for di last section, correct di typo for their wingspan, or leave dem for dis exercises wey no depend on wingspan values.
+✅ Use all 443 species records take count for category. If wingspan look somehow, e no mean say the species category no valid.
 
-If you wan create bar chart, you fit select di data wey you wan focus on. Bar charts fit dey created from raw data:
+Choose one quantity wey get one clear unit. Count the species for each category instead of adding lengths and masses together, because e no make sense to add dem:
 
 ```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
 
 ```
-![full data as a bar chart](../../../../translated_images/pcm/full-data-bar-02.aaa3fda71c63ed56.webp)
 
-Dis bar chart no dey clear because di data no dey grouped. You need to select only di data wey you wan plot, so make we check di length of birds based on their category.
-
-Filter di data to include only di bird category.
+Plenty category names dey crowd the horizontal axis. Turn the bars sideways so labels go easier to read without changing the counts.
 
 ✅ Notice say you dey use Pandas to manage di data, and then Matplotlib dey do di charting.
 
-Since di categories plenty, you fit display di chart vertically and adjust di height to fit all di data:
+Since kategori plenty, put their labels for vertical axis and use horizontal bars:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
 ```
+
 ![category and length](../../../../translated_images/pcm/category-counts-02.0b9a0a4de42275ae.webp)
 
-Dis bar chart dey show di number of birds for each category. You go quick see say di Ducks/Geese/Waterfowl category get di highest number of birds. Minnesota na 'land of 10,000 lakes' so e no dey surprising!
+Ducks/Geese/Waterfowl category get the highest number of species wey dem list: 45. This no mean say e get the most individual birds for Minnesota; the dataset no dey measure how plenty birds dey. Put the category counts for table beside the chart so readers fit see the exact values without depending on the image.
 
 ✅ Try some other counts for dis dataset. Wetin surprise you?
 
@@ -165,28 +169,34 @@ Dis bar chart dey show di number of birds for each category. You go quick see sa
 You fit try different comparisons of grouped data by creating new axes. Try compare di MaxLength of birds based on their category:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
 ```
+
 ![comparing data](../../../../translated_images/pcm/category-length-02.7304bf519375c980.webp)
 
-Nothing dey surprising here: hummingbirds get di least MaxLength compared to Pelicans or Geese. E dey good when data dey make sense!
+Compare wetin you expect about dese birds with di values, but check di table before you accept di result. Chart wey look believable no be proof say di measurements wey dey underneath correct.
 
 You fit create more interesting bar charts by putting data together. Make we put Minimum and Maximum Length together for di bird categories:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
 ```
-For dis plot, you fit see di range per bird category for Minimum Length and Maximum Length. You fit talk say, based on dis data, di bigger di bird, di larger di length range. E dey interesting!
+
+Every category get one bar for its highest maximum and another for its lowest minimum. These extremes fit come from different species, so the gap no be the growth range of one bird. Historical images show earlier versions; use the aggregation and legend wey the current code state clearly.
 
 ![superimposed values](../../../../translated_images/pcm/superimposed-02.f03058536baeb2ed.webp)
 
@@ -199,6 +209,7 @@ Dis bird dataset get plenty information about different types of birds wey dey o
 ## Review & Self Study
 
 Dis first lesson don show you small about how to use Matplotlib to visualize quantities. Do some research about other ways to work with datasets for visualization. [Plotly](https://github.com/plotly/plotly.py) na one wey we no go cover for dis lessons, so check wetin e fit do.  
+
 ## Assignment
 
 [Lines, Scatters, and Bars](assignment.md)
@@ -206,6 +217,6 @@ Dis first lesson don show you small about how to use Matplotlib to visualize qua
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am correct, abeg make you sabi say AI transle-shon fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

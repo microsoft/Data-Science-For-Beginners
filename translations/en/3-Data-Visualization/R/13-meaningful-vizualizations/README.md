@@ -1,4 +1,4 @@
-# Creating Meaningful Visualizations
+# Making Meaningful Visualizations
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/en/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
@@ -6,168 +6,166 @@
 
 > "If you torture the data long enough, it will confess to anything" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-One of the essential skills for a data scientist is the ability to create meaningful data visualizations that help answer questions. Before visualizing your data, you need to ensure it has been cleaned and prepared, as covered in previous lessons. Once that's done, you can start deciding how best to present the data.
+One of the basic skills of a data scientist is the ability to create a meaningful data visualization that helps answer questions you might have. Prior to visualizing your data, you need to ensure that it has been cleaned and prepared, as you did in prior lessons. After that, you can start deciding how best to present the data.
 
-In this lesson, you will explore:
+In this lesson, you will review:
 
-1. How to select the appropriate chart type
-2. How to avoid misleading visualizations
-3. How to use color effectively
-4. How to style charts for better readability
-5. How to create animated or 3D visualizations
-6. How to design creative visualizations
+1. How to choose the right chart type
+2. How to avoid deceptive charting
+3. How to work with color
+4. How to style your charts for readability
+5. When animation or 3D helps, and when it obscures the data
+6. How to build a creative visualization
 
-## [Pre-Lecture Quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
-## Selecting the appropriate chart type
+## Choose the right chart type
 
-In earlier lessons, you experimented with creating various data visualizations using Matplotlib and Seaborn. Generally, you can choose the [appropriate chart type](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) based on the question you're trying to answer using this table:
+In previous lessons, you used ggplot2 and base R to create charts. Choose the [right kind of chart](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) for the question you are asking using this table:
 
-| Task                        | Recommended Chart Type          |
+| You need to:               | You should use:                 |
 | -------------------------- | ------------------------------- |
 | Show data trends over time | Line                            |
-| Compare categories         | Bar, Pie                        |
-| Compare totals             | Pie, Stacked Bar                |
-| Show relationships         | Scatter, Line, Facet, Dual Line |
-| Show distributions         | Scatter, Histogram, Box         |
-| Show proportions           | Pie, Donut, Waffle              |
+| Compare categories         | Bar with a zero baseline        |
+| Compare totals and parts   | Bar, Stacked Bar                |
+| Show relationships         | Scatter; use facets to compare groups |
+| Show distributions         | Histogram, Box, Violin          |
+| Show proportions           | Bar; Pie, Donut, or Waffle for a few parts of one whole |
 
-> ✅ Depending on the structure of your data, you may need to convert it from text to numeric format to make certain charts work.
+> ✅ Convert numeric text to numbers before plotting, and check units and missing values. Use lines only when connecting observations has meaning, such as a time sequence; category names are not automatically a continuous scale.
 
-## Avoiding misleading visualizations
+## Avoid deception
 
-Even when a data scientist carefully selects the right chart for the data, there are many ways data can be presented to support a specific narrative—sometimes at the expense of accuracy. There are countless examples of misleading charts and infographics!
+Even if a data scientist is careful to choose the right chart for the right data, there are plenty of ways that data can be displayed in a way to prove a point, often at the cost of undermining the data itself. There are many examples of deceptive charts and infographics!
 
-[![How Charts Lie by Alberto Cairo](../../../../../3-Data-Visualization/R/13-meaningful-vizualizations/images/tornado.png)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
+[![How Charts Lie by Alberto Cairo](../../../../../translated_images/en/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Click the image above to watch a conference talk about misleading charts.
+> 🎥 Click the image above for a conference talk about deceptive charts
 
-This chart flips the X-axis to present the opposite of the truth based on dates:
+This chart reverses the X axis to show the opposite of the truth, based on date:
 
-![bad chart 1](../../../../../3-Data-Visualization/R/13-meaningful-vizualizations/images/bad-chart-1.png)
+![bad chart 1](../../../../../translated_images/en/bad-chart-1.596bc93425a8ac30.webp)
 
-[This chart](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) is even more misleading. At first glance, it appears that COVID cases have declined over time in various counties. However, upon closer inspection, the dates have been rearranged to create a deceptive downward trend.
+[This chart](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) is even more deceptive, as the eye is drawn to the right to conclude that, over time, COVID cases have declined in the various counties. In fact, if you look closely at the dates, you find that they have been rearranged to give that deceptive downward trend.
 
-![bad chart 2](../../../../../3-Data-Visualization/R/13-meaningful-vizualizations/images/bad-chart-2.jpg)
+![bad chart 2](../../../../../translated_images/en/bad-chart-2.62edf4d2f30f4e51.webp)
 
-This infamous example uses both color and a flipped Y-axis to mislead viewers. Instead of showing that gun deaths increased after the passage of gun-friendly legislation, the chart tricks the eye into believing the opposite:
+This example uses color and an inverted vertical axis: larger death counts appear lower on the page. That can make an increase look like a decrease. The timing of a law on the chart does not, by itself, establish that the law caused a change:
 
-![bad chart 3](../../../../../3-Data-Visualization/R/13-meaningful-vizualizations/images/bad-chart-3.jpg)
+![bad chart 3](../../../../../translated_images/en/bad-chart-3.e201e2e915a230bc.webp)
 
-This peculiar chart demonstrates how proportions can be manipulated, often to humorous effect:
+This strange chart shows how proportion can be manipulated, to hilarious effect:
 
-![bad chart 4](../../../../../3-Data-Visualization/R/13-meaningful-vizualizations/images/bad-chart-4.jpg)
+![bad chart 4](../../../../../translated_images/en/bad-chart-4.8872b2b881ffa96c.webp)
 
-Another deceptive tactic is comparing things that aren't comparable. A [fascinating website](https://tylervigen.com/spurious-correlations) showcases 'spurious correlations,' such as the divorce rate in Maine being linked to margarine consumption. A Reddit group also collects [examples of poor data usage](https://www.reddit.com/r/dataisugly/top/?t=all).
+A **spurious correlation** is an apparent statistical association that does not establish a meaningful causal relationship. [Spurious Correlations](https://tylervigen.com/spurious-correlations) illustrates this with unrelated time series, such as divorce rates and margarine consumption. A Reddit group also collects [misleading or confusing charts](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-It's crucial to understand how easily the eye can be tricked by misleading charts. Even with good intentions, a poorly chosen chart type—like a pie chart with too many categories—can lead to confusion.
+It's important to understand how easily the eye can be fooled by deceptive charts. Even if the data scientist's intention is good, the choice of a bad type of chart, such as a pie chart showing too many categories, can be deceptive.
 
-## Using color effectively
+## Color
 
-The 'Florida gun violence' chart above illustrates how color can add another layer of meaning to visualizations. Libraries like ggplot2 and RColorBrewer come with pre-designed color palettes, but if you're creating a chart manually, it's worth studying [color theory](https://colormatters.com/color-and-design/basic-color-theory).
+You saw in the 'Florida gun violence' chart above how color can provide an additional layer of meaning to charts, especially ones not designed using libraries such as ggplot2 and RColorBrewer which come with various vetted color libraries and palettes. If you are making a chart by hand, do a little study of [color theory](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Keep accessibility in mind when designing charts. Some users may be colorblind—does your chart work well for those with visual impairments?
+> ✅ Do not rely on color alone. Add direct labels, distinguishable marker shapes or line styles, adequate contrast, and a text summary or data table. Tooltips should supplement, not replace, information available without hovering.
 
-Be cautious when selecting colors for your chart, as they can convey unintended meanings. For example, the 'pink ladies' in the 'height' chart above add a distinctly 'feminine' connotation, which contributes to the chart's oddness.
+Color meanings vary across cultures and contexts; red does not always mean danger, nor green success. Explain the mapping with labels rather than expecting readers to infer it.
 
-While [color meanings](https://colormatters.com/color-symbolism/the-meanings-of-colors) can vary across cultures and change depending on the shade, general associations include:
+Choose a palette for the kind of variable you have:
 
-| Color  | Meaning             |
-| ------ | ------------------- |
-| red    | power               |
-| blue   | trust, loyalty      |
-| yellow | happiness, caution  |
-| green  | ecology, luck, envy |
-| purple | happiness           |
-| orange | vibrance            |
+| Variable | Palette | Example |
+| --- | --- | --- |
+| Unordered categories | Distinct colors without an implied ranking | Bird species |
+| Ordered numeric values | Sequential: a clear light-to-dark progression | Production from low to high |
+| Values around a meaningful midpoint | Diverging: two directions away from a neutral center | Change below or above zero |
 
-If you're tasked with creating a chart with custom colors, ensure that your choices align with the intended message and that the chart remains accessible.
+## Styling your charts for readability
 
-## Styling charts for better readability
+Charts are not meaningful if they are not readable. Choose a size that keeps labels legible. If a categorical variable has many long labels, such as state names, use horizontal bars or split the chart into smaller panels.
 
-Charts lose their value if they're hard to read! Take time to adjust the width and height of your chart to fit the data appropriately. For example, if you're displaying all 50 states, consider showing them vertically on the Y-axis to avoid horizontal scrolling.
+Label your axes, provide a legend if necessary, and offer tooltips for better comprehension of data.
 
-Label your axes, include a legend if needed, and provide tooltips for better data comprehension.
+If labels are long, try wrapping them before rotating them. The optional [plot3D package](https://cran.r-project.org/web/packages/plot3D/index.html) can plot three-dimensional data, but perspective can hide points and distort comparisons. Prefer a two-dimensional view or small panels unless the third dimension answers your question. This lesson does not require installing plot3D.
 
-If your data includes verbose text on the X-axis, you can angle the text for improved readability. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) offers 3D plotting capabilities if your data supports it. This can help create more sophisticated visualizations.
+![3d plots](../../../../../translated_images/en/3d.db1734c151eee87d.webp)
 
-![3d plots](../../../../../3-Data-Visualization/R/13-meaningful-vizualizations/images/3d.png)
+## Animation and 3D chart display
 
-## Animation and 3D visualizations
+Animation can help readers follow a transition, but it can also distract or make comparisons harder to remember. Offer pause controls, respect reduced-motion preferences, and provide a static summary when designing an animated chart.
 
-Some of the most engaging data visualizations today are animated. Shirley Wu has created stunning examples using D3, such as '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/),' where each flower represents a movie. Another example is 'Bussed Out,' an interactive experience combining visualizations with Greensock and D3, paired with a scrollytelling article format to explore how NYC addresses homelessness by bussing people out of the city.
+A historical example is the Guardian's *Bussed Out*, which combines interactive maps and charts with a scrolling article to investigate programs that relocate people experiencing homelessness across the United States. Treat this as a storytelling example, not a current library setup guide.
 
-![busing](../../../../../3-Data-Visualization/R/13-meaningful-vizualizations/images/busing.png)
+![busing](../../../../../translated_images/en/busing.8157cf1bc89a3f65.webp)
 
 > "Bussed Out: How America Moves its Homeless" from [the Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Visualizations by Nadieh Bremer & Shirley Wu
 
-While this lesson doesn't delve deeply into these advanced visualization libraries, you can experiment with D3 in a Vue.js app to create an animated social network visualization based on the book "Dangerous Liaisons."
+While this lesson is insufficient to go into depth to teach these powerful visualization libraries, try your hand at D3 in a Vue.js app using a library to display a visualization of the book "Dangerous Liaisons" as an animated social network.
 
-> "Les Liaisons Dangereuses" is an epistolary novel, meaning it is presented as a series of letters. Written in 1782 by Choderlos de Laclos, it tells the story of two morally corrupt French aristocrats, the Vicomte de Valmont and the Marquise de Merteuil, who engage in manipulative social schemes. Both ultimately meet their downfall, but not before causing significant social damage. The novel unfolds through letters exchanged among various characters, revealing plots for revenge and mischief. Create a visualization of these letters to identify the key players in the narrative.
+> *Les Liaisons Dangereuses* (1782), by Choderlos de Laclos, is an **epistolary novel**: a story told through letters. Its characters include the Vicomte de Valmont and the Marquise de Merteuil. Mapping senders and recipients lets you explore who communicates with whom without treating the graph as a complete account of the story.
 
-You will build a web app that displays an animated view of this social network. The app uses a library designed to create a [network visualization](https://github.com/emiliorizzo/vue-d3-network) with Vue.js and D3. Once the app is running, you can drag nodes around the screen to rearrange the data.
+You will complete a web app using [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3, and Vue's compatibility build. A **node** represents a character; a **link**, or edge, represents a letter. A force simulation moves nodes to produce a readable layout. Dragging nodes changes their positions, not the underlying correspondence data. Distances are layout choices, not measurements of friendship or importance.
 
-![liaisons](../../../../../3-Data-Visualization/R/13-meaningful-vizualizations/images/liaisons.png)
+The older graph component is retained for this exercise, not presented as a native Vue 3 implementation. Use the checked-in project dependencies rather than substituting versions from an external tutorial. The animated view does not provide a complete accessible alternative: include a sender–recipient table and text summary when adapting it for others.
 
-## Project: Create a network visualization using D3.js
+![liaisons](../../../../../translated_images/en/liaisons.90ce7360bcf84765.webp)
 
-> The lesson folder includes a `solution` folder with the completed project for reference.
+## Project: Build a chart to show a network using D3.js
 
-1. Follow the instructions in the README.md file located in the starter folder's root. Ensure you have NPM and Node.js installed on your machine before setting up the project's dependencies.
+> This R track shares the JavaScript [starter](../../13-meaningful-visualizations/starter/README.md) and [solution](../../13-meaningful-visualizations/solution/README.md) with the Python track; there are no separate local web apps.
 
-2. Open the `starter/src` folder. Inside, you'll find an `assets` folder containing a .json file with all the letters from the novel, annotated with 'to' and 'from' fields.
+1. Follow the instructions in the shared starter README linked above. Make sure you have npm and a supported Node.js version before installing the project's dependencies.
 
-3. Complete the code in `components/Nodes.vue` to enable the visualization. Locate the method called `createLinks()` and add the following nested loop.
+2. Open `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Its `assets` folder contains the letters, numbered, with a 'to' and 'from' annotation.
 
-Loop through the .json object to extract the 'to' and 'from' data for the letters, building the `links` object for the visualization library:
+3. Complete `createLinks()` in `components/Nodes.vue` using the lookup below. Names must match exactly; both datasets consistently use `Cécile Volanges` (including letter 1, originally spelled `Cécile de Volanges`).
+
+Build a lookup from character names to node IDs, then create one entry in the `links` array per letter. Reject unrecognized names rather than silently connecting a letter to the wrong character:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Run your app from the terminal (npm run serve) and enjoy the visualization!
+Check membership with `Map.has`: node ID `0` is valid, but an unknown name must fail rather than reuse the preceding letter's endpoints. Rebuilding replaces the array instead of duplicating edges. See the [shared lesson](../../13-meaningful-visualizations/README.md) for the graph regression command and expected 176 links across 15 nodes.
+
+Run `npm run serve` from the shared starter directory and inspect the graph. Compare several links with the letter records before interpreting the network.
 
 ## 🚀 Challenge
 
-Explore the internet to find examples of misleading visualizations. How does the author mislead the audience, and is it intentional? Try correcting the visualizations to show how they should appear.
+Take a tour of the internet to discover deceptive visualizations. How does the author fool the user, and is it intentional? Try correcting the visualizations to show how they should look.
 
-## [Post-Lecture Quiz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
 ## Review & Self Study
 
-Here are some articles about misleading data visualizations:
+Here are some articles to read about deceptive data visualization:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Check out these interesting visualizations of historical assets and artifacts:
+Explore these visualizations of historical assets and artifacts:
 
 https://handbook.pubpub.org/
 
-Read this article on how animation can enhance visualizations:
+Look through this article on how animation can enhance your visualizations:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
 ## Assignment
 
-[Create your own custom visualization](assignment.md)
+[Build your own custom visualization](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

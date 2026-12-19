@@ -1,12 +1,19 @@
-# Pengenalan kepada Kitaran Hayat Sains Data
+# Pengenalan kepada Kitar Hayat Sains Data
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
+|![ Lakaran nota oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
-| Pengenalan kepada Kitaran Hayat Sains Data - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+| Pengenalan kepada Kitar Hayat Sains Data - _Lakaran nota oleh [@nitya](https://twitter.com/nitya)_ |
 
 ## [Kuiz Pra-Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/26)
 
-Pada tahap ini, anda mungkin telah menyedari bahawa sains data adalah satu proses. Proses ini boleh dipecahkan kepada 5 peringkat:
+## Objektif pembelajaran dan prasyarat
+
+Berdasarkan pelajaran 1–8: bezakan keputusan pengumpulan, pemprosesan dan penyelenggaraan;
+kemukakan soalan pihak berkepentingan yang boleh diukur; dan nilai sama ada set data menyokong
+soalan tersebut. Tugasan ini menggunakan fail CSV teksi yang disertakan dan pandas asas daripada pelajaran 7
+(atau pemapar hamparan). Anda tidak memerlukan akaun awan.
+
+Pada tahap ini, anda mungkin telah menyedari bahawa sains data ialah suatu proses. Proses ini boleh dibahagikan kepada 5 peringkat:
 
 - Pengumpulan
 - Pemprosesan
@@ -14,95 +21,104 @@ Pada tahap ini, anda mungkin telah menyedari bahawa sains data adalah satu prose
 - Komunikasi
 - Penyelenggaraan
 
-Pelajaran ini memberi tumpuan kepada 3 bahagian dalam kitaran hayat: pengumpulan, pemprosesan, dan penyelenggaraan.
 
-![Rajah kitaran hayat sains data](../../../../translated_images/ms/data-science-lifecycle.a1e362637503c4fb.webp)  
-> Foto oleh [Berkeley School of Information](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
+Pelajaran ini memfokuskan pada 3 bahagian kitar hayat: pengumpulan, pemprosesan dan penyelenggaraan.
+
+![Gambar rajah kitar hayat sains data](../../../../translated_images/ms/data-science-lifecycle.a1e362637503c4fb.webp)
+> Foto oleh [Sekolah Maklumat Berkeley](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
 
 ## Pengumpulan
 
-Peringkat pertama dalam kitaran hayat sangat penting kerana peringkat seterusnya bergantung padanya. Ia sebenarnya gabungan dua peringkat: memperoleh data dan menentukan tujuan serta masalah yang perlu diselesaikan.  
-Menentukan matlamat projek memerlukan pemahaman yang lebih mendalam tentang masalah atau persoalan. Pertama, kita perlu mengenal pasti dan mendapatkan pihak yang memerlukan masalah mereka diselesaikan. Ini mungkin melibatkan pihak berkepentingan dalam perniagaan atau penaja projek, yang boleh membantu mengenal pasti siapa atau apa yang akan mendapat manfaat daripada projek ini serta apa dan mengapa mereka memerlukannya. Matlamat yang ditentukan dengan baik harus boleh diukur dan dikuantifikasi untuk menentukan hasil yang boleh diterima.
+Sebelum memulakan tugasan, gunakan persekitaran Python kursus dan buka
+`notebook.ipynb` dengan direktori pelajaran ini sebagai direktori kerja. Tiada akaun Azure
+diperlukan: sampel teksi telah disertakan dalam repositori.
 
-Soalan yang mungkin ditanya oleh saintis data:
-- Adakah masalah ini pernah didekati sebelum ini? Apakah yang telah ditemui?
-- Adakah tujuan dan matlamat difahami oleh semua pihak yang terlibat?
-- Adakah terdapat kekaburan dan bagaimana untuk mengurangkannya?
-- Apakah kekangan yang ada?
-- Bagaimanakah rupa hasil akhir yang berpotensi?
-- Berapa banyak sumber (masa, tenaga kerja, pengiraan) yang tersedia?
+Peringkat pertama kitar hayat amat penting kerana peringkat seterusnya bergantung padanya. Peringkat ini sebenarnya menggabungkan dua peringkat: memperoleh data serta menentukan tujuan dan masalah yang perlu ditangani. 
+Menentukan matlamat projek memerlukan pemahaman konteks yang lebih mendalam tentang masalah atau soalan tersebut. Mula-mula, kita perlu mengenal pasti dan mendapatkan pihak yang memerlukan penyelesaian bagi masalah mereka. Mereka mungkin pihak berkepentingan dalam perniagaan atau penaja projek, yang dapat membantu mengenal pasti siapa atau perkara yang akan mendapat manfaat daripada projek ini, serta apa yang mereka perlukan dan sebabnya. Matlamat yang ditakrifkan dengan baik harus boleh diukur dan dikuantifikasikan untuk menentukan hasil yang boleh diterima. 
 
-Seterusnya adalah mengenal pasti, mengumpul, dan akhirnya meneroka data yang diperlukan untuk mencapai matlamat yang telah ditentukan ini. Pada langkah pemerolehan ini, saintis data juga mesti menilai kuantiti dan kualiti data. Ini memerlukan penerokaan data untuk mengesahkan bahawa data yang diperoleh akan menyokong pencapaian hasil yang diinginkan.
+Soalan yang mungkin ditanya oleh seorang saintis data:
 
-Soalan yang mungkin ditanya oleh saintis data tentang data:
-- Apakah data yang sudah tersedia kepada saya?
-- Siapa pemilik data ini?
-- Apakah kebimbangan privasi?
-- Adakah saya mempunyai cukup data untuk menyelesaikan masalah ini?
-- Adakah kualiti data boleh diterima untuk masalah ini?
-- Jika saya menemui maklumat tambahan melalui data ini, patutkah kita mempertimbangkan untuk mengubah atau mentakrifkan semula matlamat?
+-	Pernahkah masalah ini ditangani sebelum ini? Apakah yang ditemui?
+-	Adakah tujuan dan matlamat difahami oleh semua pihak yang terlibat?
+-	Adakah terdapat kekaburan dan bagaimana cara mengurangkannya?
+-	Apakah kekangannya?
+-	Apakah kemungkinan rupa hasil akhirnya?
+-	Berapa banyak sumber (masa, tenaga kerja, pengkomputeran) yang tersedia?
+
+Seterusnya, kenal pasti, kumpulkan, kemudian teroka data yang diperlukan untuk mencapai matlamat yang telah ditetapkan ini. Pada langkah pemerolehan ini, saintis data juga mesti menilai kuantiti dan kualiti data. Hal ini memerlukan penerokaan data untuk mengesahkan bahawa data yang diperoleh akan membantu mencapai hasil yang diingini.  
+
+Soalan yang mungkin ditanya oleh seorang saintis data tentang data:
+
+-	Apakah data yang sudah tersedia untuk saya?
+-	Siapakah pemilik data ini?
+-	Apakah kebimbangan privasinya? 
+-	Adakah data yang saya ada mencukupi untuk menyelesaikan masalah ini?
+-	Adakah kualiti data ini boleh diterima untuk masalah ini?
+-	Jika saya menemui maklumat tambahan melalui data ini, patutkah kita mempertimbangkan untuk mengubah atau mentakrifkan semula matlamat?
 
 ## Pemprosesan
 
-Peringkat pemprosesan dalam kitaran hayat memberi tumpuan kepada menemui corak dalam data serta pemodelan. Beberapa teknik yang digunakan dalam peringkat pemprosesan memerlukan kaedah statistik untuk mengenal pasti corak. Biasanya, ini adalah tugas yang membosankan untuk dilakukan oleh manusia dengan set data yang besar dan akan bergantung pada komputer untuk mempercepatkan proses. Peringkat ini juga merupakan tempat sains data dan pembelajaran mesin bertemu. Seperti yang anda pelajari dalam pelajaran pertama, pembelajaran mesin adalah proses membina model untuk memahami data. Model adalah representasi hubungan antara pembolehubah dalam data yang membantu meramalkan hasil.
+Peringkat pemprosesan dalam kitar hayat memfokuskan pada penemuan corak dalam data serta pemodelan. Sesetengah teknik yang digunakan pada peringkat pemprosesan memerlukan kaedah statistik untuk menemukan corak tersebut. Biasanya, tugas ini akan memakan masa jika dilakukan oleh manusia terhadap set data yang besar, maka komputer akan digunakan untuk melakukan kerja berat bagi mempercepat proses. Pada peringkat ini juga, sains data dan pembelajaran mesin saling berkait. Seperti yang anda pelajari dalam pelajaran pertama, pembelajaran mesin ialah proses membina model untuk memahami data. Model mewakili hubungan antara pemboleh ubah dalam data yang membantu meramalkan hasil.
 
-Teknik biasa yang digunakan dalam peringkat ini dibincangkan dalam kurikulum ML untuk Pemula. Ikuti pautan untuk mengetahui lebih lanjut tentangnya:
+Teknik lazim yang digunakan pada peringkat ini dibincangkan dalam kurikulum ML for Beginners. Ikuti pautan untuk mengetahui lebih lanjut tentangnya:
 
-- [Klasifikasi](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Mengatur data ke dalam kategori untuk penggunaan yang lebih cekap.
-- [Pengelompokan](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Mengelompokkan data ke dalam kumpulan yang serupa.
-- [Regresi](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Menentukan hubungan antara pembolehubah untuk meramalkan atau meramal nilai.
+- [Pengelasan](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Menyusun data ke dalam kategori agar dapat digunakan dengan lebih cekap.
+- [Pengelompokan](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Mengumpulkan data ke dalam kumpulan yang serupa.
+- [Regresi](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Menentukan hubungan antara pemboleh ubah untuk meramalkan atau mengunjurkan nilai.
 
 ## Penyelenggaraan
 
-Dalam rajah kitaran hayat, anda mungkin perasan bahawa penyelenggaraan terletak di antara pengumpulan dan pemprosesan. Penyelenggaraan adalah proses berterusan untuk mengurus, menyimpan, dan melindungi data sepanjang proses projek dan harus dipertimbangkan sepanjang keseluruhan projek.
+Dalam gambar rajah kitar hayat, anda mungkin menyedari bahawa penyelenggaraan terletak antara pengumpulan dengan pemprosesan. Penyelenggaraan ialah proses berterusan untuk mengurus, menyimpan dan melindungi data sepanjang proses projek, dan perlu dipertimbangkan sepanjang keseluruhan projek. 
 
-### Penyimpanan Data
+### Menyimpan Data
 
-Pertimbangan tentang bagaimana dan di mana data disimpan boleh mempengaruhi kos penyimpanan serta prestasi akses data. Keputusan seperti ini tidak mungkin dibuat oleh saintis data sahaja tetapi mereka mungkin perlu membuat pilihan tentang cara bekerja dengan data berdasarkan cara ia disimpan.
+Pertimbangan tentang cara dan tempat data disimpan boleh mempengaruhi kos penyimpanan serta kelajuan data dicapai. Keputusan seperti ini biasanya tidak dibuat oleh saintis data sahaja, tetapi mereka mungkin perlu membuat pilihan tentang cara bekerja dengan data berdasarkan cara data itu disimpan.
 
-Berikut adalah beberapa aspek sistem penyimpanan data moden yang boleh mempengaruhi pilihan ini:
+Berikut ialah beberapa aspek sistem storan data moden yang boleh mempengaruhi pilihan ini: 
 
-**Di premis vs di luar premis vs awan awam atau peribadi**
+**Di premis berbanding di luar premis berbanding awan awam atau persendirian**
 
-Di premis merujuk kepada pengurusan data pada peralatan anda sendiri, seperti memiliki pelayan dengan cakera keras yang menyimpan data, manakala di luar premis bergantung pada peralatan yang anda tidak miliki, seperti pusat data. Awan awam adalah pilihan popular untuk menyimpan data yang tidak memerlukan pengetahuan tentang bagaimana atau di mana data disimpan, di mana awam merujuk kepada infrastruktur asas yang dikongsi oleh semua pengguna awan. Sesetengah organisasi mempunyai dasar keselamatan yang ketat yang memerlukan akses penuh kepada peralatan di mana data dihoskan dan akan bergantung pada awan peribadi yang menyediakan perkhidmatan awan sendiri. Anda akan mempelajari lebih lanjut tentang data di awan dalam [pelajaran seterusnya](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/5-Data-Science-In-Cloud).
+**Di premis** bermaksud mengehos dan mengurus data pada infrastruktur di lokasi organisasi anda; **di luar premis** bermaksud mengehosnya di tempat lain. Penyedia awan awam berkongsi infrastruktur asas merentas pelanggan sambil mengasingkan sumber mereka secara logik. Anda masih perlu memilih rantau, kawalan akses, tetapan pengekalan dan langkah perlindungan data yang sesuai; penggunaan awan tidak menghapuskan tanggungjawab tersebut. Awan persendirian digunakan oleh satu organisasi dan boleh dihoskan di dalam atau di luar premis. Anda akan meneroka pilihan ini dalam [pelajaran awan](../../5-Data-Science-In-Cloud/README.md).
 
-**Data sejuk vs data panas**
+**Data sejuk berbanding data panas**
 
-Semasa melatih model anda, anda mungkin memerlukan lebih banyak data latihan. Jika anda berpuas hati dengan model anda, lebih banyak data akan tiba untuk model itu berfungsi. Dalam apa jua keadaan, kos penyimpanan dan akses data akan meningkat apabila anda mengumpul lebih banyak data. Memisahkan data yang jarang digunakan, dikenali sebagai data sejuk, daripada data yang sering diakses, dikenali sebagai data panas, boleh menjadi pilihan penyimpanan data yang lebih murah melalui perkhidmatan perkakasan atau perisian. Jika data sejuk perlu diakses, ia mungkin mengambil masa yang lebih lama untuk diperoleh berbanding data panas.
+Semasa melatih model, anda mungkin memerlukan lebih banyak data latihan. Jika anda berpuas hati dengan model anda, lebih banyak data akan tiba untuk membolehkan model itu memenuhi tujuannya. Walau apa pun, kos penyimpanan dan pencapaian data akan meningkat apabila jumlah data terkumpul semakin banyak. Mengasingkan data yang jarang digunakan, yang dikenali sebagai data sejuk, daripada data panas yang kerap dicapai boleh menjadi pilihan penyimpanan data yang lebih murah melalui perkhidmatan perkakasan atau perisian. Jika data sejuk perlu dicapai, masa untuk mendapatkannya mungkin lebih lama sedikit berbanding data panas.
 
-### Pengurusan Data
+### Mengurus Data
 
-Semasa anda bekerja dengan data, anda mungkin mendapati bahawa sebahagian data perlu dibersihkan menggunakan beberapa teknik yang dibincangkan dalam pelajaran yang memberi tumpuan kepada [penyediaan data](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) untuk membina model yang tepat. Apabila data baru tiba, ia memerlukan aplikasi yang sama untuk mengekalkan konsistensi dalam kualiti. Sesetengah projek akan melibatkan penggunaan alat automatik untuk pembersihan, pengagregatan, dan pemampatan sebelum data dipindahkan ke lokasi akhirnya. Azure Data Factory adalah salah satu contoh alat ini.
+Semasa bekerja dengan data, anda mungkin mendapati bahawa sesetengah data perlu dibersihkan menggunakan teknik yang dibincangkan dalam pelajaran tentang [penyediaan data](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) untuk membina model yang tepat. Apabila data baharu tiba, beberapa kaedah yang sama perlu digunakan untuk mengekalkan ketekalan kualiti. Sesetengah projek akan menggunakan alat automatik untuk pembersihan, pengagregatan dan pemampatan sebelum data dipindahkan ke lokasi akhirnya. Azure Data Factory ialah contoh salah satu alat ini.
 
 ### Melindungi Data
 
-Salah satu matlamat utama melindungi data adalah memastikan bahawa mereka yang bekerja dengannya mengawal apa yang dikumpulkan dan dalam konteks apa ia digunakan. Menjaga data selamat melibatkan mengehadkan akses hanya kepada mereka yang memerlukannya, mematuhi undang-undang dan peraturan tempatan, serta mengekalkan standard etika, seperti yang dibincangkan dalam [pelajaran etika](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics).
+Salah satu matlamat utama perlindungan data ialah memastikan mereka yang bekerja dengannya mempunyai kawalan terhadap data yang dikumpulkan dan konteks penggunaannya. Perlindungan data merangkumi tindakan mengehadkan akses kepada mereka yang memerlukannya sahaja, mematuhi undang-undang dan peraturan tempatan serta mengekalkan piawaian etika, seperti yang dibincangkan dalam [pelajaran etika](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics). 
 
-Berikut adalah beberapa perkara yang mungkin dilakukan oleh pasukan dengan mengambil kira keselamatan:
-- Mengesahkan bahawa semua data disulitkan
-- Memberikan maklumat kepada pelanggan tentang bagaimana data mereka digunakan
-- Menghapuskan akses data daripada mereka yang telah meninggalkan projek
-- Membenarkan hanya ahli projek tertentu untuk mengubah data
+Berikut ialah beberapa perkara yang boleh dilakukan oleh pasukan dengan mengambil kira aspek keselamatan:
+
+- Pastikan semua data disulitkan
+- Berikan maklumat kepada pelanggan tentang cara data mereka digunakan
+- Batalkan akses data bagi mereka yang telah meninggalkan projek 
+- Benarkan hanya ahli projek tertentu mengubah data
+
 
 ## 🚀 Cabaran
 
-Terdapat banyak versi Kitaran Hayat Sains Data, di mana setiap langkah mungkin mempunyai nama dan bilangan peringkat yang berbeza tetapi akan mengandungi proses yang sama seperti yang disebutkan dalam pelajaran ini.
+Terdapat banyak versi Kitar Hayat Sains Data. Setiap langkah mungkin mempunyai nama dan bilangan peringkat yang berbeza, tetapi semuanya merangkumi proses yang sama seperti yang disebut dalam pelajaran ini.
 
-Terokai [Kitaran Hayat Proses Sains Data Pasukan](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) dan [Proses standard industri untuk perlombongan data](https://www.datascience-pm.com/crisp-dm-2/). Namakan 3 persamaan dan perbezaan antara kedua-duanya.
+Terokai [kitar hayat Proses Sains Data Pasukan](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) dan [proses piawai antara industri untuk perlombongan data](https://www.datascience-pm.com/crisp-dm-2/). Namakan 3 persamaan dan perbezaan antara kedua-duanya.
 
-|Proses Sains Data Pasukan (TDSP)|Proses standard industri untuk perlombongan data (CRISP-DM)|
+|Proses Sains Data Pasukan (TDSP)|Proses piawai antara industri untuk perlombongan data (CRISP-DM)|
 |--|--|
-|![Kitaran Hayat Proses Sains Data Pasukan](../../../../translated_images/ms/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Imej Proses Sains Data Alliance](../../../../translated_images/ms/CRISP-DM.8bad2b4c66e62aa7.webp) |
-| Imej oleh [Microsoft](https://docs.microsoft.comazure/architecture/data-science-process/lifecycle) | Imej oleh [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
+|![Kitar Hayat Sains Data Pasukan](../../../../translated_images/ms/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Imej Data Science Process Alliance](../../../../translated_images/ms/CRISP-DM.8bad2b4c66e62aa7.webp) |
+| Imej oleh [Microsoft](https://learn.microsoft.com/azure/architecture/data-science-process/lifecycle) | Imej oleh [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
 
 ## [Kuiz Pasca-Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/27)
 
-## Ulasan & Kajian Kendiri
+## Ulasan & Pembelajaran Kendiri
 
-Mengaplikasikan Kitaran Hayat Sains Data melibatkan pelbagai peranan dan tugas, di mana sesetengahnya mungkin memberi tumpuan kepada bahagian tertentu dalam setiap peringkat. Proses Sains Data Pasukan menyediakan beberapa sumber yang menerangkan jenis peranan dan tugas yang mungkin dimiliki seseorang dalam projek.
+Penggunaan Kitar Hayat Sains Data melibatkan pelbagai peranan dan tugas, dan sesetengahnya mungkin memfokuskan pada bahagian tertentu bagi setiap peringkat. Proses Sains Data Pasukan menyediakan beberapa sumber yang menerangkan jenis peranan dan tugas yang mungkin dimiliki seseorang dalam sesuatu projek.
 
-* [Peranan dan tugas Proses Sains Data Pasukan](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)  
-* [Melaksanakan tugas sains data: penerokaan, pemodelan, dan penyebaran](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
+* [Peranan dan tugas Proses Sains Data Pasukan](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
+* [Laksanakan tugas sains data: penerokaan, pemodelan dan penggunaan](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
 
 ## Tugasan
 
@@ -110,5 +126,7 @@ Mengaplikasikan Kitaran Hayat Sains Data melibatkan pelbagai peranan dan tugas, 
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

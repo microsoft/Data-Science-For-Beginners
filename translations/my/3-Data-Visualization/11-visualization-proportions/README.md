@@ -1,30 +1,34 @@
-# အချိုးအစားများကိုမြင်သာအောင်ဖော်ပြခြင်း
+# အချိုးအစားများကို မြင်သာအောင် ဖော်ပြခြင်း
 
 |![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/my/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|အချိုးအစားများကိုမြင်သာအောင်ဖော်ပြခြင်း - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|အချိုးအစားများကို မြင်သာအောင် ဖော်ပြခြင်း - _Sketchnote ရေးဆွဲသူ [@nitya](https://twitter.com/nitya)_ |
 
-ဒီသင်ခန်းစာမှာ သင်သည် သဘာဝနှင့်ဆက်စပ်သောအခြား dataset ကိုအသုံးပြုပြီး အချိုးအစားများကိုမြင်သာအောင်ဖော်ပြပါမည်။ ဥပမာအားဖြင့် မုန့်ဖုတ် dataset တွင် မုန့်ဖုတ်အမျိုးအစားများ ဘယ်လောက်ရှိသည်ကိုဖော်ပြပါမည်။ Audubon မှရရှိသော Agaricus နှင့် Lepiota မိသားစုများတွင်ပါဝင်သော gilled မုန့်ဖုတ် 23 မျိုးအကြောင်းအချက်အလက်များကို အသုံးပြု၍ မုန့်ဖုတ်များကို စူးစမ်းလေ့လာကြမည်။ သင်သည် အောက်ပါအချိုးအစားများကိုဖော်ပြနိုင်သောအမျိုးအစားများကို စမ်းသပ်နိုင်ပါမည်-
+ဤသင်ခန်းစာတွင် သင်သည် **အချိုးအစားများ**: အမျိုးအစားတစ်ခုစီ၏ အရေအတွက်ကို လေ့လာမှုအတွင်းရှိ စုစုပေါင်းအချက်အလက်အရေအတွက်ဖြင့် စားထားခြင်းကို မြင်သာအောင် ဖော်ပြပါမည်။ Agaricus/Lepiota မှိုဒေတာအစုတွင် ကော်လံ ၂၃ ခုနှင့် စိတ်ကူးဖြင့် ဖန်တီးထားသော နမူနာ ၈,၁၂၄ ခု ပါဝင်သည်။ အတန်းအရေအတွက်သည် မတူညီသော မျိုးစိတ်အရေအတွက်ကို ရေတွက်ထားခြင်းမဟုတ်သကဲ့သို့ သဘာဝတွင် ၎င်းတို့ မည်မျှပေါများသည်ကို ခန့်မှန်းထားခြင်းလည်း မဟုတ်ပါ။
 
-- ပိုင်း chart 🥧  
-- ဒိုနတ် chart 🍩  
-- ဝါဖယ် chart 🧇  
+ဤနမူနာများသည် ဒေတာခွဲခြမ်းစိတ်ဖြာမှုကို သင်ယူရန်အတွက်သာဖြစ်ပြီး တကယ့်မှိုတစ်မျိုးကို စားရန် ဘေးကင်းမကင်း ဆုံးဖြတ်ရန်အတွက် မဟုတ်ပါ။ အစုတစ်ခုလုံး၏ အစိတ်အပိုင်းများကို ဖော်ပြသည့် နည်းလမ်းသုံးမျိုးကို နှိုင်းယှဉ်လေ့လာပါမည်။
 
-> 💡 Microsoft Research မှ [Charticulator](https://charticulator.com) ဆိုသော စိတ်ဝင်စားဖွယ်ကောင်းသော project တစ်ခုသည် data visualizations အတွက် drag and drop interface ကို အခမဲ့ပေးထားသည်။ သူတို့၏ tutorial တစ်ခုတွင်လည်း ဒီမုန့်ဖုတ် dataset ကိုအသုံးပြုထားသည်! ဒါကြောင့် သင် dataset ကိုလေ့လာပြီး library ကိုတစ်ချိန်တည်းမှာလည်းသင်ယူနိုင်သည်။ [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html) ကိုကြည့်ပါ။
+- Pie ဇယားများ 🥧
+- Donut ဇယားများ 🍩
+- Waffle ဇယားများ 🧇
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/20)
+> 💡 မှိုဒေတာအစုကို လေ့လာရန် ဤသင်ခန်းစာရှိ Matplotlib နှင့် PyWaffle နမူနာများကို အသုံးပြုပါ။ Microsoft ၏ [Charticulator repository](https://github.com/microsoft/charticulator) ကို သိမ်းဆည်းထားပြီးဖြစ်သည်။ ၎င်း၏ ယခင်ကရေးသားခဲ့သော သင်ခန်းစာများသည် လက်ရှိသင်ယူမှုလမ်းကြောင်းတွင် မပါဝင်သကဲ့သို့ ထိန်းသိမ်းပြုပြင်မှုလည်း မရှိပါ။
 
-## မုန့်ဖုတ်များကိုလေ့လာကြမယ် 🍄  
+## [သင်ခန်းစာမတိုင်မီ စစ်ဆေးမေးခွန်း](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-မုန့်ဖုတ်များသည် အလွန်စိတ်ဝင်စားဖွယ်ကောင်းသည်။ dataset ကို import လုပ်ပြီး လေ့လာကြမယ်-
+## သင့်မှိုများအကြောင်း သိကျွမ်းကြပါစို့ 🍄
+
+မှိုများသည် အလွန်စိတ်ဝင်စားဖွယ်ကောင်းပါသည်။ လေ့လာရန် ဒေတာအစုတစ်ခုကို တင်သွင်းကြည့်ရအောင်။
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
-```  
-အချက်အလက်များကိုလေ့လာရန်အတွက် အလွန်ကောင်းသော table တစ်ခု print ထုတ်ထားသည်-
+```
+
+ခွဲခြမ်းစိတ်ဖြာရန် အသုံးဝင်သော ဒေတာများပါဝင်သည့် ဇယားတစ်ခုကို ပုံနှိပ်ဖော်ပြထားသည်။
+
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
@@ -33,13 +37,13 @@ mushrooms.head()
 | Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
 | Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 
-အချက်အလက်များသည် text အဖြစ်ရှိနေသည်ကို သင်ချက်ချင်းသတိပြုမိပါသည်။ chart တွင်အသုံးပြုနိုင်ရန်အတွက် data ကိုပြောင်းလဲရန်လိုအပ်ပါသည်။ အချက်အလက်များသည် object အဖြစ်ကိုယ်စားပြုထားသည်-
+ကော်လံများတွင် အမျိုးအစားများကို စာသားဖြင့် ဖော်ပြထားသည်။ အချိုးအစားများကို ပုံဖော်ရန် အမျိုးအစားတစ်ခုစီရှိ အတန်းများကို ရေတွက်ပါ။ အမျိုးအစားအမည်များကို မိမိသဘောဖြင့် ကိန်းဂဏန်းများ သတ်မှတ်ပေးရန် မလိုပါ။ သင်ခန်းစာတွင် အသုံးပြုသော pandas 2.3 သင်ကြားရေးပရိုဖိုင်၌ ဤစာသားကော်လံများသည် `object` dtype (ဒေတာအမျိုးအစား):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
-```  
+```
 
-output သည်-
+ရလဒ်မှာ အောက်ပါအတိုင်းဖြစ်သည်။
 
 ```output
 Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
@@ -49,55 +53,62 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'stalk-color-below-ring', 'veil-type', 'veil-color', 'ring-number',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
-```  
-ဒီ data ကိုယူပြီး 'class' column ကို category အဖြစ်ပြောင်းပါ-
+```
+
+pandas ဗားရှင်းအသစ်များသည် သီးခြား string dtype တစ်မျိုးကို အလိုအလျောက် ခန့်မှန်းသတ်မှတ်နိုင်သောကြောင့် အထက်ပါစာရင်းနှင့် ကွဲပြားနိုင်သည်။ အောက်ပါ ရွေးချယ်နိုင်သော ပြောင်းလဲမှုသည် တွေ့ရှိထားသော စာသားကော်လံများကို pandas ၏ `category` dtype သို့ ပြောင်းပေးသည်။ ရေတွက်သည့်အဆင့်များသည် စာသားကော်လံများနှင့် အမျိုးအစားကော်လံများ နှစ်မျိုးစလုံးတွင် အလုပ်လုပ်သည်။
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
 mushrooms[cols] = mushrooms[cols].astype('category')
-```  
+```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
-```  
+```
 
-အခု သင်မုန့်ဖုတ် data ကို print ထုတ်ပါက poisonous/edible class အလိုက် category အဖြစ် grouped ဖြစ်နေသည်ကိုမြင်နိုင်ပါသည်-
+`edibleclass` စားသုံးနိုင်သော/အဆိပ်ရှိသော class အလိုက် အုပ်စုဖွဲ့ထားသော အကျဉ်းချုပ်အသစ်ဖြစ်သည်။ မူရင်းအတန်းများကို `mushrooms` တွင် ဆက်လက်ရရှိနိုင်သည်။ `count()` ကော်လံတစ်ခုစီရှိ ပျောက်ဆုံးမနေသော တန်ဖိုးများကို ရေတွက်သည်။ ဤနေရာတွင် ဇယားများအတွက် အသုံးပြုသည့် ကော်လံများတွင် ပျောက်ဆုံးတန်ဖိုးမရှိသောကြောင့် ထိုရေတွက်မှုများသည် တူညီသည်။
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| Edible    | 4208      | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| Poisonous | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
 
-ဒီ table တွင်ဖော်ပြထားသော အစီအစဉ်အတိုင်း class category labels များကိုဖန်တီးပါက pie chart တစ်ခုကိုဖန်တီးနိုင်ပါသည်-
+| အမျိုးအစား | နမူနာအရေအတွက် | နမူနာ ၈,၁၂၄ ခု၏ အချိုး |
+| --- | ---: | ---: |
+| စားသုံးနိုင်သော | 4,208 | 51.8% |
+| အဆိပ်ရှိသော | 3,916 | 48.2% |
 
-## Pie!
+ဤဇယားကျစ်လျစ်လေးသည် အောက်တွင်အသုံးပြုမည့် အရေအတွက်များကို အကျဉ်းချုပ်ပြထားသည်။ မူရင်း `population` ကော်လံတွင် “Scattered” ကဲ့သို့သော အမျိုးအစားအညွှန်းများ ပါဝင်သည်။ `edibleclass['population']` တွင် **ပျောက်ဆုံးမနေသော တန်ဖိုးအရေအတွက်**, ပါဝင်ပြီး မှိုလူဦးရေကို တိုင်းတာထားခြင်း မဟုတ်ပါ။
+
+ဤဇယားတွင် ဖော်ပြထားသော အစီအစဉ်အတိုင်း သင့်အမျိုးအစားအညွှန်းများကို ဖန်တီးပါက pie ဇယားတစ်ခု ပြုလုပ်နိုင်သည်။
+
+## Pie ဇယား!
+
+A **pie ဇယား** သည် စက်ဝိုင်းတစ်ခုကို အရေအတွက်နှင့် အချိုးကျသော အပိုင်းများအဖြစ် ခွဲပြသည်။ တစ်ခုနှင့်တစ်ခု ထပ်မနေဘဲ ဖော်ပြထားသော အစုတစ်ခုလုံးကို အတူတကွ ပြည့်စုံစေသည့် အမျိုးအစားများကို အသုံးပြုပါ။ အပိုင်းများ၏ ထောင့်များကို ခန့်မှန်းစရာမလိုစေရန် ဇယားဘေးတွင် အရေအတွက်ဇယားကို ထားပါ။
 
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
-```  
-Voila, ဒီ data ကို poisonous/edible class နှစ်ခုအလိုက် အချိုးအစားများကိုဖော်ပြထားသော pie chart တစ်ခုဖြစ်သည်။ label array ကိုဖန်တီးရာတွင် label အစီအစဉ်ကိုမှန်ကန်စေရန် verify လုပ်ရန်အရေးကြီးသည်။
+```
 
-![pie chart](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+ကဲ၊ ဤဒေတာ၏ အချိုးအစားများကို မှိုအမျိုးအစားနှစ်မျိုးအလိုက် ပြသထားသော pie ဇယားကို ကြည့်ပါ။ အညွှန်းများ၏ အစီအစဉ်ကို မှန်ကန်စွာ သတ်မှတ်ရန် အထူးသဖြင့် ဤနေရာတွင် အလွန်အရေးကြီးသည်။ ထို့ကြောင့် အညွှန်း array ကို တည်ဆောက်ရာတွင် အသုံးပြုသော အစီအစဉ်ကို သေချာစစ်ဆေးပါ။!
 
-## Donuts!
+![pie ဇယား](../../../../translated_images/my/pie1-wb.e201f2fcc3354131.webp)
 
-ပိုမိုစိတ်ဝင်စားဖွယ်ကောင်းသော pie chart တစ်ခုမှာ donut chart ဖြစ်ပြီး pie chart ၏အလယ်တွင်အပေါက်ရှိသည်။ ဒီနည်းလမ်းကိုအသုံးပြုပြီး data ကိုကြည့်ပါ။
+## Donut ဇယားများ!
 
-မုန့်ဖုတ်များပေါက်နေသောနေရာများကိုကြည့်ပါ-
+အလယ်တွင် အပေါက်ပါသော pie ဇယားဖြစ်သည့် donut ဇယားသည် အမြင်အားဖြင့် ပိုမိုစိတ်ဝင်စားဖွယ်ကောင်းသော pie ဇယားတစ်မျိုးဖြစ်သည်။ ဤနည်းလမ်းဖြင့် ကျွန်ုပ်တို့၏ဒေတာကို ကြည့်ကြရအောင်။
+
+မှိုများပေါက်ရောက်သည့် နေရာအမျိုးမျိုးကို ကြည့်ပါ။
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
-```  
-ဒီမှာ သင်သည် data ကို habitat အလိုက် grouped လုပ်ထားသည်။ 7 ခုရှိပြီး donut chart အတွက် labels အဖြစ်အသုံးပြုပါ-
+```
+
+ဤနေရာတွင် ဒေတာကို နေထိုင်ရာဒေသအလိုက် အုပ်စုဖွဲ့ထားသည်။ ဖော်ပြထားသော ဒေသ ၇ ခုရှိသဖြင့် donut ဇယားအတွက် အညွှန်းများအဖြစ် အသုံးပြုပါ။
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -110,87 +121,84 @@ fig.gca().add_artist(center_circle)
 plt.title('Mushroom Habitats')
   
 plt.show()
-```  
+```
 
-![donut chart](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![donut ဇယား](../../../../translated_images/my/donut-wb.be3c12a22712302b.webp)
 
-ဒီ code သည် chart တစ်ခုနှင့် center circle တစ်ခုကိုဆွဲပြီး ထို့နောက် center circle ကို chart တွင်ထည့်သည်။ center circle ၏ width ကို `0.40` ကိုအခြားတန်ဖိုးဖြင့်ပြောင်းလဲခြင်းဖြင့် edit လုပ်နိုင်သည်။
+ဤကုဒ်သည် pie ဇယား၏ အလယ်ဗဟိုပေါ်တွင် အဖြူရောင်စက်ဝိုင်းတစ်ခု ထပ်တင်ပေးသည်။ `0.40` ကို ပြောင်းလဲခြင်းဖြင့် အပေါက်၏ အချင်းဝက်ကို ချိန်ညှိနိုင်ပြီး အောက်ခံအချိုးအစားများကို မပြောင်းလဲပါ။ အမျိုးအစား ခုနစ်ခုအတွက် အညွှန်းပါသော အလျားလိုက် ဘားဇယားသည် အပိုင်းများထက် နှိုင်းယှဉ်ရန် ပိုမိုလွယ်ကူလေ့ရှိသည်။
 
-Donut charts များကို labels များကိုထင်ရှားစေရန်အမျိုးမျိုးပြောင်းလဲနိုင်သည်။ [docs](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut) တွင်ပိုမိုလေ့လာပါ။
+အညွှန်းများကို ပြောင်းလဲရန် donut ဇယားများကို နည်းလမ်းအမျိုးမျိုးဖြင့် ချိန်ညှိနိုင်သည်။ အထူးသဖြင့် ဖတ်ရှုရလွယ်ကူစေရန် အညွှန်းများကို ထင်ရှားအောင် ပြုလုပ်နိုင်သည်။ ပိုမိုလေ့လာရန် [စာရွက်စာတမ်းများ](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-အခု သင်သည် data ကို grouped လုပ်ပြီး pie သို့မဟုတ် donut အဖြစ်ဖော်ပြနိုင်သည်။ အခြား chart အမျိုးအစားများကိုလည်းစမ်းသပ်ကြည့်ပါ။ ဝါဖယ် chart ကိုစမ်းကြည့်ပါ၊ ဒါဟာ quantity ကိုတစ်ခြားနည်းလမ်းဖြင့်ဖော်ပြခြင်းဖြစ်သည်။
+ဒေတာကို အုပ်စုဖွဲ့ပြီး pie သို့မဟုတ် donut အဖြစ် ဖော်ပြနည်းကို သိရှိပြီးပြီဖြစ်သောကြောင့် အခြားဇယားအမျိုးအစားများကိုလည်း စူးစမ်းလေ့လာနိုင်ပါသည်။ ပမာဏကို လေ့လာရန် အခြားနည်းလမ်းတစ်ခုသာဖြစ်သော waffle ဇယားကို စမ်းကြည့်ပါ။
 
-## Waffles!
+## Waffle ဇယားများ!
 
-'Waffle' type chart သည် quantity များကို 2D array of squares အဖြစ်ဖော်ပြသောနည်းလမ်းတစ်ခုဖြစ်သည်။ dataset တွင် မုန့်ဖုတ် cap color များ၏ quantity များကိုဖော်ပြရန်စမ်းကြည့်ပါ။ ဒီအတွက် [PyWaffle](https://pypi.org/project/pywaffle/) ဆိုသော helper library ကို install လုပ်ပြီး Matplotlib ကိုအသုံးပြုပါ-
+‘waffle’ ဇယားသည် အချိုးအစားများကို စတုရန်းကွက်များဖြင့် ဖော်ပြသည်။ [PyWaffle](https://pywaffle.readthedocs.io/) ကို [သင်တန်းများအတွက် မျှဝေသုံးစွဲသော ပတ်ဝန်းကျင်](../../INSTALLATION.md)မှ အသုံးပြုပါ။ မှတ်စုစာအုပ်ကို မဖွင့်မီ ၎င်းကို ပြင်ဆင်ထားပါ။ ခွဲခြမ်းစိတ်ဖြာမှုဆဲလ်များအတွင်း ပက်ကေ့ချ်များကို install မလုပ်ပါနှင့်။
 
-```python
-pip install pywaffle
-```  
-
-data segment တစ်ခုကိုရွေးပါ-
+အုပ်စုဖွဲ့ရန် သင့်ဒေတာ၏ အပိုင်းတစ်ခုကို ရွေးပါ။
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
-```  
+```
 
-labels များဖန်တီးပြီး data ကို grouped လုပ်ကာ waffle chart တစ်ခုဖန်တီးပါ-
+အညွှန်းများဖန်တီးပြီးနောက် ဒေတာကို အုပ်စုဖွဲ့ကာ waffle ဇယားတစ်ခု ပြုလုပ်ပါ။
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
-```  
+```
 
-Waffle chart ကိုအသုံးပြု၍ dataset တွင် မုန့်ဖုတ် cap color များ၏အချိုးအစားများကိုရှင်းလင်းစွာမြင်နိုင်သည်။ စိတ်ဝင်စားစရာကောင်းသည်မှာ အစိမ်းရောင် cap မုန့်ဖုတ်များစွာရှိနေသည်။
+ကွက် ၁,၀၀၀ ခုစီသည် လေ့လာတွေ့ရှိချက်များ၏ ခန့်မှန်းခြေ ၀.၁% ကို ကိုယ်စားပြုသည်။ တိကျသော ခွဲတမ်းများကို အောက်သို့ဖြတ်ယူပြီး ကျန်ကွက်များကို ဒဿမအပိုင်း အကြွင်းအများဆုံးရှိသည့် အမျိုးအစားများသို့ ခွဲဝေပေးခြင်းဖြင့် စုစုပေါင်းကို ၁,၀၀၀ အတိအကျ ထားနိုင်သည်။ အမျိုးအစားတစ်ခုစီသည် ၎င်း၏တိကျသော အချိုးအစားနှင့် ကွက်တစ်ကွက်ထက် မပိုဘဲ ကွာခြားသည်။ အညွှန်းများနှင့် အရောင်များသည် အမျိုးအစားအညွှန်းတစ်ခုတည်းအတိုင်း လိုက်နာသောကြောင့် တစ်ခုနှင့်တစ်ခု တိတ်တဆိတ် ကွဲလွဲသွားခြင်း မဖြစ်နိုင်ပါ။ ဤစိတ်ကူးဖြင့် ဖန်တီးထားသော နမူနာများသည် ခွဲခြမ်းစိတ်ဖြာရန်အတွက်သာဖြစ်ပြီး မှိုစားသုံးနိုင်မှုနှင့်ပတ်သက်၍ လမ်းညွှန်ချက် မဟုတ်ပါ။
 
-![waffle chart](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![waffle ဇယား](../../../../translated_images/my/waffle.5455dbae4ccf17d5.webp)
 
-✅ Pywaffle သည် [Font Awesome](https://fontawesome.com/) တွင်ရရှိနိုင်သော icon များကို chart တွင်ထည့်သွင်းနိုင်သည်။ square များအစား icon များကိုအသုံးပြု၍ ပိုမိုစိတ်ဝင်စားဖွယ်ကောင်းသော waffle chart ကိုဖန်တီးရန်စမ်းကြည့်ပါ။
+✅ PyWaffle သည် ၎င်းတွင်ပါဝင်သော Font Awesome ရင်းမြစ်များမှ အိုင်ကွန်များကိုလည်း ပံ့ပိုးပေးသည်။ ရနိုင်သောအိုင်ကွန်များသည် install လုပ်ထားသော ဗားရှင်းပေါ်မူတည်သည်။ အိုင်ကွန်များကို စမ်းသုံးပါက ၎င်းတို့၏ အရွယ်အစားကို တစ်သမတ်တည်းထားပြီး အရောင်တစ်ခုတည်းအပေါ် မမူတည်ဘဲ အရေအတွက် သို့မဟုတ် ရာခိုင်နှုန်းများကို စာသားဖြင့် ဖော်ပြပါ။
 
-ဒီသင်ခန်းစာတွင် သင်သည် အချိုးအစားများကိုဖော်ပြရန်နည်းလမ်း ၃ မျိုးကိုသင်ယူခဲ့သည်။ ပထမဦးဆုံး data ကို category များအလိုက် grouped လုပ်ပြီး data ကိုဖော်ပြရန်အကောင်းဆုံးနည်းလမ်းကိုဆုံးဖြတ်ပါ - pie, donut, သို့မဟုတ် waffle။ အားလုံးသည် user ကို dataset ၏ snapshot တစ်ခုကိုချက်ချင်းမြင်နိုင်စေသည်။
+အစုတစ်ခုလုံး၏ အစိတ်အပိုင်းများကို ဖော်ပြရန် နည်းလမ်းသုံးမျိုးကို သင်လေ့ကျင့်ခဲ့ပြီးဖြစ်သည်။ တစ်ခုကို ရွေးချယ်မီ အမျိုးအစားများ ထပ်နေခြင်းမရှိကြောင်းနှင့် ၎င်းတို့၏ အရေအတွက်များ ပေါင်းလဒ်သည် ဖော်ပြထားသော စုစုပေါင်းနှင့် ကိုက်ညီကြောင်း စစ်ဆေးပါ။ အတိအကျအရေအတွက်များကို ရရှိနိုင်အောင်ထားပြီး အစိတ်အပိုင်းနှင့် အစုတစ်ခုလုံးအကြား ဆက်နွယ်မှုထက် တိကျသော နှိုင်းယှဉ်မှုများက ပိုအရေးကြီးပါက ဘားဇယားကို အသုံးပြုပါ။
 
 ## 🚀 စိန်ခေါ်မှု
 
-ဒီအချိုးအစားများကို [Charticulator](https://charticulator.com) တွင်ပြန်ဖန်တီးကြည့်ပါ။
+တူညီသော အမျိုးအစားအရေအတွက်များကို pie ဇယားနှင့် ဘားဇယားတို့တွင် နှိုင်းယှဉ်ရန် Matplotlib ကို အသုံးပြုပါ။ အမျိုးအစားအညွှန်းများနှင့် အရောင်များကို တစ်သမတ်တည်းထားပြီး ကွာခြားချက်သေးငယ်များကို နှိုင်းယှဉ်ရာတွင် မည်သည့်ဇယားက ပိုမိုလွယ်ကူကြောင်း ရှင်းပြပါ။
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/21)
+## [သင်ခန်းစာပြီးနောက် စစ်ဆေးမေးခွန်း](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
 ## ပြန်လည်သုံးသပ်ခြင်းနှင့် ကိုယ်တိုင်လေ့လာခြင်း
 
-Pie, donut, သို့မဟုတ် waffle chart ကိုဘယ်အချိန်မှာအသုံးပြုရမယ်ဆိုတာမရှင်းလင်းနိုင်တဲ့အခါတွေရှိတတ်သည်။ ဒီအကြောင်းအရာကိုဖတ်ရှုရန်အောက်ပါဆောင်းပါးများကိုကြည့်ပါ-
+တစ်ခါတစ်ရံ pie၊ donut သို့မဟုတ် waffle ဇယားကို မည်သည့်အချိန်တွင် အသုံးပြုရမည်ဆိုသည်မှာ ရှင်းရှင်းလင်းလင်း မသိသာပါ။ ဤအကြောင်းအရာနှင့်ပတ်သက်၍ ဖတ်ရှုရန် ဆောင်းပါးအချို့မှာ အောက်ပါအတိုင်းဖြစ်သည်။
 
-https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart  
+https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
-https://medium.com/@hypsypops/pie-chart-vs-donut-chart-showdown-in-the-ring-5d24fd86a9ce  
+https://medium.com/@hypsypops/pie-chart-vs-donut-chart-showdown-in-the-ring-5d24fd86a9ce
 
-https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm  
+https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
-https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402  
+https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Pie, donut, waffle chart များကိုရွေးချယ်ရန်ပိုမိုသိရှိရန် သုတေသနလုပ်ပါ။
+ဤခက်ခဲသော ဆုံးဖြတ်ချက်အကြောင်း ပိုမိုသိရှိရန် သုတေသနပြုပါ။
 
-## လုပ်ငန်းတာဝန်
+## တာဝန်
 
-[Excel တွင်စမ်းကြည့်ပါ](assignment.md)  
+[Excel တွင် စမ်းကြည့်ပါ](assignment.md)
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် ရှုလေ့လာသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှားမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

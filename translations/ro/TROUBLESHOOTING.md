@@ -1,24 +1,24 @@
 # Ghid de depanare
 
-Acest ghid oferă soluții pentru problemele comune pe care le puteți întâmpina în timp ce lucrați cu curriculumul Data Science for Beginners.
+Acest ghid oferă soluții pentru problemele frecvente pe care le puteți întâmpina în timp ce lucrați cu programa Data Science for Beginners.
 
 ## Cuprins
 
-- [Probleme Python și Jupyter](../..)
-- [Probleme cu pachete și dependențe](../..)
-- [Probleme cu Jupyter Notebook](../..)
-- [Probleme cu aplicația de quiz](../..)
-- [Probleme Git și GitHub](../..)
-- [Probleme cu documentația Docsify](../..)
-- [Probleme cu datele și fișierele](../..)
-- [Probleme de performanță](../..)
-- [Obținerea ajutorului suplimentar](../..)
+- [Probleme cu Python și Jupyter](#python-and-jupyter-issues)
+- [Probleme cu pachetele și dependențele](#package-and-dependency-issues)
+- [Probleme cu notebookurile Jupyter](#jupyter-notebook-issues)
+- [Probleme cu aplicația de teste](#quiz-application-issues)
+- [Probleme cu Git și GitHub](#git-and-github-issues)
+- [Probleme cu documentația Docsify](#docsify-documentation-issues)
+- [Probleme cu datele și fișierele](#data-and-file-issues)
+- [Probleme de performanță](#performance-issues)
+- [Cum puteți obține ajutor suplimentar](#getting-additional-help)
 
-## Probleme Python și Jupyter
+## Probleme cu Python și Jupyter
 
-### Python nu este găsit sau versiunea este greșită
+### Python nu este găsit sau are o versiune greșită
 
-**Problemă:** `python: command not found` sau versiunea Python este greșită
+**Problemă:** `python: command not found` sau o versiune greșită de Python
 
 **Soluție:**
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Soluție pentru Windows:**
-1. Reinstalați Python de pe [python.org](https://www.python.org/)
-2. În timpul instalării, bifați "Add Python to PATH"
-3. Reporniți terminalul/command prompt-ul
 
-### Probleme de activare a mediului virtual
+1. Reinstalați Python de pe [python.org](https://www.python.org/)
+2. În timpul instalării, bifați „Add Python to PATH”
+3. Reporniți terminalul/linia de comandă
+
+### Probleme la activarea mediului virtual
 
 **Problemă:** Mediul virtual nu se activează
 
 **Soluție:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
 **Verificați activarea:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Probleme cu kernel-ul Jupyter
+### Probleme cu kernelul Jupyter
 
-**Problemă:** "Kernel not found" sau "Kernel keeps dying"
+**Problemă:** „Kernelul nu a fost găsit” sau „Kernelul se oprește în mod repetat”
 
 **Soluție:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Problemă:** Versiunea Python greșită în Jupyter
+**Problemă:** Versiune greșită de Python în Jupyter
 
 **Soluție:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,9 +105,9 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Probleme cu pachete și dependențe
+## Probleme cu pachetele și dependențele
 
-### Erori de import
+### Erori la import
 
 **Problemă:** `ModuleNotFoundError: No module named 'pandas'` (sau alte pachete)
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Probleme la instalarea cu pip
+### Eșecuri la instalarea cu pip
 
-**Problemă:** `pip install` eșuează cu erori de permisiune
+**Problemă:** `pip install` eșuează din cauza erorilor de permisiune
 
 **Soluție:**
 
@@ -142,19 +144,13 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Problemă:** `pip install` eșuează cu erori de certificat SSL
+**Problemă:** `pip install` eșuează din cauza erorilor de certificat SSL
 
 **Soluție:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Verificați ceasul sistemului, setările proxy și lanțul de certificate. Într-o rețea administrată, solicitați administratorului configurația de pachete aprobată și certificatul CA. Păstrați activată verificarea certificatelor; nu folosiți `--trusted-host` pentru a ocoli o verificare de încredere eșuată. Nu copiați adresele feedurilor private sau datele de autentificare în fișierele cursului.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
-
-### Conflicte de versiuni ale pachetelor
+### Conflicte între versiunile pachetelor
 
 **Problemă:** Versiuni incompatibile ale pachetelor
 
@@ -165,40 +161,35 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Probleme cu Jupyter Notebook
+## Probleme cu notebookurile Jupyter
 
 ### Jupyter nu pornește
 
-**Problemă:** Comanda `jupyter notebook` nu este găsită
+**Problemă:** `jupyter lab` comanda nu a fost găsită
 
 **Soluție:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook-ul nu se încarcă sau nu se salvează
+### Notebookul nu se încarcă sau nu se salvează
 
-**Problemă:** "Notebook failed to load" sau erori la salvare
+**Problemă:** „Notebookul nu s-a putut încărca” sau erori la salvare
 
 **Soluție:**
 
 1. Verificați permisiunile fișierului
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
@@ -206,30 +197,28 @@ chmod 644 notebook.ipynb  # If needed
 ```
 
 2. Verificați dacă fișierul este corupt
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Goliți cache-ul Jupyter
-```bash
-jupyter notebook --clear-cache
-```
+3. Închideți și redeschideți JupyterLab după ce salvați o copie a lucrării. Dacă fișierul în sine nu este un JSON valid, golirea memoriei cache a browserului nu îl va repara; comparați-l cu versiunea originală din depozit fără a suprascrie lucrările nesalvate.
 
 ### Celula nu se execută
 
-**Problemă:** Celula rămâne blocată pe "In [*]" sau durează foarte mult
+**Problemă:** Celula s-a blocat la „In [*]” sau durează o veșnicie
 
 **Soluție:**
 
-1. **Opriți kernel-ul**: Apăsați butonul "Interrupt" sau tastați `I, I`
-2. **Reporniți kernel-ul**: Meniu Kernel → Restart
-3. **Verificați buclele infinite** din codul dvs.
-4. **Ștergeți output-ul**: Cell → All Output → Clear
+1. **Întrerupeți kernelul**: Faceți clic pe butonul „Interrupt” sau apăsați `I, I`
+2. **Reporniți kernelul**: Meniul Kernel → Restart
+3. **Verificați dacă există bucle infinite** în codul dvs.
+4. **Ștergeți rezultatul**: Cell → All Output → Clear
 
-### Graficele nu se afișează
+### Graficele nu sunt afișate
 
-**Problemă:** Graficele `matplotlib` nu apar în notebook
+**Problemă:** `matplotlib` graficele nu apar în notebook
 
 **Soluție:**
 
@@ -244,36 +233,31 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternativă pentru grafice interactive:**
+**Grafice interactive opționale:** instalați pachetul compatibil `ipympl` în mediul dvs. înainte de a folosi următoarea comandă magică, disponibilă doar în notebook. Verificările standard ale cursului folosesc grafice statice și nu necesită acest pachet.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Probleme cu aplicația de quiz
+## Probleme cu aplicația de teste
 
-### npm install eșuează
+### npm ci eșuează
 
-**Problemă:** Erori în timpul `npm install`
+**Problemă:** Erori în timpul `npm ci`
 
 **Soluție:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Aplicația de quiz nu pornește
+Păstrați fișierul lock inclus în depozit. Nu îl ștergeți și nu folosiți `--legacy-peer-deps` pentru a ascunde un conflict între dependențe. Dacă eroarea ține de autentificare sau de rețea, folosiți configurația de pachete aprobată de organizația dvs. Includeți eroarea exactă și versiunile mediului de execuție într-o solicitare de asistență, dar eliminați tokenurile și detaliile despre gazdele private.
+
+### Aplicația de teste nu pornește
 
 **Problemă:** `npm run serve` eșuează
 
@@ -281,47 +265,38 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
 ### Portul este deja utilizat
 
-**Problemă:** "Port 8080 is already in use"
+**Problemă:** Portul implicit al aplicației de teste, 5173, este deja utilizat.
 
-**Soluție:**
+**Soluție:** Folosiți adresa afișată de Vite, care poate alege un alt port, sau selectați explicit un port neutilizat. Nu opriți o aplicație fără legătură doar pentru a elibera un port.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Quiz-ul nu se încarcă sau apare o pagină goală
+### Testul nu se încarcă sau pagina este goală
 
-**Problemă:** Aplicația de quiz se încarcă, dar afișează o pagină goală
+**Problemă:** Aplicația de teste se încarcă, dar afișează o pagină goală
 
 **Soluție:**
 
-1. Verificați erorile din consola browserului (F12)
-2. Goliți cache-ul și cookie-urile browserului
+1. Verificați consola browserului pentru erori (F12)
+2. Ștergeți memoria cache și cookie-urile browserului
 3. Încercați un alt browser
 4. Asigurați-vă că JavaScript este activat
-5. Verificați dacă extensiile de blocare a reclamelor interferează
+5. Verificați dacă blocatoarele de reclame cauzează probleme
 
 ```bash
 # Rebuild the app
@@ -329,7 +304,7 @@ npm run build
 npm run serve
 ```
 
-## Probleme Git și GitHub
+## Probleme cu Git și GitHub
 
 ### Git nu este recunoscut
 
@@ -338,12 +313,14 @@ npm run serve
 **Soluție:**
 
 **Windows:**
+
 - Instalați Git de pe [git-scm.com](https://git-scm.com/)
 - Reporniți terminalul după instalare
 
 **macOS:**
 
 > **Notă:** Dacă nu aveți Homebrew instalat, urmați instrucțiunile de la [https://brew.sh/](https://brew.sh/) pentru a-l instala mai întâi.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,12 +330,13 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Clone eșuează
+### Clonarea eșuează
 
 **Problemă:** `git clone` eșuează cu erori de autentificare
 
@@ -394,7 +372,7 @@ ssh-add ~/.ssh/id_ed25519
 
 ## Probleme cu documentația Docsify
 
-### Comanda Docsify nu este găsită
+### Comanda Docsify nu a fost găsită
 
 **Problemă:** `docsify: command not found`
 
@@ -420,7 +398,7 @@ export PATH="$PATH:/usr/local/bin"
 
 ### Documentația nu se încarcă
 
-**Problemă:** Docsify servește, dar conținutul nu se încarcă
+**Problemă:** Docsify pornește, dar conținutul nu se încarcă
 
 **Soluție:**
 
@@ -437,20 +415,20 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### Imaginile nu se afișează
+### Imaginile nu sunt afișate
 
-**Problemă:** Imaginile afișează pictograma de link rupt
+**Problemă:** Imaginile sunt indicate ca legături întrerupte
 
 **Soluție:**
 
-1. Verificați dacă căile imaginilor sunt relative
+1. Verificați dacăile către imagini sunt relative
 2. Asigurați-vă că fișierele imagine există în depozit
-3. Goliți cache-ul browserului
-4. Verificați dacă extensiile fișierelor se potrivesc (sensibile la majuscule pe unele sisteme)
+3. Ștergeți memoria cache a browserului
+4. Verificați dacă extensiile fișierelor corespund (literele mari și mici contează pe unele sisteme)
 
 ## Probleme cu datele și fișierele
 
-### Erori de fișier negăsit
+### Erori de tipul „Fișierul nu a fost găsit”
 
 **Problemă:** `FileNotFoundError` la încărcarea datelor
 
@@ -473,7 +451,7 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### Erori la citirea fișierelor CSV
+### Erori la citirea CSV
 
 **Problemă:** Erori la citirea fișierelor CSV
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Erori de memorie cu seturi de date mari
+### Erori de memorie cu seturi mari de date
 
 **Problemă:** `MemoryError` la încărcarea fișierelor mari
 
 **Soluție:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Probleme de performanță
 
-### Performanță lentă a notebook-ului
+### Performanță lentă a notebookurilor
 
-**Problemă:** Notebook-urile rulează foarte lent
+**Problemă:** Notebookurile rulează foarte lent
 
 **Soluție:**
 
-1. **Reporniți kernel-ul și ștergeți output-ul**
+1. **Reporniți kernelul și ștergeți rezultatul**
    - Kernel → Restart & Clear Output
 
-2. **Închideți notebook-urile neutilizate**
+2. **Închideți notebookurile neutilizate**
 
 3. **Optimizați codul:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Eșantionați seturile de date mari:**
+4. **Eșantionați seturile mari de date:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
 ### Browserul se blochează
 
-**Problemă:** Browserul se blochează sau devine nefuncțional
+**Problemă:** Browserul se blochează sau nu mai răspunde
 
 **Soluție:**
 
 1. Închideți filele neutilizate
-2. Goliți cache-ul browserului
-3. Creșteți memoria browserului (Chrome: `chrome://settings/system`)
-4. Utilizați JupyterLab în loc:
+2. Ștergeți memoria cache a browserului
+3. Măriți memoria disponibilă pentru browser (Chrome: `chrome://settings/system`)
+4. Folosiți JupyterLab în schimb:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## Obținerea ajutorului suplimentar
+## Cum puteți obține ajutor suplimentar
 
 ### Înainte de a cere ajutor
 
 1. Consultați acest ghid de depanare
 2. Căutați în [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Revizuiți [INSTALLATION.md](INSTALLATION.md) și [USAGE.md](USAGE.md)
-4. Încercați să căutați mesajul de eroare online
+3. Consultați [INSTALLATION.md](INSTALLATION.md) și [USAGE.md](USAGE.md)
+4. Încercați să căutați online mesajul de eroare
 
 ### Cum să cereți ajutor
 
 Când creați o problemă sau cereți ajutor, includeți:
 
-1. **Sistem de operare**: Windows, macOS sau Linux (ce distribuție)
+1. **Sistemul de operare**: Windows, macOS sau Linux (și distribuția)
 2. **Versiunea Python**: Rulați `python --version`
-3. **Mesajul de eroare**: Copiați mesajul complet de eroare
-4. **Pașii pentru reproducere**: Ce ați făcut înainte de apariția erorii
+3. **Mesajul de eroare**: Copiați mesajul de eroare complet
+4. **Pașii pentru reproducerea erorii**: Ce ați făcut înainte să apară eroarea
 5. **Ce ați încercat**: Soluțiile pe care le-ați încercat deja
 
 **Exemplu:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Când creați o problemă sau cereți ajutor, includeți:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
-### Resurse comunitare
+### Resurse ale comunității
 
-- **GitHub Issues**: [Creați o problemă](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Alăturați-vă comunității noastre](https://aka.ms/ds4beginners/discord)
-- **Discuții**: [Discuții pe GitHub](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **GitHub Issues**: [Raportați o problemă reproductibilă la o lecție sau la un exemplu](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Adresați întrebări despre curs sau configurare pe canalul dedicat](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Forumuri de întrebări și răspunsuri](https://docs.microsoft.com/answers/)
 
 ### Documentație asociată
 
 - [INSTALLATION.md](INSTALLATION.md) - Instrucțiuni de configurare
-- [USAGE.md](USAGE.md) - Cum să utilizați curriculumul
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Cum să contribuiți
-- [README.md](README.md) - Prezentare generală a proiectului
+- [USAGE.md](USAGE.md) - Cum se folosește programa
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Cum puteți contribui
+- [README.md](README.md) - Prezentarea generală a proiectului
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

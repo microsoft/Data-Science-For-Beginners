@@ -1,114 +1,132 @@
-# Johdatus data-analytiikan elinkaareen
+# Johdanto datatieteen elinkaareen
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
+|![ Sketchnote-kuvitus: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/14-DataScience-Lifecycle.2c9f277e4d69fbaa.webp)|
 |:---:|
-| Johdatus data-analytiikan elinkaareen - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Johdanto datatieteen elinkaareen – _Sketchnote-kuvitus: [@nitya](https://twitter.com/nitya)_ |
 
 ## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ds/quiz/26)
 
-Olet luultavasti jo huomannut, että data-analytiikka on prosessi. Tämä prosessi voidaan jakaa viiteen vaiheeseen:
+## Oppimistavoitteet ja esitiedot
 
-- Tiedon kerääminen
-- Tiedon käsittely
-- Analyysi
+Rakenna oppituntien 1–8 oppeihin: erota datan keräämiseen, käsittelyyn ja ylläpitoon liittyvät päätökset;
+esitä mitattavissa olevia kysymyksiä sidosryhmille ja arvioi, tukeeko aineisto
+niiden ratkaisemista. Tehtävässä käytetään mukana toimitettua taksi-CSV-tiedostoa ja oppitunnin 7 perusasioita pandasista
+(tai taulukkolaskentaohjelmaa). Et tarvitse pilvipalvelutiliä.
+
+Olet luultavasti jo huomannut, että datatiede on prosessi. Tämä prosessi voidaan jakaa viiteen vaiheeseen:
+
+- Kerääminen
+- Käsittely
+- Analysointi
 - Viestintä
 - Ylläpito
 
-Tämä oppitunti keskittyy elinkaaren kolmeen osaan: tiedon keräämiseen, käsittelyyn ja ylläpitoon.
 
-![Data-analytiikan elinkaaren kaavio](../../../../translated_images/fi/data-science-lifecycle.a1e362637503c4fb.webp)  
+Tässä oppitunnissa keskitytään elinkaaren kolmeen osaan: keräämiseen, käsittelyyn ja ylläpitoon.
+
+![Kaavio datatieteen elinkaaresta](../../../../translated_images/fi/data-science-lifecycle.a1e362637503c4fb.webp)
 > Kuva: [Berkeley School of Information](https://ischoolonline.berkeley.edu/data-science/what-is-data-science/)
 
-## Tiedon kerääminen
+## Kerääminen
 
-Elinkaaren ensimmäinen vaihe on erittäin tärkeä, sillä seuraavat vaiheet riippuvat siitä. Käytännössä tämä vaihe yhdistää kaksi osaa: tiedon hankkimisen sekä tarkoituksen ja ratkaistavien ongelmien määrittelyn.  
-Projektin tavoitteiden määrittely vaatii syvempää ymmärrystä ongelmasta tai kysymyksestä. Ensiksi meidän täytyy tunnistaa ja hankkia ne, joiden ongelma tarvitsee ratkaisua. Nämä voivat olla yrityksen sidosryhmiä tai projektin sponsoreita, jotka voivat auttaa tunnistamaan, kuka tai mikä hyötyy projektista sekä mitä ja miksi he sitä tarvitsevat. Hyvin määritelty tavoite tulisi olla mitattavissa ja kvantifioitavissa, jotta hyväksyttävä tulos voidaan määritellä.
+Ennen tehtävän aloittamista käytä kurssin Python-ympäristöä ja avaa
+`notebook.ipynb` tämä oppituntihakemisto työhakemistona. Azure-tiliä
+ei tarvita: taksiaineisto sisältyy jo repositorioon.
 
-Kysymyksiä, joita data-analyytikko voi esittää:
-- Onko tätä ongelmaa lähestytty aiemmin? Mitä havaittiin?
-- Ymmärtävätkö kaikki osapuolet tarkoituksen ja tavoitteen?
-- Onko epäselvyyksiä ja miten niitä voidaan vähentää?
-- Mitkä ovat rajoitteet?
-- Miltä lopputulos mahdollisesti näyttää?
-- Kuinka paljon resursseja (aikaa, ihmisiä, laskentatehoa) on käytettävissä?
+Elinkaaren ensimmäinen vaihe on erittäin tärkeä, sillä seuraavat vaiheet riippuvat siitä. Siinä yhdistyy käytännössä kaksi vaihetta: datan hankkiminen sekä tarkoituksen määrittely ja ratkaistavien ongelmien tunnistaminen. 
+Projektin tavoitteiden määrittely edellyttää syvällisempää perehtymistä ongelmaan tai kysymykseen. Ensin meidän on tunnistettava ne, joiden ongelma halutaan ratkaista, ja saatava heidät mukaan. He voivat olla yrityksen sidosryhmiä tai projektin rahoittajia, jotka voivat auttaa tunnistamaan, kuka tai mikä hyötyy projektista sekä mitä tarvitaan ja miksi. Hyvin määritellyn tavoitteen tulee olla mitattavissa ja määrällisesti ilmaistavissa, jotta voidaan määritellä hyväksyttävä tulos. 
 
-Seuraavaksi tunnistetaan, kerätään ja lopulta tutkitaan dataa, joka tarvitaan näiden tavoitteiden saavuttamiseksi. Tiedon hankinnan tässä vaiheessa data-analyytikon täytyy myös arvioida datan määrä ja laatu. Tämä vaatii jonkin verran datan tutkimista, jotta voidaan varmistaa, että hankittu data tukee halutun tuloksen saavuttamista.
+Datatieteilijä voi kysyä esimerkiksi seuraavia kysymyksiä:
 
-Kysymyksiä, joita data-analyytikko voi esittää datasta:
-- Mitä dataa minulla on jo saatavilla?
-- Kuka omistaa tämän datan?
-- Mitä yksityisyyteen liittyviä huolenaiheita on?
-- Onko minulla tarpeeksi dataa tämän ongelman ratkaisemiseksi?
-- Onko data riittävän laadukasta tähän ongelmaan?
-- Jos löydän lisätietoa datan kautta, pitäisikö meidän harkita tavoitteiden muuttamista tai uudelleenmäärittelyä?
+-	Onko tätä ongelmaa käsitelty aiemmin? Mitä silloin havaittiin?
+-	Ymmärtävätkö kaikki osalliset tarkoituksen ja tavoitteen?
+-	Liittyykö asiaan epäselvyyksiä, ja miten niitä voidaan vähentää?
+-	Mitä rajoitteita on?
+-	Miltä lopputulos mahdollisesti näyttää?
+-	Kuinka paljon resursseja ((aikaa, ihmisiä, laskentatehoa)) on käytettävissä?
 
-## Tiedon käsittely
+Seuraavaksi tunnistetaan ja kerätään data, jota tarvitaan määriteltyjen tavoitteiden saavuttamiseen, ja lopuksi tutkitaan sitä. Hankintavaiheessa datatieteilijöiden on myös arvioitava datan määrä ja laatu. Tämä edellyttää datan tutkimista, jotta voidaan varmistaa, että hankittu data auttaa saavuttamaan halutun tuloksen.  
 
-Elinkaaren käsittelyvaihe keskittyy datan kuvioiden löytämiseen sekä mallintamiseen. Joitakin käsittelyvaiheessa käytettyjä tekniikoita ovat tilastolliset menetelmät, jotka paljastavat datan kuvioita. Tyypillisesti tämä olisi ihmiselle työläs tehtävä suuren datamäärän kanssa, ja siksi tietokoneet tekevät raskaan työn prosessin nopeuttamiseksi. Tämä vaihe on myös se, jossa data-analytiikka ja koneoppiminen kohtaavat. Kuten opit ensimmäisessä oppitunnissa, koneoppiminen on prosessi, jossa rakennetaan malleja datan ymmärtämiseksi. Mallit ovat datan muuttujien välisten suhteiden esityksiä, jotka auttavat ennustamaan tuloksia.
+Datatieteilijä voi kysyä datasta esimerkiksi seuraavia kysymyksiä:
 
-Yleisiä tekniikoita tässä vaiheessa käsitellään ML for Beginners -opetussuunnitelmassa. Seuraa linkkejä oppiaksesi lisää:
+-	Mitä dataa minulla on jo käytettävissä?
+-	Kuka omistaa tämän datan?
+-	Mitä tietosuojaan liittyviä huolenaiheita on? 
+-	Onko dataa riittävästi tämän ongelman ratkaisemiseen?
+-	Onko data laadultaan riittävää tämän ongelman ratkaisemiseksi?
+-	Jos löydän tästä datasta lisätietoja, pitäisikö meidän harkita tavoitteiden muuttamista tai uudelleenmäärittelyä?
 
-- [Luokittelu](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Datan järjestäminen kategorioihin tehokkaampaa käyttöä varten.
+## Käsittely
+
+Elinkaaren käsittelyvaiheessa etsitään datasta säännönmukaisuuksia ja rakennetaan malleja. Tässä vaiheessa käytetään tekniikoita, joissa säännönmukaisuuksien selvittämiseen tarvitaan tilastollisia menetelmiä. Suuren aineiston käsittely olisi ihmiselle työlästä, joten yleensä tehtävässä hyödynnetään tietokoneita prosessin nopeuttamiseksi. Tässä vaiheessa datatiede ja koneoppiminen myös kohtaavat. Kuten ensimmäisessä oppitunnissa opit, koneoppimisessa rakennetaan malleja datan ymmärtämiseksi. Mallit kuvaavat datan muuttujien välisiä suhteita ja auttavat ennustamaan tuloksia.
+
+Tässä vaiheessa käytettäviä yleisiä tekniikoita käsitellään Aloittelijoille suunnatun koneoppimisen opetussuunnitelmassa. Seuraa linkkejä saadaksesi lisätietoja:
+
+- [Luokittelu](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification): Datan järjestäminen luokkiin, jotta sitä voidaan hyödyntää tehokkaammin.
 - [Klusterointi](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering): Datan ryhmittely samankaltaisiin ryhmiin.
-- [Regressio](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Muuttujien välisten suhteiden määrittäminen arvojen ennustamiseksi tai arvioimiseksi.
+- [Regressio](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression): Muuttujien välisten suhteiden selvittäminen arvojen ennustamiseksi.
 
 ## Ylläpito
 
-Elinkaaren kaaviossa saatat huomata, että ylläpito sijoittuu tiedon keräämisen ja käsittelyn väliin. Ylläpito on jatkuva prosessi, jossa hallitaan, säilytetään ja suojataan dataa projektin aikana, ja se tulisi ottaa huomioon koko projektin ajan.
+Olet ehkä huomannut elinkaarikaaviosta, että ylläpito sijoittuu keräämisen ja käsittelyn väliin. Ylläpito on jatkuvaa datan hallintaa, tallennusta ja suojaamista koko projektin ajan, ja se on otettava huomioon projektin kaikissa vaiheissa. 
 
-### Datan säilyttäminen
+### Datan tallentaminen
 
-Päätökset siitä, miten ja missä dataa säilytetään, voivat vaikuttaa säilytyksen kustannuksiin sekä siihen, kuinka nopeasti dataa voidaan käyttää. Tällaisia päätöksiä ei todennäköisesti tee yksin data-analyytikko, mutta hän saattaa joutua tekemään valintoja siitä, miten dataa käsitellään sen säilytyspaikan perusteella.
+Datan tallennuspaikka ja -tapa voivat vaikuttaa tallennuskustannuksiin sekä siihen, kuinka nopeasti dataan päästään käsiksi. Datatieteilijä ei todennäköisesti tee tällaisia päätöksiä yksin, mutta hän saattaa joutua tekemään valintoja siitä, miten dataa käsitellään sen tallennustavan perusteella.
 
-Tässä joitakin nykyaikaisten datan säilytysjärjestelmien ominaisuuksia, jotka voivat vaikuttaa näihin valintoihin:
+Seuraavat nykyisten datan tallennusjärjestelmien ominaisuudet voivat vaikuttaa näihin valintoihin: 
 
-**Paikallinen vs ulkoinen vs julkinen tai yksityinen pilvi**
+**Paikallinen tallennus, ulkoinen tallennus sekä julkinen tai yksityinen pilvipalvelu**
 
-Paikallinen viittaa datan hallintaan omalla laitteistolla, kuten palvelimella, jossa dataa säilytetään kiintolevyillä. Ulkoinen taas tarkoittaa laitteistoa, jota et omista, kuten datakeskusta. Julkinen pilvi on suosittu vaihtoehto datan säilyttämiseen, joka ei vaadi tietoa siitä, miten tai missä dataa tarkalleen säilytetään. Julkinen viittaa yhtenäiseen infrastruktuuriin, jota kaikki pilven käyttäjät jakavat. Joillakin organisaatioilla on tiukat turvallisuuspolitiikat, jotka vaativat täydellisen pääsyn laitteistoon, jossa dataa säilytetään, ja ne käyttävät yksityistä pilveä, joka tarjoaa omat pilvipalvelut. Opit lisää datasta pilvessä [myöhemmissä oppitunneissa](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/5-Data-Science-In-Cloud).
+**Paikallinen tallennus** tarkoittaa datan isännöintiä ja hallintaa organisaatiosi sijaintipaikassa olevassa infrastruktuurissa; **ulkoinen tallennus** tarkoittaa sen isännöintiä muualla. Julkisten pilvipalvelujen tarjoajat jakavat taustalla olevan infrastruktuurin asiakkaiden kesken mutta erottelevat niiden resurssit loogisesti. Sinun on silti valittava sopivat alueet, käyttöoikeuksien hallintamenetelmät, säilytysasetukset ja tietosuojatoimet; pilvipalvelun käyttö ei poista näitä vastuita. Yksityinen pilvipalvelu on yhden organisaation käytössä, ja se voidaan isännöidä paikallisesti tai muualla. Voit tutustua näihin valintoihin [pilvipalveluita käsittelevillä oppitunneilla](../../5-Data-Science-In-Cloud/README.md).
 
-**Kylmä vs kuuma data**
+**Kylmä ja kuuma data**
 
-Kun koulutat mallejasi, saatat tarvita enemmän koulutusdataa. Jos olet tyytyväinen mallisi toimintaan, lisää dataa saapuu mallin tarkoituksen täyttämiseksi. Joka tapauksessa datan säilytyksen ja käytön kustannukset kasvavat datan määrän kasvaessa. Harvoin käytetyn datan, eli kylmän datan, erottaminen usein käytetystä kuumasta datasta voi olla edullisempi säilytysvaihtoehto laitteiston tai ohjelmistopalveluiden kautta. Jos kylmää dataa täytyy käyttää, sen hakeminen voi kestää hieman kauemmin verrattuna kuumaan dataan.
+Mallien kouluttamiseen saatat tarvita lisää koulutusdataa. Kun olet tyytyväinen malliisi, dataa kertyy lisää mallin käyttötarkoituksen täyttämiseksi. Joka tapauksessa datan tallentamisen ja käyttämisen kustannukset kasvavat datan karttuessa. Harvoin käytetyn, kylmäksi dataksi kutsutun datan erottaminen usein käytetystä eli kuumasta datasta voi olla laitteisto- tai ohjelmistopalvelujen avulla edullisempi tallennusratkaisu. Kylmän datan haku voi kestää hieman kauemmin kuin kuuman datan haku.
 
 ### Datan hallinta
 
-Työskennellessäsi datan kanssa saatat huomata, että osa datasta täytyy puhdistaa käyttämällä joitakin tekniikoita, jotka käsitellään oppitunnissa, joka keskittyy [datan valmisteluun](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation), jotta voidaan rakentaa tarkkoja malleja. Kun uutta dataa saapuu, se tarvitsee samoja sovelluksia laadun yhtenäisyyden ylläpitämiseksi. Joissakin projekteissa käytetään automatisoituja työkaluja datan puhdistamiseen, yhdistämiseen ja pakkaamiseen ennen kuin data siirretään lopulliseen sijaintiinsa. Azure Data Factory on esimerkki tällaisesta työkalusta.
+Dataa käsitellessäsi saatat huomata, että osa siitä on puhdistettava käyttämällä joitakin oppitunnilla käsiteltyjä tekniikoita, jonka aiheena on [datan valmistelu](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/2-Working-With-Data/08-data-preparation) tarkkojen mallien rakentamiseksi. Kun uutta dataa saapuu, sen laadun yhdenmukaisuuden ylläpitämiseksi tarvitaan samoja käsittelytapoja. Joissakin projekteissa käytetään automaattista työkalua datan puhdistamiseen, koostamiseen ja pakkaamiseen ennen sen siirtämistä lopulliseen sijaintiinsa. Azure Data Factory on esimerkki tällaisesta työkalusta.
 
 ### Datan suojaaminen
 
-Yksi datan suojaamisen päämääristä on varmistaa, että datan kanssa työskentelevät hallitsevat, mitä kerätään ja missä kontekstissa sitä käytetään. Datan suojaaminen sisältää pääsyn rajoittamisen vain niille, jotka sitä tarvitsevat, paikallisten lakien ja säädösten noudattamisen sekä eettisten standardien ylläpitämisen, kuten käsitellään [etiikkaa käsittelevässä oppitunnissa](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics).
+Yksi datan suojaamisen tärkeimmistä tavoitteista on varmistaa, että sen parissa työskentelevät voivat hallita sitä, mitä kerätään ja missä yhteydessä dataa käytetään. Datan suojaaminen tarkoittaa käyttöoikeuksien rajaamista vain niitä tarvitseville, paikallisten lakien ja säädösten noudattamista sekä eettisten periaatteiden ylläpitämistä, kuten [etiikkaa käsittelevällä oppitunnilla](https://github.com/microsoft/Data-Science-For-Beginners/tree/main/1-Introduction/02-ethics). 
 
-Tässä joitakin asioita, joita tiimi voi tehdä turvallisuuden huomioimiseksi:
-- Varmistaa, että kaikki data on salattu
-- Tarjota asiakkaille tietoa siitä, miten heidän dataansa käytetään
-- Poistaa datan käyttöoikeudet niiltä, jotka ovat poistuneet projektista
-- Sallia vain tiettyjen projektin jäsenten muokata dataa
+Seuraavat asiat voivat olla osa tiimin tietoturvatoimia:
+
+- Varmista, että kaikki data on salattu
+- Kerro asiakkaille, miten heidän dataansa käytetään
+- Poista projektista lähteneiden henkilöiden datan käyttöoikeudet 
+- Salli vain tiettyjen projektin jäsenten muokata dataa
+
 
 ## 🚀 Haaste
 
-Data-analytiikan elinkaaresta on monia versioita, joissa jokaisella vaiheella voi olla eri nimet ja eri määrä vaiheita, mutta ne sisältävät samat prosessit, jotka mainittiin tässä oppitunnissa.
+Datatieteen elinkaaresta on monia versioita. Niissä vaiheilla voi olla eri nimet ja vaiheiden määrä voi vaihdella, mutta ne sisältävät tässä oppitunnissa mainitut samat prosessit.
 
-Tutki [Team Data Science Process -elinkaarta](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) ja [Cross-industry standard process for data mining](https://www.datascience-pm.com/crisp-dm-2/). Nimeä kolme yhtäläisyyttä ja eroa näiden kahden välillä.
+Tutustu seuraaviin: [Team Data Science Process -elinkaari](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle) ja [Cross-industry standard process for data mining](https://www.datascience-pm.com/crisp-dm-2/). Nimeä näiden kahden mallin kolme yhtäläisyyttä ja eroa.
 
 |Team Data Science Process (TDSP)|Cross-industry standard process for data mining (CRISP-DM)|
 |--|--|
-|![Team Data Science Lifecycle](../../../../translated_images/fi/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Data Science Process Alliance Image](../../../../translated_images/fi/CRISP-DM.8bad2b4c66e62aa7.webp) |
-| Kuva: [Microsoft](https://docs.microsoft.comazure/architecture/data-science-process/lifecycle) | Kuva: [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
+|![Team Data Science Lifecycle](../../../../translated_images/fi/tdsp-lifecycle2.e19029d598e2e73d.webp) | ![Data Science Process Alliance -kuva](../../../../translated_images/fi/CRISP-DM.8bad2b4c66e62aa7.webp) |
+| Kuvan tekijä: [Microsoft](https://learn.microsoft.com/azure/architecture/data-science-process/lifecycle) | Kuvan tekijä: [Data Science Process Alliance](https://www.datascience-pm.com/crisp-dm-2/) |
 
 ## [Jälkikysely](https://ff-quizzes.netlify.app/en/ds/quiz/27)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Data-analytiikan elinkaaren soveltaminen sisältää useita rooleja ja tehtäviä, joissa jotkut keskittyvät tiettyihin vaiheiden osiin. Team Data Science Process tarjoaa muutamia resursseja, jotka selittävät rooleja ja tehtäviä, joita joku voi projektissa hoitaa.
+Datatieteen elinkaaren soveltamiseen liittyy useita rooleja ja tehtäviä, joista osa voi keskittyä tiettyihin elinkaaren vaiheisiin. Team Data Science Process tarjoaa resursseja, joissa kuvataan projektin mahdollisia rooleja ja tehtäviä.
 
-* [Team Data Science Process -roolit ja tehtävät](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
-* [Suorita data-analytiikan tehtäviä: tutkiminen, mallintaminen ja käyttöönotto](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
+* [Team Data Science Processin roolit ja tehtävät](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/roles-tasks)
+* [Datatieteen tehtävien suorittaminen: tutkiminen, mallintaminen ja käyttöönotto](https://docs.microsoft.com/en-us/azure/architecture/data-science-process/execute-data-science-tasks)
 
 ## Tehtävä
 
-[Datasetin arviointi](assignment.md)
+[Aineiston arviointi](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskääntämistä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
