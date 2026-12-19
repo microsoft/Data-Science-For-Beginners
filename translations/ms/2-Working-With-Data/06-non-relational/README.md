@@ -1,62 +1,70 @@
-# Bekerja dengan Data: Data Tidak Relasional
+# Bekerja dengan Data: Data Bukan Relasi
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/06-NoSQL.42a91ea0cd5769fe.webp)|
+|![ Nota visual oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|Bekerja dengan Data NoSQL - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+|Bekerja dengan Data NoSQL - _Nota visual oleh [@nitya](https://twitter.com/nitya)_ |
 
-## [Kuiz Pra-Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/10)
+## [Kuiz Sebelum Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-Data tidak terhad kepada pangkalan data relasional. Pelajaran ini memberi tumpuan kepada data tidak relasional dan akan merangkumi asas-asas hamparan dan NoSQL.
+Data tidak terhad kepada pangkalan data relasi. Pelajaran ini memfokuskan data bukan relasi dan akan membincangkan asas hamparan serta NoSQL.
+
+## Objektif pembelajaran dan prasyarat
+
+Berdasarkan pelajaran 05, bandingkan buku kerja berbentuk jadual dengan dokumen JSON, kira keuntungan menggunakan rujukan sel dan tapis medan dokumen. Latihan hamparan memerlukan Excel atau LibreOffice Calc. Latihan Cosmos DB setempat yang pilihan mempunyai keperluan khusus platform seperti di bawah dan tidak memerlukan langganan Azure.
 
 ## Hamparan
 
-Hamparan adalah cara yang popular untuk menyimpan dan meneroka data kerana ia memerlukan persediaan yang lebih mudah dan cepat untuk bermula. Dalam pelajaran ini, anda akan mempelajari komponen asas hamparan, serta formula dan fungsi. Contoh-contoh akan ditunjukkan menggunakan Microsoft Excel, tetapi kebanyakan bahagian dan topik akan mempunyai nama dan langkah yang serupa jika dibandingkan dengan perisian hamparan lain.
+Hamparan ialah cara yang biasa digunakan untuk menyimpan dan meneroka data tanpa perlu menyediakan pangkalan data terlebih dahulu. Dalam pelajaran ini, anda akan mempelajari komponen asas, formula dan fungsinya. Contoh menggunakan Microsoft Excel; aplikasi hamparan lain selalunya menawarkan ciri serupa dengan nama yang berbeza.
 
-![Buku kerja Microsoft Excel kosong dengan dua helaian kerja](../../../../2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png)
+![Buku kerja Microsoft Excel kosong dengan dua lembaran kerja](../../../../translated_images/ms/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-Hamparan adalah fail dan boleh diakses dalam sistem fail komputer, peranti, atau sistem fail berasaskan awan. Perisian itu sendiri mungkin berasaskan pelayar atau aplikasi yang perlu dipasang pada komputer atau dimuat turun sebagai aplikasi. Dalam Excel, fail-fail ini juga dikenali sebagai **buku kerja** dan istilah ini akan digunakan sepanjang pelajaran ini.
+Hamparan ialah fail yang boleh dicapai dalam sistem fail komputer, peranti atau sistem fail berasaskan awan. Perisian itu sendiri mungkin berasaskan pelayar atau aplikasi yang perlu dipasang pada komputer atau dimuat turun sebagai aplikasi. Dalam Excel, fail ini juga disebut sebagai **buku kerja** dan istilah ini akan digunakan sepanjang baki pelajaran ini.
 
-Sebuah buku kerja mengandungi satu atau lebih **helaian kerja**, di mana setiap helaian kerja dilabelkan dengan tab. Dalam helaian kerja terdapat segi empat tepat yang dipanggil **sel**, yang mengandungi data sebenar. Sel adalah persilangan antara baris dan lajur, di mana lajur dilabelkan dengan huruf abjad dan baris dilabelkan secara numerik. Beberapa hamparan akan mengandungi tajuk di beberapa baris pertama untuk menerangkan data dalam sel.
+Sebuah buku kerja mengandungi satu atau lebih **lembaran kerja**, yang setiap satunya dikenal pasti oleh tab. Lembaran kerja mengandungi **sel**, yang menyimpan nilai atau formula. Sel ialah persilangan antara baris dengan lajur: lajur dilabelkan dengan huruf dan baris dilabelkan dengan nombor. Contohnya, `B3` ialah sel dalam lajur B, baris 3. Sel pengepala menerangkan maksud nilai dalam baris atau lajur.
 
-Dengan elemen asas buku kerja Excel ini, kita akan menggunakan contoh daripada [Microsoft Templates](https://templates.office.com/) yang memberi tumpuan kepada inventori untuk meneroka beberapa bahagian tambahan dalam hamparan.
+Untuk mempraktikkan konsep ini, kita akan menggunakan contoh inventori yang disertakan, yang asalnya diedarkan melalui [Templat Microsoft](https://templates.office.com/).
 
-### Menguruskan Inventori
+### Mengurus Inventori 
 
-Fail hamparan bernama "InventoryExample" adalah hamparan yang diformatkan bagi item-item dalam inventori yang mengandungi tiga helaian kerja, di mana tab-tab dilabelkan "Inventory List", "Inventory Pick List" dan "Bin Lookup". Baris 4 dalam helaian kerja Inventory List adalah tajuk, yang menerangkan nilai setiap sel dalam lajur tajuk.
+Fail hamparan bernama "InventoryExample" ialah hamparan berformat yang mengandungi item inventori dan tiga lembaran kerja, dengan tab berlabel "Inventory List", "Inventory Pick List" dan "Bin Lookup". Baris 4 dalam lembaran kerja Inventory List ialah pengepala yang menerangkan nilai setiap sel dalam lajur pengepala.
 
-![Formula yang diserlahkan daripada senarai inventori contoh dalam Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/formula-excel.png)
+Buka salinan `InventoryExample.xltm` dalam Excel dengan **makro dilumpuhkan**. Latihan membaca formula tidak memerlukan VBA. Dalam LibreOffice Calc, periksa formula tetapi jangkakan beberapa perbezaan pemformatan; memuatkan fail atau melihat nilai cache tidak membuktikan pengiraan semula telah dilakukan.
 
-Terdapat keadaan di mana nilai dalam sel bergantung pada nilai sel lain untuk menghasilkan nilainya. Hamparan Inventory List menjejaki kos setiap item dalam inventori, tetapi bagaimana jika kita perlu mengetahui nilai keseluruhan inventori? [**Formula**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) melaksanakan tindakan pada data sel dan digunakan untuk mengira kos inventori dalam contoh ini. Hamparan ini menggunakan formula dalam lajur Inventory Value untuk mengira nilai setiap item dengan mendarabkan kuantiti di bawah tajuk QTY dan kosnya di bawah tajuk COST. Klik dua kali atau serlahkan sel untuk melihat formula. Anda akan perasan bahawa formula bermula dengan tanda sama dengan, diikuti oleh pengiraan atau operasi.
+![Formula yang diserlahkan daripada contoh senarai inventori dalam Microsoft Excel](../../../../translated_images/ms/formula-excel.ad1068c220892f5e.webp)
 
-![Fungsi yang diserlahkan daripada senarai inventori contoh dalam Microsoft Excel](../../../../2-Working-With-Data/06-non-relational/images/function-excel.png)
+Ada kalanya nilai sel bergantung pada nilai sel lain. Hamparan Inventory List menjejak kos setiap item dalam inventori, tetapi bagaimana jika kita perlu mengetahui nilai keseluruhan inventori? [**Formula**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) melakukan operasi pada data sel dan digunakan untuk mengira kos inventori dalam contoh ini. Hamparan ini menggunakan formula dalam lajur Inventory Value untuk mengira nilai setiap item dengan mendarabkan kuantiti di bawah pengepala QTY dengan kosnya dalam sel di bawah pengepala COST. Klik dua kali pada sel atau serlahkannya untuk melihat formulanya. Anda akan mendapati formula bermula dengan tanda sama dengan, diikuti pengiraan atau operasi. 
 
-Kita boleh menggunakan formula lain untuk menambah semua nilai dalam Inventory Value untuk mendapatkan jumlah keseluruhannya. Ini boleh dikira dengan menambah setiap sel untuk menghasilkan jumlah, tetapi itu boleh menjadi tugas yang membosankan. Excel mempunyai [**fungsi**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89), atau formula yang telah ditetapkan untuk melaksanakan pengiraan pada nilai sel. Fungsi memerlukan argumen, iaitu nilai yang diperlukan untuk melaksanakan pengiraan ini. Apabila fungsi memerlukan lebih daripada satu argumen, ia perlu disenaraikan dalam susunan tertentu atau fungsi mungkin tidak mengira nilai yang betul. Contoh ini menggunakan fungsi SUM, dan menggunakan nilai dalam Inventory Value sebagai argumen untuk menambah dan menghasilkan jumlah yang disenaraikan di bawah baris 3, lajur B (juga dirujuk sebagai B3).
+![Fungsi yang diserlahkan daripada contoh senarai inventori dalam Microsoft Excel](../../../../translated_images/ms/function-excel.be2ae4feddc10ca0.webp)
+
+Untuk menjumlahkan lajur Inventory Value, gunakan fungsi [**SUM**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89). Fungsi ialah pengiraan bernama; **argumennya** ialah nilai atau julat sel yang digunakan. Contohnya, `=SUM(D5:D10)` menjumlahkan nilai dalam sel D5 hingga D10. Dalam contoh inventori, periksa formula dalam `B3` untuk melihat sel nilai inventori yang menyumbang kepada jumlahnya.
 
 ## NoSQL
 
-NoSQL adalah istilah umum untuk pelbagai cara menyimpan data tidak relasional dan boleh ditafsirkan sebagai "non-SQL", "tidak relasional" atau "bukan hanya SQL". Jenis sistem pangkalan data ini boleh dikategorikan kepada 4 jenis.
+NoSQL ialah istilah umum bagi pelbagai cara menyimpan data bukan relasi dan boleh ditafsirkan sebagai "bukan SQL", "bukan relasi" atau "bukan SQL sahaja". Sistem pangkalan data jenis ini boleh dikategorikan kepada 4 jenis.
 
-![Perwakilan grafik pangkalan data key-value yang menunjukkan 4 kunci unik yang dikaitkan dengan 4 nilai berbeza](../../../../2-Working-With-Data/06-non-relational/images/kv-db.png)
+![Perwakilan grafik stor data nilai-kunci yang menunjukkan 4 kunci angka unik yang dikaitkan dengan 4 nilai berbeza](../../../../translated_images/ms/kv-db.e8f2b75686bbdfcb.webp)
 > Sumber daripada [Blog Michał Białecki](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-Pangkalan data [Key-value](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) memadankan kunci unik, yang merupakan pengecam unik yang dikaitkan dengan nilai. Pasangan ini disimpan menggunakan [jadual hash](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) dengan fungsi hash yang sesuai.
+[Nilai-kunci](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) Pangkalan data memadankan kunci unik, iaitu pengecam unik yang dikaitkan dengan nilai. Pasangan ini disimpan menggunakan [jadual cincang](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) dengan fungsi pencincangan yang sesuai.
 
-![Perwakilan grafik pangkalan data graf yang menunjukkan hubungan antara orang, minat mereka dan lokasi](../../../../2-Working-With-Data/06-non-relational/images/graph-db.png)
+
+![Perwakilan grafik stor data graf yang menunjukkan hubungan antara orang, minat dan lokasi mereka](../../../../translated_images/ms/graph-db.d13629152f79a9da.webp)
 > Sumber daripada [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-Pangkalan data [Graf](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) menerangkan hubungan dalam data dan diwakili sebagai koleksi nod dan tepi. Nod mewakili entiti, sesuatu yang wujud di dunia nyata seperti pelajar atau penyata bank. Tepi mewakili hubungan antara dua entiti. Setiap nod dan tepi mempunyai sifat yang memberikan maklumat tambahan tentang setiap nod dan tepi.
+[Graf](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) Pangkalan data menerangkan hubungan dalam data dan diwakili sebagai koleksi nod dan sisi. Nod mewakili entiti, iaitu sesuatu yang wujud dalam dunia sebenar seperti pelajar atau penyata bank. Sisi mewakili hubungan antara dua entiti. Setiap nod dan sisi mempunyai sifat yang memberikan maklumat tambahan tentang nod dan sisi tersebut.
 
-![Perwakilan grafik pangkalan data kolumnar yang menunjukkan pangkalan data pelanggan dengan dua keluarga lajur bernama Identity dan Contact Info](../../../../2-Working-With-Data/06-non-relational/images/columnar-db.png)
+![Perwakilan grafik stor data berkolum yang menunjukkan pangkalan data pelanggan dengan dua keluarga lajur bernama Identity dan Contact Info](../../../../translated_images/ms/columnar-db.ffcfe73c3e9063a8.webp)
 
-Pangkalan data [Kolumnar](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) menyusun data ke dalam lajur dan baris seperti struktur data relasional tetapi setiap lajur dibahagikan kepada kumpulan yang dipanggil keluarga lajur, di mana semua data di bawah satu lajur berkaitan dan boleh diambil dan diubah dalam satu unit.
+[Berkolum](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) Stor data menyusun data dalam lajur dan baris seperti struktur data relasi, tetapi setiap lajur dibahagikan kepada kumpulan yang disebut keluarga lajur. Semua data di bawah satu lajur saling berkaitan dan boleh diambil serta diubah sebagai satu unit. 
 
-### Pangkalan Data Dokumen dengan Azure Cosmos DB
 
-Pangkalan data [Dokumen](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) dibina berdasarkan konsep pangkalan data key-value dan terdiri daripada siri medan dan objek. Bahagian ini akan meneroka pangkalan data dokumen dengan emulator Cosmos DB.
+### Stor Data Dokumen dengan Azure Cosmos DB 
 
-Pangkalan data Cosmos DB memenuhi definisi "Bukan Hanya SQL", di mana pangkalan data dokumen Cosmos DB bergantung pada SQL untuk menyoal data. [Pelajaran sebelumnya](../05-relational-databases/README.md) mengenai SQL merangkumi asas-asas bahasa ini, dan kita akan dapat menggunakan beberapa pertanyaan yang sama pada pangkalan data dokumen di sini. Kita akan menggunakan Emulator Cosmos DB, yang membolehkan kita mencipta dan meneroka pangkalan data dokumen secara tempatan pada komputer. Baca lebih lanjut tentang Emulator [di sini](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21).
+[Dokumen](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) Stor data dibina berasaskan konsep stor data nilai-kunci dan terdiri daripada siri medan serta objek. Bahagian ini akan meneroka pangkalan data dokumen menggunakan emulator Cosmos DB. 
 
-Dokumen adalah koleksi medan dan nilai objek, di mana medan menerangkan apa yang diwakili oleh nilai objek. Di bawah adalah contoh dokumen.
+Azure Cosmos DB for NoSQL menyimpan dokumen JSON dan menyokong bahasa pertanyaan seperti SQL. `SELECT` dan `WHERE` akan kelihatan biasa daripada [pelajaran sebelumnya](../05-relational-databases/README.md), tetapi ini bukan dialek SQL atau model relasi yang sama. Contohnya, cantuman Cosmos DB beroperasi dalam sesuatu item, bukan antara bekas seperti cantuman relasi antara jadual. Kita akan menggunakan Cosmos DB Emulator setempat untuk berlatih mengimport dan membuat pertanyaan dokumen.
+
+Dokumen ialah koleksi medan dan nilai objek, dengan medan menerangkan perkara yang diwakili oleh nilai objek. Di bawah ialah contoh dokumen.
 
 ```json
 {
@@ -71,37 +79,39 @@ Dokumen adalah koleksi medan dan nilai objek, di mana medan menerangkan apa yang
 }
 ```
 
-Medan yang menarik dalam dokumen ini adalah: `firstname`, `id`, dan `age`. Medan lain dengan garis bawah dihasilkan oleh Cosmos DB.
+Medan yang penting dalam dokumen ini ialah: `firstname`, `id`, dan `age`. Medan lain yang mempunyai garis bawah dijana oleh Cosmos DB.
 
-#### Meneroka Data dengan Emulator Cosmos DB
+#### Meneroka Data dengan Cosmos DB Emulator
 
-Anda boleh memuat turun dan memasang emulator [untuk Windows di sini](https://aka.ms/cosmosdb-emulator). Rujuk [dokumentasi ini](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos) untuk pilihan cara menjalankan Emulator untuk macOS dan Linux.
+Gunakan **Azure Cosmos DB for NoSQL** emulator secara setempat, bukan akaun Azure berbayar. Panduan persediaan [rasmi](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) menyediakan pemasang Windows (Windows 10 64-bit/11 atau Windows Server 2019, pemasangan pentadbiran, sekurang-kurangnya 2 GB RAM dan 10 GB ruang cakera). Ikuti panduan itu untuk memulakan emulator dan membuka Data Explorer setempatnya. Pasang emulator hanya pada mesin yang anda dibenarkan untuk mengubah sijil dan peraturan tembok api.
 
-Emulator melancarkan tetingkap pelayar, di mana paparan Explorer membolehkan anda meneroka dokumen.
+Linux/Pengguna macOS perlu menyemak [varian dan batasan emulator](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) serta [dokumentasi emulator Linux](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux), dan bukannya menganggap langkah Windows boleh digunakan tanpa perubahan. Varian berbeza dari segi platform dan sokongan ciri. Ikuti panduan pengimportan sijil; jangan nyahdayakan pengesahan TLS. Arahan sumber ini disemak pada Disember 2026; UI emulator tidak diuji semasa semakan ini.
 
-![Paparan Explorer Emulator Cosmos DB](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png)
+Emulator membuka tetingkap pelayar, yang menyediakan paparan Explorer untuk meneroka dokumen.
 
-Jika anda mengikuti langkah ini, klik pada "Start with Sample" untuk menjana pangkalan data contoh bernama SampleDB. Jika anda mengembangkan SampleDB dengan mengklik anak panah, anda akan menemui bekas bernama `Persons`, bekas ini memegang koleksi item, yang merupakan dokumen dalam bekas tersebut. Anda boleh meneroka empat dokumen individu di bawah `Items`.
+![Paparan Explorer Cosmos DB Emulator](../../../../translated_images/ms/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
 
-![Meneroka data contoh dalam Emulator Cosmos DB](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png)
+Cipta pangkalan data setempat bernama `SampleDB` dan bekas bernama `Persons` dengan kunci sekatan `/id`. Bekas menyimpan dokumen. Untuk menghasilkan keputusan yang boleh diulang, gunakan enam rekod daripada `PersonsData.json`, **bukan** set data “Start with Sample” yang bergantung pada versi. Dengan **New Item**, tampal satu objek pada satu masa dan tambah rentetan unik `id` (`"person-1"` hingga `"person-6"`), kemudian simpan. Jangan salin tatasusunan JSON luaran sebagai satu item. Jika menggunakan UI muat naik pukal, pastikan ia mengimport enam dokumen berasingan dan menjana atau mengekalkan ID rentetan yang unik.
 
-#### Menyoal Data Dokumen dengan Emulator Cosmos DB
+![Meneroka data sampel dalam Cosmos DB Emulator](../../../../translated_images/ms/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
-Kita juga boleh menyoal data contoh dengan mengklik butang New SQL Query (butang kedua dari kiri).
+#### Membuat Pertanyaan Data Dokumen dengan Cosmos DB Emulator
 
-`SELECT * FROM c` mengembalikan semua dokumen dalam bekas. Mari tambahkan klausa where dan cari semua orang yang berumur di bawah 40 tahun.
+Kita juga boleh membuat pertanyaan terhadap data sampel dengan mengklik butang SQL Query yang baharu (butang kedua dari kiri).
+
+`SELECT * FROM c` memulangkan semua dokumen dalam bekas. Mari tambah klausa where untuk mencari semua orang yang berumur kurang daripada 40 tahun.
 
 `SELECT * FROM c where c.age < 40`
 
-![Menjalankan pertanyaan SELECT pada data contoh dalam Emulator Cosmos DB untuk mencari dokumen yang mempunyai nilai medan umur kurang daripada 40](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png)
+ ![Menjalankan pertanyaan SELECT pada data sampel dalam Cosmos DB Emulator untuk mencari dokumen yang mempunyai nilai medan umur kurang daripada 40](../../../../translated_images/ms/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-Pertanyaan ini mengembalikan dua dokumen, perhatikan nilai umur untuk setiap dokumen adalah kurang daripada 40.
+Dengan enam orang yang disertakan, pertanyaan itu memulangkan **empat** dokumen: Christophe, Prema, Arthur dan Zoe. Tangkapan skrin lama menunjukkan sampel yang berbeza; keputusan anda sepatutnya sepadan dengan rekod yang disertakan.
 
 #### JSON dan Dokumen
 
-Jika anda biasa dengan JavaScript Object Notation (JSON), anda akan perasan bahawa dokumen kelihatan serupa dengan JSON. Terdapat fail `PersonsData.json` dalam direktori ini dengan lebih banyak data yang boleh anda muat naik ke bekas Persons dalam Emulator melalui butang `Upload Item`.
+JSON mewakili objek, tatasusunan dan nilai primitif. Fail `PersonsData.json` mengandungi enam objek yang digunakan di atas. Pastikan ID rentetan unik dan kunci sekatan betul sebelum mengimport; respons JSON tidak semestinya item pangkalan data yang sah.
 
-Dalam kebanyakan kes, API yang mengembalikan data JSON boleh dipindahkan dan disimpan secara langsung dalam pangkalan data dokumen. Di bawah adalah dokumen lain, ia mewakili tweet daripada akaun Twitter Microsoft yang diperoleh menggunakan API Twitter, kemudian dimasukkan ke dalam Cosmos DB.
+Respons JSON API mungkin perlu disediakan sebelum menjadi item pangkalan data: periksa bentuknya, pengecam, kunci sekatan dan medan terpelihara. Contoh sejarah di bawah mewakili satu tweet yang diambil daripada akaun Twitter Microsoft dan disimpan sebagai dokumen.
 
 ```json
 {
@@ -113,37 +123,72 @@ Dalam kebanyakan kes, API yang mengembalikan data JSON boleh dipindahkan dan dis
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-Medan yang menarik dalam dokumen ini adalah: `created_at`, `id`, dan `text`.
+Medan yang penting dalam dokumen ini ialah: `created_at`, `id`, dan `text`.
+
+Ini ialah **petikan sejarah Twitter dari 2021**, bukan arahan untuk memanggil API X/Twitter semasa. Akaun API tidak diperlukan. Apabila mengimport objek tweet yang disediakan, kekalkan nilai rentetan bagi `id`, `text` dan `created_at`; gugurkan medan yang dijana oleh Cosmos `_rid`, `_self`, `_etag`, `_attachments` dan `_ts` . Emulator menjana metadatanya sendiri.
 
 ## 🚀 Cabaran
 
-Terdapat fail `TwitterData.json` yang boleh anda muat naik ke pangkalan data SampleDB. Adalah disyorkan agar anda menambahkannya ke bekas yang berasingan. Ini boleh dilakukan dengan:
 
-1. Mengklik butang bekas baru di bahagian atas kanan
-1. Memilih pangkalan data sedia ada (SampleDB) dan mencipta ID bekas untuk bekas tersebut
-1. Menetapkan kunci partisi kepada `/id`
-1. Mengklik OK (anda boleh mengabaikan maklumat lain dalam paparan ini kerana ini adalah set data kecil yang dijalankan secara tempatan pada mesin anda)
-1. Membuka bekas baru anda dan memuat naik fail Twitter Data dengan butang `Upload Item`
+Gunakan sepuluh rekod sejarah dalam `TwitterData.json` dalam bekas yang berasingan:
 
-Cuba jalankan beberapa pertanyaan SELECT untuk mencari dokumen yang mempunyai perkataan Microsoft dalam medan teks. Petunjuk: cuba gunakan [kata kunci LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
+1. Buat salinan kerja berasingan bagi fail JSON itu. Bagi setiap objek, kekalkan `id`, `text` dan `created_at`; buang medan yang dijana oleh Cosmos seperti yang disenaraikan di atas.
+1. Pilih **New Container**, pilih pangkalan data sedia ada `SampleDB` dan namakan bekas itu `Tweets`.
+1. Tetapkan kunci sekatan kepada `/id`. Pastikan anda menggunakan **emulator setempat**, dan bukannya akaun Azure yang dikenakan bayaran.
+1. Buka `Tweets` dan gunakan **Upload Item** untuk mengimport salinan yang telah dibersihkan. Jika varian emulator anda tidak mempunyai muat naik pukal, gunakan **New Item** bagi setiap objek.
+1. Jalankan `SELECT * FROM c` dan sahkan terdapat **sepuluh item berasingan**, setiap satunya dengan rentetan unik asalnya `id`. Jangan simpan tatasusunan luaran sebagai satu item.
 
-## [Kuiz Pasca-Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+Cuba jalankan beberapa pertanyaan select untuk mencari dokumen yang mengandungi Microsoft dalam medan teks. Petunjuk: cuba gunakan kata kunci [LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
 
-## Ulasan & Kajian Kendiri
+Pertanyaan rujukan: `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`. Gunakan padanan huruf besar dan kecil seperti yang ditunjukkan di sini: enam daripada sepuluh objek tweet yang disediakan mengandungi `Microsoft`. Jika emulator tidak tersedia, anda masih boleh memeriksa JSON dan menggunakan penapis Python yang setara (`'Microsoft' in item['text']`) untuk memahami data, tetapi ini **tidak mengesahkan** pelaksanaan pertanyaan Cosmos.
 
-- Terdapat beberapa pemformatan dan ciri tambahan yang ditambah kepada hamparan ini yang tidak diliputi dalam pelajaran ini. Microsoft mempunyai [perpustakaan dokumentasi dan video yang besar](https://support.microsoft.com/excel) tentang Excel jika anda berminat untuk belajar lebih lanjut.
+### Pengesahan masa jalan pilihan
 
-- Dokumentasi seni bina ini memperincikan ciri-ciri dalam pelbagai jenis data tidak relasional: [Data Tidak Relasional dan NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+Skrip pembantu penyelenggara [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) menjalankan import dan pertanyaan ini terhadap titik akhir **NoSQL** yang telah berjalan. Dalam mod emulator, skrip ini mencipta pangkalan data pengesahan bernama unik, memeriksa `/id` kunci sekatan dan perjalanan ulang-alik dokumen, kemudian memadam pangkalan data itu sahaja. Skrip ini juga mengesahkan bahawa item pendua ditolak dengan HTTP 409 dan pertanyaan yang cacat dengan HTTP 400. Skrip ini tidak memasang emulator, menyediakan akaun Azure atau mengesahkan UI Data Explorer.
 
-- Cosmos DB adalah pangkalan data tidak relasional berasaskan awan yang juga boleh menyimpan pelbagai jenis NoSQL yang disebutkan dalam pelajaran ini. Ketahui lebih lanjut tentang jenis-jenis ini dalam [Modul Pembelajaran Microsoft Cosmos DB](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
+Dari punca repositori, pasang kebergantungan pilihan dalam persekitaran terpencil:
 
-## Tugasan
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
 
-[Soda Profits](assignment.md)
+Sebelum menjalankannya, berikan `COSMOS_KEY` secara peribadi melalui persekitaran anda dan tetapkan `COSMOS_ENDPOINT` kepada titik akhir HTTPS emulator anda (nilai lalai ialah `https://localhost:8081/`). Ikuti arahan rasmi untuk mengimport sijil; `COSMOS_CA_BUNDLE` boleh merujuk kepada himpunan sijil PEM yang dipercayai. Jangan sekali-kali nyahdayakan pengesahan TLS atau menyerahkan kunci kepada repositori. Bilangan yang dijangkakan ialah **6 orang, 4 berumur bawah 40 tahun, 10 tweet dan 6 padanan Microsoft yang peka huruf besar dan kecil**. Kebergantungan atau konfigurasi yang tiada akan melaporkan pemeriksaan tersekat, bukannya lulus.
+
+Pengujian awan ialah laluan penyelenggara yang berasingan dan dibenarkan secara jelas, serta menggunakan **pengesahan Microsoft Entra tanpa kunci**, bukan `COSMOS_KEY`Penyelenggara yang diberi kuasa mesti terlebih dahulu menyediakan `dsbeg-validate-*` akaun NoSQL khusus, sebuah `dsbeg-validation-*` pangkalan data dan bekas kosong dengan kunci partition `Persons`/`Tweets` melalui API pengurusan Azure. Kebenaran data-plane Entra tidak menggantikan kebenaran pengurusan untuk mencipta pangkalan data dan bekas. Gunakan panduan `/id` peranan data-plane Cosmos DB asli [dengan mengehadkan peranan Contributor terbina dalam kepada pangkalan data khusus itu.](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control)Selepas mengesahkan identiti CLI yang dilog masuk dan langganan, berikan titik akhir secara peribadi dan jalankan:
+
+Dalam mod ini, pembantu hanya mengimport dan membuat pertanyaan terhadap data; ia tidak mencipta mahupun memadam pangkalan data yang telah disediakan. Pemilik sumber mesti memadam akaun khusus
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+kumpulan sumber dalam laluan/pembersihan dan mengesahkan secara bebas bahawa sumber itu tiada, walaupun pengesahan gagal. Laporan API yang berjaya tidak mengesahkan bahawa pembersihan telah dilakukan. Jangan sekali-kali memberikan kebenaran merangkumi seluruh langganan untuk pemeriksaan ini. `finally` Pengujian awan boleh dikenakan caj, dan hasilnya bukan bukti bahawa emulator setempat atau antara muka penggunanya berfungsi. Permintaan tarik biasa tidak boleh menyediakan sumber awan atau menerima bukti kelayakan Azure. Permintaan tersebut boleh menjalankan lekapan pustaka standard dan ujian pengasingan dengan
+
+Kuiz selepas kuliah `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
+
+## [Ulang Kaji & Pembelajaran Kendiri](https://ff-quizzes.netlify.app/en/ds/quiz/11)
+
+
+
+## Terdapat beberapa pemformatan dan ciri tambahan yang ditambahkan pada hamparan ini yang tidak dibincangkan dalam pelajaran ini. Microsoft mempunyai
+
+- pustaka dokumentasi dan video yang besar [tentang Excel jika anda berminat untuk mengetahui lebih lanjut.](https://support.microsoft.com/excel) Dokumentasi seni bina ini memperincikan ciri-ciri pelbagai jenis data bukan hubungan:
+
+- Data Bukan Hubungan dan NoSQL [Cosmos DB ialah pangkalan data bukan hubungan berasaskan awan yang juga boleh menyimpan pelbagai jenis NoSQL yang disebut dalam pelajaran ini. Ketahui lebih lanjut tentang jenis-jenis ini dalam](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
+
+- Modul Microsoft Learn Cosmos DB [Tugasan](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
+
+## Keuntungan Soda
+
+[Keuntungan Soda](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,20 @@
-# I-apply ang Iyong Mga Kasanayan
+# Ilapat ang iyong mga kasanayan
 
-## Mga Panuto
+## Mga tagubilin
 
-Sa ngayon, ginamit mo na ang dataset ng mga ibon sa Minnesota upang tuklasin ang impormasyon tungkol sa dami ng mga ibon at densidad ng populasyon. Sanayin ang iyong paggamit ng mga teknik na ito sa pamamagitan ng pagsubok sa ibang dataset, marahil mula sa [Kaggle](https://www.kaggle.com/). Gumawa ng isang R script upang magkuwento tungkol sa dataset na ito, at siguraduhing gumamit ng mga histogram kapag tinatalakay ito.
+Sa ngayon, ginamit mo na ang dataset ng mga ibon sa Minnesota upang suriin ang bilang ng mga nakatalang species at ang distribusyon ng mga sukat gaya ng bigat ng katawan at haba ng pakpak. Hindi sinusukat ng mga rekord na ito ang densidad ng populasyon ng mga ibon: mangangailangan iyon ng pagbibilang sa mga indibidwal na ibon sa bawat yunit ng lawak. Sanayin ang mga teknik na ito gamit ang ibang dataset, marahil ay mula sa [Kaggle](https://www.kaggle.com/). Bumuo ng R script na nagkukuwento tungkol sa dataset, at gumamit ng mga histogram upang ipaliwanag ang mga distribusyon ng mga numerikal na sukat nito.
 
-## Rubric
+Lagyan ng label ang bawat pahalang na axis ng sukat at mga yunit nito, at ang bawat patayong axis bilang bilang o densidad ng probabilidad. Itala ang mga pinili mong pagitan para sa mga bin. Kapag naghahambing ng mga grupo, gumamit ng magkakaparehong hangganan ng mga bin at ipaliwanag kung nakaaapekto sa paghahambing ang magkakaibang laki ng mga sample. Maaaring suriin ng iyong limang histogram ang magkakaibang sukat o ipakita kung paano nababago ng pagpili ng mga bin ang parehong distribusyon.
 
-Napakahusay | Katamtaman | Kailangan ng Pagbuti  
---- | --- | ---  
-May script na may mga anotasyon tungkol sa dataset na ito, kabilang ang pinagmulan nito, at gumagamit ng hindi bababa sa 5 histogram upang tuklasin ang mga katotohanan tungkol sa datos. | May script na may hindi kumpletong anotasyon o may mga bug. | May script na walang anotasyon at may mga bug.  
+## Rubrik
+
+Napakahusay | Katamtaman | Kailangang pagbutihin
+--- | --- | -- |
+May inilahad na script na may mga anotasyon tungkol sa dataset na ito, kabilang ang pinagmulan nito, at gumagamit ng hindi bababa sa 5 histogram upang makatuklas ng mga katotohanan tungkol sa datos. | May inilahad na script na kulang ang mga anotasyon o may mga bug. | May inilahad na script na walang mga anotasyon at may mga bug.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

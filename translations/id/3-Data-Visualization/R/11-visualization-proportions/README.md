@@ -1,28 +1,31 @@
-# Visualisasi Proporsi
+# Memvisualisasikan Proporsi
 
 |![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/id/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Visualisasi Proporsi - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+|Memvisualisasikan Proporsi - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
-Dalam pelajaran ini, Anda akan menggunakan dataset yang berfokus pada alam untuk memvisualisasikan proporsi, seperti berapa banyak jenis jamur yang ada dalam dataset tentang jamur. Mari kita eksplorasi jamur yang menarik ini menggunakan dataset dari Audubon yang mencantumkan detail tentang 23 spesies jamur berinsang dalam keluarga Agaricus dan Lepiota. Anda akan bereksperimen dengan visualisasi menarik seperti:
+Dalam pelajaran ini, Anda akan memvisualisasikan **proporsi**: jumlah kategori yang dibagi dengan jumlah seluruh observasi. Dataset jamur Agaricus/Lepiota berisi 8.124 sampel hipotetis dengan 23 kolom. Jumlah baris bukanlah jumlah spesies yang berbeda atau perkiraan kelimpahannya di alam.
+
+Sampel ini digunakan untuk belajar analisis data, bukan untuk menentukan apakah jamur sungguhan aman dimakan. Anda akan membandingkan tiga cara menampilkan bagian dari keseluruhan:
 
 - Diagram lingkaran 🥧
 - Diagram donat 🍩
 - Diagram waffle 🧇
 
-> 💡 Proyek yang sangat menarik bernama [Charticulator](https://charticulator.com) oleh Microsoft Research menawarkan antarmuka drag and drop gratis untuk visualisasi data. Dalam salah satu tutorial mereka, mereka juga menggunakan dataset jamur ini! Jadi Anda dapat mengeksplorasi data dan mempelajari pustaka ini secara bersamaan: [Tutorial Charticulator](https://charticulator.com/tutorials/tutorial4.html).
+> 💡 Gunakan contoh ggplot2 dalam pelajaran ini untuk menjelajahi dataset jamur. Repositori [Charticulator milik Microsoft](https://github.com/microsoft/charticulator) telah diarsipkan; tutorial historisnya bukan jalur belajar yang wajib atau masih dipelihara.
 
-## [Kuis Pra-Pelajaran](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [Kuis sebelum pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-## Mengenal Jamur Anda 🍄
+## Kenali jamur Anda 🍄
 
-Jamur sangat menarik. Mari kita impor dataset untuk mempelajarinya:
+Mulai R di direktori pelajaran ini dengan `ggplot2` dan `dplyr` yang sudah terpasang; lihat [panduan penyiapan dan validasi R](../README.md). Sampel jamur hipotetis ini digunakan untuk belajar analisis, bukan untuk mengidentifikasi jamur dengan aman atau menentukan apakah jamur dapat dimakan. Mari impor datanya:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-Sebuah tabel dicetak dengan beberapa data yang bagus untuk analisis:
+
+Sebuah tabel ditampilkan dengan data yang bagus untuk dianalisis:
 
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
@@ -30,17 +33,17 @@ Sebuah tabel dicetak dengan beberapa data yang bagus untuk analisis:
 | Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
 | Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
 | Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
-| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban 
-| Edible | Convex       |Smooth       | Green     | No Bruises| None   |Free            | Crowded       | Broad     | Black      | Tapering   | Equal      |  Smooth | Smooth                    | White                 | White                  | Partial    | White     | One         | Evanescent | Brown             | Abundant | Grasses
-|Edible  |  Convex      | Scaly   | Yellow         | Bruises  | Almond  | Free | Close  |   Broad   |   Brown  | Enlarging   |   Club                      | Smooth                  | Smooth    | White                 |  White                | Partial      | White    |  One  |  Pendant | Black   | Numerous | Grasses
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
       
-Langsung saja, Anda akan melihat bahwa semua data berbentuk teks. Anda harus mengonversi data ini agar dapat digunakan dalam diagram. Sebagian besar data, sebenarnya, direpresentasikan sebagai objek:
+Kolom-kolom tersebut menggambarkan kategori dalam bentuk teks. Untuk membuat plot proporsi, hitung baris dalam setiap kategori; Anda tidak perlu memberikan angka sembarang pada nama kategori. `names()` menampilkan nama kolom, bukan tipe datanya. Secara default, `read.csv()` mengubah tanda hubung pada nama kolom menjadi titik, itulah sebabnya kode menggunakan `cap.color` alih-alih `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-Outputnya adalah:
+Hasilnya:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ Outputnya adalah:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Ambil data ini dan ubah kolom 'class' menjadi kategori:
+
+Kelompokkan baris berdasarkan kolom `class` , lalu gunakan `n()` untuk menghitung sampel dalam setiap kelompok:
 
 ```r
 library(dplyr)
@@ -66,9 +70,10 @@ grouped=mushrooms %>%
 ```
 
 
-Sekarang, jika Anda mencetak data jamur, Anda dapat melihat bahwa data telah dikelompokkan ke dalam kategori berdasarkan kelas beracun/dapat dimakan:
+Cetak ringkasan baru `grouped`; baris asli di `mushrooms` tetap tersedia:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
 
@@ -79,31 +84,36 @@ View(grouped)
 
 
 
-Jika Anda mengikuti urutan yang disajikan dalam tabel ini untuk membuat label kategori kelas Anda, Anda dapat membuat diagram lingkaran.
+Jika Anda mengikuti urutan yang ditampilkan dalam tabel ini untuk membuat label kategori kelas, Anda dapat membuat diagram lingkaran. 
 
-## Lingkaran!
+## Diagram lingkaran!
+
+Sebuah **diagram lingkaran** membagi lingkaran menjadi irisan yang sebanding dengan jumlah. Kedua kelas membentuk keseluruhan yang terdiri dari 8.124 sampel: 51,8% dapat dimakan dan 48,2% beracun. Letakkan tabel di samping diagram agar pembaca tidak perlu memperkirakan nilai dari sudut irisan.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, diagram lingkaran yang menunjukkan proporsi data ini berdasarkan dua kelas jamur. Sangat penting untuk mendapatkan urutan label yang benar, terutama di sini, jadi pastikan untuk memverifikasi urutan pembuatan array label!
 
-![pie chart](../../../../../translated_images/id/pie1-wb.685df063673751f4.webp)
+Voilà, diagram lingkaran yang menunjukkan proporsi data ini berdasarkan dua kelas jamur tersebut. Urutan label sangat penting, terutama di sini, jadi pastikan untuk memeriksa urutan saat larik label dibuat!
 
-## Donat!
+![diagram lingkaran](../../../../../translated_images/id/pie1-wb.685df063673751f4.webp)
 
-Diagram lingkaran yang sedikit lebih menarik secara visual adalah diagram donat, yaitu diagram lingkaran dengan lubang di tengah. Mari kita lihat data kita menggunakan metode ini.
+## Diagram donat!
 
-Lihatlah berbagai habitat tempat jamur tumbuh:
+Diagram lingkaran yang sedikit lebih menarik secara visual adalah diagram donat, yaitu diagram lingkaran dengan lubang di tengahnya. Mari kita lihat data menggunakan metode ini.
+
+Perhatikan berbagai habitat tempat jamur tumbuh:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Outputnya adalah:
+
+Hasilnya:
+
 | habitat| count |
 | --------- | --------- |
 | Grasses    | 2148 |
@@ -115,63 +125,74 @@ Outputnya adalah:
 | Wood| 3148 |
 
 
-Di sini, Anda mengelompokkan data berdasarkan habitat. Ada 7 habitat yang tercantum, jadi gunakan itu sebagai label untuk diagram donat Anda:
+Di sini, Anda mengelompokkan data berdasarkan habitat. Ada 7 habitat yang tercantum, jadi gunakan semuanya sebagai label untuk diagram donat:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![donut chart](../../../../../translated_images/id/donut-wb.34e6fb275da9d834.webp)
+![diagram donat](../../../../../translated_images/id/donut-wb.34e6fb275da9d834.webp)
 
-Kode ini menggunakan dua pustaka - ggplot2 dan webr. Dengan menggunakan fungsi PieDonut dari pustaka webr, kita dapat membuat diagram donat dengan mudah!
+Kode ini hanya menggunakan ggplot2: kolom bertumpuk menjadi cincin dalam koordinat polar. Label diambil dari kolom habitat yang sama dengan jumlahnya.
 
-Diagram donat di R juga dapat dibuat hanya dengan pustaka ggplot2. Anda dapat mempelajari lebih lanjut tentangnya [di sini](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) dan mencobanya sendiri.
+Untuk tujuh kategori, diagram batang horizontal berlabel sering kali lebih mudah digunakan untuk membandingkan daripada irisan. Sertakan tabel jumlah habitat di samping diagram mana pun agar nilainya tetap tersedia tanpa bergantung pada warna.
 
-Sekarang setelah Anda tahu cara mengelompokkan data Anda dan kemudian menampilkannya sebagai lingkaran atau donat, Anda dapat mengeksplorasi jenis diagram lainnya. Cobalah diagram waffle, yang merupakan cara berbeda untuk mengeksplorasi kuantitas.
-## Waffle!
+Setelah mengetahui cara mengelompokkan data dan menampilkannya sebagai diagram lingkaran atau donat, Anda dapat menjelajahi jenis diagram lainnya. Cobalah diagram waffle, cara lain untuk menjelajahi kuantitas.
 
-Diagram tipe 'waffle' adalah cara berbeda untuk memvisualisasikan kuantitas sebagai array 2D dari kotak-kotak. Cobalah memvisualisasikan berbagai kuantitas warna tutup jamur dalam dataset ini. Untuk melakukan ini, Anda perlu menginstal pustaka pembantu bernama [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) dan menggunakannya untuk menghasilkan visualisasi Anda:
+## Diagram waffle!
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
+Diagram waffle menampilkan proporsi sebagai kisi persegi. Kita dapat membuatnya menggunakan ggplot2 yang sudah dimuat, tanpa memasang paket lain saat menganalisis.
 
-Pilih segmen data Anda untuk dikelompokkan:
+Pilih segmen data untuk dikelompokkan:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Buat diagram waffle dengan membuat label dan kemudian mengelompokkan data Anda:
+Buat diagram waffle dengan membuat label, lalu mengelompokkan data:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Dengan menggunakan diagram waffle, Anda dapat dengan jelas melihat proporsi warna tutup dalam dataset jamur ini. Menariknya, ada banyak jamur dengan tutup hijau!
+Metode sisa terbesar dimulai dengan petak bilangan bulat, lalu membagikan petak yang tersisa kepada pecahan terbesar. Jumlah 1.000 petak adalah 100%; proporsi tiap kategori berbeda kurang dari satu petak dari nilai tepatnya. Nama warna dipasangkan dengan kategori, bukan berdasarkan urutan pengurutan tertentu.
 
-![waffle chart](../../../../../translated_images/id/waffle.aaa75c5337735a6e.webp)
+![diagram waffle](../../../../../translated_images/id/waffle.aaa75c5337735a6e.webp)
 
-Dalam pelajaran ini, Anda mempelajari tiga cara untuk memvisualisasikan proporsi. Pertama, Anda perlu mengelompokkan data Anda ke dalam kategori dan kemudian memutuskan cara terbaik untuk menampilkan data - lingkaran, donat, atau waffle. Semuanya menarik dan memberikan pengguna gambaran instan tentang dataset.
+Anda telah mencoba tiga cara untuk menampilkan bagian dari keseluruhan. Sebelum memilih salah satunya, pastikan kategori tidak saling tumpang tindih dan jumlahnya sama dengan total yang dinyatakan. Sediakan jumlah yang tepat dan gunakan diagram batang jika perbandingan presisi lebih penting daripada tampilan bagian terhadap keseluruhan.
 
 ## 🚀 Tantangan
 
-Cobalah membuat ulang diagram yang menarik ini di [Charticulator](https://charticulator.com).
-## [Kuis Pasca-Pelajaran](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Gunakan ggplot2 untuk membandingkan jumlah kategori yang sama dalam diagram lingkaran dan diagram batang. Pertahankan konsistensi label dan warna kategori, lalu jelaskan diagram mana yang memudahkan perbandingan selisih kecil.
 
-## Tinjauan & Studi Mandiri
+## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Kadang-kadang tidak jelas kapan harus menggunakan diagram lingkaran, donat, atau waffle. Berikut beberapa artikel untuk dibaca tentang topik ini:
+## Tinjauan & Belajar Mandiri
+
+Terkadang tidak jelas kapan sebaiknya menggunakan diagram lingkaran, donat, atau waffle. Berikut beberapa artikel untuk dibaca tentang topik ini:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -181,12 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Lakukan penelitian untuk menemukan lebih banyak informasi tentang keputusan yang sulit ini.
+Lakukan riset untuk mencari informasi lebih lanjut tentang keputusan yang sulit ini.
+
 ## Tugas
 
-[Cobalah di Excel](assignment.md)
+[Coba di Excel](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

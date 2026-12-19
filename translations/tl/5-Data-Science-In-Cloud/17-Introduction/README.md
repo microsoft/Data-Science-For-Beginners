@@ -2,104 +2,132 @@
 
 |![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/17-DataScience-Cloud.0df76ac874805c14.webp)|
 |:---:|
-| Data Science Sa Cloud: Panimula - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+| Data Science sa Cloud: Panimula - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-Sa araling ito, matututunan mo ang mga pangunahing prinsipyo ng Cloud, malalaman mo kung bakit maaaring maging kapaki-pakinabang ang paggamit ng mga serbisyo ng Cloud para sa iyong mga proyekto sa data science, at titingnan natin ang ilang halimbawa ng mga proyekto sa data science na isinasagawa sa Cloud.
 
-## [Pre-Lecture Quiz](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+Sa araling ito, matututuhan mo ang mga pangunahing prinsipyo ng Cloud, pagkatapos ay makikita mo kung bakit maaaring maging kapaki-pakinabang sa iyo ang paggamit ng mga serbisyo ng Cloud para patakbuhin ang iyong mga proyekto sa data science. Titingnan din natin ang ilang halimbawa ng mga proyekto sa data science na pinatakbo sa Cloud. 
+
+
+## [Pagsusulit Bago ang Aralin](https://ff-quizzes.netlify.app/en/ds/quiz/32)
+
 
 ## Ano ang Cloud?
 
-Ang Cloud, o Cloud Computing, ay ang pagbibigay ng malawak na hanay ng mga serbisyong pang-computing na binabayaran ayon sa paggamit, na naka-host sa isang imprastraktura sa internet. Kasama sa mga serbisyo ang mga solusyon tulad ng storage, databases, networking, software, analytics, at mga intelligent services.
+Ang Cloud, o Cloud Computing, ay ang paghahatid ng malawak na hanay ng mga serbisyo sa computing na naka-host sa isang imprastraktura sa internet at binabayaran batay sa aktuwal na paggamit. Kabilang sa mga serbisyo ang mga solusyon gaya ng storage, database, networking, software, analytics, at mga serbisyong matalino. 
 
-Karaniwang pinag-iiba ang Public, Private, at Hybrid clouds sa ganitong paraan:
+Karaniwan nating pinag-iiba ang Public, Private, at Hybrid cloud gaya ng sumusunod: 
 
-* Public cloud: Ang public cloud ay pagmamay-ari at pinapatakbo ng isang third-party cloud service provider na nagbibigay ng mga computing resources nito sa publiko sa pamamagitan ng Internet.
-* Private cloud: Tumutukoy sa mga cloud computing resources na eksklusibong ginagamit ng isang negosyo o organisasyon, na may mga serbisyo at imprastraktura na pinapanatili sa isang pribadong network.
-* Hybrid cloud: Ang hybrid cloud ay isang sistema na pinagsasama ang public at private clouds. Ang mga user ay pumipili ng isang on-premises datacenter, habang pinapayagan ang data at mga aplikasyon na tumakbo sa isa o higit pang public clouds.
+* Public cloud: pagmamay-ari at pinamamahalaan ng third-party na provider ng serbisyo sa cloud ang isang public cloud. Inihahatid nito sa publiko ang mga mapagkukunan nito sa computing sa pamamagitan ng Internet. 
+* Private cloud: tumutukoy ito sa mga mapagkukunan sa cloud computing na eksklusibong ginagamit ng iisang negosyo o organisasyon, na may mga serbisyo at imprastrakturang pinananatili sa isang pribadong network. 
+* Hybrid cloud: pinag-uugnay nito ang imprastraktura ng private cloud o nasa lokal na lugar at ang mga serbisyo ng public cloud. Dahil dito, maaaring piliin ng mga organisasyon kung saan ilalagay ang magkakaibang workload at data.
 
-Karamihan sa mga serbisyo ng cloud computing ay nahahati sa tatlong kategorya: Infrastructure as a Service (IaaS), Platform as a Service (PaaS), at Software as a Service (SaaS).
+Nabibilang sa tatlong kategorya ang karamihan sa mga serbisyo ng cloud computing: Infrastructure as a Service (IaaS), Platform as a Service (PaaS) at Software as a Service (SaaS).
 
-* Infrastructure as a Service (IaaS): Ang mga user ay nagrerenta ng IT infrastructure tulad ng servers at virtual machines (VMs), storage, networks, operating systems.
-* Platform as a Service (PaaS): Ang mga user ay nagrerenta ng isang kapaligiran para sa pag-develop, pag-test, pag-deliver, at pamamahala ng mga software application. Hindi na kailangang mag-alala ang mga user tungkol sa pag-set up o pamamahala ng underlying infrastructure ng servers, storage, network, at databases na kailangan para sa development.
-* Software as a Service (SaaS): Ang mga user ay nakakakuha ng access sa mga software application sa Internet, on demand, at karaniwang sa subscription basis. Hindi na kailangang mag-alala ang mga user tungkol sa pag-host at pamamahala ng software application, ang underlying infrastructure, o ang maintenance tulad ng software upgrades at security patching.
+* Infrastructure as a Service (IaaS): umuupa ang mga user ng imprastraktura ng IT gaya ng mga server at virtual machine (VM), storage, network, at operating system 
+* Platform as a Service (PaaS): umuupa ang mga user ng kapaligiran para bumuo, sumubok, maghatid, at mamahala ng mga software application. Hindi kailangang mag-alala ng mga user sa pagse-set up o pamamahala sa pinagbabatayang imprastraktura ng mga server, storage, network, at database na kailangan sa pagbuo. 
+* Software as a Service (SaaS): nagkakaroon ang mga user ng access sa mga software application sa Internet kapag kinakailangan at karaniwan ay sa pamamagitan ng subscription. Hindi kailangang mag-alala ng mga user sa pagho-host at pamamahala ng software application, ng pinagbabatayang imprastraktura, o ng pagpapanatili rito, gaya ng mga upgrade ng software at paglalapat ng mga security patch. 
 
-Ang ilan sa pinakamalalaking Cloud providers ay ang Amazon Web Services, Google Cloud Platform, at Microsoft Azure.
+Kabilang sa pinakamalalaking provider ng Cloud ang Amazon Web Services, Google Cloud Platform, at Microsoft Azure.
 
-## Bakit Pumili ng Cloud para sa Data Science?
+Pinaghahatian ang responsibilidad: kahit pinamamahalaan ng provider ang mga server at update ng software
+mo, kailangan mo pa ring magtakda ng naaangkop na pahintulot sa data, mga kontrol sa pag-access,
+mga pasiya sa configuration at pagpapanatili. Hindi nililimitahan ng bayad batay sa paggamit ang paggasta.
+Maaaring patuloy na masingil ang storage at isang naka-configure na inference endpoint kahit walang
+training job na tumatakbo.
 
-Pinipili ng mga developer at IT professionals na magtrabaho gamit ang Cloud para sa maraming dahilan, kabilang ang mga sumusunod:
+## Bakit Piliin ang Cloud para sa Data Science? 
 
-* Inobasyon: Maaari mong palakasin ang iyong mga aplikasyon sa pamamagitan ng pagsasama ng mga makabagong serbisyo na nilikha ng mga Cloud provider nang direkta sa iyong mga app.
-* Kakayahang umangkop: Magbabayad ka lamang para sa mga serbisyong kailangan mo at maaaring pumili mula sa malawak na hanay ng mga serbisyo. Karaniwang magbabayad ka ayon sa paggamit at iaangkop ang iyong mga serbisyo ayon sa iyong nagbabagong pangangailangan.
-* Badyet: Hindi mo kailangang mag-invest nang malaki para bumili ng hardware at software, mag-set up, at magpatakbo ng on-site datacenters. Magbabayad ka lamang para sa kung ano ang ginagamit mo.
-* Scalability: Ang iyong mga resources ay maaaring mag-adjust ayon sa pangangailangan ng iyong proyekto, ibig sabihin, ang iyong mga app ay maaaring gumamit ng mas marami o mas kaunting computing power, storage, at bandwidth, na umaangkop sa mga panlabas na salik anumang oras.
-* Produktibidad: Maaari kang mag-focus sa iyong negosyo sa halip na maglaan ng oras sa mga gawain na maaaring pamahalaan ng iba, tulad ng pamamahala ng datacenters.
-* Pagkakatiwalaan: Ang Cloud Computing ay nag-aalok ng maraming paraan upang tuloy-tuloy na mag-back up ng iyong data, at maaari kang mag-set up ng mga disaster recovery plan upang mapanatili ang iyong negosyo at mga serbisyo kahit sa panahon ng krisis.
-* Seguridad: Maaari kang makinabang mula sa mga polisiya, teknolohiya, at kontrol na nagpapalakas sa seguridad ng iyong proyekto.
+Pinipili ng mga developer at propesyonal sa IT na magtrabaho gamit ang Cloud sa maraming dahilan, kabilang ang mga sumusunod:
 
-Ito ang ilan sa mga karaniwang dahilan kung bakit pinipili ng mga tao na gumamit ng mga serbisyo ng Cloud. Ngayon na mas nauunawaan natin kung ano ang Cloud at ang mga pangunahing benepisyo nito, tingnan natin nang mas partikular ang mga trabaho ng mga Data scientist at developer na nagtatrabaho gamit ang data, at kung paano makakatulong ang Cloud sa kanila sa ilang mga hamon na maaaring kanilang harapin:
+* Inobasyon: mapapagana mo ang iyong mga application sa pamamagitan ng direktang pagsasama sa mga app mo ng mga makabagong serbisyong ginawa ng mga provider ng Cloud.
+* Kakayahang umangkop: magbabayad ka lamang para sa mga serbisyong kailangan mo at makapipili ka mula sa malawak na hanay ng mga serbisyo. Karaniwan kang nagbabayad batay sa paggamit at inaangkop ang mga serbisyo mo ayon sa nagbabagong pangangailangan mo. 
+* Badyet: hindi mo kailangang mamuhunan sa simula para bumili ng hardware at software, mag-set up at magpatakbo ng mga datacenter sa lugar. Magbabayad ka lang para sa ginagamit mo. 
+* Scalability: maaaring palakihin o paliitin ang iyong mga mapagkukunan ayon sa pangangailangan ng proyekto mo. Ibig sabihin, maaaring gumamit ang mga app mo ng mas marami o mas kaunting computing power, storage, at bandwidth, batay sa mga panlabas na salik anumang oras. 
+* Produktibidad: maaari kang magtuon sa negosyo mo sa halip na mag-aksaya ng oras sa mga gawaing kayang pamahalaan ng iba, gaya ng pamamahala ng mga datacenter. 
+* Pagiging maaasahan: nag-aalok ang Cloud Computing ng ilang paraan para patuloy na mag-back up ng data, at maaari kang mag-set up ng mga plano sa disaster recovery para magpatuloy ang negosyo at mga serbisyo mo kahit sa panahon ng krisis.
+* Seguridad: maaari kang makinabang sa mga patakaran, teknolohiya, at kontrol na nagpapalakas sa seguridad ng proyekto mo. 
 
-* Pag-iimbak ng malaking dami ng data: Sa halip na bumili, pamahalaan, at protektahan ang malalaking servers, maaari mong iimbak ang iyong data nang direkta sa cloud, gamit ang mga solusyon tulad ng Azure Cosmos DB, Azure SQL Database, at Azure Data Lake Storage.
-* Pagsasagawa ng Data Integration: Ang data integration ay isang mahalagang bahagi ng Data Science na nagbibigay-daan sa paglipat mula sa pagkolekta ng data patungo sa paggawa ng aksyon. Sa mga serbisyo ng data integration na inaalok sa cloud, maaari kang mangolekta, mag-transform, at mag-integrate ng data mula sa iba't ibang pinagmulan sa isang data warehouse, gamit ang Data Factory.
-* Pagpoproseso ng data: Ang pagpoproseso ng napakalaking dami ng data ay nangangailangan ng maraming computing power, at hindi lahat ay may access sa mga makapangyarihang makina para dito, kaya't maraming tao ang pinipiling direktang gamitin ang malaking computing power ng cloud upang patakbuhin at i-deploy ang kanilang mga solusyon.
-* Paggamit ng mga serbisyo ng data analytics: Ang mga serbisyo ng cloud tulad ng Azure Synapse Analytics, Azure Stream Analytics, at Azure Databricks ay tumutulong sa iyo na gawing actionable insights ang iyong data.
-* Paggamit ng Machine Learning at mga serbisyo ng data intelligence: Sa halip na magsimula mula sa simula, maaari mong gamitin ang mga machine learning algorithm na inaalok ng cloud provider, gamit ang mga serbisyo tulad ng AzureML. Maaari mo ring gamitin ang mga cognitive services tulad ng speech-to-text, text-to-speech, computer vision, at iba pa.
+ Ilan lamang ito sa mga pinakakaraniwang dahilan kung bakit pinipili ng mga tao ang mga serbisyo ng Cloud. Ngayong mas nauunawaan na natin kung ano ang Cloud at kung ano ang mga pangunahing pakinabang nito, tingnan naman natin nang mas partikular ang mga gawain ng mga data scientist at developer na nagtatrabaho sa data, at kung paano sila matutulungan ng Cloud sa ilang hamong maaari nilang kaharapin: 
 
-## Mga Halimbawa ng Data Science sa Cloud
+* Pag-iimbak ng maraming data: sa halip na bumili, mamahala, at magprotekta ng malalaking server, maaari mong direktang iimbak ang data mo sa cloud gamit ang mga solusyon gaya ng Azure Cosmos DB, Azure SQL Database, at Azure Data Lake Storage.
+* Pagsasagawa ng Data Integration: mahalagang bahagi ng Data Science ang data integration na nagbibigay-daan sa paglipat mula sa pagkolekta ng data tungo sa pagkilos. Sa mga serbisyo ng data integration na iniaalok sa cloud, maaari kang mangolekta, mag-transform, at magsama-sama ng data mula sa iba't ibang pinagmulan sa iisang data warehouse gamit ang Data Factory. 
+* Pagproseso ng data: nangangailangan ng malaking computing power ang pagproseso ng napakaraming data, at hindi lahat ay may access sa mga makinang sapat ang lakas para rito. Kaya pinipili ng marami na direktang gamitin ang napakalaking computing power ng cloud para patakbuhin at i-deploy ang kanilang mga solusyon. 
+* Paggamit ng mga serbisyo sa data analytics: makatutulong sa iyo ang mga serbisyo ng cloud gaya ng Azure Synapse Analytics, Azure Stream Analytics, at Azure Databricks na gawing mga kapaki-pakinabang na kaalaman ang data mo. 
+* Paggamit ng mga serbisyo sa Machine Learning at data intelligence: sa halip na magsimula sa wala, maaari mong gamitin ang mga algorithm ng machine learning na iniaalok ng provider ng cloud, gamit ang mga serbisyo gaya ng AzureML. Maaari ka ring gumamit ng mga cognitive service gaya ng speech-to-text, text to speech, computer vision, at iba pa.
 
-Gawin nating mas kongkreto ito sa pamamagitan ng pagtingin sa ilang mga senaryo.
+## Mga layunin sa pagkatuto at mga kailangan bago magsimula
 
-### Real-time na pagsusuri ng damdamin sa social media
-Magsimula tayo sa isang senaryo na karaniwang pinag-aaralan ng mga nagsisimula sa machine learning: pagsusuri ng damdamin sa social media nang real-time.
+Gamitin ang lifecycle ng data para ipaliwanag kung kailan kapaki-pakinabang ang remote compute/at storage;
+ihambing ang mga responsibilidad at gastos sa mga serbisyo ng cloud, at tukuyin kung kailan sapat na ang lokal na
+pagsusuri. Isa itong araling pananaliksik na binubuo ng babasahin: hindi kailangan ng account, deployment,/o mga bayad na mapagkukunan. Mananatili sa Azure Machine
+Learning para sa klasikong tabular ML ang susunod na dalawang aralin.
+Mga Halimbawa ng Data Science sa Cloud
 
-Halimbawa, nagpapatakbo ka ng isang news media website at nais mong gamitin ang live data upang maunawaan kung anong content ang maaaring interesado ang iyong mga mambabasa. Upang malaman ang higit pa tungkol dito, maaari kang bumuo ng isang programa na nagsasagawa ng real-time sentiment analysis ng data mula sa mga publikasyon sa Twitter, sa mga paksang may kaugnayan sa iyong mga mambabasa.
+## Gawing mas kongkreto ito sa pamamagitan ng pagtingin sa ilang sitwasyon. 
 
-Ang mga pangunahing tagapagpahiwatig na iyong titingnan ay ang dami ng tweets sa mga partikular na paksa (hashtags) at damdamin, na itinatag gamit ang mga analytics tools na nagsasagawa ng sentiment analysis sa mga tinukoy na paksa.
+Pagsusuri ng sentimyento sa social media nang real time 
+ 
+### Isa itong ilustrasyon ng makasaysayang arkitektura, hindi ehersisyong maaaring patakbuhin. Sa panahon ng
 
-Ang mga hakbang na kinakailangan upang likhain ang proyektong ito ay ang mga sumusunod:
+pagsusuri sa kursong ito noong
+11 Disyembre 2026 (, nangangailangan ang live na data mula sa X)Twitter ng hiwalay at/beripikadong API access, pagsunod sa mga tuntunin, pagsasaalang-alang sa privacy,
+mga pasiya tungkol sa pahintulot at pagpepresyo. Maaari ring magkaroon ng gastos ang mga streaming/resource ng Azure. Huwag maglaan ng mga ito para sa takdang-araling pananaliksik na ito; gumamit ng static na sample na may naaangkop na lisensya para talakayin ang disenyo.
+Magsisimula tayo sa isang sitwasyong karaniwang pinag-aaralan ng mga nagsisimula sa machine learning: pagsusuri ng sentimyento sa social media nang real time.
+Ipagpalagay nating nagpapatakbo ka ng website ng balita at gusto mong gamitin ang live na data para maunawaan kung anong nilalaman ang maaaring magustuhan ng mga mambabasa mo. Para malaman ito, maaari kang bumuo ng programang nagsasagawa ng real-time na pagsusuri ng sentimyento sa data mula sa mga post sa Twitter tungkol sa mga paksang mahalaga sa mga mambabasa mo.
 
-* Gumawa ng event hub para sa streaming input, na mangongolekta ng data mula sa Twitter
-* I-configure at simulan ang isang Twitter client application, na tatawag sa Twitter Streaming APIs
-* Gumawa ng Stream Analytics job
-* Tukuyin ang job input at query
-* Gumawa ng output sink at tukuyin ang job output
-* Simulan ang job
+Ang mga pangunahing palatandaang titingnan mo ay ang dami ng tweet tungkol sa mga partikular na paksa 
 
-Upang makita ang buong proseso, tingnan ang [dokumentasyon](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
+mga hashtag 
 
-### Pagsusuri ng mga scientific papers
-Tingnan natin ang isa pang halimbawa ng proyekto na ginawa ni [Dmitry Soshnikov](http://soshnikov.com), isa sa mga may-akda ng kurikulum na ito.
+at sentimyento, na tinutukoy gamit ang mga tool sa analytics na nagsasagawa ng pagsusuri ng sentimyento tungkol sa mga tinukoy na paksa. (Ang mga hakbang na kailangan para gawin ang proyektong ito ay ang mga sumusunod:) Gumawa ng event hub para sa streaming input na mangongolekta ng data mula sa Twitter 
 
-Gumawa si Dmitry ng tool na nagsusuri ng mga COVID papers. Sa pamamagitan ng pagsusuri sa proyektong ito, makikita mo kung paano ka makakalikha ng tool na nag-eextract ng kaalaman mula sa mga scientific papers, nakakakuha ng insights, at tumutulong sa mga mananaliksik na mag-navigate sa malalaking koleksyon ng mga papel nang mas epektibo.
+I-configure at simulan ang isang Twitter client application na tatawag sa Twitter Streaming APIs 
 
-Narito ang iba't ibang hakbang na ginamit para dito:
+* Gumawa ng Stream Analytics job 
+* Tukuyin ang input at query ng job 
+* Gumawa ng output sink at tukuyin ang output ng job 
+* Simulan ang job 
+* Para makita ang buong proseso, tingnan ang 
+* dokumentasyon 
 
-* Pagkuha at pag-preprocess ng impormasyon gamit ang [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-* Paggamit ng [Azure ML](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) upang i-parallelize ang pagpoproseso
-* Pag-iimbak at pag-query ng impormasyon gamit ang [Cosmos DB](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
-* Gumawa ng interactive dashboard para sa data exploration at visualization gamit ang Power BI
+Pagsusuri ng mga siyentipikong papel [Tingnan natin ang isa pang halimbawa ng proyektong ginawa ni](https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?WT.mc_id=academic-77958-bethanycheum&ocid=AID30411099).
 
-Upang makita ang buong proseso, bisitahin ang [blog ni Dmitry](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/).
+### Dmitry Soshnikov
 
-Makikita mo, maraming paraan upang magamit ang mga serbisyo ng Cloud para sa Data Science.
+, isa sa mga may-akda ng kurikulum na ito. [Gumawa si Dmitry ng tool na nagsusuri ng mga papel tungkol sa COVID. Sa pagrepaso sa proyektong ito, makikita mo kung paano gumawa ng tool na kumukuha ng kaalaman mula sa mga siyentipikong papel, nakakakuha ng mga kapaki-pakinabang na pananaw, at tumutulong sa mga mananaliksik na mahusay na maghanap sa malalaking koleksiyon ng mga papel.](http://soshnikov.com)Tingnan natin ang iba't ibang hakbang na ginamit dito: 
 
-## Footnote
+Pagkuha at paunang pagproseso ng impormasyon gamit ang
 
-Mga Pinagmulan:
+Text Analytics for Health 
+
+* Paggamit ng [Azure ML](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* para maisagawa nang magkakasabay ang pagproseso [Pag-iimbak at pag-query ng impormasyon gamit ang](https://azure.microsoft.com/services/machine-learning?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) Cosmos DB
+* Gumawa ng interactive na dashboard para sa pagsusuri at biswalisasyon ng data gamit ang Power BI [Para makita ang buong proseso, bisitahin ang](https://azure.microsoft.com/services/cosmos-db?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+* blog ni Dmitry
+
+Gaya ng nakikita mo, maraming paraan para magamit ang mga serbisyo ng Cloud sa pagsasagawa ng Data Science. [Talababa](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
+ 
+Mga Pinagmulan: 
+
+## Pagsusulit Pagkatapos ng Aralin
+
+Pagsusulit pagkatapos ng aralin
+
 * https://azure.microsoft.com/overview/what-is-cloud-computing?ocid=AID3041109  
 * https://docs.microsoft.com/azure/stream-analytics/stream-analytics-twitter-sentiment-analysis-trends?ocid=AID3041109  
 * https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/  
 
-## Post-Lecture Quiz
+## Takdang-aralin
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/33)
+## [Pagsasaliksik sa Merkado](https://ff-quizzes.netlify.app/en/ds/quiz/33)
 
-## Assignment
+## Sangguniang-babala
 
-[Market Research](assignment.md)
+[Pagsasaliksik sa Merkado](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

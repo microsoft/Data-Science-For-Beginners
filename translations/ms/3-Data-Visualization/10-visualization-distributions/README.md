@@ -1,17 +1,18 @@
-# Memvisualkan Taburan
+# Memvisualisasikan Taburan
 
-|![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
+|![ Lakaran nota oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/ms/10-Visualizing-Distributions.8097fd8abd7221a1.webp)|
 |:---:|
-| Memvisualkan Taburan - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+| Memvisualisasikan Taburan - _Lakaran nota oleh [@nitya](https://twitter.com/nitya)_ |
 
-Dalam pelajaran sebelumnya, anda telah mempelajari beberapa fakta menarik tentang dataset burung di Minnesota. Anda menemui data yang salah dengan memvisualkan nilai luar biasa dan melihat perbezaan antara kategori burung berdasarkan panjang maksimum mereka.
+Dalam pelajaran sebelumnya, anda menyiasat nilai rentang sayap yang mencurigakan dan membandingkan kategori burung berdasarkan panjang. Di sini, anda akan meneroka taburan ukuran bagi spesies yang disenaraikan. Nilai yang mencurigakan wajar disiasat; nilai terpencil tidak semestinya satu kesilapan.
 
 ## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/18)
-## Terokai dataset burung
 
-Satu cara lain untuk menyelidiki data adalah dengan melihat taburannya, atau bagaimana data diatur sepanjang paksi. Sebagai contoh, mungkin anda ingin mengetahui taburan umum dalam dataset ini, seperti lebar sayap maksimum atau jisim badan maksimum burung di Minnesota.
+## Terokai set data burung
 
-Mari kita temui beberapa fakta tentang taburan data dalam dataset ini. Dalam fail _notebook.ipynb_ di akar folder pelajaran ini, import Pandas, Matplotlib, dan data anda:
+Satu lagi cara untuk mendalami data adalah dengan melihat taburannya, atau cara data disusun sepanjang paksi. Contohnya, mungkin anda ingin mengetahui taburan umum rentang sayap maksimum atau jisim badan maksimum burung di Minnesota dalam set data ini. 
+
+Mari kita temui beberapa fakta tentang taburan data dalam set data ini. Dalam fail _notebook.ipynb_ di direktori akar folder pelajaran ini, import Pandas, Matplotlib dan data anda:
 
 ```python
 import pandas as pd
@@ -20,15 +21,16 @@ birds = pd.read_csv('../../data/birds.csv')
 birds.head()
 ```
 
-|      | Nama                         | NamaSaintifik          | Kategori              | Order        | Keluarga | Genus       | StatusKonservasi   | PanjangMin | PanjangMax | JisimBadanMin | JisimBadanMax | LebarSayapMin | LebarSayapMax |
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Itik bersiul perut hitam     | Dendrocygna autumnalis | Itik/Angsa/BurungAir  | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Itik bersiul fulvous         | Dendrocygna bicolor    | Itik/Angsa/BurungAir  | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Angsa salji                  | Anser caerulescens     | Itik/Angsa/BurungAir  | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Angsa Ross                   | Anser rossii           | Itik/Angsa/BurungAir  | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Angsa putih besar            | Anser albifrons        | Itik/Angsa/BurungAir  | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Secara umum, anda boleh melihat cara data ditaburkan dengan cepat menggunakan plot taburan seperti yang kita lakukan dalam pelajaran sebelumnya:
+
+Secara umum, anda boleh melihat dengan pantas cara data diagihkan menggunakan plot serakan seperti yang kita lakukan dalam pelajaran sebelumnya:
 
 ```python
 birds.plot(kind='scatter',x='MaxLength',y='Order',figsize=(12,8))
@@ -39,44 +41,51 @@ plt.xlabel('Max Length')
 
 plt.show()
 ```
-![panjang maksimum per order](../../../../3-Data-Visualization/10-visualization-distributions/images/scatter-wb.png)
 
-Ini memberikan gambaran umum tentang taburan panjang badan per Order burung, tetapi ini bukan cara terbaik untuk memaparkan taburan sebenar. Tugas ini biasanya dilakukan dengan membuat Histogram.
+![panjang maksimum mengikut order](../../../../translated_images/ms/scatter-wb.9d98b0ed7f0388af.webp)
 
-## Bekerja dengan histogram
+Setiap titik mewakili panjang maksimum satu spesies dalam sentimeter, dikelompokkan mengikut order biologi. Untuk melihat bilangan spesies dalam setiap julat ukuran, gunakan histogram.
 
-Matplotlib menawarkan cara yang sangat baik untuk memvisualkan taburan data menggunakan Histogram. Jenis carta ini seperti carta bar di mana taburan dapat dilihat melalui naik dan turun bar. Untuk membina histogram, anda memerlukan data berangka. Untuk membina Histogram, anda boleh memplot carta dengan mendefinisikan jenis sebagai 'hist' untuk Histogram. Carta ini menunjukkan taburan JisimBadanMax untuk keseluruhan dataset. Dengan membahagikan array data yang diberikan kepada bin yang lebih kecil, ia dapat memaparkan taburan nilai data:
+## Menggunakan histogram
 
-```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 10, figsize = (12,12))
-plt.show()
-```
-![taburan seluruh dataset](../../../../3-Data-Visualization/10-visualization-distributions/images/dist1-wb.png)
-
-Seperti yang anda lihat, kebanyakan daripada 400+ burung dalam dataset ini berada dalam julat di bawah 2000 untuk JisimBadanMax mereka. Dapatkan lebih banyak wawasan tentang data dengan mengubah parameter `bins` kepada nombor yang lebih tinggi, seperti 30:
+Sebuah **histogram** membahagikan nilai berangka kepada selang yang dipanggil **bin**, kemudian mengira pemerhatian dalam setiap selang. Tidak seperti carta bar bagi kategori bernama, paksi mengufuknya menggunakan skala berangka. Di sini, `kind='hist'` melukis histogram jisim badan maksimum; setiap baris mengira satu spesies, bukannya seekor burung.
 
 ```python
-birds['MaxBodyMass'].plot(kind = 'hist', bins = 30, figsize = (12,12))
+birds['MaxBodyMass'].plot(kind='hist', bins=10, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()
 ```
-![taburan seluruh dataset dengan parameter bin lebih besar](../../../../3-Data-Visualization/10-visualization-distributions/images/dist2-wb.png)
 
-Carta ini menunjukkan taburan dengan cara yang lebih terperinci. Carta yang kurang condong ke kiri boleh dibuat dengan memastikan anda hanya memilih data dalam julat tertentu:
+![taburan merangkumi seluruh set data](../../../../translated_images/ms/dist1-wb.0d0cac82e2974fbb.webp)
 
-Tapis data anda untuk mendapatkan hanya burung yang jisim badannya di bawah 60, dan tunjukkan 40 `bins`:
+Kebanyakan spesies yang disenaraikan mempunyai jisim badan maksimum kurang daripada 2,000 g. Cuba gunakan 30 bin dan bukannya 10 untuk melihat perincian yang lebih halus. Pilihan bin mengubah paparan, bukan pemerhatian asas:
+
+```python
+birds['MaxBodyMass'].plot(kind='hist', bins=30, figsize=(12,12),
+                          xlabel='Maximum body mass (g)', ylabel='Number of species')
+plt.show()
+```
+
+![taburan merangkumi seluruh set data dengan parameter bin yang lebih besar](../../../../translated_images/ms/dist2-wb.2c0a7a3499b2fbf5.webp)
+
+Taburan penuh **condong ke kanan**: kebanyakan pemerhatian berada pada hujung rendah, dengan ekor panjang menuju jisim yang lebih besar. Untuk mengkaji spesies yang lebih kecil, pilih subset—tetapi huraikan penapis dengan jelas kerana carta baharu itu tidak lagi mewakili semua spesies.
+
+Pilih spesies yang jisim badan maksimumnya lebih besar daripada 1 g dan kurang daripada 60 g, kemudian gunakan 40 bin:
 
 ```python
 filteredBirds = birds[(birds['MaxBodyMass'] > 1) & (birds['MaxBodyMass'] < 60)]      
-filteredBirds['MaxBodyMass'].plot(kind = 'hist',bins = 40,figsize = (12,12))
+filteredBirds['MaxBodyMass'].plot(kind='hist', bins=40, figsize=(12,12),
+                                  xlabel='Maximum body mass (g)', ylabel='Number of species')
 plt.show()     
 ```
-![histogram yang ditapis](../../../../3-Data-Visualization/10-visualization-distributions/images/dist3-wb.png)
 
-✅ Cuba beberapa penapis dan titik data lain. Untuk melihat taburan penuh data, keluarkan penapis `['MaxBodyMass']` untuk menunjukkan taburan berlabel.
+![histogram yang ditapis](../../../../translated_images/ms/dist3-wb.64b88db7f9780200.webp)
 
-Histogram menawarkan beberapa peningkatan warna dan pelabelan yang menarik untuk dicuba juga:
+✅ Untuk kembali kepada taburan penuh, plot `birds['MaxBodyMass']` dan bukannya `filteredBirds['MaxBodyMass']`. Memilih lajur dan menapis baris ialah operasi yang berbeza.
 
-Buat histogram 2D untuk membandingkan hubungan antara dua taburan. Mari bandingkan `MaxBodyMass` vs. `MaxLength`. Matplotlib menawarkan cara terbina untuk menunjukkan konvergensi menggunakan warna yang lebih terang:
+Histogram juga menawarkan beberapa penambahbaikan warna dan pelabelan yang menarik untuk dicuba:
+
+Histogram **2D** membahagikan dua paksi berangka kepada bin segi empat tepat. Warna setiap segi empat tepat menunjukkan bilangan pemerhatian dalam pasangan julat tersebut. Bandingkan jisim badan maksimum dalam gram dengan panjang maksimum dalam sentimeter:
 
 ```python
 x = filteredBirds['MaxBodyMass']
@@ -84,59 +93,56 @@ y = filteredBirds['MaxLength']
 
 fig, ax = plt.subplots(tight_layout=True)
 hist = ax.hist2d(x, y)
+ax.set(xlabel='Maximum body mass (g)', ylabel='Maximum length (cm)')
+fig.colorbar(hist[3], ax=ax, label='Number of species')
 ```
-Nampaknya terdapat korelasi yang dijangka antara dua elemen ini sepanjang paksi yang dijangka, dengan satu titik konvergensi yang sangat kuat:
 
-![plot 2D](../../../../3-Data-Visualization/10-visualization-distributions/images/2D-wb.png)
+Bar warna menunjukkan bilangan spesies, bukan kekuatan korelasi. Periksa tempat pemerhatian berkumpul, kemudian semak sama ada hubungan yang kelihatan itu kekal apabila pilihan bin diubah.
 
-Histogram berfungsi dengan baik secara lalai untuk data berangka. Bagaimana jika anda perlu melihat taburan berdasarkan data teks? 
-## Terokai dataset untuk taburan menggunakan data teks 
+![Plot 2D](../../../../translated_images/ms/2D-wb.ae22fdd33936507a.webp)
 
-Dataset ini juga termasuk maklumat yang baik tentang kategori burung serta genus, spesies, dan keluarga mereka serta status konservasi mereka. Mari kita selidiki maklumat konservasi ini. Apakah taburan burung berdasarkan status konservasi mereka?
+Histogram biasanya berfungsi dengan baik untuk data berangka. Bagaimana pula jika anda perlu melihat taburan berdasarkan data teks? 
 
-> ✅ Dalam dataset, beberapa akronim digunakan untuk menerangkan status konservasi. Akronim ini berasal dari [Kategori Senarai Merah IUCN](https://www.iucnredlist.org/), sebuah organisasi yang mengkatalogkan status spesies.
+## Terokai taburan dalam set data menggunakan data teks 
+
+Set data ini turut mengandungi maklumat berguna tentang kategori burung, genus, spesies dan familinya, serta status pemuliharaannya. Mari kita teliti maklumat pemuliharaan ini. Bagaimanakah taburan burung mengikut status pemuliharaannya?
+
+> ✅ Dalam set data ini, beberapa akronim digunakan untuk menerangkan status pemuliharaan. Akronim ini berasal daripada [Kategori Senarai Merah IUCN](https://www.iucnredlist.org/), sebuah organisasi yang merekodkan status spesies.
 > 
-> - CR: Kritikal Terancam
+> - CR: Terancam Genting
 > - EN: Terancam
 > - EX: Pupus
-> - LC: Kurang Prihatin
+> - LC: Kurang Membimbangkan
 > - NT: Hampir Terancam
 > - VU: Rentan
 
-Nilai-nilai ini berbasis teks, jadi anda perlu melakukan transformasi untuk membuat histogram. Menggunakan dataframe filteredBirds, paparkan status konservasi bersama dengan LebarSayapMin mereka. Apa yang anda lihat?
+Kumpulkan rentang sayap minimum berangka mengikut status pemuliharaan. Gunakan sempadan bin yang sama bagi setiap kumpulan supaya bilangannya boleh dibandingkan. Di sini, kita **menindankan** bilangan: jumlah ketinggian mengira semua spesies dalam bin itu. Sebaliknya, **tindihan**, melukis bar lutsinar di atas satu sama lain tanpa menjumlahkan ketinggiannya. Paksi y menunjukkan bilangan, bukannya rentang sayap atau jisim.
 
 ```python
-x1 = filteredBirds.loc[filteredBirds.ConservationStatus=='EX', 'MinWingspan']
-x2 = filteredBirds.loc[filteredBirds.ConservationStatus=='CR', 'MinWingspan']
-x3 = filteredBirds.loc[filteredBirds.ConservationStatus=='EN', 'MinWingspan']
-x4 = filteredBirds.loc[filteredBirds.ConservationStatus=='NT', 'MinWingspan']
-x5 = filteredBirds.loc[filteredBirds.ConservationStatus=='VU', 'MinWingspan']
-x6 = filteredBirds.loc[filteredBirds.ConservationStatus=='LC', 'MinWingspan']
-
-kwargs = dict(alpha=0.5, bins=20)
-
-plt.hist(x1, **kwargs, color='red', label='Extinct')
-plt.hist(x2, **kwargs, color='orange', label='Critically Endangered')
-plt.hist(x3, **kwargs, color='yellow', label='Endangered')
-plt.hist(x4, **kwargs, color='green', label='Near Threatened')
-plt.hist(x5, **kwargs, color='blue', label='Vulnerable')
-plt.hist(x6, **kwargs, color='gray', label='Least Concern')
-
-plt.gca().set(title='Conservation Status', ylabel='Min Wingspan')
-plt.legend();
+import numpy as np
+statuses = {'EX': 'Extinct', 'CR': 'Critically Endangered', 'EN': 'Endangered',
+            'NT': 'Near Threatened', 'VU': 'Vulnerable', 'LC': 'Least Concern'}
+wingspans = [filteredBirds.loc[filteredBirds.ConservationStatus == code, 'MinWingspan'].dropna()
+             for code in statuses]
+bins = np.linspace(filteredBirds.MinWingspan.min(), filteredBirds.MinWingspan.max(), 21)
+fig, ax = plt.subplots()
+counts, edges, patches = ax.hist(wingspans, bins=bins, stacked=True, label=list(statuses.values()))
+ax.set(title='Conservation status', xlabel='Minimum wingspan (cm)', ylabel='Number of species')
+ax.legend()
+plt.show()
 ```
 
-![kolasi lebar sayap dan konservasi](../../../../3-Data-Visualization/10-visualization-distributions/images/histogram-conservation-wb.png)
+![gabungan rentang sayap dan status pemuliharaan](../../../../translated_images/ms/histogram-conservation-wb.3c40450eb072c14d.webp)
 
-Nampaknya tidak ada korelasi yang baik antara lebar sayap minimum dan status konservasi. Uji elemen lain dalam dataset menggunakan kaedah ini. Anda juga boleh mencuba penapis yang berbeza. Adakah anda menemui sebarang korelasi?
+Sampel yang ditapis mengandungi 179 spesies LC, 10 NT, 3 VU dan 1 EN; EX dan CR tiada pemerhatian. Oleh itu, bilangan mentah kebanyakannya mencerminkan kumpulan LC, bukannya bukti bahawa rentang sayap meramalkan status pemuliharaan. Bandingkan perkadaran atau gunakan penapis lain sebelum membuat kesimpulan. Ilustrasi lama di atas mendahului versi bertindan dengan bin yang sama; carta semasa anda sepatutnya mempunyai label dan bilangan yang ditetapkan dalam kod.
 
 ## Plot ketumpatan
 
-Anda mungkin telah perasan bahawa histogram yang kita lihat setakat ini adalah 'bertingkat' dan tidak mengalir dengan lancar dalam lengkungan. Untuk menunjukkan carta ketumpatan yang lebih lancar, anda boleh mencuba plot ketumpatan.
+Anggaran ketumpatan **kernel (KDE)** melukis anggaran licin bagi taburan berangka. Paksi menegaknya menunjukkan ketumpatan kebarangkalian, bukannya bilangan: luas di bawah lengkung ternormal ialah 1. Ini tidak berkaitan dengan kepadatan populasi burung, yang memerlukan bilangan burung individu bagi setiap unit luas.
 
-Untuk bekerja dengan plot ketumpatan, biasakan diri dengan pustaka plot baru, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
+Untuk menggunakan plot ketumpatan, biasakan diri dengan pustaka pemplotan baharu, [Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html). 
 
-Memuatkan Seaborn, cuba plot ketumpatan asas:
+Muatkan Seaborn, kemudian cuba plot ketumpatan asas:
 
 ```python
 import seaborn as sns
@@ -144,59 +150,73 @@ import matplotlib.pyplot as plt
 sns.kdeplot(filteredBirds['MinWingspan'])
 plt.show()
 ```
-![Plot ketumpatan](../../../../3-Data-Visualization/10-visualization-distributions/images/density1.png)
 
-Anda dapat melihat bagaimana plot ini mencerminkan yang sebelumnya untuk data LebarSayapMin; ia hanya sedikit lebih lancar. Menurut dokumentasi Seaborn, "Berbanding dengan histogram, KDE dapat menghasilkan plot yang kurang berantakan dan lebih mudah ditafsirkan, terutama ketika melukis beberapa taburan. Tetapi ia berpotensi memperkenalkan distorsi jika taburan yang mendasari terikat atau tidak lancar. Seperti histogram, kualiti representasi juga bergantung pada pemilihan parameter pelicinan yang baik." [sumber](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) Dengan kata lain, nilai luar biasa seperti biasa akan membuat carta anda berkelakuan buruk.
+![Plot ketumpatan](../../../../translated_images/ms/density1.8801043bd4af2567.webp)
 
-Jika anda ingin mengunjungi semula garis JisimBadanMax yang bergerigi dalam carta kedua yang anda bina, anda boleh melicinkannya dengan baik dengan menciptanya semula menggunakan kaedah ini:
+Lengkung ini merumuskan nilai rentang sayap minimum yang sama seperti histogram, tetapi ketinggiannya tidak boleh dibandingkan secara langsung dengan bar bilangan. Seperti yang [diterangkan dalam dokumentasi Seaborn](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) , pelicinan boleh menyembunyikan struktur atau melangkaui sempadan yang sah. Pemerhatian luar biasa ialah sebab untuk menyiasat data, bukannya alasan untuk membuangnya secara automatik.
+
+Sekarang anggarkan taburan jisim badan maksimum. Anggaran ini mendapatkan ketumpatan daripada pemerhatian asal; ia tidak melicinkan ketinggian histogram sedia ada:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'])
 plt.show()
 ```
-![garis jisim badan yang licin](../../../../3-Data-Visualization/10-visualization-distributions/images/density2.png)
 
-Jika anda mahukan garis yang licin tetapi tidak terlalu licin, edit parameter `bw_adjust`: 
+![garis jisim badan yang licin](../../../../translated_images/ms/density2.8e7647257060ff54.webp)
+
+Lebar **jalur** mengawal pelicinan. Nilai yang lebih kecil `bw_adjust` menunjukkan lebih banyak variasi setempat; nilai yang lebih besar menghasilkan lebih banyak pelicinan. Tiada satu pun tetapan yang semestinya lebih tepat:
 
 ```python
 sns.kdeplot(filteredBirds['MaxBodyMass'], bw_adjust=.2)
 plt.show()
 ```
-![garis jisim badan kurang licin](../../../../3-Data-Visualization/10-visualization-distributions/images/density3.png)
 
-✅ Baca tentang parameter yang tersedia untuk jenis plot ini dan bereksperimen!
+![garis jisim badan yang kurang licin](../../../../translated_images/ms/density3.84ae27da82f31e6b.webp)
 
-Jenis carta ini menawarkan visualisasi yang sangat jelas. Dengan beberapa baris kod, sebagai contoh, anda boleh menunjukkan ketumpatan jisim badan maksimum per Order burung:
+✅ Baca tentang parameter yang tersedia untuk jenis plot ini dan cubalah!
+
+Bandingkan taburan jisim badan mengikut order biologi. Dengan `common_norm=False`, luas lengkung setiap kumpulan ialah 1, jadi anda membandingkan bentuk, bukannya saiz kumpulan. Sertakan jadual bilangan di sisi plot untuk menunjukkan jumlah data yang menyokong setiap lengkung:
 
 ```python
 sns.kdeplot(
-   data=filteredBirds, x="MaxBodyMass", hue="Order",
+   data=filteredBirds.groupby('Order').filter(
+       lambda group: len(group) >= 5 and group.MaxBodyMass.nunique() > 1),
+   x="MaxBodyMass", hue="Order",
    fill=True, common_norm=False, palette="crest",
    alpha=.5, linewidth=0,
 )
 ```
 
-![jisim badan per order](../../../../3-Data-Visualization/10-visualization-distributions/images/density4.png)
+![jisim badan mengikut order](../../../../translated_images/ms/density4.e9d6c033f15c500f.webp)
 
-Anda juga boleh memetakan ketumpatan beberapa pemboleh ubah dalam satu carta. Uji PanjangMax dan PanjangMin burung berbanding status konservasi mereka:
+Anda juga boleh membandingkan dua pemboleh ubah. Anggaran ketumpatan kernel (KDE) memerlukan pemerhatian yang berubah-ubah dalam jumlah yang mencukupi. Kekalkan semua spesies sebagai titik, tetapi anggarkan ketumpatan hanya bagi kumpulan yang mempunyai sekurang-kurangnya lima pemerhatian dan kovarians bukan singular (variasi dalam kedua-dua arah). Perlindungan pengajaran ini bukan jaminan kebolehpercayaan statistik.
 
 ```python
-sns.kdeplot(data=filteredBirds, x="MinLength", y="MaxLength", hue="ConservationStatus")
+pairs = filteredBirds.dropna(subset=['MinLength', 'MaxLength'])
+kde_birds = pairs.groupby('ConservationStatus').filter(
+    lambda group: len(group) >= 5 and
+    np.linalg.matrix_rank(group[['MinLength', 'MaxLength']].cov()) == 2)
+fig, ax = plt.subplots()
+sns.scatterplot(data=pairs, x='MinLength', y='MaxLength', hue='ConservationStatus', ax=ax)
+sns.kdeplot(data=kde_birds, x='MinLength', y='MaxLength', hue='ConservationStatus',
+            common_norm=False, legend=False, ax=ax)
+ax.set(xlabel='Minimum length (cm)', ylabel='Maximum length (cm)')
+plt.show()
 ```
 
-![pelbagai ketumpatan, bertindih](../../../../3-Data-Visualization/10-visualization-distributions/images/multi.png)
+![beberapa ketumpatan, bertindih](../../../../translated_images/ms/multi.56548caa9eae8d0f.webp)
 
-Mungkin berbaloi untuk menyelidiki sama ada kelompok burung 'Rentan' berdasarkan panjang mereka adalah bermakna atau tidak.
+Tiga pemerhatian Rentan dan satu pemerhatian Terancam kekal kelihatan sebagai titik, bukan kontur ketumpatan yang tidak boleh dipercayai. Siasat sama ada sampel yang lebih besar dapat menyokong pengelompokan yang kelihatan itu sebelum membuat tafsiran.
 
 ## 🚀 Cabaran
 
-Histogram adalah jenis carta yang lebih canggih daripada plot taburan asas, carta bar, atau carta garis. Lakukan pencarian di internet untuk mencari contoh penggunaan histogram yang baik. Bagaimana ia digunakan, apa yang mereka tunjukkan, dan dalam bidang atau kawasan penyelidikan apa mereka cenderung digunakan?
+Cari contoh penggunaan histogram dalam bidang lain. Ukuran apakah yang diplot, apakah yang dikira oleh setiap bin, dan bagaimanakah lebar bin mempengaruhi ceritanya? Carta yang lebih rumit tidak semestinya lebih berguna.
 
 ## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/19)
 
-## Kajian & Pembelajaran Kendiri
+## Ulang Kaji & Pembelajaran Kendiri
 
-Dalam pelajaran ini, anda menggunakan Matplotlib dan mula bekerja dengan Seaborn untuk menunjukkan carta yang lebih canggih. Lakukan penyelidikan tentang `kdeplot` dalam Seaborn, "kurva ketumpatan kebarangkalian berterusan dalam satu atau lebih dimensi". Baca melalui [dokumentasi](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) untuk memahami cara ia berfungsi.
+Dalam pelajaran ini, anda menggunakan Matplotlib dan mula menggunakan Seaborn untuk menghasilkan carta yang lebih canggih. Buat kajian tentang `kdeplot` dalam Seaborn, iaitu “lengkung ketumpatan kebarangkalian berterusan dalam satu atau lebih dimensi”. Baca [dokumentasi](https://seaborn.pydata.org/generated/seaborn.kdeplot.html) untuk memahami cara ia berfungsi.
 
 ## Tugasan
 
@@ -204,5 +224,7 @@ Dalam pelajaran ini, anda menggunakan Matplotlib dan mula bekerja dengan Seaborn
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

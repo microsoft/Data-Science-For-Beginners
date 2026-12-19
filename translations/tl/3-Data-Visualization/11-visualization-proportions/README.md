@@ -1,22 +1,24 @@
-# Pagpapakita ng Proporsyon
+# Pagpapakita ng mga Proporsyon
 
 |![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Pagpapakita ng Proporsyon - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+|Pagpapakita ng mga Proporsyon - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-Sa araling ito, gagamit ka ng dataset na nakatuon sa kalikasan upang ipakita ang proporsyon, tulad ng kung ilang iba't ibang uri ng fungi ang matatagpuan sa isang dataset tungkol sa mga kabute. Tuklasin natin ang mga kamangha-manghang fungi gamit ang isang dataset mula sa Audubon na naglalaman ng mga detalye tungkol sa 23 species ng gilled mushrooms sa mga pamilya ng Agaricus at Lepiota. Mag-eeksperimento ka sa masarap na mga visualisasyon tulad ng:
+Sa araling ito, ipapakita mo ang **mga proporsyon**: mga bilang ng kategorya na hinati sa kabuuang bilang ng mga obserbasyon. Ang dataset ng kabuteng Agaricus/Lepiota ay naglalaman ng 8,124 kathang-isip na sample na may 23 kolum. Hindi bilang ng magkakaibang espesye o tantiya ng dami ng mga ito sa kalikasan ang bilang ng mga hilera.
 
-- Pie charts 🥧
-- Donut charts 🍩
-- Waffle charts 🧇
+Para sa pag-aaral ng pagsusuri ng datos ang mga sample na ito, hindi para pagpasyahan kung ligtas kainin ang isang totoong kabute. Ihahambing mo ang tatlong paraan ng pagpapakita ng mga bahagi ng kabuuan:
 
-> 💡 Isang napaka-interesanteng proyekto na tinatawag na [Charticulator](https://charticulator.com) ng Microsoft Research ang nag-aalok ng libreng drag and drop interface para sa data visualizations. Sa isa sa kanilang mga tutorial, ginagamit din nila ang dataset ng kabute! Kaya maaari mong tuklasin ang data at matutunan ang library nang sabay: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+- Mga pie chart 🥧
+- Mga donut chart 🍩
+- Mga waffle chart 🧇
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/20)
+> 💡 Gamitin ang mga halimbawa ng Matplotlib at PyWaffle sa araling ito para suriin ang dataset ng kabute. Naka-archive ang [repositoryo ng Charticulator](https://github.com/microsoft/charticulator) ng Microsoft; hindi kinakailangan o pinananatiling napapanahon ang mga makasaysayang tutorial nito bilang landas sa pag-aaral.
 
-## Kilalanin ang Iyong Mga Kabute 🍄
+## [Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-Ang mga kabute ay napaka-interesante. Mag-import tayo ng dataset upang pag-aralan ang mga ito:
+## Kilalanin ang mga kabute 🍄
+
+Napakakawili-wili ng mga kabute. Mag-import tayo ng dataset para pag-aralan ang mga ito:
 
 ```python
 import pandas as pd
@@ -24,22 +26,24 @@ import matplotlib.pyplot as plt
 mushrooms = pd.read_csv('../../data/mushrooms.csv')
 mushrooms.head()
 ```
-Isang table ang ipinapakita na may magagandang datos para sa pagsusuri:
+
+May inilimbag na talahanayan na naglalaman ng ilang kapaki-pakinabang na datos para sa pagsusuri:
+
 
 | class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
-| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
-| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
-| Poisonous | Convex    | Scaly       | White     | Bruises | Pungent | Free            | Close        | Narrow    | Brown      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Makamandag | Matambok    | Makinis      | Kayumanggi     | May pasa | Masangsang | Malaya            | Magkakalapit        | Makitid    | Itim      | Lumalapad   | Magkapantay      | Makinis                   | Makinis                   | Puti                  | Puti                  | Bahagya   | Puti      | Isa         | Nakabiting   | Itim             | Kalát-kalát  | Lungsod   |
+| Nakakain    | Matambok    | Makinis      | Dilaw    | May pasa | Almendras  | Malaya            | Magkakalapit        | Malapad     | Itim      | Lumalapad   | Pamalo       | Makinis                   | Makinis                   | Puti                  | Puti                  | Bahagya   | Puti      | Isa         | Nakabiting   | Kayumanggi             | Napakarami   | Mga damuhan |
+| Nakakain    | Kampana      | Makinis      | Puti     | May pasa | Anis   | Malaya            | Magkakalapit        | Malapad     | Kayumanggi      | Lumalapad   | Pamalo       | Makinis                   | Makinis                   | Puti                  | Puti                  | Bahagya   | Puti      | Isa         | Nakabiting   | Kayumanggi             | Napakarami   | Mga parang |
+| Makamandag | Matambok    | Kaliskisin       | Puti     | May pasa | Masangsang | Malaya            | Magkakalapit        | Makitid    | Kayumanggi      | Lumalapad   | Magkapantay      | Makinis                   | Makinis                   | Puti                  | Puti                  | Bahagya   | Puti      | Isa         | Nakabiting   | Itim             | Kalát-kalát  | Lungsod   |
 
-Mapapansin mo agad na ang lahat ng datos ay tekstwal. Kailangan mong i-convert ang datos na ito upang magamit ito sa isang chart. Karamihan sa datos, sa katunayan, ay kinakatawan bilang isang object:
+Inilalarawan ng mga kolum ang mga kategorya gamit ang teksto. Para mag-plot ng mga proporsyon, bilangin ang mga hilera sa bawat kategorya; hindi mo kailangang magtalaga ng mga di-makatwirang numero sa mga pangalan ng kategorya. Sa pandas 2.3 na profile sa pagtuturo ng kurso, ginagamit ng mga tekstong kolum na ito ang `object` dtype (uri ng datos):
 
 ```python
 print(mushrooms.select_dtypes(["object"]).columns)
 ```
 
-Ang output ay:
+Ganito ang output:
 
 ```output
 Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
@@ -50,7 +54,8 @@ Index(['class', 'cap-shape', 'cap-surface', 'cap-color', 'bruises', 'odor',
        'ring-type', 'spore-print-color', 'population', 'habitat'],
       dtype='object')
 ```
-Gamitin ang datos na ito at i-convert ang 'class' column sa isang kategorya:
+
+Maaaring awtomatikong maghinuha ng nakalaang string dtype ang mga mas bagong bersyon ng pandas, kaya maaaring magkaiba ang listahan sa itaas. Binabago ng sumusunod na opsyonal na conversion ang mga natukoy na tekstong kolum para gamitin ang pandas `category` dtype; gumagana ang mga hakbang sa pagbibilang sa mga tekstuwal o kategoryang kolum.
 
 ```python
 cols = mushrooms.select_dtypes(["object"]).columns
@@ -58,46 +63,52 @@ mushrooms[cols] = mushrooms[cols].astype('category')
 ```
 
 ```python
-edibleclass=mushrooms.groupby(['class']).count()
+edibleclass=mushrooms.groupby('class', observed=True).count()
 edibleclass
 ```
 
-Ngayon, kung ipi-print mo ang datos ng kabute, makikita mo na ito ay na-grupo sa mga kategorya ayon sa poisonous/edible class:
+`edibleclass` ay isang bagong buod na nakagrupo ayon sa nakakain at/makamandag na klase; nananatiling magagamit ang mga orihinal na hilera sa `mushrooms` . `count()` binibilang ang mga hindi nawawalang entry sa bawat kolum. Magkakatugma rito ang mga bilang dahil walang nawawalang entry ang mga kolum na ginamit para sa mga chart na ito.
 
-|           | cap-shape | cap-surface | cap-color | bruises | odor | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | ... | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
-| --------- | --------- | ----------- | --------- | ------- | ---- | --------------- | ------------ | --------- | ---------- | ----------- | --- | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| class     |           |             |           |         |      |                 |              |           |            |             |     |                          |                        |                        |           |            |             |           |                   |            |         |
-| Edible    | 4208      | 4208        | 4208      | 4208    | 4208 | 4208            | 4208         | 4208      | 4208       | 4208        | ... | 4208                     | 4208                   | 4208                   | 4208      | 4208       | 4208        | 4208      | 4208              | 4208       | 4208    |
-| Poisonous | 3916      | 3916        | 3916      | 3916    | 3916 | 3916            | 3916         | 3916      | 3916       | 3916        | ... | 3916                     | 3916                   | 3916                   | 3916      | 3916       | 3916        | 3916      | 3916              | 3916       | 3916    |
 
-Kung susundin mo ang pagkakasunod-sunod na ipinakita sa table na ito upang lumikha ng mga label ng kategorya ng class, maaari kang gumawa ng pie chart:
+| Klase | Bilang ng mga sample | Bahagi ng 8,124 sample |
+| --- | ---: | ---: |
+| Nakakain | 4,208 | 51.8% |
+| Makamandag | 3,916 | 48.2% |
+
+Binubuod ng maikling talahanayang ito ang mga bilang na gagamitin sa ibaba. Naglalaman ang pinagmulang `population` kolum ng mga label ng kategorya gaya ng “Kalát-kalát”; `edibleclass['population']` naglalaman ng **bilang ng mga hindi nawawalang entry**, hindi ng nasukat na populasyon ng kabute.
+
+Kung susundin mo ang pagkakasunod-sunod sa talahanayang ito para likhain ang mga label ng kategorya ng klase, makakagawa ka ng pie chart:
 
 ## Pie!
 
+Ang **pie chart** ay naghahati ng bilog sa mga hiwang proporsyonal sa mga bilang. Gumamit ng mga kategoryang hindi nagsasapawan at kapag pinagsama ay bumubuo sa nakasaad na kabuuan. Magtabi ng talahanayan ng bilang sa tabi ng chart para hindi na kailangang tantiyahin ng mga mambabasa ang mga halaga batay sa anggulo ng mga hiwa.
+
 ```python
-labels=['Edible','Poisonous']
+labels=edibleclass.index
 plt.pie(edibleclass['population'],labels=labels,autopct='%.1f %%')
 plt.title('Edible?')
 plt.show()
 ```
-Voila, isang pie chart na nagpapakita ng proporsyon ng datos ayon sa dalawang klase ng kabute. Napakahalaga na makuha ang tamang pagkakasunod-sunod ng mga label, lalo na dito, kaya siguraduhing i-verify ang pagkakasunod-sunod ng array ng label!
 
-![pie chart](../../../../3-Data-Visualization/11-visualization-proportions/images/pie1-wb.png)
+Ayan, isang pie chart na nagpapakita ng mga proporsyon ng datos na ito ayon sa dalawang klaseng kabute. Napakahalagang tama ang pagkakasunod-sunod ng mga label, lalo na rito, kaya tiyaking beripikahin ang pagkakasunod-sunod ng pagbuo sa hanay ng mga label!
 
-## Donuts!
+![pie chart](../../../../translated_images/tl/pie1-wb.e201f2fcc3354131.webp)
 
-Ang isang mas visually interesting na pie chart ay isang donut chart, na isang pie chart na may butas sa gitna. Tingnan natin ang ating datos gamit ang pamamaraang ito.
+## Mga donut!
 
-Tingnan ang iba't ibang mga habitat kung saan tumutubo ang mga kabute:
+Ang donut chart ay isang medyo mas kawili-wiling tingnang pie chart na may butas sa gitna. Tingnan natin ang datos natin gamit ang paraang ito.
+
+Tingnan ang iba't ibang tirahan kung saan tumutubo ang mga kabute:
 
 ```python
-habitat=mushrooms.groupby(['habitat']).count()
+habitat=mushrooms.groupby('habitat', observed=True).count()
 habitat
 ```
-Dito, ini-group mo ang iyong datos ayon sa habitat. Mayroong 7 na nakalista, kaya gamitin ang mga ito bilang mga label para sa iyong donut chart:
+
+Dito, pinapangkat mo ang datos ayon sa tirahan. May 7 nakalistang tirahan, kaya gamitin ang mga iyon bilang mga label para sa donut chart:
 
 ```python
-labels=['Grasses','Leaves','Meadows','Paths','Urban','Waste','Wood']
+labels=habitat.index
 
 plt.pie(habitat['class'], labels=labels,
         autopct='%1.1f%%', pctdistance=0.85)
@@ -112,69 +123,64 @@ plt.title('Mushroom Habitats')
 plt.show()
 ```
 
-![donut chart](../../../../3-Data-Visualization/11-visualization-proportions/images/donut-wb.png)
+![donut chart](../../../../translated_images/tl/donut-wb.be3c12a22712302b.webp)
 
-Ang code na ito ay gumuguhit ng chart at isang gitnang bilog, pagkatapos ay idinadagdag ang gitnang bilog sa chart. I-edit ang lapad ng gitnang bilog sa pamamagitan ng pagbabago ng `0.40` sa ibang halaga.
+Nagdaragdag ang code na ito ng puting bilog sa gitna ng pie. Baguhin ang `0.40` para isaayos ang radyus ng butas, hindi ang mga pinagbabatayang proporsyon. Para sa pitong kategorya, kadalasang mas madaling paghambingin ang mga kategorya sa may-label na pahalang na bar chart kaysa sa mga hiwa.
 
-Ang mga donut chart ay maaaring i-tweak sa iba't ibang paraan upang baguhin ang mga label. Ang mga label, partikular, ay maaaring i-highlight para sa mas madaling mabasa. Matuto pa sa [docs](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
+Maaaring baguhin sa iba't ibang paraan ang mga label ng donut chart. Lalo nang maaaring i-highlight ang mga label para mas madaling basahin. Alamin pa sa [dokumentasyon](https://matplotlib.org/stable/gallery/pie_and_polar_charts/pie_and_donut_labels.html?highlight=donut).
 
-Ngayon na alam mo kung paano i-group ang iyong datos at ipakita ito bilang pie o donut, maaari mong tuklasin ang iba pang uri ng chart. Subukan ang waffle chart, na isang ibang paraan ng pag-explore ng dami.
+Ngayong alam mo na kung paano igrupo ang datos at ipakita ito bilang pie o donut, maaari ka nang sumubok ng iba pang uri ng chart. Subukan ang waffle chart, na isa pang paraan ng pagsusuri sa dami.
 
-## Waffles!
+## Mga waffle!
 
-Ang 'waffle' type chart ay isang ibang paraan ng pagpapakita ng dami bilang isang 2D array ng mga square. Subukang ipakita ang iba't ibang dami ng kulay ng mushroom cap sa dataset na ito. Upang gawin ito, kailangan mong mag-install ng helper library na tinatawag na [PyWaffle](https://pypi.org/project/pywaffle/) at gamitin ang Matplotlib:
+Ipinapakita ng 'waffle' chart ang mga proporsyon bilang parilya ng mga parisukat. Gamitin ang [PyWaffle](https://pywaffle.readthedocs.io/) mula sa [pinagsasaluhang kapaligiran ng kurso](../../INSTALLATION.md); ihanda ito bago buksan ang notebook sa halip na mag-install ng mga package sa loob ng mga cell ng pagsusuri.
 
-```python
-pip install pywaffle
-```
-
-Pumili ng segment ng iyong datos upang i-group:
+Pumili ng bahagi ng datos na pagpapangkatin:
 
 ```python
-capcolor=mushrooms.groupby(['cap-color']).count()
+capcolor=mushrooms.groupby('cap-color', observed=True).count()
 capcolor
 ```
 
-Gumawa ng waffle chart sa pamamagitan ng paggawa ng mga label at pagkatapos ay i-group ang iyong datos:
+Gumawa ng waffle chart sa pamamagitan ng paglikha ng mga label at pagkatapos ay pagpapangkat ng datos:
 
 ```python
-import pandas as pd
-import matplotlib.pyplot as plt
+import numpy as np
 from pywaffle import Waffle
-  
-data ={'color': ['brown', 'buff', 'cinnamon', 'green', 'pink', 'purple', 'red', 'white', 'yellow'],
-    'amount': capcolor['class']
-     }
-  
-df = pd.DataFrame(data)
-  
+
+quotas = capcolor['class'] / capcolor['class'].sum() * 1000
+waffle_counts = np.floor(quotas).astype(int)
+remainder = 1000 - waffle_counts.sum()
+largest = (quotas - waffle_counts).sort_values(ascending=False, kind='stable').index[:remainder]
+waffle_counts.loc[largest] += 1
+palette = {'Brown': 'brown', 'Buff': 'tan', 'Cinnamon': 'maroon', 'Green': 'green',
+           'Pink': 'pink', 'Purple': 'purple', 'Red': 'red', 'White': 'whitesmoke', 'Yellow': 'yellow'}
 fig = plt.figure(
-    FigureClass = Waffle,
-    rows = 100,
-    values = df.amount,
-    labels = list(df.color),
-    figsize = (30,30),
-    colors=["brown", "tan", "maroon", "green", "pink", "purple", "red", "whitesmoke", "yellow"],
+    FigureClass=Waffle, rows=20, columns=50,
+    values=waffle_counts.to_dict(), labels=list(waffle_counts.index),
+    figsize=(12, 6), colors=[palette[name] for name in waffle_counts.index],
+    legend={'loc': 'upper left', 'bbox_to_anchor': (1.02, 1)},
+    title={'label': 'Mushroom cap colors — each tile ≈ 0.1%'},
 )
 ```
 
-Gamit ang waffle chart, makikita mo nang malinaw ang proporsyon ng mga kulay ng mushroom cap sa dataset na ito. Nakakatuwa, maraming green-capped mushrooms!
+Kumakatawan ang bawat isa sa 1,000 tile sa humigit-kumulang 0.1% ng mga obserbasyon. Tinitiyak ng pag-round down sa eksaktong mga quota at pagtatalaga ng natitirang mga tile sa pinakamalalaking desimal na tira na eksaktong 1,000 ang kabuuan; mas mababa sa isang tile ang diperensiya ng bawat kategorya sa eksaktong bahagi nito. Magkakatugma ang mga label at kulay sa iisang index ng kategorya, kaya hindi maaaring hindi namamalayang magkahiwalay ang mga ito. Para sa pagsusuri ang mga kathang-isip na sample na ito, hindi kailanman gabay sa pagtukoy kung nakakain ang kabute.
 
-![waffle chart](../../../../3-Data-Visualization/11-visualization-proportions/images/waffle.png)
+![waffle chart](../../../../translated_images/tl/waffle.5455dbae4ccf17d5.webp)
 
-✅ Sinusuportahan ng Pywaffle ang mga icon sa loob ng mga chart na gumagamit ng anumang icon na available sa [Font Awesome](https://fontawesome.com/). Mag-eksperimento upang lumikha ng mas kawili-wiling waffle chart gamit ang mga icon sa halip na mga square.
+✅ Sinusuportahan din ng PyWaffle ang mga icon mula sa nakapaloob nitong mga mapagkukunan ng Font Awesome; nakadepende sa naka-install na bersyon kung aling mga icon ang magagamit. Kung susubukan mo ang mga icon, panatilihing magkakapareho ang laki ng mga ito at magbigay ng mga bilang o porsiyento sa teksto sa halip na umasa lamang sa kulay.
 
-Sa araling ito, natutunan mo ang tatlong paraan upang ipakita ang proporsyon. Una, kailangan mong i-group ang iyong datos sa mga kategorya at pagkatapos ay magdesisyon kung alin ang pinakamahusay na paraan upang ipakita ang datos - pie, donut, o waffle. Lahat ay masarap at nagbibigay-kasiyahan sa user sa isang instant snapshot ng dataset.
+Nasubukan mo na ang tatlong paraan ng pagpapakita ng mga bahagi ng kabuuan. Bago pumili ng isa, tiyaking hindi nagsasapawan ang mga kategorya at kapag pinagsama ang mga bilang ng mga ito ay katumbas ng nakasaad na kabuuan. Panatilihing madaling makuha ang mga eksaktong bilang at gumamit ng bar chart kapag mas mahalaga ang eksaktong paghahambing kaysa sa pagpapakita ng mga bahagi ng kabuuan.
 
 ## 🚀 Hamon
 
-Subukang muling likhain ang mga masarap na chart na ito sa [Charticulator](https://charticulator.com).
+Gamitin ang Matplotlib para paghambingin ang bilang ng parehong mga kategorya sa pie chart at bar chart. Panatilihing magkakatugma ang mga label at kulay ng kategorya, at ipaliwanag kung aling chart ang nagpapadali sa paghahambing ng maliliit na pagkakaiba.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/21)
+## [Pagsusulit pagkatapos ng leksiyon](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-## Review at Pag-aaral ng Sarili
+## Pagbabalik-aral at sariling pag-aaral
 
-Minsan hindi halata kung kailan gagamit ng pie, donut, o waffle chart. Narito ang ilang artikulo na maaaring basahin tungkol sa paksang ito:
+Minsan, hindi agad malinaw kung kailan gagamit ng pie, donut, o waffle chart. Narito ang ilang artikulong mababasa tungkol dito:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -184,13 +190,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Mag-research upang makahanap ng higit pang impormasyon tungkol sa mahirap na desisyong ito.
+Magsaliksik pa para makahanap ng karagdagang impormasyon tungkol sa mahirap na pagpapasyang ito.
 
-## Takdang-Aralin
+## Takdang-aralin
 
 [Subukan ito sa Excel](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

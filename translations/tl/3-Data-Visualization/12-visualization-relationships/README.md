@@ -1,24 +1,24 @@
-# Pagpapakita ng Relasyon: Lahat Tungkol sa Pulot 🍯
+# Pagpapakita sa mga Ugnayan: Lahat Tungkol sa Pulot 🍯
 
 |![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Pagpapakita ng Relasyon - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+|Pagpapakita sa mga Ugnayan – _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
 
-Sa pagpapatuloy ng ating pananaliksik na nakatuon sa kalikasan, tuklasin natin ang mga kawili-wiling paraan ng pagpapakita ng relasyon sa pagitan ng iba't ibang uri ng pulot, batay sa dataset mula sa [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php).
+Bilang pagpapatuloy ng mga halimbawang nakatuon sa kalikasan, tuklasin ang mga ugnayan ng produksyon ng pulot, dami ng kolonya, ani, at presyo gamit ang dataset na nagmula sa [Kagawaran ng Agrikultura ng Estados Unidos](https://www.nass.usda.gov/About_NASS/index.php). Mga estado at taon ang inilalarawan ng mga row, hindi mga uri ng pulot.
 
-Ang dataset na ito, na may humigit-kumulang 600 item, ay nagpapakita ng produksyon ng pulot sa maraming estado sa U.S. Halimbawa, maaari mong tingnan ang bilang ng mga kolonya, ani bawat kolonya, kabuuang produksyon, imbentaryo, presyo bawat libra, at halaga ng pulot na ginawa sa isang partikular na estado mula 1998-2012, na may isang row bawat taon para sa bawat estado.
+Ang makasaysayang dataset na ito ay may 626 obserbasyon mula sa 44 na estado ng U.S. noong 1998–2012, na may isang row para sa bawat estado at taon na nag-ulat ng datos/. Nag-iiba-iba ang saklaw ng datos sa bawat taon. Mga nominal na USD kada libra ang mga presyo (hindi isinaayos ayon sa implasyon); sinusukat ang produksyon sa libra at ang ani sa libra kada kolonya. Maaaring magpakita ng mga ugnayan ang mga obserbasyong ito, pero hindi nito mapatutunayan kung ano ang sanhi ng mga pagbabago sa kalusugan ng mga bubuyog o mailalarawan ang mga kondisyon sa kasalukuyan.
 
-Magiging kawili-wiling ipakita ang relasyon sa pagitan ng produksyon ng isang estado bawat taon at, halimbawa, ang presyo ng pulot sa estado na iyon. Bilang alternatibo, maaari mong ipakita ang relasyon sa pagitan ng ani ng pulot bawat kolonya sa iba't ibang estado. Ang saklaw ng taon na ito ay sumasaklaw sa mapaminsalang 'CCD' o 'Colony Collapse Disorder' na unang nakita noong 2006 (http://npic.orst.edu/envir/ccd.html), kaya't ito ay isang makabuluhang dataset na pag-aralan. 🐝
+Maaari mong alamin kung paano nag-iiba ang produksyon at presyo sa loob ng isang estado, o ihambing ang ani kada kolonya sa iba't ibang estado. Nagkakapatong ang panahong ito at ang mga ulat tungkol sa [colony collapse disorder](https://npic.orst.edu/envir/ccd.html), pero walang direktang sukat ang dataset na ito tungkol sa karamdamang iyon, mga sakit, o kalusugan ng mga indibidwal na bubuyog.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/22)
+## [Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-Sa araling ito, maaari mong gamitin ang Seaborn, na ginamit mo na dati, bilang isang mahusay na library para ipakita ang relasyon sa pagitan ng mga variable. Partikular na kawili-wili ang paggamit ng `relplot` function ng Seaborn na nagbibigay-daan sa scatter plots at line plots upang mabilis na ipakita ang '[statistical relationships](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)', na tumutulong sa data scientist na mas maunawaan kung paano nauugnay ang mga variable sa isa't isa.
+Sa leksiyong ito, maaari mong gamitin ang Seaborn, na nagamit mo na dati, bilang mahusay na aklatan para mailarawan ang mga ugnayan ng mga baryabol. Partikular na kapaki-pakinabang ang paggamit ng `relplot` function na nagbibigay-daan sa mabilis na paglikha ng mga scatter plot at line plot upang mailarawan ang “[mga ugnayang estadistikal](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)”, na tumutulong sa data scientist na higit na maunawaan kung paano nagkakaugnay ang mga baryabol.
 
-## Scatterplots
+## Mga scatterplot
 
-Gumamit ng scatterplot upang ipakita kung paano nagbago ang presyo ng pulot, taon-taon, sa bawat estado. Ang Seaborn, gamit ang `relplot`, ay maginhawang naggugrupo ng data ng estado at nagpapakita ng mga data point para sa parehong categorical at numeric na data.
+Gumamit ng scatterplot upang ipakita kung paano nagbago ang presyo ng pulot sa bawat estado, taon-taon. Gamit ang `relplot`ng Seaborn, maginhawang pinagsasama-sama ang datos ng mga estado at ipinapakita ang mga data point para sa parehong kategorya at numerikong datos. 
 
-Magsimula tayo sa pag-import ng data at Seaborn:
+Magsimula tayo sa pag-import ng datos at Seaborn:
 
 ```python
 import pandas as pd
@@ -27,9 +27,10 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-Mapapansin mo na ang data ng pulot ay may ilang kawili-wiling mga column, kabilang ang taon at presyo bawat libra. Tuklasin natin ang data na ito, na naka-grupo ayon sa estado ng U.S.:
 
-| estado | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+Mapapansin mong may ilang kawili-wiling column ang datos tungkol sa pulot, kabilang ang taon at presyo kada libra. Suriin natin ang datos na ito, na pinagsama-sama ayon sa estado sa U.S.:
+
+| estado | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | taon |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -37,25 +38,28 @@ Mapapansin mo na ang data ng pulot ay may ilang kawili-wiling mga column, kabila
 | CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 
-Gumawa ng basic scatterplot upang ipakita ang relasyon sa pagitan ng presyo bawat libra ng pulot at ng estado kung saan ito nagmula. Gawing sapat na mataas ang `y` axis upang maipakita ang lahat ng estado:
+
+Gumawa ng payak na scatterplot upang ipakita ang ugnayan ng presyo kada libra ng pulot at ng estadong pinagmulan nito sa U.S. Gawing sapat ang taas ng `y` axis upang maipakita ang lahat ng estado:
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
+
 ![scatterplot 1](../../../../translated_images/tl/scatter1.5e1aa5fd6706c5d1.webp)
 
-Ngayon, ipakita ang parehong data gamit ang isang honey color scheme upang ipakita kung paano nagbabago ang presyo sa paglipas ng mga taon. Magagawa mo ito sa pamamagitan ng pagdaragdag ng 'hue' parameter upang ipakita ang pagbabago, taon-taon:
+Ngayon, ipakita ang parehong datos gamit ang paleta ng kulay-pulot upang ipakita kung paano nagbabago ang presyo sa paglipas ng mga taon. Magagawa mo ito sa pamamagitan ng pagdaragdag ng parameter na 'hue' upang ipakita ang pagbabago taon-taon:
 
-> ✅ Alamin ang higit pa tungkol sa [mga color palettes na maaari mong gamitin sa Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html) - subukan ang isang magandang rainbow color scheme!
+> ✅ Para sa mga nakaayos na halaga gaya ng taon, pumili ng sunod-sunod na paleta na may malinaw na paglipat mula maliwanag tungo sa madilim. Tingnan ang [gabay sa mga paleta ng kulay ng Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html). Panatilihin ang legend at magbigay ng alternatibong talahanayan; hindi naa-access ng lahat ng mambabasa ang impormasyong kulay lang ang gamit.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
+
 ![scatterplot 2](../../../../translated_images/tl/scatter2.c0041a58621ca702.webp)
 
-Sa pagbabago ng color scheme na ito, makikita mo na malinaw na may malakas na pagtaas sa paglipas ng mga taon sa presyo ng pulot bawat libra. Sa katunayan, kung titingnan mo ang isang sample set sa data upang i-verify (pumili ng isang partikular na estado, Arizona halimbawa) makikita mo ang pattern ng pagtaas ng presyo taon-taon, na may ilang mga eksepsyon:
+Suriin ang aktuwal na mga halaga ng isang estado sa halip na umasa lamang sa mga kulay. Mas mataas ang nominal na presyo sa Arizona sa dulo ng panahong ito kaysa sa simula, pero hindi ito tumataas taun-taon:
 
-| estado | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+| estado | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | taon |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -73,51 +77,56 @@ Sa pagbabago ng color scheme na ito, makikita mo na malinaw na may malakas na pa
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Isa pang paraan upang ipakita ang progresyon na ito ay ang paggamit ng laki, sa halip na kulay. Para sa mga gumagamit na may colorblindness, maaaring mas magandang opsyon ito. I-edit ang iyong visualization upang ipakita ang pagtaas ng presyo sa pamamagitan ng pagtaas ng circumference ng mga tuldok:
+
+Ang isa pang paraan ng pag-encode sa taon ay laki ng tuldok sa halip na kulay. Ipinapakita ng mas malalaking tuldok ang mas huling mga taon, hindi ang mas mataas na presyo; ipinapakita pa rin ng pahalang na posisyon ang presyo. Makakatulong ang legend ng laki upang maiba ng mga mambabasa ang dalawang encoding:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
-Makikita mo ang unti-unting pagtaas ng laki ng mga tuldok.
+
+Makikita mong unti-unting lumalaki ang mga tuldok.
 
 ![scatterplot 3](../../../../translated_images/tl/scatter3.3c160a3d1dcb36b3.webp)
 
-Ito ba ay simpleng kaso ng supply at demand? Dahil sa mga salik tulad ng pagbabago ng klima at colony collapse, mas kaunti ba ang pulot na magagamit para bilhin taon-taon, kaya't tumataas ang presyo?
+Makatutulong ba ang mga pagbabago sa produksyon upang maipaliwanag ang mga padron ng presyo? Isa itong tanong na dapat siyasatin, hindi isang konklusyon. Hindi kayang paghiwa-hiwalayin ng mga rekord na ito lamang ang mga epekto ng suplay, demand, implasyon, pagbabago sa pag-uulat, o kapaligiran. Magsimula sa paghahambing ng mga buod kada taon.
 
-Upang matuklasan ang ugnayan sa pagitan ng ilang mga variable sa dataset na ito, tuklasin natin ang ilang line charts.
+## Mga line chart
 
-## Line charts
-
-Tanong: May malinaw bang pagtaas sa presyo ng pulot bawat libra taon-taon? Pinakamadaling matuklasan ito sa pamamagitan ng paggawa ng isang simpleng line chart:
+Tanong: May malinaw bang pagtaas sa presyo ng pulot kada libra taon-taon? Pinakamadali itong malaman sa paggawa ng iisang line chart:
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
-Sagot: Oo, na may ilang mga eksepsyon sa paligid ng taong 2003:
+
+Karaniwang tumataas ang karaniwang presyo ng mga estado sa kabuuan ng panahong ito, pero hindi ito tumataas bawat taon. Halimbawa, tumataas ito mula sa humigit-kumulang $1.37/kada libra noong 2002 hanggang $1.49/kada libra noong 2003, pagkatapos ay bumababa sa $1.28/kada libra noong 2004. Nagbabago rin ang bilang ng mga estadong nag-ulat ng datos mula 44 tungo sa 41 noong 2004.
 
 ![line chart 1](../../../../translated_images/tl/line1.f36eb465229a3b1f.webp)
 
-✅ Dahil ang Seaborn ay nag-a-aggregate ng data sa isang linya, ipinapakita nito "ang maramihang sukat sa bawat x value sa pamamagitan ng pag-plot ng mean at ang 95% confidence interval sa paligid ng mean". [Source](https://seaborn.pydata.org/tutorial/relational.html). Ang time-consuming na behavior na ito ay maaaring i-disable sa pamamagitan ng pagdaragdag ng `ci=None`.
+✅ Tahasan nating pinagsasama-sama ang datos bago ito iguhit: `mean_price` ang hindi tinitimbang na karaniwang presyo ng mga estadong nag-ulat ng datos, hindi ang presyong pambansa na tinimbang ayon sa produksyon. `totalprod` at `numcol` ay mga kabuuan mula sa mga estadong nag-ulat ng datos. `yieldpercol` ang kabuuang produksyon na hinati sa kabuuang bilang ng mga kolonya (ani na tinimbang ayon sa bilang ng kolonya). `estimator=None, errorbar=None` upang maiwasan ang pangalawang pagsasama-sama o bootstrap confidence band. Hindi maipapakita ng pagitan sa paligid ng karaniwang halaga ng mga estado ang kawalang-katiyakan ng pambansang kabuuan. Tingnan ang [tutorial ng Seaborn tungkol sa mga ugnayan](https://seaborn.pydata.org/tutorial/relational.html).
 
-Tanong: Sa 2003, makikita rin ba natin ang pagtaas sa supply ng pulot? Paano kung tingnan mo ang kabuuang produksyon taon-taon?
+Tumaas ba o bumaba ang produksyon ng pulot ng mga estadong nag-ulat mula 2002 hanggang 2003? Ihambing ang mga kabuuan kada taon:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
 ![line chart 2](../../../../translated_images/tl/line2.a5b3493dc01058af.webp)
 
-Sagot: Hindi talaga. Kung titingnan mo ang kabuuang produksyon, tila ito ay tumaas sa partikular na taon, kahit na sa pangkalahatan ang dami ng pulot na ginagawa ay bumababa sa mga taong ito.
+Tumaas ang produksyon mula 171,265,000 lb noong 2002 tungo sa 181,372,000 lb noong 2003, kung saan 44 na estado ang nag-ulat sa parehong taon. Parehong tumaas ang produksyon at karaniwang presyo ng mga estado sa panahong iyon; hindi inilalarawan ng payak na paliwanag na “nagdudulot ng mas mataas na presyo ang mas mababang produksyon” ang paghahambing na ito.
 
-Tanong: Sa kasong iyon, ano kaya ang sanhi ng pagtaas ng presyo ng pulot sa paligid ng 2003?
+Hindi natutukoy ng paghahambing na ito ang sanhi ng pagbabago sa presyo. Susunod, suriin ang mga obserbasyon sa antas ng estado upang makita kung aling mga padron ang natatakpan ng mga taunang kabuuan.
 
-Upang matuklasan ito, maaari kang mag-explore ng facet grid.
+## Mga facet grid
 
-## Facet grids
+Ang **facet grid** ay inuulit ang parehong chart sa magkakahiwalay na panel para sa mga pangkat ng obserbasyon. Dito, ipinapakita ng bawat panel ang isang taon gamit ang parehong mga baryabol at iskala sa mga axis, kaya mas madaling paghambingin ang mga ito. Marami na ang labinlimang panel para sa mga taon: iwasang hatiin ayon sa estado at taon nang sabay maliban kung masusundan pa rin ng mga mambabasa ang resulta.
 
-Ang facet grids ay kumukuha ng isang aspeto ng iyong dataset (sa ating kaso, maaari mong piliin ang 'year' upang maiwasan ang sobrang dami ng facets). Ang Seaborn ay maaaring gumawa ng plot para sa bawat isa sa mga facets ng iyong napiling x at y coordinates para sa mas madaling visual na paghahambing. Kapansin-pansin ba ang 2003 sa ganitong uri ng paghahambing?
-
-Gumawa ng facet grid sa pamamagitan ng patuloy na paggamit ng `relplot` tulad ng inirerekomenda ng [Seaborn's documentation](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid).
+Gumawa ng facet grid sa pamamagitan ng patuloy na paggamit ng `relplot` gaya ng inirerekomenda ng [dokumentasyon ng Seaborn](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,56 +134,58 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-Sa visualization na ito, maaari mong ihambing ang ani bawat kolonya at bilang ng mga kolonya taon-taon, magkatabi na may wrap na nakatakda sa 3 para sa mga column:
+
+Ang bawat punto ay obserbasyon ng isang estado/at taon. Huwag pagdugtungin ng linya ang magkakaibang estado: wala silang likas na pagkakasunod-sunod sa axis na ito. Ihambing ang ani at bilang ng kolonya sa bawat taon, na may tatlong facet bawat hanay:
 
 ![facet grid](../../../../translated_images/tl/facet.6a34851dcd540050.webp)
 
-Para sa dataset na ito, walang partikular na kapansin-pansin tungkol sa bilang ng mga kolonya at kanilang ani, taon-taon at estado sa estado. Mayroon bang ibang paraan upang tingnan ang paghahanap ng ugnayan sa pagitan ng dalawang variable na ito?
+Hanapin ang mga estadong may di-pangkaraniwang dami ng kolonya o ani, at beripikahin sa talahanayan ang anumang puntong nais siyasatin. Hindi pinatutunayan ng magkakahawig na panel na hindi nagbago ang mga kondisyon.
 
-## Dual-line Plots
+## Mga chart na may dalawang linya
 
-Subukan ang isang multiline plot sa pamamagitan ng pag-overlay ng dalawang lineplots sa ibabaw ng isa't isa, gamit ang `despine` ng Seaborn upang alisin ang kanilang top at right spines, at gamit ang `ax.twinx` [mula sa Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Ang Twinx ay nagbibigay-daan sa isang chart na magbahagi ng x axis at magpakita ng dalawang y axes. Kaya, ipakita ang ani bawat kolonya at bilang ng mga kolonya, na naka-overlay:
+Ang **line chart na may dalawang axis** ay gumagamit ng iisang pahalang na axis ngunit may magkahiwalay na iskala sa patayong axis para sa bawat serye. Ang [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) ng Matplotlib ay nagbibigay-daan sa paghahambing ng kabuuang bilang ng kolonya at ani kada kolonya, na may magkaibang yunit. Basahin ang bawat linya gamit ang sarili nitong axis na may label:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
-![superimposed plots](../../../../translated_images/tl/dual-line.a4c28ce659603fab.webp)
 
-Habang walang kapansin-pansin sa mata sa paligid ng taong 2003, pinapayagan tayo nitong tapusin ang araling ito sa isang mas masayang tala: habang may pangkalahatang pagbaba sa bilang ng mga kolonya, ang bilang ng mga kolonya ay nagiging matatag kahit na ang kanilang ani bawat kolonya ay bumababa.
+![mga nakapatong na plot](../../../../translated_images/tl/dual-line.a4c28ce659603fab.webp)
 
-Go, bees, go!
+Magkakahiwalay ang mga iskala ng dalawang axis: hindi nangangahulugan ng magkapantay na halaga o sanhi ang pagkakasalubong ng mga linya. Subukan ang magkahiwalay at patayong magkatapat na chart bilang alternatibong mas madaling unawain. Ipinapakita ng mga makasaysayang larawan sa itaas ang mga naunang bersyon; ipinapakita naman ngayon ng mga halimbawang maaaring patakbuhin ang tahasang mga kabuuan ng mga estadong nag-ulat, tinimbang na ani, at mga scatter facet. Unawain lamang ang panahong 1998–2012 at tingnan kung may pagbabago sa `annual['states']` saklaw ng datos.
+
+Sige, mga bubuyog, sige!
 
 🐝❤️
+
 ## 🚀 Hamon
 
-Sa araling ito, natutunan mo ang higit pa tungkol sa iba pang gamit ng scatterplots at line grids, kabilang ang facet grids. Hamunin ang iyong sarili na gumawa ng facet grid gamit ang ibang dataset, marahil isa na ginamit mo bago ang mga araling ito. Pansinin kung gaano katagal ang paggawa nito at kung paano mo kailangang maging maingat sa dami ng grids na kailangang iguhit gamit ang mga teknik na ito.
+Sa leksiyong ito, higit mong natutuhan ang iba pang gamit ng mga scatterplot at line grid, kabilang ang mga facet grid. Hamunin ang sarili na gumawa ng facet grid gamit ang ibang dataset, marahil ay dataset na ginamit mo bago ang mga leksiyong ito. Pansinin kung gaano katagal gawin ang mga ito at kung bakit kailangang pag-isipang mabuti kung ilang grid ang iguguhit gamit ang mga paraang ito.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/23)
+## [Pagsusulit pagkatapos ng leksiyon](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## Review & Self Study
+## Pagbabalik-aral at sariling pag-aaral
 
-Ang mga line plots ay maaaring simple o medyo kumplikado. Magbasa nang kaunti sa [Seaborn documentation](https://seaborn.pydata.org/generated/seaborn.lineplot.html) tungkol sa iba't ibang paraan kung paano mo ito mabubuo. Subukang pagandahin ang mga line charts na ginawa mo sa araling ito gamit ang iba pang mga pamamaraan na nakalista sa docs.
+Maaaring simple o masalimuot ang mga line plot. Magbasa pa sa [dokumentasyon ng Seaborn](https://seaborn.pydata.org/generated/seaborn.lineplot.html) tungkol sa iba't ibang paraang magagamit mo sa paggawa ng mga ito. Subukang pagandahin ang mga line chart na ginawa mo sa leksiyong ito gamit ang iba pang paraang nakalista sa dokumentasyon.
 
-## Assignment
+## Takdang-aralin
 
-[Dive into the beehive](assignment.md)
+[Sumisid sa pugad ng bubuyog](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang orihinal na wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,101 +1,101 @@
-# Paggamit ng Data: Relational Databases
+# Paggawa sa Datos: Mga Relasyonal na Database
 
-|![ Sketchnote ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/05-RelationalData.af50f5a3e50f7456.webp)|
+|![ Guhit-tala ni [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/tl/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
-| Paggamit ng Data: Relational Databases - _Sketchnote ni [@nitya](https://twitter.com/nitya)_ |
+| Paggawa sa Datos: Mga Relasyonal na Database - _Guhit-tala ni [@nitya](https://twitter.com/nitya)_ |
 
-Malamang na nakagamit ka na ng spreadsheet noon upang mag-imbak ng impormasyon. Mayroon kang hanay ng mga row at column, kung saan ang mga row ay naglalaman ng impormasyon (o data), at ang mga column ay naglalarawan ng impormasyon (minsan tinatawag na metadata). Ang relational database ay binuo sa pangunahing prinsipyong ito ng mga column at row sa mga talahanayan, na nagpapahintulot sa iyo na magkaroon ng impormasyon na nakakalat sa maraming talahanayan. Pinapayagan ka nitong magtrabaho sa mas kumplikadong data, maiwasan ang pag-uulit, at magkaroon ng kakayahang umangkop sa paraan ng pag-explore ng data. Tuklasin natin ang mga konsepto ng isang relational database.
+Malamang na gumamit ka na noon ng spreadsheet para mag-imbak ng impormasyon. Mayroon itong hanay ng mga row at column, kung saan nilalaman ng mga row ang impormasyon (o datos), at inilalarawan ng mga column ang impormasyon (na kung minsan ay tinatawag na metadata). Nakabatay ang relasyonal na database sa pangunahing prinsipyong ito ng mga column at row sa mga talahanayan, na nagbibigay-daan para maikalat ang impormasyon sa maraming talahanayan. Dahil dito, makakagawa ka gamit ang mas masalimuot na datos, makakaiwas sa pagdodoble, at magkakaroon ng kalayaan sa paraan ng pagsusuri mo sa datos. Tuklasin natin ang mga konsepto ng relasyonal na database.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/8)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ds/quiz/8)
 
-## Nagsisimula ito sa mga talahanayan
+## Nagsisimula ang lahat sa mga talahanayan
 
-Ang relational database ay may sentro nitong mga talahanayan. Katulad ng sa spreadsheet, ang isang talahanayan ay koleksyon ng mga column at row. Ang row ay naglalaman ng data o impormasyon na nais nating gamitin, tulad ng pangalan ng isang lungsod o ang dami ng ulan. Ang mga column ay naglalarawan ng data na kanilang iniimbak.
+Nasa ubod ng relasyonal na database ang mga talahanayan. Gaya ng spreadsheet, koleksiyon ng mga column at row ang isang talahanayan. Nasa row ang datos o impormasyong nais nating gamitin, gaya ng pangalan ng lungsod o dami ng ulan. Inilalarawan naman ng mga column ang datos na iniimbak ng mga ito.
 
-Magsimula tayo sa paglikha ng isang talahanayan upang mag-imbak ng impormasyon tungkol sa mga lungsod. Maaaring magsimula tayo sa kanilang pangalan at bansa. Maaari mo itong iimbak sa isang talahanayan tulad ng sumusunod:
+Simulan natin ang pagsusuri sa pamamagitan ng paggawa ng talahanayan para mag-imbak ng impormasyon tungkol sa mga lungsod. Maaari tayong magsimula sa pangalan at bansa ng mga ito. Maaari mo itong iimbak sa talahanayan gaya ng sumusunod:
 
-| Lungsod  | Bansa         |
+| Lungsod     | Bansa       |
 | -------- | ------------- |
 | Tokyo    | Japan         |
-| Atlanta  | United States |
+| Atlanta  | Estados Unidos |
 | Auckland | New Zealand   |
 
-Pansinin ang mga pangalan ng column na **lungsod**, **bansa** at **populasyon** na naglalarawan ng data na iniimbak, at bawat row ay may impormasyon tungkol sa isang lungsod.
+Pansinin na inilalarawan ng mga pangalan ng column na **Lungsod** at **Bansa** ang iniimbak na datos, at naglalaman ang bawat row ng impormasyon tungkol sa isang lungsod.
 
-## Mga kakulangan ng isang talahanayan lamang
+## Mga limitasyon ng paggamit ng iisang talahanayan
 
-Malamang na pamilyar sa iyo ang talahanayan sa itaas. Magsimula tayong magdagdag ng karagdagang data sa ating lumalaking database - taunang dami ng ulan (sa millimeters). Tututukan natin ang mga taon 2018, 2019 at 2020. Kung idaragdag natin ito para sa Tokyo, maaaring ganito ang itsura:
+Malamang na pamilyar sa iyo ang talahanayan sa itaas. Magdagdag tayo ng iba pang datos sa ating lumalaking database — ang taunang dami ng ulan (sa milimetro). Tututukan natin ang mga taong 2018, 2019 at 2020. Kung idaragdag natin ito para sa Tokyo, maaaring ganito ang hitsura nito:
 
-| Lungsod | Bansa | Taon | Dami  |
-| ------- | ----- | ---- | ----- |
-| Tokyo   | Japan | 2020 | 1690  |
-| Tokyo   | Japan | 2019 | 1874  |
-| Tokyo   | Japan | 2018 | 1445  |
+| Lungsod  | Bansa | Taon | Dami |
+| ----- | ------- | ---- | ------ |
+| Tokyo | Japan   | 2020 | 1690   |
+| Tokyo | Japan   | 2019 | 1874   |
+| Tokyo | Japan   | 2018 | 1445   |
 
-Ano ang napapansin mo tungkol sa ating talahanayan? Maaaring mapansin mo na inuulit natin ang pangalan at bansa ng lungsod nang paulit-ulit. Maaari itong kumain ng maraming imbakan, at hindi naman kailangan na magkaroon ng maraming kopya nito. Pagkatapos ng lahat, iisa lang ang pangalan ng Tokyo na interesado tayo.
+Ano ang napapansin mo sa talahanayan natin? Maaaring napansin mong paulit-ulit nating inilalagay ang pangalan at bansa ng lungsod. Maaari itong kumonsumo ng malaking espasyo sa imbakan, at hindi naman kailangan ang pagkakaroon ng maraming kopya. Tutal, iisa lang ang pangalang kailangan natin para sa Tokyo.
 
-Sige, subukan natin ang iba pa. Magdagdag tayo ng mga bagong column para sa bawat taon:
+Sige, subukan naman natin ang ibang paraan. Magdagdag tayo ng bagong column para sa bawat taon:
 
-| Lungsod  | Bansa         | 2018 | 2019 | 2020 |
+| Lungsod     | Bansa       | 2018 | 2019 | 2020 |
 | -------- | ------------- | ---- | ---- | ---- |
 | Tokyo    | Japan         | 1445 | 1874 | 1690 |
-| Atlanta  | United States | 1779 | 1111 | 1683 |
+| Atlanta  | Estados Unidos | 1779 | 1111 | 1683 |
 | Auckland | New Zealand   | 1386 | 942  | 1176 |
 
-Bagaman naiiwasan nito ang pag-uulit ng mga row, nagdudulot ito ng ilang iba pang hamon. Kailangan nating baguhin ang istruktura ng ating talahanayan sa tuwing may bagong taon. Bukod pa rito, habang lumalaki ang data natin, ang pagkakaroon ng mga taon bilang mga column ay magpapahirap sa pagkuha at pagkalkula ng mga halaga.
+Bagaman iniiwasan nito ang pag-uulit ng mga row, nagdudulot naman ito ng ilang hamon. Kakailanganin nating baguhin ang estruktura ng talahanayan tuwing may bagong taon. Bukod pa rito, habang dumarami ang datos natin, mas hihirap kunin at kalkulahin ang mga halaga kung mga column ang mga taon.
 
-Ito ang dahilan kung bakit kailangan natin ng maraming talahanayan at mga relasyon. Sa pamamagitan ng paghahati-hati ng data, maiiwasan natin ang pag-uulit at magkakaroon tayo ng mas maraming kakayahang umangkop sa paraan ng paggamit ng data.
+Kaya kailangan natin ng maraming talahanayan at ugnayan. Sa paghahati-hati ng datos, maiiwasan natin ang pagdodoble at magkakaroon tayo ng higit na kalayaan sa paggamit nito.
 
-## Mga konsepto ng mga relasyon
+## Mga konsepto ng mga ugnayan
 
-Balikan natin ang ating data at tukuyin kung paano natin nais hatiin ang mga bagay. Alam natin na nais nating iimbak ang pangalan at bansa para sa ating mga lungsod, kaya't ito ay malamang na pinakamahusay na ilagay sa isang talahanayan.
+Balikan natin ang datos at pag-isipan kung paano natin ito paghahatiin. Alam nating gusto nating iimbak ang pangalan at bansa ng mga lungsod, kaya pinakamainam na ilagay ang mga ito sa iisang talahanayan.
 
-| Lungsod  | Bansa         |
+| Lungsod     | Bansa       |
 | -------- | ------------- |
 | Tokyo    | Japan         |
-| Atlanta  | United States |
+| Atlanta  | Estados Unidos |
 | Auckland | New Zealand   |
 
-Ngunit bago tayo gumawa ng susunod na talahanayan, kailangan nating alamin kung paano i-referensiya ang bawat lungsod. Kailangan natin ng isang uri ng identifier, ID o (sa teknikal na termino ng database) isang primary key. Ang primary key ay isang halaga na ginagamit upang tukuyin ang isang partikular na row sa isang talahanayan. Bagaman maaari itong batay sa isang halaga mismo (maaari nating gamitin ang pangalan ng lungsod, halimbawa), dapat ito ay isang numero o ibang identifier. Ayaw nating magbago ang id dahil masisira nito ang relasyon. Sa karamihan ng mga kaso, ang primary key o id ay isang auto-generated na numero.
+Pero bago tayo gumawa ng susunod na talahanayan, kailangan nating malaman kung paano tutukuyin ang bawat lungsod. Kailangan natin ng uri ng pantukoy, ID o (sa teknikal na pananalita ng database) pangunahing susi. Halaga ang pangunahing susi na ginagamit para tukuyin ang isang partikular na row sa talahanayan. Bagaman maaari itong ibatay sa mismong isang halaga (halimbawa, maaari nating gamitin ang pangalan ng lungsod), halos palagi itong dapat na numero o ibang pantukoy. Ayaw nating magbago ang ID dahil masisira nito ang ugnayan. Sa karamihan ng mga kaso, awtomatikong binubuong numero ang pangunahing susi o ID.
 
-> ✅ Ang Primary key ay madalas pinaikling PK
+> ✅ Madalas paikliin ang primary key bilang PK
 
-### lungsod
+### mga lungsod
 
-| city_id | Lungsod  | Bansa         |
+| city_id | Lungsod     | Bansa       |
 | ------- | -------- | ------------- |
 | 1       | Tokyo    | Japan         |
-| 2       | Atlanta  | United States |
+| 2       | Atlanta  | Estados Unidos |
 | 3       | Auckland | New Zealand   |
 
-> ✅ Mapapansin mo na ginagamit natin ang mga terminong "id" at "primary key" nang palitan sa araling ito. Ang mga konsepto dito ay naaangkop sa DataFrames, na iyong tatalakayin sa hinaharap. Hindi ginagamit ng DataFrames ang terminolohiyang "primary key", ngunit mapapansin mong kumikilos ito sa halos parehong paraan.
+> ✅ Sa mga talahanayang ito, bawat `city_id` ay pangunahing susi: dapat natatangi ito at hindi null. Hindi awtomatikong pangunahing susi ang index ng pandas DataFrame na ipakikilala sa susunod; pinapayagan ng pandas ang magkakaparehong label ng index maliban kung susuriin o paghihigpitan mo ang mga ito.
 
-Sa pagkakaroon ng ating lungsod na talahanayan, iimbak naman natin ang dami ng ulan. Sa halip na ulitin ang buong impormasyon tungkol sa lungsod, maaari nating gamitin ang id. Dapat din nating tiyakin na ang bagong likhang talahanayan ay may *id* na column, dahil lahat ng talahanayan ay dapat may id o primary key.
+Ngayong nagawa na natin ang talahanayan ng mga lungsod, iimbak naman natin ang dami ng ulan. Sa halip na ulitin ang buong paglalarawan ng bawat lungsod, maaari nating tukuyin ang ID nito. Dito, binibigyan natin ang bawat tala ng ulan ng `rainfall_id` pangunahing susi. Maaari ring binubuo ng ilang column ang pangunahing susi: para sa isang taunang sukat sa bawat lungsod, `(city_id, year)` maaaring natatanging kombinasyon ang gamitin.
 
-### dami ng ulan
+### ulan
 
-| rainfall_id | city_id | Taon | Dami  |
-| ----------- | ------- | ---- | ----- |
-| 1           | 1       | 2018 | 1445  |
-| 2           | 1       | 2019 | 1874  |
-| 3           | 1       | 2020 | 1690  |
-| 4           | 2       | 2018 | 1779  |
-| 5           | 2       | 2019 | 1111  |
-| 6           | 2       | 2020 | 1683  |
-| 7           | 3       | 2018 | 1386  |
-| 8           | 3       | 2019 | 942   |
-| 9           | 3       | 2020 | 1176  |
+| rainfall_id | city_id | Taon | Dami |
+| ----------- | ------- | ---- | ------ |
+| 1           | 1       | 2018 | 1445   |
+| 2           | 1       | 2019 | 1874   |
+| 3           | 1       | 2020 | 1690   |
+| 4           | 2       | 2018 | 1779   |
+| 5           | 2       | 2019 | 1111   |
+| 6           | 2       | 2020 | 1683   |
+| 7           | 3       | 2018 | 1386   |
+| 8           | 3       | 2019 | 942    |
+| 9           | 3       | 2020 | 1176   |
 
-Pansinin ang column na **city_id** sa loob ng bagong likhang **rainfall** na talahanayan. Ang column na ito ay naglalaman ng mga halaga na nagre-refer sa mga ID sa **lungsod** na talahanayan. Sa teknikal na termino ng relational data, ito ay tinatawag na **foreign key**; ito ay isang primary key mula sa ibang talahanayan. Maaari mo itong isipin bilang isang reference o pointer. Ang **city_id** 1 ay nagre-refer sa Tokyo.
+Pansinin ang **city_id** column sa bagong likhang **ulan** talahanayan. Naglalaman ang column na ito ng mga halagang tumutukoy sa mga ID sa **mga lungsod** talahanayan. Sa teknikal na pananalita ng relasyonal na datos, tinatawag itong **panlabas na susi**; pangunahing susi ito mula sa ibang talahanayan. Isipin na lamang ito bilang sanggunian o panturo. **city_id** Tumutukoy ang 1 sa Tokyo.
 
 > [!NOTE] 
-> Ang Foreign key ay madalas pinaikling FK
+> Madalas paikliin ang foreign key bilang FK
 
-## Pagkuha ng data
+## Pagkuha ng datos
 
-Sa paghahati ng data sa dalawang talahanayan, maaaring nagtatanong ka kung paano ito kukunin. Kung gumagamit tayo ng relational database tulad ng MySQL, SQL Server o Oracle, maaari nating gamitin ang isang wika na tinatawag na Structured Query Language o SQL. Ang SQL (minsan binibigkas na sequel) ay isang standard na wika na ginagamit upang kunin at baguhin ang data sa isang relational database.
+Ngayong pinaghiwalay na natin ang datos sa dalawang talahanayan, maaaring iniisip mo kung paano natin ito kukunin. Kung gumagamit tayo ng relasyonal na database gaya ng MySQL, SQL Server o Oracle, maaari tayong gumamit ng wikang tinatawag na Structured Query Language o SQL. Ang SQL (na kung minsan ay binibigkas na “sequel”) ay karaniwang wikang ginagamit para kumuha at magbago ng datos sa relasyonal na database.
 
-Upang kunin ang data, ginagamit mo ang utos na `SELECT`. Sa pinakapayak na anyo, **pinipili** mo ang mga column na nais mong makita **mula sa** talahanayan kung saan ito nakapaloob. Kung nais mo lamang ipakita ang mga pangalan ng mga lungsod, maaari mong gamitin ang sumusunod:
+Para kumuha ng datos, gamitin ang utos na `SELECT`. Sa pinakapayak na antas, **select** ang mga column na gusto mong makita **mula sa** talahanayang kinaroroonan ng mga ito. Kung pangalan lang ng mga lungsod ang gusto mong ipakita, maaari mong gamitin ang sumusunod:
 
 ```sql
 SELECT city
@@ -107,12 +107,12 @@ FROM cities;
 -- Auckland
 ```
 
-`SELECT` ay kung saan inililista mo ang mga column, at `FROM` ay kung saan inililista mo ang mga talahanayan.
+`SELECT` dito mo ililista ang mga column, at `FROM` dito mo ililista ang mga talahanayan.
 
 > [!NOTE] 
-> Ang syntax ng SQL ay hindi case-sensitive, ibig sabihin `select` at `SELECT` ay pareho ang ibig sabihin. Gayunpaman, depende sa uri ng database na ginagamit mo, maaaring case sensitive ang mga column at talahanayan. Dahil dito, pinakamainam na ituring ang lahat sa programming na case sensitive. Sa pagsulat ng mga SQL query, karaniwang convention ang paggamit ng mga keyword sa lahat ng malalaking titik.
+> Hindi sensitibo sa laki ng titik ang sintaks ng SQL, ibig sabihin, `select` at `SELECT` ay iisa ang kahulugan. Gayunpaman, maaaring sensitibo sa laki ng titik ang mga column at talahanayan depende sa uri ng database na ginagamit mo. Kaya pinakamainam na ituring na sensitibo sa laki ng titik ang lahat ng bagay sa programming. Karaniwang kaugalian sa pagsulat ng mga SQL query na gamiting malalaking titik ang lahat ng keyword.
 
-Ipinapakita ng query sa itaas ang lahat ng lungsod. Isipin natin na nais lamang nating ipakita ang mga lungsod sa New Zealand. Kailangan natin ng isang uri ng filter. Ang SQL keyword para dito ay `WHERE`, o "kung saan ang isang bagay ay totoo".
+Ipapakita ng query sa itaas ang lahat ng lungsod. Ipagpalagay nating mga lungsod lang sa New Zealand ang gusto nating ipakita. Kailangan natin ng paraan para mag-filter. Ang SQL keyword para rito ay `WHERE`, o “kung saan totoo ang isang bagay”.
 
 ```sql
 SELECT city
@@ -123,31 +123,35 @@ WHERE country = 'New Zealand';
 -- Auckland
 ```
 
-## Pagsasama-sama ng data
+## Mga layunin sa pagkatuto at mga kailangan muna
 
-Hanggang ngayon, kumuha tayo ng data mula sa isang talahanayan lamang. Ngayon nais nating pagsamahin ang data mula sa parehong **lungsod** at **rainfall**. Ginagawa ito sa pamamagitan ng *joining* ng mga ito. Epektibo kang gagawa ng isang ugnayan sa pagitan ng dalawang talahanayan, at itutugma ang mga halaga mula sa isang column ng bawat talahanayan.
+Gamit ang mga talahanayang ipinakilala sa itaas, pipili ka ng mga column, magfi-filter ng mga row at magsasama ng mga tala gamit ang mga susi. Hindi kailangan ng account o database server para sa babasahin. Para sa takdang-aralin, gamitin ang SQLite file na kasama sa pakete at isang lokal na SQLite client; ipinapaliwanag ng mga reference query ang inaasahang bilang at mga row na walang katugma.
 
-Sa ating halimbawa, itutugma natin ang column na **city_id** sa **rainfall** sa column na **city_id** sa **lungsod**. Itutugma nito ang halaga ng ulan sa kaukulang lungsod. Ang uri ng join na gagawin natin ay tinatawag na *inner* join, ibig sabihin kung may mga row na hindi tumutugma sa anumang bagay mula sa kabilang talahanayan, hindi ito ipapakita. Sa ating kaso, bawat lungsod ay may dami ng ulan, kaya lahat ay ipapakita.
+## Pagsasama ng datos
 
-Kunin natin ang dami ng ulan para sa 2019 para sa lahat ng ating mga lungsod.
+Hanggang ngayon, kumukuha tayo ng datos mula sa iisang talahanayan. Ngayon naman, gusto nating pagsamahin ang datos mula sa **mga lungsod** at **ulan**. Ginagawa ito sa pamamagitan ng *pagsasama* sa mga ito. Sa diwa, gagawa ka ng dugtungan sa pagitan ng dalawang talahanayan at itutugma ang mga halaga mula sa isang column ng bawat talahanayan.
 
-Gagawin natin ito sa mga hakbang. Ang unang hakbang ay pagsamahin ang data sa pamamagitan ng pagtukoy sa mga column para sa ugnayan - **city_id** tulad ng na-highlight kanina.
+Sa halimbawa natin, itutugma natin ang **city_id** column sa **ulan** sa **city_id** column sa **mga lungsod**. Itutugma nito ang halaga ng ulan sa katumbas nitong lungsod. Ang uri ng pagsasamang gagawin natin ay tinatawag na *panloob na* pagsasama, na nangangahulugang hindi ipapakita ang anumang row na walang katugma sa kabilang talahanayan. Sa kaso natin, may tala ng ulan para sa bawat lungsod, kaya ipapakita ang lahat.
+
+Kunin natin ang dami ng ulan noong 2019 para sa lahat ng lungsod.
+
+Gagawin natin ito nang sunod-sunod. Ang unang hakbang ay pagsamahin ang datos sa pamamagitan ng pagtukoy sa mga column na pagdurugtungin — **city_id** gaya ng itinampok kanina.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
-    INNER JOIN rainfall ON cities.city_id = rainfall.city_id
+    INNER JOIN rainfall ON cities.city_id = rainfall.city_id;
 ```
 
-Na-highlight natin ang dalawang column na gusto natin, at ang katotohanan na nais nating pagsamahin ang mga talahanayan sa pamamagitan ng **city_id**. Ngayon maaari nating idagdag ang `WHERE` na pahayag upang i-filter lamang ang taon 2019.
+Itinampok natin ang dalawang column na gusto natin, pati ang katotohanang gusto nating pagsamahin ang mga talahanayan gamit ang **city_id**. Ngayon, maaari na nating idagdag ang `WHERE` pahayag para salain at makuha lamang ang taong 2019.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
-WHERE rainfall.year = 2019
+WHERE rainfall.year = 2019;
 
 -- Output
 
@@ -160,31 +164,29 @@ WHERE rainfall.year = 2019
 
 ## Buod
 
-Ang mga relational database ay nakasentro sa paghahati ng impormasyon sa maraming talahanayan na pagkatapos ay pinagsasama-sama para sa pagpapakita at pagsusuri. Nagbibigay ito ng mataas na antas ng kakayahang umangkop upang magsagawa ng mga kalkulasyon at iba pang manipulasyon ng data. Nakita mo ang mga pangunahing konsepto ng isang relational database, at kung paano magsagawa ng join sa pagitan ng dalawang talahanayan.
+Nakabatay ang mga relasyonal na database sa paghahati ng impormasyon sa maraming talahanayan, na muling pinagsasama para maipakita at masuri. Nagbibigay ito ng malaking kalayaan sa pagkalkula at iba pang paraan ng pagbabago sa datos. Natutuhan mo na ang mga pangunahing konsepto ng relasyonal na database at kung paano pagsamahin ang dalawang talahanayan.
 
 ## 🚀 Hamon
 
-Maraming mga relational database ang makukuha sa internet. Maaari mong tuklasin ang data gamit ang mga kasanayang natutunan mo sa itaas.
+Maraming relasyonal na database ang makikita sa internet. Maaari mong tuklasin ang datos gamit ang mga kasanayang natutuhan mo sa itaas.
 
-## Post-Lecture Quiz
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ds/quiz/9)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/9)
+## Pagbabalik-aral at Sariling Pag-aaral
 
-## Review & Self Study
+May ilang mapagkukunan sa [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) para ipagpatuloy mo ang pagtuklas sa SQL at mga konsepto ng relasyonal na database
 
-Mayroong ilang mga mapagkukunan sa [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) para ipagpatuloy mo ang iyong pag-aaral tungkol sa SQL at mga konsepto ng relational database
+- [Ilarawan ang mga konsepto ng relasyonal na datos](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
+- [Magsimulang mag-query gamit ang Transact-SQL](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Bersyon ng SQL ang Transact-SQL)
+- [Nilalaman tungkol sa SQL sa Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
 
-- [Ilarawan ang mga konsepto ng relational data](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
-- [Magsimula sa Pag-query gamit ang Transact-SQL](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Ang Transact-SQL ay isang bersyon ng SQL)
-- [Nilalaman ng SQL sa Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
+## Takdang-aralin
 
-## Assignment
-
-[Pagpapakita ng data ng paliparan](assignment.md)
+[Pagpapakita ng datos ng paliparan](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Paalala**:
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat nagsusumikap kami para sa katumpakan, pakatandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o di-tumpak na impormasyon. Ang orihinal na dokumento sa kanyang sariling wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

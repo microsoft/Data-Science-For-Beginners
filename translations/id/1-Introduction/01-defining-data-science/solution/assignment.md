@@ -1,39 +1,20 @@
-# Tugas: Skenario Data Science
+# Referensi: Skenario Sains Data
 
-Dalam tugas pertama ini, kami meminta Anda untuk memikirkan beberapa proses atau masalah kehidupan nyata di berbagai domain masalah, dan bagaimana Anda dapat meningkatkannya menggunakan proses Data Science. Pikirkan hal-hal berikut:
+Ini adalah pendekatan yang mungkin, bukan instruksi untuk mengumpulkan data pribadi. Jawaban yang bermanfaat dimulai dengan sebuah pertanyaan dan hanya mengumpulkan data yang diperlukan untuk menjawabnya.
 
-1. Data apa yang dapat Anda kumpulkan?
-1. Bagaimana Anda akan mengumpulkannya?
-1. Bagaimana Anda akan menyimpan data tersebut? Seberapa besar kemungkinan data tersebut?
-1. Wawasan apa yang mungkin bisa Anda dapatkan dari data ini? Keputusan apa yang dapat kita ambil berdasarkan data tersebut?
+| Ranah | Pertanyaan dan data minimum | Pengumpulan dan penyimpanan | Wawasan yang mungkin diperoleh dan keterbatasan | Perlindungan |
+|---|---|---|---|---|
+| Pendidikan | Konsep mana yang perlu dijelaskan dengan lebih jelas? Kumpulkan umpan balik anonim secara sukarela dan hasil kuis per butir dalam bentuk agregat. | Sediakan formulir umpan balik yang mudah diakses; simpan jumlah agregat dalam tabel dengan akses terbatas dan hapus tanggapan mentah setelah ditinjau. | Identifikasi konsep yang sulit, bukan “siswa yang buruk.” Kehadiran dan nilai saja tidak dapat menentukan penyebab; pekerjaan, disabilitas, dan tanggung jawab merawat orang lain dapat memengaruhi partisipasi. | Jangan gunakan pengenalan wajah, pelacakan perangkat, atau peringkat kehadiran yang dapat dilihat publik. Hindari kelompok kecil yang dapat mengungkap identitas; sediakan cara untuk merespons tanpa perangkat digital. |
+| Vaksinasi | Jam janji temu klinik mana yang kurang terlayani? Gunakan data agregat pemesanan, ketersediaan, dan waktu tunggu berdasarkan wilayah yang cukup luas. | Gunakan ringkasan klinik yang diizinkan; simpan data operasional secara terpisah dengan akses terbatas dan jangka waktu penyimpanan yang ditetapkan. | Sesuaikan jam operasional klinik atau sediakan transportasi yang mudah diakses; rendahnya tingkat pemesanan tidak membuktikan keengganan untuk divaksinasi. | Jangan publikasikan rekam kesehatan individu atau menghukum orang berdasarkan status vaksinasi yang disimpulkan. Tinjau hambatan akses bersama masyarakat. |
+| Produktivitas | Kapan saya merasa paling mampu berkonsentrasi? Catat durasi tugas secara sukarela dan penilaian tingkat energi secara umum. | Spreadsheet pribadi yang disimpan secara lokal, ditinjau setiap minggu, dan dihapus saat tidak lagi berguna. | Bandingkan pola saya sendiri tanpa menyatakan bahwa ada jadwal terbaik yang berlaku umum atau bahwa ada efek sebab-akibat. | Jangan pantau layar, pesan, atau perangkat rekan kerja; hindari mencatat detail orang lain. |
 
-Cobalah untuk memikirkan 3 masalah/proses yang berbeda dan jelaskan masing-masing poin di atas untuk setiap domain masalah.
+## Penilaian
 
-Berikut adalah beberapa domain masalah dan masalah yang dapat membantu Anda mulai berpikir:
-
-1. Bagaimana Anda dapat menggunakan data untuk meningkatkan proses pendidikan anak-anak di sekolah?
-1. Bagaimana Anda dapat menggunakan data untuk mengontrol vaksinasi selama pandemi?
-1. Bagaimana Anda dapat menggunakan data untuk memastikan Anda produktif di tempat kerja?
-
-## Instruksi
-
-Isi tabel berikut (gantikan domain masalah yang disarankan dengan yang Anda miliki jika diperlukan):
-
-| Domain Masalah | Masalah | Data apa yang dikumpulkan | Bagaimana menyimpan data | Wawasan/keputusan apa yang dapat kita buat | 
-|----------------|---------|--------------------------|--------------------------|-------------------------------------------|
-| Pendidikan | Di universitas, biasanya kehadiran di kuliah rendah, dan kami memiliki hipotesis bahwa mahasiswa yang menghadiri kuliah rata-rata lebih baik dalam ujian. Kami ingin mendorong kehadiran dan menguji hipotesis ini. | Kami dapat melacak kehadiran melalui foto yang diambil oleh kamera keamanan di kelas, atau dengan melacak alamat bluetooth/wifi dari ponsel mahasiswa di kelas. Data ujian sudah tersedia di database universitas. | Jika kami melacak gambar dari kamera keamanan - kami perlu menyimpan beberapa (5-10) foto selama kelas berlangsung (data tidak terstruktur), dan kemudian menggunakan AI untuk mengidentifikasi wajah mahasiswa (mengonversi data menjadi bentuk terstruktur). | Kami dapat menghitung data rata-rata kehadiran untuk setiap mahasiswa, dan melihat apakah ada korelasi dengan nilai ujian. Kami akan membahas lebih lanjut tentang korelasi di bagian [probabilitas dan statistik](../../04-stats-and-probability/README.md). Untuk mendorong kehadiran mahasiswa, kami dapat mempublikasikan peringkat kehadiran mingguan di portal sekolah, dan mengadakan undian hadiah di antara mereka yang memiliki kehadiran tertinggi. |
-| Vaksinasi | | | | |
-| Produktivitas | | | | |
-
-> *Kami hanya memberikan satu jawaban sebagai contoh, sehingga Anda dapat memahami apa yang diharapkan dalam tugas ini.*
-
-## Rubrik
-
-Unggul | Memadai | Perlu Peningkatan
---- | --- | -- |
-Dapat mengidentifikasi sumber data yang masuk akal, cara menyimpan data, dan kemungkinan keputusan/wawasan untuk semua domain masalah | Beberapa aspek solusi tidak dijelaskan secara rinci, penyimpanan data tidak dibahas, setidaknya 2 domain masalah dijelaskan | Hanya sebagian solusi data yang dijelaskan, hanya satu domain masalah yang dipertimbangkan.
+Respons lengkap mencakup tiga ranah, menjelaskan alasan pengumpulan dan penyimpanan, serta menyatakan apa yang dapat dilakukan oleh data **tidak** tetapkan, serta mencakup persetujuan, minimalisasi data, aksesibilitas, dan jangka waktu penyimpanan. Solusi alternatif dipersilakan jika komprominya dijelaskan.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

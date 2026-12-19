@@ -1,106 +1,114 @@
-# Pengantar Singkat tentang Statistik dan Probabilitas
+# Pengantar Singkat tentang Statistika dan Probabilitas
 
 |![ Sketchnote oleh [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/id/04-Statistics-Probability.cfc569d84a9f1867.webp)|
 |:---:|
-| Statistik dan Probabilitas - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
+| Statistika dan Probabilitas - _Sketchnote oleh [@nitya](https://twitter.com/nitya)_ |
 
-Teori Statistik dan Probabilitas adalah dua bidang Matematika yang sangat terkait dan sangat relevan dengan Ilmu Data. Meskipun memungkinkan untuk bekerja dengan data tanpa pengetahuan mendalam tentang matematika, tetap lebih baik untuk memahami setidaknya beberapa konsep dasar. Di sini, kami akan memberikan pengantar singkat yang akan membantu Anda memulai.
+Teori Statistika dan Probabilitas adalah dua bidang Matematika yang sangat berkaitan dan sangat relevan dengan Sains Data. Kita dapat mengolah data tanpa pengetahuan matematika yang mendalam, tetapi tetap lebih baik jika mengetahui setidaknya beberapa konsep dasar. Di sini kami akan menyajikan pengantar singkat untuk membantu Anda memulai.
 
 [![Video Pengantar](../../../../translated_images/id/video-prob-and-stats.e4282e5efa2f2543.webp)](https://youtu.be/Z5Zy85g4Yjw)
 
-## [Kuis Pra-Kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/6)
+
+## Tujuan pembelajaran dan prasyarat
+
+Gunakan nilai rata-rata dan grafik untuk merangkum data, tafsirkan interval kepercayaan dan nilai-p dengan cermat, serta bedakan korelasi linear dari sebab-akibat. Pemahaman tentang pelajaran 03 dan aritmetika dasar sudah cukup untuk membaca materi ini. Untuk latihan Python, ikuti [panduan instalasi](../../INSTALLATION.md) dan jalankan notebook utama dari direktori ini (tugas referensi dari `solution`).
+
+## [Kuis prakuliah](https://ff-quizzes.netlify.app/en/ds/quiz/6)
 
 ## Probabilitas dan Variabel Acak
 
-**Probabilitas** adalah angka antara 0 dan 1 yang menunjukkan seberapa mungkin suatu **kejadian** terjadi. Probabilitas didefinisikan sebagai jumlah hasil positif (yang mengarah pada kejadian tersebut), dibagi dengan jumlah total hasil, dengan asumsi semua hasil memiliki peluang yang sama. Sebagai contoh, ketika kita melempar dadu, probabilitas mendapatkan angka genap adalah 3/6 = 0.5.
+**Probabilitas** adalah angka antara 0 dan 1 yang menyatakan seberapa mungkin suatu **peristiwa** terjadi. Probabilitas didefinisikan sebagai jumlah hasil yang mendukung (terjadinya peristiwa), dibagi jumlah seluruh hasil, dengan asumsi semua hasil sama mungkin. Misalnya, saat kita melempar dadu, probabilitas mendapatkan angka genap adalah 3/6 = 0.5.
 
-Ketika kita berbicara tentang kejadian, kita menggunakan **variabel acak**. Sebagai contoh, variabel acak yang mewakili angka yang diperoleh saat melempar dadu akan memiliki nilai dari 1 hingga 6. Kumpulan angka dari 1 hingga 6 disebut **ruang sampel**. Kita dapat berbicara tentang probabilitas variabel acak mengambil nilai tertentu, misalnya P(X=3)=1/6.
+Saat membahas peristiwa, kita menggunakan **variabel acak**. Sebagai contoh, variabel acak yang mewakili angka yang diperoleh saat melempar dadu dapat bernilai dari 1 sampai 6. Himpunan angka dari 1 sampai 6 disebut **ruang sampel**. Kita dapat membahas probabilitas suatu variabel acak bernilai tertentu, misalnya P(X=3)=1/6.
 
-Variabel acak dalam contoh sebelumnya disebut **diskret**, karena memiliki ruang sampel yang dapat dihitung, yaitu terdapat nilai-nilai terpisah yang dapat dijumlahkan. Ada kasus di mana ruang sampel adalah rentang bilangan real, atau seluruh himpunan bilangan real. Variabel semacam itu disebut **kontinu**. Contoh yang baik adalah waktu kedatangan bus.
+Variabel acak pada contoh sebelumnya disebut **diskret**, karena memiliki ruang sampel yang dapat dihitung, yaitu nilai-nilainya terpisah dan dapat didaftarkan. Ada kasus ketika ruang sampelnya berupa rentang bilangan riil, atau seluruh himpunan bilangan riil. Variabel seperti ini disebut **kontinu**. Contoh yang bagus adalah waktu kedatangan bus.
 
 ## Distribusi Probabilitas
 
-Dalam kasus variabel acak diskret, mudah untuk menggambarkan probabilitas setiap kejadian dengan fungsi P(X). Untuk setiap nilai *s* dari ruang sampel *S*, fungsi ini akan memberikan angka antara 0 dan 1, sehingga jumlah semua nilai P(X=s) untuk semua kejadian adalah 1.
+Untuk variabel acak diskret, mudah untuk menjelaskan probabilitas setiap peristiwa dengan fungsi P(X). Untuk setiap nilai *s* dari ruang sampel *S* fungsi ini memberikan angka dari 0 sampai 1, sehingga jumlah semua nilai P(X=s) untuk semua peristiwa sama dengan 1.
 
-Distribusi diskret yang paling terkenal adalah **distribusi uniform**, di mana terdapat ruang sampel dengan N elemen, dengan probabilitas yang sama sebesar 1/N untuk masing-masing elemen.
+Distribusi diskret yang paling dikenal adalah **distribusi seragam**, yang memiliki ruang sampel berisi N elemen, dengan probabilitas yang sama sebesar 1/N untuk setiap elemen. 
 
-Lebih sulit untuk menggambarkan distribusi probabilitas variabel kontinu, dengan nilai yang diambil dari interval tertentu [a,b], atau seluruh himpunan bilangan real ℝ. Pertimbangkan kasus waktu kedatangan bus. Faktanya, untuk setiap waktu kedatangan *t* yang tepat, probabilitas bus tiba tepat pada waktu tersebut adalah 0!
+Distribusi probabilitas variabel kontinu lebih sulit dijelaskan, dengan nilai yang diambil dari suatu interval [a,b], atau seluruh himpunan bilangan riil &Ropf;. Perhatikan waktu kedatangan bus. Sebenarnya, untuk setiap waktu kedatangan yang persis *t*, probabilitas bus tiba tepat pada waktu tersebut adalah 0!
 
-> Sekarang Anda tahu bahwa kejadian dengan probabilitas 0 bisa terjadi, dan sering kali terjadi! Setidaknya setiap kali bus tiba!
+> Kini Anda tahu bahwa peristiwa dengan probabilitas 0 dapat terjadi, dan sering kali memang terjadi! Setidaknya setiap kali bus tiba!
 
-Kita hanya dapat berbicara tentang probabilitas variabel jatuh dalam interval nilai tertentu, misalnya P(t<sub>1</sub>≤X<t<sub>2</sub>). Dalam kasus ini, distribusi probabilitas digambarkan oleh **fungsi kepadatan probabilitas** p(x), sehingga
+Kita hanya dapat membahas probabilitas suatu variabel berada dalam interval nilai tertentu, misalnya P(t<sub>1</sub>&le;X&lt;t<sub>2</sub>). Dalam hal ini, distribusi probabilitas dijelaskan oleh suatu **fungsi kepadatan probabilitas** p(x), sedemikian sehingga
 
 ![P(t_1\le X<t_2)=\int_{t_1}^{t_2}p(x)dx](../../../../translated_images/id/probability-density.a8aad29f17a14afb.webp)
+  
+Padanan kontinu dari distribusi seragam disebut **seragam kontinu**, yang didefinisikan pada interval berhingga. Probabilitas nilai X berada dalam interval dengan panjang l sebanding dengan l, dan meningkat hingga mencapai 1.
 
-Analog kontinu dari distribusi uniform disebut **uniform kontinu**, yang didefinisikan pada interval terbatas. Probabilitas bahwa nilai X jatuh ke dalam interval dengan panjang l sebanding dengan l, dan meningkat hingga 1.
+Distribusi penting lainnya adalah **distribusi normal**, yang akan kita bahas lebih terperinci di bawah.
 
-Distribusi penting lainnya adalah **distribusi normal**, yang akan kita bahas lebih detail di bawah.
+## Mean, Varians, dan Simpangan Baku
 
-## Rata-rata, Variansi, dan Deviasi Standar
+Misalkan kita mengamati n nilai variabel acak X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Nilai **rata-rata** (atau **rata-rata aritmetika**) adalah (x<sub>1</sub>+x<sub>2</sub>+...+x<sub>n</sub>)/n. Mean populasi juga disebut **ekspektasi**, dan dilambangkan dengan **E**(X). Dengan asumsi pengambilan sampel yang sesuai, mean sampel mendekati ekspektasi ini seiring bertambahnya ukuran sampel; kita akan kembali membahas asumsi tersebut dalam hukum bilangan besar.
 
-Misalkan kita mengambil urutan n sampel dari variabel acak X: x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>. Kita dapat mendefinisikan nilai **rata-rata** (atau **rata-rata aritmatika**) dari urutan tersebut dengan cara tradisional sebagai (x<sub>1</sub>+x<sub>2</sub>+x<sub>n</sub>)/n. Saat kita memperbesar ukuran sampel (yaitu mengambil limit dengan n→∞), kita akan mendapatkan rata-rata (juga disebut **ekspektasi**) dari distribusi. Kita akan menyebut ekspektasi sebagai **E**(x).
+> Dapat ditunjukkan bahwa untuk distribusi diskret apa pun dengan nilai {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} dan probabilitas terkait p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, ekspektasinya sama dengan E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
 
-> Dapat ditunjukkan bahwa untuk distribusi diskret dengan nilai {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>} dan probabilitas yang sesuai p<sub>1</sub>, p<sub>2</sub>, ..., p<sub>N</sub>, ekspektasi akan sama dengan E(X)=x<sub>1</sub>p<sub>1</sub>+x<sub>2</sub>p<sub>2</sub>+...+x<sub>N</sub>p<sub>N</sub>.
+Untuk mengetahui seberapa tersebar nilai-nilainya, kita dapat menghitung varians &sigma;<sup>2</sup> = &sum;(x<sub>i</sub> - &mu;)<sup>2</sup>/n, dengan &mu; sebagai mean dari rangkaian tersebut. Nilai &sigma; disebut **simpangan baku**, dan &sigma;<sup>2</sup> disebut **varians**.
 
-Untuk mengidentifikasi seberapa jauh nilai-nilai tersebar, kita dapat menghitung variansi σ<sup>2</sup> = ∑(x<sub>i</sub> - μ)<sup>2</sup>/n, di mana μ adalah rata-rata dari urutan tersebut. Nilai σ disebut **deviasi standar**, dan σ<sup>2</sup> disebut **variansi**.
+Rumus tersebut menjelaskan varians dari nilai-nilai yang diamati (nilai default NumPy). Saat mengestimasi varians populasi dari sampel, gunakan varians sampel dengan penyebut `n - 1`; pandas `var()` dan `std()` menggunakan konvensi ini secara default. Varians memiliki satuan kuadrat; simpangan baku memiliki satuan yang sama dengan data aslinya.
 
 ## Modus, Median, dan Kuartil
 
-Kadang-kadang, rata-rata tidak cukup mewakili nilai "tipikal" untuk data. Misalnya, ketika terdapat beberapa nilai ekstrem yang sangat jauh dari rentang, nilai-nilai tersebut dapat memengaruhi rata-rata. Indikasi lain yang baik adalah **median**, yaitu nilai di mana setengah dari data berada di bawahnya, dan setengah lainnya berada di atasnya.
+Terkadang mean tidak cukup mewakili nilai yang "umum": beberapa pengamatan ekstrem dapat menggesernya secara signifikan. Nilai **median** adalah nilai tengah setelah data diurutkan; jika jumlah pengamatan genap, biasanya kita menghitung rata-rata dua nilai tengah. Setidaknya separuh pengamatan berada pada atau di bawahnya dan setidaknya separuh berada pada atau di atasnya, termasuk nilai yang sama.
 
-Untuk membantu kita memahami distribusi data, berguna untuk berbicara tentang **kuartil**:
+Untuk membantu memahami distribusi data, kita perlu membahas **kuartil**:
 
-* Kuartil pertama, atau Q1, adalah nilai di mana 25% data berada di bawahnya
-* Kuartil ketiga, atau Q3, adalah nilai di mana 75% data berada di bawahnya
+* Kuartil pertama, atau Q1, adalah nilai yang membuat 25% data berada di bawahnya
+* Kuartil ketiga, atau Q3, adalah nilai yang membuat 75% data berada di bawahnya
 
-Secara grafis, kita dapat menggambarkan hubungan antara median dan kuartil dalam diagram yang disebut **box plot**:
+Secara grafis, hubungan antara median dan kuartil dapat direpresentasikan dalam diagram yang disebut **diagram kotak**:
 
-<img src="../../../../translated_images/id/boxplot_explanation.4039b7de08780fd4.webp" alt="Penjelasan Box Plot" width="50%">
+<img src="../../../../translated_images/id/boxplot_explanation.4039b7de08780fd4.webp" alt="Box Plot Explanation" width="50%">
 
-Di sini kita juga menghitung **rentang antar-kuartil** IQR=Q3-Q1, dan yang disebut **outlier** - nilai-nilai yang berada di luar batas [Q1-1.5*IQR,Q3+1.5*IQR].
+Di sini kita juga menghitung **rentang antarkuartil** IQR=Q3-Q1, serta nilai yang disebut **pencilan** - nilai yang berada di luar batas [Q1-1.5*IQR,Q3+1.5*IQR].
 
-Untuk distribusi terbatas yang berisi sejumlah kecil nilai yang mungkin, nilai "tipikal" yang baik adalah nilai yang paling sering muncul, yang disebut **modus**. Modus sering diterapkan pada data kategorikal, seperti warna. Pertimbangkan situasi di mana kita memiliki dua kelompok orang - beberapa sangat menyukai warna merah, dan lainnya menyukai warna biru. Jika kita mengkodekan warna dengan angka, nilai rata-rata untuk warna favorit akan berada di spektrum oranye-hijau, yang tidak menunjukkan preferensi sebenarnya dari kedua kelompok. Namun, modus akan menjadi salah satu warna, atau kedua warna, jika jumlah orang yang memilihnya sama (dalam kasus ini kita menyebut sampel **multimodal**).
+Nilai **modus** adalah nilai yang paling sering diamati dan berguna untuk data kategoris seperti warna favorit. Jika merah diberi kode 1 dan biru diberi kode 2, mean kode-kode tersebut tidak mewakili warna favorit yang bermakna; kode itu hanyalah label sembarang. Modus adalah warna yang paling populer. Jika dua warna atau lebih memiliki frekuensi tertinggi yang sama, terdapat beberapa modus.
 
 ## Data Dunia Nyata
 
-Ketika kita menganalisis data dari kehidupan nyata, data tersebut sering kali bukan variabel acak dalam arti bahwa kita tidak melakukan eksperimen dengan hasil yang tidak diketahui. Misalnya, pertimbangkan tim pemain baseball, dan data tubuh mereka, seperti tinggi badan, berat badan, dan usia. Angka-angka tersebut tidak sepenuhnya acak, tetapi kita tetap dapat menerapkan konsep matematika yang sama. Misalnya, urutan berat badan orang dapat dianggap sebagai urutan nilai yang diambil dari beberapa variabel acak. Di bawah ini adalah urutan berat badan pemain baseball aktual dari [Major League Baseball](http://mlb.mlb.com/index.jsp), diambil dari [dataset ini](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (untuk kenyamanan Anda, hanya 20 nilai pertama yang ditampilkan):
+Saat menganalisis data dari kehidupan nyata, data tersebut sering kali bukan variabel acak dalam arti bahwa kita tidak melakukan eksperimen dengan hasil yang belum diketahui. Sebagai contoh, perhatikan tim pemain bisbol beserta data tubuh mereka, seperti tinggi, berat, dan usia. Angka-angka itu tidak sepenuhnya acak, tetapi kita tetap dapat menerapkan konsep matematika yang sama. Misalnya, rangkaian berat badan orang dapat dianggap sebagai rangkaian nilai yang diambil dari suatu variabel acak. Berikut rangkaian berat badan pemain bisbol sungguhan dari [Major League Baseball](http://mlb.mlb.com/index.jsp), diambil dari [kumpulan data ini](http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights) (demi kemudahan, hanya 20 nilai pertama yang ditampilkan):
 
-```
+```text
 [180.0, 215.0, 210.0, 210.0, 188.0, 176.0, 209.0, 200.0, 231.0, 180.0, 188.0, 180.0, 185.0, 160.0, 180.0, 185.0, 197.0, 189.0, 185.0, 219.0]
 ```
 
-> **Catatan**: Untuk melihat contoh bekerja dengan dataset ini, lihat [notebook yang menyertainya](notebook.ipynb). Ada juga sejumlah tantangan sepanjang pelajaran ini, dan Anda dapat menyelesaikannya dengan menambahkan beberapa kode ke notebook tersebut. Jika Anda tidak yakin bagaimana cara mengoperasikan data, jangan khawatir - kita akan kembali bekerja dengan data menggunakan Python di waktu mendatang. Jika Anda tidak tahu cara menjalankan kode di Jupyter Notebook, lihat [artikel ini](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
+> **Catatan**: Untuk melihat contoh penggunaan kumpulan data ini, lihat [notebook pendamping](notebook.ipynb). Ada juga sejumlah tantangan di sepanjang pelajaran ini, dan Anda dapat mengerjakannya dengan menambahkan kode ke notebook tersebut. Jika Anda belum yakin cara mengolah data, jangan khawatir - nanti kita akan kembali membahas pengolahan data menggunakan Python. Jika Anda belum tahu cara menjalankan kode di Jupyter Notebook, lihat [artikel ini](https://soshnikov.com/education/how-to-execute-notebooks-from-github/).
 
-Berikut adalah box plot yang menunjukkan rata-rata, median, dan kuartil untuk data kita:
+Berikut diagram kotak yang menunjukkan mean, median, dan kuartil untuk data kita:
 
-![Box Plot Berat Badan](../../../../translated_images/id/weight-boxplot.1dbab1c03af26f8a.webp)
+![Diagram Kotak Berat Badan](../../../../translated_images/id/weight-boxplot.1dbab1c03af26f8a.webp)
 
-Karena data kita berisi informasi tentang **peran** pemain yang berbeda, kita juga dapat membuat box plot berdasarkan peran - ini akan memungkinkan kita mendapatkan gambaran tentang bagaimana nilai parameter berbeda di antara peran. Kali ini kita akan mempertimbangkan tinggi badan:
+Karena data kita memuat informasi tentang berbagai **posisi pemain**, kita juga dapat membuat diagram kotak berdasarkan posisi - ini akan membantu kita memahami perbedaan nilai parameter di antara posisi-posisi tersebut. Kali ini kita akan membahas tinggi badan:
 
-![Box plot berdasarkan peran](../../../../translated_images/id/boxplot_byrole.036b27a1c3f52d42.webp)
+![Diagram kotak berdasarkan posisi](../../../../translated_images/id/boxplot_byrole.036b27a1c3f52d42.webp)
 
-Diagram ini menunjukkan bahwa, rata-rata, tinggi basemen pertama lebih tinggi daripada tinggi basemen kedua. Nanti dalam pelajaran ini kita akan belajar bagaimana kita dapat menguji hipotesis ini secara lebih formal, dan bagaimana menunjukkan bahwa data kita secara statistik signifikan untuk membuktikannya.
+Diagram ini menunjukkan bahwa dalam sampel ini, rata-rata pemain base pertama lebih tinggi daripada pemain base kedua. Nanti kita akan menguji perbedaan tersebut secara lebih formal, sambil menyatakan asumsi dan batasan perbandingan itu.
 
-> Ketika bekerja dengan data dunia nyata, kita mengasumsikan bahwa semua titik data adalah sampel yang diambil dari beberapa distribusi probabilitas. Asumsi ini memungkinkan kita menerapkan teknik pembelajaran mesin dan membangun model prediktif yang berfungsi.
+> Model probabilitas dapat membantu kita memahami pengamatan, tetapi kita harus mempertimbangkan cara data dikumpulkan. Catatan data mungkin saling bergantung atau tidak representatif. Penerapan metode statistik saja tidak serta-merta membuat prediksi menjadi andal.
 
-Untuk melihat seperti apa distribusi data kita, kita dapat membuat grafik yang disebut **histogram**. Sumbu X akan berisi sejumlah interval berat badan yang berbeda (yang disebut **bin**), dan sumbu vertikal akan menunjukkan jumlah sampel variabel acak yang berada dalam interval tertentu.
+Untuk melihat seperti apa distribusi data kita, kita dapat membuat grafik yang disebut **histogram**. Sumbu X akan memuat sejumlah interval berat badan yang berbeda (yang disebut **bin**), sedangkan sumbu vertikal menunjukkan berapa kali sampel variabel acak kita berada dalam interval tertentu. 
 
 ![Histogram data dunia nyata](../../../../translated_images/id/weight-histogram.bfd00caf7fc30b14.webp)
 
-Dari histogram ini Anda dapat melihat bahwa semua nilai terpusat di sekitar berat badan rata-rata tertentu, dan semakin jauh kita dari berat badan tersebut - semakin sedikit berat badan dengan nilai tersebut yang ditemukan. Artinya, sangat kecil kemungkinan berat badan pemain baseball akan sangat berbeda dari berat badan rata-rata. Variansi berat badan menunjukkan sejauh mana berat badan cenderung berbeda dari rata-rata.
+Dari histogram ini, Anda dapat melihat bahwa semua nilai berpusat di sekitar berat rata-rata tertentu, dan semakin jauh dari berat tersebut, semakin sedikit nilai berat seperti itu yang ditemukan. Dengan kata lain, sangat kecil kemungkinannya berat seorang pemain bisbol jauh berbeda dari berat rata-rata. Varians berat badan menunjukkan seberapa besar kemungkinan berat badan berbeda dari rata-rata.
 
-> Jika kita mengambil berat badan orang lain, bukan dari liga baseball, distribusinya kemungkinan akan berbeda. Namun, bentuk distribusinya akan sama, tetapi rata-rata dan variansinya akan berubah. Jadi, jika kita melatih model kita pada pemain baseball, kemungkinan besar model tersebut akan memberikan hasil yang salah ketika diterapkan pada mahasiswa universitas, karena distribusi dasarnya berbeda.
-
+> Populasi yang berbeda, seperti mahasiswa, dapat memiliki mean dan varians **serta bentuk distribusi yang berbeda**. Model yang dilatih menggunakan pemain bisbol tidak otomatis cocok untuk populasi tersebut. Inilah salah satu alasan untuk memeriksa siapa saja yang terwakili dalam suatu kumpulan data.
+>
 ## Distribusi Normal
 
-Distribusi berat badan yang kita lihat di atas sangat khas, dan banyak pengukuran dari dunia nyata mengikuti jenis distribusi yang sama, tetapi dengan rata-rata dan variansi yang berbeda. Distribusi ini disebut **distribusi normal**, dan memainkan peran yang sangat penting dalam statistik.
+Distribusi berat badan yang kita lihat di atas sangat umum, dan banyak pengukuran di dunia nyata mengikuti jenis distribusi yang sama, tetapi dengan mean dan varians yang berbeda. Distribusi ini disebut **distribusi normal**, dan berperan sangat penting dalam statistika.
 
-Menggunakan distribusi normal adalah cara yang benar untuk menghasilkan berat badan acak dari calon pemain baseball. Setelah kita mengetahui berat badan rata-rata `mean` dan deviasi standar `std`, kita dapat menghasilkan 1000 sampel berat badan dengan cara berikut:
+Distribusi normal adalah pendekatan yang berguna untuk sejumlah pengukuran, bukan aturan yang diikuti oleh semua pengukuran. Setelah memeriksa apakah pendekatan tersebut sesuai, kita dapat menyimulasikan berat badan menggunakan mean dan simpangan baku yang diamati:
+
 ```python
 samples = np.random.normal(mean,std,1000)
-```
+``` 
 
-Jika kita membuat histogram dari sampel yang dihasilkan, kita akan melihat gambar yang sangat mirip dengan yang ditunjukkan di atas. Dan jika kita meningkatkan jumlah sampel dan jumlah bin, kita dapat menghasilkan gambar distribusi normal yang lebih mendekati ideal:
+Jika kita membuat histogram dari sampel yang dihasilkan, kita akan melihat gambar yang sangat mirip dengan yang ditampilkan di atas. Jika kita menambah jumlah sampel dan jumlah bin, kita dapat membuat gambar distribusi normal yang semakin mendekati bentuk ideal:
 
 ![Distribusi Normal dengan mean=0 dan std.dev=1](../../../../translated_images/id/normal-histogram.dfae0d67c202137d.webp)
 
@@ -108,39 +116,39 @@ Jika kita membuat histogram dari sampel yang dihasilkan, kita akan melihat gamba
 
 ## Interval Kepercayaan
 
-Ketika kita berbicara tentang berat badan pemain baseball, kita mengasumsikan bahwa terdapat **variabel acak W** tertentu yang sesuai dengan distribusi probabilitas ideal dari berat badan semua pemain baseball (yang disebut **populasi**). Urutan berat badan kita sesuai dengan subset dari semua pemain baseball yang kita sebut **sampel**. Pertanyaan menarik adalah, bisakah kita mengetahui parameter distribusi W, yaitu rata-rata dan variansi populasi?
+Saat membahas berat badan pemain bisbol, kita mengasumsikan adanya suatu **variabel acak W** yang mewakili distribusi probabilitas ideal berat badan semua pemain bisbol (yang disebut **populasi**). Rangkaian berat badan kita mewakili sebagian dari semua pemain bisbol, yang kita sebut **sampel**. Pertanyaan menariknya adalah, dapatkah kita mengetahui parameter distribusi W, yaitu mean dan varians populasi?
 
-Jawaban termudah adalah menghitung rata-rata dan variansi dari sampel kita. Namun, bisa saja sampel acak kita tidak secara akurat mewakili populasi lengkap. Oleh karena itu, masuk akal untuk berbicara tentang **interval kepercayaan**.
+Jawaban paling mudah adalah menghitung mean dan varians sampel kita. Namun, sampel acak kita mungkin saja tidak mewakili keseluruhan populasi secara akurat. Karena itu, masuk akal untuk membahas **interval kepercayaan**.
 
-> **Interval kepercayaan** adalah estimasi rata-rata sebenarnya dari populasi berdasarkan sampel kita, yang akurat dengan probabilitas tertentu (atau **tingkat kepercayaan**).
+> Interval **kepercayaan 95%** dihasilkan oleh prosedur yang, dengan asumsi-asumsinya terpenuhi, akan mencakup mean populasi tetap dalam sekitar 95% sampel independen berulang. Ini bukan pernyataan bahwa 95% pemain berada di dalam interval tersebut atau bahwa interval yang sudah dihitung memiliki probabilitas 95% untuk memuat mean.
 
-Misalkan kita memiliki sampel X
+Dalam pengambilan sampel berulang, mean sampel dan batas interval berubah-ubah; mean populasi &mu; tidak berubah. Kita memerlukan proses pengambilan sampel yang representatif dan asumsi independensi yang sesuai. Interval yang sempit tidak dapat memperbaiki sampel yang bias.
 
-1</sub>, ..., X<sub>n</sub> dari distribusi kita. Setiap kali kita mengambil sampel dari distribusi, kita akan mendapatkan nilai rata-rata μ yang berbeda. Oleh karena itu, μ dapat dianggap sebagai variabel acak. **Interval kepercayaan** dengan tingkat kepercayaan p adalah sepasang nilai (L<sub>p</sub>,R<sub>p</sub>), sehingga **P**(L<sub>p</sub>≤μ≤R<sub>p</sub>) = p, yaitu probabilitas nilai rata-rata yang diukur berada dalam interval tersebut sama dengan p.
+Notebook ini menggunakan interval **t Student**. Untuk pengamatan independen yang berdistribusi normal, mean sampel yang distandardisasi dengan menggunakan simpangan baku estimasi mengikuti distribusi t Student. Untuk populasi lain, ini dapat menjadi pendekatan; periksa ukuran sampel, kemencengan, dan ketergantungan.
 
-Pembahasan rinci tentang cara menghitung interval kepercayaan ini melampaui pengantar singkat kita. Beberapa detail lebih lanjut dapat ditemukan [di Wikipedia](https://en.wikipedia.org/wiki/Confidence_interval). Secara singkat, kita mendefinisikan distribusi rata-rata sampel yang dihitung relatif terhadap rata-rata sebenarnya dari populasi, yang disebut **distribusi student**.
+> **Fakta menarik**: Distribusi Student dinamai menurut matematikawan William Sealy Gosset, yang menerbitkan makalahnya dengan nama samaran "Student". Ia bekerja di pabrik bir Guinness, dan menurut salah satu versi, perusahaannya tidak ingin masyarakat umum mengetahui bahwa mereka menggunakan uji statistik untuk menentukan kualitas bahan baku.
 
-> **Fakta menarik**: Distribusi student dinamai dari matematikawan William Sealy Gosset, yang menerbitkan makalahnya dengan nama pena "Student". Ia bekerja di pabrik bir Guinness, dan menurut salah satu versi, majikannya tidak ingin publik mengetahui bahwa mereka menggunakan uji statistik untuk menentukan kualitas bahan baku.
+Untuk tingkat kepercayaan p, ambil kuantil positif `(1+p)/2` A dari distribusi t Student dengan `n-1` derajat kebebasan. Intervalnya adalah X&pm;A*D/&radic;n, dengan X adalah rata-rata sampel dan D adalah simpangan baku sampel.
 
-Jika kita ingin memperkirakan rata-rata μ dari populasi kita dengan tingkat kepercayaan p, kita perlu mengambil *(1-p)/2-th percentile* dari distribusi Student A, yang dapat diambil dari tabel, atau dihitung menggunakan beberapa fungsi bawaan perangkat lunak statistik (misalnya Python, R, dll.). Kemudian interval untuk μ akan diberikan oleh X±A*D/√n, di mana X adalah rata-rata sampel yang diperoleh, D adalah standar deviasi.
+> **Catatan**: Kami juga tidak membahas konsep penting [derajat kebebasan](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), yang penting dalam kaitannya dengan distribusi Student. Anda dapat merujuk ke buku statistik yang lebih lengkap untuk memahami konsep ini lebih dalam.
 
-> **Catatan**: Kita juga mengabaikan pembahasan tentang konsep penting [derajat kebebasan](https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)), yang penting dalam kaitannya dengan distribusi Student. Anda dapat merujuk pada buku statistik yang lebih lengkap untuk memahami konsep ini lebih dalam.
+Contoh penghitungan interval kepercayaan untuk berat dan tinggi diberikan dalam [notebook pendamping](notebook.ipynb).
 
-Contoh perhitungan interval kepercayaan untuk berat dan tinggi badan diberikan dalam [notebook pendamping](notebook.ipynb).
-
-| p | Rata-rata Berat |
+| p | Rata-rata berat |
 |-----|-----------|
-| 0.85 | 201.73±0.94 |
-| 0.90 | 201.73±1.08 |
-| 0.95 | 201.73±1.28 |
+| 0.85 | 201.69±0.94 |
+| 0.90 | 201.69±1.08 |
+| 0.95 | 201.69±1.28 |
 
-Perhatikan bahwa semakin tinggi probabilitas kepercayaan, semakin lebar interval kepercayaan.
+Berat dinyatakan dalam pound dan tinggi dalam inci. Berkas TSV yang disertakan menyimpan **tinggi sebelum berat**. Kami mengabaikan satu data berat yang hilang alih-alih mengarang nilainya berdasarkan pemain sebelumnya; 1.033 data berat yang teramati digunakan untuk menghitung interval ini.
 
-## Pengujian Hipotesis
+Perhatikan bahwa semakin tinggi probabilitas kepercayaan, semakin lebar interval kepercayaannya. 
 
-Dalam dataset pemain baseball kita, terdapat berbagai peran pemain, yang dapat dirangkum sebagai berikut (lihat [notebook pendamping](notebook.ipynb) untuk melihat bagaimana tabel ini dihitung):
+## Pengujian Hipotesis 
 
-| Peran | Tinggi | Berat | Jumlah |
+Dalam kumpulan data pemain bisbol kita, terdapat berbagai posisi pemain yang dirangkum di bawah ini (lihat [notebook pendamping](notebook.ipynb) untuk mengetahui cara menghitung tabel ini):
+
+| Posisi | Tinggi | Berat | Jumlah |
 |------|--------|--------|-------|
 | Catcher | 72.723684 | 204.328947 | 76 |
 | Designated_Hitter | 74.222222 | 220.888889 | 18 |
@@ -152,110 +160,119 @@ Dalam dataset pemain baseball kita, terdapat berbagai peran pemain, yang dapat d
 | Starting_Pitcher | 74.719457 | 205.163636 | 221 |
 | Third_Baseman | 73.044444 | 200.955556 | 45 |
 
-Kita dapat melihat bahwa rata-rata tinggi pemain first basemen lebih tinggi dibandingkan second basemen. Oleh karena itu, kita mungkin tergoda untuk menyimpulkan bahwa **first basemen lebih tinggi daripada second basemen**.
+Kita dapat melihat bahwa rata-rata tinggi pemain First_Baseman lebih tinggi daripada pemain Second_Baseman. Karena itu, kita mungkin tergoda untuk menyimpulkan bahwa **pemain First_Baseman lebih tinggi daripada pemain Second_Baseman**.
 
-> Pernyataan ini disebut **hipotesis**, karena kita tidak tahu apakah fakta tersebut benar atau tidak.
+> Pernyataan ini disebut **hipotesis**, karena kita tidak tahu apakah hal tersebut benar atau tidak.
 
-Namun, tidak selalu jelas apakah kita dapat membuat kesimpulan ini. Dari pembahasan di atas, kita tahu bahwa setiap rata-rata memiliki interval kepercayaan yang terkait, sehingga perbedaan ini mungkin hanya kesalahan statistik. Kita memerlukan cara yang lebih formal untuk menguji hipotesis kita.
+Namun, tidak selalu jelas apakah kita dapat menarik kesimpulan ini. Dari pembahasan di atas, kita tahu bahwa setiap rata-rata memiliki interval kepercayaan terkait, sehingga perbedaan ini mungkin saja hanya kesalahan statistik. Kita memerlukan cara yang lebih formal untuk menguji hipotesis kita.
 
-Mari kita hitung interval kepercayaan secara terpisah untuk tinggi first dan second basemen:
+Mari hitung interval kepercayaan secara terpisah untuk tinggi pemain First_Baseman dan Second_Baseman:
 
-| Kepercayaan | First Basemen | Second Basemen |
+| Tingkat kepercayaan | First_Baseman | Second_Baseman |
 |------------|---------------|----------------|
 | 0.85 | 73.62..74.38 | 71.04..71.69 |
 | 0.90 | 73.56..74.44 | 70.99..71.73 |
 | 0.95 | 73.47..74.53 | 70.92..71.81 |
 
-Kita dapat melihat bahwa pada tingkat kepercayaan mana pun, interval tidak saling tumpang tindih. Hal ini membuktikan hipotesis kita bahwa first basemen lebih tinggi daripada second basemen.
+Interval yang ditampilkan tidak saling tumpang tindih, yang mengisyaratkan adanya perbedaan. Membandingkan interval secara terpisah tidak sama dengan menguji perbedaan, dan kedua pendekatan tersebut tidak membuktikan klaim tentang setiap pemain atau seluruh populasi.
 
-Secara lebih formal, masalah yang kita selesaikan adalah untuk melihat apakah **dua distribusi probabilitas sama**, atau setidaknya memiliki parameter yang sama. Bergantung pada distribusinya, kita perlu menggunakan uji yang berbeda untuk itu. Jika kita tahu bahwa distribusi kita normal, kita dapat menerapkan **[Student t-test](https://en.wikipedia.org/wiki/Student%27s_t-test)**.
+Secara lebih formal, persoalan yang kita bahas adalah menentukan apakah **dua distribusi probabilitas sama**, atau setidaknya memiliki parameter yang sama. Kita perlu menggunakan uji yang berbeda, bergantung pada distribusinya. Jika kita tahu bahwa distribusi kita normal, kita dapat menerapkan **[uji t Student](https://en.wikipedia.org/wiki/Student%27s_t-test)**. 
 
-Dalam Student t-test, kita menghitung apa yang disebut **t-value**, yang menunjukkan perbedaan antara rata-rata, dengan mempertimbangkan varians. Telah ditunjukkan bahwa t-value mengikuti **distribusi student**, yang memungkinkan kita mendapatkan nilai ambang untuk tingkat kepercayaan tertentu **p** (ini dapat dihitung, atau dilihat di tabel numerik). Kita kemudian membandingkan t-value dengan ambang ini untuk menerima atau menolak hipotesis.
+Di sini kita menggunakan **uji t dua sampel Welch**, yang tidak mengasumsikan varians populasi sama. Hipotesis nolnya menyatakan bahwa rata-rata tinggi kedua populasi sama. Statistik t menyatakan selisih rata-rata yang teramati relatif terhadap galat baku taksirannya.
 
-Dalam Python, kita dapat menggunakan paket **SciPy**, yang mencakup fungsi `ttest_ind` (selain banyak fungsi statistik berguna lainnya!). Fungsi ini menghitung t-value untuk kita, dan juga melakukan pencarian balik nilai p kepercayaan, sehingga kita hanya perlu melihat tingkat kepercayaan untuk menarik kesimpulan.
+Fungsi `ttest_ind(..., equal_var=False)` SciPy mengembalikan statistik t dan nilai p dua sisi. Nilai p adalah probabilitas, **dengan mengasumsikan hipotesis nol dan asumsi uji berlaku,**, untuk memperoleh hasil yang setidaknya sama ekstremnya dengan hasil yang teramati. Nilai p bukan probabilitas bahwa hipotesis nol benar. Tentukan tingkat signifikansi sebelum melakukan pengujian dan laporkan selisih dalam inci serta nilai p.
 
-Sebagai contoh, perbandingan kita antara tinggi first dan second basemen memberikan hasil berikut:
+Sebagai contoh, perbandingan tinggi pemain First_Baseman dan Second_Baseman menghasilkan nilai berikut: 
+
 ```python
 from scipy.stats import ttest_ind
 
-tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Designated_Hitter',['Height']],equal_var=False)
+tval, pval = ttest_ind(df.loc[df['Role']=='First_Baseman',['Height']], df.loc[df['Role']=='Second_Baseman',['Height']],equal_var=False)
 print(f"T-value = {tval[0]:.2f}\nP-value: {pval[0]}")
 ```
-```
+
+```text
 T-value = 7.65
 P-value: 9.137321189738925e-12
 ```
-Dalam kasus kita, nilai p sangat rendah, yang berarti ada bukti kuat yang mendukung bahwa first basemen lebih tinggi.
+
+Nilai p yang kecil merupakan bukti yang menentang kesamaan rata-rata tinggi dengan asumsi uji berlaku. Rata-rata tinggi pemain First_Baseman dalam sampel ini sekitar 2,64 inci lebih tinggi. Perbandingan observasional ini tidak membuktikan bahwa posisi bermain menyebabkan perbedaan tinggi.
 
 Ada juga berbagai jenis hipotesis lain yang mungkin ingin kita uji, misalnya:
-* Membuktikan bahwa sampel tertentu mengikuti distribusi tertentu. Dalam kasus kita, kita mengasumsikan bahwa tinggi badan terdistribusi normal, tetapi itu memerlukan verifikasi statistik formal.
-* Membuktikan bahwa nilai rata-rata sampel sesuai dengan nilai yang telah ditentukan sebelumnya.
-* Membandingkan rata-rata dari sejumlah sampel (misalnya, perbedaan tingkat kebahagiaan di antara kelompok usia yang berbeda).
 
-## Hukum Bilangan Besar dan Teorema Limit Sentral
+* Menilai apakah data yang teramati sesuai dengan distribusi tertentu; gagal menolak hipotesis tidak membuktikan bahwa distribusi tersebut benar.
+* Menguji rata-rata populasi terhadap nilai tertentu
+* Membandingkan rata-rata beberapa sampel (misalnya, berapa perbedaan tingkat kebahagiaan di antara kelompok usia yang berbeda)
 
-Salah satu alasan mengapa distribusi normal sangat penting adalah **teorema limit sentral**. Misalkan kita memiliki sampel besar dari N nilai independen X<sub>1</sub>, ..., X<sub>N</sub>, yang diambil dari distribusi apa pun dengan rata-rata μ dan varians σ<sup>2</sup>. Kemudian, untuk N yang cukup besar (dengan kata lain, ketika N→∞), rata-rata Σ<sub>i</sub>X<sub>i</sub> akan terdistribusi normal, dengan rata-rata μ dan varians σ<sup>2</sup>/N.
+## Hukum Bilangan Besar dan Teorema Limit Pusat
 
-> Cara lain untuk menafsirkan teorema limit sentral adalah mengatakan bahwa terlepas dari distribusinya, ketika Anda menghitung rata-rata dari jumlah nilai variabel acak apa pun, Anda akan mendapatkan distribusi normal.
+Teorema **limit pusat** menjelaskan mengapa pendekatan normal muncul untuk nilai rata-rata. Untuk pengamatan independen dan identik distribusinya dengan rata-rata terbatas &mu; serta varians positif yang terbatas &sigma;<sup>2</sup>, rata-rata sampel yang distandardisasi mendekati distribusi normal ketika N bertambah. Untuk N yang cukup besar, rata-rata sampel `(X₁ + ... + Xₙ)/N` kira-kira berdistribusi normal dengan rata-rata &mu; dan varians &sigma;<sup>2</sup>/N.
 
-Dari teorema limit sentral juga diketahui bahwa, ketika N→∞, probabilitas rata-rata sampel sama dengan μ menjadi 1. Ini dikenal sebagai **hukum bilangan besar**.
+> Hal ini berkaitan dengan distribusi rata-rata sampel berulang, bukan distribusi pengamatan asal. Teorema ini tidak berlaku untuk sembarang pengamatan dependen atau distribusi dengan varians tak terbatas tanpa syarat tambahan.
+
+Hukum **bilangan besar** adalah hasil yang berbeda: dengan asumsi yang sesuai, rata-rata sampel akan semakin mendekati &mu; seiring bertambahnya ukuran sampel. Hukum ini tidak menjamin kesamaan yang persis pada sampel berhingga.
 
 ## Kovarians dan Korelasi
 
-Salah satu hal yang dilakukan Data Science adalah menemukan hubungan antara data. Kita mengatakan bahwa dua deret **berkorelasi** ketika mereka menunjukkan perilaku serupa pada waktu yang sama, yaitu mereka naik/turun secara bersamaan, atau satu deret naik ketika deret lainnya turun dan sebaliknya. Dengan kata lain, tampaknya ada hubungan antara dua deret.
+Salah satu hal yang dilakukan ilmu data adalah menemukan hubungan antar-data. Kita mengatakan bahwa dua deret **berkorelasi** ketika keduanya menunjukkan perilaku serupa pada saat yang sama, yaitu keduanya naik/atau turun secara bersamaan, atau satu deret naik saat deret lainnya turun dan sebaliknya. Dengan kata lain, tampaknya ada hubungan antara kedua deret tersebut.
 
-> Korelasi tidak selalu menunjukkan hubungan sebab-akibat antara dua deret; terkadang kedua variabel dapat bergantung pada penyebab eksternal, atau bisa saja secara kebetulan dua deret berkorelasi. Namun, korelasi matematis yang kuat adalah indikasi yang baik bahwa dua variabel saling terkait.
+> Korelasi saja tidak membuktikan adanya hubungan sebab-akibat. Variabel perancu, efek seleksi, dan kebetulan dapat menghasilkan keterkaitan. Buat grafik data dan periksa cara pengumpulannya sebelum menafsirkan korelasi.
 
-Secara matematis, konsep utama yang menunjukkan hubungan antara dua variabel acak adalah **kovarians**, yang dihitung seperti ini: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Kita menghitung deviasi kedua variabel dari nilai rata-rata mereka, dan kemudian hasil kali deviasi tersebut. Jika kedua variabel menyimpang bersama, hasil kali akan selalu bernilai positif, yang akan menambah kovarians positif. Jika kedua variabel menyimpang tidak sinkron (yaitu satu turun di bawah rata-rata ketika yang lain naik di atas rata-rata), kita akan selalu mendapatkan angka negatif, yang akan menambah kovarians negatif. Jika deviasi tidak saling bergantung, mereka akan menambah sekitar nol.
+ Secara matematis, konsep utama yang menunjukkan hubungan antara dua variabel acak adalah **kovarians**, yang dihitung sebagai berikut: Cov(X,Y) = **E**\[(X-**E**(X))(Y-**E**(Y))\]. Kita menghitung penyimpangan kedua variabel dari nilai rata-ratanya, lalu mengalikan penyimpangan tersebut. Jika kedua variabel menyimpang secara bersamaan, hasil kalinya akan selalu positif sehingga menghasilkan kovarians positif. Jika penyimpangan kedua variabel tidak searah (yaitu, satu variabel berada di bawah rata-rata saat variabel lainnya berada di atas rata-rata), kita akan selalu memperoleh nilai negatif sehingga menghasilkan kovarians negatif. Jika penyimpangan tersebut tidak bergantung satu sama lain, jumlahnya akan kira-kira nol.
 
-Nilai absolut kovarians tidak banyak memberi tahu kita tentang seberapa besar korelasi, karena itu bergantung pada besarnya nilai sebenarnya. Untuk menormalkannya, kita dapat membagi kovarians dengan standar deviasi kedua variabel, untuk mendapatkan **korelasi**. Hal baiknya adalah korelasi selalu berada dalam rentang [-1,1], di mana 1 menunjukkan korelasi positif yang kuat antara nilai, -1 - korelasi negatif yang kuat, dan 0 - tidak ada korelasi sama sekali (variabel independen).
+Kovarians bergantung pada satuan pengukuran. Dengan membaginya dengan kedua simpangan baku, kita memperoleh **korelasi Pearson**, antara -1 dan 1 jika kedua variabel memiliki varians bukan nol. Nilai 1 dan -1 menunjukkan hubungan linear positif dan negatif yang sempurna; 0 berarti tidak ada hubungan linear, **bukan berarti independen**. Sebagai contoh, X dan X² dapat memiliki korelasi nol untuk distribusi X yang simetris, meskipun keduanya dependen.
 
-**Contoh**: Kita dapat menghitung korelasi antara berat dan tinggi pemain baseball dari dataset yang disebutkan di atas:
+**Contoh**: Kita dapat menghitung korelasi antara berat dan tinggi pemain bisbol dari kumpulan data yang disebutkan di atas:
+
 ```python
-print(np.corrcoef(weights,heights))
-```
-Hasilnya, kita mendapatkan **matriks korelasi** seperti ini:
-```
-array([[1.        , 0.52959196],
-       [0.52959196, 1.        ]])
+complete = df[['Weight', 'Height']].dropna()
+print(complete.corr().to_numpy())
 ```
 
-> Matriks korelasi C dapat dihitung untuk sejumlah deret input S<sub>1</sub>, ..., S<sub>n</sub>. Nilai C<sub>ij</sub> adalah korelasi antara S<sub>i</sub> dan S<sub>j</sub>, dan elemen diagonal selalu 1 (yang juga merupakan korelasi diri dari S<sub>i</sub>).
+Hasilnya, kita memperoleh **matriks korelasi** seperti ini:
 
-Dalam kasus kita, nilai 0.53 menunjukkan bahwa ada beberapa korelasi antara berat dan tinggi seseorang. Kita juga dapat membuat scatter plot dari satu nilai terhadap nilai lainnya untuk melihat hubungan secara visual:
+```text
+[[1.         0.53188586]
+ [0.53188586 1.        ]]
+```
+
+> Dalam matriks korelasi C, C<sub>ij</sub> adalah korelasi antara variabel S<sub>i</sub> dan S<sub>j</sub>. Elemen diagonal bernilai 1 jika variabel memiliki varians bukan nol dan cukup banyak pengamatan valid. Kolom konstan atau kolom dengan pengamatan yang tidak memadai dapat menghasilkan entri (`NaN`) yang tidak terdefinisi.
+
+Dalam kasus kita, nilai 0,53 menunjukkan adanya korelasi antara berat dan tinggi seseorang. Kita juga dapat membuat diagram sebar salah satu nilai terhadap nilai lainnya untuk melihat hubungannya secara visual:
 
 ![Hubungan antara berat dan tinggi](../../../../translated_images/id/weight-height-relationship.3f06bde4ca2aba99.webp)
 
-> Lebih banyak contoh korelasi dan kovarians dapat ditemukan di [notebook pendamping](notebook.ipynb).
+> Contoh korelasi dan kovarians lainnya dapat ditemukan di [notebook pendamping](notebook.ipynb).
 
 ## Kesimpulan
 
-Dalam bagian ini, kita telah mempelajari:
+Di bagian ini, kita telah mempelajari:
 
 * sifat statistik dasar data, seperti rata-rata, varians, modus, dan kuartil
 * berbagai distribusi variabel acak, termasuk distribusi normal
-* cara menemukan korelasi antara berbagai properti
-* cara menggunakan pendekatan matematis dan statistik untuk membuktikan beberapa hipotesis
+* cara menemukan korelasi antara berbagai atribut
+* cara menggunakan uji statistik untuk menilai bukti bagi hipotesis, tanpa mengklaim bahwa hipotesis tersebut terbukti,
 * cara menghitung interval kepercayaan untuk variabel acak berdasarkan sampel data
 
-Meskipun ini jelas bukan daftar lengkap topik yang ada dalam probabilitas dan statistik, ini seharusnya cukup untuk memberi Anda awal yang baik dalam kursus ini.
+Meskipun daftar ini tentu saja tidak mencakup semua topik dalam probabilitas dan statistik, daftar ini seharusnya cukup untuk memberi Anda awal yang baik dalam kursus ini.
 
 ## 🚀 Tantangan
 
-Gunakan kode sampel dalam notebook untuk menguji hipotesis lain bahwa:
-1. First basemen lebih tua daripada second basemen
-2. First basemen lebih tinggi daripada third basemen
-3. Shortstops lebih tinggi daripada second basemen
+Gunakan kode contoh dalam notebook untuk menguji hipotesis lain bahwa: 
+
+1. Pemain First_Baseman lebih tua daripada pemain Second_Baseman
+2. Pemain First_Baseman lebih tinggi daripada pemain Third_Baseman
+3. Pemain Shortstop lebih tinggi daripada pemain Second_Baseman
 
 ## [Kuis setelah kuliah](https://ff-quizzes.netlify.app/en/ds/quiz/7)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Probabilitas dan statistik adalah topik yang sangat luas sehingga layak mendapatkan kursus tersendiri. Jika Anda tertarik untuk mendalami teori, Anda mungkin ingin melanjutkan membaca beberapa buku berikut:
+Probabilitas dan statistik adalah bidang yang sangat luas sehingga layak dipelajari dalam kursus tersendiri. Jika Anda tertarik mendalami teorinya, Anda dapat melanjutkan dengan membaca beberapa buku berikut:
 
-1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) dari New York University memiliki catatan kuliah yang bagus [Probability and Statistics for Data Science](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (tersedia online)
-1. [Peter dan Andrew Bruce. Practical Statistics for Data Scientists.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[kode sampel dalam R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
-1. [James D. Miller. Statistics for Data Science](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[kode sampel dalam R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
+1. [Carlos Fernandez-Granda](https://cims.nyu.edu/~cfgranda/) dari New York University memiliki catatan kuliah yang sangat bagus [Probabilitas dan Statistik untuk Ilmu Data](https://cims.nyu.edu/~cfgranda/pages/stuff/probability_stats_for_DS.pdf) (tersedia daring)
+1. [Peter dan Andrew Bruce. Statistik Praktis untuk Ilmuwan Data.](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/) [[kode contoh dalam R](https://github.com/andrewgbruce/statistics-for-data-scientists)]. 
+1. [James D. Miller. Statistik untuk Ilmu Data](https://www.packtpub.com/product/statistics-for-data-science/9781788290678) [[kode contoh dalam R](https://github.com/PacktPublishing/Statistics-for-Data-Science)]
 
 ## Tugas
 
@@ -263,9 +280,11 @@ Probabilitas dan statistik adalah topik yang sangat luas sehingga layak mendapat
 
 ## Kredit
 
-Pelajaran ini telah dibuat dengan ♥️ oleh [Dmitry Soshnikov](http://soshnikov.com)
+Pelajaran ini ditulis dengan ♥️ oleh [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang berwenang. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

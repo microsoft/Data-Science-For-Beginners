@@ -1,43 +1,59 @@
 ## Untuk Pendidik
 
-Adakah anda ingin menggunakan kurikulum ini di dalam kelas anda? Jangan ragu untuk mencubanya!
+Ingin menggunakan kurikulum ini di dalam kelas anda? Silakan!
 
-Malah, anda boleh menggunakannya terus di GitHub dengan menggunakan GitHub Classroom.
+Anda boleh berkongsi pautan pelajaran melalui laman web kursus dan menggunakan repositori GitHub
+untuk mengedarkan kod permulaan dan menerima hasil kerja pelajar. Kekalkan keseluruhan kurikulum
+bersama-sama atau sediakan templat yang lebih kecil untuk satu pelajaran; repositori berasingan bagi
+setiap pelajaran adalah pilihan.
 
-Untuk melakukannya, fork repo ini. Anda perlu mencipta repo untuk setiap pelajaran, jadi anda perlu mengekstrak setiap folder ke dalam repo yang berasingan. Dengan cara itu, [GitHub Classroom](https://classroom.github.com/classrooms) boleh mengambil setiap pelajaran secara berasingan.
+GitHub Classroom telah ditamatkan pada 28 Ogos 2026. Repositori dan organisasi sedia ada
+tidak terjejas, tetapi kursus baharu tidak seharusnya bergantung pada perkhidmatan tugasan tersebut. Lihat
+[notis penamatan GitHub dan alternatif yang disokong](https://docs.github.com/education/manage-coursework-with-github-classroom)
+sebelum memilih alat pengurusan tugasan.
 
-Arahan lengkap ini [full instructions](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) akan memberikan anda idea bagaimana untuk menyediakan kelas anda.
+## Menggunakan repositori seadanya
 
-## Menggunakan repo seperti sedia ada
+Untuk menggunakan repositori ini secara langsung, beritahu pelajar pelajaran yang perlu dibuka dan
+tugasan yang perlu disiapkan. Mereka boleh membaca pelajaran dalam talian atau menggunakan salinan setempat.
 
-Jika anda ingin menggunakan repo ini seperti yang ada sekarang, tanpa menggunakan GitHub Classroom, itu juga boleh dilakukan. Anda hanya perlu berkomunikasi dengan pelajar anda tentang pelajaran mana yang perlu dipelajari bersama.
+Untuk pengajaran dalam talian, gunakan bilik perbincangan kecil untuk membincangkan soalan kuiz dan minta pelajar
+menerangkan penaakulan mereka. Anda boleh menggunakan isu untuk perbincangan kolaboratif, tetapi
+elakkan daripada menyiarkan gred atau maklumat peribadi pelajar dalam repositori awam.
 
-Dalam format dalam talian (Zoom, Teams, atau lain-lain), anda boleh membentuk bilik pecahan untuk kuiz, dan membimbing pelajar untuk bersedia belajar. Kemudian jemput pelajar untuk kuiz dan serahkan jawapan mereka sebagai 'issues' pada masa tertentu. Anda juga boleh melakukan perkara yang sama dengan tugasan, jika anda mahu pelajar bekerja secara kolaboratif secara terbuka.
+Jika anda lebih suka format peribadi, minta pelajar membuat repositori peribadi yang mengandungi hasil kerja mereka sendiri serta
+bahan kursus yang diperlukan, sambil mengekalkan lesennya. Fork bagi repositori awam
+tidak boleh begitu sahaja dijadikan peribadi. Jemput rakan usaha sama yang diperlukan supaya pelajar dapat
+berkongsi tugasan tanpa menerbitkan hasil kerja mereka.
 
-Jika anda lebih suka format yang lebih peribadi, minta pelajar anda untuk fork kurikulum ini, pelajaran demi pelajaran, ke repo GitHub mereka sendiri sebagai repo peribadi, dan berikan anda akses. Kemudian mereka boleh melengkapkan kuiz dan tugasan secara peribadi dan menyerahkannya kepada anda melalui issues pada repo kelas anda.
-
-Terdapat banyak cara untuk menjadikan ini berfungsi dalam format kelas dalam talian. Sila beritahu kami apa yang paling sesuai untuk anda!
+Terdapat banyak cara untuk melaksanakan perkara ini dalam format bilik darjah dalam talian. Beritahu kami cara yang paling sesuai untuk anda!
 
 ## Termasuk dalam kurikulum ini:
 
-20 pelajaran, 40 kuiz, dan 20 tugasan. Sketchnotes disertakan bersama pelajaran untuk pelajar visual. Banyak pelajaran tersedia dalam Python dan R dan boleh diselesaikan menggunakan Jupyter notebooks dalam VS Code. Ketahui lebih lanjut tentang cara menyediakan kelas anda untuk menggunakan teknologi ini: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+20 pelajaran, 40 kuiz dan 20 tugasan. Nota lakaran mengiringi pelajaran untuk pelajar yang belajar secara visual. Banyak pelajaran tersedia dalam Python dan R, dan boleh disiapkan menggunakan buku nota Jupyter dalam VS Code. Ketahui lebih lanjut tentang cara menyediakan bilik darjah anda untuk menggunakan susunan teknologi ini: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-Semua sketchnotes, termasuk poster bersaiz besar, terdapat dalam [folder ini](../../sketchnotes).
+Semua nota lakaran, termasuk poster format besar, terdapat dalam [folder ini](../../sketchnotes).
 
-Anda juga boleh menjalankan kurikulum ini sebagai laman web mandiri yang mesra luar talian dengan menggunakan [Docsify](https://docsify.js.org/#/). [Pasang Docsify](https://docsify.js.org/#/quickstart) pada mesin tempatan anda, kemudian di folder root salinan repo tempatan anda, taip `docsify serve`. Laman web akan disediakan pada port 3000 di localhost anda: `localhost:3000`.
+Anda juga boleh menayangkan pelajaran bertulis secara setempat menggunakan [Docsify](https://docsify.js.org/#/).
+[Pasang Docsify](https://docsify.js.org/#/quickstart), kemudian jalankan `docsify serve`
+dari akar repositori.
 
-Versi kurikulum yang mesra luar talian akan dibuka sebagai laman web mandiri: https://localhost:3000
+Buka kurikulum yang dihoskan secara setempat di http://localhost:3000. Aset CDN, video dan aktiviti awan masih memerlukan sambungan rangkaian; pelayan setempat sahaja tidak menjadikan laman ini boleh digunakan sepenuhnya di luar talian.
+
+Sebelum kelas, ikuti panduan [pemasangan](INSTALLATION.md) dan [pengesahan](VALIDATION.md) dalam persekitaran yang bersih. Semak contoh atau tugasan yang ingin anda gunakan, termasuk direktori kerja dan output yang dijangka. Asingkan TODO pelajar daripada penyelesaian rujukan pengajar. Berikan gred bagi analisis terbuka berdasarkan bukti, andaian, batasan dan komunikasi, bukannya menghendaki carta atau kesimpulan yang serupa.
+
+Untuk pembelajaran seterusnya, [Pembelajaran Mesin untuk Pemula](https://github.com/microsoft/ML-For-Beginners) mengembangkan pemodelan dan penilaian klasik, manakala [Pembangunan Web untuk Pemula](https://github.com/microsoft/Web-Dev-For-Beginners) membantu pelajar yang ingin mengembangkan projek visualisasi interaktif. Ini ialah pengembangan pilihan, bukannya pengganti kepada aliran pembelajaran Azure Machine Learning dalam kursus ini.
 
 Pelajaran dibahagikan kepada 6 bahagian:
 
 - 1: Pengenalan
-    - 1: Mendefinisikan Sains Data
+    - 1: Mentakrifkan Sains Data
     - 2: Etika
-    - 3: Mendefinisikan Data
+    - 3: Mentakrifkan Data
     - 4: Gambaran Keseluruhan Kebarangkalian dan Statistik
-- 2: Bekerja dengan Data
-    - 5: Pangkalan Data Relasi
-    - 6: Pangkalan Data Tidak Relasi
+- 2: Mengendalikan Data
+    - 5: Pangkalan Data Hubungan
+    - 6: Pangkalan Data Bukan Hubungan
     - 7: Python
     - 8: Penyediaan Data
 - 3: Visualisasi Data
@@ -45,23 +61,27 @@ Pelajaran dibahagikan kepada 6 bahagian:
     - 10: Visualisasi Taburan
     - 11: Visualisasi Perkadaran
     - 12: Visualisasi Hubungan
-    - 13: Visualisasi Bermakna
-- 4: Kitaran Hayat Sains Data
+    - 13: Visualisasi yang Bermakna
+- 4: Kitar Hayat Sains Data
     - 14: Pengenalan
     - 15: Menganalisis
     - 16: Komunikasi
-- 5: Sains Data di Awan
+- 5: Sains Data dalam Awan
     - 17: Pengenalan
     - 18: Pilihan Kod Rendah
     - 19: Azure
-- 6: Sains Data di Dunia Nyata
+- 6: Sains Data di Dunia Sebenar
     - 20: Gambaran Keseluruhan
 
-## Sila berikan pendapat anda!
+## Kongsikan pandangan anda!
 
-Kami ingin menjadikan kurikulum ini berfungsi untuk anda dan pelajar anda. Sila berikan maklum balas di papan perbincangan! Jangan ragu untuk mencipta kawasan kelas di papan perbincangan untuk pelajar anda.
+Kami mahu menjadikan kurikulum ini sesuai untuk anda dan pelajar anda. Sila kongsikan
+maklum balas tentang kursus di [saluran Discord khusus](https://aka.ms/foundry/discord).
+Simpan hasil kerja dan gred pelajar yang bersifat peribadi di ruang peribadi bilik darjah anda.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
