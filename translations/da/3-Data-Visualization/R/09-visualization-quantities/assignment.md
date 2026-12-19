@@ -1,16 +1,20 @@
-# Linjer, Spredningsdiagrammer og Søjlediagrammer
+# Linjer, punktdiagrammer og søjler
 
 ## Instruktioner
 
-I denne lektion arbejdede du med linjediagrammer, spredningsdiagrammer og søjlediagrammer for at vise interessante fakta om dette datasæt. I denne opgave skal du dykke dybere ned i datasættet for at opdage en interessant oplysning om en bestemt type fugl. For eksempel kan du lave et script, der visualiserer alle de spændende data, du kan finde om Snæbel. Brug de tre nævnte diagramtyper til at fortælle en historie i din notebook.
+I denne lektion har du udforsket linjediagrammer, punktdiagrammer og søjlediagrammer. Vælg nu en gruppe arter, f.eks. gæs, og sammenlign deres registrerede målinger i et R-script. Hver række repræsenterer en art, så en enkelt art som snegås ikke giver gentagne observationer til en fordeling eller en tidsudvikling.
 
-## Vurderingskriterier
+Brug de tre diagramtyper til at fortælle en historie, og forklar, hvad hver akse måler, inklusive enheder. For et linjediagram skal du sortere efter en numerisk måling og forklare, hvorfor det er nyttigt at forbinde punkterne; lad ikke antyde, at arternes alfabetiske rækkefølge angiver tid. Angiv én begrænsning ved datasættet, og giv et kort tekstresumé af dine resultater som kommentarer eller i et tilhørende dokument.
 
-Eksemplarisk | Tilstrækkelig | Kræver forbedring
+## Bedømmelseskriterier
+
+Fremragende | Tilstrækkeligt | Kræver forbedring
 --- | --- | -- |
-Et script præsenteres med gode kommentarer, solid historiefortælling og attraktive grafer | Scriptet mangler et af disse elementer | Scriptet mangler to af disse elementer
+Et script præsenteres med gode annoteringer, solid formidling og flotte grafer | Scriptet mangler ét af disse elementer | Scriptet mangler to af disse elementer
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

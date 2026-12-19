@@ -1,140 +1,176 @@
-# Aloittelijaystävällisiä Data Science -esimerkkejä
+# Aloittelijaystävällisiä datatieteen esimerkkejä
 
-Tervetuloa esimerkkikansioon! Tämä kokoelma yksinkertaisia ja hyvin kommentoituja esimerkkejä on suunniteltu auttamaan sinua aloittamaan data science -opiskelun, vaikka olisit täysin aloittelija.
+Tervetuloa esimerkkihakemistoon! Tämä kokoelma yksinkertaisia ja hyvin kommentoituja esimerkkejä auttaa sinua pääsemään alkuun datatieteen parissa, vaikka olisit aivan aloittelija.
 
 ## 📚 Mitä täältä löytyy
 
-Jokainen esimerkki on itsenäinen ja sisältää:
-- **Selkeät kommentit**, jotka selittävät jokaisen vaiheen
-- **Yksinkertaista ja helposti luettavaa koodia**, joka esittelee yhden käsitteen kerrallaan
-- **Reaaliaikaisen kontekstin**, joka auttaa ymmärtämään, milloin ja miksi näitä tekniikoita käytetään
-- **Odotetun tuloksen**, jotta tiedät, mitä etsiä
+Jokainen esimerkki toimii itsenäisesti ja sisältää:
+
+- **Selkeät kommentit** jotka selittävät jokaisen vaiheen
+- **Yksinkertaista ja luettavaa koodia** joka havainnollistaa yhden käsitteen kerrallaan
+- **Käytännönläheisen kontekstin** jotta ymmärrät, milloin ja miksi näitä tekniikoita kannattaa käyttää
+- **Odotetun tulosteen** jotta tiedät, mitä odottaa
 
 ## 🚀 Aloittaminen
 
-### Esivaatimukset
-Ennen kuin suoritat näitä esimerkkejä, varmista että sinulla on:
-- Python 3.7 tai uudempi asennettuna
+### Edellytykset
+
+Varmista ennen näiden esimerkkien suorittamista, että sinulla on:
+
+- Ympäristö, joka on kuvattu oppaassa [Asennusopas](../INSTALLATION.md): CPython 3.13.5 on toistettavien opetusmateriaalien perustaso. Tuetut ovat myös Python 3.12 ja ylläpidetyt 3.13-korjausversiot. Lue oppaan tietoturvahuomautus ennen kuin valitset vanhemman tarkan korjausversion.
 - Perustiedot Python-skriptien suorittamisesta
 
-### Tarvittavien kirjastojen asentaminen
+### Vaadittujen kirjastojen asentaminen
+
 ```bash
-pip install pandas numpy matplotlib
+# From the repository root, with the virtual environment active:
+python -m pip install -r requirements.txt
 ```
+
+### Esimerkkien suorittaminen
+
+Skriptit paikantavat mukana toimitetut aineistot suhteessa omiin tiedostoihinsa, joten ne toimivat sekä tietovaraston juuresta että `examples`. Esimerkiksi:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python examples/03_simple_analysis.py
+python examples/04_basic_visualization.py --output-dir example-output
+python examples/05_real_world_example.py --output-dir example-output
+```
+
+Esimerkki 05 pysähtyy esitettyään kysymyksensä. Käytä komentoa `--no-pause` suorittaaksesi sen ilman valvontaa. Esimerkit 04 ja 05 luovat vastaavasti neljä hunajakarttaa ja kaksi lintukaaviota; ilman asetusta `--output-dir`kuvat tallennetaan nykyiseen hakemistoosi. Älä lisää luotuja kaavioita versionhallintaan. Jos käytössäsi ei ole näyttöä, aseta `MPLBACKEND=Agg` komentorivillä ennen suorittamista.
+
+Odotetut tarkistustulokset: esimerkki 01 ilmoittaa keskiarvoksi **87.60** ja Dianan korkeimmaksi pistemääräksi **95**; esimerkki 02 lataa **443 riviä ja 13 saraketta**; esimerkki 03 tunnistaa **ND:n** arvolla **33 120 000 paunaa** vuonna 2012. Esimerkki 05 tunnistaa mukana toimitetun aineiston painavimmaksi linnuksi kyhmyjoutsenen ja suurimman siipivälin omaavaksi linnuksi kaljukotkan. Nämä ovat historiallisen aineiston tuloksia, eivät nykyisiä populaatio- tai tuotantoarvioita.
+
+Suorita komento `python -m unittest discover -s scripts -p "test_examples.py"` tietovaraston juuresta tarkistaaksesi skriptit, työhakemistot, uudelleenohjatun tulosteen ja luodut PNG-tiedostot.
 
 ## 📖 Esimerkkien yleiskatsaus
 
-### 1. Hello World - Data Science -tyyliin
+### 1. Hello World – datatieteen tyyliin
+
 **Tiedosto:** `01_hello_world_data_science.py`
 
-Ensimmäinen data science -ohjelmasi! Opit:
-- Lataamaan yksinkertaisen datasetin
-- Näyttämään perustiedot datastasi
-- Tulostamaan ensimmäisen data science -tuloksesi
+Ensimmäinen datatiedeohjelmasi! Opi, miten:
 
-Täydellinen aloitteleville, jotka haluavat nähdä ensimmäisen data science -ohjelmansa toiminnassa.
+- ladataan yksinkertainen aineisto
+- näytetään perustietoja aineistosta
+- tulostetaan ensimmäinen datatieteen tuloste
+
+Täydellinen valinta aivan aloittelijoille, jotka haluavat nähdä ensimmäisen datatiedeohjelmansa toiminnassa.
 
 ---
 
 ### 2. Datan lataaminen ja tutkiminen
+
 **Tiedosto:** `02_loading_data.py`
 
-Opettele datan käsittelyn perusteet:
-- Lue dataa CSV-tiedostoista
-- Näytä datasetin ensimmäiset rivit
-- Hanki perustilastoja datastasi
-- Ymmärrä datatyypit
+Opi datan käsittelyn perusteet:
 
-Tämä on usein ensimmäinen vaihe missä tahansa data science -projektissa!
+- datan lukeminen CSV-tiedostoista
+- aineiston ensimmäisten rivien tarkastelu
+- aineiston perustilastojen selvittäminen
+- tietotyyppien ymmärtäminen
+
+Tämä on usein ensimmäinen vaihe kaikissa datatiedeprojekteissa!
 
 ---
 
 ### 3. Yksinkertainen data-analyysi
+
 **Tiedosto:** `03_simple_analysis.py`
 
-Suorita ensimmäinen data-analyysisi:
-- Laske perustilastoja (keskiarvo, mediaani, moodi)
-- Etsi maksimi- ja minimiarvot
-- Laske arvojen esiintymiskerrat
-- Suodata dataa ehtojen perusteella
+Tee ensimmäinen data-analyysisi:
 
-Näe, miten vastata yksinkertaisiin kysymyksiin datastasi.
+- laske perustilastoja (keskiarvo, mediaani, moodi)
+- etsi suurimmat ja pienimmät arvot
+- laske arvojen esiintymiskerrat
+- suodata dataa ehtojen perusteella
+
+Katso, miten voit vastata yksinkertaisiin dataasi koskeviin kysymyksiin.
 
 ---
 
 ### 4. Datan visualisoinnin perusteet
+
 **Tiedosto:** `04_basic_visualization.py`
 
 Luo ensimmäiset visualisointisi:
-- Tee yksinkertainen pylväsdiagrammi
-- Luo viivakaavio
-- Generoi piirakkakaavio
-- Tallenna visualisoinnit kuvina
 
-Opettele viestimään havaintosi visuaalisesti!
+- tee yksinkertainen pylväskaavio
+- luo viivakaavio
+- luo ympyräkaavio
+- tallenna visualisoinnit kuvina
+
+Opi esittämään havaintosi visuaalisesti!
 
 ---
 
-### 5. Työskentely oikean datan kanssa
+### 5. Todellisen datan käsittely
+
 **Tiedosto:** `05_real_world_example.py`
 
-Yhdistä kaikki kokonaiseksi esimerkiksi:
-- Lataa oikeaa dataa repositoriosta
-- Puhdista ja valmistele data
-- Suorita analyysi
-- Luo merkityksellisiä visualisointeja
-- Tee johtopäätöksiä
+Yhdistä kaikki kattavassa esimerkissä:
 
-Tämä esimerkki näyttää sinulle täydellisen työnkulun alusta loppuun.
+- lataa todellista dataa tietovarastosta
+- tarkastele puuttuvia tietoja ja perustele sopivat siivousratkaisut
+- tee analyysi
+- luo havainnollisia visualisointeja
+- tee johtopäätöksiä
+
+Tämä esimerkki esittelee koko työnkulun alusta loppuun.
 
 ---
 
-## 🎯 Kuinka käyttää näitä esimerkkejä
+## 🎯 Näin käytät näitä esimerkkejä
 
-1. **Aloita alusta**: Esimerkit on numeroitu vaikeusjärjestyksessä. Aloita `01_hello_world_data_science.py`-tiedostosta ja etene järjestyksessä.
+1. **Aloita alusta**: Esimerkit on numeroitu vaikeusjärjestykseen. Aloita esimerkistä `01_hello_world_data_science.py` ja etene siitä järjestyksessä.
 
 2. **Lue kommentit**: Jokaisessa tiedostossa on yksityiskohtaiset kommentit, jotka selittävät, mitä koodi tekee ja miksi. Lue ne huolellisesti!
 
-3. **Kokeile**: Yritä muokata koodia. Mitä tapahtuu, jos muutat arvoa? Riko asioita ja korjaa ne - näin opit!
+3. **Kokeile**: Kokeile muuttaa koodia. Mitä tapahtuu, jos muutat arvoa? Riko asioita ja korjaa ne – niin opit!
 
-4. **Suorita koodi**: Suorita jokainen esimerkki ja tarkkaile tulosta. Vertaa sitä odotettuun tulokseen.
+4. **Suorita koodi**: Suorita jokainen esimerkki ja tarkastele tulostetta. Vertaa sitä siihen, mitä odotit.
 
-5. **Rakenna lisää**: Kun ymmärrät esimerkin, yritä laajentaa sitä omilla ideoillasi.
+5. **Kehitä eteenpäin**: Kun ymmärrät esimerkin, kokeile laajentaa sitä omilla ideoillasi.
 
 ## 💡 Vinkkejä aloittelijoille
 
-- **Älä kiirehdi**: Käytä aikaa jokaisen esimerkin ymmärtämiseen ennen seuraavaan siirtymistä
+- **Älä kiirehdi**: Käytä aikaa kunkin esimerkin ymmärtämiseen ennen seuraavaan siirtymistä
 - **Kirjoita koodi itse**: Älä vain kopioi ja liitä. Kirjoittaminen auttaa oppimaan ja muistamaan
-- **Etsi tuntemattomia käsitteitä**: Jos näet jotain, mitä et ymmärrä, etsi tietoa verkosta tai pääopetuksista
-- **Kysy kysymyksiä**: Liity [keskustelufoorumiin](https://github.com/microsoft/Data-Science-For-Beginners/discussions), jos tarvitset apua
-- **Harjoittele säännöllisesti**: Yritä koodata vähän joka päivä sen sijaan, että tekisit pitkiä sessioita kerran viikossa
+- **Selvitä tuntemattomat käsitteet**: Jos vastaan tulee jotain, mitä et ymmärrä, etsi siitä tietoa verkosta tai oppituntien pääosiosta
+- **Esitä kysymyksiä**: Liity [erilliselle Discord-kanavalle](https://aka.ms/foundry/discord) jos tarvitset apua
+- **Harjoittele säännöllisesti**: Koodaa mieluummin vähän joka päivä kuin pitkiä jaksoja kerran viikossa
 
-## 🔗 Seuraavat askeleet
+## 🔗 Seuraavat vaiheet
 
-Kun olet suorittanut nämä esimerkit, olet valmis:
-- Käymään läpi pääopetuksen
-- Kokeilemaan tehtäviä jokaisessa oppituntikansiossa
-- Tutustumaan Jupyter-notebookeihin syvällisempää oppimista varten
-- Luomaan omia data science -projekteja
+Kun olet käynyt nämä esimerkit läpi, voit:
+
+- opiskella opetussuunnitelman oppitunnit
+- kokeilla kunkin oppituntikansion tehtäviä
+- tutustua Jupyter-muistikirjoihin ja oppia aiheista syvällisemmin
+- luoda omia datatiedeprojekteja
 
 ## 📚 Lisäresurssit
 
-- [Pääopetus](../README.md) - Täydellinen 20 oppitunnin kurssi
-- [Opettajille](../for-teachers.md) - Tämän opetuksen käyttö luokkahuoneessa
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Ilmaisia verkkokoulutusresursseja
-- [Python-dokumentaatio](https://docs.python.org/3/) - Virallinen Python-viite
+- [Opetussuunnitelma](../README.md) - Koko 20 oppitunnin kurssi
+- [Opettajille](../for-teachers.md) - Opetussuunnitelman käyttäminen luokassa
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Maksuttomia verkko-oppimateriaaleja
+- [Python-dokumentaatio](https://docs.python.org/3/) - Pythonin virallinen viiteopas
 
 ## 🤝 Osallistuminen
 
-Löysitkö virheen tai sinulla on idea uudesta esimerkistä? Otamme mielellämme vastaan osallistumisia! Katso [Osallistumisohjeet](../CONTRIBUTING.md).
+Löysitkö virheen tai onko sinulla idea uudesta esimerkistä? Otamme mielellämme vastaan osallistumisia! Katso [osallistumisoppaastamme](../CONTRIBUTING.md).
 
 ---
 
-**Hyvää oppimista! 🎉**
+**Hauskoja oppimishetkiä! 🎉**
 
-Muista: Jokainen asiantuntija on joskus ollut aloittelija. Ota yksi askel kerrallaan, äläkä pelkää tehdä virheitä - ne ovat osa oppimisprosessia!
+Muista: jokainen asiantuntija on joskus ollut aloittelija. Etene askel kerrallaan äläkä pelkää tehdä virheitä – ne kuuluvat oppimisprosessiin.!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

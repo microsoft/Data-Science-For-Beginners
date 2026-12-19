@@ -1,26 +1,34 @@
-# Arvioidaan datasettiä
+# Aineiston arviointi
 
-Asiakas on lähestynyt tiimiäsi pyytääkseen apua taksiasiakkaiden kausittaisten kulutustottumusten tutkimisessa New York Cityssä.
+Asiakas on pyytänyt tiimiänne selvittämään taksiasiakkaan kausittaisia kulutustottumuksia New Yorkissa.
 
-He haluavat tietää: **Antavatko New York Cityn keltaisen taksin matkustajat kuljettajille enemmän juomarahaa talvella vai kesällä?**
+Hän haluaa tietää: **Jättävätkö New Yorkin keltaisten taksien matkustajat kuljettajille enemmän tippiä talvella vai kesällä?**
 
-Tiimisi on Data Science -elinkaaren [Capturing](Readme.md#Capturing) vaiheessa, ja sinä olet vastuussa datasetin käsittelystä. Sinulle on annettu muistikirja ja [data](../../../../data/taxi.csv) tutkittavaksi.
+Tiimisi on datatieteen elinkaaren [tiedonkeruu](README.md#capturing) vaiheessa, ja vastuullasi on aineiston käsittely. Saat käyttöösi muistikirjan ja [aineiston](../../../../data/taxi.csv) tutkimista varten.
 
-Tässä hakemistossa on [muistikirja](notebook.ipynb), joka käyttää Pythonia keltaisen taksin matkatietojen lataamiseen [NYC Taxi & Limousine Commission](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets) -sivustolta. Voit myös avata taksidatatiedoston tekstieditorissa tai taulukkolaskentaohjelmassa, kuten Excelissä.
+Tässä hakemistossa on [muistikirja](notebook.ipynb) joka lataa Pythonilla keltaisten taksien matkatietoja lähteestä [NYC Taxi & Limousine Commission](https://learn.microsoft.com/azure/open-datasets/dataset-taxi-yellow).
+Voit myös avata taksidatatiedoston tekstieditorissa tai taulukkolaskentaohjelmassa, kuten Excelissä.
 
 ## Ohjeet
 
-- Arvioi, voiko tämän datasetin tiedot auttaa vastaamaan kysymykseen.
-- Tutki [NYC Open Data -katalogia](https://data.cityofnewyork.us/browse?sortBy=most_accessed&utf8=%E2%9C%93). Tunnista lisädatasetti, joka voisi mahdollisesti auttaa asiakkaan kysymyksen ratkaisemisessa.
-- Kirjoita 3 kysymystä, jotka esittäisit asiakkaalle saadaksesi lisää selkeyttä ja paremman ymmärryksen ongelmasta.
+- Arvioi, voiko tämän aineiston avulla vastata kysymykseen.
+- Tutustu [NYC Open Data -luetteloon](https://data.cityofnewyork.us/browse). Tunnista jokin lisäaineisto, josta voisi olla apua asiakkaan kysymykseen vastaamisessa.
+- Kirjoita kolme kysymystä, jotka esittäisit asiakkaalle ongelman tarkentamiseksi.
 
-Tutustu datasetin [sanastoon](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) ja [käyttöoppaaseen](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) saadaksesi lisätietoa datasta.
+Katso lisätietoja [tietosanastosta](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) ja [käyttöoppaasta](https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) .
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-Erinomainen | Riittävä | Parannettavaa
+| Arviointikriteeri | Erinomainen | Riittävä | Kehitettävää |
+| --- | --- | --- | --- |
+| Aineiston soveltuvuus | Tarkistaa päivämäärät, yksiköt, puuttuvat arvot ja 200 rivin otoksen; erottaa tämän otoksen kaikista NYC:n matkoista. Selittää, että tallennetut tipit eivät sisällä käteistippejä. | Tarkistaa päivämäärät ja olennaiset sarakkeet; tunnistaa vähintään yhden rajoituksen. | Olettaа otoksen edustavan kaikkia matkoja tarkistamatta asiaa. |
+| Lisänäyttö | Mainitsee lisäaineiston ja selittää sen yhdistämisavaimet, kattavuuden sekä sen, miten se auttaisi vastaamaan kysymykseen. | Tunnistaa olennaisen aineiston ja sen tarkoituksen. | Ei mainitse lähdettä tai sen yhteyttä kysymykseen. |
+| Sidosryhmälle esitettävät kysymykset | Esittää kolme erillistä kysymystä, jotka kattavat sen, mitä ”enemmän” tarkoittaa: (summaa vai prosenttiosuutta), väestöä,/ajanjaksoa ja tavoiteltua päätöstä. | Esittää kolme asiaankuuluvaa kysymystä, jotka menevät osittain päällekkäin. | Esittää alle kolme asiaankuuluvaa kysymystä. |
+| Johtopäätös | Perustelee, tarvitaanko lisää näyttöä, väittämättä kausivaihtelun aiheuttavan vaikutusta. | Esittää johtopäätöksen ja mainitsee yhden rajoituksen. | Nimeää perusteettomasti kauden voittajaksi. |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

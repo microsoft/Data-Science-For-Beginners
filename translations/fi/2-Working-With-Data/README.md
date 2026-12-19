@@ -1,22 +1,24 @@
 # Työskentely datan kanssa
 
-![data love](../../../translated_images/fi/data-love.a22ef29e6742c852.webp)
+![rakkautta dataan](../../../translated_images/fi/data-love.a22ef29e6742c852.webp)
 > Kuva: <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexander Sinn</a> palvelussa <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Näissä oppitunneissa opit joitakin tapoja, joilla dataa voidaan hallita, käsitellä ja käyttää sovelluksissa. Opit relaatiotietokannoista ja ei-relaatiotietokannoista sekä siitä, miten dataa voidaan tallentaa niihin. Opit Pythonin perusteet datan hallintaan ja tutustut moniin tapoihin, joilla voit käyttää Pythonia datan hallintaan ja analysointiin.
+Näissä oppitunneissa opit, miten dataa voidaan hallita, muokata ja hyödyntää sovelluksissa. Tutustut relaatiotietokantoihin ja ei-relaatiotietokantoihin sekä siihen, miten niihin voi tallentaa dataa. Opit Pythonin käytön perusteet datan hallinnassa ja tutustut moniin tapoihin, joilla Pythonilla voi hallita ja louhia dataa. 
 
-### Aiheet
+## Aiheet
 
 1. [Relaatiotietokannat](05-relational-databases/README.md)
 2. [Ei-relaatiotietokannat](06-non-relational/README.md)
-3. [Työskentely Pythonin kanssa](07-python/README.md)
+3. [Työskentely Pythonilla](07-python/README.md)
 4. [Datan valmistelu](08-data-preparation/README.md)
 
-### Tekijät
+## Kiitokset
 
-Nämä oppitunnit on kirjoitettu ❤️:lla [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) ja [Jasmine Greenaway](https://twitter.com/paladique).
+Nämä oppitunnit on kirjoitettu ❤️:lla, ja niiden kirjoittajat ovat [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) ja [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

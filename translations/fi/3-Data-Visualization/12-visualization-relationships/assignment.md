@@ -1,16 +1,22 @@
-# Sukellus mehiläispesään
+# Sukella mehiläispesän maailmaan
 
 ## Ohjeet
 
-Tässä oppitunnissa aloitit tarkastelemaan mehiläisiin ja niiden hunajantuotantoon liittyvää datasettiä ajanjaksolta, jolloin mehiläispesäkuntien määrä väheni yleisesti. Tutki tätä datasettiä syvällisemmin ja luo muistikirja, joka kertoo tarinan mehiläispopulaation terveydestä osavaltioittain ja vuosittain. Löydätkö jotain mielenkiintoista tästä datasetistä?
+Tässä oppitunnissa tutustuit raportoituihin hunajantuotantomääriin ja yhdyskuntamääriin vuosina 1998–2012. Rakenna muistikirja, jossa vertailet osavaltioita ja vuosia vähintään kolmen erityyppisen kaavion avulla. R-polun opiskelijat voivat käyttää kommentoitua R-skriptiä, jossa on samat kaaviot ja selitykset.
+
+Tarkista puuttuva osavaltio/vuosikattavuus ennen summien vertailua.
+
+Esitä yksi havainto ja yksi rajoitus. Yhdyskuntamäärät ja hunajantuotto eivät ole suoria mittauksia yksittäisten mehiläisten terveydestä, taudeista tai yhdyskuntien romahtamishäiriöstä. Älä kuvaa yhteyttä todisteena syy-seuraussuhteesta äläkä yleistä näitä historiallisia tietoja nykyhetkeen.
 
 ## Arviointikriteerit
 
-| Erinomainen                                                                                                                                             | Riittävä                                 | Parannusta tarvitaan                     |
+| Erinomainen                                                                                                                                               | Tyydyttävä                                 | Kaipaa parannusta                        |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| Muistikirja sisältää tarinan, jossa on vähintään kolme erilaista kaaviota, jotka esittävät datasetin eri näkökulmia osavaltioittain ja vuosittain         | Muistikirjasta puuttuu yksi näistä elementeistä | Muistikirjasta puuttuu kaksi näistä elementeistä |
+| Muistikirja esittää tarinan, jota havainnollistaa vähintään kolme erilaista kaaviota. Kaaviot näyttävät aineiston eri puolia vertailemalla osavaltioita keskenään ja vuosia keskenään. | Muistikirjasta puuttuu yksi näistä osista | Muistikirjasta puuttuu kaksi näistä osista |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

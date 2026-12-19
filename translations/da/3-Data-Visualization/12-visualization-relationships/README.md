@@ -2,23 +2,23 @@
 
 |![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/da/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Visualisering af relationer - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
+|Visualisering af relationer – _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 
-Med fokus på naturen i vores forskning, lad os udforske interessante visualiseringer, der viser relationerne mellem forskellige typer honning, baseret på et datasæt fra [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php).
+Fortsæt vores naturfokuserede eksempler, og udforsk relationerne mellem honningproduktion, antal bistader, udbytte og pris ved hjælp af et datasæt baseret på data fra [USA's landbrugsministerium](https://www.nass.usda.gov/About_NASS/index.php). Rækkerne beskriver delstater og år, ikke honningtyper.
 
-Dette datasæt med omkring 600 poster viser honningproduktion i mange amerikanske stater. For eksempel kan du se på antallet af kolonier, udbytte pr. koloni, den samlede produktion, lagre, pris pr. pund og værdien af den producerede honning i en given stat fra 1998-2012, med én række pr. år for hver stat.
+Dette historiske datasæt indeholder 626 observationer fra 44 amerikanske delstater fra 1998 til 2012, med én række pr. indberettende delstat/år. Dækningen varierer fra år til år. Priserne er nominelle USD pr. pund (ikke inflationskorrigerede); produktionen måles i pund og udbyttet i pund pr. bistade. Observationerne kan vise sammenhænge, men kan ikke fastslå, hvad der forårsagede ændringer i biernes sundhed, eller beskrive forholdene i dag.
 
-Det kunne være interessant at visualisere forholdet mellem en stats produktion pr. år og for eksempel prisen på honning i den stat. Alternativt kunne du visualisere forholdet mellem staters honningudbytte pr. koloni. Denne tidsperiode dækker også den ødelæggende 'CCD' eller 'Colony Collapse Disorder', som først blev observeret i 2006 (http://npic.orst.edu/envir/ccd.html), hvilket gør det til et tankevækkende datasæt at studere. 🐝
+Du kan undersøge, hvordan produktion og pris varierer inden for en delstat, eller sammenligne udbytte pr. bistade mellem delstater. Perioden overlapper med rapporter om [kolonisammenbrudssyndrom](https://npic.orst.edu/envir/ccd.html), men dette datasæt indeholder ingen direkte målinger af syndromet, sygdomme eller de enkelte biers sundhed.
 
 ## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-I denne lektion kan du bruge Seaborn, som du tidligere har arbejdet med, som et godt bibliotek til at visualisere relationer mellem variabler. Især interessant er brugen af Seaborns `relplot`-funktion, der gør det muligt at lave scatterplots og linjediagrammer for hurtigt at visualisere '[statistiske relationer](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)', hvilket giver dataforskeren en bedre forståelse af, hvordan variabler relaterer til hinanden.
+I denne lektion kan du bruge Seaborn, som du har arbejdet med før, som et godt bibliotek til at visualisere relationer mellem variabler. Særligt interessant er brugen af Seaborns `relplot` funktion, der gør det muligt hurtigt at visualisere '[statistiske sammenhænge](https://seaborn.pydata.org/tutorial/relational.html?highlight=relationships)' med punktdiagrammer og linjediagrammer, så dataforskeren bedre kan forstå, hvordan variabler hænger sammen.
 
-## Scatterplots
+## Punktdiagrammer
 
-Brug et scatterplot til at vise, hvordan prisen på honning har udviklet sig år for år i hver stat. Seaborn, ved brug af `relplot`, grupperer praktisk statens data og viser datapunkter for både kategoriske og numeriske data.
+Brug et punktdiagram til at vise, hvordan honningprisen har udviklet sig år for år i hver delstat. Seaborn bruger `relplot`, som bekvemt grupperer dataene efter delstat og viser datapunkter for både kategoriske og numeriske data. 
 
-Lad os starte med at importere dataene og Seaborn:
+Lad os begynde med at indlæse dataene og Seaborn:
 
 ```python
 import pandas as pd
@@ -27,9 +27,10 @@ import seaborn as sns
 honey = pd.read_csv('../../data/honey.csv')
 honey.head()
 ```
-Du bemærker, at honningdataene har flere interessante kolonner, herunder år og pris pr. pund. Lad os udforske disse data, grupperet efter amerikanske stater:
 
-| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+Du kan se, at honningdataene indeholder flere interessante kolonner, herunder år og pris pr. pund. Lad os udforske dataene grupperet efter amerikansk delstat:
+
+| delstat | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -37,25 +38,28 @@ Du bemærker, at honningdataene har flere interessante kolonner, herunder år og
 | CA    | 450000 | 83          | 37350000  | 12326000 | 0.62       | 23157000  | 1998 |
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 
-Lav et grundlæggende scatterplot for at vise forholdet mellem prisen pr. pund honning og dens oprindelsesstat. Gør `y`-aksen høj nok til at vise alle stater:
+
+Opret et grundlæggende punktdiagram, der viser sammenhængen mellem honningens pris pr. pund og den amerikanske delstat, den kommer fra. Gør `y` aksen høj nok til at vise alle delstaterne:
 
 ```python
 sns.relplot(x="priceperlb", y="state", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 1](../../../../translated_images/da/scatter1.5e1aa5fd6706c5d1.webp)
 
-Vis nu de samme data med en honningfarveskala for at vise, hvordan prisen udvikler sig over årene. Dette kan gøres ved at tilføje en 'hue'-parameter for at vise ændringen år for år:
+![punktdiagram 1](../../../../translated_images/da/scatter1.5e1aa5fd6706c5d1.webp)
 
-> ✅ Lær mere om de [farvepaletter, du kan bruge i Seaborn](https://seaborn.pydata.org/tutorial/color_palettes.html) - prøv en smuk regnbuefarveskala!
+Vis nu de samme data med en honningfarveskala for at vise, hvordan prisen udvikler sig over årene. Det kan du gøre ved at tilføje en parameter for 'hue' for at vise ændringen fra år til år:
+
+> ✅ For ordnede værdier som år skal du vælge en sekventiel palet med en tydelig overgang fra lys til mørk. Se [Seaborns vejledning til farvepaletter](https://seaborn.pydata.org/tutorial/color_palettes.html). Behold en signaturforklaring og et tabelformat som alternativ; farve alene er ikke tilgængeligt for alle læsere.
 
 ```python
 sns.relplot(x="priceperlb", y="state", hue="year", palette="YlOrBr", data=honey, height=15, aspect=.5);
 ```
-![scatterplot 2](../../../../translated_images/da/scatter2.c0041a58621ca702.webp)
 
-Med denne farveskalaændring kan du tydeligt se en stærk progression over årene i forhold til prisen på honning pr. pund. Hvis du ser på et eksempel i datasættet for at verificere (vælg for eksempel Arizona), kan du se et mønster af prisstigninger år for år med få undtagelser:
+![punktdiagram 2](../../../../translated_images/da/scatter2.c0041a58621ca702.webp)
 
-| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+Se på en delstats faktiske værdier i stedet for kun at stole på farverne. Arizonas nominelle pris er højere ved periodens slutning end ved dens begyndelse, men den stiger ikke hvert år:
+
+| delstat | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -73,51 +77,56 @@ Med denne farveskalaændring kan du tydeligt se en stærk progression over åren
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-En anden måde at visualisere denne progression på er at bruge størrelse i stedet for farve. For farveblinde brugere kan dette være en bedre løsning. Rediger din visualisering, så prisstigningen vises ved en stigning i prikstørrelse:
+
+En anden måde at indkode år på er ved hjælp af prikstørrelse i stedet for farve. Større prikker repræsenterer senere år, ikke højere priser; den vandrette placering viser stadig prisen. En størrelsessignatur hjælper læserne med at skelne mellem de to indkodninger:
 
 ```python
 sns.relplot(x="priceperlb", y="state", size="year", data=honey, height=15, aspect=.5);
 ```
+
 Du kan se, at prikkerne gradvist bliver større.
 
-![scatterplot 3](../../../../translated_images/da/scatter3.3c160a3d1dcb36b3.webp)
+![punktdiagram 3](../../../../translated_images/da/scatter3.3c160a3d1dcb36b3.webp)
 
-Er dette et simpelt tilfælde af udbud og efterspørgsel? På grund af faktorer som klimaforandringer og kolonikollaps, er der mindre honning til rådighed år for år, og derfor stiger prisen?
-
-For at finde en sammenhæng mellem nogle af variablerne i dette datasæt, lad os udforske nogle linjediagrammer.
+Kan ændringer i produktionen være med til at forklare prismønstrene? Det er et spørgsmål, der skal undersøges, ikke en konklusion. Disse registreringer alene kan ikke adskille udbud, efterspørgsel, inflation, ændringer i indberetningen eller miljøpåvirkninger. Begynd med at sammenligne årlige oversigter.
 
 ## Linjediagrammer
 
-Spørgsmål: Er der en tydelig stigning i prisen på honning pr. pund år for år? Dette kan nemmest opdages ved at lave et enkelt linjediagram:
+Spørgsmål: Er der en tydelig stigning i prisen på honning pr. pund fra år til år? Det kan du nemmest finde ud af ved at oprette et enkelt linjediagram:
 
 ```python
-sns.relplot(x="year", y="priceperlb", kind="line", data=honey);
+annual = honey.groupby('year', as_index=False).agg(
+    mean_price=('priceperlb', 'mean'), totalprod=('totalprod', 'sum'),
+    numcol=('numcol', 'sum'), states=('state', 'nunique'))
+annual['yieldpercol'] = annual['totalprod'] / annual['numcol']
+sns.relplot(x='year', y='mean_price', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Mean state price (USD/lb)')
 ```
-Svar: Ja, med nogle undtagelser omkring året 2003:
 
-![line chart 1](../../../../translated_images/da/line1.f36eb465229a3b1f.webp)
+Den gennemsnitlige pris i delstaterne stiger generelt over hele perioden, men ikke hvert år. For eksempel stiger den fra omkring $1.37/pr. pund i 2002 til $1.49/pr. pund i 2003 og falder derefter til $1.28/pr. pund i 2004. Antallet af indberettende delstater ændres også fra 44 til 41 i 2004.
 
-✅ Fordi Seaborn aggregerer data omkring én linje, viser den "de multiple målinger ved hver x-værdi ved at plotte gennemsnittet og det 95% konfidensinterval omkring gennemsnittet". [Kilde](https://seaborn.pydata.org/tutorial/relational.html). Denne tidskrævende adfærd kan deaktiveres ved at tilføje `ci=None`.
+![linjediagram 1](../../../../translated_images/da/line1.f36eb465229a3b1f.webp)
 
-Spørgsmål: Nå, men i 2003, kan vi også se en stigning i honningforsyningen? Hvad hvis du ser på den samlede produktion år for år?
+✅ Vi aggregerer eksplicit før visualisering: `mean_price` er det uvægtede gennemsnit af priserne i de indberettende delstater, ikke en produktionsvægtet national pris. `totalprod` og `numcol` er totaler for de indberettende delstater. `yieldpercol` er den samlede produktion divideret med det samlede antal bistader (et bistadevægte udbytte). `estimator=None, errorbar=None` forhindrer en ny aggregering eller et bootstrap-konfidensbånd. Et interval omkring et gennemsnit af delstater ville ikke udtrykke usikkerheden ved en national total. Se [Seaborns vejledning om relationer](https://seaborn.pydata.org/tutorial/relational.html).
+
+Steg eller faldt honningproduktionen i de indberettende delstater fra 2002 til 2003? Sammenlign de årlige totaler:
 
 ```python
-sns.relplot(x="year", y="totalprod", kind="line", data=honey);
+sns.relplot(x='year', y='totalprod', kind='line', data=annual,
+            estimator=None, errorbar=None).set_axis_labels('Year', 'Reporting-state production (lb)')
 ```
 
-![line chart 2](../../../../translated_images/da/line2.a5b3493dc01058af.webp)
+![linjediagram 2](../../../../translated_images/da/line2.a5b3493dc01058af.webp)
 
-Svar: Ikke rigtigt. Hvis du ser på den samlede produktion, ser det faktisk ud til at være steget i det pågældende år, selvom mængden af produceret honning generelt er faldende i disse år.
+Produktionen steg fra 171.265.000 pund i 2002 til 181.372.000 pund i 2003, med 44 indberettende delstater i begge år. Både produktionen og den gennemsnitlige pris i delstaterne steg i perioden; en enkel forklaring om, at »mindre produktion betyder en højere pris«, beskriver ikke denne sammenligning.
 
-Spørgsmål: I så fald, hvad kunne have forårsaget stigningen i prisen på honning omkring 2003?
+Denne sammenligning fastslår ikke årsagen til prisændringen. Undersøg derefter observationerne på delstatsniveau for at se, hvilke mønstre der skjules af de årlige totaler.
 
-For at finde ud af dette kan du udforske et facet grid.
+## Facetgitre
 
-## Facet grids
+Et **facetgitter** gentager det samme diagram i separate paneler for grupper af observationer. Her viser hvert panel ét år med de samme aksevariabler og skalaer, hvilket gør sammenligninger lettere. Femten årlige paneler er allerede mange: Undgå at opdele efter både delstat og år, medmindre læserne stadig kan overskue resultatet.
 
-Facet grids tager én facet af dit datasæt (i vores tilfælde kan du vælge 'år' for at undgå at få for mange facetter). Seaborn kan derefter lave et plot for hver af disse facetter af dine valgte x- og y-koordinater for lettere visuel sammenligning. Skiller 2003 sig ud i denne type sammenligning?
-
-Lav et facet grid ved at fortsætte med at bruge `relplot` som anbefalet af [Seaborns dokumentation](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid).
+Opret et facetgitter ved fortsat at bruge `relplot` som anbefalet i [Seaborns dokumentation](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html?highlight=facetgrid#seaborn.FacetGrid). 
 
 ```python
 sns.relplot(
@@ -125,55 +134,58 @@ sns.relplot(
     x="yieldpercol", y="numcol",
     col="year", 
     col_wrap=3,
-    kind="line"
-    )
+    kind="scatter"
+    ).set_axis_labels('Yield per colony (lb)', 'Number of colonies')
 ```
-I denne visualisering kan du sammenligne udbytte pr. koloni og antal kolonier år for år, side om side med en wrap sat til 3 for kolonnerne:
 
-![facet grid](../../../../translated_images/da/facet.6a34851dcd540050.webp)
+Hvert punkt er en observation for en delstat/og et år. Forbind ikke forskellige delstater med en linje: De har ingen naturlig rækkefølge langs denne akse. Sammenlign udbytte og antal bistader for hvert år med tre facetter pr. række:
 
-For dette datasæt skiller intet sig særligt ud med hensyn til antallet af kolonier og deres udbytte, år for år og stat for stat. Er der en anden måde at finde en sammenhæng mellem disse to variabler?
+![facetgitter](../../../../translated_images/da/facet.6a34851dcd540050.webp)
 
-## Dual-line plots
+Se efter delstater med usædvanligt mange bistader eller høje udbytter, og kontrollér interessante punkter i tabellen. Paneler, der ligner hinanden, beviser ikke, at forholdene var uændrede.
 
-Prøv et multiline-plot ved at overlejre to linjediagrammer oven på hinanden, brug Seaborns 'despine' til at fjerne deres øverste og højre akser, og brug `ax.twinx` [afledt fra Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html). Twinx gør det muligt for et diagram at dele x-aksen og vise to y-akser. Så vis udbytte pr. koloni og antal kolonier, overlejret:
+## Diagrammer med to linjer
+
+Et **linjediagram med to y-akser** har én fælles vandret akse, men hver dataserie har sin egen lodrette skala. Matplotlibs [`ax.twinx()`](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.twinx.html) lader dig sammenligne det samlede antal bistader med udbyttet pr. bistade, som har forskellige enheder. Aflæs hver linje på dens egen akse med tydelig mærkning:
 
 ```python
 fig, ax = plt.subplots(figsize=(12,6))
-lineplot = sns.lineplot(x=honey['year'], y=honey['numcol'], data=honey, 
-                        label = 'Number of bee colonies', legend=False)
-sns.despine()
-plt.ylabel('# colonies')
-plt.title('Honey Production Year over Year');
+sns.lineplot(data=annual, x='year', y='numcol', ax=ax, estimator=None, errorbar=None,
+             label='Reporting-state colonies', legend=False)
+ax.set(xlabel='Year', ylabel='Total colonies', title='Honey production, 1998–2012')
 
 ax2 = ax.twinx()
-lineplot2 = sns.lineplot(x=honey['year'], y=honey['yieldpercol'], ax=ax2, color="r", 
-                         label ='Yield per colony', legend=False) 
-sns.despine(right=False)
-plt.ylabel('colony yield')
+sns.lineplot(data=annual, x='year', y='yieldpercol', ax=ax2, color='r',
+             estimator=None, errorbar=None, label='Colony-weighted yield', legend=False)
+ax2.set_ylabel('Yield per colony (lb)')
 ax.figure.legend();
 ```
-![superimposed plots](../../../../translated_images/da/dual-line.a4c28ce659603fab.webp)
 
-Selvom intet springer i øjnene omkring året 2003, giver det os mulighed for at afslutte denne lektion på en lidt gladere note: Selvom antallet af kolonier generelt er faldende, stabiliserer antallet sig, selvom deres udbytte pr. koloni falder.
+![overlejrede diagrammer](../../../../translated_images/da/dual-line.a4c28ce659603fab.webp)
 
-Kom så, bier, kom så!
+De to akser har uafhængigt valgte skalaer: Skæringspunkter betyder ikke, at værdierne er ens, eller at der er en årsagssammenhæng. Prøv separate, lodret justerede diagrammer som et mindre tvetydigt alternativ. De historiske billeder ovenfor viser tidligere versioner; de kørbare eksempler viser nu eksplicitte totaler for indberettende delstater, vægtet udbytte og punktdiagrammer med facetter. Fortolk kun perioden 1998–2012, og kontrollér `annual['states']` for ændringer i dækningen.
+
+Så af sted, bier!!
 
 🐝❤️
+
 ## 🚀 Udfordring
 
-I denne lektion lærte du lidt mere om andre anvendelser af scatterplots og linjegrids, herunder facet grids. Udfordr dig selv til at lave et facet grid ved hjælp af et andet datasæt, måske et du brugte tidligere i disse lektioner. Bemærk, hvor lang tid de tager at lave, og hvordan du skal være forsigtig med, hvor mange grids du skal tegne ved hjælp af disse teknikker.
+I denne lektion har du lært lidt mere om andre anvendelser af punktdiagrammer og linjegitre, herunder facetgitre. Udfordr dig selv ved at oprette et facetgitter med et andet datasæt, måske et du brugte før disse lektioner. Læg mærke til, hvor lang tid det tager at oprette, og vær opmærksom på, hvor mange gitre du skal tegne med disse teknikker.
 
 ## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-Linjediagrammer kan være simple eller ret komplekse. Læs lidt i [Seaborns dokumentation](https://seaborn.pydata.org/generated/seaborn.lineplot.html) om de forskellige måder, du kan bygge dem på. Prøv at forbedre de linjediagrammer, du byggede i denne lektion, med andre metoder, der er nævnt i dokumentationen.
+Linjediagrammer kan være enkle eller ret komplekse. Læs lidt i [Seaborns dokumentation](https://seaborn.pydata.org/generated/seaborn.lineplot.html) om de forskellige måder, du kan oprette dem på. Prøv at forbedre de linjediagrammer, du lavede i denne lektion, med andre metoder, der er beskrevet i dokumentationen.
+
 ## Opgave
 
-[Dyk ned i bikuben](assignment.md)
+[Dyk ned i bistadet](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,18 @@
-# Data Science luonnossa
+# Datatiede käytännössä
 
-Data sciencen todelliset sovellukset eri toimialoilla.
+Datatieteen käytännön sovelluksia eri toimialoilla.
 
-### Aihepiirit
+## Aiheet
 
-1. [Data Science tosielämässä](20-Real-World-Examples/README.md)
+1. [Datatiede todellisessa maailmassa](20-Real-World-Examples/README.md)
 
-### Tekijät
+## Kiitokset
 
-Kirjoitettu ❤️:lla [Nitya Narasimhan](https://twitter.com/nitya)
+Sydämellä kirjoittanut [Nitya Narasimhan](https://twitter.com/nitya)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

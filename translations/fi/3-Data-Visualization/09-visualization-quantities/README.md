@@ -1,65 +1,69 @@
 # Määrien visualisointi
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/09-Visualizing-Quantities.5c846edd805a5238.webp)|
+|![ Sketchnote-kuvitus: [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/fi/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Määrien visualisointi - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Määrien visualisointi – _Sketchnote-kuvitus: [@nitya](https://twitter.com/nitya)_ |
 
-Tässä oppitunnissa opit käyttämään yhtä monista Python-kirjastoista luodaksesi mielenkiintoisia visualisointeja määrän käsitteen ympärillä. Käyttämällä puhdistettua tietojoukkoa Minnesotan linnuista voit oppia monia mielenkiintoisia faktoja paikallisesta eläimistöstä.  
-## [Esiluentavisa](https://ff-quizzes.netlify.app/en/ds/quiz/16)
+Tässä oppitunnissa vertailet Pythonilla mittauksia ja lasket kategorioiden määriä Minnesotan lintulajeja sisältävässä tietojoukossa. Jokainen 443 rivistä kuvaa lajia, ei yksittäistä lintua tai populaatiolaskentaa. Tutkit myös epäilyttäviä mittaustuloksia sen sijaan, että olettaisit valmiiksi valmistellun tietojoukon olevan virheetön.
 
-## Tarkastele siipiväliä Matplotlibilla
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-Erinomainen kirjasto erilaisten yksinkertaisten ja monimutkaisten kaavioiden ja kuvaajien luomiseen on [Matplotlib](https://matplotlib.org/stable/index.html). Yleisesti ottaen tietojen visualisointi näiden kirjastojen avulla sisältää seuraavat vaiheet: määritä, mitä osia tietokehyksestäsi haluat käyttää, tee tarvittavat muunnokset, määritä x- ja y-akselin arvot, päätä, millainen kaavio halutaan näyttää, ja näytä kaavio. Matplotlib tarjoaa laajan valikoiman visualisointeja, mutta tässä oppitunnissa keskitymme niihin, jotka sopivat parhaiten määrien visualisointiin: viivakaaviot, hajontakaaviot ja pylväskaaviot.
+## Havainnoi siipien kärkiväliä Matplotlibilla
 
-> ✅ Valitse paras kaavio tietosi rakenteen ja kertomasi tarinan mukaan.  
-> - Aikatrendien analysointiin: viivakaavio  
-> - Arvojen vertailuun: pylväs-, palkki-, piirakka- tai hajontakaavio  
-> - Osien ja kokonaisuuden suhteen näyttämiseen: piirakkakaavio  
-> - Tietojen jakauman näyttämiseen: hajonta- tai pylväskaavio  
-> - Trendien näyttämiseen: viiva- tai palkkikaavio  
-> - Arvojen välisten suhteiden näyttämiseen: viiva-, hajonta- tai kuplakaavio  
+Erinomainen kirjasto monenlaisten yksinkertaisten ja monimutkaisten kuvaajien luomiseen on [Matplotlib](https://matplotlib.org/stable/index.html). Yleisesti ottaen tietojen kuvaaminen näiden kirjastojen avulla sisältää niiden dataframe-osien tunnistamisen, joita haluat tarkastella, tarvittavien muunnosten tekemisen, x- ja y-akselien arvojen määrittämisen, kuvaajan tyypin valitsemisen ja lopuksi kuvaajan näyttämisen. Matplotlib tarjoaa laajan valikoiman visualisointeja, mutta keskitytään tässä oppitunnissa määrien visualisointiin parhaiten soveltuviin kuvaajiin: viiva-, piste- ja pylväsdiagrammeihin.
 
-Jos sinulla on tietojoukko ja haluat selvittää, kuinka paljon tiettyä kohdetta on mukana, ensimmäinen tehtäväsi on tarkastella sen arvoja.  
+> ✅ Valitse kuvaaja, joka sopii parhaiten tietojesi rakenteeseen ja kertomaasi tarinaan. 
+>
+> - Ajan kuluessa tapahtuvien trendien analysointiin: viivakaavio
+> - Kategorioiden arvojen vertailuun: palkki- tai pylväskaavio
+> - Osien ja kokonaisuuden välisten suhteiden näyttämiseen: ympyräkaavio
+> - Numeerisen jakauman näyttämiseen: histogrammi tai laatikkokaavio
+> - Kahden mittauksen välisten suhteiden näyttämiseen: hajontakaavio
 
-✅ Matplotlibille on saatavilla erinomaisia 'lunttilappuja' [täällä](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
+Jos sinulla on tietojoukko ja haluat selvittää, kuinka paljon siinä on jotakin tiettyä kohdetta, ensimmäisiin tehtäviisi kuuluu arvojen tarkastelu. 
 
-## Luo viivakaavio lintujen siipiväliarvoista
+✅ Matplotlibille on saatavilla erittäin hyviä pikaoppaita [täältä](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-Avaa tämän oppitunnin kansion juuresta tiedosto `notebook.ipynb` ja lisää solu.
+## Luo viivakaavio lintujen siipien kärkiväleistä
 
-> Huom: tiedot on tallennettu tämän repositorion juureen `/data`-kansioon.
+Avaa `notebook.ipynb` tiedosto tämän oppitunnin kansion juuressa ja lisää solu.
+
+> Huomautus: tiedot on tallennettu repositorion juuressa olevaan `/data` kansioon.
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
-```  
+```
+
 Nämä tiedot sisältävät sekä tekstiä että numeroita:
 
-|      | Nimi                          | TieteellinenNimi       | Kategoria             | Lahko         | Heimo    | Suku         | Suojelustatus       | MinPituus | MaxPituus | MinPaino    | MaxPaino    | MinSiipiväli | MaxSiipiväli |
-| ---: | :---------------------------- | :--------------------- | :-------------------- | :------------ | :------- | :----------- | :----------------- | --------: | --------: | ----------: | ----------: | -----------: | -----------: |
-|    0 | Mustavatsaviheltäjäsorsa      | Dendrocygna autumnalis | Sorsat/hanhet/vesilinnut | Anseriformes | Anatidae | Dendrocygna  | LC                 |        47 |        56 |         652 |        1020 |          76  |          94  |
-|    1 | Ruostoviheltäjäsorsa          | Dendrocygna bicolor    | Sorsat/hanhet/vesilinnut | Anseriformes | Anatidae | Dendrocygna  | LC                 |        45 |        53 |         712 |        1050 |          85  |          93  |
-|    2 | Lumihanhi                     | Anser caerulescens     | Sorsat/hanhet/vesilinnut | Anseriformes | Anatidae | Anser        | LC                 |        64 |        79 |        2050 |        4050 |         135  |         165  |
-|    3 | Rossin hanhi                  | Anser rossii           | Sorsat/hanhet/vesilinnut | Anseriformes | Anatidae | Anser        | LC                 |      57.3 |        64 |        1066 |        1567 |         113  |         116  |
-|    4 | Metsähanhi                    | Anser albifrons        | Sorsat/hanhet/vesilinnut | Anseriformes | Anatidae | Anser        | LC                 |        64 |        81 |        1930 |        3310 |         130  |         165  |
 
-Aloitetaan piirtämällä joitakin numeerisia tietoja perusviivakaavion avulla. Oletetaan, että haluat tarkastella näiden lintujen maksimisiipiväliä.
+|      | Nimi                         | Tieteellinen nimi         | Kategoria              | Lahko        | Heimo   | Suku       | Suojelun tila | Pituus vähintään | Pituus enintään | Kehon massa vähintään | Kehon massa enintään | Siipien kärkiväli vähintään | Siipien kärkiväli enintään |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+Piirretään siipien kärkivälin enimmäisarvot. Tämä ensimmäinen viiva yhdistää rivit tietojoukon järjestyksessä, ei aikajärjestyksessä: yhdysviivat havainnollistavat kuvaajan käyttöä, eivät osoita trendiä. Pituus ja siipien kärkiväli ilmoitetaan senttimetreinä (cm), ja kehon massa grammoina (g). Epäilyttäviä arvoja tutkitaan jäljempänä.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
-```  
-![Max Wingspan](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png)
+```
 
-Mitä huomaat heti? Näyttää siltä, että ainakin yksi poikkeava arvo on mukana – melko vaikuttava siipiväli! 2300 senttimetrin siipiväli vastaa 23 metriä – liikkuuko Minnesotassa pterodaktyylejä? Tutkitaanpa asiaa.
+![Siipien kärkiväli enintään](../../../../translated_images/fi/max-wingspan-02.e79fd847b2640b89.webp)
 
-Vaikka voisit tehdä nopean lajittelun Excelissä löytääksesi nämä poikkeamat, jotka ovat todennäköisesti kirjoitusvirheitä, jatka visualisointiprosessia työskentelemällä suoraan kaavion kanssa.
+Mitä huomaat heti? Näyttää siltä, että joukossa on ainakin yksi poikkeava arvo – siipien kärkiväli on melkoinen! 2300 senttimetrin siipien kärkiväli on 23 metriä – vaeltavatko Minnesotassa pterodaktyylit? Tutkitaan asiaa.
+
+Voit lajitella mittaukset Excelissä löytääksesi nämä epätavalliset arvot. Jatka tässä niiden tutkimista suoraan kuvaajassa. Älä korjaa arvoja tarkistamatta lähdettä ja mittayksiköitä.
 
 Lisää x-akselille tunnisteet, jotka näyttävät, mistä linnuista on kyse:
 
-```
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -70,10 +74,11 @@ y = birds['MaxWingspan']
 plt.plot(x, y)
 
 plt.show()
-```  
-![wingspan with labels](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png)
+```
 
-Vaikka tunnisteiden kiertokulma on asetettu 45 asteeseen, niitä on silti liikaa luettavaksi. Kokeillaan toista strategiaa: merkitään vain poikkeamat ja asetetaan tunnisteet kaavion sisälle. Voit käyttää hajontakaaviota tehdäksesi tilaa tunnisteille:
+![siipien kärkiväli tunnisteineen](../../../../translated_images/fi/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Vaikka tunnisteet on käännetty 45 asteen kulmaan, niitä on liikaa luettaviksi. Kokeillaan toista strategiaa: merkitään vain poikkeavat arvot ja sijoitetaan tunnisteet kaavion sisään. Hajontakaavio antaa tunnisteille enemmän tilaa:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -88,15 +93,17 @@ for i in range(len(birds)):
         plt.text(x, y * (1 - 0.05), birds['Name'][i], fontsize=12)
     
 plt.show()
-```  
-Mitä tässä tapahtuu? Käytit `tick_params`-funktiota piilottaaksesi alareunan tunnisteet ja loit sitten silmukan lintudatasetin yli. Piirtämällä kaavion pienillä sinisillä pisteillä käyttämällä `bo`, tarkistit, onko linnulla maksimisiipiväli yli 500, ja näytit sen nimen pisteen vieressä, jos näin oli. Siirsit tunnisteita hieman y-akselilla (`y * (1 - 0.05)`) ja käytit linnun nimeä tunnisteena.
+```
 
-Mitä havaitsit?
+Mistä tässä on kyse? Käytit `tick_params` piilottaaksesi alareunan tunnisteet ja loit sitten silmukan lintujen tietojoukon läpikäyntiin. Piirsit kuvaajan pienillä sinisillä pisteillä käyttämällä `bo`, tarkistit, oliko jonkin linnun siipien kärkivälin enimmäisarvo yli 500, ja näytit tarvittaessa sen tunnisteen pisteen vieressä. Siirsit tunnisteita hieman y-akselin suunnassa (`y * (1 - 0.05)`) ja käytit tunnisteena linnun nimeä.
 
-![outliers](../../../../3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png)  
+Mitä sait selville?
+
+![poikkeavat arvot](../../../../translated_images/fi/labeled-wingspan-02.6110e2d2401cd523.webp)
+
 ## Suodata tietosi
 
-Sekä valkopäämerikotka että preeriakotka, vaikka ne ovatkin todennäköisesti suuria lintuja, näyttävät olevan virheellisesti merkittyjä, ja niiden maksimisiipiväliin on lisätty ylimääräinen `0`. On epätodennäköistä, että kohtaisit valkopäämerikotkan, jonka siipiväli on 25 metriä, mutta jos näin käy, kerro meille! Luodaan uusi tietokehys ilman näitä kahta poikkeamaa:
+Kaljukotkalle ja preeriajalohaukalle on kirjattu poikkeuksellisen suuret siipien kärkivälit. Poikkeava **arvo** poikkeaa selvästi useimmista muista arvoista; se voi johtua mittayksiköiden sekoittumisesta, kirjausvirheestä tai aidosta havainnosta. Pelkkä kaavio ei kerro, mikä selitys on oikea. Vertaa tuloksia piirtämällä kuvaaja, josta nämä kaksi lajia jätetään väliaikaisesti pois:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -109,101 +116,107 @@ for i in range(len(birds)):
     if birds['Name'][i] not in ['Bald eagle', 'Prairie falcon']:
         plt.plot(x, y, 'bo')
 plt.show()
-```  
+```
 
-Suodattamalla poikkeamat pois tietosi ovat nyt yhtenäisempiä ja helpommin ymmärrettäviä.
+Tämä kuvaaja jättää kaksi epäilyttävää siipien kärkiväliä väliaikaisesti pois; se ei muuta `birds`. Tarkista mittayksiköt lähteestä ennen mittausten korjaamista. Sisällytä kaikki linnut laskelmiin ja pituuksiin, jotka eivät riipu näistä siipien kärkiväleistä.
 
-![scatterplot of wingspans](../../../../3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png)
+![siipien kärkivälien hajontakaavio](../../../../translated_images/fi/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Nyt kun meillä on puhtaampi tietojoukko ainakin siipivälin osalta, tutkitaan lisää näitä lintuja.
+Nyt kun jäljelle jääviä siipien kärkivälejä on helpompi vertailla, palataan koko tietojoukkoon ja tarkastellaan muita kysymyksiä.
 
-Vaikka viiva- ja hajontakaaviot voivat näyttää tietoja arvoista ja niiden jakaumista, haluamme pohtia tämän tietojoukon sisältämiä arvoja. Voisit luoda visualisointeja vastataksesi seuraaviin kysymyksiin määristä:
+Viiva- ja hajontakaavioilla voidaan esittää tietojen arvoja ja jakaumia, mutta nyt haluamme tarkastella tähän tietojoukkoon sisältyviä määriä. Voit luoda visualisointeja vastataksesi seuraaviin määrää koskeviin kysymyksiin:
 
-> Kuinka monta lintukategoriaa on olemassa ja kuinka monta lintua niihin kuuluu?  
-> Kuinka monta lintua on sukupuuttoon kuolleita, uhanalaisia, harvinaisia tai yleisiä?  
-> Kuinka monta eri sukua ja lahkoa on Linnaeuksen terminologian mukaan?  
+> - Kuinka monta luetelluista lajeista kuuluu kuhunkin lintukategoriaan?
+> - Kuinka monelle luetelluista lajeista on merkitty kukin suojelun tila?
+> - Kuinka monta luetelluista lajeista kuuluu kuhunkin sukuun tai lahkoon (eli biologisen luokittelun ryhmään)?
+
 ## Tutki pylväskaavioita
 
-Pylväskaaviot ovat käytännöllisiä, kun haluat näyttää tietojen ryhmittelyjä. Tutkitaan tämän tietojoukon lintukategorioita nähdäksemme, mikä niistä on yleisin.
+Pylväskaaviot sopivat hyvin tietoryhmien esittämiseen. Tutkitaan tässä tietojoukossa olevia lintukategorioita ja selvitetään, mikä niistä on yleisin lajimäärän perusteella.
 
-Luo peruspylväskaavio notebook-tiedostossa.
+Luo muistikirjatiedostoon yksinkertainen pylväskaavio.
 
-✅ Huomaa, että voit joko suodattaa pois aiemmin tunnistetut kaksi poikkeavaa lintua, korjata niiden siipiväliin liittyvän kirjoitusvirheen tai jättää ne mukaan näihin harjoituksiin, jotka eivät riipu siipiväliarvoista.
+✅ Käytä kategorioiden lukumäärien laskemiseen kaikkia 443 lajihavaintoa. Epäilyttävä siipien kärkiväli ei tee lajin kategoriasta epäluotettavaa.
 
-Jos haluat luoda pylväskaavion, voit valita tiedot, joihin haluat keskittyä. Pylväskaavioita voidaan luoda raakadatan perusteella:
-
-```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
-
-```  
-![full data as a bar chart](../../../../3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png)
-
-Tämä pylväskaavio on kuitenkin lukukelvoton, koska siinä on liikaa ryhmittelemätöntä dataa. Sinun täytyy valita vain ne tiedot, jotka haluat piirtää, joten tarkastellaan lintujen pituutta niiden kategorian perusteella.
-
-Suodata tietosi sisältämään vain lintujen kategoriat.
-
-✅ Huomaa, että käytät Pandasia tietojen hallintaan ja annat Matplotlibin hoitaa kaavioiden piirtämisen.
-
-Koska kategorioita on paljon, voit näyttää tämän kaavion pystysuunnassa ja säätää sen korkeutta, jotta kaikki tiedot mahtuvat mukaan:
+Valitse määrä, jolla on yksi selkeä mittayksikkö. Laske kunkin kategorian lajit sen sijaan, että pinoaisit yhteen pituuksia ja massoja, joita ei voi mielekkäästi laskea yhteen:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
+
+```
+
+Vaaka-akselille mahtuu paljon kategorioiden nimiä. Käännä pylväät vaakasuuntaisiksi, jotta tunnisteet ovat helpommin luettavissa muuttamatta laskentatuloksia.
+
+✅ Huomaa, että käytät Pandasia tietojen käsittelyyn ja annat sitten Matplotlibin piirtää kaavion.
+
+Koska kategorioita on paljon, sijoita niiden tunnisteet pystyakselille ja käytä vaakasuuntaisia pylväitä:
+
+```python
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
-```  
-![category and length](../../../../3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png)
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
+```
 
-Tämä pylväskaavio antaa hyvän yleiskuvan lintujen lukumäärästä kategoriaa kohden. Silmänräpäyksessä näet, että suurin osa tämän alueen linnuista kuuluu kategoriaan Sorsat/hanhet/vesilinnut. Minnesota on "10 000 järven maa", joten tämä ei ole yllättävää!
+![kategoria ja pituus](../../../../translated_images/fi/category-counts-02.0b9a0a4de42275ae.webp)
 
-✅ Kokeile joitakin muita laskentoja tästä tietojoukosta. Yllättääkö jokin sinua?
+Sorsa-,/hanhi- ja/vesilintukategoriassa on eniten lueteltuja lajeja: 45. Tämä ei tarkoita, että Minnesotassa olisi eniten yksittäisiä tämän kategorian lintuja; tietojoukossa ei mitata yksilömäärää. Lisää kategorioiden lukumäärät taulukkona kaavion viereen, jotta lukijat voivat tarkistaa tarkat arvot ilman, että heidän tarvitsee päätellä niitä kuvasta.
+
+✅ Kokeile laskea tästä tietojoukosta muitakin määriä. Yllättääkö jokin tulos?
 
 ## Tietojen vertailu
 
-Voit kokeilla eri ryhmiteltyjen tietojen vertailuja luomalla uusia akseleita. Kokeile vertailla lintujen MaxPituutta niiden kategorian perusteella:
+Voit kokeilla erilaisia ryhmiteltyjen tietojen vertailuja luomalla uusia akseleita. Vertaa linnun MaxLength-arvoa sen kategorian perusteella:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
-```  
-![comparing data](../../../../3-Data-Visualization/09-visualization-quantities/images/category-length-02.png)
+```
 
-Tässä ei ole mitään yllättävää: kolibrit ovat pienimpiä MaxPituuden osalta verrattuna pelikaaniin tai hanhiin. On hyvä, kun tiedot ovat loogisia!
+![tietojen vertailu](../../../../translated_images/fi/category-length-02.7304bf519375c980.webp)
 
-Voit luoda mielenkiintoisempia pylväskaavioita päällekkäistämällä tietoja. Päällekkäistään Minimi- ja Maksimipituus tietyn lintukategorian kohdalla:
+Vertaa arvoja siihen, mitä odotat näistä linnuista, mutta tarkista tulokset taulukosta ennen kuin hyväksyt ne. Uskottavalta näyttävä kaavio ei todista, että sen taustalla olevat mittaukset ovat oikein.
+
+Voit luoda kiinnostavampia pylväskaavioita asettamalla tietoja päällekkäin. Asetetaan tietyn lintukategorian vähimmäis- ja enimmäispituudet päällekkäin:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
-```  
-Tässä kaaviossa näet kunkin lintukategorian Minimi- ja Maksimipituuden vaihteluvälin. Voit turvallisesti todeta, että tämän datan perusteella mitä suurempi lintu, sitä laajempi sen pituusvaihteluväli. Mielenkiintoista!
+```
 
-![superimposed values](../../../../3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png)
+Kussakin kategoriassa on yksi pylväs suurimmalle enimmäispituudelle ja toinen pienimmälle vähimmäispituudelle. Nämä ääriarvot voivat olla eri lajeista, joten niiden välinen ero ei kuvaa yksittäisen linnun kasvuväliä. Historiallisissa kuvissa näkyy aiempia versioita; käytä nykyisessä koodissa näkyvää täsmällistä aggregointia ja selitettä.
+
+![päällekkäiset arvot](../../../../translated_images/fi/superimposed-02.f03058536baeb2ed.webp)
 
 ## 🚀 Haaste
 
-Tämä lintudatasetti tarjoaa runsaasti tietoa eri lintutyypeistä tietyssä ekosysteemissä. Etsi internetistä muita lintuihin liittyviä tietojoukkoja. Harjoittele kaavioiden ja kuvaajien luomista näiden lintujen ympärille löytääksesi faktoja, joita et aiemmin tiennyt.
+Tämä lintutietojoukko tarjoaa runsaasti tietoa eri lintutyypeistä tietyssä ekosysteemissä. Etsi internetistä muita lintuaiheisia tietojoukkoja. Harjoittele kuvaajien ja kaavioiden luomista näiden lintujen tiedoista ja selvitä asioita, joita et tiennyt.
 
-## [Jälkiluentavisa](https://ff-quizzes.netlify.app/en/ds/quiz/17)
+## [Lopputietovisa](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Tämä ensimmäinen oppitunti on antanut sinulle tietoa siitä, miten Matplotlibia käytetään määrien visualisointiin. Tee tutkimusta muista tavoista työskennellä tietojoukkojen kanssa visualisointia varten. [Plotly](https://github.com/plotly/plotly.py) on yksi, jota emme käsittele näissä oppitunneissa, joten tutustu siihen, mitä se voi tarjota.  
+Tässä ensimmäisessä oppitunnissa sait tietoa siitä, miten määrien visualisointiin voi käyttää Matplotlibia. Tutustu muihin tapoihin käsitellä tietojoukkoja visualisointia varten. [Plotly](https://github.com/plotly/plotly.py) on yksi kirjasto, jota emme käsittele näissä oppitunneissa, joten tutustu siihen ja katso, mitä se tarjoaa.
+
 ## Tehtävä
 
-[Viivat, hajonnat ja pylväät](assignment.md)
+[Viivat, hajontakaaviot ja pylväät](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskääntämistä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

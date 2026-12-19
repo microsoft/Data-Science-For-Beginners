@@ -1,69 +1,74 @@
-# Visualisering av Mengder
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
+# Visualisering av mengder
+
+|![Skissenotat som oppsummerer måter å visualisere mengder på](../../../../../translated_images/no/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Visualisering av Mengder - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+| Visualisering av mengder - _Skissenotat av [@nitya](https://twitter.com/nitya)_ |
 
-I denne leksjonen vil du utforske hvordan du kan bruke noen av de mange tilgjengelige R-pakkene for å lære å lage interessante visualiseringer rundt konseptet mengde. Ved å bruke et renset datasett om fuglene i Minnesota, kan du lære mange interessante fakta om det lokale dyrelivet.  
-## [Quiz før leksjonen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+I denne leksjonen skal du bruke R til å sammenligne målinger og telle kategorier i et datasett over fuglearter i Minnesota. Hver av de 443 radene beskriver en art, ikke en enkelt fugl eller en bestandsundersøkelse. Du skal også undersøke mistenkelige målinger i stedet for å anta at et tilrettelagt datasett er feilfritt.
 
-## Observer vingespenn med ggplot2
-Et utmerket bibliotek for å lage både enkle og avanserte diagrammer og grafer av ulike typer er [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Generelt sett innebærer prosessen med å plotte data ved hjelp av disse bibliotekene å identifisere delene av dataframen du vil fokusere på, utføre nødvendige transformasjoner på dataene, tilordne verdier til x- og y-aksen, bestemme hvilken type diagram du vil vise, og deretter vise diagrammet.
+## [Quiz før leksjonen](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-`ggplot2` er et system for deklarativt å lage grafikk, basert på The Grammar of Graphics. [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2) er et generelt rammeverk for datavisualisering som deler opp grafer i semantiske komponenter som skalaer og lag. Med andre ord gjør enkelheten i å lage grafer for univariat eller multivariat data med lite kode `ggplot2` til den mest populære pakken for visualiseringer i R. Brukeren forteller `ggplot2` hvordan variablene skal kartlegges til estetikk, hvilke grafiske elementer som skal brukes, og `ggplot2` tar seg av resten.
+## Undersøk vingespenn med ggplot2
 
-> ✅ Diagram = Data + Estetikk + Geometri  
-> - Data refererer til datasettet  
-> - Estetikk indikerer variablene som skal studeres (x- og y-variabler)  
-> - Geometri refererer til typen diagram (linjediagram, stolpediagram, osv.)  
+Et utmerket bibliotek for å lage både enkle og avanserte plott og diagrammer av ulike slag er [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Generelt innebærer prosessen med å plotte data ved hjelp av slike biblioteker å identifisere delene av datarammen du vil bruke, utføre nødvendige transformasjoner av dataene, tilordne verdier til x- og y-aksene, bestemme hvilken type plott som skal vises, og deretter vise plottet.
 
-Velg den beste geometrien (typen diagram) i henhold til dataene dine og historien du vil fortelle gjennom diagrammet.  
+`ggplot2` følger [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2): en måte å beskrive et diagram på ved hjelp av data, visuelle tilordninger og lag. En **estetisk tilordning** knytter en kolonne til en visuell egenskap, for eksempel vannrett posisjon eller farge. En **geometri** angir hvilke merker som skal tegnes, for eksempel punkter, linjer eller søyler.
 
-> - For å analysere trender: linje, kolonne  
-> - For å sammenligne verdier: stolpe, kolonne, sektordiagram, spredningsdiagram  
-> - For å vise hvordan deler forholder seg til helheten: sektordiagram  
-> - For å vise distribusjon av data: spredningsdiagram, stolpe  
-> - For å vise relasjoner mellom verdier: linje, spredningsdiagram, boble  
+> ✅ Plott = data + estetikk + geometri
+>
+> - Data viser til datasettet
+> - Estetikk angir variablene som skal undersøkes (x- og y-variabler)
+> - Geometri viser til typen plott (linjediagram, stolpediagram osv.)
 
-✅ Du kan også sjekke ut dette beskrivende [juksearket](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) for ggplot2.
+Velg den beste geometrien (typen plott) ut fra dataene dine og historien du vil fortelle med plottet. 
 
-## Lag et linjediagram om fuglenes vingespennverdier
+> - For å analysere trender over tid: linje
+> - For å sammenligne kategoriverdier: liggende eller stående stolper
+> - For å vise hvordan deler forholder seg til en helhet: sektordiagram
+> - For å vise en numerisk fordeling: histogram eller boksplott
+> - For å vise sammenhenger mellom to målinger: spredningsplott
 
-Åpne R-konsollen og importer datasettet.  
-> Merk: Datasettet er lagret i roten av dette repoet i `/data`-mappen.
+✅ Du kan også ta en titt på dette beskrivende [juksearket](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) for ggplot2.
 
-La oss importere datasettet og observere toppen (de første 5 radene) av dataene.
+## Lag et linjediagram over fuglenes vingespenn
+
+Åpne R-konsollen med denne leksjonens mappe som arbeidsmappe, og importer datasettet. Før du begynner, klargjør R med `ggplot2` og `dplyr` ved hjelp av institusjonens godkjente pakkekilde. Ingen av eksemplene installerer pakker; se [instruksjonene for validering av R](../README.md).
+> Merk: Datasettet er lagret i roten av dette repoet i mappen `/data` .
+
+La oss importere datasettet og undersøke de første radene. R-funksjonen `head()` viser seks rader som standard; tabellen nedenfor er et utdrag på fem rader.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-Toppen av dataene inneholder en blanding av tekst og tall:
+```
 
-|      | Navn                          | VitenskapeligNavn      | Kategori              | Orden        | Familie  | Slekt       | Bevaringsstatus     | MinLengde | MaksLengde | MinKroppsmasse | MaksKroppsmasse | MinVingespenn | MaksVingespenn |
-| ---: | :---------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ------------: | -------------: | ------------: | ------------: |
-|    0 | Svartbukket plystreand        | Dendrocygna autumnalis | Ender/Gjess/Vannfugl  | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |           652 |           1020 |            76 |            94 |
-|    1 | Rødplystreand                 | Dendrocygna bicolor    | Ender/Gjess/Vannfugl  | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |           712 |           1050 |            85 |            93 |
-|    2 | Snøgås                        | Anser caerulescens     | Ender/Gjess/Vannfugl  | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |          2050 |           4050 |           135 |           165 |
-|    3 | Ross' gås                     | Anser rossii           | Ender/Gjess/Vannfugl  | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |          1066 |           1567 |           113 |           116 |
-|    4 | Større hvitkinngås            | Anser albifrons        | Ender/Gjess/Vannfugl  | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |          1930 |           3310 |           130 |           165 |
+De første radene i dataene inneholder både tekst og tall:
 
-La oss begynne med å plotte noen av de numeriske dataene ved hjelp av et grunnleggende linjediagram. Anta at du ønsker en oversikt over det maksimale vingespennet for disse interessante fuglene.
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
+| ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
+|    0 | Svartbukplystreand | Dendrocygna autumnalis | Ender/Gjess/Vannfugler | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Brunplystreand       | Dendrocygna bicolor    | Ender/Gjess/Vannfugler | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snøgås                   | Anser caerulescens     | Ender/Gjess/Vannfugler | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Rossgås                 | Anser rossii           | Ender/Gjess/Vannfugler | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Tundragås  | Anser albifrons        | Ender/Gjess/Vannfugler | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+
+La oss plotte verdiene for maksimalt vingespenn. Lengder og vingespenn behandles som centimeter (cm), og kroppsmasse som gram (g), mens mistenkelige verdier undersøkes nedenfor.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Her installerer du `ggplot2`-pakken og importerer den deretter til arbeidsområdet ved hjelp av kommandoen `library("ggplot2")`. For å plotte et diagram i ggplot brukes funksjonen `ggplot()`, og du spesifiserer datasettet, x- og y-variablene som attributter. I dette tilfellet bruker vi funksjonen `geom_line()` siden vi ønsker å plotte et linjediagram.
+```
 
-![MaxWingspan-lineplot](../../../../../translated_images/no/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
+Her laster du den allerede installerte pakken `ggplot2` med `library("ggplot2")`. `ggplot()` angir datasettet og aksevariablene; `geom_line()` legger til en linje. Fuglenavn er ikke en tidsserie, så denne første linjen er en utforskning av verdier, ikke et bevis på en trend.
 
-Hva legger du merke til med en gang? Det ser ut til å være minst én uteligger - det er et ganske vingespenn! Et vingespenn på over 2000 centimeter tilsvarer mer enn 20 meter - er det Pterodaktyler som flyr rundt i Minnesota? La oss undersøke.
+![Linjediagram for MaxWingspan](../../../../../translated_images/no/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Selv om du kunne gjort en rask sortering i Excel for å finne disse uteliggerne, som sannsynligvis er skrivefeil, fortsetter vi visualiseringsprosessen ved å jobbe fra diagrammet.
+Hva legger du umiddelbart merke til? Det ser ut til å være minst én uteligger – det er litt av et vingespenn! Et vingespenn på over 2000 centimeter tilsvarer mer enn 20 meter – finnes det flygeøgler i Minnesota? La oss undersøke saken.
 
-Legg til etiketter på x-aksen for å vise hvilke fugler det er snakk om:
+Du kan sortere målingene i Excel for å finne disse uvanlige verdiene. Fortsett her med å undersøke dem direkte i plottet; ikke korriger dem uten å sjekke kilden og enhetene.
+
+Legg til etiketter på x-aksen for å vise hva slags fugler det gjelder:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Vi spesifiserer vinkelen i `theme` og angir x- og y-akseetiketter i `xlab()` og `ylab()` henholdsvis. `ggtitle()` gir diagrammet et navn.
+```
 
-![MaxWingspan-lineplot-improved](../../../../../translated_images/no/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+Vi angir vinkelen i `theme` og etikettene for x- og y-aksen i henholdsvis `xlab()` og `ylab()` . `ggtitle()` gir navn til grafen/plottet.
 
-Selv med rotasjonen av etikettene satt til 45 grader, er det for mange til å lese. La oss prøve en annen strategi: merk bare uteliggerne og sett etikettene innenfor diagrammet. Du kan bruke et spredningsdiagram for å få mer plass til merkingen:
+![Forbedret linjediagram for MaxWingspan](../../../../../translated_images/no/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+
+Selv med etikettene rotert 45 grader er det for mange til å kunne lese dem. La oss prøve en annen strategi: Merk bare uteliggerne, og plasser etikettene inne i diagrammet. Du kan bruke et spredningsplott for å gi mer plass til etikettene:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Hva skjer her? Du brukte funksjonen `geom_point()` for å plotte spredningspunkter. Med dette la du til etiketter for fugler som hadde `MaxWingspan > 500` og skjulte også etikettene på x-aksen for å rydde opp i diagrammet.
+  ggtitle("Max Wingspan in Centimeters")
+```
+
+Hva skjer her? Du brukte funksjonen `geom_point()` til å plotte punkter. Med denne la du til etiketter for fugler som hadde `MaxWingspan > 500` og skjulte også etikettene på x-aksen for å gjøre plottet mer oversiktlig. 
 
 Hva oppdager du?
 
-![MaxWingspan-scatterplot](../../../../../translated_images/no/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
+![Spredningsplott for MaxWingspan](../../../../../translated_images/no/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
-## Filtrer dataene dine
+## Filtrer dataene
 
-Både Hodeørn og Præriefalk, selv om de sannsynligvis er veldig store fugler, ser ut til å være feilmerket, med en ekstra 0 lagt til deres maksimale vingespenn. Det er lite sannsynlig at du møter en Hodeørn med et vingespenn på 25 meter, men hvis du gjør det, gi oss beskjed! La oss lage en ny dataframe uten disse to uteliggerne:
+Hvithodehavørn og præriefalk har uvanlig store registrerte vingespenn. En **uteligger** er en verdi som ligger langt fra de fleste andre verdiene. Den kan skyldes feil enhet, en registreringsfeil eller en faktisk observasjon. Diagrammet alene kan ikke fortelle oss hva som er tilfellet. Lag en separat dataramme med vingespenn under 500 cm for å sammenligne de øvrige verdiene:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,117 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Vi laget en ny dataframe `birds_filtered` og plottet deretter et spredningsdiagram. Ved å filtrere ut uteliggerne er dataene dine nå mer sammenhengende og forståelige.
+```
 
-![MaxWingspan-scatterplot-improved](../../../../../translated_images/no/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
+Vi laget en separat dataramme `birds_filtered` for denne illustrasjonen av vingespenn. Behold de opprinnelige dataene i `birds` for opptellinger og andre målinger: Et mistenkelig vingespenn gjør ikke fuglens kategori eller masse ugyldig. Undersøk enhetene mot kilden før du korrigerer eller fjerner en observasjon.
 
-Nå som vi har et renere datasett, i det minste når det gjelder vingespenn, la oss oppdage mer om disse fuglene.
+![Forbedret spredningsplott for MaxWingspan](../../../../../translated_images/no/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Mens linje- og spredningsdiagrammer kan vise informasjon om dataverdier og deres distribusjoner, vil vi tenke på verdiene som ligger i dette datasettet. Du kan lage visualiseringer for å svare på følgende spørsmål om mengde:
+Nå som de gjenværende vingespennene er enklere å sammenligne, kan du gå tilbake til det fullstendige datasettet for å undersøke andre spørsmål.
 
-> Hvor mange kategorier av fugler finnes det, og hva er antallet?  
-> Hvor mange fugler er utdødd, truet, sjeldne eller vanlige?  
-> Hvor mange finnes det av de ulike slektene og ordenene i Linnés terminologi?  
+Selv om linje- og spredningsplott kan vise informasjon om dataverdier og fordelingene deres, vil vi også tenke på verdiene som ligger i dette datasettet. Du kan lage visualiseringer for å svare på følgende spørsmål om antall:
+
+> - Hvor mange av de oppførte artene tilhører hver fuglekategori?
+> - Hvor mange av de oppførte artene har hver av de registrerte bevaringsstatusene?
+> - Hvor mange av de oppførte artene tilhører hver slekt eller orden (biologiske klassifiseringsgrupper)?
 
 ## Utforsk stolpediagrammer
 
-Stolpediagrammer er praktiske når du trenger å vise grupperinger av data. La oss utforske kategoriene av fugler som finnes i dette datasettet for å se hvilken som er den vanligste etter antall.  
-La oss lage et stolpediagram basert på filtrerte data.
+Stolpediagrammer er praktiske når du skal vise grupperinger av data. La oss undersøke fuglekategoriene i dette datasettet for å se hvilken som har flest arter.
+La oss telle arter i det opprinnelige datasettet. Ikke stable lengder, masser og vingespenn sammen: De ulike enhetene kan ikke summeres på en meningsfull måte.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+Funksjonen [dplyr `count()` i](https://dplyr.tidyverse.org/reference/count.html) returnerer én rad per kategori. `geom_col()` bruker disse antallene som stolpehøyder. Til sammen utgjør de alle de 443 artene.
 
-```  
-I følgende kodebit installerer vi [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8)- og [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0)-pakkene for å hjelpe med å manipulere og gruppere data for å plotte et stablet stolpediagram. Først grupperer du dataene etter fuglenes `Category` og oppsummerer deretter kolonnene `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan`. Deretter plotter du stolpediagrammet ved hjelp av `ggplot2`-pakken og spesifiserer farger for de ulike kategoriene og etikettene.
+Kategorinavnene står tett på den vannrette aksen. Vi kan gjøre dem enklere å lese uten å endre antallene.
 
-![Stacked bar chart](../../../../../translated_images/no/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Dette stolpediagrammet er imidlertid uleselig fordi det er for mye ugruppert data. Du må velge bare dataene du vil plotte, så la oss se på lengden av fugler basert på deres kategori.
-
-Filtrer dataene dine for å inkludere bare fuglenes kategori.
-
-Siden det er mange kategorier, kan du vise dette diagrammet vertikalt og justere høyden for å ta hensyn til alle dataene:
+Siden det er mange kategorier, kan du plassere etikettene på den loddrette aksen og bruke liggende stolper:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Du teller først unike verdier i `Category`-kolonnen og sorterer dem deretter inn i en ny dataframe `birds_count`. Disse sorterte dataene faktoreres deretter på samme nivå slik at de plottes i sortert rekkefølge. Ved hjelp av `ggplot2` plotter du deretter dataene i et stolpediagram. `coord_flip()` plasserer horisontale stolper.
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
 
-![category-length](../../../../../translated_images/no/category-length.7e34c296690e85d6.webp)
+`count()` teller rader for hver kategori, og `sort = TRUE` sorterer antallene fra størst til minst. Ved å angi faktornivåene bevares denne kategorirekkefølgen i diagrammet. `coord_flip()` bytter om aksene slik at stolpene blir vannrette.
 
-Dette stolpediagrammet gir et godt innblikk i antallet fugler i hver kategori. Med et blikk ser du at det største antallet fugler i denne regionen er i kategorien Ender/Gjess/Vannfugl. Minnesota er "landet med 10 000 innsjøer", så dette er ikke overraskende!
+![Kategorilengde](../../../../../translated_images/no/category-length.7e34c296690e85d6.webp)
 
-✅ Prøv noen andre tellinger på dette datasettet. Er det noe som overrasker deg?
+Kategorien ender/gjess/vannfugler har flest oppførte arter: 45. Det betyr ikke at den inneholder flest enkeltfugler i Minnesota; datasettet måler ikke bestandsstørrelse. Ta med `birds_count` som en tabell ved siden av diagrammet, slik at leserne kan finne nøyaktige verdier uten å være avhengige av bildet.
 
-## Sammenligne data
+✅ Prøv å telle andre ting i dette datasettet. Er det noe som overrasker deg?
 
-Du kan prøve ulike sammenligninger av grupperte data ved å lage nye akser. Prøv en sammenligning av fuglenes MaksLengde basert på deres kategori:
+## Sammenligning av data
+
+Du kan prøve ulike sammenligninger av grupperte data ved å lage nye akser. Prøv å sammenligne en fugls MaxLength basert på kategorien:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Vi grupperer `birds_filtered`-dataene etter `Category` og plottet deretter et stolpediagram.
+```
 
-![comparing data](../../../../../translated_images/no/comparingdata.f486a450d61c7ca5.webp)
+Vi oppsummerer de opprinnelige dataene i `birds` etter `Category`: den lengste maksimumslengden og den korteste minimumslengden i hver kategori, i centimeter. Disse to ytterpunktene kan tilhøre ulike arter; de er ikke lengdeintervallet til én enkelt fugl.
 
-Ingenting er overraskende her: kolibrier har den minste MaksLengden sammenlignet med pelikaner eller gjess. Det er bra når data gir logisk mening!
+![Sammenligning av data](../../../../../translated_images/no/comparingdata.f486a450d61c7ca5.webp)
 
-Du kan lage mer interessante visualiseringer av stolpediagrammer ved å legge data oppå hverandre. La oss legge Minimum og Maksimum Lengde oppå en gitt fuglekategori:
+Sammenlign verdiene med det du forventer om disse fuglene, men sjekk tabellen før du godtar resultatet. Et diagram som ser plausibelt ut, er ikke et bevis på at de underliggende målingene er riktige.
+
+Du kan lage mer interessante stolpediagrammer ved å legge data oppå hverandre. La oss legge minimums- og maksimumslengde oppå hverandre for en gitt fuglekategori:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![super-imposed values](../../../../../translated_images/no/superimposed-values.5363f0705a1da416.webp)
+```
+
+![Overlagrede verdier](../../../../../translated_images/no/superimposed-values.5363f0705a1da416.webp)
+
+Den blå stolpen viser kategoriens lengste registrerte maksimumslengde; oransje viser dens korteste minimumslengde. De er lagt oppå hverandre, ikke summert. Oppgi disse verdiene i en tabell og forklar fargene, slik at leserne slipper å gjette hva de to stolpene betyr.
 
 ## 🚀 Utfordring
 
-Dette fugledatasettet tilbyr en mengde informasjon om ulike typer fugler innenfor et bestemt økosystem. Søk rundt på internett og se om du kan finne andre fugleorienterte datasett. Øv på å lage diagrammer og grafer rundt disse fuglene for å oppdage fakta du ikke visste.
+Dette fugledatasettet inneholder mye informasjon om ulike fugletyper innenfor et bestemt økosystem. Søk på internett og se om du kan finne andre datasett om fugler. Øv deg på å lage diagrammer og grafer om disse fuglene for å oppdage fakta du ikke kjente til.
 
-## [Quiz etter leksjonen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+## [Quiz etter leksjonen](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Gjennomgang & Selvstudium
+## Repetisjon og selvstudium
 
-Denne første leksjonen har gitt deg litt informasjon om hvordan du bruker `ggplot2` til å visualisere mengder. Gjør litt research rundt andre måter å jobbe med datasett for visualisering. Undersøk og se etter datasett som du kan visualisere ved hjelp av andre pakker som [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) og [Plotly](https://github.com/plotly/plotly.R#readme).
+Du har brukt `ggplot2` til å visualisere mengder. Som valgfri øvelse kan du utforske et annet visualiseringsbibliotek, for eksempel [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) eller [Plotly](https://github.com/plotly/plotly.R#readme), og sammenligne hvordan det presenterer de samme dataene.
 
-## Oppgave  
-[Linjer, Spredning og Stolper](assignment.md)  
+## Oppgave
+
+[Linjer, spredningsplott og stolper](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

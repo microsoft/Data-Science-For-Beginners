@@ -1,39 +1,39 @@
 # Käyttöopas
 
-Tämä opas tarjoaa esimerkkejä ja yleisiä työnkulkuja Data Science for Beginners -opetussuunnitelman käyttöön.
+Tässä oppaassa on esimerkkejä ja yleisiä työnkulkuja Data Science for Beginners -opetussuunnitelman käyttöön.
 
 ## Sisällysluettelo
 
-- [Kuinka käyttää tätä opetussuunnitelmaa](../..)
-- [Työskentely oppituntien kanssa](../..)
-- [Työskentely Jupyter Notebooks -ympäristössä](../..)
-- [Kyselysovelluksen käyttö](../..)
-- [Yleiset työnkulut](../..)
-- [Vinkkejä itseopiskelijoille](../..)
-- [Vinkkejä opettajille](../..)
+- [Opetussuunnitelman käyttäminen](#how-to-use-this-curriculum)
+- [Oppituntien parissa työskentely](#working-with-lessons)
+- [Jupyter-muistikirjojen käyttäminen](#working-with-jupyter-notebooks)
+- [Tietovis sovelluksen käyttäminen](#using-the-quiz-application)
+- [Yleisiä työnkulkuja](#common-workflows)
+- [Vinkkejä itsenäiseen opiskeluun](#tips-for-self-learners)
+- [Vinkkejä opettajille](#tips-for-teachers)
 
-## Kuinka käyttää tätä opetussuunnitelmaa
+## Opetussuunnitelman käyttäminen
 
-Tämä opetussuunnitelma on joustava ja sitä voi käyttää monin eri tavoin:
+Tämä opetussuunnitelma on suunniteltu joustavaksi, ja sitä voi käyttää monella eri tavalla:
 
-- **Itseopiskelu**: Käy oppitunnit läpi itsenäisesti omaan tahtiin
-- **Luokkaopetus**: Käytä strukturoituna kurssina ohjatun opetuksen kanssa
+- **Itsenäinen opiskelu**: Opiskele oppitunnit itsenäisesti omaan tahtiisi
+- **Opetus luokassa**: Käytä jäsenneltynä kurssina, jota ohjataan opetuksella
 - **Opintoryhmät**: Opiskele yhdessä muiden kanssa
-- **Työpajamuoto**: Intensiiviset lyhytaikaiset oppimissessiot
+- **Työpajat**: Intensiiviset lyhytkestoiset opiskelujaksot
 
-## Työskentely oppituntien kanssa
+## Oppituntien parissa työskentely
 
-Jokainen oppitunti noudattaa johdonmukaista rakennetta oppimisen maksimoimiseksi:
+Jokainen oppitunti noudattaa yhtenäistä rakennetta oppimisen tehostamiseksi:
 
 ### Oppitunnin rakenne
 
-1. **Ennakkokysely**: Testaa olemassa olevaa tietämystäsi
-2. **Sketchnote** (Valinnainen): Visuaalinen yhteenveto keskeisistä käsitteistä
-3. **Video** (Valinnainen): Lisävideomateriaalia
+1. **Alkutietovisa**: Testaa aiemmat tietosi
+2. **Visuaalinen muistiinpano** (Valinnainen): keskeisten käsitteiden visuaalinen yhteenveto
+3. **Video** (Valinnainen): täydentävää videosisältöä
 4. **Kirjallinen oppitunti**: Keskeiset käsitteet ja selitykset
-5. **Jupyter Notebook**: Käytännön koodausharjoituksia
+5. **Jupyter-muistikirja**: Käytännön koodiharjoituksia
 6. **Tehtävä**: Harjoittele oppimaasi
-7. **Jälkikysely**: Vahvista ymmärrystäsi
+7. **Lopputietovisa**: Vahvista osaamistasi
 
 ### Esimerkki oppitunnin työnkulusta
 
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -57,7 +57,7 @@ jupyter notebook
 # 7. Take the post-lesson quiz
 ```
 
-## Työskentely Jupyter Notebooks -ympäristössä
+## Jupyter-muistikirjojen parissa työskentely
 
 ### Jupyterin käynnistäminen
 
@@ -68,16 +68,16 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
-### Notebook-solujen suorittaminen
+### Muistikirjan solujen suorittaminen
 
-1. **Suorita solu**: Paina `Shift + Enter` tai napsauta "Run"-painiketta
-2. **Suorita kaikki solut**: Valitse "Cell" → "Run All" valikosta
-3. **Käynnistä ydin uudelleen**: Valitse "Kernel" → "Restart", jos kohtaat ongelmia
+1. **Suorita solu**: Paina `Shift + Enter` tai napsauta ”Suorita”-painiketta
+2. **Suorita kaikki solut**: Valitse JupyterLabissa ”Run” → ”Run All Cells”
+3. **Käynnistä ydin uudelleen**: Valitse ”Kernel” → ”Restart”, jos kohtaat ongelmia
 
-### Esimerkki: Työskentely datan kanssa Notebookissa
+### Esimerkki: tietojen käsittely muistikirjassa
 
 ```python
 # Import required libraries
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,22 +95,23 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
 ### Työn tallentaminen
 
-- Jupyter tallentaa automaattisesti säännöllisesti
-- Tallenna manuaalisesti: Paina `Ctrl + S` (tai `Cmd + S` macOS:ssä)
-- Edistymisesi tallennetaan `.ipynb`-tiedostoon
+- Jupyter tallentaa työn automaattisesti säännöllisin väliajoin
+- Tallenna manuaalisesti painamalla `Ctrl + S` (tai `Cmd + S` macOS:ssä)
+- Edistymisesi tallentuu `.ipynb` tiedostoon
 
-## Kyselysovelluksen käyttö
+## Tietovisasovelluksen käyttäminen
 
-### Kyselysovelluksen suorittaminen paikallisesti
+### Tietovisasovelluksen suorittaminen paikallisesti
 
 ```bash
 # Navigate to quiz app directory
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
-### Kyselyiden tekeminen
+### Tietovisojen tekeminen
 
-1. Ennakkokyselyt löytyvät oppituntien alusta
-2. Jälkikyselyt löytyvät oppituntien lopusta
-3. Jokaisessa kyselyssä on 3 kysymystä
-4. Kyselyt on suunniteltu oppimisen vahvistamiseen, ei kattavaan testaukseen
+1. Alkutietovisat ovat linkitettyinä kunkin oppitunnin yläosaan
+2. Lopputietovisat ovat linkitettyinä kunkin oppitunnin alaosaan
+3. Jokaisessa tietovisassa on 3 kysymystä
+4. Tietovisojen tarkoitus on vahvistaa oppimista, ei testata kaikkea kattavasti
 
-### Kyselyiden numerointi
+### Tietovisojen numerointi
 
-- Kyselyt on numeroitu 0-39 (yhteensä 40 kyselyä)
-- Jokaisessa oppitunnissa on yleensä ennakko- ja jälkikysely
-- Kyselyiden URL-osoitteet sisältävät kyselyn numeron: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- Tietovisat on numeroitu 0–39 (Yhteensä 40 tietovisaa)
+- Jokaisella oppitunnilla on yleensä alku- ja lopputietovisa
+- Tietovisojen URL-osoitteissa on tietovisan numero: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
-## Yleiset työnkulut
+## Yleisiä työnkulkuja
 
-### Työnkulku 1: Täysin aloittelijan polku
+### Työnkulku 1: aloittelijan oppimispolku
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,7 +156,7 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### Työnkulku 2: Aihekohtainen oppiminen
+### Työnkulku 2: tiettyyn aiheeseen keskittyvä opiskelu
 
 Jos olet kiinnostunut tietystä aiheesta:
 
@@ -171,7 +172,7 @@ cd 3-Data-Visualization
 # - Lesson 13: Meaningful Visualizations
 ```
 
-### Työnkulku 3: Projektipohjainen oppiminen
+### Työnkulku 3: projektipohjainen oppiminen
 
 ```bash
 # 1. Review the Data Science Lifecycle lessons (14-16)
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### Työnkulku 4: Pilvipohjainen data-analytiikka
+### Työnkulku 4: pilvipohjainen datatiede
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
 
-## Vinkkejä itseopiskelijoille
+Tässä polussa käytetään perinteistä koneoppimista Azure ML Studiossa ja Azure ML:n
+SDK v2:ssa. Generatiivinen tekoäly on erillinen, valinnainen aihe: käytä
+[Generatiivinen tekoäly aloittelijoille](https://github.com/microsoft/generative-ai-for-beginners)
+saadaksesi johdannon generatiiviseen tekoälyyn ja Microsoft Foundryyn. Se ei ole
+edellytys näiden oppituntien suorittamiselle.
 
-### Pysy järjestelmällisenä
+## Vinkkejä itsenäiseen opiskeluun
+
+### Pidä asiat järjestyksessä
 
 ```bash
 # Create a learning journal
@@ -208,19 +215,18 @@ echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 
 ### Harjoittele säännöllisesti
 
-- Varaa aikaa päivittäin tai viikoittain
+- Varaa opiskelulle aikaa joka päivä tai viikko
 - Suorita vähintään yksi oppitunti viikossa
 - Kertaa aiempia oppitunteja säännöllisesti
 
-### Osallistu yhteisöön
+### Osallistu yhteisön toimintaan
 
-- Liity [Discord-yhteisöön](https://aka.ms/ds4beginners/discord)
-- Osallistu #Data-Science-for-Beginners-kanavalle Discordissa [Discord-keskustelut](https://aka.ms/ds4beginners/discord)
-- Jaa edistymisesi ja kysy kysymyksiä
+- Liity [aihekohtaiseen Discord-kanavaan](https://aka.ms/foundry/discord)
+- Kerro edistymisestäsi ja esitä kysymyksiä
 
-### Rakenna omia projekteja
+### Tee omia projekteja
 
-Oppituntien suorittamisen jälkeen sovella käsitteitä omiin projekteihin:
+Sovella oppituntien suorittamisen jälkeen käsitteitä omiin projekteihisi:
 
 ```python
 # Example: Analyze your own dataset
@@ -238,40 +244,40 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ## Vinkkejä opettajille
 
-### Luokkahuoneen valmistelu
+### Luokan valmistelu
 
-1. Tutustu [for-teachers.md](for-teachers.md) -tiedostoon yksityiskohtaisia ohjeita varten
-2. Aseta yhteinen ympäristö (GitHub Classroom tai Codespaces)
-3. Perusta viestintäkanava (Discord, Slack tai Teams)
+1. Tutustu tiedostoon [for-teachers.md](for-teachers.md) yksityiskohtaisia ohjeita varten
+2. Valitse yhteinen työympäristö, kuten Codespaces, ja tuettu tehtävienhallintatyökalu. GitHub Classroom poistui käytöstä elokuussa 2026; katso [for-teachers.md](for-teachers.md).
+3. Luo viestintäkanava (Discord, Slack tai Teams)
 
 ### Oppituntien suunnittelu
 
 **Ehdotettu 10 viikon aikataulu:**
 
-- **Viikot 1-2**: Johdanto (Oppitunnit 1-4)
-- **Viikot 3-4**: Työskentely datan kanssa (Oppitunnit 5-8)
-- **Viikot 5-6**: Datavisualisointi (Oppitunnit 9-13)
-- **Viikot 7-8**: Data-analytiikan elinkaari (Oppitunnit 14-16)
-- **Viikko 9**: Pilvipohjainen data-analytiikka (Oppitunnit 17-19)
-- **Viikko 10**: Reaaliaikaiset sovellukset ja lopputyöt (Oppitunti 20)
+- **Viikot 1–2**: Johdanto (Oppitunnit 1–4)
+- **Viikot 3–4**: Tietojen käsittely (Oppitunnit 5–8)
+- **Viikot 5–6**: Tietojen visualisointi (Oppitunnit 9–13)
+- **Viikot 7–8**: Datatieteen elinkaari (Oppitunnit 14–16)
+- **Viikko 9**: Pilvipohjainen datatiede (Oppitunnit 17–19)
+- **Viikko 10**: Todellisen maailman sovellukset ja lopputyöt (Oppitunti 20)
 
-### Docsifyn suorittaminen offline-tilassa
+### Docsifyn suorittaminen offline-käyttöä varten
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
 ### Tehtävien arviointi
 
-- Tarkista opiskelijoiden notebookit suoritetuista harjoituksista
-- Arvioi ymmärrystä kyselytulosten perusteella
-- Arvioi lopputyöt data-analytiikan elinkaaren periaatteiden mukaan
+- Tarkista opiskelijoiden muistikirjoista, että harjoitukset on tehty
+- Arvioi osaamista tietovisojen tulosten avulla
+- Arvioi lopputyöt datatieteen elinkaaren periaatteiden avulla
 
-### Tehtävien luominen
+### Tehtävien laatiminen
 
 ```python
 # Example custom assignment template
@@ -297,7 +303,9 @@ Deliverables:
 
 ## Työskentely offline-tilassa
 
-### Lataa resurssit
+### Resurssien lataaminen
+
+Paketoituja paikallisia tietojoukkoja ja asennettuja Python-kirjastoja voi käyttää ilman verkkoyhteyttä. Dokumentaatiosivusto lataa silti sisältöä CDN-palveluista, ja etämuistikirjat, videot, muualla ylläpidetyt tietovisat sekä Azure-harjoitukset edellyttävät verkkoyhteyttä erikseen. Testaa suunnitellut luokkahuonetehtävät etukäteen offline-tilassa sen sijaan, että olettaisit kloonin sisältävän kaikki resurssit.
 
 ```bash
 # Clone the entire repository
@@ -307,7 +315,7 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Most datasets are included in the repository
 ```
 
-### Suorita dokumentaatio paikallisesti
+### Dokumentaation suorittaminen paikallisesti
 
 ```bash
 # Serve with Docsify
@@ -316,16 +324,16 @@ docsify serve
 # Access at localhost:3000
 ```
 
-### Suorita kyselysovellus paikallisesti
+### Tietovisasovelluksen suorittaminen paikallisesti
 
 ```bash
 cd quiz-app
 npm run serve
 ```
 
-## Käännetyn sisällön käyttö
+## Käännetyn sisällön käyttäminen
 
-Käännökset ovat saatavilla yli 40 kielellä:
+Käännöksiä on saatavilla yli 40 kielellä:
 
 ```bash
 # Access translated lessons
@@ -335,31 +343,41 @@ cd translations/de  # German
 # ... and many more
 ```
 
-Jokainen käännös säilyttää saman rakenteen kuin englanninkielinen versio.
+Jokaisen käännöksen rakenne vastaa englanninkielistä versiota.
 
 ## Lisäresurssit
 
+### Jatka Microsoftin opetussuunnitelmien parissa
+
+- [Koneoppimista aloittelijoille](https://github.com/microsoft/ML-For-Beginners): syvennä osaamistasi perinteisestä regressiosta, luokittelusta, ryhmittelystä ja mallien arvioinnista tietojen valmistelua käsittelevien oppituntien jälkeen.
+- [Tekoälyä aloittelijoille](https://github.com/microsoft/AI-For-Beginners): tutustu neuroverkkoihin, konenäköön ja kielenkäsittelyyn, kun olet oppinut tietotyönkulun perusteet.
+- [Verkkokehitystä aloittelijoille](https://github.com/microsoft/Web-Dev-For-Beginners): kehitä HTML-, CSS- ja JavaScript-taitojasi ennen oppitunnin 13 vuorovaikutteisen visualisoinnin laajentamista.
+
+Nämä ovat valinnaisia jatkoaskeleita, eivät kaikkien oppituntien edellytyksiä. Tämän kurssin pilvipolulla käytetään edelleen **Azure Machine Learningia** perinteiseen taulukkomuotoiseen koneoppimiseen, ja siinä hyödynnetään Studio-työnkulkujen nykyistä versiota sekä SDK v2:ta; polku ei siirry toiselle tekoälyalustalle.
+
 ### Jatka oppimista
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - Lisäoppimispolkuja
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - Resursseja opiskelijoille
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - Yhteisöfoorumi
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - Lisää oppimispolkuja
+- [Opiskelijakeskus](https://docs.microsoft.com/learn/student-hub) - Resursseja opiskelijoille
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - Valinnainen tekoälyyhteisön keskustelufoorumi, erillinen tämän kurssin perinteisestä Azure ML -polusta
 
-### Liittyvät opetussuunnitelmat
+### Aiheeseen liittyvät opetussuunnitelmat
 
-- [AI for Beginners](https://aka.ms/ai-beginners)
-- [ML for Beginners](https://aka.ms/ml-beginners)
-- [Web Dev for Beginners](https://aka.ms/webdev-beginners)
-- [Generative AI for Beginners](https://aka.ms/genai-beginners)
+- [Tekoälyä aloittelijoille](https://aka.ms/ai-beginners)
+- [Koneoppimista aloittelijoille](https://aka.ms/ml-beginners)
+- [Verkkokehitystä aloittelijoille](https://aka.ms/webdev-beginners)
+- [Generatiivista tekoälyä aloittelijoille](https://aka.ms/genai-beginners)
 
-## Apua saatavilla
+## Ohjeiden saaminen
 
-- Tarkista [TROUBLESHOOTING.md](TROUBLESHOOTING.md) yleisiä ongelmia varten
-- Etsi [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+- Katso [TROUBLESHOOTING.md](TROUBLESHOOTING.md) yleisten ongelmien ratkaisemiseksi
+- Hae [GitHub-ongelmat](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 - Liity [Discordiin](https://aka.ms/ds4beginners/discord)
-- Tutustu [CONTRIBUTING.md](CONTRIBUTING.md) raportoidaksesi ongelmia tai osallistuaksesi
+- Tutustu tiedostoon [CONTRIBUTING.md](CONTRIBUTING.md) ongelmien ilmoittamista tai osallistumista varten
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

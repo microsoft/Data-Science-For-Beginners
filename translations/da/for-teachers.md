@@ -1,32 +1,48 @@
 ## For undervisere
 
-Vil du gerne bruge dette pensum i dit klasseværelse? Vær så god!
+Vil du gerne bruge dette pensum i dit klasseværelse? Du er meget velkommen til!
 
-Faktisk kan du bruge det direkte på GitHub ved at anvende GitHub Classroom.
+Du kan dele links til lektioner via dit kursuswebsted og bruge GitHub-repositories
+til at distribuere startkode og modtage elevarbejde. Behold hele pensummet
+samlet, eller klargør en mindre skabelon til én lektion; et separat repository for
+hver lektion er valgfrit.
 
-For at gøre det, skal du forgrene dette repo. Du skal oprette et repo for hver lektion, så du skal udtrække hver mappe til et separat repo. På den måde kan [GitHub Classroom](https://classroom.github.com/classrooms) håndtere hver lektion individuelt.
+GitHub Classroom blev udfaset den 28. august 2026. Eksisterende repositories og organisationer
+påvirkes ikke, men nye kurser bør ikke være afhængige af tjenesten til opgaveuddeling. Se
+[GitHubs meddelelse om udfasningen og understøttede alternativer](https://docs.github.com/education/manage-coursework-with-github-classroom)
+før du vælger et værktøj til opgaveadministration.
 
-Disse [fulde instruktioner](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) giver dig en idé om, hvordan du opsætter dit klasseværelse.
+## Brug af repository'et som det er
 
-## Brug af repoet som det er
+Hvis du vil bruge dette repository direkte, skal du fortælle eleverne, hvilken lektion de skal åbne, og hvilken
+opgave de skal løse. De kan læse lektionen online eller arbejde med en lokal kopi.
 
-Hvis du ønsker at bruge dette repo, som det er, uden at anvende GitHub Classroom, kan det også lade sig gøre. Du skal blot kommunikere med dine elever om, hvilken lektion de skal arbejde med.
+Ved onlineundervisning kan du bruge grupperum til at diskutere quizspørgsmål og bede eleverne
+forklare deres ræsonnement. Du kan bruge issues til fælles diskussion, men
+undgå at offentliggøre karakterer eller private elevoplysninger i et offentligt repository.
 
-I et onlineformat (Zoom, Teams eller andre) kan du oprette breakout-rum til quizzerne og vejlede eleverne, så de er klar til at lære. Derefter kan du invitere eleverne til at tage quizzerne og indsende deres svar som 'issues' på et bestemt tidspunkt. Du kan gøre det samme med opgaver, hvis du ønsker, at eleverne skal arbejde sammen offentligt.
+Hvis du foretrækker et privat format, kan du bede eleverne om at oprette private repositories med deres eget arbejde og det
+krævede kursusmateriale, og bevare materialets licens. Et fork af et offentligt repository
+kan ikke bare gøres privat. Invitér de nødvendige samarbejdspartnere, så eleverne kan
+dele opgaver uden at offentliggøre deres arbejde.
 
-Hvis du foretrækker et mere privat format, kan du bede dine elever om at forgrene pensum, lektion for lektion, til deres egne private GitHub-repos og give dig adgang. Derefter kan de gennemføre quizzer og opgaver privat og indsende dem til dig via issues på dit klasseværelsesrepo.
+Der er mange måder at få dette til at fungere i et onlineklasseværelse. Fortæl os gerne, hvad der fungerer bedst for dig!
 
-Der er mange måder at få dette til at fungere i et online klasseværelsesformat. Lad os endelig vide, hvad der fungerer bedst for dig!
+## Dette pensum indeholder:
 
-## Inkluderet i dette pensum:
+20 lektioner, 40 quizzer og 20 opgaver. Sketchnotes supplerer lektionerne for visuelle elever. Mange lektioner findes både i Python og R og kan gennemføres med Jupyter-notebooks i VS Code. Få mere at vide om, hvordan du konfigurerer dit klasseværelse til at bruge denne teknologistak: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 lektioner, 40 quizzer og 20 opgaver. Sketchnotes ledsager lektionerne for visuelle elever. Mange lektioner er tilgængelige både i Python og R og kan gennemføres ved hjælp af Jupyter-notebooks i VS Code. Lær mere om, hvordan du opsætter dit klasseværelse til at bruge denne teknologistak: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Alle sketchnotes, inklusive en plakat i stort format, findes i [denne mappe](../../sketchnotes).
 
-Alle sketchnotes, inklusive en storformatplakat, findes i [denne mappe](../../sketchnotes).
+Du kan også vise de skriftlige lektioner lokalt ved hjælp af [Docsify](https://docsify.js.org/#/).
+[Installer Docsify](https://docsify.js.org/#/quickstart), og kør derefter `docsify serve`
+fra repository'ets rodmappe.
 
-Du kan også køre dette pensum som en selvstændig, offline-venlig hjemmeside ved at bruge [Docsify](https://docsify.js.org/#/). [Installer Docsify](https://docsify.js.org/#/quickstart) på din lokale maskine, og skriv derefter `docsify serve` i rodmappen af din lokale kopi af dette repo. Hjemmesiden vil blive serveret på port 3000 på din localhost: `localhost:3000`.
+Åbn det lokalt hostede pensum på http://localhost:3000. CDN-aktiver, videoer og skyaktiviteter kræver stadig en netværksforbindelse; en lokal server gør ikke i sig selv webstedet fuldt offline.
 
-En offline-venlig version af pensum vil åbne som en selvstændig webside: https://localhost:3000
+Før undervisningen skal du følge vejledningerne til [installation](INSTALLATION.md) og [validering](VALIDATION.md) i et rent miljø. Kontrollér det eksempel eller den opgave, du vil bruge, inklusive arbejdsmappe og forventet output. Hold elevernes TODO'er adskilt fra underviserens referenceløsninger. Bedøm åbne analyser ud fra evidens, antagelser, begrænsninger og formidling i stedet for at kræve identiske diagrammer eller konklusioner.
+
+Til videre studier [Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners) udbygger arbejdet med klassisk modellering og evaluering, mens [Web Development for Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) hjælper elever, der vil videreudvikle det interaktive visualiseringsprojekt. Dette er valgfrie udvidelser, ikke erstatninger for kursets forløb med Azure Machine Learning.
 
 Lektionerne er grupperet i 6 dele:
 
@@ -39,11 +55,11 @@ Lektionerne er grupperet i 6 dele:
     - 5: Relationelle databaser
     - 6: Ikke-relationelle databaser
     - 7: Python
-    - 8: Databehandling
+    - 8: Dataforberedelse
 - 3: Datavisualisering
     - 9: Visualisering af mængder
     - 10: Visualisering af fordelinger
-    - 11: Visualisering af proportioner
+    - 11: Visualisering af andele
     - 12: Visualisering af relationer
     - 13: Meningsfulde visualiseringer
 - 4: Datavidenskabens livscyklus
@@ -52,16 +68,20 @@ Lektionerne er grupperet i 6 dele:
     - 16: Kommunikation
 - 5: Datavidenskab i skyen
     - 17: Introduktion
-    - 18: Low-code muligheder
+    - 18: Muligheder uden kode
     - 19: Azure
 - 6: Datavidenskab i praksis
     - 20: Oversigt
 
-## Giv os din feedback!
+## Fortæl os gerne, hvad du synes!!
 
-Vi vil gerne gøre dette pensum brugbart for dig og dine elever. Giv os venligst feedback på diskussionsforaene! Du er velkommen til at oprette et klasseværelsesområde på diskussionsforaene til dine elever.
+Vi vil gerne have, at dette pensum fungerer for dig og dine elever. Del venligst
+feedback om kurset i den [dedikerede Discord-kanal](https://aka.ms/foundry/discord).
+Opbevar elevarbejde og karakterer privat i klassens private område.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

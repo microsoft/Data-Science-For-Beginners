@@ -1,37 +1,42 @@
-# Oppgave: Datascience-scenarier
+# Oppgave: scenarioer innen datavitenskap
 
-I denne første oppgaven ber vi deg tenke på en reell prosess eller et problem innen forskjellige problemområder, og hvordan du kan forbedre det ved hjelp av datascience-prosessen. Tenk på følgende:
+I denne første oppgaven ber vi deg tenke på en prosess eller et problem fra virkeligheten innen ulike problemområder, og på hvordan du kan forbedre den ved hjelp av datavitenskapsprosessen. Tenk på følgende:
 
 1. Hvilke data kan du samle inn?
-1. Hvordan ville du samle inn dataene?
-1. Hvordan ville du lagre dataene? Hvor store er dataene sannsynligvis?
-1. Hvilke innsikter kan du få fra disse dataene? Hvilke beslutninger kan vi ta basert på dataene?
+1. Hvordan ville du samlet dem inn?
+1. Hvordan ville du lagret dataene? Hvor store vil dataene sannsynligvis være?
+1. Hvilken innsikt kan du kanskje få fra disse dataene? Hvilke beslutninger kan vi ta basert på dataene?
+1. Hva er minimumsmengden data som trengs, hvem kan gi samtykke, hvem kan få tilgang til dataene, og når vil du slette dem? Hvordan kan den foreslåtte beslutningen stille noen dårligere?
 
-Prøv å tenke på 3 forskjellige problemer/prosesser og beskriv hvert av punktene ovenfor for hvert problemområde.
+Prøv å tenke på tre ulike problemer/prosesser, og beskriv hvert av punktene ovenfor for hvert problemområde.
 
-Her er noen problemområder og problemer som kan hjelpe deg i gang med å tenke:
+Her er noen problemområder og problemer som kan hjelpe deg med å komme i gang:
 
-1. Hvordan kan du bruke data til å forbedre utdanningsprosessen for barn i skoler?
-1. Hvordan kan du bruke data til å kontrollere vaksinering under pandemien?
-1. Hvordan kan du bruke data til å sikre at du er produktiv på jobb?
+1. Hvordan kan du bruke data til å forbedre undervisningen for barn på skolen?
+1. Hvordan kan du bruke data til å styre vaksineringen under pandemien?
+1. Hvordan kan du bruke data for å sikre at du er produktiv på jobb?
 
 ## Instruksjoner
 
-Fyll ut følgende tabell (erstatt foreslåtte problemområder med dine egne hvis nødvendig):
+Fyll ut følgende tabell (bytt ut de foreslåtte problemområdene med dine egne om nødvendig):
 
-| Problemområde | Problem | Hvilke data å samle inn | Hvordan lagre dataene | Hvilke innsikter/beslutninger vi kan ta | 
-|---------------|---------|-------------------------|------------------------|-----------------------------------------|
-| Utdanning     |         |                         |                        |                                         |
-| Vaksinering   |         |                         |                        |                                         |
-| Produktivitet |         |                         |                        |                                         |
+| Problemområde | Problem | Hvilke data skal samles inn | Hvordan lagre dataene | Hvilken innsikt/beslutninger vi kan ta | 
+|----------------|---------|-----------------------|-----------------------|--------------------------------------|
+| Utdanning | | | | |
+| Vaksinering | | | | |
+| Produktivitet | | | | |
 
 ## Vurderingskriterier
 
-Eksemplarisk | Tilfredsstillende | Trenger forbedring
+Svært godt | Tilfredsstillende | Trenger forbedring
 --- | --- | -- |
-Man klarte å identifisere rimelige datakilder, måter å lagre data på og mulige beslutninger/innsikter for alle problemområder | Noen aspekter av løsningen er ikke detaljert, datalagring er ikke diskutert, minst 2 problemområder er beskrevet | Bare deler av dataløsningen er beskrevet, kun ett problemområde er vurdert.
+Tre områder inkluderer et spørsmål, en innsamlingsmetode og lagring/en plan for oppbevaring, en begrunnet innsikt, samtykke og tiltak for å redusere skade | Minst to områder har gjennomførbare data og beslutninger, men personvern eller tolkning er ikke fullstendig ivaretatt | Bare ett område, eller innsamling og beslutninger er ikke begrunnet |
+
+Se [referansescenarioer](solution/assignment.md) etter at du har utarbeidet dine egne. Det er ikke nødvendig å samle inn reelle personopplysninger.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

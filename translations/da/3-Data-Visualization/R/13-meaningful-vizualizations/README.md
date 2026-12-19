@@ -1,161 +1,157 @@
-# Skabe Meningsfulde Visualiseringer
+# Meningsfulde visualiseringer
 
 |![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/da/13-MeaningfulViz.4db6f1997e519908.webp)|
 |:---:|
-| Meningsfulde Visualiseringer - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
+| Meningsfulde visualiseringer – _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 
-> "Hvis du torturerer data længe nok, vil de tilstå hvad som helst" -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
+> »Hvis du torturerer data længe nok, vil de tilstå hvad som helst« -- [Ronald Coase](https://en.wikiquote.org/wiki/Ronald_Coase)
 
-En af de grundlæggende færdigheder for en dataforsker er evnen til at skabe en meningsfuld datavisualisering, der hjælper med at besvare de spørgsmål, du måtte have. Før du visualiserer dine data, skal du sikre dig, at de er blevet renset og forberedt, som du gjorde i tidligere lektioner. Derefter kan du begynde at beslutte, hvordan du bedst præsenterer dataene.
+En af de grundlæggende færdigheder for en dataforsker er evnen til at skabe en meningsfuld datavisualisering, der hjælper med at besvare spørgsmål, du måtte have. Før du visualiserer dine data, skal du sikre dig, at de er blevet renset og klargjort, sådan som du gjorde i de foregående lektioner. Derefter kan du begynde at beslutte, hvordan dataene bedst præsenteres.
 
-I denne lektion vil du gennemgå:
+I denne lektion gennemgår du:
 
-1. Hvordan man vælger den rigtige diagramtype
-2. Hvordan man undgår vildledende diagrammer
-3. Hvordan man arbejder med farver
-4. Hvordan man styler diagrammer for læsbarhed
-5. Hvordan man bygger animerede eller 3D-diagramløsninger
-6. Hvordan man skaber en kreativ visualisering
+1. Sådan vælger du den rigtige diagramtype
+2. Sådan undgår du vildledende diagrammer
+3. Sådan arbejder du med farver
+4. Sådan udformer du dine diagrammer, så de er lette at læse
+5. Hvornår animation eller 3D hjælper, og hvornår det skjuler dataene
+6. Sådan skaber du en kreativ visualisering
 
-## [Quiz før lektionen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/24)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/24)
 
 ## Vælg den rigtige diagramtype
 
-I tidligere lektioner eksperimenterede du med at bygge alle slags interessante datavisualiseringer ved hjælp af Matplotlib og Seaborn til diagrammer. Generelt kan du vælge den [rigtige type diagram](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) til det spørgsmål, du stiller, ved hjælp af denne tabel:
+I de foregående lektioner brugte du ggplot2 og base R til at oprette diagrammer. Vælg den [rigtige type diagram](https://chartio.com/learn/charts/how-to-select-a-data-vizualization/) til det spørgsmål, du stiller, ved hjælp af denne tabel:
 
-| Du skal:                   | Du bør bruge:                   |
+| Du skal:               | Du bør bruge:                 |
 | -------------------------- | ------------------------------- |
-| Vise datatrends over tid   | Linje                           |
-| Sammenligne kategorier     | Søjle, Cirkel                   |
-| Sammenligne totaler         | Cirkel, Stablet Søjle           |
-| Vise relationer            | Punkt, Linje, Facet, Dobbelt Linje |
-| Vise fordelinger           | Punkt, Histogram, Boks          |
-| Vise proportioner          | Cirkel, Donut, Vaffel           |
+| Vise datatendenser over tid | Linjediagram                            |
+| Sammenligne kategorier         | Søjlediagram med nulpunkt som basislinje        |
+| Sammenligne totaler og dele   | Søjlediagram, stablet søjlediagram                |
+| Vise relationer         | Punktdiagram; brug facetter til at sammenligne grupper |
+| Vise fordelinger         | Histogram, boksplot, violinplot          |
+| Vise proportioner           | Søjlediagram; cirkel-, doughnut- eller waffle-diagram for nogle få dele af en helhed |
 
-> ✅ Afhængigt af sammensætningen af dine data kan det være nødvendigt at konvertere dem fra tekst til numerisk for at få et givet diagram til at understøtte dem.
+> ✅ Konvertér numerisk tekst til tal, før du laver diagrammer, og kontrollér enheder og manglende værdier. Brug kun linjer, når det giver mening at forbinde observationerne, f.eks. i en tidsserie; kategorinavne udgør ikke automatisk en kontinuerlig skala.
 
-## Undgå vildledning
+## Undgå at vildlede
 
-Selv hvis en dataforsker er omhyggelig med at vælge det rigtige diagram til de rigtige data, er der mange måder, hvorpå data kan vises for at bevise en pointe, ofte på bekostning af at undergrave dataene selv. Der findes mange eksempler på vildledende diagrammer og infografikker!
+Selv når en dataforsker omhyggeligt vælger det rigtige diagram til de rigtige data, er der masser af måder at vise data på, så de understøtter en pointe, ofte på bekostning af selve dataene. Der findes mange eksempler på vildledende diagrammer og infografikker!
 
 [![How Charts Lie af Alberto Cairo](../../../../../translated_images/da/tornado.2880ffc7f135f82b.webp)](https://www.youtube.com/watch?v=oX74Nge8Wkw "How charts lie")
 
-> 🎥 Klik på billedet ovenfor for en konferencepræsentation om vildledende diagrammer
+> 🎥 Klik på billedet ovenfor for at se et foredrag om vildledende diagrammer
 
-Dette diagram vender X-aksen om for at vise det modsatte af sandheden, baseret på dato:
+Dette diagram vender X-aksen om for at vise det modsatte af sandheden baseret på datoen:
 
 ![dårligt diagram 1](../../../../../translated_images/da/bad-chart-1.596bc93425a8ac30.webp)
 
-[Dette diagram](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) er endnu mere vildledende, da øjet drages mod højre for at konkludere, at COVID-tilfælde over tid er faldet i de forskellige amter. Faktisk, hvis du ser nøje på datoerne, vil du opdage, at de er blevet omarrangeret for at give den vildledende nedadgående tendens.
+[Dette diagram](https://media.firstcoastnews.com/assets/WTLV/images/170ae16f-4643-438f-b689-50d66ca6a8d8/170ae16f-4643-438f-b689-50d66ca6a8d8_1140x641.jpg) er endnu mere vildledende, fordi øjet ledes mod højre, så man konkluderer, at COVID-tilfældene i de forskellige amter er faldet over tid. Hvis du ser nærmere på datoerne, opdager du faktisk, at de er blevet omarrangeret for at skabe den vildledende nedadgående tendens.
 
 ![dårligt diagram 2](../../../../../translated_images/da/bad-chart-2.62edf4d2f30f4e51.webp)
 
-Dette berygtede eksempel bruger farve OG en vendt Y-akse til at vildlede: i stedet for at konkludere, at våbendrab steg efter vedtagelsen af våbenvenlig lovgivning, bliver øjet faktisk narret til at tro, at det modsatte er sandt:
+Dette eksempel bruger farver og en omvendt lodret akse: Større dødstal vises længere nede på siden. Det kan få en stigning til at se ud som et fald. At en lov er markeret på diagrammet, fastslår ikke i sig selv, at loven forårsagede en ændring:
 
 ![dårligt diagram 3](../../../../../translated_images/da/bad-chart-3.e201e2e915a230bc.webp)
 
-Dette mærkelige diagram viser, hvordan proportioner kan manipuleres, til komisk effekt:
+Dette mærkelige diagram viser, hvordan proportioner kan manipuleres med komisk resultat:
 
 ![dårligt diagram 4](../../../../../translated_images/da/bad-chart-4.8872b2b881ffa96c.webp)
 
-At sammenligne det, der ikke kan sammenlignes, er endnu et skummelt trick. Der er en [vidunderlig hjemmeside](https://tylervigen.com/spurious-correlations) dedikeret til 'spurious correlations', der viser 'fakta', der korrelerer ting som skilsmisseraten i Maine og forbruget af margarine. En Reddit-gruppe samler også [grimme eksempler](https://www.reddit.com/r/dataisugly/top/?t=all) på data.
+En **tilsyneladende korrelation** er en tilsyneladende statistisk sammenhæng, som ikke dokumenterer en meningsfuld årsagssammenhæng. [Spurious Correlations](https://tylervigen.com/spurious-correlations) illustrerer dette med tidsserier uden relation til hinanden, f.eks. skilsmisserater og margarineforbrug. En Reddit-gruppe samler også på [vildledende eller forvirrende diagrammer](https://www.reddit.com/r/dataisugly/top/?t=all).
 
-Det er vigtigt at forstå, hvor let øjet kan narres af vildledende diagrammer. Selv hvis dataforskerens intention er god, kan valget af en dårlig type diagram, såsom et cirkeldiagram med for mange kategorier, være vildledende.
+Det er vigtigt at forstå, hvor let øjet kan narres af vildledende diagrammer. Selv hvis dataforskerens hensigt er god, kan valget af en forkert diagramtype, f.eks. et cirkeldiagram med for mange kategorier, være vildledende.
 
 ## Farver
 
-Du så i 'Florida våbenvold'-diagrammet ovenfor, hvordan farver kan give et ekstra lag af mening til diagrammer, især dem, der ikke er designet ved hjælp af biblioteker som ggplot2 og RColorBrewer, som kommer med forskellige godkendte farvebiblioteker og paletter. Hvis du laver et diagram manuelt, så brug lidt tid på at studere [farveteori](https://colormatters.com/color-and-design/basic-color-theory)
+I diagrammet »Florida gun violence« ovenfor så du, hvordan farver kan tilføre diagrammer et ekstra lag af betydning, især diagrammer, der ikke er lavet med biblioteker som ggplot2 og RColorBrewer, der indeholder forskellige gennemprøvede farvebiblioteker og -paletter. Hvis du laver et diagram i hånden, så brug lidt tid på at studere [farveteori](https://colormatters.com/color-and-design/basic-color-theory)
 
-> ✅ Vær opmærksom på, når du designer diagrammer, at tilgængelighed er en vigtig del af visualisering. Nogle af dine brugere kan være farveblinde - vises dit diagram godt for brugere med synshandicap?
+> ✅ Stol ikke kun på farver. Tilføj direkte etiketter, tydeligt forskellige markørformer eller linjetyper, tilstrækkelig kontrast samt et tekstresumé eller en datatabel. Værktøjstip bør supplere, ikke erstatte, information, der er tilgængelig uden at holde markøren over noget.
 
-Vær forsigtig, når du vælger farver til dit diagram, da farver kan formidle betydninger, du måske ikke har til hensigt. De 'pink ladies' i 'højde'-diagrammet ovenfor formidler en tydeligt 'feminin' tilskrevet betydning, der tilføjer til diagrammets mærkværdighed.
+Farvernes betydning varierer mellem kulturer og sammenhænge; rød betyder ikke altid fare, og grøn betyder ikke altid succes. Forklar betydningen med etiketter i stedet for at forvente, at læserne selv udleder den.
 
-Mens [farvebetydning](https://colormatters.com/color-symbolism/the-meanings-of-colors) kan variere i forskellige dele af verden og har tendens til at ændre betydning afhængigt af deres nuance, inkluderer generelle farvebetydninger:
+Vælg en palet, der passer til den type variabel, du har:
 
-| Farve  | Betydning            |
-| ------ | -------------------- |
-| rød    | magt                |
-| blå    | tillid, loyalitet   |
-| gul    | glæde, forsigtighed |
-| grøn   | økologi, held, misundelse |
-| lilla  | glæde               |
-| orange | livlighed           |
+| Variabel | Farvepalet | Eksempel |
+| --- | --- | --- |
+| Uordnede kategorier | Særskilte farver uden antydning af en rangorden | Fuglearter |
+| Sorterede numeriske værdier | Sekventiel: en tydelig overgang fra lys til mørk | Produktion fra lav til høj |
+| Værdier omkring et meningsfuldt midtpunkt | Divergerende: to retninger væk fra et neutralt midtpunkt | Ændring under eller over nul |
 
-Hvis du får til opgave at bygge et diagram med brugerdefinerede farver, skal du sikre dig, at dine diagrammer både er tilgængelige, og at den farve, du vælger, stemmer overens med den betydning, du forsøger at formidle.
+## Udformning af diagrammer, så de er lette at læse
 
-## Styling af diagrammer for læsbarhed
+Diagrammer er ikke meningsfulde, hvis de ikke er lette at læse. Vælg en størrelse, hvor etiketterne er læselige. Hvis en kategorisk variabel har mange lange etiketter, f.eks. delstatsnavne, kan du bruge vandrette søjler eller opdele diagrammet i mindre paneler.
 
-Diagrammer er ikke meningsfulde, hvis de ikke er læsbare! Tag et øjeblik til at overveje at style bredden og højden af dit diagram, så det passer godt til dine data. Hvis en variabel (såsom alle 50 stater) skal vises, skal du vise dem lodret på Y-aksen, hvis det er muligt, for at undgå et diagram, der skal rulles horisontalt.
+Navngiv dine akser, tilføj om nødvendigt en signaturforklaring, og brug værktøjstip, så dataene bliver lettere at forstå.
 
-Mærk dine akser, giv en forklaring, hvis det er nødvendigt, og tilbyd værktøjstip for bedre forståelse af data.
+Hvis etiketterne er lange, kan du prøve at ombryde dem, før du roterer dem. Den valgfrie [plot3D-pakke](https://cran.r-project.org/web/packages/plot3D/index.html) kan plotte tredimensionelle data, men perspektivet kan skjule punkter og forvrænge sammenligninger. Foretræk en todimensionel visning eller små paneler, medmindre den tredje dimension besvarer dit spørgsmål. Denne lektion kræver ikke installation af plot3D.
 
-Hvis dine data er tekstuelle og lange på X-aksen, kan du vinkle teksten for bedre læsbarhed. [plot3D](https://cran.r-project.org/web/packages/plot3D/index.html) tilbyder 3D-plotning, hvis dine data understøtter det. Sofistikerede datavisualiseringer kan produceres ved hjælp af det.
+![3D-diagrammer](../../../../../translated_images/da/3d.db1734c151eee87d.webp)
 
-![3d diagrammer](../../../../../translated_images/da/3d.db1734c151eee87d.webp)
+## Visning af animation og 3D-diagrammer
 
-## Animation og 3D-diagramvisning
+Animation kan hjælpe læserne med at følge en overgang, men den kan også distrahere eller gøre sammenligninger sværere at huske. Tilføj pausekontroller, respekter indstillinger for reduceret bevægelse, og giv et statisk resumé, når du udformer et animeret diagram.
 
-Nogle af de bedste datavisualiseringer i dag er animerede. Shirley Wu har fantastiske eksempler lavet med D3, såsom '[film flowers](http://bl.ocks.org/sxywu/raw/d612c6c653fb8b4d7ff3d422be164a5d/)', hvor hver blomst er en visualisering af en film. Et andet eksempel for Guardian er 'bussed out', en interaktiv oplevelse, der kombinerer visualiseringer med Greensock og D3 plus en scrollytelling-artikel for at vise, hvordan NYC håndterer sit hjemløse problem ved at sende folk ud af byen.
+Et historisk eksempel er The Guardians *Bussed Out*, som kombinerer interaktive kort og diagrammer med en artikel, der ruller, for at undersøge programmer, der flytter mennesker uden fast bolig rundt i USA. Se det som et eksempel på historiefortælling, ikke som en aktuel vejledning i biblioteksopsætning.
 
-![bussing](../../../../../translated_images/da/busing.8157cf1bc89a3f65.webp)
+![transport med bus](../../../../../translated_images/da/busing.8157cf1bc89a3f65.webp)
 
-> "Bussed Out: How America Moves its Homeless" fra [the Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Visualiseringer af Nadieh Bremer & Shirley Wu
+> »Bussed Out: How America Moves its Homeless« fra [The Guardian](https://www.theguardian.com/us-news/ng-interactive/2017/dec/20/bussed-out-america-moves-homeless-people-country-study). Visualiseringer af Nadieh Bremer og Shirley Wu
 
-Selvom denne lektion ikke går i dybden med at lære disse kraftfulde visualiseringsbiblioteker, kan du prøve D3 i en Vue.js-app ved hjælp af et bibliotek til at vise en visualisering af bogen "Dangerous Liaisons" som et animeret socialt netværk.
+Denne lektion går ikke i dybden med at undervise i disse effektive visualiseringsbiblioteker, men prøv selv kræfter med D3 i en Vue.js-app ved hjælp af et bibliotek til at vise en visualisering af bogen »Dangerous Liaisons« som et animeret socialt netværk.
 
-> "Les Liaisons Dangereuses" er en epistolær roman, eller en roman præsenteret som en række breve. Skrevet i 1782 af Choderlos de Laclos, fortæller den historien om de ondskabsfulde, moralsk forfaldne sociale manøvrer af to rivaliserende hovedpersoner fra det franske aristokrati i slutningen af det 18. århundrede, Vicomte de Valmont og Marquise de Merteuil. Begge møder deres undergang til sidst, men ikke uden at forårsage en stor social skade. Romanen udfolder sig som en række breve skrevet til forskellige personer i deres kredse, der planlægger hævn eller blot for at skabe problemer. Skab en visualisering af disse breve for at opdage de vigtigste aktører i fortællingen, visuelt.
+> *Les Liaisons Dangereuses* (1782), af Choderlos de Laclos, er en **brevroman**: en fortælling i brevform. Blandt personerne er Vicomte de Valmont og Marquise de Merteuil. Ved at kortlægge afsendere og modtagere kan du undersøge, hvem der kommunikerer med hvem, uden at betragte grafen som en fuldstændig gengivelse af historien.
 
-Du vil fuldføre en webapp, der viser en animeret visning af dette sociale netværk. Den bruger et bibliotek, der blev bygget til at skabe en [visualisering af et netværk](https://github.com/emiliorizzo/vue-d3-network) ved hjælp af Vue.js og D3. Når appen kører, kan du trække noderne rundt på skærmen for at omarrangere dataene.
+Du skal færdiggøre en webapp ved hjælp af [vue-d3-network](https://github.com/emiliorizzo/vue-d3-network), D3 og Vues kompatibilitetsbuild. En **node** repræsenterer en person; et **link**, eller en kant repræsenterer et brev. En kraftsimulering flytter noderne for at skabe et overskueligt layout. Når du trækker i noderne, ændres deres placering, ikke de underliggende korrespondancedata. Afstandene er layoutvalg, ikke målinger af venskab eller betydning.
+
+Den ældre grafkomponent er bevaret til denne øvelse og præsenteres ikke som en indbygget Vue 3-implementering. Brug projektets medfølgende afhængigheder i stedet for at udskifte dem med versioner fra en ekstern vejledning. Den animerede visning giver ikke et fuldstændigt tilgængeligt alternativ: Tilføj en tabel over afsendere og modtagere samt et tekstresumé, hvis andre skal bruge den.
 
 ![liaisons](../../../../../translated_images/da/liaisons.90ce7360bcf84765.webp)
 
-## Projekt: Byg et diagram til at vise et netværk ved hjælp af D3.js
+## Projekt: Byg et diagram, der viser et netværk ved hjælp af D3.js
 
-> Denne lektionsmappe inkluderer en `solution`-mappe, hvor du kan finde det færdige projekt som reference.
+> Dette R-forløb deler JavaScript- [startprojektet](../../13-meaningful-visualizations/starter/README.md) og [løsningen](../../13-meaningful-visualizations/solution/README.md) med Python-forløbet; der findes ingen separate lokale webapps.
 
-1. Følg instruktionerne i README.md-filen i starter-mappens rod. Sørg for, at du har NPM og Node.js kørende på din maskine, før du installerer projektets afhængigheder.
+1. Følg instruktionerne i den fælles README-fil til startprojektet, som der linkes til ovenfor. Sørg for, at du har npm og en understøttet Node.js-version, før du installerer projektets afhængigheder.
 
-2. Åbn `starter/src`-mappen. Du vil finde en `assets`-mappe, hvor du kan finde en .json-fil med alle brevene fra romanen, nummereret, med en 'to' og 'from'-annotation.
+2. Åbn `3-Data-Visualization/13-meaningful-visualizations/starter/src`. Dens `assets` mappe indeholder brevene, nummereret og forsynet med en »til«- og en »fra«-angivelse.
 
-3. Fuldfør koden i `components/Nodes.vue` for at aktivere visualiseringen. Find metoden kaldet `createLinks()` og tilføj følgende indlejrede loop.
+3. Færdiggør `createLinks()` i `components/Nodes.vue` ved hjælp af opslaget nedenfor. Navnene skal stemme nøjagtigt overens; begge datasæt bruger konsekvent `Cécile Volanges` (herunder brev 1, som oprindeligt var stavet `Cécile de Volanges`).
 
-Loop gennem .json-objektet for at fange 'to' og 'from'-dataene for brevene og opbyg `links`-objektet, så visualiseringsbiblioteket kan bruge det:
+Opret et opslag fra personnævn til node-id'er, og opret derefter én post i `links` arrayet for hvert brev. Afvis ukendte navne i stedet for stiltiende at forbinde et brev med den forkerte person:
 
 ```javascript
-//loop through letters
-      let f = 0;
-      let t = 0;
-      for (var i = 0; i < letters.length; i++) {
-          for (var j = 0; j < characters.length; j++) {
-              
-            if (characters[j] == letters[i].from) {
-              f = j;
-            }
-            if (characters[j] == letters[i].to) {
-              t = j;
-            }
-        }
-        this.links.push({ sid: f, tid: t });
-      }
-  ```
+const ids = new Map(characters.map((name, id) => [name, id]));
+if (ids.size !== characters.length) {
+  throw new Error("Character names must be unique");
+}
+this.links = letters.map((letter) => {
+  if (!ids.has(letter.from) || !ids.has(letter.to)) {
+    throw new Error(`Unknown character in letter ${letter.letter_num}`);
+  }
+  return { sid: ids.get(letter.from), tid: ids.get(letter.to) };
+});
+```
 
-Kør din app fra terminalen (npm run serve) og nyd visualiseringen!
+Kontrollér medlemskab med `Map.has`: node-id `0` er gyldigt, men et ukendt navn skal udløse en fejl i stedet for at genbruge endepunkterne fra det foregående brev. Genopbygning erstatter arrayet i stedet for at duplikere kanter. Se den [fælles lektion](../../13-meaningful-visualizations/README.md) for kommandoen til regressionstest af grafen og de forventede 176 links fordelt på 15 noder.
+
+Kør `npm run serve` fra den fælles mappe til startprojektet, og undersøg grafen. Sammenlign flere links med brevregistreringerne, før du fortolker netværket.
 
 ## 🚀 Udfordring
 
-Tag en tur på internettet for at opdage vildledende visualiseringer. Hvordan narrer forfatteren brugeren, og er det med vilje? Prøv at rette visualiseringerne for at vise, hvordan de burde se ud.
+Gå på opdagelse på internettet for at finde vildledende visualiseringer. Hvordan narrer forfatteren brugeren, og er det med vilje? Prøv at rette visualiseringerne, så de viser, hvordan de burde se ud.
 
-## [Quiz efter lektionen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/25)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/25)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-Her er nogle artikler om vildledende datavisualisering:
+Her er nogle artikler om vildledende datavisualisering, som du kan læse:
 
 https://gizmodo.com/how-to-lie-with-data-visualization-1563576606
 
 http://ixd.prattsi.org/2017/12/visual-lies-usability-in-deceptive-data-visualizations/
 
-Tag et kig på disse interessante visualiseringer af historiske aktiver og artefakter:
+Udforsk disse visualiseringer af historiske aktiver og genstande:
 
 https://handbook.pubpub.org/
 
@@ -165,9 +161,11 @@ https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd
 
 ## Opgave
 
-[Byg din egen brugerdefinerede visualisering](assignment.md)
+[Byg din egen tilpassede visualisering](../../13-meaningful-visualizations/assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

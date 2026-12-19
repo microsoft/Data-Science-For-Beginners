@@ -1,69 +1,74 @@
 # Visualisering af mængder
-|![ Sketchnote af [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
-|:---:|
-| Visualisering af mængder - _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
 
-I denne lektion vil du udforske, hvordan du kan bruge nogle af de mange tilgængelige R-pakker til at lære at skabe interessante visualiseringer omkring begrebet mængde. Ved at bruge et renset datasæt om fuglene i Minnesota kan du lære mange interessante fakta om det lokale dyreliv.  
-## [Quiz før lektionen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+|![Sketchnote, der opsummerer måder at visualisere mængder på](../../../../../translated_images/da/09-Visualizing-Quantities.5c846edd805a5238.webp)|
+|:---:|
+| Visualisering af mængder – _Sketchnote af [@nitya](https://twitter.com/nitya)_ |
+
+I denne lektion bruger du R til at sammenligne målinger og tælle kategorier i et datasæt over fuglearter i Minnesota. Hver af de 443 rækker beskriver en art, ikke en enkelt fugl eller en populationsundersøgelse. Du undersøger også mistænkelige målinger i stedet for at gå ud fra, at et klargjort datasæt er fejlfrit.
+
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
 ## Observer vingefang med ggplot2
-Et fremragende bibliotek til at skabe både simple og avancerede diagrammer og grafer af forskellige slags er [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Generelt indebærer processen med at plotte data ved hjælp af disse biblioteker at identificere de dele af din dataframe, du vil fokusere på, udføre nødvendige transformationer på dataene, tildele værdier til x- og y-aksen, beslutte hvilken type diagram der skal vises, og derefter vise diagrammet.
 
-`ggplot2` er et system til deklarativt at skabe grafik baseret på "The Grammar of Graphics". [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2) er en generel tilgang til datavisualisering, der opdeler grafer i semantiske komponenter som skalaer og lag. Med andre ord gør enkeltheden i at skabe grafer og diagrammer for univariat eller multivariat data med lidt kode `ggplot2` til den mest populære pakke til visualiseringer i R. Brugeren fortæller `ggplot2`, hvordan variabler skal mappes til æstetik, hvilke grafiske elementer der skal bruges, og `ggplot2` tager sig af resten.
+Et fremragende bibliotek til at oprette både enkle og avancerede plots og diagrammer af forskellige slags er [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Generelt omfatter processen med at plotte data ved hjælp af disse biblioteker, at du identificerer de dele af dit dataframe, du vil undersøge, udfører de nødvendige transformationer af dataene, tildeler værdier til x- og y-akserne, beslutter, hvilken type plot der skal vises, og derefter viser plottet.
 
-> ✅ Diagram = Data + Æstetik + Geometri  
-> - Data refererer til datasættet  
-> - Æstetik angiver de variabler, der skal undersøges (x- og y-variabler)  
-> - Geometri refererer til typen af diagram (linjediagram, søjlediagram osv.)  
+`ggplot2` følger [grafikkens grammatik](https://en.wikipedia.org/wiki/Ggplot2): en måde at beskrive et diagram på som data, visuelle tilknytninger og lag. En **æstetisk tilknytning** forbinder en kolonne med en visuel egenskab, f.eks. vandret position eller farve. En **geometri** angiver de tegn, der skal tegnes, f.eks. punkter, linjer eller søjler.
 
-Vælg den bedste geometri (diagramtype) i forhold til dine data og den historie, du vil fortælle gennem diagrammet.
+> ✅ Plot = data + æstetik + geometri
+>
+> - Data henviser til datasættet
+> - Æstetik angiver de variabler, der skal undersøges (x- og y-variabler)
+> - Geometri henviser til plottets type (linjeplot, søjlediagram osv.)
 
-> - For at analysere tendenser: linje, søjle  
-> - For at sammenligne værdier: søjle, cirkel, punktdiagram  
-> - For at vise, hvordan dele relaterer sig til helheden: cirkeldiagram  
-> - For at vise fordelingen af data: punktdiagram, søjle  
-> - For at vise relationer mellem værdier: linje, punktdiagram, boblediagram  
+Vælg den bedst egnede geometri (type plot) ud fra dine data og den historie, du vil fortælle med plottet. 
 
-✅ Du kan også tjekke dette beskrivende [cheatsheet](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) for ggplot2.
+> - Til analyse af tendenser over tid: linje
+> - Til sammenligning af kategoriværdier: søjle eller kolonne
+> - Til visning af, hvordan dele forholder sig til helheden: cirkel
+> - Til visning af en numerisk fordeling: histogram eller boksplot
+> - Til visning af sammenhænge mellem to målinger: punktdiagram
 
-## Byg et linjediagram over fuglenes vingefang
+✅ Du kan også kigge på dette beskrivende [snydeark](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) til ggplot2.
 
-Åbn R-konsollen og importer datasættet.  
-> Bemærk: Datasættet er gemt i roden af dette repo i `/data`-mappen.
+## Byg et linjeplot over fuglenes vingefang
 
-Lad os importere datasættet og observere de første fem rækker af dataene.
+Åbn R-konsollen med denne lektions mappe som arbejdsmappe, og importer datasættet. Før du går i gang, skal du klargøre R med `ggplot2` og `dplyr` ved hjælp af din institutions godkendte pakkekilde. Ingen eksempler installerer pakker; se [R-valideringsvejledningen](../README.md).
+> Bemærk: Datasættet ligger i roden af dette repo i mappen `/data` mappe.
+
+Lad os importere datasættet og se på de første rækker. R's `head()` viser som standard seks rækker; tabellen nedenfor er et uddrag på fem rækker.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
+```
+
 De første rækker af dataene indeholder en blanding af tekst og tal:
 
-|      | Navn                         | VidenskabeligtNavn     | Kategori              | Orden        | Familie  | Slægt       | Bevaringsstatus     | MinLængde | MaxLængde | MinKropsvægt | MaxKropsvægt | MinVingefang | MaxVingefang |
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Sortbuget fløjlsand          | Dendrocygna autumnalis | Ænder/Gæs/Vandfugle   | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fløjlsand                    | Dendrocygna bicolor    | Ænder/Gæs/Vandfugle   | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snegås                       | Anser caerulescens     | Ænder/Gæs/Vandfugle   | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Ross' gås                    | Anser rossii           | Ænder/Gæs/Vandfugle   | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Stor hvidkindet gås          | Anser albifrons        | Ænder/Gæs/Vandfugle   | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Lad os starte med at plotte nogle af de numeriske data ved hjælp af et grundlæggende linjediagram. Antag, at du vil have et overblik over det maksimale vingefang for disse interessante fugle.
+Lad os plotte værdierne for det maksimale vingefang. Længder og vingefang angives i centimeter (cm), og kropsmasse i gram (g), og mistænkelige værdier undersøges nedenfor.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Her installerer du `ggplot2`-pakken og importerer den derefter til arbejdsområdet ved hjælp af kommandoen `library("ggplot2")`. For at plotte et diagram i ggplot bruges funktionen `ggplot()`, hvor du angiver datasættet samt x- og y-variabler som attributter. I dette tilfælde bruger vi funktionen `geom_line()`, da vi ønsker at plotte et linjediagram.
+```
+
+Her indlæser du den allerede installerede `ggplot2` pakke med `library("ggplot2")`. `ggplot()` angiver datasættet og aksevariablerne; `geom_line()` tilføjer en linje. Fuglenes navne er ikke en tidsserie, så denne første linje er en udforskning af værdierne, ikke et bevis på en tendens.
 
 ![MaxWingspan-lineplot](../../../../../translated_images/da/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Hvad bemærker du med det samme? Der ser ud til at være mindst én outlier – det er et ret stort vingefang! Et vingefang på over 2000 centimeter svarer til mere end 20 meter – er der pterodaktyler i Minnesota? Lad os undersøge det nærmere.
+Hvad lægger du straks mærke til? Der ser ud til at være mindst én afvigende værdi – det er godt nok et stort vingefang! Et vingefang på over 2.000 centimeter svarer til mere end 20 meter – strejfer pterodaktyler rundt i Minnesota? Lad os undersøge det.
 
-Selvom du hurtigt kunne sortere i Excel for at finde disse outliers, som sandsynligvis er tastefejl, fortsæt visualiseringsprocessen ved at arbejde direkte fra diagrammet.
+Du kunne sortere målingerne i Excel for at finde disse usædvanlige værdier. Fortsæt her med at undersøge dem direkte i plottet; ret dem ikke uden at kontrollere kilden og enhederne.
 
-Tilføj labels til x-aksen for at vise, hvilke fugle der er tale om:
+Tilføj etiketter på x-aksen for at vise, hvilke slags fugle der er tale om:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Vi angiver vinklen i `theme` og specificerer labels for x- og y-aksen i henholdsvis `xlab()` og `ylab()`. `ggtitle()` giver diagrammet en titel.
+```
+
+Vi angiver vinklen i `theme` og angiver etiketterne for x- og y-akserne i `xlab()` og `ylab()` henholdsvis. Funktionen `ggtitle()` giver grafen et navn/plot.
 
 ![MaxWingspan-lineplot-improved](../../../../../translated_images/da/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
 
-Selv med rotationen af labels sat til 45 grader er der for mange til at læse. Lad os prøve en anden strategi: kun at label outliers og placere labels inden for diagrammet. Du kan bruge et punktdiagram for at skabe mere plads til labeling:
+Selv med etiketterne roteret 45 grader er der for mange til, at de kan læses. Lad os prøve en anden strategi: Sæt kun etiketter på de afvigende værdier, og placer etiketterne inde i diagrammet. Du kan bruge et punktdiagram for at skabe mere plads til etiketterne:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Hvad sker der her? Du brugte funktionen `geom_point()` til at plotte punkter. Med dette tilføjede du labels for fugle med `MaxWingspan > 500` og skjulte også labels på x-aksen for at rydde op i diagrammet.
+  ggtitle("Max Wingspan in Centimeters")
+```
 
-Hvad opdager du?
+Hvad foregår der her? Du brugte funktionen `geom_point()` til at plotte punkter. Med den tilføjede du etiketter for de fugle, der havde deres `MaxWingspan > 500` og skjulte også etiketterne på x-aksen for at gøre plottet mere overskueligt. 
+
+Hvad finder du ud af?
 
 ![MaxWingspan-scatterplot](../../../../../translated_images/da/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
 ## Filtrer dine data
 
-Både den skaldede ørn og præriefalken, som sandsynligvis er meget store fugle, ser ud til at være fejlmærkede med et ekstra 0 tilføjet til deres maksimale vingefang. Det er usandsynligt, at du møder en skaldet ørn med et vingefang på 25 meter, men hvis du gør, så lad os det vide! Lad os oprette en ny dataframe uden disse to outliers:
+Havørnen og præriefalken har usædvanligt store registrerede vingefang. En **afvigende værdi** er en værdi, der ligger langt fra de fleste andre værdier; den kan skyldes en uoverensstemmelse i enhederne, en registreringsfejl eller en reel observation. Diagrammet alene kan ikke fortælle os hvilken. Opret et separat dataframe med vingefang under 500 cm for at sammenligne de resterende værdier:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,117 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Vi oprettede en ny dataframe `birds_filtered` og plottede derefter et punktdiagram. Ved at filtrere outliers ud er dine data nu mere sammenhængende og forståelige.
+```
+
+Vi oprettede et separat dataframe `birds_filtered` til denne illustration af vingefang. Behold de oprindelige `birds` data til optællinger og andre målinger: et mistænkeligt vingefang gør ikke fuglens kategori eller masse ugyldig. Undersøg enhederne i forhold til kilden, før du retter eller fjerner en observation.
 
 ![MaxWingspan-scatterplot-improved](../../../../../translated_images/da/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Nu hvor vi har et renere datasæt, i det mindste hvad angår vingefang, lad os opdage mere om disse fugle.
+Nu hvor de resterende vingefang er nemmere at sammenligne, kan du vende tilbage til hele datasættet for at undersøge andre spørgsmål.
 
-Mens linje- og punktdiagrammer kan vise information om dataværdier og deres fordeling, vil vi tænke over de værdier, der er iboende i dette datasæt. Du kunne skabe visualiseringer for at besvare følgende spørgsmål om mængde:
+Selvom linje- og punktdiagrammer kan vise oplysninger om dataværdier og deres fordelinger, vil vi fokusere på de værdier, der er iboende i dette datasæt. Du kan oprette visualiseringer for at besvare følgende spørgsmål om mængder:
 
-> Hvor mange kategorier af fugle er der, og hvad er deres antal?  
-> Hvor mange fugle er uddøde, truede, sjældne eller almindelige?  
-> Hvor mange er der af de forskellige slægter og ordener i Linnaeus' terminologi?  
+> - Hvor mange registrerede arter tilhører hver fuglekategori?
+> - Hvor mange registrerede arter har hver registreret bevaringsstatus?
+> - Hvor mange registrerede arter tilhører hver slægt eller orden (biologiske klassifikationsgrupper)?
 
 ## Udforsk søjlediagrammer
 
-Søjlediagrammer er praktiske, når du skal vise grupperinger af data. Lad os udforske kategorierne af fugle, der findes i dette datasæt, for at se, hvilken der er mest almindelig i antal.  
-Lad os oprette et søjlediagram baseret på de filtrerede data.
+Søjlediagrammer er nyttige, når du skal vise grupperinger af data. Lad os udforske fuglekategorierne i dette datasæt for at se, hvilken der er mest almindelig målt på antal.
+Lad os tælle arterne i det oprindelige datasæt. Læg ikke længder, masser og vingefang sammen: De forskellige enheder kan ikke lægges meningsfuldt sammen.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+Funktionen [dplyr `count()` funktion](https://dplyr.tidyverse.org/reference/count.html) returnerer én række pr. kategori. `geom_col()` bruger disse optællinger som søjlehøjder. De summerer til alle 443 arter.
 
-```  
-I det følgende snippet installerer vi pakkerne [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) og [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0) for at hjælpe med at manipulere og gruppere data for at plotte et stablet søjlediagram. Først grupperer du dataene efter fuglenes `Category` og opsummerer kolonnerne `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan`. Derefter plottes søjlediagrammet ved hjælp af `ggplot2`-pakken, hvor du specificerer farverne for de forskellige kategorier og labels.
+Kategorinavnene fylder meget på den vandrette akse. Vi kan gøre dem lettere at læse uden at ændre optællingerne.
 
-![Stablet søjlediagram](../../../../../translated_images/da/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Dette søjlediagram er dog ulæseligt, fordi der er for mange ikke-grupperede data. Du skal vælge kun de data, du vil plotte, så lad os se på længden af fugle baseret på deres kategori.
-
-Filtrer dine data til kun at inkludere fuglenes kategori.
-
-Da der er mange kategorier, kan du vise dette diagram lodret og justere højden for at tage højde for alle dataene:
+Da der er mange kategorier, kan du placere deres etiketter på den lodrette akse og bruge vandrette søjler:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Du tæller først unikke værdier i kolonnen `Category` og sorterer dem derefter i en ny dataframe `birds_count`. Disse sorterede data faktoreres derefter på samme niveau, så de plottes i den sorterede rækkefølge. Ved hjælp af `ggplot2` plottes dataene derefter i et søjlediagram. `coord_flip()` plottes som vandrette søjler.
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
 
-![kategori-længde](../../../../../translated_images/da/category-length.7e34c296690e85d6.webp)
+`count()` tæller rækker for hver kategori, og `sort = TRUE` sorterer optællingerne fra størst til mindst. Ved at angive faktorniveauerne bevares denne kategorirækkefølge i diagrammet. `coord_flip()` bytter om på akserne, så der vises vandrette søjler.
 
-Dette søjlediagram giver et godt overblik over antallet af fugle i hver kategori. Med et øjeblik ser du, at det største antal fugle i denne region tilhører kategorien Ænder/Gæs/Vandfugle. Minnesota er trods alt "de 10.000 søers land", så det er ikke overraskende!
+![category-length](../../../../../translated_images/da/category-length.7e34c296690e85d6.webp)
 
-✅ Prøv nogle andre optællinger på dette datasæt. Er der noget, der overrasker dig?
+Kategorien Ducks/Geese/Waterfowl har flest registrerede arter: 45. Det betyder ikke, at den omfatter flest individuelle fugle i Minnesota; datasættet måler ikke forekomsten. Medtag `birds_count` som en tabel ved siden af diagrammet, så læserne kan finde de præcise værdier uden at være afhængige af billedet.
+
+✅ Prøv at lave andre optællinger i dette datasæt. Er der noget, der overrasker dig?
 
 ## Sammenligning af data
 
-Du kan prøve forskellige sammenligninger af grupperede data ved at oprette nye akser. Prøv en sammenligning af fuglenes MaxLength baseret på deres kategori:
+Du kan prøve forskellige sammenligninger af grupperede data ved at oprette nye akser. Prøv at sammenligne en fugls MaxLength ud fra dens kategori:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Vi grupperer dataene `birds_filtered` efter `Category` og plottede derefter et søjlediagram.
+```
+
+Vi opsummerer de oprindelige `birds` data efter `Category`: den største maksimale længde og den mindste minimale længde i hver kategori, målt i centimeter. Disse to yderpunkter kan tilhøre forskellige arter; de udgør ikke én enkelt fugls interval.
 
 ![sammenligning af data](../../../../../translated_images/da/comparingdata.f486a450d61c7ca5.webp)
 
-Intet er overraskende her: kolibrier har den mindste MaxLength sammenlignet med pelikaner eller gæs. Det er godt, når data giver logisk mening!
+Sammenlign værdierne med det, du forventer om disse fugle, men kontrollér tabellen, før du accepterer resultatet. Et diagram, der ser plausibelt ud, er ikke bevis på, at de underliggende målinger er korrekte.
 
-Du kan skabe mere interessante visualiseringer af søjlediagrammer ved at overlejre data. Lad os overlejre Minimum og Maksimum Længde på en given fuglekategori:
+Du kan lave mere interessante visualiseringer med søjlediagrammer ved at lægge data oven på hinanden. Lad os vise minimums- og maksimumslængden for en given fuglekategori oven på hinanden:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
+```
+
 ![overlejrede værdier](../../../../../translated_images/da/superimposed-values.5363f0705a1da416.webp)
+
+Den blå søjle viser kategoriens største registrerede maksimallængde; orange viser dens mindste registrerede minimallængde. De er lagt oven på hinanden, ikke lagt sammen. Angiv disse værdier i en tabel, og forklar farverne, så læserne ikke skal gætte på, hvad de to søjler betyder.
 
 ## 🚀 Udfordring
 
-Dette fugledatasæt tilbyder en rigdom af information om forskellige typer fugle inden for et bestemt økosystem. Søg på internettet og se, om du kan finde andre datasæt om fugle. Øv dig i at bygge diagrammer og grafer omkring disse fugle for at opdage fakta, du ikke kendte.
+Dette fugledatasæt rummer et væld af oplysninger om forskellige fugletyper i et bestemt økosystem. Søg på internettet, og se, om du kan finde andre fuglerelaterede datasæt. Øv dig i at bygge diagrammer og grafer over disse fugle for at opdage fakta, du ikke kendte.
 
-## [Quiz efter lektionen](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-Denne første lektion har givet dig noget information om, hvordan du bruger `ggplot2` til at visualisere mængder. Lav noget research om andre måder at arbejde med datasæt til visualisering. Undersøg og kig efter datasæt, som du kunne visualisere ved hjælp af andre pakker som [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) og [Plotly](https://github.com/plotly/plotly.R#readme).
+Du har brugt `ggplot2` til at visualisere mængder. Hvis du vil øve dig mere, kan du udforske et andet visualiseringsbibliotek, f.eks. [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) eller [Plotly](https://github.com/plotly/plotly.R#readme), og sammenligne, hvordan det viser de samme data.
 
 ## Opgave
-[Linjer, punkter og søjler](assignment.md)  
+
+[Linjer, punkter og søjler](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

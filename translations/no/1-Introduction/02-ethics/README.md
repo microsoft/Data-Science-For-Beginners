@@ -1,258 +1,289 @@
-# Introduksjon til Dataetikk
+# Introduksjon til dataetikk
 
 |![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/no/02-Ethics.728d166895302ab0.webp)|
 |:---:|
-| Data Science Ethics - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+| Data Science Ethics – _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
 
 ---
 
-Vi er alle databorgere som lever i en verden preget av data.
+Vi er alle databorgere som lever i en databasert verden.
 
-Markedsanalyser viser at innen 2022 vil én av tre store organisasjoner kjøpe og selge data gjennom online [markedsplasser og utvekslinger](https://www.gartner.com/smarterwithgartner/gartner-top-10-trends-in-data-and-analytics-for-2020/). Som **apputviklere** vil vi oppleve at det blir enklere og billigere å integrere datadrevne innsikter og algoritmestyrt automatisering i daglige brukeropplevelser. Men ettersom AI blir mer utbredt, må vi også forstå de potensielle skadene som kan oppstå ved [våpenisering](https://www.youtube.com/watch?v=TQHs8SA1qpk) av slike algoritmer i stor skala.
+Datamarkedsplasser lar organisasjoner utveksle datasett. Som **apputviklere**, kan vi integrere datadrevet innsikt og algoritmestyrt automatisering i brukeropplevelser, men tilgjengelighet innebærer ikke at noe er tillatt, av god kvalitet eller egnet. Vi må også ta hensyn til mulig skade når algoritmer brukes i stor skala.
 
-Trender antyder at innen 2025 vil vi generere og konsumere over [180 zettabyte](https://www.statista.com/statistics/871513/worldwide-data-created/) med data. For **dataforskere** gir denne eksplosjonen av informasjon enestående tilgang til personlig og atferdsrelatert data. Med dette kommer makten til å bygge detaljerte brukerprofiler og subtilt påvirke beslutningstaking—ofte på måter som skaper en [illusjon av fri vilje](https://www.datasciencecentral.com/the-pareto-set-and-the-paradox-of-choice/). Selv om dette kan brukes til å dytte brukere mot ønskede utfall, reiser det også kritiske spørsmål om dataprivacy, autonomi og de etiske grensene for algoritmisk påvirkning.
+For **dataforskere**, gjør store samlinger av personopplysninger og atferdsdata detaljert profilering mulig. Slike profiler kan påvirke beslutninger uten at folk forstår hvordan. Dette reiser spørsmål om personvern, autonomi, informert samtykke og om det i det hele tatt er nødvendig å samle inn dataene. Prinsippene her avhenger ikke av noen bestemt prognose for den globale datamengden.
 
-Dataetikk er nå _nødvendige retningslinjer_ for dataforskning og ingeniørarbeid, som hjelper oss med å minimere potensielle skader og utilsiktede konsekvenser av våre datadrevne handlinger. [Gartner Hype Cycle for AI](https://www.gartner.com/smarterwithgartner/2-megatrends-dominate-the-gartner-hype-cycle-for-artificial-intelligence-2020/) identifiserer relevante trender innen digital etikk, ansvarlig AI og AI-styring som nøkkeldrivere for større megatrender rundt _demokratisering_ og _industrialisering_ av AI.
+Dataetikk er _nødvendige sikkerhetsrammer_ for datavitenskap og ingeniørfag, og hjelper oss med å minimere mulig skade og utilsiktede konsekvenser. Illustrasjonen fra Gartner fra 2020 nedenfor er et historisk eksempel på bransjens interesse for disse spørsmålene, ikke en aktuell prognose.
 
-![Gartner's Hype Cycle for AI - 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
+![Gartners hypekurve for AI – 2020](https://images-cdn.newscred.com/Zz1mOWJhNzlkNDA2ZTMxMWViYjRiOGFiM2IyMjQ1YmMwZQ==)
 
-I denne leksjonen skal vi utforske det fascinerende området dataetikk - fra grunnleggende konsepter og utfordringer til casestudier og anvendte AI-konsepter som styring - som hjelper med å etablere en etisk kultur i team og organisasjoner som jobber med data og AI.
+I denne leksjonen utforsker vi det fascinerende fagområdet dataetikk – fra grunnleggende begreper og utfordringer til casestudier og anvendte AI-begreper som styring – som bidrar til å etablere en etikkultur i team og organisasjoner som arbeider med data og AI.
 
-## [Quiz før forelesning](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
+
+
+
+## Læringsmål og forkunnskaper
+
+Bygg videre på datavitenskapsprosessen fra leksjon 01 for å identifisere berørte personer, skille etiske hensyn fra juridiske konklusjoner og foreslå praktiske sikkerhetstiltak. Programmering eller konto er ikke nødvendig. Historiske eksempler illustrerer prinsipper; de er ikke gjeldende juridisk rådgivning.
+
+## [Quiz før forelesningen](https://ff-quizzes.netlify.app/en/ds/quiz/2) 🎯
 
 ## Grunnleggende definisjoner
 
-La oss starte med å forstå grunnleggende terminologi.
+La oss begynne med å forstå den grunnleggende terminologien.
 
-Ordet "etikk" kommer fra det [greske ordet "ethikos"](https://en.wikipedia.org/wiki/Ethics) (og dets rot "ethos") som betyr _karakter eller moralsk natur_. 
+Ordet «etikk» kommer fra det [greske ordet «ethikos»](https://en.wikipedia.org/wiki/Ethics) (og roten «ethos») som betyr _karakter eller moralsk natur_. 
 
-**Etikk** handler om de delte verdiene og moralske prinsippene som styrer vår oppførsel i samfunnet. Etikk er ikke basert på lover, men på bredt aksepterte normer for hva som er "riktig vs. galt". Imidlertid kan etiske hensyn påvirke initiativer for selskapsstyring og myndighetsreguleringer som skaper flere insentiver for samsvar.
+**Etikk** handler om de felles verdiene og moralske prinsippene som styrer atferden vår i samfunnet. Etikk bygger ikke på lover, men på
+bredt aksepterte normer for hva som er «rett og galt». Etiske hensyn kan imidlertid påvirke initiativer for virksomhetsstyring og offentlige reguleringer som gir større insentiver til etterlevelse.
 
-**Dataetikk** er en [ny gren av etikk](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) som "studerer og evaluerer moralske problemer knyttet til _data, algoritmer og tilhørende praksis_". Her fokuserer **"data"** på handlinger relatert til generering, registrering, kuratering, behandling, spredning, deling og bruk, **"algoritmer"** fokuserer på AI, agenter, maskinlæring og roboter, og **"praksis"** fokuserer på temaer som ansvarlig innovasjon, programmering, hacking og etiske koder.
+**Dataetikk** er en [ny gren av etikken](https://royalsocietypublishing.org/doi/full/10.1098/rsta.2016.0360#sec-1) som «studerer og vurderer moralske problemer knyttet til _data, algoritmer og tilhørende praksiser_". Her handler **"data"** om handlinger knyttet til generering, registrering, kuratering, behandling, formidling, deling og bruk, **"algoritmer"** om AI, agenter, maskinlæring og roboter, og **"praksiser"** om temaer som ansvarlig innovasjon, programmering, hacking og etiske retningslinjer.
 
-**Anvendt etikk** er den [praktiske anvendelsen av moralske hensyn](https://en.wikipedia.org/wiki/Applied_ethics). Det er prosessen med aktivt å undersøke etiske spørsmål i konteksten av _virkelige handlinger, produkter og prosesser_, og ta korrigerende tiltak for å sikre at disse forblir i tråd med våre definerte etiske verdier.
+**Anvendt etikk** er den [praktiske anvendelsen av moralske hensyn](https://en.wikipedia.org/wiki/Applied_ethics). Det er prosessen med å undersøke etiske spørsmål i _handlinger, produkter og prosesser i den virkelige verden_, og deretter iverksette korrigerende tiltak for å sikre at de samsvarer med våre etiske verdier.
 
-**Etisk kultur** handler om [_operasjonalisering_ av anvendt etikk](https://hbr.org/2019/05/how-to-design-an-ethical-organization) for å sikre at våre etiske prinsipper og praksiser blir tatt i bruk på en konsekvent og skalerbar måte i hele organisasjonen. Vellykkede etiske kulturer definerer organisasjonsomfattende etiske prinsipper, gir meningsfulle insentiver for samsvar og forsterker etiske normer ved å oppmuntre og forsterke ønsket atferd på alle nivåer i organisasjonen.
+**Etikkultur** handler om å [_sette ut i praksis_ anvendt etikk](https://hbr.org/2019/05/how-to-design-an-ethical-organization) for å sikre at de etiske prinsippene og praksisene våre tas i bruk på en konsekvent og skalerbar måte i hele organisasjonen. Vellykkede etikkulturer definerer etiske prinsipper som gjelder for hele organisasjonen, gir meningsfulle insentiver til etterlevelse og styrker etiske normer ved å oppmuntre til og fremme ønsket atferd på alle nivåer i organisasjonen.
 
-## Etiske konsepter
 
-I denne delen skal vi diskutere konsepter som **delte verdier** (prinsipper) og **etiske utfordringer** (problemer) for dataetikk - og utforske **casestudier** som hjelper deg med å forstå disse konseptene i virkelige kontekster.
+## Etiske begreper
+
+I denne delen skal vi diskutere begreper som **felles verdier** (prinsipper) og **etiske utfordringer** (problemer) innen dataetikk, og utforske **casestudier** som hjelper deg med å forstå disse begrepene i virkelige sammenhenger.
 
 ### 1. Etiske prinsipper
 
-Hver dataetikkstrategi begynner med å definere _etiske prinsipper_ - de "delte verdiene" som beskriver akseptabel oppførsel og veileder samsvarende handlinger i våre data- og AI-prosjekter. Du kan definere disse på individ- eller teamnivå. Imidlertid skisserer de fleste store organisasjoner disse i en _etisk AI_-misjonserklæring eller rammeverk som er definert på selskapsnivå og håndhevet konsekvent på tvers av alle team.
+Alle strategier for dataetikk begynner med å definere _etiske prinsipper_ – de «felles verdiene» som beskriver akseptabel atferd og veileder etterlevende handlinger i data- og AI-prosjektene våre. Disse kan defineres på individ- eller teamnivå. De fleste store organisasjoner beskriver dem imidlertid i en _etisk AI-_ visjonserklæring eller et rammeverk som fastsettes på virksomhetsnivå og håndheves konsekvent i alle team.
 
-**Eksempel:** Microsofts [Responsible AI](https://www.microsoft.com/en-us/ai/responsible-ai)-misjonserklæring lyder: _"Vi er forpliktet til å fremme AI drevet av etiske prinsipper som setter mennesker først"_ - og identifiserer 6 etiske prinsipper i rammeverket nedenfor:
+**Eksempel:** Microsofts [Ansvarlig AI-](https://www.microsoft.com/en-us/ai/responsible-ai) visjonserklæring lyder: _"Vi er opptatt av å fremme AI som bygger på etiske prinsipper og setter mennesker først"_ – og identifiserer seks etiske prinsipper i rammeverket nedenfor:
 
-![Responsible AI hos Microsoft](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
+![Ansvarlig AI hos Microsoft](https://docs.microsoft.com/en-gb/azure/cognitive-services/personalizer/media/ethics-and-responsible-use/ai-values-future-computed.png)
 
-La oss kort utforske disse prinsippene. _Åpenhet_ og _ansvarlighet_ er grunnleggende verdier som de andre prinsippene bygger på - så la oss begynne der:
+La oss utforske disse prinsippene kort. _Åpenhet_ og _ansvarlighet_ er grunnleggende verdier som de andre prinsippene bygger på – så la oss begynne der:
 
-* [**Ansvarlighet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) gjør utøvere _ansvarlige_ for sine data- og AI-operasjoner og samsvar med disse etiske prinsippene.
-* [**Åpenhet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) sikrer at data- og AI-handlinger er _forståelige_ (tolkbare) for brukere, og forklarer hva og hvorfor bak beslutninger.
-* [**Rettferdighet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) fokuserer på å sikre at AI behandler _alle mennesker_ rettferdig, og adresserer eventuelle systemiske eller implisitte sosio-tekniske skjevheter i data og systemer.
-* [**Pålitelighet og sikkerhet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) sikrer at AI oppfører seg _konsekvent_ med definerte verdier, og minimerer potensielle skader eller utilsiktede konsekvenser.
-* [**Personvern og sikkerhet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) handler om å forstå dataenes opprinnelse og gi _datapersonvern og relaterte beskyttelser_ til brukere.
-* [**Inkludering**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) handler om å designe AI-løsninger med intensjon, og tilpasse dem for å møte et _bredt spekter av menneskelige behov_ og evner.
+* [**Ansvarlighet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) gjør fagpersoner _ansvarlige_ for data- og AI-virksomheten sin og for å etterleve disse etiske prinsippene.
+* [**Åpenhet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) sikrer at handlinger knyttet til data og AI er _forståelige_ (tolkbare) for brukerne, ved å forklare hva beslutningene innebærer og hvorfor de tas.
+* [**Rettferdighet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1%3aprimaryr6) – handler om å sikre at AI behandler _alle mennesker_ rettferdig, og tar tak i eventuelle systemiske eller implisitte sosiotekniske skjevheter i data og systemer.
+* [**Pålitelighet og sikkerhet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – sikrer at AI oppfører seg _konsekvent_ i samsvar med definerte verdier, samtidig som mulig skade eller utilsiktede konsekvenser minimeres.
+* [**Personvern og sikkerhet**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – handler om å forstå dataenes opphav og gi brukerne _personvern og tilhørende beskyttelse av data_ .
+* [**Inkludering**](https://www.microsoft.com/en-us/ai/responsible-ai?activetab=pivot1:primaryr6) – handler om å utforme AI-løsninger med omtanke og tilpasse dem til et _bredt spekter av menneskelige behov_ og evner.
 
-> 🚨 Tenk på hva din dataetikk-misjonerklæring kunne vært. Utforsk etiske AI-rammeverk fra andre organisasjoner - her er eksempler fra [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles) og [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Hvilke delte verdier har de til felles? Hvordan relaterer disse prinsippene seg til AI-produktet eller industrien de opererer i?
+> 🚨 Tenk over hva visjonserklæringen deres for dataetikk kunne være. Utforsk rammeverk for etisk AI fra andre organisasjoner – her er eksempler fra [IBM](https://www.ibm.com/cloud/learn/ai-ethics), [Google](https://ai.google/principles), og [Facebook](https://ai.facebook.com/blog/facebooks-five-pillars-of-responsible-ai/). Hvilke felles verdier har de? Hvordan henger disse prinsippene sammen med AI-produktet eller bransjen de opererer i?
 
 ### 2. Etiske utfordringer
 
-Når vi har definert etiske prinsipper, er neste steg å evaluere våre data- og AI-handlinger for å se om de samsvarer med disse delte verdiene. Tenk på handlingene dine i to kategorier: _datainnsamling_ og _algoritmedesign_. 
+Når de etiske prinsippene er definert, er neste trinn å evaluere handlingene våre knyttet til data og AI for å se om de samsvarer med de felles verdiene. Tenk på handlingene deres i to kategorier: _datainnsamling_ og _algoritmedesign_. 
 
-Ved datainnsamling vil handlingene sannsynligvis involvere **personlige data** eller personlig identifiserbar informasjon (PII) for identifiserbare levende individer. Dette inkluderer [mangfoldige elementer av ikke-personlige data](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) som _samlet sett_ identifiserer en person. Etiske utfordringer kan relatere seg til _datapersonvern_, _dataeierskap_ og relaterte temaer som _informert samtykke_ og _immaterielle rettigheter_ for brukere.
+Datainnsamling vil sannsynligvis omfatte **personopplysninger** eller personlig identifiserbar informasjon (PII) om identifiserbare, levende personer. Dette omfatter [ulike typer ikke-personlige data](https://ec.europa.eu/info/law/law-topic/data-protection/reform/what-personal-data_en) som _samlet sett_ identifiserer en person. Etiske utfordringer kan dreie seg om _personvern for data_, _eierskap til data_, og relaterte temaer som _informert samtykke_ og _immaterielle rettigheter_ for brukere.
 
-Ved algoritmedesign vil handlingene involvere innsamling og kuratering av **datasett**, og deretter bruke dem til å trene og distribuere **datamodeller** som forutsier utfall eller automatiserer beslutninger i virkelige kontekster. Etiske utfordringer kan oppstå fra _datasettbias_, _datakvalitetsproblemer_, _urettferdighet_ og _feilrepresentasjon_ i algoritmer - inkludert noen problemer som er systemiske av natur.
+Algoritmedesign innebærer innsamling og kuratering av **datasett**, som deretter brukes til å trene og ta i bruk **datamodeller** som forutsier utfall eller automatiserer beslutninger i virkelige sammenhenger. Etiske utfordringer kan oppstå på grunn av _skjevheter i datasett_, _datakvalitets-_ problemer, _urettferdighet_ , og _feilrepresentasjon_ i algoritmer – inkludert problemer som har en systemisk karakter.
 
-I begge tilfeller fremhever etiske utfordringer områder der våre handlinger kan komme i konflikt med våre delte verdier. For å oppdage, redusere, minimere eller eliminere disse bekymringene - må vi stille moralske "ja/nei"-spørsmål knyttet til våre handlinger, og deretter ta korrigerende tiltak etter behov. La oss se på noen etiske utfordringer og de moralske spørsmålene de reiser:
+I begge tilfeller viser etiske utfordringer til områder der handlingene våre kan komme i konflikt med de felles verdiene våre. For å avdekke, redusere, begrense eller eliminere disse problemene må vi stille moralske spørsmål med «ja/eller nei» om handlingene våre, og deretter iverksette korrigerende tiltak etter behov. La oss se på noen etiske utfordringer og de moralske spørsmålene de reiser:
+
 
 #### 2.1 Dataeierskap
 
-Datainnsamling involverer ofte personlige data som kan identifisere datasubjektene. [Dataeierskap](https://permission.io/blog/data-ownership) handler om _kontroll_ og [_brukerrettigheter_](https://permission.io/blog/data-ownership) knyttet til opprettelse, behandling og spredning av data. 
+Datainnsamling omfatter ofte personopplysninger som kan identifisere de registrerte. [Dataeierskap](https://permission.io/blog/data-ownership) handler om _kontroll_ og [_brukerrettigheter_](https://permission.io/blog/data-ownership) knyttet til opprettelse, behandling og formidling av data. 
 
-De moralske spørsmålene vi må stille er: 
- * Hvem eier dataene? (bruker eller organisasjon)
- * Hvilke rettigheter har datasubjektene? (f.eks. tilgang, sletting, portabilitet)
- * Hvilke rettigheter har organisasjoner? (f.eks. rette opp ondsinnede brukeranmeldelser)
+De moralske spørsmålene vi må stille, er: 
+
+ * Hvem eier dataene? (brukeren eller organisasjonen)
+ * Hvilke rettigheter har de registrerte? (f.eks. innsyn, sletting, dataportabilitet)
+ * Hvilke rettigheter har organisasjoner? (f.eks. korrigere ondsinnede brukeranmeldelser)
 
 #### 2.2 Informert samtykke
 
-[Informert samtykke](https://legaldictionary.net/informed-consent/) definerer handlingen der brukere samtykker til en handling (som datainnsamling) med en _full forståelse_ av relevante fakta, inkludert formål, potensielle risikoer og alternativer. 
+[Informert samtykke](https://legaldictionary.net/informed-consent/) definerer det at brukere godtar en handling, (for eksempel datainnsamling,) med _full forståelse_ av relevante fakta, blant annet formålet, mulige risikoer og alternativer. 
 
-Spørsmål å utforske her er:
- * Ga brukeren (datasubjektet) tillatelse til datainnsamling og bruk?
- * Forsto brukeren formålet med at dataene ble samlet inn?
- * Forsto brukeren de potensielle risikoene ved deres deltakelse?
+Spørsmål som kan undersøkes her, er:
+
+ * Ga (den registrerte) tillatelse til å samle inn og bruke data?
+ * Forsto brukeren formålet med innsamlingen av dataene?
+ * Forsto brukeren de mulige risikoene ved å delta?
 
 #### 2.3 Immaterielle rettigheter
 
-[Immaterielle rettigheter](https://en.wikipedia.org/wiki/Intellectual_property) refererer til immaterielle skapelser som følge av menneskelig initiativ, som kan _ha økonomisk verdi_ for individer eller bedrifter. 
+[Immaterielle rettigheter](https://en.wikipedia.org/wiki/Intellectual_property) viser til immaterielle skapelser som oppstår gjennom menneskelig innsats, og som kan _ha økonomisk verdi_ for enkeltpersoner eller bedrifter. 
 
-Spørsmål å utforske her er:
+Spørsmål som kan undersøkes her, er:
+
  * Hadde de innsamlede dataene økonomisk verdi for en bruker eller bedrift?
  * Har **brukeren** immaterielle rettigheter her?
  * Har **organisasjonen** immaterielle rettigheter her?
- * Hvis disse rettighetene eksisterer, hvordan beskytter vi dem?
+ * Hvis slike rettigheter finnes, hvordan beskytter vi dem?
 
-#### 2.4 Datapersonvern
+#### 2.4 Personvern for data
 
-[Datapersonvern](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) eller informasjonsvern refererer til bevaring av brukerens personvern og beskyttelse av brukerens identitet med hensyn til personlig identifiserbar informasjon. 
+[Personvern for data](https://www.northeastern.edu/graduate/blog/what-is-data-privacy/) eller informasjonsvern viser til å ivareta brukernes personvern og beskytte identiteten deres med hensyn til personlig identifiserbar informasjon. 
 
-Spørsmål å utforske her er:
- * Er brukernes (personlige) data sikret mot hacking og lekkasjer?
- * Er brukernes data kun tilgjengelig for autoriserte brukere og kontekster?
- * Er brukernes anonymitet bevart når data deles eller spres?
- * Kan en bruker bli avidentifisert fra anonymiserte datasett?
+Spørsmål som kan undersøkes her, er:
 
-#### 2.5 Rett til å bli glemt
+ * Er brukernes (person-) opplysninger sikret mot hacking og datalekkasjer?
+ * Er brukernes data bare tilgjengelige for autoriserte brukere og i autoriserte sammenhenger?
+ * Bevares brukernes anonymitet når data deles eller formidles?
+ * Kan noen identifiseres på nytt ved å koble dette datasettet sammen med annen informasjon?
 
-[Rett til å bli glemt](https://en.wikipedia.org/wiki/Right_to_be_forgotten) eller [rett til sletting](https://www.gdpreu.org/right-to-be-forgotten/) gir ekstra beskyttelse av personlige data til brukere. Spesielt gir det brukere rett til å be om sletting eller fjerning av personlige data fra Internett-søk og andre steder, _under spesifikke omstendigheter_ - slik at de kan få en ny start online uten at tidligere handlinger blir holdt mot dem.
 
-Spørsmål å utforske her er:
- * Tillater systemet datasubjekter å be om sletting?
- * Bør tilbaketrekking av brukersamtykke utløse automatisk sletting?
+#### 2.5 Retten til å bli glemt
+
+Retten [til å bli glemt](https://en.wikipedia.org/wiki/Right_to_be_forgotten) eller [retten til sletting](https://www.gdpreu.org/right-to-be-forgotten/) gir brukerne ytterligere beskyttelse av personopplysninger. Konkret gir den brukerne rett til å be om at personopplysninger slettes eller fjernes fra internettsøk og andre steder, _under bestemte omstendigheter_ – slik at de kan få en ny start på nettet uten at tidligere handlinger brukes mot dem.
+
+Spørsmål som kan undersøkes her, er:
+
+ * Lar systemet de registrerte be om sletting?
+ * Bør tilbaketrekking av brukerens samtykke utløse automatisk sletting?
  * Ble data samlet inn uten samtykke eller på ulovlig vis?
- * Er vi i samsvar med myndighetsreguleringer for dataprivacy?
+ * Overholder vi myndighetenes personvernregler for data?
 
-#### 2.6 Datasettbias
 
-Datasett eller [innsamlingsbias](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) handler om å velge et _ikke-representativt_ datasett for algoritmeutvikling, noe som kan skape potensielle urettferdigheter i resultatene for ulike grupper. Typer bias inkluderer utvalgsbias, frivillighetsbias og instrumentbias. 
+#### 2.6 Skjevheter i datasett
 
-Spørsmål å utforske her er:
- * Rekrutterte vi et representativt sett med datasubjekter?
- * Testet vi vårt innsamlede eller kuraterte datasett for ulike bias?
- * Kan vi redusere eller fjerne oppdagede bias?
+Datasett- eller [utvalgsskjevhet](http://researcharticles.com/index.php/bias-in-data-collection-in-research/) handler om å velge et _ikke-representativt_ utvalg av data for algoritmeutvikling, noe som kan føre til urettferdige resultater for ulike grupper. Typer skjevhet omfatter utvalgs- eller samplingsskjevhet, frivillighetsskjevhet og instrumenteringsskjevhet. 
+
+Spørsmål som kan undersøkes her, er:
+
+ * Rekrutterte vi et representativt utvalg av registrerte?
+ * Testet vi det innsamlede eller kuraterte datasettet for ulike skjevheter?
+ * Kan vi redusere eller fjerne skjevheter vi har avdekket?
 
 #### 2.7 Datakvalitet
 
-[Datakvalitet](https://lakefs.io/data-quality-testing/) ser på gyldigheten av det kuraterte datasettet som brukes til å utvikle våre algoritmer, og sjekker om funksjoner og poster oppfyller kravene til nivået av nøyaktighet og konsistens som trengs for vårt AI-formål.
+[Datakvalitet](https://lakefs.io/data-quality-testing/) ser på gyldigheten til det kuraterte datasettet som brukes til å utvikle algoritmene våre, og undersøker om egenskaper og dataposter oppfyller kravene til nøyaktighet og konsistens som formålet med AI-systemet vårt krever.
 
-Spørsmål å utforske her er:
- * Fanget vi gyldige _funksjoner_ for vår brukssak?
- * Ble data fanget _konsekvent_ på tvers av ulike datakilder?
- * Er datasettet _komplett_ for ulike forhold eller scenarier?
-* Blir informasjon fanget opp _nøyaktig_ og reflekterer den virkeligheten?
+Spørsmål som kan undersøkes her, er:
+
+ * Samlet vi inn gyldige _egenskaper_ for bruksområdet vårt?
+ * Ble data samlet inn _konsekvent_ fra ulike datakilder?
+ * Er datasettet _komplett_ for ulike forhold eller scenarioer?
+ * Gjenspeiler den innsamlede informasjonen virkeligheten _nøyaktig_ ?
 
 #### 2.8 Algoritmisk rettferdighet
 
-[Algoritmisk rettferdighet](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) handler om å undersøke om algoritmedesign systematisk diskriminerer spesifikke undergrupper av datasubjekter, noe som kan føre til [potensielle skader](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) i _fordeling_ (der ressurser nektes eller holdes tilbake fra den gruppen) og _tjenestekvalitet_ (der AI ikke er like nøyaktig for noen undergrupper som for andre).
+[Algoritmisk rettferdighet](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) undersøker om algoritmedesignet systematisk diskriminerer bestemte undergrupper av registrerte, noe som fører til [mulig skade](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) ved _fordeling_ (der gruppen nektes eller fratas ressurser,) og _tjenestekvalitet_ (der AI er mindre nøyaktig for noen undergrupper enn for andre). 
 
-Spørsmål å utforske her:
-* Evaluerte vi modellens nøyaktighet for ulike undergrupper og forhold?
-* Undersøkte vi systemet for potensielle skader (f.eks. stereotypier)?
-* Kan vi revidere data eller trene opp modeller på nytt for å redusere identifiserte skader?
+Spørsmål som kan undersøkes her, er:
 
-Utforsk ressurser som [AI Fairness-sjekklister](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) for å lære mer.
+ * Evaluerte vi modellens nøyaktighet for ulike undergrupper og forhold?
+ * Undersøkte vi systemet grundig med tanke på mulig skade, (f.eks. stereotypisering)?
+ * Kan vi endre dataene eller trene modellene på nytt for å redusere identifisert skade?
+
+Utforsk ressurser som [sjekklister for AI-rettferdighet](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4t6dA) for å lære mer.
 
 #### 2.9 Feilrepresentasjon
 
-[Feilrepresentasjon av data](https://www.sciencedirect.com/topics/computer-science/misrepresentation) handler om å spørre om vi kommuniserer innsikter fra ærlig rapporterte data på en villedende måte for å støtte en ønsket fortelling.
+[Feilrepresentasjon av data](https://www.sciencedirect.com/topics/computer-science/misrepresentation) handler om å spørre om vi formidler innsikt fra ærlig rapporterte data på en villedende måte for å støtte en ønsket fortelling. 
 
-Spørsmål å utforske her:
-* Rapporterer vi ufullstendige eller unøyaktige data?
-* Visualiserer vi data på en måte som gir villedende konklusjoner?
-* Bruker vi selektive statistiske teknikker for å manipulere resultater?
-* Finnes det alternative forklaringer som kan gi en annen konklusjon?
+Spørsmål som kan undersøkes her, er:
 
-#### 2.10 Fri vilje
-[Illusjonen av fri vilje](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) oppstår når systemets "valgarkitekturer" bruker beslutningsalgoritmer for å påvirke folk til å ta et foretrukket utfall, samtidig som det ser ut som de har alternativer og kontroll. Disse [mørke mønstrene](https://www.darkpatterns.org/) kan forårsake sosial og økonomisk skade for brukere. Fordi brukerbeslutninger påvirker atferdsprofiler, kan disse handlingene potensielt drive fremtidige valg som forsterker eller utvider virkningen av disse skadene.
+ * Rapporterer vi ufullstendige eller unøyaktige data?
+ * Visualiserer vi data på en måte som fører til villedende konklusjoner?
+ * Bruker vi utvalgte statistiske metoder for å manipulere resultater?
+ * Finnes det alternative forklaringer som kan gi en annen konklusjon?
 
-Spørsmål å utforske her:
-* Forsto brukeren konsekvensene av å ta det valget?
-* Var brukeren klar over (alternative) valg og fordeler og ulemper ved hvert?
-* Kan brukeren reversere et automatisert eller påvirket valg senere?
+#### 2.10 Valgfrihet
 
-### 3. Case-studier
+Illusjonen [om valgfrihet](https://www.datasciencecentral.com/profiles/blogs/the-illusion-of-choice) oppstår når systemenes «valgsystemer» bruker algoritmer for beslutningstaking til å påvirke folk i retning av et foretrukket resultat, samtidig som det ser ut som om de har valgmuligheter og kontroll. Disse [manipulerende designmønstrene](https://www.darkpatterns.org/) kan føre til sosial og økonomisk skade for brukerne. Siden brukernes beslutninger påvirker atferdsprofiler, kan slike handlinger påvirke framtidige valg og forsterke eller utvide virkningen av denne skaden.
 
-For å sette disse etiske utfordringene i en virkelighetsnær kontekst, kan det være nyttig å se på case-studier som fremhever potensielle skader og konsekvenser for enkeltpersoner og samfunnet når slike etiske brudd blir oversett.
+Spørsmål som kan undersøkes her, er:
+
+ * Forsto brukeren konsekvensene av å ta dette valget?
+ * Var brukeren klar over (alternative) valg og fordeler og ulemper ved hvert av dem?
+ * Kan brukeren senere omgjøre et automatisert eller påvirket valg?
+
+### 3. Casestudier
+
+For å sette disse etiske utfordringene inn i virkelige sammenhenger er det nyttig å se på casestudier som belyser mulig skade og konsekvenser for enkeltpersoner og samfunnet når slike etiske brudd blir oversett. 
 
 Her er noen eksempler:
 
-| Etisk utfordring | Case-studie | 
+| Etisk utfordring | Casestudie  | 
 |--- |--- |
-| **Informert samtykke** | 1972 - [Tuskegee Syfilis-studien](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) - Afroamerikanske menn som deltok i studien ble lovet gratis medisinsk behandling _men ble lurt_ av forskere som unnlot å informere deltakerne om diagnosen eller tilgjengelig behandling. Mange døde, og partnere eller barn ble påvirket; studien varte i 40 år. | 
-| **Datapersonvern** | 2007 - [Netflix data-prisen](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) ga forskere _10M anonymiserte filmrangeringer fra 50K kunder_ for å forbedre anbefalingsalgoritmer. Imidlertid klarte forskere å korrelere anonymiserte data med personlig identifiserbare data i _eksterne datasett_ (f.eks. IMDb-kommentarer) - effektivt "de-anonymiserte" noen Netflix-abonnenter.|
-| **Innsamlingsskjevhet** | 2013 - Byen Boston [utviklet Street Bump](https://www.boston.gov/transportation/street-bump), en app som lot innbyggere rapportere hull i veien, og ga byen bedre data for å finne og fikse problemer. Imidlertid hadde [folk i lavinntektsgrupper mindre tilgang til biler og telefoner](https://hbr.org/2013/04/the-hidden-biases-in-big-data), noe som gjorde deres veiproblemer usynlige i denne appen. Utviklerne samarbeidet med akademikere for å adressere _rettferdig tilgang og digitale skiller_. |
-| **Algoritmisk rettferdighet** | 2018 - MIT [Gender Shades-studien](http://gendershades.org/overview.html) evaluerte nøyaktigheten til AI-produkter for kjønnsidentifikasjon, og avdekket mangler i nøyaktighet for kvinner og personer med mørk hud. Et [2019 Apple Card](https://www.wired.com/story/the-apple-card-didnt-see-genderand-thats-the-problem/) syntes å tilby mindre kreditt til kvinner enn menn. Begge eksemplene illustrerte problemer med algoritmisk skjevhet som førte til sosioøkonomiske skader.|
-| **Feilrepresentasjon av data** | 2020 - [Georgia Department of Public Health publiserte COVID-19-diagrammer](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) som syntes å villede innbyggerne om trender i bekreftede tilfeller med ikke-kronologisk rekkefølge på x-aksen. Dette illustrerer feilrepresentasjon gjennom visualiseringstriks. |
-| **Illusjon av fri vilje** | 2020 - Læringsappen [ABCmouse betalte $10M for å løse en FTC-klage](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) der foreldre ble fanget i abonnementer de ikke kunne kansellere. Dette illustrerer mørke mønstre i valgarkitekturer, der brukere ble påvirket til potensielt skadelige valg. |
-| **Datapersonvern og brukerrettigheter** | 2021 - Facebook [Data-lekkasje](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) eksponerte data fra 530M brukere, noe som resulterte i et $5B forlik med FTC. Facebook nektet imidlertid å varsle brukere om lekkasjen, og brøt brukerrettigheter rundt datatransparens og tilgang. |
+| **Informert samtykke** | 1972 - [Tuskegee-studien om syfilis](https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study) – afroamerikanske menn som deltok i studien, ble lovet gratis helsehjelp _men ble lurt_ av forskere som ikke informerte deltakerne om diagnosen eller om tilgjengelig behandling. Mange deltakere døde, og partnerne eller barna deres ble berørt; studien varte i 40 år. | 
+| **Datapersonvern** |  2007 – [Netflix' datapris](https://www.wired.com/2007/12/why-anonymous-data-sometimes-isnt/) ga forskere _10 millioner anonymiserte filmvurderinger fra 50 000 kunder_ for å bidra til å forbedre anbefalingsalgoritmer. Forskerne klarte imidlertid å koble anonymiserte data til data som kunne identifisere enkeltpersoner, i _eksterne datasett_ (f.eks. IMDb-kommentarer) – og dermed i praksis «av-anonymisere» noen Netflix-abonnenter.|
+| **Skjevheter i datainnsamling**  | 2013 – Bystyret i Boston [utviklet Street Bump](https://www.boston.gov/transportation/street-bump), en app som lot innbyggere rapportere hull i veiene, slik at byen fikk bedre veidata for å finne og utbedre problemer. Men [personer med lavere inntekt hadde mindre tilgang til biler og telefoner](https://hbr.org/2013/04/the-hidden-biases-in-big-data), noe som gjorde at problemene på veiene deres ikke ble synlige i appen. Utviklerne samarbeidet med akademikere for å håndtere _rettferdig tilgang og digitale skiller_ av hensyn til rettferdighet. |
+| **Algoritmisk rettferdighet** | 2018 – [Gender Shades-studien](http://gendershades.org/overview.html) målte forskjeller i feilrate på tvers av grupper definert av hudtone og binært kjønn i kommersielle klassifikatorer. Separate klager på Apple Card i 2019 reiste spørsmål om rettferdighet; [New York-regulatorens undersøkelse i 2021](https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103231) fant **ikke** bevis på ulovlig diskriminering, men avdekket mangler ved åpenhet og kundeservice. Skill mellom en påstand, en målt forskjell og en juridisk konklusjon. |
+| **Feilaktig fremstilling av data** | 2020 – [Georgia Department of Public Health publiserte COVID-19-diagrammer](https://www.vox.com/covid-19-coronavirus-us-response-trump/2020/5/18/21262265/georgia-covid-19-cases-declining-reopening) som så ut til å villede innbyggerne om utviklingen i bekreftede tilfeller, ved at x-aksen ikke viste dataene i kronologisk rekkefølge. Dette illustrerer hvordan visualiseringstriks kan gi en feilaktig fremstilling. |
+| **Illusjonen om fritt valg** | 2020 – Læringsappen [ABCmouse betalte $10 millioner dollar for å inngå forlik etter en klage fra FTC](https://www.washingtonpost.com/business/2020/09/04/abcmouse-10-million-ftc-settlement/) der foreldre ble fanget i abonnementer de ikke kunne si opp. Dette illustrerer mørke mønstre i valgsituasjoner, der brukere ble styrt mot valg som potensielt kunne skade dem. |
+| **Datapersonvern og brukerrettigheter** | 2021 – Rapportering om at [Facebook-data var eksponert for over 530 millioner brukere](https://www.npr.org/2021/04/09/986005820/after-data-breach-exposes-530-million-facebook-says-it-will-not-notify-users) reiste spørsmål om varsling og åpenhet. Dette var ikke årsaken til det separate [2019 $FTC-forliket på 5 milliarder dollar om personvern](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook). Skill mellom dokumenterte hendelser, juridiske konklusjoner og din egen etiske vurdering. |
 
-Vil du utforske flere case-studier? Sjekk ut disse ressursene:
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - etiske dilemmaer på tvers av ulike bransjer. 
-* [Data Science Ethics-kurs](https://www.coursera.org/learn/data-science-ethics#syllabus) - utforsker viktige case-studier.
-* [Hvor ting har gått galt](https://deon.drivendata.org/examples/) - deon-sjekkliste med eksempler.
+Vil du utforske flere casestudier? Ta en titt på disse ressursene:
 
-> 🚨 Tenk på case-studiene du har sett - har du opplevd, eller blitt påvirket av, en lignende etisk utfordring i ditt liv? Kan du komme på minst én annen case-studie som illustrerer en av de etiske utfordringene vi har diskutert i denne delen?
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) – etiske dilemmaer på tvers av ulike bransjer. 
+* [Kurs i data science-etikk](https://www.coursera.org/learn/data-science-ethics#syllabus) – sentrale casestudier utforsket.
+* [Når ting har gått galt](https://deon.drivendata.org/examples/) – Deon-sjekkliste med eksempler
+
+> 🚨 Tenk på casestudiene du har sett – har du selv opplevd eller blitt berørt av en lignende etisk utfordring? Kan du komme på minst én annen casestudie som illustrerer en av de etiske utfordringene vi har diskutert i denne delen?
 
 ## Anvendt etikk
 
-Vi har snakket om etiske konsepter, utfordringer og case-studier i virkelighetsnære kontekster. Men hvordan kommer vi i gang med å _anvende_ etiske prinsipper og praksiser i prosjektene våre? Og hvordan _operasjonaliserer_ vi disse praksisene for bedre styring? La oss utforske noen virkelighetsnære løsninger:
+Vi har snakket om etiske begreper, utfordringer og casestudier i virkelige sammenhenger. Men hvordan kommer vi i gang med å _anvende_ etiske prinsipper og praksiser i prosjektene våre? Og hvordan kan vi _operasjonalisere_ disse praksisene for å oppnå bedre styring? La oss se på noen løsninger fra virkeligheten: 
 
-### 1. Profesjonelle koder
+### 1. Profesjonsetiske retningslinjer
 
-Profesjonelle koder tilbyr én mulighet for organisasjoner til å "incentivere" medlemmer til å støtte deres etiske prinsipper og misjonserklæring. Kodene er _moralske retningslinjer_ for profesjonell oppførsel, som hjelper ansatte eller medlemmer med å ta beslutninger som samsvarer med organisasjonens prinsipper. De er kun så gode som den frivillige etterlevelsen fra medlemmene; imidlertid tilbyr mange organisasjoner ekstra belønninger og straffer for å motivere etterlevelse.
+Profesjonsetiske retningslinjer er én mulighet for organisasjoner til å «stimulere» medlemmene til å støtte de etiske prinsippene og formålserklæringen deres. Retningslinjene er _moralske retningslinjer_ for profesjonell atferd, som hjelper ansatte eller medlemmer med å ta beslutninger i tråd med organisasjonens prinsipper. De er bare så gode som medlemmenes frivillige etterlevelse; mange organisasjoner tilbyr imidlertid ekstra belønninger og sanksjoner for å motivere medlemmene til å følge dem.
 
-Eksempler inkluderer:
+Eksempler omfatter:
 
-* [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Etisk kode
-* [Data Science Association](http://datascienceassn.org/code-of-conduct.html) Etisk kode (opprettet 2013)
-* [ACM Code of Ethics and Professional Conduct](https://www.acm.org/code-of-ethics) (siden 1993)
+ * [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) etiske retningslinjer
+ * [Data Science Association](http://datascienceassn.org/code-of-conduct.html) atferdsregler (opprettet i 2013)
+ * [ACMs etiske retningslinjer og regler for profesjonell atferd](https://www.acm.org/code-of-ethics) (siden 1993)
 
-> 🚨 Tilhører du en profesjonell ingeniør- eller dataorganisasjon? Utforsk nettstedet deres for å se om de definerer en profesjonell etisk kode. Hva sier dette om deres etiske prinsipper? Hvordan "incentiverer" de medlemmene til å følge koden?
+> 🚨 Er du medlem av en organisasjon for profesjonelle innen ingeniørfag eller data science? Utforsk nettstedet deres for å se om de har definert etiske retningslinjer for yrkesutøvere. Hva sier dette om de etiske prinsippene deres? Hvordan «stimulerer» de medlemmene til å følge retningslinjene?
 
 ### 2. Etiske sjekklister
 
-Mens profesjonelle koder definerer nødvendig _etisk oppførsel_ fra utøvere, har de [kjente begrensninger](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) i håndheving, spesielt i storskala prosjekter. I stedet anbefaler mange dataeksperter [sjekklister](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), som kan **koble prinsipper til praksis** på mer deterministiske og handlingsrettede måter.
+Mens profesjonsetiske retningslinjer definerer hvilken _etisk atferd_ som kreves av yrkesutøvere, har de [kjente begrensninger](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md) når det gjelder håndheving, særlig i store prosjekter. I stedet [anbefaler mange eksperter på data science sjekklister](https://resources.oreilly.com/examples/0636920203964/blob/master/of_oaths_and_checklists.md), som kan **knytte prinsipper til praksis** på mer forutsigbare og handlingsrettede måter. 
 
-Sjekklister konverterer spørsmål til "ja/nei"-oppgaver som kan operasjonaliseres, slik at de kan spores som en del av standard produktutgivelsesarbeidsflyter.
+Sjekklister gjør spørsmål om til «ja/nei»-oppgaver som kan operasjonaliseres, slik at de kan spores som en del av standard arbeidsflyt for produktlansering. 
 
-Eksempler inkluderer:
-* [Deon](https://deon.drivendata.org/) - en generell sjekkliste for dataetikk opprettet fra [bransjeanbefalinger](https://deon.drivendata.org/#checklist-citations) med et kommandolinjeverktøy for enkel integrasjon.
-* [Privacy Audit Checklist](https://cyber.harvard.edu/ecommerce/privacyaudit.html) - gir generell veiledning for informasjonsbehandlingspraksis fra juridiske og sosiale eksponeringsperspektiver.
-* [AI Fairness Checklist](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) - opprettet av AI-utøvere for å støtte adopsjon og integrering av rettferdighetssjekker i AI-utviklingssykluser.
-* [22 spørsmål for etikk i data og AI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) - en mer åpen rammeverk, strukturert for innledende utforskning av etiske spørsmål i design, implementering og organisatoriske kontekster.
+Eksempler omfatter:
 
-### 3. Etiske reguleringer
+ * [Deon](https://deon.drivendata.org/) – en generell sjekkliste for dataetikk basert på [anbefalinger fra bransjen](https://deon.drivendata.org/#checklist-citations) med et kommandolinjeverktøy for enkel integrering.
+ * [Sjekkliste for personvernrevisjon](https://cyber.harvard.edu/ecommerce/privacyaudit.html) – gir generell veiledning om praksis for håndtering av informasjon, sett fra et juridisk og samfunnsmessig eksponeringsperspektiv.
+ * [Sjekkliste for rettferdighet i KI](https://www.microsoft.com/en-us/research/project/ai-fairness-checklist/) – utviklet av KI-utøvere for å støtte innføring og integrering av rettferdighetskontroller i KI-utviklingssykluser.
+ * [22 spørsmål om etikk innen data og KI](https://medium.com/the-organization/22-questions-for-ethics-in-data-and-ai-efb68fd19429) – et mer åpent rammeverk, strukturert for innledende utforsking av etiske problemstillinger innen design, implementering og organisering.
 
-Etikk handler om å definere felles verdier og gjøre det rette _frivillig_. **Etterlevelse** handler om _å følge loven_ der den er definert. **Styring** dekker bredt alle måter organisasjoner opererer for å håndheve etiske prinsipper og overholde etablerte lover.
+### 3. Etiske regelverk
 
-I dag tar styring to former innen organisasjoner. For det første handler det om å definere **etiske AI**-prinsipper og etablere praksiser for å operasjonalisere adopsjon på tvers av alle AI-relaterte prosjekter i organisasjonen. For det andre handler det om å overholde alle myndighetsmandaterte **databeskyttelsesreguleringer** for regionene de opererer i.
+Etikk handler om å definere felles verdier og gjøre det rette _frivillig_. **Etterlevelse** handler om å _følge loven_ der og når den er definert. **Styring** omfatter i vid forstand alle måtene organisasjoner arbeider på for å håndheve etiske prinsipper og overholde gjeldende lover.
 
-Eksempler på databeskyttelse og personvernreguleringer:
+I dag har styring to former i organisasjoner. For det første handler det om å definere prinsipper for **etisk KI** og etablere praksiser for å operasjonalisere innføringen på tvers av alle KI-relaterte prosjekter i organisasjonen. For det andre handler det om å overholde alle myndighetspålagte **regelverk for databeskyttelse** i regionene der organisasjonen opererer.
 
-* `1974`, [US Privacy Act](https://www.justice.gov/opcl/privacy-act-1974) - regulerer _føderal regjering_ sin innsamling, bruk og offentliggjøring av personlig informasjon.
-* `1996`, [US Health Insurance Portability & Accountability Act (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) - beskytter personlig helsedata.
-* `1998`, [US Children's Online Privacy Protection Act (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) - beskytter dataprivacy for barn under 13 år.
-* `2018`, [General Data Protection Regulation (GDPR)](https://gdpr-info.eu/) - gir brukerrettigheter, databeskyttelse og personvern.
-* `2018`, [California Consumer Privacy Act (CCPA)](https://www.oag.ca.gov/privacy/ccpa) gir forbrukere flere _rettigheter_ over deres (personlige) data.
-* `2021`, Kinas [Personopplysningsbeskyttelseslov](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) ble nettopp vedtatt, og skaper en av de sterkeste online dataprivacy-reguleringene i verden.
+Eksempler på regelverk for databeskyttelse og personvern:
 
-> 🚨 Den europeiske unionens GDPR (General Data Protection Regulation) forblir en av de mest innflytelsesrike dataprivacy-reguleringene i dag. Visste du at den også definerer [8 brukerrettigheter](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) for å beskytte borgernes digitale personvern og personlige data? Lær om hva disse er, og hvorfor de betyr noe.
+ * `1974`, [US Privacy Act](https://www.justice.gov/opcl/privacy-act-1974) – regulerer _føderale myndigheters._ innsamling, bruk og utlevering av personopplysninger.
+ * `1996`, [US Health Insurance Portability & Accountability Act (HIPAA)](https://www.cdc.gov/phlp/publications/topic/hipaa.html) – beskytter personlige helseopplysninger.
+ * `1998`, [US Children's Online Privacy Protection Act (COPPA)](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) – beskytter personvernet til barn under 13 år.
+ * `2018`, [General Data Protection Regulation (GDPR)](https://gdpr-info.eu/) – gir brukerne rettigheter og beskytter data og personvern.
+ * `2018`, [California Consumer Privacy Act (CCPA)](https://www.oag.ca.gov/privacy/ccpa) gir forbrukere flere _rettigheter_ til (personopplysningene) sine.
+ * `2021`, Kinas [Personal Information Protection Law](https://www.reuters.com/world/china/china-passes-new-personal-data-privacy-law-take-effect-nov-1-2021-08-20/) ble vedtatt og trådte i kraft 1. november 2021. Dette er en historisk milepæl, ikke en oppsummering av alle gjeldende forpliktelser. Sjekk loven og veiledningen fra tilsynsmyndigheten som gjelder for din jurisdiksjon og dato.
 
-### 4. Etisk kultur
+> 🚨 EU definerte GDPR, (General Data Protection Regulation,) som fortsatt er et av de mest innflytelsesrike regelverkene for personvern i dag. Visste du at den også definerer [åtte brukerrettigheter](https://www.freeprivacypolicy.com/blog/8-user-rights-gdpr) for å beskytte innbyggernes digitale personvern og personopplysninger? Finn ut hva disse er, og hvorfor de er viktige.
 
-Merk at det fortsatt er et immaterielt gap mellom _etterlevelse_ (å gjøre nok for å oppfylle "lovens bokstav") og å adressere [systemiske problemer](https://www.coursera.org/learn/data-science-ethics/home/week/4) (som ossifikasjon, informasjonsasymmetri og distribusjonsurettferdighet) som kan akselerere våpeniseringen av AI.
 
-Det sistnevnte krever [samarbeidende tilnærminger for å definere etiske kulturer](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) som bygger emosjonelle forbindelser og konsistente felles verdier _på tvers av organisasjoner_ i bransjen. Dette krever mer [formaliserte dataetiske kulturer](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) i organisasjoner - som lar _hvem som helst_ [trekke Andon-snoren](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (for å reise etiske bekymringer tidlig i prosessen) og gjøre _etiske vurderinger_ (f.eks. ved ansettelser) til et kjernekrav for teamdannelse i AI-prosjekter.
+### 4. Etikkultur
 
----
-## [Quiz etter forelesning](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
-## Gjennomgang og selvstudium
+Merk at det fortsatt finnes et uhåndgripelig gap mellom _etterlevelse_ (– det å gjøre nok til å oppfylle «lovens bokstav» –) og det å håndtere [systemiske problemer](https://www.coursera.org/learn/data-science-ethics/home/week/4) (som stivnet praksis, informasjonsskjevhet og urettferdig fordeling,) som kan fremskynde våpengjøringen av KI. 
 
-Kurs og bøker hjelper med å forstå kjerneetiske konsepter og utfordringer, mens case-studier og verktøy hjelper med anvendt etikk i virkelighetsnære kontekster. Her er noen ressurser for å komme i gang.
-* [Maskinlæring for nybegynnere](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) - leksjon om rettferdighet, fra Microsoft.  
-* [Prinsipper for ansvarlig AI](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) - gratis læringssti fra Microsoft Learn.  
-* [Etikk og datavitenskap](https://resources.oreilly.com/examples/0636920203964) - O'Reilly EBook (M. Loukides, H. Mason m.fl.)  
-* [Etikk innen datavitenskap](https://www.coursera.org/learn/data-science-ethics#syllabus) - nettkurs fra University of Michigan.  
-* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) - casestudier fra University of Texas.  
-
-# Oppgave  
-
-[Skriv en casestudie om dataetikk](assignment.md)  
+Det sistnevnte krever [samarbeidsbaserte tilnærminger til å skape etiske kulturer](https://towardsdatascience.com/why-ai-ethics-requires-a-culture-driven-approach-26f451afa29f) som bygger følelsesmessige bånd og stabile, felles verdier _på tvers av organisasjoner_ i bransjen. Dette krever mer [formaliserte dataetiske kulturer](https://www.codeforamerica.org/news/formalizing-an-ethical-data-culture/) i organisasjoner – slik at _alle_ kan [trekke i Andon-snoren](https://en.wikipedia.org/wiki/Andon_(manufacturing)) (for å ta opp etiske bekymringer tidlig i prosessen) og gjøre _etiske vurderinger_ (for eksempel ved ansettelser) til et sentralt kriterium for teamsammensetning i KI-prosjekter.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+## [Quiz etter forelesningen](https://ff-quizzes.netlify.app/en/ds/quiz/3) 🎯
+
+## Repetisjon og selvstudium 
+
+Kurs og bøker bidrar til forståelsen av sentrale etiske begreper og utfordringer, mens casestudier og verktøy hjelper med å anvende etisk praksis i virkelige sammenhenger. Her er noen ressurser du kan begynne med.
+
+* [Maskinlæring for nybegynnere](https://github.com/microsoft/ML-For-Beginners/blob/main/1-Introduction/3-fairness/README.md) – leksjon om rettferdighet fra Microsoft.
+* [Prinsipper for ansvarlig KI](https://docs.microsoft.com/en-us/learn/modules/responsible-ai-principles/) – gratis læringsløp fra Microsoft Learn.
+* [Etikk og data science](https://resources.oreilly.com/examples/0636920203964) – e-bok fra O'Reilly (M. Loukides, H. Mason mfl.)
+* [Data Science Ethics](https://www.coursera.org/learn/data-science-ethics#syllabus) – nettkurs fra University of Michigan.
+* [Ethics Unwrapped](https://ethicsunwrapped.utexas.edu/case-studies) – casestudier fra University of Texas.
+
+## Oppgave
+
+[Skriv en casestudie om dataetikk](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

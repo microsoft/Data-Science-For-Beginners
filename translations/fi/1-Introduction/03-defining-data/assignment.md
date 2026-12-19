@@ -1,70 +1,82 @@
-# Datan luokittelu
+# Tietoaineistojen luokittelu
 
 ## Ohjeet
 
-Noudata tämän tehtävän ohjeita tunnistaaksesi ja luokitellaksesi datan seuraaviin datatyyppeihin:
+Noudata tässä tehtävässä annettuja kehotteita tunnistaaksesi ja luokitellaksesi tiedot yhteen kutakin seuraavista tietotyypeistä edustavaan luokkaan:
 
-**Rakenne**: Strukturoitu, Puolistrukturoitu tai Strukturoimaton
+**Rakennetyypit**: Rakenteinen, puolirakenteinen tai rakenteistamaton
 
-**Arvo**: Kvalitatiivinen tai Kvantitatiivinen 
+**Arvotyypit**: Laadullinen tai määrällinen 
 
-**Lähde**: Ensisijainen tai Toissijainen
+**Lähdetyypit**: Ensisijainen tai toissijainen
 
-1. Yritys on ostettu, ja sillä on nyt emoyhtiö. Tietojenkäsittelijät ovat saaneet emoyhtiöltä laskentataulukon, joka sisältää asiakkaiden puhelinnumerot.
+Kerro, kenen näkökulmasta tarkastelet tietoja ja mitkä kentät luokittelet. Perustele kukin valinta yhdellä virkkeellä; kenttien sekamuotoisuus ja perustellut vaihtoehtoiset vastaukset ovat sallittuja. Pelkkä tiedostopääte ei ratkaise vastausta.
 
-Rakenne:
+1. Yritys on ostettu, ja sillä on nyt emoyhtiö. Datatieteilijät ovat saaneet emoyhtiöltä laskentataulukon, joka sisältää asiakkaiden puhelinnumeroita. 
 
-Arvo: 
+Rakennetyyppi:
 
-Lähde: 
+Arvotyyppi: 
 
----
-
-2. Älykello on kerännyt käyttäjänsä syketietoja, ja raakadatan muoto on JSON.
-
-Rakenne:
-
-Arvo: 
-
-Lähde: 
+Lähdetyyppi: 
 
 ---
 
-3. Työpaikkakysely työntekijöiden moraalista, joka on tallennettu CSV-tiedostoon.
+2. Älykello on kerännyt käyttäjänsä syketietoja, ja raakadata on JSON-muodossa.
 
-Rakenne:
+Rakennetyyppi:
 
-Arvo: 
+Arvotyyppi: 
 
-Lähde: 
-
----
-
-4. Astrofysiikot käyttävät tietokantaa galakseista, jotka on kerätty avaruusluotaimen avulla. Data sisältää planeettojen lukumäärän kussakin galaksissa.
-
-Rakenne:
-
-Arvo: 
-
-Lähde: 
+Lähdetyyppi: 
 
 ---
 
-5. Henkilökohtainen taloussovellus käyttää API-yhteyksiä käyttäjän taloustileihin laskeakseen hänen nettovarallisuutensa. Käyttäjä voi nähdä kaikki tapahtumansa riveinä ja sarakkeina, jotka muistuttavat laskentataulukkoa.
+3. Työpaikalla tehty työntekijöiden työtyytyväisyyskysely, joka on tallennettu CSV-tiedostoon. 
 
-Rakenne:
+Rakennetyyppi:
 
-Arvo: 
+Arvotyyppi: 
 
-Lähde: 
+Lähdetyyppi: 
 
-## Arviointikriteerit
+---
+
+4. Astrofyysikot käyttävät avaruusluotaimen keräämää galakseja koskevaa tietokantaa. Tiedot sisältävät kunkin galaksin planeettojen lukumäärän.
+
+Rakennetyyppi:
+
+Arvotyyppi: 
+
+Lähdetyyppi: 
+
+---
+
+5. Henkilökohtaisen talouden sovellus käyttää API-rajapintoja käyttäjän taloustilien yhdistämiseen nettovarallisuuden laskemista varten. Käyttäjä näkee kaikki tapahtumansa riveiksi ja sarakkeiksi järjestettynä, laskentataulukkoa muistuttavassa muodossa.
+
+Rakennetyyppi:
+
+Arvotyyppi: 
+
+Lähdetyyppi: 
+
+## Arviointiperusteet
 
 Erinomainen | Riittävä | Parannettavaa
 --- | --- | -- |
-Tunnistaa oikein kaikki rakenteet, arvot ja lähteet | Tunnistaa oikein 3 rakenteet, arvot ja lähteet | Tunnistaa oikein 2 tai vähemmän rakenteet, arvot ja lähteet |
+Luokittelee kaikki viisi tilannetta, selittää kenttätyypit ja tutkijan näkökulman sekä perustelee monitulkintaisuuden | Antaa vähintään kolmesta tilanteesta perusteltavissa olevat luokitukset ja perustelut | Antaa perustelemattomia luokituksia tai käsittelee alle kolme tilannetta |
+
+## Perusteluesimerkkejä
+
+1. **Asiakkaiden puhelinnumerot**: rakenteinen laskentataulukko; laadullisia tunnistetietoja; vastaanottaville analyytikoille toissijainen aineisto. Puhelinnumeroilla tehtävillä laskutoimituksilla ei ole mielekästä merkitystä.
+2. **Älykellon mittaustulokset**: puolirakenteinen JSON (tai rakenteinen, jos käytössä on kiinteä skeema); määrällisiä syketietoja sekä ajallisia aikaleimoja; käyttäjälle ensisijainen aineisto, kun hän kerää mittaustuloksia tätä tutkimusta varten, ja toissijainen aineisto tutkijalle, joka käyttää niitä uudelleen.
+3. **Työtyytyväisyyskysely**: rakenteinen CSV; järjestysasteikollisia luokkia arviointiasteikoille ja laadullista avointa tekstiä. Pisteytys edellyttää perusteltua analyysia sen sijaan, että kategorioiden väliset etäisyydet oletettaisiin yhtä suuriksi. Kyselyn toteuttavalle tiimille ensisijainen aineisto; toissijainen, kun sitä käytetään uudelleen.
+4. **Galaksitietokanta**: rakenteinen taulukko; määrällisiä lukumääriä sekä laadullisia galaksien tunnisteita; aineistoa keräävän tutkimusmatkan tutkimuksessa ensisijainen ja muille analyytikoille toissijainen. Se, tukevatko mittaukset todella ilmoitettuja planeettamääriä, on erillinen tiedon laatua koskeva kysymys.
+5. **Taloussovellus**: rakenteinen tapahtumataulukko, joka sisältää määrällisiä summia, laadullisia tilitunnisteita ja ajallisia päivämääriä. Sovelluksen analyysissä yleensä toissijainen aineisto, koska pankki keräsi tapahtumat.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

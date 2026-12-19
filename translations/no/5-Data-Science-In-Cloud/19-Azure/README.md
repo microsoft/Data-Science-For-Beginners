@@ -1,304 +1,380 @@
-# Data Science i skyen: "Azure ML SDK"-metoden
+# Datavitenskap i skyen: Azure Machine Learning SDK v2
 
-|![ Sketchnote av [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/no/19-DataScience-Cloud.177b38fb86301fc6.webp)|
-|:---:|
-| Data Science i skyen: Azure ML SDK - _Sketchnote av [@nitya](https://twitter.com/nitya)_ |
+## Introduksjon
 
-Innholdsfortegnelse:
+I leksjon 18 brukte du Azure Machine Learning Studio til å beskrive et trenings-
+eksperiment. Her beskriver du den samme klassiske tabellbaserte klassifiseringsoppgaven i
+Python. Plattformen er fortsatt **Azure Machine Learning**, og ikke en annen KI-
+tjeneste.
 
-- [Data Science i skyen: "Azure ML SDK"-metoden](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Quiz før forelesning](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [1. Introduksjon](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.1 Hva er Azure ML SDK?](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [1.2 Introduksjon til prosjektet og datasettet for hjertesviktprediksjon](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [2. Trene en modell med Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.1 Opprett et Azure ML-arbeidsområde](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.2 Opprett en beregningsinstans](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.3 Laste inn datasettet](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.4 Opprette Notebooks](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [2.5 Trene en modell](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.1 Konfigurer arbeidsområde, eksperiment, beregningsklynge og datasett](../../../../5-Data-Science-In-Cloud/19-Azure)
-      - [2.5.2 AutoML-konfigurasjon og trening](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [3. Modellutplassering og bruk av endepunkt med Azure ML SDK](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.1 Lagre den beste modellen](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.2 Modellutplassering](../../../../5-Data-Science-In-Cloud/19-Azure)
-    - [3.3 Bruk av endepunkt](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [🚀 Utfordring](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Quiz etter forelesning](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Gjennomgang og selvstudium](../../../../5-Data-Science-In-Cloud/19-Azure)
-  - [Oppgave](../../../../5-Data-Science-In-Cloud/19-Azure)
+Start lokalt: Du kan validere data og opprette SDK-objekter uten å logge
+inn eller bruke penger. Trening og eventuell distribusjon er separate, eksplisitt
+autoriserte trinn. **Frakoblede kontroller beviser ikke at en skyjobb eller et endepunkt
+fungerer.**
 
-## [Quiz før forelesning](https://ff-quizzes.netlify.app/en/ds/quiz/36)
+[Quiz før forelesningen](https://ff-quizzes.netlify.app/en/ds/quiz/36)
 
-## 1. Introduksjon
+## Læringsmål
 
-### 1.1 Hva er Azure ML SDK?
+Du skal knytte livssyklusens faser for innsamling, analyse og vedlikehold til
+versjonerte Azure ML-ressurser. En versjon er et navngitt øyeblikksbilde som gjør det mulig
+å identifisere hvilke inndata som ga et resultat.
 
-Dataforskere og AI-utviklere bruker Azure Machine Learning SDK for å bygge og kjøre maskinlæringsarbeidsflyter med Azure Machine Learning-tjenesten. Du kan samhandle med tjenesten i ethvert Python-miljø, inkludert Jupyter Notebooks, Visual Studio Code eller din favoritt-Python IDE.
+Når du er ferdig, kan du klargjøre et lekkasjebevisst datasett, beskrive en avgrenset AutoML-
+jobb for/data/miljø/og modellens opphav, samt forklare hvordan du tester og
+fjerner et valgfritt, autentisert, administrert endepunkt.
 
-Nøkkelområder i SDK inkluderer:
+## Konseptuell bakgrunn
 
-- Utforsk, forbered og administrer livssyklusen til datasettene dine som brukes i maskinlæringseksperimenter.
-- Administrer skyressurser for overvåking, logging og organisering av maskinlæringseksperimentene dine.
-- Tren modeller enten lokalt eller ved å bruke skyressurser, inkludert GPU-akselerert modelltrening.
-- Bruk automatisert maskinlæring, som aksepterer konfigurasjonsparametere og treningsdata. Den itererer automatisk gjennom algoritmer og hyperparameterinnstillinger for å finne den beste modellen for prediksjoner.
-- Utplasser webtjenester for å konvertere de trente modellene dine til RESTful-tjenester som kan brukes i enhver applikasjon.
+Målet `DEATH_EVENT` betyr **død i oppfølgingsperioden blant pasienter med hjertesvikt
+hjertesvikt**. Det betyr ikke hjerteinfarkt eller at hjertesvikt oppstår. Dette
+lille historiske datasettet er til opplæring, ikke diagnostisering, triage eller behandling.
+Varierende oppfølgingsperioder og et utvalg av befolkningen begrenser generaliserbarheten.
 
-[Les mer om Azure Machine Learning SDK](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)
+Vi utelater `time` (oppfølgingens varighet) fra prediktorene fordi den ikke er kjent på
+det foreslåtte tidspunktet for grunnlinjeprediksjonen. Å fjerne den gjør ikke denne øvelsen
+til en validert klinisk modell. Se [leksjon 18](../18-Low-Code/README.md) for
+betydningen av funksjonene, kildehenvisning og de tilsvarende Studio-innstillingene.
 
-I [forrige leksjon](../18-Low-Code/README.md) så vi hvordan man trener, utplasserer og bruker en modell på en Low code/No code-måte. Vi brukte datasettet for hjertesvikt for å generere en modell for hjertesviktprediksjon. I denne leksjonen skal vi gjøre det samme, men ved å bruke Azure Machine Learning SDK.
-
-![prosjekt-skjema](../../../../5-Data-Science-In-Cloud/19-Azure/images/project-schema.PNG)
-
-### 1.2 Introduksjon til prosjektet og datasettet for hjertesviktprediksjon
-
-Se [her](../18-Low-Code/README.md) for introduksjon til prosjektet og datasettet for hjertesviktprediksjon.
-
-## 2. Trene en modell med Azure ML SDK
-### 2.1 Opprett et Azure ML-arbeidsområde
-
-For enkelhets skyld skal vi jobbe i en Jupyter Notebook. Dette innebærer at du allerede har et arbeidsområde og en beregningsinstans. Hvis du allerede har et arbeidsområde, kan du hoppe direkte til seksjonen 2.3 Opprette Notebook.
-
-Hvis ikke, følg instruksjonene i seksjonen **2.1 Opprett et Azure ML-arbeidsområde** i [forrige leksjon](../18-Low-Code/README.md) for å opprette et arbeidsområde.
-
-### 2.2 Opprett en beregningsinstans
-
-I [Azure ML-arbeidsområdet](https://ml.azure.com/) som vi opprettet tidligere, gå til beregningsmenyen, og du vil se de forskjellige beregningsressursene som er tilgjengelige.
-
-![beregningsinstans-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/compute-instance-1.PNG)
-
-La oss opprette en beregningsinstans for å klargjøre en Jupyter Notebook. 
-1. Klikk på + Ny-knappen. 
-2. Gi et navn til beregningsinstansen din.
-3. Velg dine alternativer: CPU eller GPU, VM-størrelse og antall kjerner.
-4. Klikk på Opprett-knappen.
-
-Gratulerer, du har nettopp opprettet en beregningsinstans! Vi vil bruke denne beregningsinstansen til å opprette en Notebook i seksjonen [Opprette Notebooks](../../../../5-Data-Science-In-Cloud/19-Azure).
-
-### 2.3 Laste inn datasettet
-Se seksjonen **2.3 Laste inn datasettet** i [forrige leksjon](../18-Low-Code/README.md) hvis du ikke har lastet opp datasettet ennå.
-
-### 2.4 Opprette Notebooks
-
-> **_MERK:_** For neste steg kan du enten opprette en ny Notebook fra bunnen av, eller du kan laste opp [Notebooken vi opprettet](../../../../5-Data-Science-In-Cloud/19-Azure/notebook.ipynb) i Azure ML Studio. For å laste den opp, klikk på "Notebook"-menyen og last opp Notebooken.
-
-Notebooks er en veldig viktig del av data science-prosessen. De kan brukes til å utføre utforskende dataanalyse (EDA), koble til en beregningsklynge for å trene en modell, eller koble til en inferensklynge for å utplassere et endepunkt. 
-
-For å opprette en Notebook trenger vi en beregningsnode som kjører Jupyter Notebook-instansen. Gå tilbake til [Azure ML-arbeidsområdet](https://ml.azure.com/) og klikk på Beregningsinstanser. I listen over beregningsinstanser bør du se [beregningsinstansen vi opprettet tidligere](../../../../5-Data-Science-In-Cloud/19-Azure). 
-
-1. I seksjonen Applikasjoner, klikk på Jupyter-alternativet. 
-2. Kryss av for "Ja, jeg forstår"-boksen og klikk på Fortsett-knappen.
-![notebook-1](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-1.PNG)
-3. Dette åpner en ny nettleserfane med Jupyter Notebook-instansen din som vist nedenfor. Klikk på "Ny"-knappen for å opprette en Notebook.
-
-![notebook-2](../../../../5-Data-Science-In-Cloud/19-Azure/images/notebook-2.PNG)
-
-Nå som vi har en Notebook, kan vi begynne å trene modellen med Azure ML SDK.
-
-### 2.5 Trene en modell
-
-Først og fremst, hvis du noen gang er i tvil, se [Azure ML SDK-dokumentasjonen](https://docs.microsoft.com/python/api/overview/azure/ml?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Den inneholder all nødvendig informasjon for å forstå modulene vi skal se på i denne leksjonen.
-
-#### 2.5.1 Konfigurer arbeidsområde, eksperiment, beregningsklynge og datasett
-
-Du må laste inn `workspace` fra konfigurasjonsfilen ved å bruke følgende kode:
-
-```python
-from azureml.core import Workspace
-ws = Workspace.from_config()
+```text
+source CSV + checksum → fixed train/test split → versioned training data
+                                            → AutoML parent/child jobs
+                                            → resolved training environment
+                                            → versioned MLflow model
+                                            → optional HTTPS deployment
 ```
 
-Dette returnerer et objekt av typen `Workspace` som representerer arbeidsområdet. Deretter må du opprette et `eksperiment` ved å bruke følgende kode:
+## 1. Klargjør det lokale miljøet
 
-```python
-from azureml.core import Experiment
-experiment_name = 'aml-experiment'
-experiment = Experiment(ws, experiment_name)
-```
-For å hente eller opprette et eksperiment fra et arbeidsområde, ber du om eksperimentet ved å bruke eksperimentnavnet. Eksperimentnavnet må være 3-36 tegn, starte med en bokstav eller et tall, og kan kun inneholde bokstaver, tall, understreker og bindestreker. Hvis eksperimentet ikke finnes i arbeidsområdet, opprettes et nytt eksperiment.
+Bruk kursets Python-miljø for notatbøker. Installer den ekstra
+[skyprofilen](../../../../5-Data-Science-In-Cloud/19-Azure/requirements.txt) i et isolert miljø, ikke i
+miljøet som kjører et produksjonsprogram. Python 3.10–3.13 oppfyller kravene til
+klientpakken; det eksternt administrerte AutoML-treningsmiljøet
+er et annet miljø.
 
-Nå må du opprette en beregningsklynge for treningen ved å bruke følgende kode. Merk at dette steget kan ta noen minutter. 
+De stabile, offentlige versjonene som ble kontrollert **11. desember 2026** er
+`azure-ai-ml==1.35.2` og `azure-identity==1.27.1`. «SDK v2» er API-generasjonen;
+pakkens `1.x` versjon gjør **den ikke** til SDK v1. Den avviklede
+`azureml.core`/`azureml-sdk` banen brukes ikke. Ikke kopier eksemplene for `AutoMLConfig`,
+`AciWebservice` eller `Model.deploy` inn i denne notatboken.
 
-```python
-from azureml.core.compute import AmlCompute
+Fra `5-Data-Science-In-Cloud/19-Azure`:
 
-aml_name = "heart-f-cluster"
-try:
-    aml_compute = AmlCompute(ws, aml_name)
-    print('Found existing AML compute context.')
-except:
-    print('Creating new AML compute context.')
-    aml_config = AmlCompute.provisioning_configuration(vm_size = "Standard_D2_v2", min_nodes=1, max_nodes=3)
-    aml_compute = AmlCompute.create(ws, name = aml_name, provisioning_configuration = aml_config)
-    aml_compute.wait_for_completion(show_output = True)
-
-cts = ws.compute_targets
-compute_target = cts[aml_name]
+```console
+python -m pip install -r requirements.txt
+python -m unittest discover -s . -p test_cloud_workflow.py -v
 ```
 
-Du kan hente datasettet fra arbeidsområdet ved å bruke datasettets navn på følgende måte:
+Disse testene bygger og serialiserer faktiske SDK-enheter mens nettverkstilgang er blokkert.
+De avviser også ugyldige inndata for poengberegning. De autentiserer ikke, sender ikke inn
+jobber og validerer ikke tjenestetillatelser.
 
-```python
-dataset = ws.datasets['heart-failure-records']
-df = dataset.to_pandas_dataframe()
-df.describe()
-```
-#### 2.5.2 AutoML-konfigurasjon og trening
+### Hent og klargjør dataene
 
-For å sette opp AutoML-konfigurasjonen, bruk [AutoMLConfig-klassen](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.automlconfig(class)?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109).
+Last ned [ZIP-filen UCI Heart Failure Clinical Records](https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip)
+og pakk ut `heart_failure_clinical_records_dataset.csv` til `artifacts/source`.
+Du kan også hente de samme bytene fra [Kaggle-speilet til kurset](https://www.kaggle.com/andrewmvd/heart-failure-clinical-data).
+Ikke last opp personopplysninger om pasienter. Kildefilens byteinnhold ble kontrollert mot denne SHA-256-sjekksummen:
 
-Som beskrevet i dokumentasjonen, finnes det mange parametere du kan eksperimentere med. For dette prosjektet vil vi bruke følgende parametere:
-
-- `experiment_timeout_minutes`: Maksimal tid (i minutter) eksperimentet får lov til å kjøre før det automatisk stoppes og resultatene gjøres tilgjengelige.
-- `max_concurrent_iterations`: Maksimalt antall samtidige treningsiterasjoner tillatt for eksperimentet.
-- `primary_metric`: Den primære metrikken som brukes for å bestemme eksperimentets status.
-- `compute_target`: Azure Machine Learning-beregningsressursen som Automated Machine Learning-eksperimentet skal kjøres på.
-- `task`: Typen oppgave som skal kjøres. Verdier kan være 'classification', 'regression' eller 'forecasting' avhengig av typen automatisert ML-problem som skal løses.
-- `training_data`: Treningsdataene som skal brukes i eksperimentet. Det bør inneholde både treningsfunksjoner og en etikettkolonne (valgfritt en kolonne for prøvevekter).
-- `label_column_name`: Navnet på etikettkolonnen.
-- `path`: Den fullstendige banen til Azure Machine Learning-prosjektmappen.
-- `enable_early_stopping`: Om tidlig avslutning skal aktiveres hvis resultatene ikke forbedres på kort sikt.
-- `featurization`: Indikator for om featurization-trinnet skal gjøres automatisk eller ikke, eller om tilpasset featurization skal brukes.
-- `debug_log`: Loggfilen for å skrive feilsøkingsinformasjon til.
-
-```python
-from azureml.train.automl import AutoMLConfig
-
-project_folder = './aml-project'
-
-automl_settings = {
-    "experiment_timeout_minutes": 20,
-    "max_concurrent_iterations": 3,
-    "primary_metric" : 'AUC_weighted'
-}
-
-automl_config = AutoMLConfig(compute_target=compute_target,
-                             task = "classification",
-                             training_data=dataset,
-                             label_column_name="DEATH_EVENT",
-                             path = project_folder,  
-                             enable_early_stopping= True,
-                             featurization= 'auto',
-                             debug_log = "automl_errors.log",
-                             **automl_settings
-                            )
-```
-Nå som du har satt opp konfigurasjonen, kan du trene modellen ved å bruke følgende kode. Dette steget kan ta opptil en time avhengig av størrelsen på klyngen din.
-
-```python
-remote_run = experiment.submit(automl_config)
-```
-Du kan kjøre RunDetails-widgeten for å vise de forskjellige eksperimentene.
-```python
-from azureml.widgets import RunDetails
-RunDetails(remote_run).show()
-```
-## 3. Modellutplassering og bruk av endepunkt med Azure ML SDK
-
-### 3.1 Lagre den beste modellen
-
-`remote_run` er et objekt av typen [AutoMLRun](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109). Dette objektet inneholder metoden `get_output()` som returnerer den beste kjøringen og den tilhørende tilpassede modellen.
-
-```python
-best_run, fitted_model = remote_run.get_output()
-```
-Du kan se parameterne som ble brukt for den beste modellen ved å bare skrive ut `fitted_model` og se egenskapene til den beste modellen ved å bruke [get_properties()](https://docs.microsoft.com/python/api/azureml-core/azureml.core.run(class)?view=azure-ml-py#azureml_core_Run_get_properties?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)-metoden.
-
-```python
-best_run.get_properties()
+```text
+9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912
 ```
 
-Registrer deretter modellen med [register_model](https://docs.microsoft.com/python/api/azureml-train-automl-client/azureml.train.automl.run.automlrun?view=azure-ml-py#register-model-model-name-none--description-none--tags-none--iteration-none--metric-none-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)-metoden.
-```python
-model_name = best_run.properties['model_name']
-script_file_name = 'inference/score.py'
-best_run.download_file('outputs/scoring_file_v_1_0_0.py', 'inference/score.py')
-description = "aml heart failure project sdk"
-model = best_run.register_model(model_name = model_name,
-                                model_path = './outputs/',
-                                description = description,
-                                tags = None)
+Klargjøringsskriptet [kontrollerer denne sjekksummen, de 13 kildekolonnene,](../../../../5-Data-Science-In-Cloud/19-Azure/cloud_workflow.py) endelige numeriske verdier, 299 rader og måltallene
+203 nuller, 96 ettall (En annen nedlasting må undersøkes, ikke godtas i stillhet som versjon 1.).
+Det skriver 239 treningsrader og 60 rader som holdes utenfor, en
+
+```console
+python cloud_workflow.py artifacts/source/heart_failure_clinical_records_dataset.csv --output artifacts
 ```
-### 3.2 Modellutplassering
 
-Når den beste modellen er lagret, kan vi utplassere den med [InferenceConfig](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model.inferenceconfig?view=azure-ml-py?ocid=AID3041109)-klassen. InferenceConfig representerer konfigurasjonsinnstillingene for et tilpasset miljø som brukes til utplassering. [AciWebservice](https://docs.microsoft.com/python/api/azureml-core/azureml.core.webservice.aciwebservice?view=azure-ml-py)-klassen representerer en maskinlæringsmodell utplassert som et webtjenesteendepunkt på Azure Container Instances. En utplassert tjeneste opprettes fra en modell, skript og tilhørende filer. Den resulterende webtjenesten er et lastbalansert HTTP-endepunkt med en REST API. Du kan sende data til denne API-en og motta prediksjonen returnert av modellen.
+fil ved siden av hver CSV-fil, `MLTable` og
+`request.json` . En MLTable beskriver hvordan en tabell skal leses. `data-manifest.json`Hver fil konverterer eksplisitt
+til et heltall: CSV-tekst `DEATH_EVENT` deklarerer ikke kolonnetyper, og Studio avviser utledede desimaltallsmål for
+klassifisering. Denne leseinstruksjonen endrer ikke CSV-verdiene.
+SDK-en laster opp mappen bare når du eksplisitt registrerer dataene.
+Delingen bruker seed 42 innenfor hver måltallsklasse, med 19 positive testtilfeller.
 
-Modellen utplasseres ved å bruke [deploy](https://docs.microsoft.com/python/api/azureml-core/azureml.core.model(class)?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false--show-output-false-?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109)-metoden.
+Hold dette testsettet utenfor modellvalget. De klargjorte CSV-filene inneholder 11 grunnlinje-
+prediktorer pluss målet; ingen av dem inneholder
+Åpne notatbøkene `time`.
+
+### Kjør
+
+den veiledede notatboken [fra leksjonsmappen. Den starter](notebook.ipynb) med syntetiske inndata utelukkende for å teste forespørselsformatet, ikke for å simulere kliniske
+bevis. Kjør
+referansenotatboken [fra](solution/notebook.ipynb) Den finner foreldrehjelperen og artefaktene eksplisitt. `solution`;
+Alle skybryterne i referansen er som standard
+
+. La dem være deaktivert til `False`følgende vilkår er oppfylt. Ikke bruk «Kjør alle» etter at du har aktivert skyoperasjoner.
+2. Autoriser en liten treningskjøring
+
+## Bruk et eksisterende, eksplisitt godkjent Azure ML-arbeidsområde. Avtal abonnement,
+
+ressursgruppe, region, tillatelser godkjent av administratoren, CPU-kvote og
+pengebudsjett før du logger inn. Notatboken oppretter aldri et arbeidsområde eller
+tilordner roller. Be administratoren om bare de nødvendige operasjonene for arbeidsområdets data
+jobb,/databehandling og
+om nødvendig (endepunkt, ikke Owner-tilgang for hele abonnementet.) Etter autorisering logger du på med Azure CLI på maskinen din og velger
+
+det godkjente abonnementet. Referansen bruker
+slik at den `AzureCliCredential` bruker denne bevisste påloggingen i stedet for å prøve uvedkommende legitimasjon. Angi
+og
+`AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZUREML_WORKSPACE_NAME` i det lokale skallet. Disse identifikatorene er konfigurasjon,
+`AZUREML_TRAINING_SKU` ikke hemmeligheter; legg aldri inn tokener eller legitimasjon i en notatbok.
+SKU-en velges bevisst etter at du har kontrollert tilgjengelighet i regionen, minne,
+
+pris og kvote. En CPU-størrelse som
+er et eksempel, ikke et `Standard_DS3_v2` løfte om kapasitet eller en fast pris.
+Innstilling
+
+| Standardverdi for kurset | Hvorfor | Treningsnoder |
+| --- | --- | --- |
+| Minimum 0, maksimum 1 | Skaler inaktive treningsressurser ned. | Nedskalering ved inaktivitet |
+| 120 sekunder | Unngå en minimumsnode som alltid er på. | Samtidighet for prøvekjøringer |
+| Begrens samtidige treningskjøringer. | 1 | Tidsavbrudd for AutoML |
+| tidsavbrudd for prøvekjøring / 5 minutter | 20 / Begrens søket; en nyttig modell er ikke garantert. | Prøvekjøringer |
+| valideringsfold / Lite søk med kryssvalidering bare på treningsdata. | 3 / 3 | Ensemble |
+| jobber for forklarbarhet / Deaktivert til å begynne med | Unngå ekstra arbeid utover hovedtidsavbruddet. | Databehandlingsinstans for notatbok |
+| Ikke nødvendig | Orkestrer lokalt i stedet for å leie en ekstra VM. | Distribusjon på nett |
+| Av | Klargjort inferens kan koste penger selv når den er inaktiv. | Tidsavbrudd er ikke en øvre grense for kostnader: kø |
+
+for klargjøring, lagring og opprydding kan/forlenge den totale tiden. Referansen avbryter i tillegg en uferdig trenings-
+jobb etter et lokalt overvåkingsvindu på 30 minutter. Følg med på Cost Management og
+jobben i Studio; det å koble fra notatboken
+avbryter **ikke** fjernarbeid.
+
+## 3. Bygg, inspiser og spor jobben
+
+Hjelperen bygger en jobb uten å sende den til Azure. Begynn med et lite objekt:
 
 ```python
-from azureml.core.model import InferenceConfig, Model
-from azureml.core.webservice import AciWebservice
-
-inference_config = InferenceConfig(entry_script=script_file_name, environment=best_run.get_environment())
-
-aciconfig = AciWebservice.deploy_configuration(cpu_cores = 1,
-                                               memory_gb = 1,
-                                               tags = {'type': "automl-heart-failure-prediction"},
-                                               description = 'Sample service for AutoML Heart Failure Prediction')
-
-aci_service_name = 'automl-hf-sdk'
-aci_service = Model.deploy(ws, aci_service_name, [model], inference_config, aciconfig)
-aci_service.wait_for_deployment(True)
-print(aci_service.state)
+from cloud_workflow import build_training_job
+job = build_training_job("approved-compute", "azureml:heart-failure-baseline-train:1", "ds19-example")
 ```
-Dette steget bør ta noen minutter.
 
-### 3.3 Bruk av endepunkt
+Referansen registrerer den klargjorte mappen som en eksplisitt versjonert MLTable,
+og sender deretter den returnerte ressurs-ID-en til denne funksjonen. Den bruker klassifisering,
+`AUC_weighted` og kryssvalidering med tre fold. AUC måler rangering på tvers av
+terskler; det er ikke en kalibrert individuell sannsynlighet eller klinisk godkjenning.
+Undersøk også klassespesifikk sensitivitet, forvekslingsmatrisen og begrensningene ved populasjonen.
 
-Du bruker endepunktet ditt ved å opprette en eksempelinput:
+Etter at en **fullført** overordnet jobb er ferdig, bruker du Studio-funksjonen **Modeller + underordnede jobber** for å undersøke
+den valgte prøvekjøringen. Noter det nøyaktige navnet på den underordnede jobben og en endelig primærmåling
+mellom 0 og 1. Ikke velg ved å se på resultatene fra testsettet som holdes utenfor. Referansen
+ber deg bevisst om å undersøke denne underordnede jobben i stedet for å innføre en
+ekstra lokal AutoML-/MLflow-kjøretid.
 
-```python
-data = {
-    "data":
-    [
-        {
-            'age': "60",
-            'anaemia': "false",
-            'creatinine_phosphokinase': "500",
-            'diabetes': "false",
-            'ejection_fraction': "38",
-            'high_blood_pressure': "false",
-            'platelets': "260000",
-            'serum_creatinine': "1.40",
-            'serum_sodium': "137",
-            'sex': "false",
-            'smoking': "false",
-            'time': "130",
-        },
-    ],
-}
+Under **Utdata + logger**, kontrollerer du at `outputs/mlflow-model` mappen inneholder
+`MLmodel`, modellens signatur og dens `conda.yaml`. Notatboken registrerer
+den mappen, ikke en gjetning om hvilken pickle-fil som skal brukes, med et eksplisitt modellnavn og en versjon.
+Deretter laster den ned den registrerte modellen via modellressursens API og kontrollerer
+funksjonssignaturen, plasseringen av avhengighetsfilen og filenes hasher uten
+å avserialisere modellen. Dette unngår også `jobs.download()`, som internt kaller
+den ikke-støttede hentingen av underordnet jobb for enkelte AutoML-kjøringer.
+Den kontrollerer at den valgte jobben er en fullført underordnet jobb som er oppført under denne overordnede jobben.
+Enkelte AutoML-underordnede jobber kan listes opp via SDK-en, men kan ikke hentes med
+`jobs.get(child_name)`. Referansen bruker opplistingen, ikke denne ikke-støttede
+hentingen. Hvis opplistingen ikke viser miljøet, kopierer du den valgte jobbens løste,
+versjonerte **miljøreferanse** fra Studio til `REVIEWED_ENVIRONMENT_ID`.
+Ikke erstatt den med en versjon du gjetter eller en `latest` etikett.
 
-test_sample = str.encode(json.dumps(data))
-```
-Og deretter kan du sende denne inputen til modellen din for prediksjon:
-```python
-response = aci_service.run(input_data=test_sample)
-response
-```
-Dette bør gi `'{"result": [false]}'`. Dette betyr at pasientdataene vi sendte til endepunktet genererte prediksjonen `false`, som betyr at denne personen sannsynligvis ikke vil få et hjerteinfarkt.
+Referansen slår opp den nøyaktige miljøversjonen i registeret eller det
+gjeldende arbeidsområdet; en velformet, men ikke-eksisterende ID er ikke tilstrekkelig.
+Den lagrer den løste miljø-ID-en og opprinnelsen sammen med ID-ene for data,
+overordnet jobb, underordnet jobb og modell i `lineage.json`. Ta vare på miljødefinisjonen,
+den genererte treningskoden og modellens avhengighetsfiler som dokumentasjon for kjøringen.
+Det hevdes ikke at den manuelt gjennomgåtte miljøreferansen
+automatisk ble utledet fra SDK-en.
 
-Gratulerer! Du har nettopp brukt modellen som er distribuert og trent på Azure ML med Azure ML SDK!
+Referansen nekter å overskrive en eksisterende `lineage.json`. Før du starter
+en ny kjøring, fullfør og bekreft oppryddingen, og ta deretter vare på kvitteringen under kjøringens
+ID i dokumentasjonsmappen. Fjern aldri en uferdig kvittering bare for å omgå
+denne kontrollen; det er slik du finner ressurser etter en mislykket notatbokøkt.
 
+AutoML velger det administrerte treningsmiljøet; en lokalt låst SDK-versjon
+låser ikke den eksterne kjøretiden. Ikke overstyr den med et oppdiktet «latest»-bilde.
+For streng reproduserbarhet ved ny trening bør du gjennomgå den eksporterte treningskoden og
+det løste miljøet før du bygger en separat kommandojobb.
 
-> **_NOTE:_** Når du er ferdig med prosjektet, ikke glem å slette alle ressursene.
+## 4. Valgfri HTTPS-inferens med administrert tjeneste og opprydding
 
-## 🚀 Utfordring
+Referansen kobler en registrert MLflow- `python_function` modell til en
+[eksplisitt poengberegningsadapter](../../../../5-Data-Science-In-Cloud/19-Azure/scoring/score.py) og det løste trenings-
+miljøet. For dette AutoML-eksemplet bruker du det tilsvarende Microsoft-kuraterte
+miljøet og kontrollerer at det støtter den eksporterte modellen og inferens-
+serveren. Ikke finn på en bildetag eller installer pakker i et container-
+bygg som ikke er gjennomgått.
 
-Det er mange andre ting du kan gjøre gjennom SDK-en, men dessverre kan vi ikke gå gjennom alt i denne leksjonen. Men gode nyheter, det å lære seg å navigere i SDK-dokumentasjonen kan ta deg langt på egen hånd. Ta en titt på dokumentasjonen for Azure ML SDK og finn `Pipeline`-klassen som lar deg lage pipelines. En Pipeline er en samling av steg som kan utføres som en arbeidsflyt.
+Dette er den dokumenterte ruten med egendefinert poengberegning, ikke automatisk generering av et miljø uten kode.
+Adapteren laster den verifiserte modellen én gang, leser funksjonsnavnene
+fra modellens signatur, validerer forespørsler og returnerer numeriske klasseetiketter.
+Den installerer ikke pakker. Det at du oppgir et treningsmiljø alene
+beviser ikke at en automatisk generert inferenscontainer vil starte.
 
-**HINT:** Gå til [SDK-dokumentasjonen](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) og skriv inn nøkkelord i søkefeltet, som "Pipeline". Du bør finne `azureml.pipeline.core.Pipeline`-klassen i søkeresultatene.
+Kontroller [kvotereserveringen for administrerte endepunkter](https://learn.microsoft.com/azure/machine-learning/reference-managed-online-endpoints-vm-sku-list?view=azureml-api-2),
+ikke bare antallet kjerner i én VM. For SKU-er som omfattes av en 20 % reservasjon per instans,
+krever én instans kvote for to etter avrunding oppover. En firekjerners DS3_v2
+trengte derfor åtte tilgjengelige kjerner i riktig kvotefamilie under valideringen, ikke seks. Velg
+en godkjent SKU som oppfyller både minnebehovet under kjøring og den faktiske kvoten;
+ikke omgå denne kontrollen eller gå ut fra at en mindre instans alltid vil fungere.
 
-## [Quiz etter leksjonen](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+Hjelperen kontrollerer de nedlastede artefaktenes hasher på nytt før distribusjon. Kontroller
+modellens signatur før du sender den klargjorte `input_data` JSON-en. Et generert
+poengberegningsskripts `Inputs` innpakning er en **annen** kontrakt.
 
-## Gjennomgang & Selvstudium
+Med separat godkjent kvote for betjening/og budsjett angir du `AZUREML_SERVING_SKU` og
+aktiverer distribusjon. Det administrerte endepunktet bruker Microsoft Entra-autentisering
+(`aad_token`), én instans og HTTPS. Identiteten som kaller tjenesten trenger også
+riktig tillatelse til poengberegning via endepunktet. Ikke deaktiver TLS-verifisering eller
+skriv ut bearer-tokener. Notatboken verifiserer en HTTPS-poengberegnings-URI, kaller den
+bestemte distribusjonen og kontrollerer ett 0/1-resultat per inndata. Den lover aldri
+bestemte etiketter. Forespørsler med manglende kolonner skal ikke bestå valideringen; Azure kan
+returnere HTTP 400/eller 422 direkte, eller HTTP 424 med en modellfeilheader som angir
+400/422. Autentiseringsfeil er ikke vellykkede tester av ugyldige inndata.
+Når distribusjonen mislykkes, forsøker hjelperen å lagre diagnostikklogger lokalt
+før opprydding. Hold disse private. Feil ved oppstart av en container krever diagnostisering av kjøretiden,
+ikke svakere autentisering eller en antakelse om at kvoten er årsaken.
 
-I denne leksjonen lærte du hvordan du trener, distribuerer og bruker en modell for å forutsi risikoen for hjertesvikt med Azure ML SDK i skyen. Sjekk denne [dokumentasjonen](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) for mer informasjon om Azure ML SDK. Prøv å lage din egen modell med Azure ML SDK.
+Bruk etikettene fra testsettet som holdes utenfor én gang for å rapportere nøyaktighet og klassespesifikk sensitivitet,
+inkludert majoritetsklassens grunnlinje og den lille teststørrelsen. Gjentatt
+tilpasning til dette testsettet ville gjort det til enda et valideringssett. Valgfrie modell-
+forklaringer krever ekstra arbeid og forklarer den tilpassede modellen, ikke årsakssammenhenger.
 
-## Oppgave
+Kjør referansens eksplisitt bekreftede opprydding også etter feil. Den
+sletter bare endepunktet og treningsklyngen med denne kjøringens unike navn
+og eiertagger. Sletting av endepunktet fjerner distribusjonene. Bekreft slettingen
+og undersøk i Studio om det finnes kjørende jobber, noder eller separat opprettede databehandlings-
+instanser. Modell-/dataressurser, opplastede blobber, registerbilder og logger kan
+bli liggende og medføre kostnader. Arkivering av en ressurs sletter ikke de lagrede
+bytene. Slett en hel ressursgruppe bare gjennom en separat godkjent prosess for
+opprydding av dedikerte ressurser – ikke fra denne notatboken.
 
-[Data Science-prosjekt med Azure ML SDK](assignment.md)
+Azure ML [myk sletting av arbeidsområder](https://learn.microsoft.com/azure/machine-learning/concept-soft-delete?view=azureml-api-2)
+kan beholde metadata og reservere navnet til et slettet arbeidsområde i 14 dager. Fjerning
+av en ressursgruppe innebærer ikke at navnet umiddelbart kan brukes igjen. For et separat
+autorisert engangsarbeidsområde må du gjennomgå permanent sletting **før** du fjerner
+ressursgruppen; aldri slett et eksisterende/delt arbeidsområde for å omgå en navne-
+konflikt.
+
+## Sett det hele sammen
+
+Du har nå to ulike typer evidens&#58; lokale skjemakontroller/API&#45;kontroller og,
+først etter godkjent kjøring, resultater fra aktive tjenester&#46; Registrer dem hver for seg&#46;
+Hold kildehashen, hashene for de avledede deldatasettene, nøyaktig ressurs/miljø/jobb&#45;ID&#45;er,
+måltall, modellsignatur, svarstruktur og kvittering for opprydding samlet&#46;
+
+11&#46; desember 2026 fullførte isolerte kontroller med klassisk Azure ML dataregistrering,
+alle tre avgrensede AutoML&#45;forsøkene, modellregistrering og verifisering av fem
+nedlastede modellfiler&#46; Den eksplisitte poengberegningsadapteren ble distribuert på en DS2_v2
+forekomst med det løste, Microsoft&#45;kuraterte miljøet og returnerte 60
+numeriske prediksjoner via et autentisert HTTPS&#45;endepunkt&#46;
+
+Nøyaktigheten på holdout&#45;dataene var **70%**, sammenlignet med en **68.3%** baseline for
+flertallsklassen&#46; Gjenkallingen for dødsklassen var bare **36.8%**; gjenkallingen for ikke&#45;dødsklassen var
+**85.4%**. AUC&#45;en for kryssvalidering under trening på **0.7738** er et annet måltall
+beregnet på andre rader&#46; Disse resultatene fra et lite utvalg er ikke klinisk validering&#46;
+
+Den første kontrollen av en feilformet forespørsel avdekket en feil i SDK&#45;ens feiltolking fordi
+adapteren returnerte en feilstreng i stedet for et objekt med en kode og
+melding&#46; Etter denne rettingen bekreftet en avgrenset oppfølgingskjøring i sanntid både SDK&#45;
+kall og direkte autentisert HTTPS&#46; Begge returnerte de samme 60 prediksjonene
+for gyldige inndata&#46; Forespørsler med manglende kolonner og for store heltall returnerte hver
+HTTP 424 med modellstatus 400 og en strukturert `InvalidRequest` feil&#46; Her
+viser 424 at modellen avviste inndataene; dette er forventede avvisnings&#45;
+kontroller, ikke vellykkede prediksjoner eller autentiseringsfeil&#46;
+
+Oppfølgingskjøringen brukte den verifiserte modellen og det nøyaktige, forhåndsbygde miljøet på nytt uten
+ny trening, og hashen for kildekoden til poengberegningen samsvarte med den publiserte adapteren&#46; Endepunktet
+og det dedikerte arbeidsområdet ble fjernet, og fraværet av ressursgruppen ble
+verifisert uavhengig&#46; Tidligere feil ved oppstart av containere og kvotebegrensninger for serving
+er fortsatt reelle historiske feil, ikke forventede negative tester&#46;
+
+En separat full gjennomgang i nettleseren opprettet deretter den versjonerte trenings&#45;
+ressursen, fullførte en avgrenset jobb sendt inn via Studio og undersøkte måltallene,
+forvekslingsmatrisen, fem MLflow&#45;filer og kjøretidsmetadataene&#46; Den beste modellen,
+VotingEnsemble, ble registrert via Studio&#46; AUC&#45;en for kryssvalidering var
+**0.7644**; ikke forveksle denne kjøringen med SDK&#45;trente modellen som ble evaluert ovenfor&#46;
+Se [gjennomgangen i leksjon 18](../18-Low-Code/README.md#putting-it-together)
+for konfigurasjonen i brukergrensesnittet og tolkningen&#46;
+
+Den avanserte veiviseren for endepunkter viste Entra&#45;autentisering og egendefinert poengberegning,
+men velgeren for kuraterte miljøer viste ikke den løste versjonen til modellen&#46;
+Den versjonerte registeroppføringen var fortsatt tilgjengelig&#46; En godkjent SDK&#45;reserveløsning
+distribuerte akkurat dette miljøet og den uendrede adapteren sammen med den
+Studio&#45;registrerte modellen&#46; SDK&#45;kall og autentisert HTTPS returnerte igjen
+60 samsvarende prediksjoner, og begge tilfellene med feilformede inndata returnerte HTTP 424 med
+modellstatus 400 og `InvalidRequest`.
+
+For denne Studio&#45;trente modellen var nøyaktigheten på holdout&#45;dataene **71.67%** sammenlignet med den
+samme **68.33%** baselinen&#46; Gjenkallingen for dødsklassen var **26.32%** og gjenkallingen for ikke&#45;dødsklassen
+var **92.68%**. Den høyere nøyaktigheten innebar ikke bedre gjenkjenning av
+dødsklassen&#46; Disse resultatene gjelder den separate VotingEnsemble&#45;kjøringen,
+ikke den tidligere SDK&#45;trente RandomForest&#45;modellen&#46; Det ble ikke beregnet noen AUC på holdout&#45;dataene ut fra
+de innsamlede klasseetikettene&#46;
+
+Den innebygde Studio&#45; **Test&#45;** fanen ble synlig da distribusjonen var fullført&#46; Den
+brukerutløste forespørselen med én rad viste **Failed to test model: Network Error**,
+selv om den samme forespørselen lyktes via autentisert HTTPS&#46; Infernens i nettleseren
+er derfor ikke verifisert; vellykket kjøring i tjenesten opphever ikke feilen i brukergrensesnittet&#46;
+Ikke bytt kjøretidsmiljø i det stille, deaktiver autentisering eller svekk
+nettleserbeskyttelsen&#46; Ta vare på kvitteringer for avgrenset opprydding for hver kjøring; endelig
+fakturering fra skyen er ennå ikke verifisert&#46;
+
+## Øving
+
+Fullfør [oppgaven](assignment.md)&#46; Uten tilgang til Azure leverer du de lokale
+kontrollene og en gjennomgått jobbspesifikasjon, og markerer tydelig at aktive trinn er blokkert&#46;
+Dette er nyttig evidens, ikke en påstand om at en modell er distribuert&#46;
+
+Sammenlign forklaringen din av klassifisering og evaluering med Microsofts
+[leksjoner om klassifisering i ML for Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification).
+Dette supplerende materialet om klassisk ML erstatter ikke Azure ML&#45;plattformen&#46;
+
+Hvis du senere vil lage generative KI&#45;applikasjoner, er Microsofts
+[Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners)
+en valgfri, separat læringssti&#46; Modellene og arbeidsflytene for applikasjoner der er
+ikke alternativer til det klassiske Azure ML SDK v2&#45;eksperimentet i denne leksjonen&#46;
+
+## Gjennomgang av løsningen
+
+Den [referansenotatboken](solution/notebook.ipynb) skiller mellom forberedelse, trening,
+valg/registrering, distribusjon og opprydding&#46; Les forklaringscellen
+før du aktiverer hvert trinn&#46; Hjelperen brukes også i den veiledede notatboken, slik at
+skjemaet for nyttelasten og de trygge jobbinnstillingene ikke kan utvikle seg uavhengig av hverandre&#46;
+
+Forventede lokale resultater er 239/treningsrader og 60/testrader, uten målets/oppfølgingskolonner
+i forespørslene, og beståtte frakoblede tester&#46; Beste modeller, måltall og prediksjons&#45;
+etiketter fra aktive kjøringer avhenger av kjøringen; feil og utilgjengelig kvote må rapporteres&#46;
+
+## Kunnskapstest
+
+1. Hvorfor reduserer det å utelate `time` lekkasje ved prediksjonstidspunktet uten å bevise klinisk gyldighet?
+2. Hvilke kostnader kan fortsatt påløpe etter at en treningsklynge med null minimumsstørrelse blir inaktiv?
+
+## Oppsummering av kapittelet
+
+Du koblet en datakontrakt til en avgrenset, versjonert AutoML&#45;arbeidsflyt og lærte
+hvor den lokale evidensen tar slutt&#46; I neste leksjon utforsker vi hvordan man stiller kritiske spørsmål til evidens
+i applikasjoner fra den virkelige verden&#46;
+
+[Etterforelesningsquiz](https://ff-quizzes.netlify.app/en/ds/quiz/37)
+
+## Kilder og versjonsgjennomgang
+
+Gjennomgått 11&#46; desember 2026&#58;
+
+- [Azure MLs utgivelseshistorikk](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ml/azure-ai-ml/CHANGELOG.md) og [Azure Identitys utgivelseshistorikk](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md)&#58; gjeldende stabile klientversjoner er låst ovenfor; ikke&#45;utgitte oppføringer er ikke installasjonsmål&#46;
+- [PyYAML&#45;utgivelser](https://github.com/yaml/pyyaml/releases)&#58; den versjonslåste parseren leser eksporterte modelldata med `safe_load`; profilen er ikke en fullstendig låsefil for transitive avhengigheter&#46;
+- [Konfigurer AutoML med SDK v2](https://learn.microsoft.com/azure/machine-learning/how-to-configure-auto-train?view=azureml-api-2)&#58; MLTable, klassifisering og grenser&#46;
+- [Offisielt AutoML&#45;eksempel for tabelldata](https://github.com/Azure/azureml-examples/tree/main/sdk/python/jobs/automl-standalone-jobs/automl-classification-task-bankmarketing)&#58; underordnede jobber og genererte artefakter; datasettet er forskjellig fra vårt&#46;
+- [MLflow&#45;veiledning for administrerte endepunkter](https://learn.microsoft.com/azure/machine-learning/how-to-deploy-mlflow-models-online-endpoints?view=azureml-api-2)&#58; registrerte modeller, kodefri og eksplisitt egendefinert poengberegning, og `input_data`.
+- [Autentisering av endepunkter](https://learn.microsoft.com/azure/machine-learning/how-to-authenticate-online-endpoint?view=azureml-api-2) og [arbeidsområdetillatelser](https://learn.microsoft.com/azure/machine-learning/how-to-assign-roles?view=azureml-api-2).
+- [Varsel om støtte for SDK v1](https://learn.microsoft.com/previous-versions/azure/machine-learning/how-to-deploy-azure-container-instance?view=azureml-api-1)&#58; støtten ble avsluttet 30&#46; juni 2026; dette betyr ikke at alle eksisterende v1&#45;jobber sluttet å kjøre&#46;
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

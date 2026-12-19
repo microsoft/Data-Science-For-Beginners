@@ -1,13 +1,14 @@
 # Tietovisat
 
 Nämä tietovisat ovat datatieteen opetussuunnitelman luentoja edeltäviä ja niiden jälkeisiä tietovisoja osoitteessa https://aka.ms/datascience-beginners
+
 ## Käännetyn tietovisakokonaisuuden lisääminen
 
-Lisää tietovisan käännös luomalla vastaavat tietovisarakenteet kansioihin `assets/translations`. Alkuperäiset tietovisat ovat kansiossa `assets/translations/en`. Tietovisat on jaettu useisiin ryhmiin. Varmista, että numerointi vastaa oikeaa tietovisaosiota. Tässä opetussuunnitelmassa on yhteensä 40 tietovisaa, ja numerointi alkaa nollasta.
+Lisää tietovisan käännös luomalla vastaavat tietovisarakenteet `src/assets/translations` kansioissa. Alkuperäiset tietovisat ovat kansiossa `src/assets/translations/en`. Tietovisat on jaettu useisiin ryhmiin. Varmista, että numerointi vastaa oikeaa tietovisajaksoa. Tässä opetussuunnitelmassa on yhteensä 40 tietovisaa, ja numerointi alkaa nollasta.
 
 Muokkaa käännösten tekemisen jälkeen käännöskansion index.js-tiedostoa tuodaksesi kaikki tiedostot käytäntöjen mukaisesti, kuten tiedostossa `en`.
 
-Muokkaa tiedostoa `index.js` kansiossa `assets/translations` tuodaksesi uudet käännetyt tiedostot.
+Muokkaa `index.js` -tiedostoa kansiossa `src/assets/translations` tuodaksesi uudet käännetyt tiedostot.
 
 Lisää sitten kielesi tämän sovelluksen pudotusvalikkoon tiedostossa `App.vue`. Käytä lokalisoitua lyhennettä, joka vastaa kielesi kansion nimeä.
 
@@ -17,8 +18,9 @@ Muokkaa lopuksi käännettyjen oppituntien kaikkia tietovisa-linkkejä, jos niit
 
 ## Projektin määritys
 
-Käytä Node.js-versiota 22.13.0+ (22.x), 24+ (24.x) tai 26+ sekä npm:ää.
-Suorita nämä komennot kansiosta `quiz-app`:
+Käytä Node.js-versiota 22.22.2+ (22.x), 24.15.0+ (24.x), tai versiota 26+ ja npm:iä.
+Yhteiset toimitustarkistukset suoritettiin Node.js-versiolla 22.24.0.
+Suorita nämä komennot hakemistosta `quiz-app`:
 
 ```sh
 npm ci
@@ -26,13 +28,15 @@ npm ci
 
 ### Kääntää ja lataa muutokset kehitystyötä varten automaattisesti
 
-```
+```sh
 npm run serve
 ```
 
+Avaa Vitessä tulostettu osoite, yleensä `http://localhost:5173`.
+
 ### Kääntää ja minimoi tuotantoa varten
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Testit kattavat tietovisojen reitityksen, kieliasetuksen valinnan, vastauspalautteen ja suorittamisen.
+Testit varmistavat kaikki 40 englanninkielisen tietovisan tunnusta ja vastausavainta sekä jokaisen kysymyksen
+väärän vastauksen/uudelleenyritys/valmistumistoiminta, virheellisestä tunnuksesta palautuminen, kielivalinta,
+Kysymykset etenevät kunkin tietovisan tietojen mukaisesti, eivät kovakoodatun kysymysmäärän perusteella.
+Valmistuminen piilottaa vastauspainikkeet.
 
 ### Määrityksen mukauttaminen
 
@@ -60,99 +67,56 @@ Sovellus käyttää Vue 3:a, Vue Router 4:ää, vue-i18n 11:tä ja Viteä. Katso
 enää tarvita. Tietovisojen tiedot ovat edelleen tiedostossa `src/assets/translations`; ne näytetään
 pelkkänä tekstinä, eikä niitä käännetä vue-i18n-viestimalleiksi.
 
-Julkinen oletuspolku on `/`. Alipolkuun käyttöönottoa varten suorita
+Oletusarvoinen julkinen peruspolku on `/`. Alipolkujulkaisua varten suorita
 `npm run build -- --base=/quizzes/` (tai `npm run serve -- --base=/quizzes/`
 paikallista kehitystä varten). Reitittimen historia ja resurssien URL-osoitteet käyttävät samaa peruspolkua.
-Määritä isäntä tarjoamaan `index.html` historian reiteille, kuten `/quiz/0`;
-alipolkuun käyttöönotossa rajaa tämä varareitti myös alipolkuun.
-Olemassa oleva `public/routes.json` ja favicon kopioidaan muuttumattomina kohteeseen `dist`.
-Ota käyttöön `dist`, älä lähdekansiota. Seuratut `dist`-tiedostot luodaan uudelleen
-komennolla `npm run build`; käännä uudelleen riippuvuuksien tai lähdekoodin muutosten jälkeen.
+Määritä palvelin tarjoamaan `index.html` historiapoluille, kuten `/quiz/0`;
+alipolkujulkaisussa rajaa myös tämä varareitti kyseiseen alipolkuun.
+`public/staticwebapp.config.json` määrittää juurijulkaisun Azure Static
+Web Apps -historian varareitin; resurssit on rajattu pois, joten puuttuvat tiedostot palauttavat 404-virheen.
+Alipolkujulkaisua varten muuta palvelimen varareitti muotoon `/quizzes/index.html`.
+Vanhentunutta `routes.json` määritystä ei käytetä.
+Julkaise `dist`, älä lähdekansiota. Seuratut `dist` tiedostot luodaan uudelleen
+komennolla `npm run build`; tee koonti uudelleen riippuvuuksien tai lähdekoodin muutosten jälkeen.
 
-`?loc=en`, `?loc=es` ja olemassa oleva osittainen `?loc=fr`-käännös ovat edelleen
-tuettuja. Tuntemattomat tai toistuvat kieliasetuksen parametrit palautuvat englantiin.
-Etusivu- ja tietovisa-linkit säilyttävät valitun kieliasetuksen.
+`?loc=en`, `?loc=es`, ja olemassa oleva osittainen `?loc=fr` käännös säilyy
+tuettuna. Tuntemattomien tai toistuvien kieliasetusparametrien yhteydessä käytetään englantia.
+Etusivun ja tietokilpailun linkit säilyttävät valitun kieliasetuksen.
+Virheelliset tietokilpailutunnisteet näyttävät palautumislinkin tyhjän tietokilpailukortin sijaan.
+
+Tietovaraston juuresta, `npm run test:browser` rakentaa eristetyt tuotantokopiot
+kopiot kohteille `/` ja `/quizzes/`, testaa suorat lataukset ja uudelleenlataukset Chromiumissa ja sitten
+tarkistaa Docsify-sivupalkin ja paikalliset kuvat. Se poistaa koontikopionsa ja
+pysäyttää paikallisen palvelimensa myös virhetilanteessa; se ei koskaan korvaa versionhallintaan lisättyjä `dist` tiedostoja.
+Docsify-osuus edellyttää pääsyä kiinnitettyihin CDN-resursseihin osoitteessa `index.html`.
 
 Kiitokset alkuperäisen tietovisasovelluksen tekijöille: https://github.com/arpan45/simple-quiz-vue
 
 ## Azureen käyttöönotto
 
-Tässä on vaiheittainen opas, jonka avulla pääset alkuun:
+Azure-käyttöönotto on valinnainen; opetussuunnitelma ja paikalliset tietovisat eivät edellytä
+maksullista pilviresurssia. Tarkista ensin valittu suunnitelma, käyttöoikeudet ja kustannukset.
 
-1. Haarauta GitHub-säilö
-Varmista, että staattisen verkkosovelluksesi koodi on GitHub-säilössäsi. Haarauta tämä säilö.
+Noudata ajantasaista [Azure Static Web Apps -pika-aloitusopasta](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+yhdistääksesi hallinnoimasi repositorion. Käytä tässä sovelluksessa seuraavia koontiasetuksia:
 
-2. Luo Azure Static Web App
-- Luo [Azure-tili](http://azure.microsoft.com)
-- Siirry [Azure-portaaliin](https://portal.azure.com) 
-- Napsauta ”Luo resurssi” ja etsi ”Static Web App”.
-- Napsauta ”Luo”.
+| Asetus | Arvo |
+| --- | --- |
+| Sovelluksen sijainti | `quiz-app` |
+| API:n sijainti | Jätä tyhjäksi; tässä tietovisassa ei ole API:a |
+| Tulosteen sijainti | `dist` |
+| Koontikomento | `npm run build` |
 
-3. Määritä Static Web App
-- Perustiedot: Tilaus: Valitse Azure-tilauksesi.
-- Resurssiryhmä: Luo uusi resurssiryhmä tai käytä olemassa olevaa.
-- Nimi: Anna staattiselle verkkosovelluksellesi nimi.
-- Alue: Valitse käyttäjiäsi lähinnä oleva alue.
+Tarkista käyttöönottoasi varten luotu työnkulku sen sijaan, että kopioisit vanhaa
+työnkulkumallia. Säilytä käyttöönoton tunnistetiedot GitHub Actionsin salaisuuksissa, älä koskaan
+lähdetiedostoissa tai muistikirjojen tulosteissa. Käytä yllä kuvattua tuettua Node.js-versiota
+ja asenna riippuvuudet komennolla `npm ci`.
 
-- #### Käyttöönoton tiedot:
-- Lähde: Valitse ”GitHub”.
-- GitHub-tili: Anna Azurelle oikeus käyttää GitHub-tiliäsi.
-- Organisaatio: Valitse GitHub-organisaatiosi.
-- Säilö: Valitse staattisen verkkosovelluksesi sisältävä säilö.
-- Haara: Valitse haara, josta haluat ottaa sovelluksen käyttöön.
-
-- #### Koontiversion tiedot:
-- Koontiasetukset: Valitse sovelluksesi käyttämä kehys (esim. React, Angular, Vue jne.).
-- Sovelluksen sijainti: Määritä sovelluskoodisi sisältävä kansio (esim. /, jos se sijaitsee juuressa).
-- API:n sijainti: Jos sinulla on API, määritä sen sijainti (valinnainen).
-- Tulostussijainti: Määritä kansio, johon koontituloste luodaan (esim. build tai dist).
-
-4. Tarkista ja luo
-Tarkista asetuksesi ja napsauta ”Luo”. Azure määrittää tarvittavat resurssit ja luo GitHub Actions -työnkulun säilöösi.
-
-5. GitHub Actions -työnkulku
-Azure luo automaattisesti GitHub Actions -työnkulkutiedoston säilöösi (.github/workflows/azure-static-web-apps-<name>.yml). Tämä työnkulku huolehtii koontiversion luomisesta ja käyttöönotosta.
-
-6. Seuraa käyttöönottoa
-Siirry GitHub-säilösi ”Actions”-välilehdelle.
-Sinun pitäisi nähdä käynnissä oleva työnkulku. Tämä työnkulku luo staattisen verkkosovelluksesi koontiversion ja ottaa sen käyttöön Azuressa.
-Kun työnkulku on valmis, sovelluksesi on käytettävissä annetussa Azure-URL-osoitteessa.
-
-### Esimerkki työnkulkutiedostosta
-
-Tässä on esimerkki siitä, miltä GitHub Actions -työnkulkutiedosto voisi näyttää:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Lisäresurssit
-- [Azure Static Web Apps -dokumentaatio](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actions -dokumentaatio](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Koonti kopioi `public/staticwebapp.config.json` kohteeseen `dist`. Katso ajantasainen
+[määritysviite](https://learn.microsoft.com/azure/static-web-apps/configuration)
+navigoinnin varatoimintoa ja alihakemistoon tehtävää käyttöönottoa varten. Käyttöönoton jälkeen avaa ja
+lataa uudelleen suora tietovisa-URL-osoite, kuten `/quiz/0?loc=en`; varmista, että puuttuvien resurssien URL-osoitteet
+palauttavat 404-virheen HTML-aloitussivun sijaan.
 
 ---
 

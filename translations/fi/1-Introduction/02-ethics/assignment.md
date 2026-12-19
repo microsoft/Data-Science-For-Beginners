@@ -1,26 +1,34 @@
-## Kirjoita Tapaustutkimus Dataetiikasta
+## Kirjoita dataetiikkaa käsittelevä tapaustutkimus
 
 ## Ohjeet
 
-Olet oppinut erilaisista [dataetiikan haasteista](README.md#2-ethics-challenges) ja nähnyt esimerkkejä [tapaustutkimuksista](README.md#3-case-studies), jotka heijastavat dataetiikan haasteita tosielämän tilanteissa.
+Olet oppinut erilaisista [dataetiikan haasteista](README.md#2-ethics-challenges) ja nähnyt esimerkkejä [tapaustutkimuksista](README.md#3-case-studies) jotka kuvaavat dataetiikan haasteita todellisissa tilanteissa.
 
-Tässä tehtävässä kirjoitat oman tapaustutkimuksen, joka käsittelee dataetiikan haastetta omasta kokemuksestasi tai jostain tuntemastasi tosielämän tilanteesta. Seuraa vain näitä vaiheita:
+Tässä tehtävässä kirjoitat oman tapaustutkimuksesi. Se käsittelee joko omassa kokemuksessasi kohtaamaasi dataetiikan haastetta tai haastetta sellaisessa todellisessa tilanteessa, joka on sinulle tuttu. Seuraa näitä ohjeita:
 
-1. `Valitse dataetiikan haaste`. Katso [oppitunnin esimerkkejä](README.md#2-ethics-challenges) tai tutustu verkossa oleviin esimerkkeihin, kuten [Deon Checklist](https://deon.drivendata.org/examples/), saadaksesi inspiraatiota.
+1. `Pick a Data Ethics Challenge`. Tutustu [oppitunnin esimerkkeihin](README.md#2-ethics-challenges) tai etsi verkosta esimerkkejä, kuten [Deon-tarkistuslista](https://deon.drivendata.org/examples/) , joista voit saada ideoita.
 
-2. `Kuvaile tosielämän esimerkki`. Mieti tilannetta, josta olet kuullut (uutisotsikot, tutkimus jne.) tai jonka olet itse kokenut (paikallinen yhteisö), jossa kyseinen haaste ilmeni. Pohdi dataetiikkaan liittyviä kysymyksiä, jotka liittyvät haasteeseen – ja keskustele mahdollisista haitoista tai tahattomista seurauksista, joita tästä ongelmasta voi aiheutua. Bonuspisteitä: mieti mahdollisia ratkaisuja tai prosesseja, joita voitaisiin soveltaa haitallisten vaikutusten poistamiseksi tai lieventämiseksi.
+2. `Describe a Real World Example`. Tunnista vaikutuksen kohteena olevat ihmiset, kerätyt tiedot ja päätöksentekijät sekä vähintään kaksi mahdollista haittaa. Erota dokumentoidut tosiasiat omista tulkinnoistasi. Ehdota kullekin haitalle lieventämiskeinoa, kerro, kuka toteuttaisi sen ja miten arvioisit, auttaako se. Käsittele myös yhtä jäljelle jäävää riskiä.
 
-3. `Tarjoa lista liittyvistä resursseista`. Jaa yksi tai useampi resurssi (linkki artikkeliin, henkilökohtaiseen blogikirjoitukseen tai kuvaan, verkossa olevaan tutkimuspaperiin jne.) todistaaksesi, että tämä oli tosielämän tapahtuma. Bonuspisteitä: jaa resursseja, jotka myös osoittavat tapauksen mahdolliset haitat ja seuraukset tai korostavat positiivisia toimia, joilla pyrittiin estämään vastaavat tapaukset tulevaisuudessa.
+3. `Provide a Related Resources list`. Jaa vähintään yksi lähde (kuten linkki artikkeliin, henkilökohtaiseen blogikirjoitukseen, kuvaan tai verkossa julkaistuun tutkimusartikkeliin) osoittaaksesi, että kyseessä oli todellinen tapahtuma. Lisäpisteitä saat, jos jaat myös lähteitä, jotka tuovat esiin tapahtuman mahdolliset haitat ja seuraukset tai myönteiset toimet, joilla sen toistuminen pyrittiin estämään.
 
 
 
-## Arviointikriteerit
+## Arviointiperusteet
+
+Lisää päivämäärä ja vähintään yksi ensisijainen lähde (esimerkiksi viranomaisen päätös tai organisaation julkaisema raportti). Älä sisällytä omasta kokemuksestasi peräisin olevia yksityisiä henkilötietoja.
 
 Erinomainen | Riittävä | Parannettavaa
 --- | --- | -- |
-Yksi tai useampi dataetiikan haaste on tunnistettu. <br/> <br/> Tapaustutkimus kuvaa selkeästi tosielämän tapahtuman, joka heijastaa kyseistä haastetta, ja tuo esiin ei-toivottuja seurauksia tai haittoja, joita se aiheutti. <br/><br/> Vähintään yksi linkitetty resurssi todistaa tapahtuman. | Yksi dataetiikan haaste on tunnistettu. <br/><br/> Vähintään yksi asiaankuuluva haitta tai seuraus on käsitelty lyhyesti. <br/><br/> Keskustelu on kuitenkin rajallista tai puuttuu todisteita tosielämän tapahtumasta. | Dataetiikan haaste on tunnistettu. <br/><br/> Kuitenkin kuvaus tai resurssit eivät riittävästi heijasta haastetta tai todista sen tosielämän tapahtumaa. |
+Tunnistaa sidosryhmät ja kaksi haittaa, esittää päivättyä näyttöä, kaksi toteuttamiskelpoista lieventämiskeinoa sekä jäljelle jäävän riskin; erottaa tosiasiat tulkinnoista | Tunnistaa lähteillä tuetun tapahtuman, sidosryhmät, vähintään yhden haitan ja toteuttamiskelpoisen lieventämiskeinon | Tukevat todisteet, vaikutuksen kohteena olevat ihmiset tai toteuttamiskelpoinen lieventämiskeino puuttuvat |
+
+## Esimerkki lähestymistavasta
+
+Kun käsittelet oppitunnilla mainittua FTC:n vuonna 2019 tekemää Facebook-sovintoa, viittaa FTC:n päätökseen äläkä liitä asiaa myöhempään tietomurtoon. Selitä salassa tapahtuvaan tietojen jakamiseen ja tehottomaan suostumuksen pyytämiseen liittyvät riskit sekä ehdota tiedonkeruun rajoittamista ja riippumattomasti auditoitua suostumusprosessia. Auditoinnilla voidaan tarkistaa vaatimusten noudattaminen, mutta se ei yksin osoita, että käyttäjät ymmärtävät kaikki seuraukset.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
