@@ -1,22 +1,24 @@
 # ڈیٹا کے ساتھ کام کرنا
 
-![data love](../../../translated_images/ur/data-love.a22ef29e6742c852.webp)
-> تصویر از <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">الیکزینڈر سن</a> on <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![ڈیٹا سے محبت](../../../translated_images/ur/data-love.a22ef29e6742c852.webp)
+> تصویر از <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexander Sinn</a> بشکریہ <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-ان اسباق میں، آپ سیکھیں گے کہ ڈیٹا کو کس طرح منظم، تبدیل، اور ایپلیکیشنز میں استعمال کیا جا سکتا ہے۔ آپ ریلیشنل اور نان ریلیشنل ڈیٹا بیسز کے بارے میں جانیں گے اور یہ کہ ڈیٹا ان میں کس طرح محفوظ کیا جا سکتا ہے۔ آپ Python کے ساتھ ڈیٹا کو منظم کرنے کے بنیادی اصول سیکھیں گے، اور آپ دریافت کریں گے کہ Python کے ذریعے ڈیٹا کو منظم اور مائن کرنے کے کئی طریقے موجود ہیں۔
+ان اسباق میں، آپ ڈیٹا کو ایپلی کیشنز میں منظم کرنے، اس میں ردوبدل کرنے اور اسے استعمال کرنے کے کچھ طریقے سیکھیں گے۔ آپ ریلیشنل اور نان ریلیشنل ڈیٹابیسز کے بارے میں جانیں گے اور یہ بھی کہ ان میں ڈیٹا کیسے محفوظ کیا جا سکتا ہے۔ آپ ڈیٹا کے انتظام کے لیے Python استعمال کرنے کی بنیادی باتیں سیکھیں گے، اور ڈیٹا کو منظم کرنے اور اس سے معلومات اخذ کرنے کے لیے Python کے بہت سے طریقے دریافت کریں گے۔ 
 
-### موضوعات
+## موضوعات
 
-1. [ریلیشنل ڈیٹا بیسز](05-relational-databases/README.md)
-2. [نان ریلیشنل ڈیٹا بیسز](06-non-relational/README.md)
+1. [ریلیشنل ڈیٹابیسز](05-relational-databases/README.md)
+2. [نان ریلیشنل ڈیٹابیسز](06-non-relational/README.md)
 3. [Python کے ساتھ کام کرنا](07-python/README.md)
-4. [ڈیٹا کی تیاری](08-data-preparation/README.md)
+4. [ڈیٹا تیار کرنا](08-data-preparation/README.md)
 
-### کریڈٹس
+## اعزازات
 
-یہ اسباق ❤️ کے ساتھ [کرسٹوفر ہیریسن](https://twitter.com/geektrainer)، [دیمتری سوشنیکوف](https://twitter.com/shwars) اور [جیسمن گریناوے](https://twitter.com/paladique) نے لکھے ہیں۔
+یہ اسباق محبت کے ساتھ تحریر کیے گئے [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) اور [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**ڈسکلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستگی ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے لیے ہم ذمہ دار نہیں ہیں۔
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

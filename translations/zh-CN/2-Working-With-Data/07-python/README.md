@@ -9,9 +9,9 @@
 虽然数据库提供了非常高效的存储数据和使用查询语言查询数据的方式，但数据处理最灵活的方式是编写自己的程序来操作数据。在许多情况下，执行数据库查询会更有效。然而，有些情况需要更复杂的数据处理，使用 SQL 很难实现。  
 数据处理可以用任何编程语言来编写，不过有些语言在处理数据方面有更高级的表现。数据科学家通常偏好以下几种语言：
 
-* **[Python](https://www.python.org/)**，一种通用编程语言，通常因其简洁性被视为初学者的最佳选择之一。Python 拥有大量额外库，可以帮助解决许多实际问题，比如从 ZIP 压缩包中提取数据，或将图片转换为灰度图。除了数据科学之外，Python 也常用于网页开发。
-* **[R](https://www.r-project.org/)** 是一个传统的工具箱，专门为统计数据处理开发。它还包含大型库仓库（CRAN），是进行数据处理的不错选择。然而，R 不是通用编程语言，在数据科学领域外很少使用。
-* **[Julia](https://julialang.org/)** 是另一种专为数据科学开发的语言。它旨在比 Python 提供更好的性能，是科学实验的优秀工具。
+* **[Python](https://www.python.org/)**, 是一种通用编程语言，因其简洁易学，常被认为是最适合初学者的选择之一。Python 拥有许多额外的库，可帮助你解决许多实际问题，例如从 ZIP 压缩包中提取数据，或将图片转换为灰度图。除了数据科学，Python 也常用于 Web 开发。 
+* **[R](https://www.r-project.org/)** 是一种为统计计算和图形设计的编程语言和环境。其 CRAN 软件包仓库提供了许多分析工具。
+* **[Julia](https://julialang.org/)** 是一种为高性能数值计算设计的通用语言。性能取决于实现方式和工作负载，而不仅仅取决于语言本身。
 
 本课将重点介绍使用 Python 进行简单数据处理。我们假设你对该语言有基本了解。如果你想更深入学习 Python，可以参考以下资源：
 
@@ -28,24 +28,31 @@
 
 ## [课前测验](https://ff-quizzes.netlify.app/en/ds/quiz/12)
 
+## 学习目标和先决条件
+
+你将按索引对齐 Series，筛选和分组 DataFrames，处理带时间索引的计数，并提取简单的词项共现。基本的 Python 知识和根目录 requirements 是先决条件。请从本课程目录运行 notebook；先使用本地历史/合成输入数据，再尝试可选的外部数据。
+
 ## 表格数据与数据框
 
 当我们谈论关系型数据库时，你已经接触过表格数据。若数据量很大且包含多个相互关联的表，使用 SQL 处理数据显然更合适。不过，很多情况下仅有一张数据表，我们需要对数据获得一些<strong>理解</strong>或<strong>洞见</strong>，比如分布情况、值之间的相关性等。在数据科学中，常常需要对原始数据做一些变换，然后进行可视化。上述步骤都可以用 Python 轻松完成。
 
 Python 中有两个非常有用的库可以帮助你处理表格数据：
+
 * **[Pandas](https://pandas.pydata.org/)** 支持操作所谓的 **数据框（Dataframes）**，类似关系型表。你可以有命名列，并对行、列以及整体数据框执行各种操作。
 * **[Numpy](https://numpy.org/)** 是用于处理 <strong>张量</strong>，即多维 <strong>数组</strong> 的库。数组内元素类型相同，结构比数据框简单，但提供更多数学运算，且占用开销更小。
 
 另外还有几个你应该了解的库：
+
 * **[Matplotlib](https://matplotlib.org/)** 用于数据可视化和绘图
 * **[SciPy](https://www.scipy.org/)** 附加科学计算功能的库。我们在讲概率和统计时已经遇到过它
 
 下面这段代码是你通常在 Python 程序开头导入上述库的写法：
+
 ```python
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy import ... # 你需要指定你需要的确切子包
+from scipy import stats
 ``` 
 
 Pandas 围绕几个基本概念展开。
@@ -66,46 +73,58 @@ print(f"Length of index is {len(idx)}")
 items_sold = pd.Series(np.random.randint(25,50,size=len(idx)),index=idx)
 items_sold.plot()
 ```
+
 ![时间序列图](../../../../translated_images/zh-CN/timeseries-1.80de678ab1cf727e.webp)
 
 假设每周我们为朋友举办派对，额外准备 10 包冰淇淋。可以创建另一个以周为索引的序列表示：
+
 ```python
 additional_items = pd.Series(10,index=pd.date_range(start_date,end_date,freq="W"))
 ```
+
 把两个序列相加，得到总数：
+
 ```python
 total_items = items_sold.add(additional_items,fill_value=0)
 total_items.plot()
 ```
+
 ![时间序列图](../../../../translated_images/zh-CN/timeseries-2.aae51d575c55181c.webp)
 
-> <strong>注意</strong>，这里没有使用简单写法 `total_items+additional_items`。若用简单写法，会得到很多 `NaN`（非数字）值。因为 `additional_items` 序列在某些索引处缺失值，而任何数加 `NaN` 仍为 `NaN`。所以相加时要指定 `fill_value` 参数。
+> <strong>注意</strong> 的是， `items_sold + additional_items` 会产生 `NaN` (<em>非数字</em>) 在……中缺失的日期上 `additional_items`。pandas 会根据日期标签对两个 Series 进行对齐。此处 `fill_value=0` 是合适的，因为没有每周记录意味着额外包装数量为零，而不是销售数量未知。
 
 对时间序列，还可以用不同时间间隔进行<strong>重采样</strong>。例如要计算月均销售量，可以用以下代码：
+
 ```python
-monthly = total_items.resample("1M").mean()
+monthly = total_items.resample("1ME").mean()
 ax = monthly.plot(kind='bar')
 ```
+
 ![月度时间序列平均值](../../../../translated_images/zh-CN/timeseries-3.f3147cbc8c624881.webp)
 
 ### 数据框（DataFrame）
 
 数据框本质上是同一索引的多个序列集合。我们可以把几个序列合并为一个数据框：
+
 ```python
 a = pd.Series(range(1,10))
-b = pd.Series(["I","like","to","play","games","and","will","not","change"],index=range(0,9))
+b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
+
 这会创建如下横向表格：
+
 |     | 0   | 1    | 2   | 3   | 4      | 5   | 6      | 7    | 8    |
 | --- | --- | ---- | --- | --- | ------ | --- | ------ | ---- | ---- |
 | 0   | 1   | 2    | 3   | 4   | 5      | 6   | 7      | 8    | 9    |
 | 1   | I   | like | to  | use | Python | and | Pandas | very | much |
 
 也可以用序列作为列，通过字典指定列名：
+
 ```python
 df = pd.DataFrame({ 'A' : a, 'B' : b })
 ```
+
 生成如下表格：
 
 |     | A   | B      |
@@ -121,9 +140,11 @@ df = pd.DataFrame({ 'A' : a, 'B' : b })
 | 8   | 9   | much   |
 
 <strong>注意</strong>也可以通过转置上表得到这种布局，例如写成
+
 ```python
 df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 ```
+
 这里 `.T` 表示转置操作，即行列转换，`rename` 操作用于重命名列使其匹配上述示例。
 
 以下是我们常用的数据框操作：
@@ -135,17 +156,22 @@ df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 > <strong>注意</strong>：过滤通过布尔序列实现。表达式 `df['A']<5` 返回布尔序列表示每个元素是否满足条件，布尔序列用作索引返回满足条件的行。不能使用普通布尔表达式，比如 `df[df['A']>5 and df['A']<7]` 是错误的。应使用专用的 `&` 运算符，写成 `df[(df['A']>5) & (df['A']<7)]`（括号很重要）。
 
 <strong>创建可计算新列</strong>。可以用直观表达式轻松创建新列：
+
 ```python
 df['DivA'] = df['A']-df['A'].mean() 
 ``` 
+
 示例中计算了列 A 与其均值的差值。实际上是先计算出一个序列，然后赋值为新列。故不能用不支持序列的操作，例如，下面代码是错误写法：
+
 ```python
 # 错误的代码 -> df['ADescr'] = "Low" if df['A'] < 5 else "Hi"
 df['LenB'] = len(df['B']) # <- 错误的结果
 ``` 
+
 该例语法正确，但返回错误结果，因为它将序列 `B` 的长度赋给所有单元格，而不是每个元素的长度。
 
 若计算复杂表达式，可用 `apply` 函数。上述例子可写成：
+
 ```python
 df['LenB'] = df['B'].apply(lambda x : len(x))
 # 或者
@@ -167,20 +193,25 @@ df['LenB'] = df['B'].apply(len)
 | 8   | 9   | much   | 4.0  | 4    |
 
 <strong>基于行号选择行</strong>，可用 `iloc`。比如选择前5行：
+
 ```python
 df.iloc[:5]
 ```
 
 <strong>分组</strong>常用于实现类似 Excel 数据透视表的功能。假设想对每个 `LenB` 值计算列 `A` 的均值，可以用 `LenB` 分组，再调用 `mean`：
+
 ```python
 df.groupby(by='LenB')[['A','DivA']].mean()
 ```
+
 如果要计算均值和组内元素数量，可用更复杂的 `aggregate` 函数：
+
 ```python
 df.groupby(by='LenB') \
  .aggregate({ 'DivA' : len, 'A' : lambda x: x.mean() }) \
  .rename(columns={ 'DivA' : 'Count', 'A' : 'Mean'})
 ```
+
 得到如下表：
 
 | LenB | Count | Mean     |
@@ -193,11 +224,12 @@ df.groupby(by='LenB') \
 
 ### 获取数据
 
+我们已经了解了如何从 Python 对象构建 Series 和 DataFrame。数据也可以来自 CSV 文件。在本课程目录中运行以下命令，加载附带的 honey 数据集：
 
-我们已经看到，从Python对象构建Series和DataFrame是多么简单。然而，数据通常以文本文件或Excel表格的形式出现。幸运的是，Pandas为我们提供了一种简便的方法从磁盘加载数据。例如，读取CSV文件就像这样简单：
 ```python
-df = pd.read_csv('file.csv')
+df = pd.read_csv('../../data/honey.csv')
 ```
+
 我们将在“挑战”部分看到更多加载数据的例子，包括从外部网站抓取数据
 
 
@@ -211,7 +243,7 @@ df = pd.read_csv('file.csv')
 
 ## 🚀 挑战1：分析COVID传播
 
-我们首先关注的问题是COVID-19流行病传播建模。为此，我们将使用约翰霍普金斯大学（[Johns Hopkins University](https://jhu.edu/)）[系统科学与工程中心](https://systems.jhu.edu/)（CSSE）提供的不同国家感染人数数据。数据集可在[此GitHub仓库](https://github.com/CSSEGISandData/COVID-19)找到。
+首先，探索 **历史报告的 COVID-19 病例**, 使用随附的约翰斯·霍普金斯 CSSE 快照，涵盖 **2020年1月22日至6月15日**. 该 [上游仓库](https://github.com/CSSEGISandData/COVID-19) 于2023年3月10日停止每日更新。这些是报告的病例数，并不代表全部感染病例或当前监测情况。笔记本会显示日期范围并读取本地人口查找表，因此默认分析可离线运行。
 
 由于我们想展示如何处理数据，邀请你打开[`notebook-covidspread.ipynb`](notebook-covidspread.ipynb)从头到尾阅读。你也可以执行代码单元，并完成我们在最后留下的挑战。
 
@@ -223,17 +255,17 @@ df = pd.read_csv('file.csv')
 
 虽然数据经常以表格形式出现，但有些情况下我们需要处理较少结构化的数据，例如文本或图像。此时，要应用之前看到的数据处理技术，我们需要以某种方式<strong>提取</strong>结构化数据。这里有几个例子：
 
-* 从文本中提取关键词，并统计关键词出现的频率
-* 使用神经网络提取图像中对象的信息
-* 从视频摄像头画面中获取人物情绪信息
+* 从文本中提取关键词，并查看这些关键词出现的频率
+* 使用神经网络提取图片中对象的信息
+* 提取图像尺寸或对象标签，同时检查权限和不确定性
 
 ## 🚀 挑战2：分析COVID论文
 
-这次挑战我们将继续聚焦COVID疫情主题，处理相关科学论文。CORD-19数据集（[CORD-19 Dataset](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge)）含有超过7000篇（撰写时）关于COVID的论文，提供元数据和摘要（大约一半论文也提供了全文）。
+练习使用八篇 <strong>虚构摘要</strong> ，它们嵌入在笔记本中。这个小型、采用仓库许可证的测试样例，无需大型下载即可让默认练习可复现。它不是真实的生物医学语料库，不能用于支持治疗建议。
 
-使用[Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health/?WT.mc_id=academic-77958-bethanycheum)认知服务分析该数据集的完整示例，见[这篇博客文章](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/)。我们将讨论此分析的简化版本。
+可选的真实数据路径使用历史 [CORD-19 数据集](https://github.com/allenai/cord19)。其最终版本于 **2022年6月2日**, 据其维护者称，索引论文超过一百万篇。请获取 `metadata.csv` 可从官方发布说明或 Kaggle 获取 (可能需要注册)，查看数据集及各篇论文的许可证，并将 `CORD19_METADATA` 设置为本地 CSV 路径。记录来源 URL、发布日期、字节大小和 SHA-256 摘要值。最终完整存档列出的大小为 **18.7 GB**; 避免仅为获取元数据而下载全文。不会自动进行外部下载。
 
-> <strong>注意</strong>：我们不提供数据集副本作为本仓库的一部分。你首先可能需要从[Kaggle上的数据集](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv)下载[`metadata.csv`](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv)文件。使用Kaggle可能需要注册。你也可以从[这里](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html)下载数据集（无需注册），但会包含全文和元数据文件。
+两种路径都需要 `abstract` 和 `publish_time` 列。缺失的摘要会变为空文本；无法解析的日期会被报告并从按日期分析中省略，但不会从所有术语计数中剔除。笔记本统计完整单词的提及次数，并生成一个 **11 × 7 非负共现矩阵**. 共同提及并不能证明某种药物可以治疗某种疾病；否定表述、发表偏倚和发表量的变化都很重要。不会为了让图表更平滑而抹去一月份的计数。
 
 打开[`notebook-papers.ipynb`](notebook-papers.ipynb)从头到尾阅读。你也可以执行代码单元，并完成我们在最后留下的挑战。
 
@@ -243,15 +275,13 @@ df = pd.read_csv('file.csv')
 
 最近，开发了非常强大的AI模型，使我们能够理解图像。有许多任务可以使用预训练神经网络或云服务解决。例子包括：
 
-* <strong>图像分类</strong>，可以帮助你将图像归类到预定义类别之一。你可以使用如[Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum)等服务轻松训练自己的图像分类器
-* <strong>物体检测</strong>，检测图像中的不同物体。像[计算机视觉](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum)服务能够检测许多常见物体，你也可以训练[Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum)模型来检测特定感兴趣物体。
-* <strong>人脸检测</strong>，包括年龄、性别和情绪检测。可以通过[Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum)完成。
+* <strong>图像分类</strong> 将图像分配到预定义类别。
+* <strong>目标检测</strong> 定位物体并预测其类别。
+* <strong>人脸检测</strong> 定位人脸；它不同于识别某个人，也不能确定其情绪、性别认同或年龄。
 
-所有这些云服务都可以通过[Python SDK](https://docs.microsoft.com/samples/azure-samples/cognitive-services-python-sdk-samples/cognitive-services-python-sdk-samples/?WT.mc_id=academic-77958-bethanycheum)调用，从而轻松融入数据探索工作流。
+这些是可选概念，并非配置云服务的必备要求。 [面向初学者的 AI 计算机视觉课程](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/4-ComputerVision) 提供了一条补充性的概念学习路径。本课程保留了经典数据科学内容，并将 Azure Machine Learning 用于后续的云端练习。
 
-这里有一些使用图像数据源探索数据的例子：
-* 在博客文章[如何无代码学习数据科学](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/)中，我们探索Instagram照片，尝试理解什么因素令照片获得更多点赞。我们首先使用[计算机视觉](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum)提取尽可能多的图像信息，然后使用[Azure机器学习AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum)构建可解释模型。
-* 在[面部研究工作坊](https://github.com/CloudAdvocacy/FaceStudies)中，我们使用[Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum)提取活动照片中人物的情绪，以尝试理解什么让人快乐。
+**服务说明 (于 2026 年 12 月审核):** Face API 的 [属性文档](https://learn.microsoft.com/en-us/azure/ai-services/face/concept-face-detection) 指出情绪和性别功能已退役，年龄相关功能受到限制。不要遵循承诺可不受限制地进行推断的旧研讨会。请查看 [当前概述](https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity) 以及 [有限访问政策](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/limited-access-identity) 再考虑使用生物识别服务。识别功能设有资格和审批要求。请取得适当的同意，尽量减少数据保留，并避免根据外表推断他人的内在状态。
 
 ## 结论
 
@@ -262,13 +292,33 @@ df = pd.read_csv('file.csv')
 ## 复习与自学
 
 <strong>书籍</strong>
+
 * [Wes McKinney. Python数据分析：用Pandas、NumPy和IPython进行数据处理](https://www.amazon.com/gp/product/1491957662)
 
 <strong>在线资源</strong>
-* 官方[10分钟学Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html)教程
-* [Pandas可视化文档](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+
+* 官方 [10分钟学会 Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) 教程
+* [Pandas 可视化文档](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+* [面向初学者的机器学习：为回归准备数据](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) 将这些表格和图表与经典预测联系起来；它是补充材料，并非本课程的替代内容。
+
+### 设置和参考结果
+
+使用根目录的 [安装指南](../../INSTALLATION.md) 和依赖项，然后从本课目录运行 Python 笔记本。笔记本不会安装任何软件包。基本分组示例会显式选择数值型 `A` 和 `DivA` 列；分组计数总和为九。 `ME` 是月末重采样频率。COVID 和 synthetic-papers 路径无需联网。
+
+可选的 [R 笔记本](R/notebook.ipynb) 使用 R 内核和 `dplyr`, `ggplot2`, `lubridate`, `xts`, `stringr`，以及 `repr` 包。请从 `R`；它使用生成的数据，且未经 Python 运行验证。请按照 R 环境的说明，在笔记本之外安装 R 依赖项。
+
+在 `Rscript` 以及这六个软件包均已就绪时，请从仓库根目录运行无需安装的验证检查：
+
+```shell
+python 2-Working-With-Data/tests/validate_r.py
+```
+
+运行器仅使用 Python 标准库原样提取每个 R 代码单元，然后调用 `Rscript --vanilla` 并将此笔记本的 `R` 目录设为工作目录。它会检查闰年日期、52 次周日递增、缺失值处理、月均值、组均值/计数，以及五张单页 PDF 图表。可见的 ggplot 表达式会显式打印，以匹配笔记本的显示行为。它绝不会填写练习、安装软件包或编辑笔记本。
+
+制品会存储在 `2-Working-With-Data/tests/artifacts`下 `--output-dir <directory>` ；使用 **BLOCKED** 并以非零状态退出，而非判定为通过。执行超时为 180 秒。无需 R 即可运行结构测试，使用 `python -m unittest discover -s 2-Working-With-Data/tests -p test_r_runner.py -v`，但它们 <strong>并不</strong> 能证明 R 示例可以执行。
 
 **学习Python**
+
 * [通过海龟绘图和分形以有趣方式学习Python](https://github.com/shwars/pycourse)
 * 在[Microsoft Learn](http://learn.microsoft.com/?WT.mc_id=academic-77958-bethanycheum)上的[Python入门学习路径](https://docs.microsoft.com/learn/paths/python-first-steps/?WT.mc_id=academic-77958-bethanycheum)
 

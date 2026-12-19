@@ -1,39 +1,43 @@
 # 可视化比例
 
-|![由 [(@sketchthedocs)](https://sketchthedocs.dev) 绘制的速记图](../../../../../translated_images/zh-CN/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ 素描笔记作者： [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/zh-CN/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|可视化比例 - _速记图由 [@nitya](https://twitter.com/nitya) 绘制_ |
+|可视化比例 - _素描笔记作者： [@nitya](https://twitter.com/nitya)_ |
 
-在本课中，你将使用一个以自然为主题的数据集来可视化比例，例如在关于蘑菇的数据集中有多少种不同类型的真菌。让我们通过一个来自 Audubon 的数据集来探索这些迷人的真菌，该数据集列出了 Agaricus 和 Lepiota 家族中 23 种有鳃蘑菇的详细信息。你将尝试一些有趣的可视化方法，例如：
+在本课中，你将可视化 <strong>比例</strong>: 各类别的计数除以观测总数。Agaricus/Lepiota 蘑菇数据集包含 8,124 个假设样本，共有 23 列。行数并不代表不同物种的数量，也不是对其在自然界中丰度的估计。
+
+这些样本用于学习数据分析，并非用于判断现实中的蘑菇是否安全可食用。你将比较三种展示整体各部分的方法：
 
 - 饼图 🥧
 - 环形图 🍩
 - 华夫图 🧇
 
-> 💡 一个非常有趣的项目 [Charticulator](https://charticulator.com) 由微软研究院开发，提供了一个免费的拖放界面用于数据可视化。在他们的一个教程中也使用了这个蘑菇数据集！因此，你可以同时探索数据并学习这个库：[Charticulator 教程](https://charticulator.com/tutorials/tutorial4.html)。
+> 💡 使用本课中的 ggplot2 示例来探索蘑菇数据集。Microsoft 的 [Charticulator 仓库](https://github.com/microsoft/charticulator) 已归档；其历史教程并非必修或仍在维护的学习路径。
 
-## [课前测验](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+## [课前测验](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
-## 了解你的蘑菇 🍄
+## 认识蘑菇 🍄
 
-蘑菇非常有趣。让我们导入一个数据集来研究它们：
+在本课目录中启动 R，并使用 `ggplot2` 和 `dplyr` 已安装；请参阅 [R 安装与验证指南](../README.md)。这些假设的蘑菇样本用于学习分析，而不是安全鉴别或判断是否可食用。现在来导入数据：
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
-打印出一个表格，其中包含一些适合分析的优秀数据：
 
-| 类别       | 帽型       | 帽表面       | 帽颜色       | 是否有瘀伤 | 气味       | 鳃附着方式       | 鳃间距       | 鳃大小       | 鳃颜色       | 茎形状       | 茎根部       | 环上方茎表面       | 环下方茎表面       | 环上方茎颜色       | 环下方茎颜色       | 面纱类型       | 面纱颜色       | 环数量       | 环类型       | 孢子印颜色       | 种群数量       | 栖息地       |
+打印出一张包含许多有用分析数据的表：
+
+
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| 有毒      | 凸形       | 光滑        | 棕色        | 有瘀伤   | 刺鼻    | 自由            | 紧密        | 狭窄       | 黑色        | 扩大        | 等长        | 光滑                   | 光滑                   | 白色                  | 白色                  | 部分       | 白色       | 一个         | 垂饰       | 黑色             | 分散       | 城市       |
-| 可食用    | 凸形       | 光滑        | 黄色        | 有瘀伤   | 杏仁    | 自由            | 紧密        | 宽广       | 黑色        | 扩大        | 棍状       | 光滑                   | 光滑                   | 白色                  | 白色                  | 部分       | 白色       | 一个         | 垂饰       | 棕色             | 众多       | 草地       |
-| 可食用    | 钟形       | 光滑        | 白色        | 有瘀伤   | 茴香    | 自由            | 紧密        | 宽广       | 棕色        | 扩大        | 棍状       | 光滑                   | 光滑                   | 白色                  | 白色                  | 部分       | 白色       | 一个         | 垂饰       | 棕色             | 众多       | 草地       |
-| 有毒      | 凸形       | 鳞状        | 白色        | 有瘀伤   | 刺鼻    | 自由            | 紧密        | 狭窄       | 棕色        | 扩大        | 等长        | 光滑                   | 光滑                   | 白色                  | 白色                  | 部分       | 白色       | 一个         | 垂饰       | 黑色             | 分散       | 城市       |
-| 可食用    | 凸形       | 光滑        | 绿色        | 无瘀伤   | 无气味  | 自由            | 拥挤        | 宽广       | 黑色        | 锥形        | 等长        | 光滑                   | 光滑                   | 白色                  | 白色                  | 部分       | 白色       | 一个         | 消失       | 棕色             | 丰富       | 草地       |
-| 可食用    | 凸形       | 鳞状        | 黄色        | 有瘀伤   | 杏仁    | 自由            | 紧密        | 宽广       | 棕色        | 扩大        | 棍状        | 光滑                   | 光滑                   | 白色                  | 白色                  | 部分       | 白色       | 一个         | 垂饰       | 黑色             | 众多       | 草地       |
-
-你会立即注意到所有数据都是文本格式。为了在图表中使用这些数据，你需要将其转换。事实上，大部分数据是以对象形式表示的：
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
+      
+这些列用文本描述类别。要绘制比例图，只需统计每个类别中的行数；无需为类别名称随意指定数字。 `names()` 列出列名，而不是它们的数据类型。默认情况下， `read.csv()` 会将列名中的连字符改成点，因此代码使用 `cap.color` 而不是 `cap-color`:
 
 ```r
 names(mushrooms)
@@ -55,7 +59,8 @@ names(mushrooms)
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-将数据中的“类别”列转换为分类：
+
+按 `class` 列分组，然后使用 `n()` 统计每组中的样本数：
 
 ```r
 library(dplyr)
@@ -64,31 +69,38 @@ grouped=mushrooms %>%
   summarise(count=n())
 ```
 
-现在，如果打印出蘑菇数据，你会看到它已经根据有毒/可食用类别分组：
+
+打印新的汇总表 `grouped`；原始行仍保留在 `mushrooms` 中：
 
 ```r
-View(grouped)
+print(grouped)
 ```
 
-| 类别       | 数量       |
+
+| class | count |
 | --------- | --------- |
-| 可食用    | 4208      |
-| 有毒      | 3916      |
+| Edible | 4208 |
+| Poisonous| 3916 |
 
-如果按照此表中呈现的顺序创建类别标签，你可以绘制一个饼图。
 
-## 饼图！
+
+如果按照表格中列出的顺序创建类别标签，就可以绘制饼图。 
+
+## 饼图!
+
+一张 <strong>饼图</strong> 将圆形分成与计数成比例的扇区。两个类别构成由 8,124 个样本组成的整体：51.8% 可食用，48.2% 有毒。请将表格与图表放在一起，避免读者只能根据扇区角度估算数值。
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-瞧，一个饼图展示了根据蘑菇的两种类别的数据比例。在这里，确保标签数组的顺序正确非常重要，因此务必验证标签的构建顺序！
+
+瞧，这张饼图展示了这两类蘑菇数据所占的比例。确保标签顺序正确非常重要，尤其是在这里，因此请务必核实标签数组的构建顺序!
 
 ![饼图](../../../../../translated_images/zh-CN/pie1-wb.685df063673751f4.webp)
 
-## 环形图！
+## 环形图!
 
-环形图是一种更具视觉吸引力的饼图，它在中间有一个空洞。让我们用这种方法查看数据。
+环形图是一种更具视觉吸引力的饼图，中间有一个空洞。让我们用这种方法查看数据。
 
 看看蘑菇生长的各种栖息地：
 
@@ -97,79 +109,90 @@ library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
+
 输出为：
 
-| 栖息地       | 数量       |
+| habitat| count |
 | --------- | --------- |
-| 草地       | 2148      |
-| 树叶       | 832       |
-| 草坪       | 292       |
-| 小径       | 1144      |
-| 城市       | 368       |
-| 废地       | 192       |
-| 木材       | 3148      |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
 
-这里，你将数据按栖息地分组。共有 7 个栖息地，因此使用这些作为环形图的标签：
+
+这里按栖息地对数据进行分组。表中列出了 7 种栖息地，因此将它们用作环形图的标签：
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
 ![环形图](../../../../../translated_images/zh-CN/donut-wb.34e6fb275da9d834.webp)
 
-此代码使用了两个库——ggplot2 和 webr。通过 webr 库的 PieDonut 函数，我们可以轻松创建环形图！
+这段代码只使用 ggplot2：堆叠柱形图在极坐标中变成了圆环。标签和计数都来自同一个栖息地列。
 
-在 R 中，仅使用 ggplot2 库也可以制作环形图。你可以在 [这里](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) 学习更多并尝试自己制作。
+对于七个类别，带标签的水平条形图通常比扇区更容易比较。无论使用哪种图表，都应保留栖息地计数表，以便读者无需依赖颜色也能查看具体数值。
 
-现在你已经知道如何分组数据并将其显示为饼图或环形图，你可以探索其他类型的图表。试试华夫图，这是一种不同的方式来探索数量。
+现在你已经学会了如何对数据分组，并将其绘制为饼图或环形图，可以继续探索其他图表类型。试试华夫图，它是探索数量的另一种方式。
 
-## 华夫图！
+## 华夫图!
 
-“华夫”类型图表是一种以二维方块阵列可视化数量的方式。尝试可视化此数据集中蘑菇帽颜色的不同数量。为此，你需要安装一个辅助库 [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf) 并使用它生成可视化：
+华夫图用方格网格展示比例。我们可以使用已加载的 ggplot2 来构建，无需在分析过程中安装其他软件包。
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
-
-选择数据的一部分进行分组：
+选择数据中的一个部分进行分组：
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-通过创建标签并分组数据来创建华夫图：
+先创建标签，再对数据分组，即可绘制华夫图：
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-使用华夫图，你可以清楚地看到蘑菇数据集中帽颜色的比例。有趣的是，有许多绿色帽子的蘑菇！
+最大余数法先分配整数块，再将剩余方块分配给小数部分最大的类别。1,000 个方块总计为 100%；每个类别与其精确占比的差异小于一个方块。颜色名称与类别对应，而不是依据假定的排序。
 
 ![华夫图](../../../../../translated_images/zh-CN/waffle.aaa75c5337735a6e.webp)
 
-在本课中，你学习了三种可视化比例的方法。首先，你需要将数据分组为类别，然后决定哪种方式最适合显示数据——饼图、环形图或华夫图。所有这些都很有趣，并能让用户快速了解数据集。
+你已经练习了三种展示整体各部分的方法。在选择图表前，请确认类别之间没有重叠，且计数之和等于给定总数。保留精确计数；如果精确比较比展示部分与整体的关系更重要，应使用条形图。
 
 ## 🚀 挑战
 
-尝试在 [Charticulator](https://charticulator.com) 中重新创建这些有趣的图表。
+使用 ggplot2，在饼图和条形图中比较相同类别的计数。保持类别标签和颜色一致，并说明哪种图表更便于比较细微差异。
 
-## [课后测验](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+## [课后测验](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
 ## 复习与自学
 
-有时不容易判断何时使用饼图、环形图或华夫图。以下是一些相关文章：
+有时并不容易判断该使用饼图、环形图还是华夫图。以下是一些关于这一主题的文章：
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -179,11 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-进行一些研究以获取更多关于这个选择的信息。
+请自行查找更多资料，了解这个令人纠结的选择。
 
 ## 作业
 
-[在 Excel 中尝试](assignment.md)
+[在 Excel 中试一试](../../11-visualization-proportions/assignment.md)
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于关键信息，建议使用专业人工翻译。我们对因使用此翻译而产生的任何误解或误读不承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

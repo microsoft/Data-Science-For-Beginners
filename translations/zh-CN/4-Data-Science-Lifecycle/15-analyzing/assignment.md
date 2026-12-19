@@ -1,25 +1,35 @@
-# 探索答案
+# 寻找答案
 
-这是上一节课[作业](../14-Introduction/assignment.md)的延续，我们之前简单浏览了数据集。现在我们将更深入地研究这些数据。
+这是上一课的 [作业](../14-Introduction/assignment.md)，当时我们简要查看了数据集。现在我们将更深入地查看这些数据。
 
-客户想知道的问题是：**纽约市的黄色出租车乘客在冬季还是夏季给司机的小费更多？**
+再来看看客户想了解的问题： **纽约市的黄色出租车乘客在冬季还是夏季给司机的小费更多?**
 
-您的团队目前处于数据科学生命周期的[分析](README.md)阶段，负责对数据集进行探索性数据分析。您已获得一个包含2019年1月和7月200笔出租车交易的笔记本和数据集。
+你的团队处于数据科学生命周期的 [分析](README.md) 阶段，负责对数据集进行探索性数据分析。你们获得了一个笔记本和一个数据集，其中包含 2019 年 1 月和 7 月的 200 笔出租车交易记录。
 
-## 指导说明
+## 说明
 
-在此目录中，有一个[笔记本](../../../../4-Data-Science-Lifecycle/15-analyzing/assignment.ipynb)和来自[出租车与豪华轿车委员会](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets)的数据。有关数据的更多信息，请参考[数据字典](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf)和[用户指南](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf)。
+此目录中有一个 [笔记本](assignment.ipynb) 以及来自 [出租车与豪华轿车委员会](https://docs.microsoft.com/en-us/azure/open-datasets/dataset-taxi-yellow?tabs=azureml-opendatasets)的数据。请参阅 [数据集字典](https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) 和 [用户指南](https://www1.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf) 以了解有关这些数据的更多信息。
 
-使用本课中的一些技术，在笔记本中进行自己的EDA（可以添加单元格），并回答以下问题：
 
-- 数据中还有哪些因素可能会影响小费金额？
-- 哪些列最有可能不需要用来回答客户的问题？
-- 根据目前提供的信息，数据是否显示出任何季节性小费行为的证据？
+使用本课中的一些技术，在笔记本中自行进行探索性数据分析（EDA） (如果愿意，可以添加单元格) 并回答以下问题：
+
+- 数据中的哪些其他因素可能会影响小费金额？
+- 哪些列最有可能不需要用于回答客户的问题？
+- 根据目前提供的信息，这些数据是否似乎能为季节性小费行为提供证据？
+
 
 ## 评分标准
 
-优秀 | 合格 | 需要改进
---- | --- | ---
+| 评估标准 | 优秀 | 达标 | 需要改进 |
+| --- | --- | --- | --- |
+| 可复现的探索 | 笔记本可从此目录运行；检查 200 行数据、日期、缺失值和单位，并记录任何筛选操作。 | 代码可以运行，并包含基本汇总。 | 结果无法复现，或筛选操作没有说明。 |
+| 比较 | 使用汇总统计和带标签的图表比较 1 月和 7 月；区分小费金额与小费比例，并明确处理车费为零的情况。 | 进行带标签的比较，并使用一项合适的汇总统计。 | 比较不兼容的量，或未说明单位。 |
+| 偏差与混杂因素 | 讨论付款类型 (不会记录现金小费)、车费/行程时长以及样本量小且缺乏代表性。 | 说明至少一个相关的混杂因素或抽样限制。 | 将相关性视为季节导致小费变化的证据。 |
+| 回答 | 结合证据并说明不确定性，回答全部三个问题；回答“证据不足”也可以接受。 | 回答这些问题，并提供一些证据。 | 强行得出冬季/夏季的结论，且缺乏依据。 |
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于重要信息，建议使用专业人工翻译。我们不对因使用此翻译而产生的任何误解或误读承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

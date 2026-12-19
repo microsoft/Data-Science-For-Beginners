@@ -1,31 +1,40 @@
-# مصورسازی‌ها
+# بصری‌سازی‌ها
 
-![یک زنبور روی گل اسطوخودوس](../../../translated_images/fa/bee.0aa1d91132b12e3a.webp)  
-> عکس از <a href="https://unsplash.com/@jenna2980?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">جنا لی</a> در <a href="https://unsplash.com/s/photos/bees-in-a-meadow?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![زنبوری روی گل اسطوخودوس](../../../translated_images/fa/bee.0aa1d91132b12e3a.webp)
+> عکس از <a href="https://unsplash.com/@jenna2980?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Jenna Lee</a> در <a href="https://unsplash.com/s/photos/bees-in-a-meadow?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
-مصورسازی داده‌ها یکی از مهم‌ترین وظایف یک دانشمند داده است. تصاویر به اندازه هزار کلمه ارزش دارند و یک مصورسازی می‌تواند به شما کمک کند تا انواع مختلفی از جنبه‌های جالب داده‌هایتان مانند جهش‌ها، نقاط پرت، گروه‌بندی‌ها، تمایلات و موارد دیگر را شناسایی کنید که می‌توانند به شما در درک داستانی که داده‌هایتان می‌خواهند بگویند، کمک کنند.
 
-در این پنج درس، شما داده‌هایی که از طبیعت گرفته شده‌اند را بررسی کرده و با استفاده از تکنیک‌های مختلف، مصورسازی‌های جالب و زیبایی ایجاد خواهید کرد.
+بصری‌سازی داده‌ها یکی از مهم‌ترین کارهای یک دانشمند داده است. تصاویر هزار کلمه ارزش دارند و یک بصری‌سازی می‌تواند به شما کمک کند انواع بخش‌های جالب داده‌هایتان، مانند جهش‌ها، داده‌های پرت، گروه‌بندی‌ها، روندها و موارد دیگر را شناسایی کنید؛ مواردی که می‌توانند به درک داستانی که داده‌هایتان می‌خواهند بیان کنند کمک کنند.
 
-| شماره موضوع | موضوع | درس مرتبط | نویسنده |
+در این پنج درس، داده‌هایی برگرفته از طبیعت را بررسی می‌کنید و با استفاده از تکنیک‌های گوناگون، بصری‌سازی‌هایی جالب و زیبا می‌سازید.
+
+پیش از باز کردن دفترچه‌ها، [محیط پایتون مشترک](../INSTALLATION.md) را آماده کنید (pandas، NumPy، Matplotlib، Seaborn و PyWaffle). هر دفترچه را با پوشهٔ خودش به‌عنوان پوشهٔ کاری اجرا کنید: نمونه‌های README درس از `../../data`استفاده می‌کنند، در حالی که دفترچه‌های مرجع در `solution` از `../../../data`استفاده می‌کنند. دفترچه‌های آغازین که فقط عنوان‌ها را دارند، عمداً تحلیل را به شما واگذار می‌کنند. برای بسته‌های R، پوشه‌های کاری و بررسی‌های اجرا، از [راهنمای راه‌اندازی R](R/README.md).
+
+بررسی‌های متمرکز پایتون را از ریشهٔ مخزن با `python -m unittest discover -s 3-Data-Visualization/tests -v`اجرا کنید. این بررسی‌ها چهار دفترچهٔ مرجع، دفترچهٔ همبستگی و بلوک‌های کد پایتونِ انگلیسی درس‌ها را اجرا می‌کنند، نمودارهای رندرشده را در مسیر نادیده‌گرفته‌شدهٔ `artifacts`ذخیره می‌کنند و نتایج عددی را بررسی می‌کنند. برای تمرین بیشتر در زمینهٔ پیش‌بینی کلاسیک، [یادگیری ماشین برای مبتدیان](https://github.com/microsoft/ML-For-Beginners) مایکروسافت، مهارت‌های اکتشاف دادهٔ شما را گسترش می‌دهد.
+
+| شمارهٔ موضوع | موضوع | درس پیوندشده | نویسنده |
 | :-----------: | :--: | :-----------: | :----: |
-| ۱. | مصورسازی مقادیر | <ul> <li> [پایتون](09-visualization-quantities/README.md)</li>  <li>[R](../../../3-Data-Visualization/R/09-visualization-quantities) </li> </ul>|<ul> <li> [جن لوپر](https://twitter.com/jenlooper)</li><li> [ویدوشی گوپتا](https://github.com/Vidushi-Gupta)</li> <li>[جسلین سوندی](https://github.com/jasleen101010)</li></ul> |
-| ۲. | مصورسازی توزیع‌ها | <ul> <li> [پایتون](10-visualization-distributions/README.md)</li>  <li>[R](../../../3-Data-Visualization/R/10-visualization-distributions) </li> </ul>|<ul> <li> [جن لوپر](https://twitter.com/jenlooper)</li><li> [ویدوشی گوپتا](https://github.com/Vidushi-Gupta)</li> <li>[جسلین سوندی](https://github.com/jasleen101010)</li></ul> |
-| ۳. | مصورسازی نسبت‌ها | <ul> <li> [پایتون](11-visualization-proportions/README.md)</li>  <li>[R](../../../3-Data-Visualization) </li> </ul>|<ul> <li> [جن لوپر](https://twitter.com/jenlooper)</li><li> [ویدوشی گوپتا](https://github.com/Vidushi-Gupta)</li> <li>[جسلین سوندی](https://github.com/jasleen101010)</li></ul> |
-| ۴. | مصورسازی روابط | <ul> <li> [پایتون](12-visualization-relationships/README.md)</li>  <li>[R](../../../3-Data-Visualization) </li> </ul>|<ul> <li> [جن لوپر](https://twitter.com/jenlooper)</li><li> [ویدوشی گوپتا](https://github.com/Vidushi-Gupta)</li> <li>[جسلین سوندی](https://github.com/jasleen101010)</li></ul> |
-| ۵. | ایجاد مصورسازی‌های معنادار | <ul> <li> [پایتون](13-meaningful-visualizations/README.md)</li>  <li>[R](../../../3-Data-Visualization) </li> </ul>|<ul> <li> [جن لوپر](https://twitter.com/jenlooper)</li><li> [ویدوشی گوپتا](https://github.com/Vidushi-Gupta)</li> <li>[جسلین سوندی](https://github.com/jasleen101010)</li></ul> |
+| 1. | بصری‌سازی کمیت‌ها | <ul> <li> [پایتون](09-visualization-quantities/README.md)</li>  <li>[R](../../../3-Data-Visualization/R/09-visualization-quantities) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 2. | بصری‌سازی توزیع | <ul> <li> [پایتون](10-visualization-distributions/README.md)</li>  <li>[R](../../../3-Data-Visualization/R/10-visualization-distributions) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 3. | بصری‌سازی نسبت‌ها | <ul> <li> [پایتون](11-visualization-proportions/README.md)</li>  <li>[R](R/11-visualization-proportions/README.md) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 4. | بصری‌سازی روابط | <ul> <li> [پایتون](12-visualization-relationships/README.md)</li>  <li>[R](R/12-visualization-relationships/README.md) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
+| 5. | ساخت بصری‌سازی‌های معنادار | <ul> <li> [پایتون](13-meaningful-visualizations/README.md)</li>  <li>[R](R/13-meaningful-vizualizations/README.md) </li> </ul>|<ul> <li> [Jen Looper](https://twitter.com/jenlooper)</li><li> [Vidushi Gupta](https://github.com/Vidushi-Gupta)</li> <li>[Jasleen Sondhi](https://github.com/jasleen101010)</li></ul> |
 
-### منابع
+## قدردانی
 
-این درس‌های مصورسازی با 🌸 توسط [جن لوپر](https://twitter.com/jenlooper)، [جسلین سوندی](https://github.com/jasleen101010) و [ویدوشی گوپتا](https://github.com/Vidushi-Gupta) نوشته شده‌اند.
+این درس‌های بصری‌سازی را با 🌸 نوشته‌اند: [Jen Looper](https://twitter.com/jenlooper), [Jasleen Sondhi](https://github.com/jasleen101010) و [Vidushi Gupta](https://github.com/Vidushi-Gupta).
 
-🍯 داده‌های مربوط به تولید عسل در ایالات متحده از پروژه جسیکا لی در [Kaggle](https://www.kaggle.com/jessicali9530/honey-production) گرفته شده است. [داده‌ها](https://usda.library.cornell.edu/concern/publications/rn301137d) از [وزارت کشاورزی ایالات متحده](https://www.nass.usda.gov/About_NASS/index.php) استخراج شده‌اند.
+🍯 داده‌های تولید عسل در ایالات متحده از پروژهٔ Jessica Li در [Kaggle](https://www.kaggle.com/jessicali9530/honey-production). این [داده‌ها](https://usda.library.cornell.edu/concern/publications/rn301137d) از [وزارت کشاورزی ایالات متحده](https://www.nass.usda.gov/About_NASS/index.php).
 
-🍄 داده‌های مربوط به قارچ‌ها نیز از [Kaggle](https://www.kaggle.com/hatterasdunton/mushroom-classification-updated-dataset) که توسط هاتراس دانتون بازبینی شده، گرفته شده است. این مجموعه داده شامل توصیفاتی از نمونه‌های فرضی مربوط به ۲۳ گونه قارچ‌های تیغه‌دار در خانواده آگاریکوس و لپیوتا است. این داده‌ها از کتاب راهنمای میدانی انجمن آدوبون برای قارچ‌های آمریکای شمالی (۱۹۸۱) گرفته شده‌اند. این مجموعه داده در سال ۱۹۸۷ به UCI ML 27 اهدا شد.
+🍄 داده‌های قارچ‌های Agaricus/Lepiota از [Kaggle](https://www.kaggle.com/hatterasdunton/mushroom-classification-updated-dataset)گرفته شده و Hatteras Dunton آن را بازبینی کرده است. این داده‌ها نمونه‌های فرضیِ متناظر با ۲۳ گونه قارچ آبششی را توصیف می‌کنند که بر اساس *راهنمای میدانی انجمن آدوبون برای قارچ‌های آمریکای شمالی* (1981)هستند. مجموعه‌دادهٔ اصلی در سال ۱۹۸۷ به مخزن یادگیری ماشین UCI اهدا شد. این یک تمرین تحلیلی است، نه راهنمای شناسایی قارچ‌های خوراکی.
 
-🦆 داده‌های مربوط به پرندگان مینه‌سوتا از [Kaggle](https://www.kaggle.com/hannahcollins/minnesota-birds) ویکی‌پدیا توسط هانا کالینز استخراج شده است.
+🦆 داده‌های پرندگان مینه‌سوتا از [Kaggle](https://www.kaggle.com/hannahcollins/minnesota-birds) برداشت‌شده از [ویکی‌پدیا](https://en.wikipedia.org/wiki/List_of_birds_of_Minnesota) به‌دست Hannah Collins.
 
-تمام این مجموعه داده‌ها تحت مجوز [CC0: Creative Commons](https://creativecommons.org/publicdomain/zero/1.0/) قرار دارند.
+مجوز همهٔ این مجموعه‌داده‌ها از نوع [CC0: کریتیو کامنز](https://creativecommons.org/publicdomain/zero/1.0/).
 
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، توصیه می‌شود از ترجمه انسانی حرفه‌ای استفاده کنید. ما مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

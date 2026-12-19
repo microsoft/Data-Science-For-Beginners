@@ -1,13 +1,14 @@
 # 测验
 
 这些测验是数据科学课程的课前和课后测验，课程位于 https://aka.ms/datascience-beginners
+
 ## 添加翻译后的测验集
 
-通过在 `assets/translations` 文件夹中创建相匹配的测验结构来添加测验翻译。规范测验位于 `assets/translations/en`中。测验分为多个组。请确保编号与正确的测验部分对应。本课程共有 40 个测验，编号从 0 开始。
+通过在 `src/assets/translations` 文件夹中创建匹配的测验结构来添加测验翻译。规范测验位于 `src/assets/translations/en`。这些测验分为若干组。请确保编号与相应的测验部分一致。本课程共有 40 个测验，编号从 0 开始。
 
 编辑完译文后，请按照以下约定编辑翻译文件夹中的 index.js 文件，以导入所有文件： `en`.
 
-编辑 `index.js` 中的 `assets/translations` 文件，以导入新翻译的文件。
+编辑 `index.js` 文件，在 `src/assets/translations` 中以导入新的翻译文件。
 
 然后，编辑此应用中 `App.vue` 的下拉菜单，以添加你的语言。请确保本地化缩写与该语言的文件夹名称一致。
 
@@ -17,8 +18,9 @@
 
 ## 项目设置
 
-使用 Node.js 22.13.0+ (22.x), 24+ (24.x)，或 26+，并使用 npm。
-在 `quiz-app`:
+使用 Node.js 22.22.2+ (22.x), 24.15.0+ (24.x)，或 26+ 并使用 npm。
+共享交付检查使用 Node.js 22.24.0 运行。
+从以下位置运行这些命令 `quiz-app`:
 
 ```sh
 npm ci
@@ -26,13 +28,15 @@ npm ci
 
 ### 编译并热重载以供开发
 
-```
+```sh
 npm run serve
 ```
 
+打开 Vite 通常打印的地址 `http://localhost:5173`.
+
 ### 编译并压缩以供生产环境使用
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-测试涵盖测验路由、本地化选择、答案反馈和完成状态。
+测试验证全部 40 个英文测验 ID 和答案键，以及每道题的
+答错、/重试和/完成行为、无效 ID 恢复、语言环境选择、
+路由复用和部署基路径。题目会根据每个测验的
+数据推进，而不是依据硬编码的问题数量。完成后会隐藏答案按钮。
 
 ### 自定义配置
 
@@ -60,99 +67,56 @@ npm audit
 不再需要。测验数据仍保存在 `src/assets/translations`中；它会被渲染
 为纯文本，而不会编译为 vue-i18n 消息模板。
 
-默认公共基路径为 `/`。若要部署到子路径，请运行
+默认公共基路径为 `/`。对于子路径部署，请运行
 `npm run build -- --base=/quizzes/` (或 `npm run serve -- --base=/quizzes/`
-用于本地开发)。路由历史记录和资源 URL 使用相同的基路径。
-将主机配置为提供 `index.html` ，以支持诸如 `/quiz/0`;
-这样的历史路由；若部署到子路径，也请将此回退规则限定在该子路径内。
-现有的 `public/routes.json` 和网站图标会原样复制到 `dist` 。
-部署 `dist`，而不是源文件夹。受版本控制的 `dist` 文件会重新生成
-，依赖项或源代码变更后请重新构建。 `npm run build`。现有的不完整
+用于本地开发)。路由器历史记录和资源 URL 使用相同的基路径。
+将主机配置为提供 `index.html` 用于诸如 `/quiz/0`;
+这样的历史路由；对于子路径部署，也应将此回退限定在该子路径范围内。
+`public/staticwebapp.config.json` 提供根部署的 Azure Static
+Web Apps 历史回退；资源文件不在其中，因此缺失的文件会返回 404。
+对于子路径部署，将主机回退更改为 `/quizzes/index.html`.
+已弃用的 `routes.json` 配置不会被使用。
+部署 `dist`，而不是源文件夹。受跟踪的 `dist` 文件会重新生成
+使用 `npm run build`；依赖项或源代码更改后请重新构建。
 
-`?loc=en`, `?loc=es`翻译仍受支持。未知或重复的本地化参数将回退为英语。 `?loc=fr` 主页和测验链接会保留所选本地化设置。
-感谢原版测验应用的作者：
-致谢：感谢这个测验应用的原始版本：
+`?loc=en`, `?loc=es`，且现有的部分 `?loc=fr` 翻译仍然
+受支持。未知或重复的区域设置参数会回退到英语。
+首页和测验链接会保留所选语言区域。
+无效的测验 ID 会显示恢复链接，而不是空测验卡片。
+
+从仓库根目录， `npm run test:browser` 构建隔离的生产
+副本，用于 `/` 和 `/quizzes/`，在 Chromium 中测试直接加载和重新加载，然后
+检查 Docsify 侧边栏和本地图片。它会删除其构建副本，并
+即使失败也会停止本地服务器；它绝不会替换已跟踪的 `dist` 文件。
+Docsify 部分需要能够访问固定版本的 CDN 资源，位于 `index.html`.
 
 致谢：感谢这个测验应用的原始版本： https://github.com/arpan45/simple-quiz-vue
 
 ## 部署到 Azure
 
-以下是帮助你入门的分步指南：
+Azure 部署是可选的；课程内容和本地测验不需要
+付费云资源。请先查看所选计划、权限和费用。
 
-1. 派生 GitHub 仓库
-确保静态 Web 应用代码位于你的 GitHub 仓库中。请派生此仓库。
+请按照当前的 [Azure Static Web Apps 快速入门](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+连接由你控制的存储库。为此应用使用以下构建设置：
 
-2. 创建 Azure Static Web App
-- 创建 [Azure 帐户](http://azure.microsoft.com)
-- 前往 [Azure 门户](https://portal.azure.com) 
-- 点击“创建资源”，然后搜索“Static Web App”。
-- 点击“创建”。
+| 设置 | 值 |
+| --- | --- |
+| 应用位置 | `quiz-app` |
+| API 位置 | 留空；此测验应用没有 API |
+| 输出位置 | `dist` |
+| 构建命令 | `npm run build` |
 
-3. 配置 Static Web App
-- 基本信息：订阅：选择你的 Azure 订阅。
-- 资源组：新建资源组或使用现有资源组。
-- 名称：为你的静态 Web 应用指定名称。
-- 区域：选择距离用户最近的区域。
+请检查为你的部署生成的工作流，而不是复制旧的
+工作流模板。将部署凭据保存在 GitHub Actions secrets 中，绝不要
+放在源文件或笔记本输出中。请使用上文所述的受支持 Node.js 版本
+，并安装依赖项，命令为 `npm ci`.
 
-- #### 部署详细信息：
-- 源：选择“GitHub”。
-- GitHub 帐户：授权 Azure 访问你的 GitHub 帐户。
-- 组织：选择你的 GitHub 组织。
-- 存储库：选择包含静态 Web 应用的仓库。
-- 分支：选择要从中部署的分支。
-
-- #### 生成详细信息：
-- 生成预设：选择应用所使用的框架 (例如 React、Angular、Vue 等。).
-- 应用位置：指定包含应用代码的文件夹 (例如 / 如果它位于根目录).
-- API 位置：如果有 API，请指定其位置 (可选).
-- 输出位置：指定生成构建输出的文件夹 (例如 build 或 dist).
-
-4. 检查并创建
-检查设置并点击“创建”。Azure 将设置所需资源，并在你的仓库中创建 GitHub Actions 工作流。
-
-5. GitHub Actions 工作流
-Azure 会自动在你的仓库中创建一个 GitHub Actions 工作流文件 (.github/workflows/azure-static-web-apps-<name>.yml)。此工作流将负责构建和部署流程。
-
-6. 监视部署
-前往 GitHub 仓库中的“Actions”选项卡。
-你应该会看到一个正在运行的工作流。此工作流会将你的静态 Web 应用构建并部署到 Azure。
-工作流完成后，你的应用就会在提供的 Azure URL 上线。
-
-### 工作流文件示例
-
-以下是 GitHub Actions 工作流文件的示例：
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### 更多资源
-- [Azure Static Web Apps 文档](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actions 文档](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+构建会将 `public/staticwebapp.config.json` 复制到 `dist`。请参阅当前的
+[配置参考文档](https://learn.microsoft.com/azure/static-web-apps/configuration)
+以了解导航回退和子路径部署。部署后，打开并
+重新加载直接测验 URL，例如 `/quiz/0?loc=en`；确认缺失的资源 URL
+返回 404，而不是 HTML 入口点。
 
 ---
 
