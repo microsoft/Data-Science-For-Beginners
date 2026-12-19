@@ -1,32 +1,35 @@
-# Visualisierung von Beziehungen: Alles über Honig 🍯
+# Beziehungen visualisieren: Alles über Honig 🍯
 
 |![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/de/12-Visualizing-Relationships.4466f9bd260f03dd.webp)|
 |:---:|
-|Visualisierung von Beziehungen - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
+|Beziehungen visualisieren – _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 
-Im Einklang mit dem naturbezogenen Fokus unserer Forschung wollen wir interessante Visualisierungen entdecken, um die Beziehungen zwischen verschiedenen Honigsorten darzustellen, basierend auf einem Datensatz des [United States Department of Agriculture](https://www.nass.usda.gov/About_NASS/index.php).
+Setzen Sie unsere naturbezogenen Beispiele fort und untersuchen Sie anhand eines Datensatzes, der auf Daten des [Landwirtschaftsministeriums der Vereinigten Staaten](https://www.nass.usda.gov/About_NASS/index.php)basiert, die Beziehungen zwischen Honigproduktion, Anzahl der Bienenvölker, Ertrag und Preis. Die Zeilen beschreiben Bundesstaaten und Jahre, keine Honigsorten.
 
-Dieser Datensatz mit etwa 600 Einträgen zeigt die Honigproduktion in vielen US-Bundesstaaten. So kann man beispielsweise die Anzahl der Bienenvölker, den Ertrag pro Volk, die Gesamtproduktion, die Lagerbestände, den Preis pro Pfund und den Wert des produzierten Honigs in einem bestimmten Bundesstaat von 1998 bis 2012 betrachten, wobei jede Zeile ein Jahr pro Bundesstaat repräsentiert.
+Der Datensatz umfasst 626 Beobachtungen von meldenden Bundesstaaten/und Jahren von 1998 bis 2012. Die Spalten enthalten die Anzahl der Bienenvölker, den Ertrag pro Bienenvolk, die Gesamtproduktion, die Lagerbestände, den Preis pro Pfund und den Produktionswert. Nicht jeder Bundesstaat ist in jedem Jahr vertreten.
 
-Es könnte interessant sein, die Beziehung zwischen der jährlichen Produktion eines Bundesstaates und beispielsweise dem Honigpreis in diesem Bundesstaat zu visualisieren. Alternativ könnte man die Beziehung zwischen den Erträgen pro Volk in verschiedenen Bundesstaaten darstellen. Dieser Zeitraum umfasst das verheerende Phänomen des 'CCD' oder 'Colony Collapse Disorder', das erstmals 2006 beobachtet wurde (http://npic.orst.edu/envir/ccd.html), was diesen Datensatz besonders bedeutsam macht. 🐝
+Sie können untersuchen, wie sich Produktion und Preis innerhalb eines Bundesstaats verändern, oder den Ertrag pro Bienenvolk zwischen Bundesstaaten vergleichen. Der Zeitraum überschneidet sich mit Berichten über die [Koloniekollapsstörung](https://npic.orst.edu/envir/ccd.html), doch dieser Datensatz enthält keine direkten Messwerte zu dieser Störung, zu Krankheiten oder zur Gesundheit einzelner Bienen.
 
-## [Quiz vor der Lektion](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/22)
+## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ds/quiz/22)
 
-In dieser Lektion kannst du ggplot2 verwenden, eine Bibliothek, die du bereits kennst, um Beziehungen zwischen Variablen zu visualisieren. Besonders interessant ist die Verwendung der `geom_point`- und `qplot`-Funktionen von ggplot2, die Streu- und Linienplots ermöglichen, um schnell '[statistische Beziehungen](https://ggplot2.tidyverse.org/)' darzustellen. Diese helfen Datenwissenschaftler:innen, besser zu verstehen, wie Variablen miteinander in Beziehung stehen.
+Verwenden Sie `geom_point()` und `geom_line()` von ggplot2, um [statistische Zusammenhänge](https://ggplot2.tidyverse.org/)zu untersuchen. Beginnen Sie mit einzelnen Beobachtungen und fassen Sie anschließend die für eine Jahreslinie benötigten Werte ausdrücklich zusammen.
 
 ## Streudiagramme
 
-Verwende ein Streudiagramm, um zu zeigen, wie sich der Honigpreis Jahr für Jahr in den einzelnen Bundesstaaten entwickelt hat. Mit ggplot2 kannst du mithilfe von `ggplot` und `geom_point` die Daten der Bundesstaaten gruppieren und Datenpunkte für sowohl kategoriale als auch numerische Daten anzeigen.
+Zeigen Sie mit einem Streudiagramm, wie sich der Honigpreis von Jahr zu Jahr und je Bundesstaat entwickelt hat. ggplot2 gruppiert die Daten der Bundesstaaten mithilfe von `ggplot` und `geom_point`praktischerweise und stellt Datenpunkte für kategorische und numerische Daten dar. 
 
-Beginnen wir mit dem Import der Daten und Seaborn:
+Beginnen wir mit dem Import der Daten:
+
+Starten Sie R im Verzeichnis dieser Lektion; `ggplot2` muss bereits installiert sein. Eine Anleitung finden Sie im [Leitfaden zur Einrichtung und Überprüfung von R](../README.md). Die 626 Beobachtungen umfassen 44 meldende Bundesstaaten im Zeitraum 1998–2012, wobei die Datenabdeckung je nach Jahr variiert. Die Produktion wird in Pfund, der Ertrag in Pfund pro Bienenvolk und die Preise in nominalen US-Dollar pro Pfund angegeben (nicht inflationsbereinigt). Dieser historische Datensatz kann weder Ursachen für Veränderungen der Bienengesundheit belegen noch die aktuelle Lage beschreiben.
 
 ```r
-honey=read.csv('../../data/honey.csv')
+honey=read.csv('../../../data/honey.csv')
 head(honey)
 ```
-Du wirst feststellen, dass die Honigdaten mehrere interessante Spalten enthalten, darunter Jahr und Preis pro Pfund. Lass uns diese Daten, gruppiert nach US-Bundesstaaten, erkunden:
 
-| state | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
+Sie sehen, dass die Honigdaten mehrere interessante Spalten enthalten, darunter Jahr und Preis pro Pfund. Untersuchen wir diese Daten, gruppiert nach US-Bundesstaat:
+
+| Bundesstaat | numcol | yieldpercol | totalprod | stocks   | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | -------- | ---------- | --------- | ---- |
 | AL    | 16000  | 71          | 1136000   | 159000   | 0.72       | 818000    | 1998 |
 | AZ    | 55000  | 60          | 3300000   | 1485000  | 0.64       | 2112000   | 1998 |
@@ -35,28 +38,31 @@ Du wirst feststellen, dass die Honigdaten mehrere interessante Spalten enthalten
 | CO    | 27000  | 72          | 1944000   | 1594000  | 0.7        | 1361000   | 1998 |
 | FL    | 230000 | 98          |22540000   | 4508000  | 0.64       | 14426000  | 1998 |
 
-Erstelle ein einfaches Streudiagramm, um die Beziehung zwischen dem Preis pro Pfund Honig und seinem Herkunftsbundesstaat darzustellen. Mache die `y`-Achse hoch genug, um alle Bundesstaaten anzuzeigen:
+
+Erstellen Sie ein einfaches Streudiagramm, um den Zusammenhang zwischen dem Preis pro Pfund Honig und dem US-Bundesstaat seiner Herkunft darzustellen. Machen Sie die `y` Achse hoch genug, damit alle Bundesstaaten angezeigt werden:
 
 ```r
 library(ggplot2)
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(colour = "blue")
 ```
-![scatterplot 1](../../../../../translated_images/de/scatter1.86b8900674d88b26.webp)
 
-Zeige nun dieselben Daten mit einem honigfarbenen Farbschema, um zu verdeutlichen, wie sich der Preis im Laufe der Jahre entwickelt hat. Dies kannst du erreichen, indem du den Parameter 'scale_color_gradientn' hinzufügst, um die Veränderung Jahr für Jahr darzustellen:
+![Streudiagramm 1](../../../../../translated_images/de/scatter1.86b8900674d88b26.webp)
 
-> ✅ Erfahre mehr über [scale_color_gradientn](https://www.rdocumentation.org/packages/ggplot2/versions/0.9.1/topics/scale_colour_gradientn) – probiere ein schönes Regenbogen-Farbschema aus!
+Ordnen Sie nun das Jahr einer kontinuierlichen Farbskala zu, um zu zeigen, wann die einzelnen Beobachtungen erfasst wurden:
+
+> ✅ Erfahren Sie mehr über die wahrnehmungsbezogen gleichmäßigen [Viridis-Farbskalen](https://ggplot2.tidyverse.org/reference/scale_viridis.html), die auch bei verbreiteten Formen von Farbsehschwäche gut funktionieren.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state, color=year)) +
-  geom_point()+scale_color_gradientn(colours = colorspace::heat_hcl(7))
+  geom_point()+scale_color_viridis_c(name="Year")
 ```
-![scatterplot 2](../../../../../translated_images/de/scatter2.4d1cbc693bad20e2.webp)
 
-Mit dieser Farbänderung kannst du deutlich erkennen, dass es im Laufe der Jahre eine starke Preissteigerung pro Pfund Honig gibt. Wenn du beispielsweise einen bestimmten Bundesstaat wie Arizona betrachtest, kannst du ein Muster von Preissteigerungen Jahr für Jahr erkennen, mit wenigen Ausnahmen:
+![Streudiagramm 2](../../../../../translated_images/de/scatter2.4d1cbc693bad20e2.webp)
 
-| state | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
+Prüfen Sie die tatsächlichen Werte eines Bundesstaats, statt sich nur auf die Farben zu verlassen. Arizonas nominaler Preis ist am Ende des Zeitraums höher als zu Beginn, steigt aber nicht jedes Jahr. Lassen Sie die Tabelle neben dem Diagramm stehen, damit sich die exakten Werte auf zugängliche Weise ablesen lassen:
+
+| Bundesstaat | numcol | yieldpercol | totalprod | stocks  | priceperlb | prodvalue | year |
 | ----- | ------ | ----------- | --------- | ------- | ---------- | --------- | ---- |
 | AZ    | 55000  | 60          | 3300000   | 1485000 | 0.64       | 2112000   | 1998 |
 | AZ    | 52000  | 62          | 3224000   | 1548000 | 0.62       | 1999000   | 1999 |
@@ -74,93 +80,114 @@ Mit dieser Farbänderung kannst du deutlich erkennen, dass es im Laufe der Jahre
 | AZ    | 23000  | 53          | 1219000   | 427000  | 1.55       | 1889000   | 2011 |
 | AZ    | 22000  | 46          | 1012000   | 253000  | 1.79       | 1811000   | 2012 |
 
-Eine andere Möglichkeit, diese Entwicklung darzustellen, ist die Verwendung der Größe anstelle von Farben. Für farbenblinde Nutzer:innen könnte dies eine bessere Option sein. Bearbeite deine Visualisierung so, dass die Preissteigerung durch eine Zunahme des Punktumfangs dargestellt wird:
+
+Eine weitere Möglichkeit, das Jahr darzustellen, ist die Punktgröße. Größere Punkte stehen für spätere Jahre, nicht für höhere Preise; die horizontale Position zeigt weiterhin den Preis. Lassen Sie die Größenlegende eingeblendet, damit diese Zuordnungen unterscheidbar bleiben.
 
 ```r
 ggplot(honey, aes(x = priceperlb, y = state)) +
   geom_point(aes(size = year),colour = "blue") +
   scale_size_continuous(range = c(0.25, 3))
 ```
-Du kannst sehen, dass die Größe der Punkte allmählich zunimmt.
 
-![scatterplot 3](../../../../../translated_images/de/scatter3.722d21e6f20b3ea2.webp)
+Sie sehen, wie die Punkte allmählich größer werden.
 
-Ist dies ein einfacher Fall von Angebot und Nachfrage? Aufgrund von Faktoren wie Klimawandel und dem Zusammenbruch von Bienenvölkern – gibt es Jahr für Jahr weniger Honig zu kaufen, und daher steigen die Preise?
+![Streudiagramm 3](../../../../../translated_images/de/scatter3.722d21e6f20b3ea2.webp)
 
-Um eine Korrelation zwischen einigen Variablen in diesem Datensatz zu entdecken, lass uns einige Liniendiagramme untersuchen.
+Könnten Veränderungen der Produktion die Preismuster erklären? Das ist eine Frage, die es zu untersuchen gilt, keine Schlussfolgerung. Anhand dieser Daten allein lassen sich weder Angebot, Nachfrage, Inflation, Änderungen der Datenerfassung noch Umwelteinflüsse voneinander trennen. Vergleichen Sie zunächst die jährlichen Zusammenfassungen.
 
 ## Liniendiagramme
 
-Frage: Gibt es einen klaren Anstieg des Preises pro Pfund Honig Jahr für Jahr? Dies lässt sich am einfachsten durch ein einzelnes Liniendiagramm herausfinden:
+Frage: Ist ein deutlicher jährlicher Anstieg des Honigpreises pro Pfund zu erkennen? Das lässt sich am einfachsten mit einem einzigen Liniendiagramm herausfinden:
 
 ```r
-qplot(honey$year,honey$priceperlb, geom='smooth', span =0.5, xlab = "year",ylab = "priceperlb")
-```
-Antwort: Ja, mit einigen Ausnahmen um das Jahr 2003:
-
-![line chart 1](../../../../../translated_images/de/line1.299b576fbb2a59e6.webp)
-
-Frage: Gab es im Jahr 2003 auch einen Anstieg des Honigangebots? Was ist, wenn du die Gesamtproduktion Jahr für Jahr betrachtest?
-
-```python
-qplot(honey$year,honey$totalprod, geom='smooth', span =0.5, xlab = "year",ylab = "totalprod")
+annual <- aggregate(cbind(totalprod, numcol) ~ year, honey, sum)
+prices <- aggregate(priceperlb ~ year, honey, mean)
+annual <- merge(annual, prices, by="year")
+annual$yieldpercol <- annual$totalprod / annual$numcol
+ggplot(annual, aes(year, priceperlb)) +
+  geom_line() + labs(x="Year", y="Mean state price (USD/lb)")
 ```
 
-![line chart 2](../../../../../translated_images/de/line2.3b18fcda7176ceba.webp)
+`priceperlb` ist der ungewichtete Mittelwert der von den meldenden Bundesstaaten angegebenen Preise, kein gewichteter landesweiter Preis. `totalprod` und `numcol` sind die von den meldenden Bundesstaaten angegebenen Gesamtwerte; `yieldpercol` ist die Gesamtproduktion geteilt durch die Gesamtzahl der Bienenvölker. `geom_line()` verbindet diese ausdrücklich berechneten Jahreszusammenfassungen, ohne Glättung oder Konfidenzband. Ein Intervall um die Mittelwerte der Bundesstaaten würde die Unsicherheit eines landesweiten Gesamtwerts nicht messen.
 
-Antwort: Nicht wirklich. Wenn du die Gesamtproduktion betrachtest, scheint sie in diesem Jahr tatsächlich gestiegen zu sein, obwohl die Honigproduktion im Allgemeinen in diesen Jahren rückläufig ist.
+Der mittlere Preis je Bundesstaat steigt über den gesamten Zeitraum im Allgemeinen, aber nicht jedes Jahr. Beispielsweise steigt er von ungefähr $1.37/lb im Jahr 2002 auf $1.49/lb im Jahr 2003 und fällt dann auf $1.28/lb im Jahr 2004. Auch die Anzahl der meldenden Bundesstaaten ändert sich 2004 von 44 auf 41.
 
-Frage: Was könnte in diesem Fall den Preisanstieg für Honig um das Jahr 2003 verursacht haben?
+![Liniendiagramm 1](../../../../../translated_images/de/line1.299b576fbb2a59e6.webp)
 
-Um dies herauszufinden, kannst du ein Facet Grid untersuchen.
-
-## Facet Grids
-
-Facet Grids nehmen eine Facette deines Datensatzes (in unserem Fall kannst du 'Jahr' wählen, um zu vermeiden, dass zu viele Facetten erstellt werden). Seaborn kann dann für jede dieser Facetten deiner gewählten x- und y-Koordinaten ein Diagramm erstellen, um den Vergleich zu erleichtern. Fällt das Jahr 2003 in diesem Vergleich auf?
-
-Erstelle ein Facet Grid, indem du `facet_wrap` wie in der [ggplot2-Dokumentation](https://ggplot2.tidyverse.org/reference/facet_wrap.html) empfohlen verwendest.
+Ist die Honigproduktion der meldenden Bundesstaaten von 2002 bis 2003 gestiegen oder gesunken? Vergleichen Sie die Jahresgesamtwerte:
 
 ```r
-ggplot(honey, aes(x=yieldpercol, y = numcol,group = 1)) + 
-  geom_line() + facet_wrap(vars(year))
+ggplot(annual, aes(year, totalprod)) +
+  geom_line() + labs(x="Year", y="Reporting-state production (lb)")
 ```
-In dieser Visualisierung kannst du den Ertrag pro Volk und die Anzahl der Völker Jahr für Jahr nebeneinander vergleichen, wobei die Wrap-Einstellung auf 3 Spalten gesetzt ist:
 
-![facet grid](../../../../../translated_images/de/facet.491ad90d61c2a7cc.webp)
+![Liniendiagramm 2](../../../../../translated_images/de/line2.3b18fcda7176ceba.webp)
 
-Für diesen Datensatz fällt nichts Besonderes in Bezug auf die Anzahl der Völker und deren Ertrag Jahr für Jahr und Bundesstaat für Bundesstaat auf. Gibt es eine andere Möglichkeit, eine Korrelation zwischen diesen beiden Variablen zu finden?
+Die Produktion steigt von 171.265.000 lb im Jahr 2002 auf 181.372.000 lb im Jahr 2003; in beiden Jahren meldeten 44 Bundesstaaten Daten. Sowohl die Produktion als auch der mittlere Preis der Bundesstaaten stiegen in diesem Zeitraum. Eine einfache Erklärung nach dem Muster „weniger Produktion bedeutet höheren Preis“ beschreibt diesen Vergleich nicht.
 
-## Dual-Line-Plots
+Dieser Vergleich zeigt nicht, wodurch die Preisänderung verursacht wurde. Untersuchen Sie als Nächstes die Beobachtungen auf Ebene der Bundesstaaten, um zu sehen, welche Muster in den Jahresgesamtwerten verborgen bleiben.
 
-Versuche ein Mehrlinien-Diagramm, indem du zwei Liniendiagramme übereinander legst, mit R's `par`- und `plot`-Funktion. Wir werden das Jahr auf der x-Achse darstellen und zwei y-Achsen anzeigen. Zeige den Ertrag pro Volk und die Anzahl der Völker übereinander:
+## Facettengitter
+
+Ein **Facettengitter** wiederholt dasselbe Diagramm in separaten Feldern für Gruppen von Beobachtungen (hier: ein Jahr pro Feld). Verwenden Sie dieselben Achsenvariablen und Skalen, um Vergleiche zu erleichtern. ggplot2 stellt jede Beobachtung eines Bundesstaats/und Jahres als Punkt dar. Verbinden Sie unterschiedliche Bundesstaaten nicht mit einer Linie, da es entlang dieser Achse keine natürliche Reihenfolge gibt.
+
+Erstellen Sie ein Facettengitter mit `facet_wrap` wie in der [Dokumentation von ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html). 
 
 ```r
-par(mar = c(5, 4, 4, 4) + 0.3)              
-plot(honey$year, honey$numcol, pch = 16, col = 2,type="l")              
-par(new = TRUE)                             
-plot(honey$year, honey$yieldpercol, pch = 17, col = 3,              
-     axes = FALSE, xlab = "", ylab = "",type="l")
-axis(side = 4, at = pretty(range(y2)))      
-mtext("colony yield", side = 4, line = 3)   
+ggplot(honey, aes(x=yieldpercol, y=numcol)) +
+  geom_point() + facet_wrap(vars(year), ncol=3) +
+  labs(x="Yield per colony (lb)", y="Number of colonies")
 ```
-![superimposed plots](../../../../../translated_images/de/dual-line.fc4665f360a54018.webp)
 
-Auch wenn nichts um das Jahr 2003 ins Auge springt, können wir diese Lektion mit einer etwas erfreulicheren Note beenden: Während die Gesamtzahl der Bienenvölker insgesamt abnimmt, stabilisiert sich die Anzahl der Völker, auch wenn ihr Ertrag pro Volk sinkt.
+empfohlen. In dieser Visualisierung können Sie den Ertrag pro Bienenvolk und die Anzahl der Bienenvölker Jahr für Jahr nebeneinander vergleichen; die Spalten sind dabei auf eine Umbruchbreite von 3 eingestellt:
 
-Go, bees, go!
+![Facettengitter](../../../../../translated_images/de/facet.491ad90d61c2a7cc.webp)
+
+Achten Sie auf Bundesstaaten mit ungewöhnlich vielen Bienenvölkern oder hohen Erträgen und prüfen Sie interessante Punkte anhand der Tabelle. Ähnlich aussehende Felder beweisen nicht, dass die Bedingungen unverändert geblieben sind.
+
+## Diagramme mit zwei Linienachsen
+
+Ein **Liniendiagramm mit zwei y-Achsen** verwendet eine gemeinsame horizontale Achse, weist aber jeder Datenreihe eine eigene vertikale Skala zu. Mit `par()` und `plot()` in R lassen sich die Gesamtzahl der Bienenvölker und der Ertrag pro Bienenvolk vergleichen, obwohl sie unterschiedliche Einheiten haben. Lesen Sie jede Linie anhand ihrer eigenen beschrifteten Achse ab:
+
+
+```r
+old_par <- par(mar=c(5, 4, 4, 4) + 0.3)
+plot(annual$year, annual$numcol, col="blue", type="l",
+     xlab="Year", ylab="Reporting-state colonies")
+par(new=TRUE)
+plot(annual$year, annual$yieldpercol, col="red", type="l",
+     axes=FALSE, xlab="", ylab="")
+axis(side=4, at=pretty(range(annual$yieldpercol)))
+mtext("Colony-weighted yield (lb)", side=4, line=3)
+legend("topright", c("Total colonies", "Weighted yield"), col=c("blue", "red"), lty=1)
+par(old_par)
+```
+
+![überlagerte Diagramme](../../../../../translated_images/de/dual-line.fc4665f360a54018.webp)
+
+Bei Diagrammen mit zwei Achsen werden die Skalen unabhängig voneinander gewählt; ihre Schnittpunkte bedeuten weder gleiche Werte noch einen ursächlichen Zusammenhang. Versuchen Sie stattdessen, zwei Diagramme vertikal auszurichten. Die historischen Abbildungen oben stammen aus der Zeit vor den ausdrücklich berechneten Gesamtwerten und den Streudiagrammen mit Facetten. Interpretieren Sie den aktuellen Code, den Zeitraum 1998–2012 und die wechselnde Abdeckung durch meldende Bundesstaaten – nicht die heutige Bienengesundheit.
+
+Los geht’s, Bienen!!
 
 🐝❤️
+
 ## 🚀 Herausforderung
 
-In dieser Lektion hast du mehr über die Verwendung von Streudiagrammen und Liniengittern, einschließlich Facet Grids, gelernt. Fordere dich selbst heraus, ein Facet Grid mit einem anderen Datensatz zu erstellen, vielleicht einem, den du in früheren Lektionen verwendet hast. Beachte, wie lange sie zur Erstellung benötigen und wie du darauf achten musst, wie viele Gitter du mit diesen Techniken zeichnen möchtest.
-## [Quiz nach der Lektion](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/23)
+In dieser Lektion haben Sie weitere Einsatzmöglichkeiten von Streudiagrammen und Liniendiagrammen kennengelernt, darunter Facettengitter. Fordern Sie sich selbst heraus und erstellen Sie ein Facettengitter mit einem anderen Datensatz, vielleicht einem, den Sie vor diesen Lektionen verwendet haben. Achten Sie darauf, wie lange die Erstellung dauert und wie sorgfältig Sie überlegen müssen, wie viele Felder Sie mit diesen Techniken zeichnen sollten.
 
-## Rückblick & Selbststudium
+## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ds/quiz/23)
 
-Liniendiagramme können einfach oder recht komplex sein. Lies ein wenig in der [ggplot2-Dokumentation](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) über die verschiedenen Möglichkeiten, wie du sie erstellen kannst. Versuche, die in dieser Lektion erstellten Liniendiagramme mit anderen in der Dokumentation aufgeführten Methoden zu verbessern.
+## Wiederholung und Selbststudium
+
+Liniendiagramme können einfach oder ziemlich komplex sein. Lesen Sie ein wenig in der [Dokumentation von ggplot2](https://ggplot2.tidyverse.org/reference/geom_path.html#:~:text=geom_line()%20connects%20them%20in,which%20cases%20are%20connected%20together) über die verschiedenen Möglichkeiten, sie zu erstellen. Versuchen Sie, die in dieser Lektion erstellten Liniendiagramme mit weiteren in der Dokumentation aufgeführten Methoden zu erweitern.
+
 ## Aufgabe
 
-[Tauche in den Bienenstock ein](assignment.md)
+[Tauchen Sie in den Bienenstock ein](../../12-visualization-relationships/assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

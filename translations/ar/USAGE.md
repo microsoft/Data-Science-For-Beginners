@@ -1,41 +1,41 @@
 # دليل الاستخدام
 
-يوفر هذا الدليل أمثلة ومسارات عمل شائعة لاستخدام منهج "علم البيانات للمبتدئين".
+يقدم هذا الدليل أمثلة وسير عمل شائعة لاستخدام منهج علوم البيانات للمبتدئين.
 
 ## جدول المحتويات
 
-- [كيفية استخدام هذا المنهج](../..)
-- [العمل مع الدروس](../..)
-- [العمل مع دفاتر Jupyter](../..)
-- [استخدام تطبيق الاختبارات](../..)
-- [مسارات العمل الشائعة](../..)
-- [نصائح للمتعلمين ذاتيًا](../..)
-- [نصائح للمعلمين](../..)
+- [كيفية استخدام هذا المنهج](#how-to-use-this-curriculum)
+- [العمل مع الدروس](#working-with-lessons)
+- [العمل مع دفاتر Jupyter](#working-with-jupyter-notebooks)
+- [استخدام تطبيق الاختبارات](#using-the-quiz-application)
+- [سير العمل الشائعة](#common-workflows)
+- [نصائح للمتعلمين ذاتيًا](#tips-for-self-learners)
+- [نصائح للمعلمين](#tips-for-teachers)
 
 ## كيفية استخدام هذا المنهج
 
-تم تصميم هذا المنهج ليكون مرنًا ويمكن استخدامه بطرق متعددة:
+صُمم هذا المنهج ليكون مرنًا ويمكن استخدامه بطرق متعددة:
 
-- **التعلم الذاتي**: العمل على الدروس بشكل مستقل وبالسرعة التي تناسبك.
-- **التدريس في الفصل الدراسي**: استخدامه كدورة منظمة مع تعليم موجه.
-- **مجموعات الدراسة**: التعلم بشكل تعاوني مع الأقران.
-- **ورش العمل**: جلسات تعليم مكثفة قصيرة المدى.
+- **التعلّم بالوتيرة الذاتية**: ادرس الدروس بصورة مستقلة وبالسرعة التي تناسبك
+- **التدريس الصفي**: استخدمه كدورة منظمة مع توجيه تعليمي
+- **مجموعات الدراسة**: تعلّم بالتعاون مع أقرانك
+- **صيغة ورشة العمل**: جلسات تعلّم مكثفة وقصيرة الأمد
 
 ## العمل مع الدروس
 
-كل درس يتبع هيكلًا ثابتًا لتعظيم الفائدة التعليمية:
+يتبع كل درس بنية متسقة لتعزيز التعلّم إلى أقصى حد:
 
-### هيكل الدرس
+### بنية الدرس
 
-1. **اختبار ما قبل الدرس**: اختبار معرفتك الحالية.
-2. **رسم تخطيطي** (اختياري): ملخص بصري للمفاهيم الرئيسية.
-3. **فيديو** (اختياري): محتوى فيديو إضافي.
-4. **الدرس المكتوب**: المفاهيم الأساسية والتفسيرات.
-5. **دفتر Jupyter**: تمارين عملية للبرمجة.
-6. **التكليف**: ممارسة ما تعلمته.
-7. **اختبار ما بعد الدرس**: تعزيز فهمك.
+1. **اختبار ما قبل الدرس**: اختبر معرفتك الحالية
+2. **رسم توضيحي** (اختياري): ملخص مرئي للمفاهيم الأساسية
+3. **فيديو** (اختياري): محتوى فيديو إضافي
+4. **الدرس المكتوب**: المفاهيم والتفسيرات الأساسية
+5. **دفتر Jupyter**: تمارين برمجة عملية
+6. **واجب**: طبّق ما تعلمته
+7. **اختبار ما بعد الدرس**: عزّز استيعابك
 
-### مثال على مسار عمل للدرس
+### مثال على سير العمل في درس
 
 ```bash
 # 1. Navigate to the lesson directory
@@ -48,7 +48,7 @@ cd 1-Introduction/01-defining-data-science
 # Click the quiz link in the README
 
 # 4. Open the Jupyter notebook (if available)
-jupyter notebook
+jupyter lab
 
 # 5. Complete the exercises in the notebook
 
@@ -59,7 +59,7 @@ jupyter notebook
 
 ## العمل مع دفاتر Jupyter
 
-### بدء تشغيل Jupyter
+### بدء Jupyter
 
 ```bash
 # Activate your virtual environment
@@ -68,14 +68,14 @@ source venv/bin/activate  # On macOS/Linux
 venv\Scripts\activate  # On Windows
 
 # Start Jupyter from the repository root
-jupyter notebook
+jupyter lab
 ```
 
 ### تشغيل خلايا الدفتر
 
-1. **تشغيل خلية**: اضغط على `Shift + Enter` أو انقر على زر "Run".
-2. **تشغيل جميع الخلايا**: اختر "Cell" → "Run All" من القائمة.
-3. **إعادة تشغيل النواة**: اختر "Kernel" → "Restart" إذا واجهت مشاكل.
+1. **تنفيذ خلية**: اضغط `Shift + Enter` أو انقر على زر "Run"
+2. **تنفيذ كل الخلايا**: في JupyterLab، اختر "Run" → "Run All Cells"
+3. **إعادة تشغيل النواة**: اختر "Kernel" → "Restart" إذا واجهت مشكلات
 
 ### مثال: العمل مع البيانات في دفتر
 
@@ -85,8 +85,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load a dataset
-df = pd.read_csv('data/sample.csv')
+# Run this example from the repository root.
+df = pd.read_csv('data/birds.csv')
 
 # Explore the data
 df.head()
@@ -95,18 +95,19 @@ df.describe()
 
 # Create a visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['column_name'])
-plt.title('Sample Visualization')
-plt.xlabel('X-axis Label')
-plt.ylabel('Y-axis Label')
+df['Category'].value_counts().head(10).sort_values().plot.barh()
+plt.title('Ten Most Common Bird Categories in the Dataset')
+plt.xlabel('Number of species')
+plt.ylabel('Category')
+plt.tight_layout()
 plt.show()
 ```
 
 ### حفظ عملك
 
-- يقوم Jupyter بالحفظ التلقائي بشكل دوري.
-- الحفظ يدويًا: اضغط على `Ctrl + S` (أو `Cmd + S` على macOS).
-- يتم حفظ تقدمك في ملف `.ipynb`.
+- يحفظ Jupyter عملك تلقائيًا على فترات منتظمة
+- للحفظ يدويًا: اضغط `Ctrl + S` (أو `Cmd + S` على macOS)
+- يُحفَظ تقدمك في `.ipynb` ملف
 
 ## استخدام تطبيق الاختبارات
 
@@ -119,25 +120,25 @@ cd quiz-app
 # Start the development server
 npm run serve
 
-# Access at http://localhost:8080
+# Open the address printed by Vite, normally http://localhost:5173
 ```
 
 ### إجراء الاختبارات
 
-1. يتم ربط اختبارات ما قبل الدرس في بداية كل درس.
-2. يتم ربط اختبارات ما بعد الدرس في نهاية كل درس.
-3. يحتوي كل اختبار على 3 أسئلة.
-4. تم تصميم الاختبارات لتعزيز التعلم وليس للاختبار الشامل.
+1. توجد روابط اختبارات ما قبل الدرس في أعلى كل درس
+2. توجد روابط اختبارات ما بعد الدرس في أسفل كل درس
+3. يتكون كل اختبار من 3 أسئلة
+4. صُممت الاختبارات لتعزيز التعلّم، لا لاختبارك بصورة شاملة
 
 ### ترقيم الاختبارات
 
-- يتم ترقيم الاختبارات من 0 إلى 39 (إجمالي 40 اختبارًا).
-- يحتوي كل درس عادةً على اختبار ما قبل وما بعد.
-- تتضمن روابط الاختبارات رقم الاختبار: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
+- تُرقّم الاختبارات من 0 إلى 39 (40 اختبارًا إجمالًا)
+- يتضمن كل درس عادةً اختبارًا قبليًا وآخر بعديًا
+- تتضمن عناوين URL للاختبارات رقم الاختبار: `https://ff-quizzes.netlify.app/en/ds/quiz/0`
 
-## مسارات العمل الشائعة
+## سير العمل الشائعة
 
-### المسار 1: طريق المبتدئين بالكامل
+### سير العمل 1: مسار المبتدئين تمامًا
 
 ```bash
 # 1. Set up your environment (see INSTALLATION.md)
@@ -155,7 +156,7 @@ cd 1-Introduction/01-defining-data-science
 # 4. Progress through all 20 lessons sequentially
 ```
 
-### المسار 2: التعلم حسب الموضوع
+### سير العمل 2: التعلّم حسب الموضوع
 
 إذا كنت مهتمًا بموضوع معين:
 
@@ -171,7 +172,7 @@ cd 3-Data-Visualization
 # - Lesson 13: Meaningful Visualizations
 ```
 
-### المسار 3: التعلم القائم على المشاريع
+### سير العمل 3: التعلّم القائم على المشاريع
 
 ```bash
 # 1. Review the Data Science Lifecycle lessons (14-16)
@@ -183,7 +184,7 @@ cd ../6-Data-Science-In-Wild/20-Real-World-Examples
 # 3. Apply concepts to your own project
 ```
 
-### المسار 4: علم البيانات القائم على السحابة
+### سير العمل 4: علوم البيانات المستندة إلى السحابة
 
 ```bash
 # Learn about cloud data science (Lessons 17-19)
@@ -191,12 +192,18 @@ cd 5-Data-Science-In-Cloud
 
 # 17: Introduction to Cloud Data Science
 # 18: Low-Code ML Tools
-# 19: Azure Machine Learning Studio
+# 19: Azure Machine Learning SDK v2
 ```
+
+يستخدم هذا المسار تعلّم الآلة التقليدي في Azure ML Studio وAzure ML
+SDK v2. والذكاء الاصطناعي التوليدي موضوع منفصل واختياري: استخدم
+[الذكاء الاصطناعي التوليدي للمبتدئين](https://github.com/microsoft/generative-ai-for-beginners)
+للتعرّف على الذكاء الاصطناعي التوليدي وMicrosoft Foundry. وهو ليس
+متطلبًا أساسيًا لإكمال هذه الدروس.
 
 ## نصائح للمتعلمين ذاتيًا
 
-### التنظيم
+### حافظ على التنظيم
 
 ```bash
 # Create a learning journal
@@ -206,21 +213,20 @@ mkdir my-learning-journal
 echo "# Lesson 1 Notes" > my-learning-journal/lesson-01-notes.md
 ```
 
-### الممارسة بانتظام
+### تدرّب بانتظام
 
-- خصص وقتًا محددًا يوميًا أو أسبوعيًا.
-- أكمل درسًا واحدًا على الأقل أسبوعيًا.
-- راجع الدروس السابقة بشكل دوري.
+- خصص وقتًا محددًا كل يوم أو أسبوع
+- أكمل درسًا واحدًا على الأقل كل أسبوع
+- راجع الدروس السابقة دوريًا
 
-### التفاعل مع المجتمع
+### تفاعل مع المجتمع
 
-- انضم إلى [مجتمع Discord](https://aka.ms/ds4beginners/discord).
-- شارك في قناة #Data-Science-for-Beginners في Discord [مناقشات Discord](https://aka.ms/ds4beginners/discord).
-- شارك تقدمك واطرح الأسئلة.
+- انضم إلى [قناة Discord المخصصة](https://aka.ms/foundry/discord)
+- شارك تقدمك واطرح الأسئلة
 
-### بناء مشاريعك الخاصة
+### أنشئ مشاريعك الخاصة
 
-بعد إكمال الدروس، قم بتطبيق المفاهيم على مشاريع شخصية:
+بعد إكمال الدروس، طبّق المفاهيم على مشاريعك الشخصية:
 
 ```python
 # Example: Analyze your own dataset
@@ -238,40 +244,40 @@ my_data = pd.read_csv('my-project/data.csv')
 
 ## نصائح للمعلمين
 
-### إعداد الفصل الدراسي
+### إعداد الصف
 
-1. راجع [for-teachers.md](for-teachers.md) للحصول على إرشادات مفصلة.
-2. قم بإعداد بيئة مشتركة (GitHub Classroom أو Codespaces).
-3. أنشئ قناة اتصال (Discord، Slack، أو Teams).
+1. راجع [for-teachers.md](for-teachers.md) للحصول على إرشادات مفصلة
+2. اختر بيئة مشتركة، مثل Codespaces، وأداة مدعومة لإدارة الواجبات. أُحيل GitHub Classroom إلى التقاعد في أغسطس 2026؛ راجع [for-teachers.md](for-teachers.md).
+3. أنشئ قناة للتواصل (Discord أو Slack أو Teams)
 
 ### تخطيط الدروس
 
-**الجدول المقترح لمدة 10 أسابيع:**
+**جدول مقترح لمدة 10 أسابيع:**
 
-- **الأسبوع 1-2**: المقدمة (الدروس 1-4).
-- **الأسبوع 3-4**: العمل مع البيانات (الدروس 5-8).
-- **الأسبوع 5-6**: تصور البيانات (الدروس 9-13).
-- **الأسبوع 7-8**: دورة حياة علم البيانات (الدروس 14-16).
-- **الأسبوع 9**: علم البيانات السحابي (الدروس 17-19).
-- **الأسبوع 10**: التطبيقات الواقعية والمشاريع النهائية (الدرس 20).
+- **الأسبوعان 1-2**: مقدمة (الدروس 1-4)
+- **الأسبوعان 3-4**: العمل مع البيانات (الدروس 5-8)
+- **الأسبوعان 5-6**: تصور البيانات (الدروس 9-13)
+- **الأسبوعان 7-8**: دورة حياة علوم البيانات (الدروس 14-16)
+- **الأسبوع 9**: علوم البيانات السحابية (الدروس 17-19)
+- **الأسبوع 10**: تطبيقات واقعية ومشاريع نهائية (الدرس 20)
 
-### تشغيل Docsify للوصول دون اتصال
+### تشغيل Docsify للوصول دون اتصال بالإنترنت
 
 ```bash
 # Serve documentation locally for classroom use
 docsify serve
 
 # Students can access at localhost:3000
-# No internet required after initial setup
+# CDN assets, videos, external datasets and cloud services still need internet.
 ```
 
-### تقييم التكليفات
+### تصحيح الواجبات
 
-- مراجعة دفاتر الطلاب للتحقق من التمارين المكتملة.
-- التحقق من الفهم من خلال درجات الاختبارات.
-- تقييم المشاريع النهائية باستخدام مبادئ دورة حياة علم البيانات.
+- راجع دفاتر الطلاب للتحقق من إكمال التمارين
+- تحقق من الاستيعاب من خلال درجات الاختبارات
+- قيّم المشاريع النهائية باستخدام مبادئ دورة حياة علوم البيانات
 
-### إنشاء التكليفات
+### إنشاء الواجبات
 
 ```python
 # Example custom assignment template
@@ -295,9 +301,11 @@ Deliverables:
 """
 ```
 
-## العمل دون اتصال
+## العمل دون اتصال بالإنترنت
 
 ### تنزيل الموارد
+
+يمكن استخدام مجموعات البيانات المحلية المضمنة ومكتبات Python المثبتة دون اتصال بالشبكة. ومع ذلك، يظل موقع الوثائق يحمّل أصول CDN، كما تتطلب الدفاتر البعيدة ومقاطع الفيديو والاختبارات المستضافة في أماكن أخرى وتمارين Azure اتصالًا بالشبكة على نحو منفصل. اختبر مسبقًا الأنشطة الصفية التي تخطط لتنفيذها دون اتصال، بدلًا من افتراض أن نسخة المستودع تتضمن جميع الموارد.
 
 ```bash
 # Clone the entire repository
@@ -335,31 +343,41 @@ cd translations/de  # German
 # ... and many more
 ```
 
-تحافظ كل ترجمة على نفس هيكل النسخة الإنجليزية.
+تحافظ كل ترجمة على البنية نفسها الموجودة في النسخة الإنجليزية.
 
 ## موارد إضافية
 
-### مواصلة التعلم
+### تابع مع مناهج Microsoft
 
-- [Microsoft Learn](https://docs.microsoft.com/learn/) - مسارات تعلم إضافية.
-- [Student Hub](https://docs.microsoft.com/learn/student-hub) - موارد للطلاب.
-- [Azure AI Foundry](https://aka.ms/foundry/forum) - منتدى المجتمع.
+- [تعلّم الآلة للمبتدئين](https://github.com/microsoft/ML-For-Beginners): تعمّق في الانحدار والتصنيف والتجميع التقليدية وتقييم النماذج بعد دروس إعداد البيانات.
+- [الذكاء الاصطناعي للمبتدئين](https://github.com/microsoft/AI-For-Beginners): استكشف الشبكات العصبية والرؤية الحاسوبية ومعالجة اللغة بعد فهم سير عمل البيانات التأسيسي.
+- [تطوير الويب للمبتدئين](https://github.com/microsoft/Web-Dev-For-Beginners): اكتسب مهارات HTML وCSS وJavaScript قبل توسيع نطاق التصور التفاعلي في الدرس 13.
 
-### المناهج ذات الصلة
+هذه خطوات تالية اختيارية وليست متطلبات أساسية لكل درس. ويظل المسار السحابي في هذه الدورة معتمدًا على **Azure Machine Learning** لتعلّم الآلة التقليدي للبيانات الجدولية، باستخدام سير العمل الحالي في Studio وSDK v2؛ ولا ينتقل إلى منصة ذكاء اصطناعي أخرى.
 
-- [الذكاء الاصطناعي للمبتدئين](https://aka.ms/ai-beginners).
-- [تعلم الآلة للمبتدئين](https://aka.ms/ml-beginners).
-- [تطوير الويب للمبتدئين](https://aka.ms/webdev-beginners).
-- [الذكاء الاصطناعي التوليدي للمبتدئين](https://aka.ms/genai-beginners).
+### واصل التعلّم
+
+- [Microsoft Learn](https://docs.microsoft.com/learn/) - مسارات تعلّم إضافية
+- [مركز الطلاب](https://docs.microsoft.com/learn/student-hub) - موارد للطلاب
+- [Microsoft Foundry](https://aka.ms/foundry/forum) - منتدى اختياري لمجتمع الذكاء الاصطناعي، منفصل عن مسار Azure ML التقليدي في هذه الدورة
+
+### مناهج ذات صلة
+
+- [الذكاء الاصطناعي للمبتدئين](https://aka.ms/ai-beginners)
+- [تعلّم الآلة للمبتدئين](https://aka.ms/ml-beginners)
+- [تطوير الويب للمبتدئين](https://aka.ms/webdev-beginners)
+- [الذكاء الاصطناعي التوليدي للمبتدئين](https://aka.ms/genai-beginners)
 
 ## الحصول على المساعدة
 
-- تحقق من [TROUBLESHOOTING.md](TROUBLESHOOTING.md) للمشاكل الشائعة.
-- ابحث في [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues).
-- انضم إلى [Discord](https://aka.ms/ds4beginners/discord).
-- راجع [CONTRIBUTING.md](CONTRIBUTING.md) للإبلاغ عن المشاكل أو المساهمة.
+- راجع [TROUBLESHOOTING.md](TROUBLESHOOTING.md) للاطلاع على المشكلات الشائعة
+- ابحث في [مشكلات GitHub](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+- انضم إلى [Discord](https://aka.ms/ds4beginners/discord)
+- راجع [CONTRIBUTING.md](CONTRIBUTING.md) للإبلاغ عن المشكلات أو المساهمة
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالترجمة البشرية الاحترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة ناتجة عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,24 @@
 # Работа с данными
 
-![data love](../../../translated_images/ru/data-love.a22ef29e6742c852.webp)
-> Фото <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Александра Синна</a> на <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![любовь к данным](../../../translated_images/ru/data-love.a22ef29e6742c852.webp)
+> Фото: <a href="https://unsplash.com/@swimstaralex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexander Sinn</a> на <a href="https://unsplash.com/s/photos/data?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-В этих уроках вы узнаете о различных способах управления, обработки и использования данных в приложениях. Вы познакомитесь с реляционными и нереляционными базами данных и узнаете, как данные могут храниться в них. Вы изучите основы работы с Python для управления данными и откроете для себя множество способов использования Python для обработки и анализа данных.
+В этих уроках вы узнаете о некоторых способах управления данными, их обработки и использования в приложениях. Вы познакомитесь с реляционными и нереляционными базами данных и узнаете, как в них можно хранить данные. Вы изучите основы работы с Python для управления данными и познакомитесь со многими способами обработки и анализа данных с помощью Python. 
 
-### Темы
+## Темы
 
 1. [Реляционные базы данных](05-relational-databases/README.md)
 2. [Нереляционные базы данных](06-non-relational/README.md)
 3. [Работа с Python](07-python/README.md)
 4. [Подготовка данных](08-data-preparation/README.md)
 
-### Авторы
+## Авторы
 
-Эти уроки были написаны с ❤️ [Кристофером Харрисоном](https://twitter.com/geektrainer), [Дмитрием Сошниковым](https://twitter.com/shwars) и [Жасмин Гринэвэй](https://twitter.com/paladique).
+Эти уроки написаны с ❤️ [Christopher Harrison](https://twitter.com/geektrainer), [Dmitry Soshnikov](https://twitter.com/shwars) и [Jasmine Greenaway](https://twitter.com/paladique)
 
 ---
 
-**Отказ от ответственности**:  
-Этот документ был переведен с использованием сервиса автоматического перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Хотя мы стремимся к точности, пожалуйста, имейте в виду, что автоматические переводы могут содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется профессиональный перевод человеком. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования данного перевода.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Отказ от ответственности**:
+Этот документ был переведен с использованием сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия по обеспечению точности, имейте в виду, что автоматический перевод может содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется обратиться к профессиональному человеческому переводу. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования этого перевода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

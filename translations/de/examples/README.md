@@ -1,48 +1,75 @@
-# Anfängerfreundliche Data-Science-Beispiele
+# Data-Science-Beispiele für Einsteiger
 
-Willkommen im Beispielverzeichnis! Diese Sammlung einfacher, gut kommentierter Beispiele wurde entwickelt, um Ihnen den Einstieg in die Welt der Data Science zu erleichtern – auch wenn Sie ein kompletter Anfänger sind.
+Willkommen im Beispieleverzeichnis! Diese Sammlung einfacher, gut kommentierter Beispiele soll dir den Einstieg in Data Science erleichtern – auch wenn du völliger Anfänger bist.
 
-## 📚 Was Sie hier finden werden
+## 📚 Das findest du hier
 
-Jedes Beispiel ist eigenständig und enthält:
-- **Klare Kommentare**, die jeden Schritt erklären
-- **Einfachen, lesbaren Code**, der jeweils ein Konzept demonstriert
-- **Praxisnahe Kontexte**, um zu verstehen, wann und warum diese Techniken verwendet werden
-- **Erwartete Ausgaben**, damit Sie wissen, worauf Sie achten müssen
+Jedes Beispiel ist in sich abgeschlossen und enthält:
+
+- **Klare Kommentare** die jeden Schritt erklären
+- **Einfachen, gut lesbaren Code** der jeweils ein Konzept veranschaulicht
+- **Praxisnahe Anwendungsbeispiele** damit du verstehst, wann und warum du diese Techniken einsetzen solltest
+- **Erwartete Ausgabe** damit du weißt, worauf du achten musst
 
 ## 🚀 Erste Schritte
 
 ### Voraussetzungen
-Bevor Sie diese Beispiele ausführen, stellen Sie sicher, dass Sie:
-- Python 3.7 oder höher installiert haben
-- Grundlegendes Verständnis dafür haben, wie man Python-Skripte ausführt
 
-### Installation der benötigten Bibliotheken
+Stelle vor dem Ausführen dieser Beispiele sicher, dass du Folgendes hast:
+
+- Die Umgebung aus dem [Installationshandbuch](../INSTALLATION.md): CPython 3.13.5 ist die reproduzierbare Lehrversion; Python 3.12 und gepflegte 3.13-Patchversionen werden ebenfalls unterstützt. Lies den Sicherheitshinweis im Handbuch, bevor du dich für die ältere, genau festgelegte Patchversion entscheidest.
+- Grundkenntnisse darin, wie man Python-Skripte ausführt
+
+### Erforderliche Bibliotheken installieren
+
 ```bash
-pip install pandas numpy matplotlib
+# From the repository root, with the virtual environment active:
+python -m pip install -r requirements.txt
 ```
 
-## 📖 Überblick über die Beispiele
+### Beispiele ausführen
 
-### 1. Hello World – Data Science Style
+Die Skripte finden die mitgelieferten Datensätze relativ zu ihren eigenen Dateien. Daher funktionieren sie sowohl vom Repository-Stammverzeichnis aus als auch von `examples`. Zum Beispiel:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python examples/03_simple_analysis.py
+python examples/04_basic_visualization.py --output-dir example-output
+python examples/05_real_world_example.py --output-dir example-output
+```
+
+Beispiel 05 hält nach der Einführung seiner Fragen an. Verwende `--no-pause` für einen unbeaufsichtigten Lauf. Die Beispiele 04 und 05 erstellen jeweils vier Diagramme zu Honig und zwei Diagramme zu Vögeln; ohne `--output-dir`werden die Bilder im aktuellen Verzeichnis abgelegt. Übertrage keine generierten Diagramme ins Repository. Setze auf einem Rechner ohne grafische Oberfläche in deiner Shell `MPLBACKEND=Agg` , bevor du das Skript ausführst.
+
+Erwartete Kontrollwerte: Beispiel 01 meldet einen Durchschnitt von **87.60** und Dianas Höchstpunktzahl von **95**; Beispiel 02 lädt **443 Zeilen und 13 Spalten**; Beispiel 03 weist **ND** mit **33.120.000 Pfund** im Jahr 2012 aus. Beispiel 05 weist den Höckerschwan als schwersten Vogel und den Weißkopfseeadler als Vogel mit der größten Flügelspannweite in den mitgelieferten Daten aus. Dies sind historische Datensatzergebnisse und keine aktuellen Schätzungen zu Populationen oder Produktionsmengen.
+
+Führe `python -m unittest discover -s scripts -p "test_examples.py"` vom Repository-Stammverzeichnis aus, um die Skripte, Arbeitsverzeichnisse, umgeleitete Ausgaben und generierten PNG-Dateien zu überprüfen.
+
+## 📖 Übersicht über die Beispiele
+
+### 1. Hallo Welt – Data-Science-Stil
+
 **Datei:** `01_hello_world_data_science.py`
 
-Ihr erstes Data-Science-Programm! Lernen Sie:
-- Ein einfaches Dataset zu laden
-- Grundlegende Informationen über Ihre Daten anzuzeigen
-- Ihre erste Data-Science-Ausgabe zu drucken
+Dein erstes Data-Science-Programm! Lerne Folgendes:
+
+- Einen einfachen Datensatz laden
+- Grundlegende Informationen zu deinen Daten anzeigen
+- Deine erste Data-Science-Ausgabe ausgeben
 
 Perfekt für absolute Anfänger, die ihr erstes Data-Science-Programm in Aktion sehen möchten.
 
 ---
 
 ### 2. Daten laden und erkunden
+
 **Datei:** `02_loading_data.py`
 
-Lernen Sie die Grundlagen der Arbeit mit Daten:
+Lerne die Grundlagen der Arbeit mit Daten:
+
 - Daten aus CSV-Dateien lesen
-- Die ersten Zeilen Ihres Datasets anzeigen
-- Grundlegende Statistiken über Ihre Daten erhalten
+- Die ersten Zeilen deines Datensatzes anzeigen
+- Grundlegende Statistiken zu deinen Daten abrufen
 - Datentypen verstehen
 
 Dies ist oft der erste Schritt in jedem Data-Science-Projekt!
@@ -50,91 +77,100 @@ Dies ist oft der erste Schritt in jedem Data-Science-Projekt!
 ---
 
 ### 3. Einfache Datenanalyse
+
 **Datei:** `03_simple_analysis.py`
 
-Führen Sie Ihre erste Datenanalyse durch:
-- Berechnen Sie grundlegende Statistiken (Mittelwert, Median, Modus)
-- Finden Sie maximale und minimale Werte
-- Zählen Sie Vorkommen von Werten
-- Filtern Sie Daten basierend auf Bedingungen
+Führe deine erste Datenanalyse durch:
 
-Erfahren Sie, wie Sie einfache Fragen zu Ihren Daten beantworten können.
+- Grundlegende Statistiken berechnen (Mittelwert, Median, Modus)
+- Höchst- und Mindestwerte finden
+- Vorkommen von Werten zählen
+- Daten anhand von Bedingungen filtern
+
+Finde heraus, wie du einfache Fragen zu deinen Daten beantworten kannst.
 
 ---
 
 ### 4. Grundlagen der Datenvisualisierung
+
 **Datei:** `04_basic_visualization.py`
 
-Erstellen Sie Ihre ersten Visualisierungen:
-- Erstellen Sie ein einfaches Balkendiagramm
-- Erstellen Sie ein Liniendiagramm
-- Generieren Sie ein Kreisdiagramm
-- Speichern Sie Ihre Visualisierungen als Bilder
+Erstelle deine ersten Visualisierungen:
 
-Lernen Sie, Ihre Erkenntnisse visuell zu kommunizieren!
+- Ein einfaches Balkendiagramm erstellen
+- Ein Liniendiagramm erstellen
+- Ein Kreisdiagramm erstellen
+- Deine Visualisierungen als Bilder speichern
+
+Lerne, deine Ergebnisse visuell zu vermitteln!
 
 ---
 
-### 5. Arbeiten mit echten Daten
+### 5. Mit echten Daten arbeiten
+
 **Datei:** `05_real_world_example.py`
 
-Setzen Sie alles mit einem vollständigen Beispiel zusammen:
-- Laden Sie echte Daten aus dem Repository
-- Bereinigen und bereiten Sie die Daten vor
-- Führen Sie Analysen durch
-- Erstellen Sie aussagekräftige Visualisierungen
-- Ziehen Sie Schlussfolgerungen
+Füge alles in einem vollständigen Beispiel zusammen:
 
-Dieses Beispiel zeigt Ihnen einen kompletten Workflow von Anfang bis Ende.
+- Echte Daten aus dem Repository laden
+- Fehlende Daten untersuchen und geeignete Bereinigungsentscheidungen erläutern
+- Eine Analyse durchführen
+- Aussagekräftige Visualisierungen erstellen
+- Schlussfolgerungen ziehen
+
+Dieses Beispiel zeigt dir einen vollständigen Arbeitsablauf von Anfang bis Ende.
 
 ---
 
-## 🎯 So nutzen Sie diese Beispiele
+## 🎯 So verwendest du diese Beispiele
 
-1. **Beginnen Sie am Anfang**: Die Beispiele sind nach Schwierigkeitsgrad nummeriert. Starten Sie mit `01_hello_world_data_science.py` und arbeiten Sie sich durch.
+1. **Beginne am Anfang**: Die Beispiele sind nach Schwierigkeitsgrad nummeriert. Beginne mit `01_hello_world_data_science.py` und arbeite dich Schritt für Schritt weiter.
 
-2. **Lesen Sie die Kommentare**: Jede Datei enthält detaillierte Kommentare, die erklären, was der Code macht und warum. Lesen Sie diese sorgfältig!
+2. **Lies die Kommentare**: Jede Datei enthält ausführliche Kommentare, die erklären, was der Code tut und warum. Lies sie aufmerksam durch!
 
-3. **Experimentieren Sie**: Versuchen Sie, den Code zu ändern. Was passiert, wenn Sie einen Wert ändern? Machen Sie Fehler und beheben Sie sie – so lernen Sie!
+3. **Experimentiere**: Versuche, den Code zu ändern. Was passiert, wenn du einen Wert änderst? Mach Fehler und behebe sie – so lernst du!
 
-4. **Führen Sie den Code aus**: Führen Sie jedes Beispiel aus und beobachten Sie die Ausgabe. Vergleichen Sie sie mit Ihren Erwartungen.
+4. **Führe den Code aus**: Führe jedes Beispiel aus und beobachte die Ausgabe. Vergleiche sie mit deinen Erwartungen.
 
-5. **Bauen Sie darauf auf**: Sobald Sie ein Beispiel verstanden haben, versuchen Sie, es mit Ihren eigenen Ideen zu erweitern.
+5. **Baue darauf auf**: Wenn du ein Beispiel verstanden hast, versuche, es mit deinen eigenen Ideen zu erweitern.
 
 ## 💡 Tipps für Anfänger
 
-- **Keine Eile**: Nehmen Sie sich Zeit, jedes Beispiel zu verstehen, bevor Sie zum nächsten übergehen
-- **Tippen Sie den Code selbst**: Kopieren Sie ihn nicht einfach. Das Tippen hilft Ihnen, zu lernen und sich zu erinnern
-- **Suchen Sie nach unbekannten Konzepten**: Wenn Sie etwas sehen, das Sie nicht verstehen, suchen Sie online oder in den Hauptlektionen danach
-- **Stellen Sie Fragen**: Treten Sie dem [Diskussionsforum](https://github.com/microsoft/Data-Science-For-Beginners/discussions) bei, wenn Sie Hilfe benötigen
-- **Üben Sie regelmäßig**: Versuchen Sie, jeden Tag ein bisschen zu programmieren, anstatt lange Sitzungen einmal pro Woche
+- **Lass dir Zeit**: Nimm dir die Zeit, jedes Beispiel zu verstehen, bevor du zum nächsten übergehst
+- **Tippe den Code selbst ein**: Kopiere ihn nicht einfach nur. Durch das Abtippen lernst du besser und kannst dich leichter erinnern
+- **Schlage unbekannte Konzepte nach**: Wenn dir etwas unklar ist, suche online oder in den Hauptlektionen danach
+- **Stelle Fragen**: Tritt dem [eigenen Discord-Kanal](https://aka.ms/foundry/discord) bei, wenn du Hilfe brauchst
+- **Übe regelmäßig**: Versuche, jeden Tag ein wenig zu programmieren, statt einmal pro Woche lange Sitzungen einzulegen
 
 ## 🔗 Nächste Schritte
 
-Nachdem Sie diese Beispiele abgeschlossen haben, sind Sie bereit:
-- Die Hauptlektionen des Lehrplans durchzuarbeiten
-- Die Aufgaben in jedem Lektionenordner auszuprobieren
-- Die Jupyter-Notebooks für ein tieferes Lernen zu erkunden
-- Ihre eigenen Data-Science-Projekte zu erstellen
+Nach diesen Beispielen kannst du:
+
+- Die Lektionen des Hauptlehrplans durcharbeiten
+- Die Aufgaben in den einzelnen Lektionsordnern ausprobieren
+- Die Jupyter-Notebooks für vertiefendes Lernen erkunden
+- Deine eigenen Data-Science-Projekte erstellen
 
 ## 📚 Zusätzliche Ressourcen
 
-- [Hauptlehrplan](../README.md) – Der vollständige 20-Lektionen-Kurs
-- [Für Lehrkräfte](../for-teachers.md) – Verwendung dieses Lehrplans im Unterricht
+- [Hauptlehrplan](../README.md) – Der vollständige Kurs mit 20 Lektionen
+- [Für Lehrkräfte](../for-teachers.md) – So verwendest du diesen Lehrplan im Unterricht
 - [Microsoft Learn](https://docs.microsoft.com/learn/) – Kostenlose Online-Lernressourcen
 - [Python-Dokumentation](https://docs.python.org/3/) – Offizielle Python-Referenz
 
 ## 🤝 Mitwirken
 
-Einen Fehler gefunden oder eine Idee für ein neues Beispiel? Wir freuen uns über Beiträge! Bitte sehen Sie sich unseren [Leitfaden für Mitwirkende](../CONTRIBUTING.md) an.
+Hast du einen Fehler gefunden oder eine Idee für ein neues Beispiel? Beiträge sind willkommen! Lies bitte unseren [Leitfaden zum Mitwirken](../CONTRIBUTING.md).
 
 ---
 
 **Viel Spaß beim Lernen! 🎉**
 
-Denken Sie daran: Jeder Experte war einmal ein Anfänger. Gehen Sie Schritt für Schritt vor und haben Sie keine Angst, Fehler zu machen – sie sind Teil des Lernprozesses!
+Denk daran: Jeder Experte war einmal Anfänger. Gehe Schritt für Schritt vor und hab keine Angst vor Fehlern – sie gehören zum Lernprozess.!
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

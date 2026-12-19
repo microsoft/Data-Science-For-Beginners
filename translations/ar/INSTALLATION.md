@@ -1,55 +1,58 @@
 # دليل التثبيت
 
-هذا الدليل سيساعدك في إعداد بيئتك للعمل مع منهج "علم البيانات للمبتدئين".
+سيساعدك هذا الدليل على إعداد بيئتك للعمل مع منهج علوم البيانات للمبتدئين.
 
 ## جدول المحتويات
 
-- [المتطلبات الأساسية](../..)
-- [خيارات البدء السريع](../..)
-- [التثبيت المحلي](../..)
-- [التحقق من التثبيت](../..)
+- [المتطلبات الأساسية](#prerequisites)
+- [خيارات البدء السريع](#quick-start-options)
+- [التثبيت المحلي](#local-installation)
+- [التحقق من التثبيت](#verify-your-installation)
 
 ## المتطلبات الأساسية
 
-قبل أن تبدأ، يجب أن تكون لديك:
+قبل البدء، ينبغي أن يتوفر لديك:
 
-- معرفة أساسية باستخدام سطر الأوامر/الطرفية
-- حساب GitHub (مجاني)
+- إلمام أساسي بسطر الأوامر/والطرفية
+- حساب على GitHub (مجاني)
 - اتصال إنترنت مستقر للإعداد الأولي
 
 ## خيارات البدء السريع
 
-### الخيار الأول: GitHub Codespaces (موصى به للمبتدئين)
+### الخيار 1: GitHub Codespaces
 
-أسهل طريقة للبدء هي باستخدام GitHub Codespaces، الذي يوفر بيئة تطوير كاملة في متصفحك.
+يوفر GitHub Codespaces جهاز تطوير في متصفحك. لا يتضمن هذا المستودع إعداد Dev Container مخصصًا، لذا فإن فتح Codespace **لا** يثبّت تبعيات الدورة التدريبية.
 
 1. انتقل إلى [المستودع](https://github.com/microsoft/Data-Science-For-Beginners)
 2. انقر على قائمة **Code** المنسدلة
-3. اختر علامة التبويب **Codespaces**
+3. حدد علامة التبويب **Codespaces** ،
 4. انقر على **Create codespace on main**
-5. انتظر حتى يتم تهيئة البيئة (2-3 دقائق)
+5. انتظر حتى تتهيأ البيئة، ثم اتبع الخطوات من 3 إلى 5 أدناه في طرفيتها.
 
-الآن أصبحت بيئتك جاهزة مع جميع التبعيات المثبتة مسبقًا!
+تحقق من الحصة المسموح بها لحسابك في Codespaces وأوقف Codespace عند الانتهاء. التطوير عبر المتصفح مريح، لكن استخدام موارد حوسبة يتجاوز حصتك قد يترتب عليه رسوم.
 
-### الخيار الثاني: التطوير المحلي
+### الخيار 2: التطوير المحلي
 
-للعمل على جهاز الكمبيوتر الخاص بك، اتبع التعليمات التفصيلية أدناه.
+للعمل على جهازك، اتبع التعليمات المفصلة أدناه.
 
 ## التثبيت المحلي
 
-### الخطوة الأولى: تثبيت Git
+### الخطوة 1: تثبيت Git
 
-Git مطلوب لاستنساخ المستودع وتتبع تغييراتك.
+يلزم Git لاستنساخ المستودع وتتبع تغييراتك.
 
 **Windows:**
-- قم بالتنزيل من [git-scm.com](https://git-scm.com/download/win)
-- قم بتشغيل المثبت بالإعدادات الافتراضية
+
+- نزّل البرنامج من [git-scm.com](https://git-scm.com/download/win)
+- شغّل أداة التثبيت بالإعدادات الافتراضية
 
 **macOS:**
-- قم بالتثبيت عبر Homebrew: `brew install git`
-- أو قم بالتنزيل من [git-scm.com](https://git-scm.com/download/mac)
+
+- ثبّت عبر Homebrew: `brew install git`
+- أو نزّل البرنامج من [git-scm.com](https://git-scm.com/download/mac)
 
 **Linux:**
+
 ```bash
 # Debian/Ubuntu
 sudo apt-get update
@@ -62,7 +65,7 @@ sudo dnf install git
 sudo pacman -S git
 ```
 
-### الخطوة الثانية: استنساخ المستودع
+### الخطوة 2: استنساخ المستودع
 
 ```bash
 # Clone the repository
@@ -72,114 +75,139 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 cd Data-Science-For-Beginners
 ```
 
-### الخطوة الثالثة: تثبيت Python وJupyter
+### الخطوة 3: تثبيت Python وJupyter
 
-Python 3.7 أو أعلى مطلوب لدروس علم البيانات.
+البيئة الأساسية القابلة لإعادة الإنتاج للتدريس هي **CPython 3.13.5**. كما يدعم
+ملف تبعيات الدورة التدريبية Python 3.12 وإصدارات الصيانة الحالية من Python 3.13؛
+وتتحقق CI من توافقها إلى جانب الإصدار الأساسي المحدد تمامًا على Linux وWindows.
+
+**ملاحظة أمنية:** الإصدار 3.13.5 هو إصدار تصحيح أقدم، وليس أحدث إصدار أمني
+إصدار. لا تعد إلى إصدار أقدم في بيئة قائمة ومدعومة لمجرد اتباع
+الدروس. يُفضّل استخدام أحدث إصدار تصحيح مدعوم من 3.13 للعمل اليومي الجديد؛ واستخدم
+بيئة معزولة للإصدار 3.13.5 عند إعادة إنتاج تلك البيئة التعليمية الأساسية المحددة.
+توفر [صفحة إصدار 3.13.5](https://www.python.org/downloads/release/python-3135/)
+أدوات التثبيت الرسمية الخاصة به.
+
+لا تدمج تبعيات الدورة التدريبية مع بيئة Python عامة قديمة.
+لدروس Azure Machine Learning بيئة منفصلة وقائمة
+تحقق في [الدرس 19](5-Data-Science-In-Cloud/19-Azure/README.md).
 
 **Windows:**
-1. قم بتنزيل Python من [python.org](https://www.python.org/downloads/)
-2. أثناء التثبيت، قم بتحديد خيار "Add Python to PATH"
+
+1. نزّل مُثبّت Python 3.13 مدعومًا من [python.org](https://www.python.org/downloads/)، أو استخدم إصدار البيئة الأساسية المحدد المرتبط أعلاه.
+2. أثناء التثبيت، حدد خيار "Add Python to PATH"
 3. تحقق من التثبيت:
+
 ```bash
 python --version
 ```
 
 **macOS:**
+
 ```bash
-# Using Homebrew
-brew install python3
+# Homebrew installs a maintained 3.13 patch, not necessarily 3.13.5
+brew install python@3.13
 
 # Verify installation
-python3 --version
+python3.13 --version
 ```
 
 **Linux:**
+
 ```bash
-# Most Linux distributions come with Python pre-installed
+# Check your distribution's existing Python version
 python3 --version
-
-# If not installed:
-# Debian/Ubuntu
-sudo apt-get install python3 python3-pip
-
-# Fedora
-sudo dnf install python3 python3-pip
 ```
 
-### الخطوة الرابعة: إعداد بيئة Python
+إذا كان الإصدار خارج النطاق المدعوم من 3.12 إلى/3.13، فثبّت مفسرًا مدعومًا
+وفقًا لتعليمات توزيعتك أو باستخدام مدير إصدارات معتمد.
+لا تستبدل إصدار Python الخاص بنظام التشغيل. على macOS و/Linux، استخدم أمر
+المفسر الذي تحققت منه (على سبيل المثال `python3.13`) بدلًا من `python`
+لإنشاء البيئة الافتراضية أدناه.
 
-يُوصى باستخدام بيئة افتراضية للحفاظ على التبعيات معزولة.
+### الخطوة 4: إعداد بيئة Python
+
+يوصى باستخدام بيئة افتراضية لعزل التبعيات.
 
 ```bash
-# Create a virtual environment
+# From the repository root, create a virtual environment
 python -m venv venv
+```
 
-# Activate the virtual environment
-# On Windows:
-venv\Scripts\activate
+**PowerShell:**
 
-# On macOS/Linux:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**موجه الأوامر:**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
 ```
 
-### الخطوة الخامسة: تثبيت مكتبات Python
+إذا كانت مؤسستك تقيّد تفعيل PowerShell، فلا تغيّر سياستها: استخدم `.\venv\Scripts\python.exe` بدلًا من `python` في الأوامر اللاحقة.
 
-قم بتثبيت مكتبات علم البيانات المطلوبة:
+### الخطوة 5: تثبيت حزم Python
+
+ثبّت ملف التبعيات المحدد والمحفوظ في المستودع ضمن بيئتك الافتراضية:
 
 ```bash
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### الخطوة السادسة: تثبيت Node.js وnpm (لتطبيق الاختبارات)
+`requirements.in` يسرد التبعيات المباشرة؛ أما `requirements.txt` فيسجل الإصدارات التي تم حلها. أبقِ إعدادات الحزم الخاصة بمؤسستك خارج هذا المستودع. لا تنسخ الرموز المميزة أو عناوين السجلات الخاصة إلى ملفات المشروع. تتطلب دروس R تثبيت R منفصلًا والحزم المدرجة في [دليل الإعداد](3-Data-Visualization/R/README.md)؛ فتثبيت حزم Python لا يثبّت R.
 
-تطبيق الاختبارات يتطلب Node.js وnpm.
+### الخطوة 6: تثبيت Node.js وnpm (لتطبيق الاختبارات)
+
+استخدم **Node.js 22.24 أو إصدار LTS أحدث ومدعوم يستوفي متطلبات كل تطبيق `engines` ،**, مع npm. يلزم Node للاختبارات ومشروع تصورات البيانات على الويب وتصدير PDF، وليس لبرامج Python النصية التمهيدية.
 
 **Windows/macOS:**
-- قم بالتنزيل من [nodejs.org](https://nodejs.org/) (يُوصى بالإصدار LTS)
-- قم بتشغيل المثبت
+
+- نزّل البرنامج من [nodejs.org](https://nodejs.org/) (يوصى بإصدار LTS)
+- شغّل أداة التثبيت
 
 **Linux:**
+اتبع [تعليمات تثبيت Node.js الرسمية](https://nodejs.org/en/download)
+الخاصة بتوزيعتك أو استخدم مدير إصدارات معتمدًا. تحقق من أن
+الإصدار المحدد يستوفي `engines` متطلبات المشروع؛ فقد يكون إصدار
+الحزمة الافتراضي في التوزيعة أقدم. لا تمرر تنزيلًا لم تراجعه إلى صدفة بصلاحيات مرتفعة.
+
 ```bash
-# Debian/Ubuntu
-# WARNING: Piping scripts from the internet directly into bash can be a security risk.
-# It is recommended to review the script before running it:
-#   curl -fsSL https://deb.nodesource.com/setup_lts.x -o setup_lts.x
-#   less setup_lts.x
-# Then run:
-#   sudo -E bash setup_lts.x
-#
-# Alternatively, you can use the one-liner below at your own risk:
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Fedora
-sudo dnf install nodejs
-
 # Verify installation
 node --version
 npm --version
 ```
 
-### الخطوة السابعة: تثبيت تبعيات تطبيق الاختبارات
+### الخطوة 7: تثبيت تبعيات تطبيق الاختبارات
 
 ```bash
 # Navigate to quiz app directory
 cd quiz-app
 
-# Install dependencies
-npm install
+# Install the exact locked dependencies
+npm ci
 
 # Return to root directory
 cd ..
 ```
 
-### الخطوة الثامنة: تثبيت Docsify (اختياري)
+### الخطوة 8: تثبيت Docsify (اختياري)
 
-للوصول إلى الوثائق دون اتصال:
+لتشغيل التوثيق محليًا:
 
 ```bash
 npm install -g docsify-cli
 ```
+
+الاستضافة المحلية ليست مثل التشغيل دون اتصال: فما تزال أصول CDN الخاصة بـ Docsify ومقاطع الفيديو والروابط الخارجية والخدمات السحابية بحاجة إلى اتصال بالشبكة.
 
 ## التحقق من التثبيت
 
@@ -192,11 +220,21 @@ venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
 
-# Start Jupyter Notebook
-jupyter notebook
+# Start JupyterLab
+jupyter lab
 ```
 
-يجب أن يفتح المتصفح بواجهة Jupyter. يمكنك الآن التنقل إلى أي ملف `.ipynb` من الدروس.
+ينبغي أن يفتح المتصفح واجهة Jupyter. افتح ملف أحد الدروس `.ipynb` واختر نواة Python الخاصة بالبيئة الافتراضية. أعد تشغيل النواة قبل **تشغيل الكل**. اتبع تعليمات دليل العمل الخاصة بالدرس: إذ تحمّل دفاتر ملاحظات كثيرة البيانات نسبةً إلى مجلدها.
+
+تحقق من الأمثلة التمهيدية من جذر المستودع:
+
+```bash
+python examples/01_hello_world_data_science.py
+python examples/02_loading_data.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+راجع [VALIDATION.md](VALIDATION.md) للاطلاع على حدود التحقق من دفاتر ملاحظات Python وR والويب والسحابة باللغة الإنجليزية. لا يعني نجاح التحقق محليًا أن عمليات Azure المدفوعة قد تم التحقق منها.
 
 ### اختبار تطبيق الاختبارات
 
@@ -208,45 +246,42 @@ cd quiz-app
 npm run serve
 ```
 
-يجب أن يكون تطبيق الاختبارات متاحًا على `http://localhost:8080` (أو منفذ آخر إذا كان 8080 مشغولًا).
+افتح العنوان الذي يطبعه Vite، ويكون عادةً `http://localhost:5173`. إذا كان المنفذ مشغولًا، فقد يختار Vite منفذًا آخر.
 
-### اختبار خادم الوثائق
+### اختبار خادم التوثيق
 
 ```bash
 # From the root directory of the repository
 docsify serve
 ```
 
-يجب أن تكون الوثائق متاحة على `http://localhost:3000`.
+ينبغي أن يكون التوثيق متاحًا على `http://localhost:3000`.
 
-## استخدام حاويات التطوير في VS Code
+## استخدام VS Code
 
-إذا كان لديك Docker مثبتًا، يمكنك استخدام حاويات التطوير في VS Code:
+ثبّت إضافتي Python وJupyter في VS Code، وافتح المستودع، وحدد المفسر الموجود داخل `venv`. يمكنك استخدام الأوامر نفسها الواردة في التثبيت المحلي أعلاه.
 
-1. قم بتثبيت [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. قم بتثبيت [Visual Studio Code](https://code.visualstudio.com/)
-3. قم بتثبيت [الإضافة Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-4. افتح المستودع في VS Code
-5. اضغط على `F1` واختر "Remote-Containers: Reopen in Container"
-6. انتظر حتى يتم بناء الحاوية (فقط في المرة الأولى)
+لا يوجد إعداد `.devcontainer` محفوظ في المستودع. إذا اخترت إنشاء إعداد، فثبّت ملف التبعيات نفسه وتحقق منه قبل مشاركته مع صف؛ إذ إن «إعادة الفتح في حاوية» وحدها لا تكفي لإعداد الدورة التدريبية بالكامل.
 
 ## الخطوات التالية
 
-- استكشف [README.md](README.md) للحصول على نظرة عامة على المنهج
-- اقرأ [USAGE.md](USAGE.md) للحصول على أمثلة وسير العمل الشائعة
-- تحقق من [TROUBLESHOOTING.md](TROUBLESHOOTING.md) إذا واجهت مشاكل
-- راجع [CONTRIBUTING.md](CONTRIBUTING.md) إذا كنت ترغب في المساهمة
+- استكشف [README.md](README.md) للاطلاع على نظرة عامة على المنهج
+- اقرأ [USAGE.md](USAGE.md) للتعرف على سير العمل الشائع والأمثلة
+- راجع [TROUBLESHOOTING.md](TROUBLESHOOTING.md) إذا واجهت مشكلات
+- اطّلع على [CONTRIBUTING.md](CONTRIBUTING.md) إذا رغبت في المساهمة
 
 ## الحصول على المساعدة
 
-إذا واجهت مشاكل:
+إذا واجهت مشكلات:
 
-1. تحقق من دليل [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-2. ابحث في [مشاكل GitHub الحالية](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. انضم إلى [مجتمع Discord الخاص بنا](https://aka.ms/ds4beginners/discord)
-4. قم بإنشاء مشكلة جديدة مع معلومات مفصلة حول مشكلتك
+1. راجع دليل [TROUBLESHOOTING.md](TROUBLESHOOTING.md) استكشاف الأخطاء وإصلاحها
+2. ابحث في [مشكلات GitHub الحالية](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. انضم إلى [مجتمع Discord](https://aka.ms/ds4beginners/discord)
+4. أنشئ مشكلة جديدة مع تقديم معلومات مفصلة عن المشكلة التي تواجهها
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة ناتجة عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

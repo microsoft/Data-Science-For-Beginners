@@ -1,13 +1,29 @@
 # Unterstützung
-## So melden Sie Probleme und erhalten Hilfe  
 
-Dieses Projekt verwendet GitHub Issues, um Fehler und Funktionsanfragen zu verfolgen. Bitte durchsuchen Sie die vorhandenen Issues, bevor Sie neue erstellen, um Duplikate zu vermeiden. Für neue Issues melden Sie Ihren Fehler oder Ihre Funktionsanfrage als neues Issue.
+## Probleme melden und Hilfe erhalten
 
-Für Hilfe und Fragen zur Nutzung dieses Projekts erstellen Sie ein Issue.
+Bei Fragen zum Kurs oder zur Einrichtung fragen Sie im
+[dedizierten Discord-Kanal](https://aka.ms/foundry/discord).
+Sie können auch den [Installationsleitfaden](INSTALLATION.md)
+und [den Leitfaden zur Fehlerbehebung](TROUBLESHOOTING.md) konsultieren, um Hilfe beim Einstieg zu erhalten.
 
-## Microsoft-Support-Richtlinie  
+Bei reproduzierbaren Fehlern in Lektionen oder Beispielen suchen Sie nach bereits vorhandenen
+[Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues) bevor Sie
+ein neues erstellen. Geben Sie die Lektion, Datei, Schritte zur Reproduktion, das erwartete und tatsächliche Verhalten
+sowie die Versionen der Umgebung an. Wenn Sie unsicher sind, ob es sich um einen Fehler handelt, fragen Sie in
+Discord und teilen Sie mit, was Sie ausprobiert haben.
 
-Die Unterstützung für dieses Repository beschränkt sich auf die oben aufgeführten Ressourcen.
+Auch Funktionswünsche sind in den Issues willkommen. Geben Sie keine Zugangsdaten oder vertrauliche
+Daten in Issues, Discord-Nachrichten oder Screenshots an. Melden Sie vermutete Sicherheitslücken
+vertraulich, wie in [SECURITY.md](SECURITY.md).
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+## Microsoft-Support-Richtlinie
+
+Der Support für dieses Repository beschränkt sich auf die oben aufgeführten Ressourcen.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

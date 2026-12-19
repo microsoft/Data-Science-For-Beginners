@@ -1,65 +1,69 @@
-# Visualisierung von Mengen
+# Mengen visualisieren
 
 |![ Sketchnote von [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/de/09-Visualizing-Quantities.5c846edd805a5238.webp)|
 |:---:|
-| Visualisierung von Mengen - _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
+| Mengen visualisieren – _Sketchnote von [@nitya](https://twitter.com/nitya)_ |
 
-In dieser Lektion wirst du lernen, wie man mit einer der vielen verfügbaren Python-Bibliotheken interessante Visualisierungen rund um das Konzept der Menge erstellt. Mithilfe eines bereinigten Datensatzes über die Vögel von Minnesota kannst du viele interessante Fakten über die lokale Tierwelt entdecken.  
+In dieser Lektion verwendest du Python, um Messwerte zu vergleichen und Kategorien in einem Datensatz zu Vogelarten aus Minnesota zu zählen. Jede der 443 Zeilen beschreibt eine Art, nicht einen einzelnen Vogel oder eine Bestandserhebung. Außerdem untersuchst du verdächtige Messwerte, statt davon auszugehen, dass ein aufbereiteter Datensatz fehlerfrei ist.
+
 ## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
-## Beobachte die Spannweite mit Matplotlib
+## Spannweite mit Matplotlib darstellen
 
-Eine ausgezeichnete Bibliothek, um sowohl einfache als auch anspruchsvolle Diagramme und Grafiken zu erstellen, ist [Matplotlib](https://matplotlib.org/stable/index.html). Allgemein umfasst der Prozess des Plottens von Daten mit diesen Bibliotheken die Identifikation der Teile deines DataFrames, die du analysieren möchtest, das Durchführen notwendiger Transformationen, das Zuweisen von x- und y-Achsenwerten, die Entscheidung über die Art des Diagramms und schließlich das Anzeigen des Diagramms. Matplotlib bietet eine große Vielfalt an Visualisierungen, aber für diese Lektion konzentrieren wir uns auf die am besten geeigneten für die Visualisierung von Mengen: Liniendiagramme, Streudiagramme und Balkendiagramme.
+Eine hervorragende Bibliothek zum Erstellen einfacher wie anspruchsvoller Diagramme und Grafiken verschiedenster Art ist [Matplotlib](https://matplotlib.org/stable/index.html). Allgemein umfasst das Plotten von Daten mit diesen Bibliotheken, die gewünschten Teile deines DataFrames auszuwählen, die dafür nötigen Transformationen vorzunehmen, die Werte für die x- und y-Achse festzulegen, eine Diagrammart auszuwählen und das Diagramm anschließend anzuzeigen. Matplotlib bietet eine große Auswahl an Visualisierungen. In dieser Lektion konzentrieren wir uns jedoch auf die Diagramme, die sich am besten zur Darstellung von Mengen eignen: Liniendiagramme, Streudiagramme und Balkendiagramme.
 
-> ✅ Wähle das Diagramm, das am besten zur Struktur deiner Daten und der Geschichte, die du erzählen möchtest, passt.  
-> - Um Trends über die Zeit zu analysieren: Linie  
-> - Um Werte zu vergleichen: Balken, Säule, Kreis, Streudiagramm  
-> - Um zu zeigen, wie Teile zu einem Ganzen gehören: Kreis  
-> - Um die Verteilung von Daten zu zeigen: Streudiagramm, Balken  
-> - Um Trends zu zeigen: Linie, Säule  
-> - Um Beziehungen zwischen Werten zu zeigen: Linie, Streudiagramm, Blase  
+> ✅ Wähle das Diagramm, das zur Struktur deiner Daten und zur Geschichte passt, die du erzählen möchtest. 
+>
+> - Trends im Zeitverlauf untersuchen: Linie
+> - Kategorienwerte vergleichen: Balken oder Säulen
+> - Beziehungen zwischen Teilen und einem Ganzen zeigen: Kreisdiagramm
+> - Eine numerische Verteilung zeigen: Histogramm oder Boxplot
+> - Beziehungen zwischen zwei Messwerten zeigen: Streudiagramm
 
-Wenn du einen Datensatz hast und herausfinden möchtest, wie viel von einem bestimmten Element enthalten ist, besteht eine der ersten Aufgaben darin, die Werte zu inspizieren.  
+Wenn du einen Datensatz hast und herausfinden möchtest, wie viel von einem bestimmten Element darin enthalten ist, besteht eine deiner ersten Aufgaben darin, die Werte zu untersuchen. 
 
-✅ Es gibt sehr gute 'Cheat Sheets' für Matplotlib [hier](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
+✅ Für Matplotlib gibt es sehr gute „Spickzettel“ [hier](https://matplotlib.org/cheatsheets/cheatsheets.pdf).
 
-## Erstelle ein Liniendiagramm über die Spannweiten von Vögeln
+## Ein Liniendiagramm zu Spannweiten von Vögeln erstellen
 
-Öffne die Datei `notebook.ipynb` im Hauptverzeichnis dieses Lektionenordners und füge eine Zelle hinzu.
+Öffne die `notebook.ipynb` Datei im Stammverzeichnis dieses Lektionenordners und füge eine Zelle hinzu.
 
-> Hinweis: Die Daten befinden sich im Hauptverzeichnis dieses Repos im Ordner `/data`.
+> Hinweis: Die Daten sind im Stammverzeichnis dieses Repositorys im `/data` Ordner gespeichert.
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
 birds = pd.read_csv('../../data/birds.csv')
 birds.head()
-```  
-Diese Daten sind eine Mischung aus Text und Zahlen:
+```
+
+Diese Daten bestehen aus einer Mischung aus Text und Zahlen:
+
 
 |      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Schwarzbauch-Pfeifgans       | Dendrocygna autumnalis | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Fuchs-Pfeifgans              | Dendrocygna bicolor    | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    0 | Schwarzbauch-Pfeifgans | Dendrocygna autumnalis | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Gelbbraune Pfeifgans       | Dendrocygna bicolor    | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
 |    2 | Schneegans                   | Anser caerulescens     | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Zwergschneegans              | Anser rossii           | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Blässgans                    | Anser albifrons        | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    3 | Ross-Gans                 | Anser rossii           | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Weißwangengans  | Anser albifrons        | Enten/Gänse/Wasservögel | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Beginnen wir damit, einige der numerischen Daten mit einem einfachen Liniendiagramm zu plotten. Angenommen, du möchtest die maximale Spannweite dieser interessanten Vögel betrachten.
+Stellen wir die Werte für die maximale Spannweite dar. Diese erste Linie verbindet die Zeilen in der Reihenfolge des Datensatzes, nicht in zeitlicher Reihenfolge: Die Verbindungslinien dienen der Veranschaulichung des Plottens und belegen keinen Trend. Längen und Spannweiten werden in Zentimetern angegeben (cm), die Körpermasse in Gramm (g). Verdächtige Werte werden weiter unten untersucht.
 
 ```python
 wingspan = birds['MaxWingspan'] 
 wingspan.plot()
-```  
-![Max Wingspan](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-02.png)
-
-Was fällt dir sofort auf? Es scheint mindestens einen Ausreißer zu geben – das ist eine beeindruckende Spannweite! Eine Spannweite von 2300 Zentimetern entspricht 23 Metern – gibt es Pterodaktylen in Minnesota? Lass uns das untersuchen.
-
-Während du in Excel schnell sortieren könntest, um diese Ausreißer zu finden, setzen wir den Visualisierungsprozess direkt im Diagramm fort.
-
-Füge Beschriftungen zur x-Achse hinzu, um anzuzeigen, um welche Vogelarten es sich handelt:
-
 ```
+
+![Maximale Spannweite](../../../../translated_images/de/max-wingspan-02.e79fd847b2640b89.webp)
+
+Was fällt dir sofort auf? Es scheint mindestens einen Ausreißer zu geben – das ist eine beachtliche Spannweite! Eine Spannweite von 2300 Zentimetern entspricht 23 Metern – streifen etwa Flugsaurier durch Minnesota? Untersuchen wir das.
+
+Du könntest die Messwerte in Excel sortieren, um diese ungewöhnlichen Werte zu finden. Untersuche sie hier stattdessen direkt im Diagramm weiter; korrigiere sie nicht, ohne Quelle und Einheiten zu überprüfen.
+
+Füge der x-Achse Beschriftungen hinzu, damit deutlich wird, um welche Vögel es geht:
+
+```python
 plt.title('Max Wingspan in Centimeters')
 plt.ylabel('Wingspan (CM)')
 plt.xlabel('Birds')
@@ -70,10 +74,11 @@ y = birds['MaxWingspan']
 plt.plot(x, y)
 
 plt.show()
-```  
-![wingspan with labels](../../../../3-Data-Visualization/09-visualization-quantities/images/max-wingspan-labels-02.png)
+```
 
-Selbst mit einer Drehung der Beschriftungen um 45 Grad sind es zu viele, um sie zu lesen. Versuchen wir eine andere Strategie: Beschrifte nur die Ausreißer und platziere die Beschriftungen direkt im Diagramm. Du kannst ein Streudiagramm verwenden, um mehr Platz für die Beschriftungen zu schaffen:
+![Spannweite mit Beschriftungen](../../../../translated_images/de/max-wingspan-labels-02.aa90e826ca49a9d1.webp)
+
+Selbst wenn die Beschriftungen um 45 Grad gedreht sind, sind es zu viele, um sie lesen zu können. Versuchen wir eine andere Strategie: Beschrifte nur die Ausreißer und platziere die Beschriftungen innerhalb des Diagramms. Mit einem Streudiagramm hast du mehr Platz für die Beschriftungen:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -88,15 +93,17 @@ for i in range(len(birds)):
         plt.text(x, y * (1 - 0.05), birds['Name'][i], fontsize=12)
     
 plt.show()
-```  
-Was passiert hier? Du hast `tick_params` verwendet, um die unteren Beschriftungen auszublenden, und dann eine Schleife über deinen Vogel-Datensatz erstellt. Indem du das Diagramm mit kleinen blauen Punkten (`bo`) geplottet hast, hast du nach Vögeln mit einer maximalen Spannweite von über 500 gesucht und deren Namen neben dem Punkt angezeigt. Du hast die Beschriftungen auf der y-Achse leicht versetzt (`y * (1 - 0.05)`) und den Vogelnamen als Beschriftung verwendet.
+```
 
-Was hast du entdeckt?
+Was ist hier los? Du hast `tick_params` verwendet, um die unteren Beschriftungen auszublenden, und anschließend eine Schleife über deinen Vogeldatensatz erstellt. Beim Zeichnen des Diagramms mit kleinen blauen Punkten mithilfe von `bo`, hast du geprüft, ob ein Vogel eine maximale Spannweite von mehr als 500 hat, und in diesem Fall seine Beschriftung neben dem Punkt angezeigt. Die Beschriftungen hast du auf der y-Achse etwas versetzt (`y * (1 - 0.05)`) und den Vogelnamen als Beschriftung verwendet.
 
-![outliers](../../../../3-Data-Visualization/09-visualization-quantities/images/labeled-wingspan-02.png)  
-## Filtere deine Daten
+Was hast du herausgefunden?
 
-Sowohl der Weißkopfseeadler als auch der Präriefalke scheinen, obwohl wahrscheinlich sehr große Vögel, falsch beschriftet zu sein, mit einer zusätzlichen `0` in ihrer maximalen Spannweite. Es ist unwahrscheinlich, dass du einem Weißkopfseeadler mit einer Spannweite von 25 Metern begegnest, aber falls doch, lass es uns wissen! Lass uns einen neuen DataFrame ohne diese beiden Ausreißer erstellen:
+![Ausreißer](../../../../translated_images/de/labeled-wingspan-02.6110e2d2401cd523.webp)
+
+## Daten filtern
+
+Weißkopfseeadler und Präriefalke haben ungewöhnlich große aufgezeichnete Spannweiten. Ein **Ausreißer** ist ein Wert, der deutlich von den meisten anderen Werten abweicht; möglicherweise liegt eine Verwechslung der Einheiten, ein Erfassungsfehler oder eine tatsächliche Beobachtung vor. Das Diagramm allein verrät nicht, worum es sich handelt. Zeichne zum Vergleich ein Diagramm, in dem diese beiden Arten vorübergehend ausgelassen werden:
 
 ```python
 plt.title('Max Wingspan in Centimeters')
@@ -109,101 +116,107 @@ for i in range(len(birds)):
     if birds['Name'][i] not in ['Bald eagle', 'Prairie falcon']:
         plt.plot(x, y, 'bo')
 plt.show()
-```  
+```
 
-Durch das Herausfiltern von Ausreißern sind deine Daten jetzt kohärenter und verständlicher.
+Dieses Diagramm lässt vorübergehend zwei verdächtige Spannweiten aus; es verändert nicht `birds`. Überprüfe die Einheiten anhand der Quelle, bevor du Messwerte korrigierst. Beziehe für Zählungen und Längen, die nicht von diesen Spannweiten abhängen, weiterhin alle Vögel ein.
 
-![scatterplot of wingspans](../../../../3-Data-Visualization/09-visualization-quantities/images/scatterplot-wingspan-02.png)  
+![Streudiagramm der Spannweiten](../../../../translated_images/de/scatterplot-wingspan-02.1c33790094ce36a7.webp)
 
-Jetzt, da wir einen bereinigten Datensatz zumindest in Bezug auf die Spannweite haben, lass uns mehr über diese Vögel herausfinden.
+Da sich die verbleibenden Spannweiten nun leichter vergleichen lassen, kehren wir für andere Fragen zum vollständigen Datensatz zurück.
 
-Während Linien- und Streudiagramme Informationen über Datenwerte und deren Verteilungen anzeigen können, möchten wir über die Werte in diesem Datensatz nachdenken. Du könntest Visualisierungen erstellen, um folgende Fragen zur Menge zu beantworten:
+Liniendiagramme und Streudiagramme können zwar Informationen über Datenwerte und ihre Verteilungen darstellen, doch wir wollen uns mit den im Datensatz enthaltenen Werten befassen. Du könntest Visualisierungen erstellen, um die folgenden Fragen zu Mengen zu beantworten:
 
-> Wie viele Kategorien von Vögeln gibt es und wie viele gibt es in jeder Kategorie?  
-> Wie viele Vögel sind ausgestorben, gefährdet, selten oder häufig?  
-> Wie viele gibt es von den verschiedenen Gattungen und Ordnungen in der Terminologie von Linnaeus?  
-## Erkunde Balkendiagramme
+> - Wie viele erfasste Arten gehören zu jeder Vogelkategorie?
+> - Wie viele erfasste Arten haben den jeweiligen dokumentierten Schutzstatus?
+> - Wie viele erfasste Arten gehören zu jeder Gattung oder Ordnung (biologischen Klassifizierungsgruppen)?
 
-Balkendiagramme sind praktisch, wenn du Gruppierungen von Daten anzeigen möchtest. Lass uns die Kategorien von Vögeln in diesem Datensatz untersuchen, um zu sehen, welche am häufigsten vorkommt.
+## Balkendiagramme erkunden
 
-Erstelle im Notebook eine einfaches Balkendiagramm.
+Balkendiagramme eignen sich gut, wenn du Datengruppen darstellen möchtest. Untersuchen wir die Vogelkategorien in diesem Datensatz, um herauszufinden, welche zahlenmäßig am häufigsten vertreten ist.
 
-✅ Hinweis: Du kannst entweder die beiden Ausreißer-Vögel aus dem vorherigen Abschnitt herausfiltern, den Tippfehler in ihrer Spannweite korrigieren oder sie für diese Übungen, die nicht von Spannweitenwerten abhängen, beibehalten.
+Erstelle in der Notebook-Datei ein einfaches Balkendiagramm.
 
-Wenn du ein Balkendiagramm erstellen möchtest, kannst du die Daten auswählen, auf die du dich konzentrieren möchtest. Balkendiagramme können aus Rohdaten erstellt werden:
+✅ Verwende für die Zählung nach Kategorien alle 443 Artdatensätze. Eine verdächtige Spannweite macht die Kategorie einer Art nicht ungültig.
 
-```python
-birds.plot(x='Category',
-        kind='bar',
-        stacked=True,
-        title='Birds of Minnesota')
-
-```  
-![full data as a bar chart](../../../../3-Data-Visualization/09-visualization-quantities/images/full-data-bar-02.png)  
-
-Dieses Balkendiagramm ist jedoch unleserlich, da es zu viele nicht gruppierte Daten gibt. Du musst nur die Daten auswählen, die du plotten möchtest, also lass uns die Länge der Vögel basierend auf ihrer Kategorie betrachten.
-
-Filtere deine Daten, um nur die Kategorie der Vögel einzuschließen.
-
-✅ Beachte, dass du Pandas verwendest, um die Daten zu verwalten, und dann Matplotlib für die Diagrammerstellung nutzt.
-
-Da es viele Kategorien gibt, kannst du dieses Diagramm vertikal anzeigen und seine Höhe anpassen, um alle Daten darzustellen:
+Wähle eine Menge mit einer eindeutigen Einheit. Zähle die Arten in jeder Kategorie, statt Längen und Massen zu stapeln, da diese nicht sinnvoll addiert werden können:
 
 ```python
-category_count = birds.value_counts(birds['Category'].values, sort=True)
+category_count = birds['Category'].value_counts()
+category_count.plot.bar(title='Birds of Minnesota', ylabel='Number of species')
+
+```
+
+Viele Kategorienamen drängen sich auf der horizontalen Achse. Richte die Balken horizontal aus, damit die Beschriftungen besser lesbar sind, ohne die Zählwerte zu verändern.
+
+✅ Beachte, dass du Pandas zur Verwaltung der Daten verwendest und Matplotlib anschließend die Diagramme erstellen lässt.
+
+Da es viele Kategorien gibt, platziere ihre Beschriftungen auf der vertikalen Achse und verwende horizontale Balken:
+
+```python
+category_count = birds['Category'].value_counts()
 plt.rcParams['figure.figsize'] = [6, 12]
-category_count.plot.barh()
-```  
-![category and length](../../../../3-Data-Visualization/09-visualization-quantities/images/category-counts-02.png)  
+category_count.plot.barh(xlabel='Number of species', ylabel='Category')
+```
 
-Dieses Balkendiagramm zeigt eine gute Übersicht über die Anzahl der Vögel in jeder Kategorie. Auf einen Blick siehst du, dass die größte Anzahl von Vögeln in dieser Region zur Kategorie Enten/Gänse/Wasservögel gehört. Minnesota ist das 'Land der 10.000 Seen', daher ist das nicht überraschend!
+![Kategorie und Länge](../../../../translated_images/de/category-counts-02.0b9a0a4de42275ae.webp)
 
-✅ Probiere einige andere Zählungen in diesem Datensatz aus. Überrascht dich etwas?
+Enten-/Gänse-/Wasservogel-Kategorie umfasst die meisten erfassten Arten: 45. Das bedeutet nicht, dass es in Minnesota die meisten einzelnen Vögel dieser Kategorie gibt; der Datensatz erfasst keine Häufigkeit. Füge die Kategorienzählungen neben dem Diagramm auch als Tabelle ein, damit Leserinnen und Leser die genauen Werte ablesen können, ohne sich auf die Abbildung verlassen zu müssen.
+
+✅ Probiere weitere Zählungen mit diesem Datensatz aus. Überrascht dich etwas?
 
 ## Daten vergleichen
 
-Du kannst verschiedene Vergleiche von gruppierten Daten durchführen, indem du neue Achsen erstellst. Versuche einen Vergleich der Maximalen Länge eines Vogels basierend auf seiner Kategorie:
+Du kannst unterschiedliche Vergleiche gruppierter Daten ausprobieren, indem du neue Achsen erstellst. Vergleiche die MaxLength eines Vogels anhand seiner Kategorie:
 
 ```python
-maxlength = birds['MaxLength']
-plt.barh(y=birds['Category'], width=maxlength)
+lengths = birds.groupby('Category').agg(MinLength=('MinLength', 'min'),
+                                       MaxLength=('MaxLength', 'max'))
+plt.barh(y=lengths.index, width=lengths['MaxLength'])
+plt.xlabel('Maximum length (cm)')
 plt.rcParams['figure.figsize'] = [6, 12]
 plt.show()
-```  
-![comparing data](../../../../3-Data-Visualization/09-visualization-quantities/images/category-length-02.png)  
+```
 
-Hier gibt es keine Überraschungen: Kolibris haben die geringste maximale Länge im Vergleich zu Pelikanen oder Gänsen. Es ist gut, wenn Daten logisch erscheinen!
+![Daten vergleichen](../../../../translated_images/de/category-length-02.7304bf519375c980.webp)
 
-Du kannst interessantere Visualisierungen von Balkendiagrammen erstellen, indem du Daten überlagerst. Lass uns die minimale und maximale Länge einer bestimmten Vogelkategorie überlagern:
+Vergleiche die Werte mit deinen Erwartungen zu diesen Vögeln, aber überprüfe die Tabelle, bevor du das Ergebnis akzeptierst. Ein plausibel wirkendes Diagramm beweist nicht, dass die zugrunde liegenden Messwerte korrekt sind.
+
+Du kannst Balkendiagramme interessanter gestalten, indem du Daten überlagerst. Überlagern wir die minimale und maximale Länge für eine bestimmte Vogelkategorie:
 
 ```python
-minLength = birds['MinLength']
-maxLength = birds['MaxLength']
-category = birds['Category']
+minLength = lengths['MinLength']
+maxLength = lengths['MaxLength']
+category = lengths.index
 
-plt.barh(category, maxLength)
-plt.barh(category, minLength)
+plt.barh(category, maxLength, label='Longest maximum')
+plt.barh(category, minLength, label='Shortest minimum')
+plt.xlabel('Length (cm)')
+plt.legend()
 
 plt.show()
-```  
-In diesem Diagramm kannst du den Bereich pro Vogelkategorie der minimalen und maximalen Länge sehen. Du kannst sicher sagen, dass, basierend auf diesen Daten, je größer der Vogel, desto größer sein Längenbereich. Faszinierend!
+```
 
-![superimposed values](../../../../3-Data-Visualization/09-visualization-quantities/images/superimposed-02.png)  
+Jede Kategorie hat einen Balken für ihre größte Maximallänge und einen weiteren für ihre kleinste Minimallänge. Diese Extremwerte können von unterschiedlichen Arten stammen, daher entspricht der Abstand nicht dem Wachstumsbereich eines einzelnen Vogels. Ältere Abbildungen zeigen frühere Versionen; verwende die explizite Aggregation und Legende im aktuellen Code.
+
+![Überlagerte Werte](../../../../translated_images/de/superimposed-02.f03058536baeb2ed.webp)
 
 ## 🚀 Herausforderung
 
-Dieser Vogel-Datensatz bietet eine Fülle von Informationen über verschiedene Vogelarten innerhalb eines bestimmten Ökosystems. Suche im Internet nach anderen vogelbezogenen Datensätzen. Übe, Diagramme und Grafiken zu erstellen, um Fakten über Vögel zu entdecken, die du vorher nicht wusstest.
+Dieser Vogeldatensatz bietet zahlreiche Informationen über verschiedene Vogelarten innerhalb eines bestimmten Ökosystems. Suche im Internet nach weiteren Datensätzen zu Vögeln. Übe, Diagramme zu diesen Vögeln zu erstellen, um Fakten zu entdecken, die dir bisher nicht bekannt waren.
 
 ## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Diese erste Lektion hat dir einige Informationen darüber gegeben, wie man Matplotlib verwendet, um Mengen zu visualisieren. Recherchiere andere Möglichkeiten, mit Datensätzen für Visualisierungen zu arbeiten. [Plotly](https://github.com/plotly/plotly.py) ist eine Bibliothek, die wir in diesen Lektionen nicht behandeln werden, also schau dir an, was sie zu bieten hat.  
+In dieser ersten Lektion hast du erfahren, wie du Matplotlib zur Visualisierung von Mengen verwendest. Informiere dich über weitere Möglichkeiten, Datensätze zur Visualisierung zu nutzen. [Plotly](https://github.com/plotly/plotly.py) ist eine Bibliothek, die wir in diesen Lektionen nicht behandeln. Sieh dir also an, was sie zu bieten hat.
+
 ## Aufgabe
 
-[Linien, Streudiagramme und Balken](assignment.md)  
+[Linien, Streudiagramme und Balken](assignment.md)
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mithilfe des KI-Übersetzungsdienstes [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

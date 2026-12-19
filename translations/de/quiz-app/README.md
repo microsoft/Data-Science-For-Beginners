@@ -1,13 +1,14 @@
 # Quizze
 
 Diese Quizze sind die Vor- und Nachlesungsquizze für den Data-Science-Lehrplan unter https://aka.ms/datascience-beginners
+
 ## Einen übersetzten Quizsatz hinzufügen
 
-Füge eine Quizübersetzung hinzu, indem du entsprechende Quizstrukturen in den `assets/translations` Ordnern erstellst. Die maßgeblichen Quizze befinden sich in `assets/translations/en`. Die Quizze sind in mehrere Gruppen unterteilt. Achte darauf, die Nummerierung dem richtigen Quizabschnitt zuzuordnen. Dieser Lehrplan enthält insgesamt 40 Quizze, wobei die Zählung bei 0 beginnt.
+Füge eine Quizübersetzung hinzu, indem du entsprechende Quizstrukturen in den `src/assets/translations` Ordnern erstellst. Die Originalquizze befinden sich in `src/assets/translations/en`. Die Quizze sind in mehrere Gruppen unterteilt. Achte darauf, die Nummerierung dem richtigen Quizabschnitt zuzuordnen. Dieser Lehrplan umfasst insgesamt 40 Quizze, wobei die Zählung bei 0 beginnt.
 
 Bearbeite nach der Übersetzung die Datei index.js im Übersetzungsordner, um alle Dateien gemäß den Konventionen in `en`.
 
-Bearbeite die Datei `index.js` in `assets/translations` , um die neu übersetzten Dateien zu importieren.
+Bearbeiten Sie die `index.js` Datei in `src/assets/translations` um die neuen übersetzten Dateien zu importieren.
 
 Bearbeite anschließend das Dropdown-Menü in `App.vue` in dieser App, um deine Sprache hinzuzufügen. Die lokalisierte Abkürzung muss dem Ordnernamen deiner Sprache entsprechen.
 
@@ -17,8 +18,9 @@ Bearbeite abschließend alle Quizlinks in den übersetzten Lektionen, sofern vor
 
 ## Projekteinrichtung
 
-Verwende Node.js 22.13.0+ (22.x), 24+ (24.x), oder 26+ und npm.
-Führe diese Befehle von `quiz-app`:
+Verwenden Sie Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), oder 26+ und npm.
+Die gemeinsamen Auslieferungsprüfungen wurden mit Node.js 22.24.0 ausgeführt.
+Führen Sie diese Befehle ausgehend von `quiz-app`:
 
 ```sh
 npm ci
@@ -26,13 +28,15 @@ npm ci
 
 ### Kompiliert und lädt Änderungen für die Entwicklung automatisch neu
 
-```
+```sh
 npm run serve
 ```
 
+Öffne die von Vite ausgegebene Adresse, normalerweise `http://localhost:5173`.
+
 ### Kompiliert und minimiert für die Produktion
 
-```
+```sh
 npm run build
 ```
 
@@ -51,7 +55,10 @@ npm test
 npm audit
 ```
 
-Die Tests decken Quizrouting, Sprachauswahl, Rückmeldungen zu Antworten und den Abschluss ab.
+Tests prüfen alle 40 englischen Quiz-IDs und Antwortschlüssel sowie das
+Fehlantwort-/Wiederholungs-/Abschlussverhalten, Wiederherstellung bei ungültigen IDs, Sprachauswahl,
+Die Fragen werden entsprechend den Daten des jeweiligen Quiz und nicht anhand einer fest codierten Fragenanzahl weitergeschaltet.
+Der Abschluss blendet die Antwortschaltflächen aus.
 
 ### Konfiguration anpassen
 
@@ -60,99 +67,56 @@ Die App verwendet Vue 3, Vue Router 4, vue-i18n 11 und Vite. Siehe die
 nicht mehr erforderlich. Die Quizdaten bleiben in `src/assets/translations`; sie werden
 als Klartext dargestellt und nicht als vue-i18n-Nachrichtenvorlagen kompiliert.
 
-Der öffentliche Basispfad ist standardmäßig `/`. Führe für eine Bereitstellung unter einem Unterpfad
+Die standardmäßige öffentliche Basis ist `/`.
 `npm run build -- --base=/quizzes/` (oder `npm run serve -- --base=/quizzes/`
-für die lokale Entwicklung)aus. Routerverlauf und Asset-URLs verwenden denselben Basispfad.
-Konfiguriere den Host so, dass er für History-Routen wie `index.html` die Datei `/quiz/0`;
-bereitstellt; beschränke diesen Fallback bei einer Bereitstellung unter einem Unterpfad ebenfalls auf diesen Unterpfad.
-Die vorhandene Datei `public/routes.json` und das Favicon werden unverändert nach `dist` kopiert.
-Stelle `dist`bereit, nicht den Quellordner. Die versionskontrollierten `dist` Dateien werden
-mit `npm run build`neu generiert; erstelle den Build nach Änderungen an Abhängigkeiten oder am Quellcode erneut.
+für die lokale Entwicklung). Der Router-Verlauf und Asset-URLs verwenden dieselbe Basis.
+Konfiguriere den Host so, dass er `index.html` für Verlaufsrouten wie `/quiz/0`;
+Bei einer Bereitstellung in einem Unterpfad sollte dieser Fallback ebenfalls auf den Unterpfad beschränkt werden.
+`public/staticwebapp.config.json` stellt den Azure Static
+Web Apps-Verlaufsfallback der Root-Bereitstellung bereit; Assets sind ausgeschlossen, sodass fehlende Dateien einen 404-Fehler zurückgeben.
+Bei einer Bereitstellung in einem Unterpfad ändere den Host-Fallback auf `/quizzes/index.html`.
+Die veraltete Einstellung `routes.json` wird nicht verwendet.
+Veröffentliche `dist`, nicht den Quellordner. Die versionierten `dist` Dateien
+werden mit `npm run build`neu generiert; erstelle nach Änderungen an Abhängigkeiten oder am Quellcode einen neuen Build.
 
-`?loc=en`, `?loc=es`, und die bestehende teilweise `?loc=fr` Übersetzung werden weiterhin
-unterstützt. Unbekannte oder wiederholte locale-Parameter führen zu einem Rückfall auf Englisch.
-Links zur Startseite und zu Quizzen behalten die ausgewählte Sprache bei.
+`?loc=en`, `?loc=es`, und die vorhandene Teilübersetzung `?loc=fr` wird weiterhin
+unterstützt. Unbekannte oder wiederholte Locale-Parameter fallen auf Englisch zurück.
+Startseiten- und Quizlinks behalten das ausgewählte Gebietsschema bei.
+Bei ungültigen Quiz-IDs wird statt einer leeren Quizkarte ein Wiederherstellungslink angezeigt.
+
+Vom Stammverzeichnis des Repositorys aus `npm run test:browser` erstellt isolierte Produktionskopien
+für `/` und `/quizzes/`, testet direkte Aufrufe und erneute Ladevorgänge in Chromium und
+überprüft die Docsify-Seitenleiste und lokale Bilder. Es entfernt seine Build-Kopien und
+hält seinen lokalen Server auch im Fehlerfall an; es ersetzt niemals versionierte `dist` Dateien.
+Der Docsify-Teil erfordert Zugriff auf die festgelegten CDN-Assets in `index.html`.
 
 Danksagung: Danke für die ursprüngliche Version dieser Quiz-App: https://github.com/arpan45/simple-quiz-vue
 
 ## Bereitstellung in Azure
 
-Hier ist eine Schritt-für-Schritt-Anleitung für den Einstieg:
+Eine Azure-Bereitstellung ist optional; der Lehrplan und lokale Quizze erfordern keine
+kostenpflichtige Cloudressource. Prüfen Sie zuerst den ausgewählten Plan, die Berechtigungen und Kosten.
 
-1. Ein GitHub-Repository forken
-Stelle sicher, dass sich der Code deiner statischen Web-App in deinem GitHub-Repository befindet. Forke dieses Repository.
+Befolgen Sie den aktuellen [Azure Static Web Apps-Schnellstart](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+um ein Repository zu verbinden, das Sie verwalten. Verwenden Sie diese Build-Einstellungen für diese App:
 
-2. Eine Azure Static Web App erstellen
-- Erstelle ein [Azure-Konto](http://azure.microsoft.com)
-- Rufe das [Azure-Portal auf](https://portal.azure.com) 
-- Klicke auf „Ressource erstellen“ und suche nach „Static Web App“.
-- Klicke auf „Erstellen“.
+| Einstellung | Wert |
+| --- | --- |
+| App-Verzeichnis | `quiz-app` |
+| API-Verzeichnis | Leer lassen; diese Quiz-App hat keine API |
+| Ausgabeverzeichnis | `dist` |
+| Build-Befehl | `npm run build` |
 
-3. Die Static Web App konfigurieren
-- Grundlagen: Abonnement: Wähle dein Azure-Abonnement aus.
-- Ressourcengruppe: Erstelle eine neue Ressourcengruppe oder verwende eine vorhandene.
-- Name: Gib einen Namen für deine statische Web-App an.
-- Region: Wähle die Region aus, die deinen Nutzern am nächsten liegt.
+Überprüfen Sie den für Ihre Bereitstellung generierten Workflow, anstatt eine alte
+Workflowvorlage zu kopieren. Bewahren Sie Bereitstellungszugangsdaten in GitHub Actions Secrets auf, niemals
+in Quelldateien oder Notebook-Ausgaben. Verwenden Sie die oben beschriebene unterstützte Node.js-Version
+und installieren Sie Abhängigkeiten mit `npm ci`.
 
-- #### Bereitstellungsdetails:
-- Quelle: Wähle „GitHub“ aus.
-- GitHub-Konto: Autorisiere Azure für den Zugriff auf dein GitHub-Konto.
-- Organisation: Wähle deine GitHub-Organisation aus.
-- Repository: Wähle das Repository aus, das deine statische Web-App enthält.
-- Branch: Wähle den Branch aus, von dem aus du bereitstellen möchtest.
-
-- #### Build-Details:
-- Build-Voreinstellungen: Wähle das Framework aus, mit dem deine App erstellt wurde (z. B. React, Angular, Vue usw.).
-- App-Speicherort: Gib den Ordner an, der den Code deiner App enthält (z. B. / wenn er sich im Stammverzeichnis befindet).
-- API-Speicherort: Falls du eine API hast, gib ihren Speicherort an (optional).
-- Ausgabespeicherort: Gib den Ordner an, in dem die Build-Ausgabe erzeugt wird (z. B. build oder dist).
-
-4. Überprüfen und erstellen
-Überprüfe deine Einstellungen und klicke auf „Erstellen“. Azure richtet die erforderlichen Ressourcen ein und erstellt einen GitHub Actions-Workflow in deinem Repository.
-
-5. GitHub Actions-Workflow
-Azure erstellt automatisch eine GitHub Actions-Workflowdatei in deinem Repository (.github/workflows/azure-static-web-apps-<name>.yml). Dieser Workflow übernimmt den Build- und Bereitstellungsprozess.
-
-6. Die Bereitstellung überwachen
-Rufe die Registerkarte „Actions“ in deinem GitHub-Repository auf.
-Dort solltest du einen laufenden Workflow sehen. Dieser Workflow erstellt deine statische Web-App und stellt sie in Azure bereit.
-Sobald der Workflow abgeschlossen ist, ist deine App unter der bereitgestellten Azure-URL erreichbar.
-
-### Beispiel für eine Workflowdatei
-
-So könnte die GitHub Actions-Workflowdatei beispielsweise aussehen:
-name: Azure Static Web Apps CI/CD
-```
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-
-jobs:
-  build_and_deploy_job:
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
-    steps:
-      - uses: actions/checkout@v2
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "quiz-app" # App source code path
-          api_location: ""API source code path optional
-          output_location: "dist" #Built app content directory - optional
-```
-
-### Weitere Ressourcen
-- [Azure Static Web Apps-Dokumentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actions-Dokumentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+Der Build kopiert `public/staticwebapp.config.json` in `dist`. Siehe die aktuelle
+[Konfigurationsreferenz](https://learn.microsoft.com/azure/static-web-apps/configuration)
+für Navigations-Fallbacks und Deployments unter Unterpfaden. Öffnen und
+laden Sie eine direkte Quiz-URL wie `/quiz/0?loc=en`; überprüfen Sie, dass fehlende Asset-URLs
+den Status 404 statt des HTML-Einstiegspunkts zurückgeben.
 
 ---
 

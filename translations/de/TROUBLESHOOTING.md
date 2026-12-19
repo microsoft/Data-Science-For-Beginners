@@ -1,20 +1,20 @@
-# Fehlerbehebungsleitfaden
+# Leitfaden zur Fehlerbehebung
 
-Dieser Leitfaden bietet Lösungen für häufige Probleme, die beim Arbeiten mit dem Data Science for Beginners-Lehrplan auftreten können.
+Dieser Leitfaden bietet Lösungen für häufige Probleme, auf die Sie bei der Arbeit mit dem Lehrplan „Data Science for Beginners“ stoßen können.
 
 ## Inhaltsverzeichnis
 
-- [Python- und Jupyter-Probleme](../..)
-- [Paket- und Abhängigkeitsprobleme](../..)
-- [Jupyter-Notebook-Probleme](../..)
-- [Quiz-Anwendungsprobleme](../..)
-- [Git- und GitHub-Probleme](../..)
-- [Docsify-Dokumentationsprobleme](../..)
-- [Daten- und Datei-Probleme](../..)
-- [Leistungsprobleme](../..)
-- [Weitere Hilfe erhalten](../..)
+- [Probleme mit Python und Jupyter](#python-and-jupyter-issues)
+- [Probleme mit Paketen und Abhängigkeiten](#package-and-dependency-issues)
+- [Probleme mit Jupyter-Notebooks](#jupyter-notebook-issues)
+- [Probleme mit der Quiz-Anwendung](#quiz-application-issues)
+- [Probleme mit Git und GitHub](#git-and-github-issues)
+- [Probleme mit der Docsify-Dokumentation](#docsify-documentation-issues)
+- [Probleme mit Daten und Dateien](#data-and-file-issues)
+- [Leistungsprobleme](#performance-issues)
+- [Weitere Hilfe erhalten](#getting-additional-help)
 
-## Python- und Jupyter-Probleme
+## Probleme mit Python und Jupyter
 
 ### Python nicht gefunden oder falsche Version
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Lösung für Windows:**
-1. Installieren Sie Python neu von [python.org](https://www.python.org/)
-2. Aktivieren Sie während der Installation die Option "Add Python to PATH"
-3. Starten Sie Ihr Terminal/den Kommandozeilen-Prompt neu
 
-### Probleme mit der Aktivierung der virtuellen Umgebung
+1. Installieren Sie Python erneut von [python.org](https://www.python.org/)
+2. Aktivieren Sie während der Installation die Option „Add Python to PATH“
+3. Starten Sie Ihr Terminal neu// die Eingabeaufforderung
 
-**Problem:** Virtuelle Umgebung lässt sich nicht aktivieren
+### Probleme beim Aktivieren der virtuellen Umgebung
+
+**Problem:** Die virtuelle Umgebung lässt sich nicht aktivieren
 
 **Lösung:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
 **Aktivierung überprüfen:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Jupyter-Kernel-Probleme
+### Probleme mit dem Jupyter-Kernel
 
-**Problem:** "Kernel nicht gefunden" oder "Kernel stürzt ab"
+**Problem:** „Kernel nicht gefunden“ oder „Kernel stürzt ständig ab“
 
 **Lösung:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
 **Problem:** Falsche Python-Version in Jupyter
 
 **Lösung:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -103,11 +105,11 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 # In Jupyter, select Kernel -> Change kernel -> Python (venv)
 ```
 
-## Paket- und Abhängigkeitsprobleme
+## Probleme mit Paketen und Abhängigkeiten
 
 ### Importfehler
 
-**Problem:** `ModuleNotFoundError: No module named 'pandas'` (oder andere Pakete)
+**Problem:** `ModuleNotFoundError: No module named 'pandas'` (oder anderen Paketen)
 
 **Lösung:**
 
@@ -120,7 +122,7 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
@@ -128,7 +130,7 @@ python -c "import pandas; print(pandas.__version__)"
 
 ### Fehler bei der Pip-Installation
 
-**Problem:** `pip install` schlägt mit Berechtigungsfehlern fehl
+**Problem:** `pip install` schlägt aufgrund von Berechtigungsfehlern fehl
 
 **Lösung:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Problem:** `pip install` schlägt mit SSL-Zertifikatsfehlern fehl
+**Problem:** `pip install` schlägt aufgrund von SSL-Zertifikatsfehlern fehl
 
 **Lösung:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Überprüfen Sie die Systemuhr, die Proxy-Einstellungen und die Zertifikatskette. Fragen Sie in einem verwalteten Netzwerk Ihre Administratorin oder Ihren Administrator nach der genehmigten Paketkonfiguration und dem CA-Zertifikat. Lassen Sie die Zertifikatsüberprüfung aktiviert; verwenden Sie nicht `--trusted-host` um eine fehlgeschlagene Vertrauensprüfung zu umgehen. Kopieren Sie keine privaten Feed-Adressen oder Zugangsdaten in Kursdateien.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### Konflikte zwischen Paketversionen
 
-### Konflikte bei Paketversionen
-
-**Problem:** Inkompatible Paketversionen
+**Problem:** Nicht kompatible Paketversionen
 
 **Lösung:**
 
@@ -165,71 +161,64 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Jupyter-Notebook-Probleme
+## Probleme mit Jupyter-Notebooks
 
 ### Jupyter startet nicht
 
-**Problem:** `jupyter notebook`-Befehl nicht gefunden
+**Problem:** `jupyter lab` Befehl nicht gefunden
 
 **Lösung:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Notebook lädt oder speichert nicht
+### Notebook lässt sich nicht laden oder speichern
 
-**Problem:** "Notebook konnte nicht geladen werden" oder Speicherfehler
+**Problem:** Fehler beim Laden des Notebooks oder beim Speichern
 
 **Lösung:**
 
 1. Überprüfen Sie die Dateiberechtigungen
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
 chmod 644 notebook.ipynb  # If needed
 ```
 
-2. Überprüfen Sie auf Dateibeschädigungen
+2. Überprüfen Sie, ob die Datei beschädigt ist
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Löschen Sie den Jupyter-Cache
-```bash
-jupyter notebook --clear-cache
-```
+3. Schließen Sie JupyterLab und öffnen Sie es nach dem Speichern einer Kopie Ihrer Arbeit erneut. Wenn die Datei selbst ungültiges JSON enthält, lässt sich das Problem nicht durch Leeren des Browser-Caches beheben; vergleichen Sie die Datei mit der Version im ursprünglichen Repository, ohne Ihre nicht gespeicherte Arbeit zu überschreiben.
 
 ### Zelle wird nicht ausgeführt
 
-**Problem:** Zelle bleibt bei "In [*]" hängen oder benötigt ewig
+**Problem:** Zelle hängt bei „In [*]“ oder die Ausführung dauert ewig
 
 **Lösung:**
 
-1. **Kernel unterbrechen**: Klicken Sie auf die Schaltfläche "Interrupt" oder drücken Sie `I, I`
-2. **Kernel neu starten**: Menü "Kernel" → Neustart
-3. **Überprüfen Sie auf Endlosschleifen** in Ihrem Code
+1. **Unterbrechen Sie den Kernel**: Klicken Sie auf die Schaltfläche „Unterbrechen“ oder drücken Sie `I, I`
+2. **Starten Sie den Kernel neu**: Menü „Kernel“ → „Neu starten“
+3. **Überprüfen Sie, ob es Endlosschleifen gibt** in Ihrem Code
 4. **Ausgabe löschen**: Zelle → Alle Ausgaben → Löschen
 
 ### Diagramme werden nicht angezeigt
 
-**Problem:** `matplotlib`-Diagramme werden im Notebook nicht angezeigt
+**Problem:** `matplotlib` Diagramme werden im Notebook nicht angezeigt
 
 **Lösung:**
 
@@ -244,34 +233,29 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternative für interaktive Diagramme:**
+**Optionale interaktive Diagramme:** Installieren Sie das kompatible `ipympl` Backend in Ihrer Umgebung, bevor Sie die folgende nur für Notebooks geeignete Magic-Funktion verwenden. Für die üblichen Kursprüfungen werden statische Diagramme verwendet; ein interaktives Backend ist dafür nicht erforderlich.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
-## Quiz-Anwendungsprobleme
+## Probleme mit der Quiz-Anwendung
 
-### npm install schlägt fehl
+### npm ci schlägt fehl
 
-**Problem:** Fehler während `npm install`
+**Problem:** Fehler bei `npm ci`
 
 **Lösung:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
+
+Behalten Sie die eingecheckte Lockdatei bei. Löschen Sie sie nicht und verwenden Sie nicht `--legacy-peer-deps` um einen Abhängigkeitskonflikt zu verschleiern. Bei Authentifizierungs- oder Netzwerkfehlern verwenden Sie die von Ihrer Organisation genehmigte Paketkonfiguration. Geben Sie in einer Supportanfrage den genauen Fehler und die Laufzeitversionen an, entfernen Sie jedoch Token und Angaben zu privaten Hosts.
 
 ### Quiz-App startet nicht
 
@@ -281,47 +265,38 @@ npm install --legacy-peer-deps
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
-### Port bereits in Verwendung
+### Port wird bereits verwendet
 
-**Problem:** "Port 8080 ist bereits in Verwendung"
+**Problem:** Der Standardport der Quiz-App, 5173, wird bereits verwendet.
 
-**Lösung:**
+**Lösung:** Verwenden Sie die von Vite ausgegebene Adresse, das gegebenenfalls einen anderen Port auswählt, oder wählen Sie ausdrücklich einen nicht belegten Port aus. Beenden Sie keine andere Anwendung, nur um einen Port freizugeben.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
-### Quiz lädt nicht oder zeigt eine leere Seite
+### Quiz wird nicht geladen oder Seite bleibt leer
 
-**Problem:** Quiz-App lädt, zeigt aber eine leere Seite
+**Problem:** Die Quiz-App wird geladen, zeigt aber eine leere Seite
 
 **Lösung:**
 
-1. Überprüfen Sie die Browser-Konsole auf Fehler (F12)
-2. Löschen Sie den Browser-Cache und die Cookies
-3. Probieren Sie einen anderen Browser aus
+1. Überprüfen Sie die Browserkonsole auf Fehler (F12)
+2. Leeren Sie den Browser-Cache und löschen Sie die Cookies
+3. Versuchen Sie es mit einem anderen Browser
 4. Stellen Sie sicher, dass JavaScript aktiviert ist
-5. Überprüfen Sie, ob Werbeblocker stören
+5. Prüfen Sie, ob Werbeblocker die Funktion beeinträchtigen
 
 ```bash
 # Rebuild the app
@@ -329,7 +304,7 @@ npm run build
 npm run serve
 ```
 
-## Git- und GitHub-Probleme
+## Probleme mit Git und GitHub
 
 ### Git wird nicht erkannt
 
@@ -338,12 +313,14 @@ npm run serve
 **Lösung:**
 
 **Windows:**
+
 - Installieren Sie Git von [git-scm.com](https://git-scm.com/)
 - Starten Sie das Terminal nach der Installation neu
 
 **macOS:**
 
-> **Hinweis:** Wenn Sie Homebrew nicht installiert haben, folgen Sie den Anweisungen unter [https://brew.sh/](https://brew.sh/), um es zuerst zu installieren.
+> **Hinweis:** Wenn Homebrew noch nicht installiert ist, folgen Sie den Anweisungen unter [https://brew.sh/](https://brew.sh/) um es zuerst zu installieren.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,6 +330,7 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
@@ -360,7 +338,7 @@ sudo dnf install git      # Fedora
 
 ### Klonen schlägt fehl
 
-**Problem:** `git clone` schlägt mit Authentifizierungsfehlern fehl
+**Problem:** `git clone` schlägt aufgrund von Authentifizierungsfehlern fehl
 
 **Lösung:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Berechtigung verweigert (publickey)
+### Zugriff verweigert (publickey)
 
-**Problem:** SSH-Schlüssel-Authentifizierung schlägt fehl
+**Problem:** SSH-Schlüsselauthentifizierung schlägt fehl
 
 **Lösung:**
 
@@ -392,7 +370,7 @@ ssh-add ~/.ssh/id_ed25519
 # Add at: https://github.com/settings/keys
 ```
 
-## Docsify-Dokumentationsprobleme
+## Probleme mit der Docsify-Dokumentation
 
 ### Docsify-Befehl nicht gefunden
 
@@ -418,9 +396,9 @@ npm config get prefix
 export PATH="$PATH:/usr/local/bin"
 ```
 
-### Dokumentation lädt nicht
+### Dokumentation wird nicht geladen
 
-**Problem:** Docsify wird bereitgestellt, aber Inhalte laden nicht
+**Problem:** Docsify stellt die Dokumentation bereit, aber der Inhalt wird nicht geladen
 
 **Lösung:**
 
@@ -439,18 +417,18 @@ docsify serve --port 3000
 
 ### Bilder werden nicht angezeigt
 
-**Problem:** Bilder zeigen ein Symbol für defekte Links
+**Problem:** Bilder werden als defektes Link-Symbol angezeigt
 
 **Lösung:**
 
 1. Überprüfen Sie, ob die Bildpfade relativ sind
 2. Stellen Sie sicher, dass die Bilddateien im Repository vorhanden sind
-3. Löschen Sie den Browser-Cache
-4. Überprüfen Sie, ob die Dateierweiterungen übereinstimmen (auf manchen Systemen case-sensitiv)
+3. Leeren Sie den Browser-Cache
+4. Überprüfen Sie, ob die Dateierweiterungen übereinstimmen (Bei manchen Systemen wird zwischen Groß- und Kleinschreibung unterschieden)
 
-## Daten- und Datei-Probleme
+## Probleme mit Daten und Dateien
 
-### Datei nicht gefunden Fehler
+### Fehler: Datei nicht gefunden
 
 **Problem:** `FileNotFoundError` beim Laden von Daten
 
@@ -503,13 +481,14 @@ df = pd.read_csv('file.csv', delimiter=';')
 **Lösung:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Leistungsprobleme
 
-### Langsame Notebook-Leistung
+### Notebook läuft langsam
 
 **Problem:** Notebooks laufen sehr langsam
 
 **Lösung:**
 
-1. **Kernel neu starten und Ausgabe löschen**
-   - Kernel → Neustart & Ausgabe löschen
+1. **Starten Sie den Kernel neu und löschen Sie die Ausgabe**
+   - Kernel → Neu starten und Ausgabe löschen
 
-2. **Nicht verwendete Notebooks schließen**
+2. **Schließen Sie nicht verwendete Notebooks**
 
-3. **Code optimieren:**
+3. **Optimieren Sie den Code:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,22 +523,24 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Große Datensätze stichprobenartig verwenden:**
+4. **Verwenden Sie Stichproben großer Datensätze:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Browser-Abstürze
+### Browser stürzt ab
 
-**Problem:** Browser stürzt ab oder reagiert nicht mehr
+**Problem:** Der Browser stürzt ab oder reagiert nicht mehr
 
 **Lösung:**
 
 1. Schließen Sie nicht verwendete Tabs
-2. Löschen Sie den Browser-Cache
-3. Erhöhen Sie den Browser-Speicher (Chrome: `chrome://settings/system`)
+2. Leeren Sie den Browser-Cache
+3. Erhöhen Sie den verfügbaren Browserspeicher (Chrome: `chrome://settings/system`)
 4. Verwenden Sie stattdessen JupyterLab:
+
 ```bash
 pip install jupyterlab
 jupyter lab
@@ -568,25 +550,26 @@ jupyter lab
 
 ### Bevor Sie um Hilfe bitten
 
-1. Überprüfen Sie diesen Fehlerbehebungsleitfaden
-2. Suchen Sie in [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+1. Lesen Sie diesen Leitfaden zur Fehlerbehebung
+2. Suchen Sie in [GitHub-Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
 3. Lesen Sie [INSTALLATION.md](INSTALLATION.md) und [USAGE.md](USAGE.md)
-4. Suchen Sie die Fehlermeldung online
+4. Suchen Sie online nach der Fehlermeldung
 
-### Wie man um Hilfe bittet
+### So bitten Sie um Hilfe
 
-Wenn Sie ein Problem erstellen oder um Hilfe bitten, geben Sie Folgendes an:
+Wenn Sie ein Issue erstellen oder um Hilfe bitten, geben Sie Folgendes an:
 
 1. **Betriebssystem**: Windows, macOS oder Linux (welche Distribution)
-2. **Python-Version**: Führen Sie `python --version` aus
+2. **Python-Version**: Führen Sie `python --version`
 3. **Fehlermeldung**: Kopieren Sie die vollständige Fehlermeldung
-4. **Schritte zur Reproduktion**: Was Sie getan haben, bevor der Fehler auftrat
+4. **Schritte zur Reproduktion**: Was Sie unmittelbar vor dem Auftreten des Fehlers getan haben
 5. **Was Sie bereits versucht haben**: Lösungen, die Sie bereits ausprobiert haben
 
 **Beispiel:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Wenn Sie ein Problem erstellen oder um Hilfe bitten, geben Sie Folgendes an:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
 ### Community-Ressourcen
 
-- **GitHub Issues**: [Problem erstellen](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Treten Sie unserer Community bei](https://aka.ms/ds4beginners/discord)
-- **Diskussionen**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
+- **GitHub-Issues**: [Melden Sie einen reproduzierbaren Fehler in einer Lektion oder einem Beispiel](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Stellen Sie Fragen zum Kurs oder zur Einrichtung im dafür vorgesehenen Kanal](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Q&A-Foren](https://docs.microsoft.com/answers/)
 
-### Verwandte Dokumentation
+### Weiterführende Dokumentation
 
-- [INSTALLATION.md](INSTALLATION.md) - Installationsanweisungen
-- [USAGE.md](USAGE.md) - Anleitung zur Nutzung des Lehrplans
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Wie man beiträgt
+- [INSTALLATION.md](INSTALLATION.md) - Einrichtungsanweisungen
+- [USAGE.md](USAGE.md) - Verwendung des Lehrplans
+- [CONTRIBUTING.md](CONTRIBUTING.md) - Mitwirken
 - [README.md](README.md) - Projektübersicht
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
