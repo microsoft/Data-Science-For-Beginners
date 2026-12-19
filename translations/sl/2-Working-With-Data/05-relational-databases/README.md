@@ -1,101 +1,101 @@
-# Delo s podatki: Relacijske baze podatkov
+# Delo s podatki: relacijske zbirke podatkov
 
 |![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/05-RelationalData.af50f5a3e50f7456.webp)|
 |:---:|
-| Delo s podatki: Relacijske baze podatkov - _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_ |
+| Delo s podatki: relacijske zbirke podatkov – _Sketchnote avtorice [@nitya](https://twitter.com/nitya)_ |
 
-Verjetno ste v preteklosti uporabljali preglednico za shranjevanje informacij. Imeli ste niz vrstic in stolpcev, kjer so vrstice vsebovale informacije (ali podatke), stolpci pa so opisovali informacije (včasih imenovane metapodatki). Relacijska baza podatkov temelji na tem osnovnem principu stolpcev in vrstic v tabelah, kar vam omogoča, da imate informacije razporejene po več tabelah. To vam omogoča delo z bolj zapletenimi podatki, preprečuje podvajanje in nudi prilagodljivost pri raziskovanju podatkov. Raziščimo koncepte relacijske baze podatkov.
+Verjetno ste v preteklosti že uporabljali preglednico za shranjevanje informacij. Imeli ste nabor vrstic in stolpcev, pri čemer so vrstice vsebovale informacije (ali podatke), stolpci pa so opisovali informacije (včasih imenovane metapodatki). Relacijska zbirka podatkov temelji na tem temeljnem načelu stolpcev in vrstic v tabelah, kar omogoča razporeditev informacij v več tabel. Tako lahko obdelujete kompleksnejše podatke, se izognete podvajanju in podatke raziskujete na prilagodljivejše načine. Raziščimo pojme relacijske zbirke podatkov.
 
-## [Predpredavanje kviz](https://ff-quizzes.netlify.app/en/ds/quiz/8)
+## [Preverjanje znanja pred predavanjem](https://ff-quizzes.netlify.app/en/ds/quiz/8)
 
 ## Vse se začne s tabelami
 
-Relacijska baza podatkov ima v svojem jedru tabele. Tako kot pri preglednici je tabela zbirka stolpcev in vrstic. Vrstica vsebuje podatke ali informacije, s katerimi želimo delati, na primer ime mesta ali količino padavin. Stolpci opisujejo podatke, ki jih hranijo.
+Relacijska zbirka podatkov v osnovi temelji na tabelah. Tako kot preglednica je tudi tabela zbirka stolpcev in vrstic. Vrstica vsebuje podatke oziroma informacije, s katerimi želimo delati, na primer ime mesta ali količino padavin. Stolpci opisujejo podatke, ki jih vsebujejo.
 
-Začnimo z raziskovanjem tako, da ustvarimo tabelo za shranjevanje informacij o mestih. Začeli bi z njihovim imenom in državo. To lahko shranite v tabelo, kot sledi:
+Začnimo z raziskovanjem tako, da ustvarimo tabelo za shranjevanje informacij o mestih. Za začetek lahko navedemo njihovo ime in državo. Te podatke lahko shranite v tabelo, kot je prikazano spodaj:
 
-| Mesto    | Država        |
+| Mesto     | Država       |
 | -------- | ------------- |
-| Tokio    | Japonska      |
-| Atlanta  | Združene države Amerike |
-| Auckland | Nova Zelandija|
+| Tokio    | Japonska         |
+| Atlanta  | Združene države |
+| Auckland | Nova Zelandija   |
 
-Opazite, da imena stolpcev **mesto**, **država** in **prebivalstvo** opisujejo shranjene podatke, vsaka vrstica pa vsebuje informacije o enem mestu.
+Opazite, da imeni stolpcev **Mesto** in **Država** opisujeta shranjene podatke, vsaka vrstica pa vsebuje informacije o enem mestu.
 
-## Pomanjkljivosti pristopa z eno samo tabelo
+## Pomanjkljivosti pristopa z eno tabelo
 
-Verjetno vam je zgornja tabela dokaj znana. Dodajmo nekaj dodatnih podatkov v našo rastočo bazo podatkov - letne padavine (v milimetrih). Osredotočili se bomo na leta 2018, 2019 in 2020. Če bi jih dodali za Tokio, bi to izgledalo nekako takole:
+Zgornja tabela vam je verjetno precej znana. Dodajmo naši nastajajoči zbirki podatkov še nekaj podatkov – letno količino padavin (v milimetrih). Osredotočili se bomo na leta 2018, 2019 in 2020. Če bi te podatke dodali za Tokio, bi bila tabela videti približno takole:
 
-| Mesto | Država | Leto | Količina |
-| ----- | ------ | ---- | -------- |
-| Tokio | Japonska | 2020 | 1690     |
-| Tokio | Japonska | 2019 | 1874     |
-| Tokio | Japonska | 2018 | 1445     |
+| Mesto  | Država | Leto | Količina |
+| ----- | ------- | ---- | ------ |
+| Tokio | Japonska   | 2020 | 1690   |
+| Tokio | Japonska   | 2019 | 1874   |
+| Tokio | Japonska   | 2018 | 1445   |
 
-Kaj opazite pri naši tabeli? Morda opazite, da podvajamo ime in državo mesta znova in znova. To lahko zavzame precej prostora za shranjevanje in je večinoma nepotrebno imeti več kopij. Navsezadnje ima Tokio samo eno ime, ki nas zanima.
+Kaj opazite v naši tabeli? Morda ste opazili, da ime in državo mesta vedno znova podvajamo. To lahko zavzame precej prostora, več kopij pa večinoma ni treba imeti. Navsezadnje nas zanima samo eno ime za Tokio.
 
-Poskusimo nekaj drugega. Dodajmo nove stolpce za vsako leto:
+V redu, poskusimo drugače. Dodajmo nov stolpec za vsako leto:
 
-| Mesto    | Država        | 2018 | 2019 | 2020 |
+| Mesto     | Država       | 2018 | 2019 | 2020 |
 | -------- | ------------- | ---- | ---- | ---- |
-| Tokio    | Japonska      | 1445 | 1874 | 1690 |
-| Atlanta  | Združene države Amerike | 1779 | 1111 | 1683 |
-| Auckland | Nova Zelandija| 1386 | 942  | 1176 |
+| Tokio    | Japonska         | 1445 | 1874 | 1690 |
+| Atlanta  | Združene države | 1779 | 1111 | 1683 |
+| Auckland | Nova Zelandija   | 1386 | 942  | 1176 |
 
-Čeprav se s tem izognemo podvajanju vrstic, se pojavijo še nekateri drugi izzivi. Vsakič, ko pride novo leto, bi morali spremeniti strukturo naše tabele. Poleg tega bo z rastjo podatkov imeti leta kot stolpce otežilo pridobivanje in izračun vrednosti.
+S tem se izognemo podvajanju vrstic, vendar se pojavita še dve težavi. Ob vsakem novem letu bi morali spremeniti strukturo tabele. Poleg tega bo pri naraščanju količine podatkov zaradi let v stolpcih težje pridobivati in izračunavati vrednosti.
 
-Zato potrebujemo več tabel in relacij. Z razdelitvijo podatkov se lahko izognemo podvajanju in imamo večjo prilagodljivost pri delu s podatki.
+Zato potrebujemo več tabel in povezave med njimi. Če podatke razdelimo, se lahko izognemo podvajanju in jih obdelujemo na prilagodljivejše načine.
 
-## Koncepti relacij
+## Pojmi povezav
 
-Vrnimo se k našim podatkom in določimo, kako jih želimo razdeliti. Vemo, da želimo shraniti ime in državo za naša mesta, zato bo to verjetno najbolje v eni tabeli.
+Vrnimo se k našim podatkom in določimo, kako jih želimo razdeliti. Vemo, da želimo shraniti ime in državo naših mest, zato bo najbolje, da jih shranimo v eni tabeli.
 
-| Mesto    | Država        |
+| Mesto     | Država       |
 | -------- | ------------- |
-| Tokio    | Japonska      |
-| Atlanta  | Združene države Amerike |
-| Auckland | Nova Zelandija|
+| Tokio    | Japonska         |
+| Atlanta  | Združene države |
+| Auckland | Nova Zelandija   |
 
-Preden ustvarimo naslednjo tabelo, moramo ugotoviti, kako bomo sklicevali na vsako mesto. Potrebujemo nekakšen identifikator, ID ali (v tehničnih izrazih baz podatkov) primarni ključ. Primarni ključ je vrednost, ki se uporablja za identifikacijo ene specifične vrstice v tabeli. Čeprav bi lahko temeljil na sami vrednosti (na primer lahko uporabimo ime mesta), bi moral skoraj vedno biti številka ali drug identifikator. Ne želimo, da se ID kdaj spremeni, saj bi to prekinilo relacijo. V večini primerov bo primarni ključ ali ID samodejno generirana številka.
+Preden ustvarimo naslednjo tabelo, moramo ugotoviti, kako bomo navedli posamezno mesto. Potrebujemo nekakšen identifikator, ID ali (v strokovnem izrazju podatkovnih zbirk) primarni ključ. Primarni ključ je vrednost, s katero prepoznamo določeno vrstico v tabeli. Čeprav bi lahko temeljil na sami vrednosti (na primer na imenu mesta), bi skoraj vedno moral biti številka ali drug identifikator. ID se ne sme nikoli spremeniti, saj bi se s tem povezava prekinila. V večini primerov je primarni ključ oziroma ID samodejno ustvarjena številka.
 
-> ✅ Primarni ključ je pogosto okrajšan kot PK
+> ✅ Primarni ključ se pogosto okrajša kot PK
 
 ### mesta
 
-| mesto_id | Mesto    | Država        |
-| -------- | -------- | ------------- |
-| 1        | Tokio    | Japonska      |
-| 2        | Atlanta  | Združene države Amerike |
-| 3        | Auckland | Nova Zelandija|
+| city_id | Mesto     | Država       |
+| ------- | -------- | ------------- |
+| 1       | Tokio    | Japonska         |
+| 2       | Atlanta  | Združene države |
+| 3       | Auckland | Nova Zelandija   |
 
-> ✅ Opazili boste, da v tej lekciji uporabljamo izraza "id" in "primarni ključ" izmenično. Koncepti tukaj veljajo tudi za DataFrame-e, ki jih boste raziskali kasneje. DataFrame-i ne uporabljajo terminologije "primarni ključ", vendar boste opazili, da se obnašajo na podoben način.
+> ✅ V teh tabelah je vsak `city_id` primarni ključ: biti mora enoličen in ne sme imeti vrednosti NULL. Indeks pandas DataFrame, ki ga bomo spoznali pozneje, ni samodejno primarni ključ; pandas dovoljuje podvojene oznake indeksa, razen če jih preverite ali omejite.
 
-Ko imamo tabelo mest, shranimo podatke o padavinah. Namesto da podvajamo celotne informacije o mestu, lahko uporabimo ID. Prav tako moramo zagotoviti, da ima nova tabela stolpec *id*, saj bi morale vse tabele imeti id ali primarni ključ.
+Ko ustvarimo tabelo mest, shranimo še podatke o padavinah. Namesto da ponavljamo celoten opis vsakega mesta, se lahko sklicujemo na njegov ID. Tukaj vsakemu zapisu padavin dodelimo `rainfall_id` primarni ključ. Primarni ključ je lahko sestavljen tudi iz več stolpcev: pri eni letni meritvi za posamezno mesto je lahko `(city_id, year)` enolična kombinacija.
 
-### padavine
+### rainfall
 
-| padavine_id | mesto_id | Leto | Količina |
-| ----------- | -------- | ---- | -------- |
-| 1           | 1        | 2018 | 1445     |
-| 2           | 1        | 2019 | 1874     |
-| 3           | 1        | 2020 | 1690     |
-| 4           | 2        | 2018 | 1779     |
-| 5           | 2        | 2019 | 1111     |
-| 6           | 2        | 2020 | 1683     |
-| 7           | 3        | 2018 | 1386     |
-| 8           | 3        | 2019 | 942      |
-| 9           | 3        | 2020 | 1176     |
+| rainfall_id | city_id | Leto | Količina |
+| ----------- | ------- | ---- | ------ |
+| 1           | 1       | 2018 | 1445   |
+| 2           | 1       | 2019 | 1874   |
+| 3           | 1       | 2020 | 1690   |
+| 4           | 2       | 2018 | 1779   |
+| 5           | 2       | 2019 | 1111   |
+| 6           | 2       | 2020 | 1683   |
+| 7           | 3       | 2018 | 1386   |
+| 8           | 3       | 2019 | 942    |
+| 9           | 3       | 2020 | 1176   |
 
-Opazite stolpec **mesto_id** v novi tabeli **padavine**. Ta stolpec vsebuje vrednosti, ki se sklicujejo na ID-je v tabeli **mesta**. V tehničnih izrazih relacijskih podatkov je to imenovano **tuji ključ**; to je primarni ključ iz druge tabele. Lahko si ga predstavljate kot referenco ali kazalec. **mesto_id** 1 se nanaša na Tokio.
+Opazite **city_id** stolpec v novo ustvarjeni tabeli **rainfall** . Ta stolpec vsebuje vrednosti, ki se sklicujejo na ID-je v tabeli **cities** . V strokovnem izrazju relacijskih podatkovnih zbirk se temu reče **tuji ključ**; to je primarni ključ iz druge tabele. Lahko si ga predstavljate kot sklic ali kazalec. **city_id** 1 se sklicuje na Tokio.
 
 > [!NOTE] 
-> Tuji ključ je pogosto okrajšan kot FK
+> Tuji ključ se pogosto okrajša kot FK
 
 ## Pridobivanje podatkov
 
-Ker imamo podatke razdeljene v dve tabeli, se morda sprašujete, kako jih pridobimo. Če uporabljamo relacijsko bazo podatkov, kot so MySQL, SQL Server ali Oracle, lahko uporabimo jezik, imenovan Structured Query Language ali SQL. SQL (včasih izgovorjen kot "sequel") je standardni jezik za pridobivanje in spreminjanje podatkov v relacijski bazi podatkov.
+Ker so naši podatki razdeljeni v dve tabeli, se morda sprašujete, kako jih pridobimo. Če uporabljamo relacijsko zbirko podatkov, kot so MySQL, SQL Server ali Oracle, lahko uporabimo jezik, imenovan strukturirani poizvedovalni jezik oziroma SQL. SQL (včasih izgovorjeno kot »sequel«) je standardni jezik za pridobivanje in spreminjanje podatkov v relacijski zbirki podatkov.
 
-Za pridobivanje podatkov uporabite ukaz `SELECT`. V osnovi **izberete** stolpce, ki jih želite videti, **iz** tabele, v kateri so shranjeni. Če želite prikazati samo imena mest, lahko uporabite naslednje:
+Za pridobivanje podatkov uporabite ukaz `SELECT`. V osnovi **izberete** stolpce, ki jih želite prikazati, **iz** tabele, v kateri so shranjeni. Če bi želeli prikazati samo imena mest, bi lahko uporabili naslednje:
 
 ```sql
 SELECT city
@@ -107,12 +107,12 @@ FROM cities;
 -- Auckland
 ```
 
-`SELECT` je mesto, kjer navedete stolpce, `FROM` pa je mesto, kjer navedete tabele.
+`SELECT` navedete stolpce, `FROM` pa tabele.
 
 > [!NOTE] 
-> Sintaksa SQL ni občutljiva na velike in male črke, kar pomeni, da `select` in `SELECT` pomenita isto. Vendar pa so stolpci in tabele lahko občutljivi na velike in male črke, odvisno od vrste baze podatkov, ki jo uporabljate. Zato je najboljša praksa, da v programiranju vedno obravnavate vse kot občutljivo na velike in male črke. Pri pisanju SQL poizvedb je običajna konvencija, da ključne besede pišemo z velikimi črkami.
+> Sintaksa SQL ne razlikuje med velikimi in malimi črkami, kar pomeni, da `select` in `SELECT` pomenita isto. Vendar pa so lahko stolpci in tabele glede na vrsto zbirke podatkov občutljivi na velikost črk. Zato je priporočljivo, da pri programiranju vedno upoštevate razlikovanje med velikimi in malimi črkami. Pri pisanju poizvedb SQL je običajno, da so ključne besede zapisane z velikimi črkami.
 
-Zgornja poizvedba bo prikazala vsa mesta. Predstavljajmo si, da želimo prikazati samo mesta na Novi Zelandiji. Potrebujemo nekakšen filter. SQL ključna beseda za to je `WHERE`, ali "kjer je nekaj resnično".
+Zgornja poizvedba prikaže vsa mesta. Predstavljajmo si, da želimo prikazati samo mesta na Novi Zelandiji. Potrebujemo nekakšen filter. Ključna beseda SQL za to je `WHERE`, kar pomeni »kjer nekaj velja«.
 
 ```sql
 SELECT city
@@ -123,31 +123,35 @@ WHERE country = 'New Zealand';
 -- Auckland
 ```
 
-## Združevanje podatkov
+## Učni cilji in predpogoji
 
-Do zdaj smo pridobivali podatke iz ene same tabele. Zdaj želimo združiti podatke iz obeh tabel **mesta** in **padavine**. To naredimo z *združevanjem* (join). Ustvarili boste povezavo med obema tabelama in ujemali vrednosti iz stolpca vsake tabele.
+Z zgoraj predstavljenimi tabelami boste izbirali stolpce, filtrirali vrstice in povezovali zapise s ključi. Za branje ne potrebujete računa ali strežnika zbirke podatkov. Za nalogo uporabite priloženo datoteko SQLite in lokalni odjemalec SQLite; referenčne poizvedbe pojasnjujejo pričakovano število rezultatov in nepovezane vrstice.
 
-V našem primeru bomo ujemali stolpec **mesto_id** v tabeli **padavine** s stolpcem **mesto_id** v tabeli **mesta**. Tako bomo povezali vrednost padavin z ustreznim mestom. Tip združitve, ki ga bomo izvedli, se imenuje *notranja* združitev (inner join), kar pomeni, da se neujemajoče vrstice ne bodo prikazale. V našem primeru ima vsako mesto podatke o padavinah, zato bo vse prikazano.
+## Povezovanje podatkov
+
+Doslej smo pridobivali podatke iz ene same tabele. Zdaj želimo združiti podatke iz tabel **cities** in **rainfall**. To storimo tako, da ju *povežemo* . S tem ustvarimo nekakšen stik med tabelama in ujemamo vrednosti iz stolpca ene tabele z vrednostmi iz stolpca druge.
+
+V našem primeru bomo ujemali stolpec **city_id** v tabeli **rainfall** s stolpcem **city_id** v tabeli **cities**. . Tako bomo vrednost padavin povezali z ustreznim mestom. Vrsta povezave, ki jo bomo uporabili, se imenuje *notranja* povezava, kar pomeni, da vrstice, ki se ne ujemajo z nobeno vrstico v drugi tabeli, ne bodo prikazane. V našem primeru ima vsako mesto podatke o padavinah, zato bodo prikazani vsi podatki.
 
 Pridobimo podatke o padavinah za leto 2019 za vsa naša mesta.
 
-To bomo naredili v korakih. Prvi korak je združiti podatke tako, da določimo stolpce za povezavo - **mesto_id**, kot smo že poudarili.
+To bomo izvedli v več korakih. Najprej povežemo podatke tako, da navedemo stolpce, ki tvorijo stik – **city_id** kot je bilo prikazano prej.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
-    INNER JOIN rainfall ON cities.city_id = rainfall.city_id
+    INNER JOIN rainfall ON cities.city_id = rainfall.city_id;
 ```
 
-Poudarili smo dva stolpca, ki ju želimo, in dejstvo, da želimo združiti tabele po **mesto_id**. Zdaj lahko dodamo stavek `WHERE`, da filtriramo samo leto 2019.
+Označili smo dva stolpca, ki ju želimo, in dejstvo, da želimo povezati tabeli prek **city_id**. Zdaj lahko dodamo stavek `WHERE` , da filtriramo podatke in obdržimo samo leto 2019.
 
 ```sql
-SELECT cities.city
+SELECT cities.city,
     rainfall.amount
 FROM cities
     INNER JOIN rainfall ON cities.city_id = rainfall.city_id
-WHERE rainfall.year = 2019
+WHERE rainfall.year = 2019;
 
 -- Output
 
@@ -160,31 +164,29 @@ WHERE rainfall.year = 2019
 
 ## Povzetek
 
-Relacijske baze podatkov temeljijo na razdelitvi informacij med več tabel, ki se nato združijo za prikaz in analizo. To omogoča visoko stopnjo prilagodljivosti za izvajanje izračunov in drugačno manipulacijo podatkov. Spoznali ste osnovne koncepte relacijske baze podatkov in kako izvesti združitev med dvema tabelama.
+Relacijske zbirke podatkov temeljijo na razdelitvi informacij med več tabel, ki jih nato znova združimo za prikaz in analizo. To omogoča veliko prilagodljivost pri izvajanju izračunov in drugih načinih obdelave podatkov. Spoznali ste temeljne pojme relacijske zbirke podatkov in način povezovanja dveh tabel.
 
 ## 🚀 Izziv
 
-Na internetu je na voljo veliko relacijskih baz podatkov. Podatke lahko raziskujete z uporabo veščin, ki ste jih pridobili zgoraj.
+Na internetu je na voljo veliko relacijskih zbirk podatkov. Podatke lahko raziskujete z uporabo znanj, ki ste jih pridobili zgoraj.
 
-## Kviz po predavanju
+## [Preverjanje znanja po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/9)
 
-## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/9)
+## Ponovitev in samostojno učenje
 
-## Pregled in samostojno učenje
+Na voljo je več virov na spletnem mestu [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum) s katerimi lahko nadaljujete raziskovanje jezika SQL in pojmov relacijskih zbirk podatkov
 
-Na voljo je več virov na [Microsoft Learn](https://docs.microsoft.com/learn?WT.mc_id=academic-77958-bethanycheum), kjer lahko nadaljujete z raziskovanjem SQL in konceptov relacijskih baz podatkov
-
-- [Opis konceptov relacijskih podatkov](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
-- [Začetek poizvedovanja s Transact-SQL](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL je različica SQL)
-- [Vsebina SQL na Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
+- [Opišite pojme relacijskih podatkov](https://docs.microsoft.com//learn/modules/describe-concepts-of-relational-data?WT.mc_id=academic-77958-bethanycheum)
+- [Začnite poizvedovati z Transact-SQL](https://docs.microsoft.com//learn/paths/get-started-querying-with-transact-sql?WT.mc_id=academic-77958-bethanycheum) (Transact-SQL je različica jezika SQL)
+- [Vsebine o SQL na Microsoft Learn](https://docs.microsoft.com/learn/browse/?products=azure-sql-database%2Csql-server&expanded=azure&WT.mc_id=academic-77958-bethanycheum)
 
 ## Naloga
 
-[Prikaz podatkov letališča](assignment.md)
+[Prikaz podatkov o letališčih](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Omejitev odgovornosti**:
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas opozarjamo, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku velja za avtoritativni vir. Za ključne informacije priporočamo strokovni človeški prevod. Za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda, ne odgovarjamo.
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

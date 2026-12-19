@@ -9,9 +9,9 @@
 Medtem ko baze podatkov ponujajo zelo učinkovite načine shranjevanja podatkov in poizvedovanja z uporabo poizvedovalnih jezikov, je najbolj prilagodljiv način obdelave podatkov pisanje lastnega programa za manipulacijo s podatki. V mnogih primerih je izvedba poizvedbe v bazi podatkov učinkovitejši način. Vendar pa v nekaterih primerih, ko je potrebna bolj kompleksna obdelava podatkov, tega ni mogoče enostavno narediti z uporabo SQL.
 Obdelavo podatkov je mogoče programirati v kateremkoli programskem jeziku, vendar obstajajo določeni jeziki, ki so na višji ravni glede dela s podatki. Podatkovni znanstveniki običajno dajejo prednost enemu od naslednjih jezikov:
 
-* **[Python](https://www.python.org/)**, splošni programski jezik, ki ga pogosto štejemo za eno najboljših možnosti za začetnike zaradi njegove enostavnosti. Python ima veliko dodatnih knjižnic, ki vam lahko pomagajo rešiti številne praktične probleme, kot so izvleka podatkov iz ZIP arhiva ali pretvorba slike v sivinsko lestvico. Poleg podatkovne znanosti se Python pogosto uporablja tudi za razvoj spletnih aplikacij.
-* **[R](https://www.r-project.org/)** je tradicionalno orodje razvito z mislijo na statistično obdelavo podatkov. Vsebuje tudi veliko zbirko knjižnic (CRAN), kar ga naredi dobro izbiro za obdelavo podatkov. Vendar pa R ni splošni programski jezik in se redko uporablja zunaj področja podatkovne znanosti.
-* **[Julia](https://julialang.org/)** je še en jezik, razvit posebej za podatkovno znanost. Namenjen je zagotavljanju boljše zmogljivosti kot Python, zaradi česar je odlično orodje za znanstvene eksperimente.
+* **[Python](https://www.python.org/)**, je večnamenski programski jezik, ki pogosto velja za eno najboljših izbir za začetnike zaradi svoje preprostosti. Python ima veliko dodatnih knjižnic, ki vam lahko pomagajo rešiti številne praktične težave, na primer pridobiti podatke iz arhiva ZIP ali pretvoriti sliko v sivinsko. Poleg podatkovne znanosti se Python pogosto uporablja tudi za spletni razvoj. 
+* **[R](https://www.r-project.org/)** je programski jezik in okolje, zasnovano za statistično računanje in grafiko. Njegov repozitorij paketov CRAN ponuja številna orodja za analizo.
+* **[Julia](https://julialang.org/)** je večnamenski jezik, zasnovan za visoko zmogljivo numerično računanje. Zmogljivost je odvisna od implementacije in delovne obremenitve, ne le od jezika.
 
 V tej lekciji se bomo osredotočili na uporabo Pythona za preprosto obdelavo podatkov. Predpostavljamo osnovno seznanjenost z jezikom. Če želite bolj poglobljen pregled Pythona, se lahko obrnete na enega od naslednjih virov:
 
@@ -28,24 +28,31 @@ Osredotočili se bomo na nekaj primerov obdelave podatkov, namesto da bi vam dal
 
 ## [Predpredavanje kviz](https://ff-quizzes.netlify.app/en/ds/quiz/12)
 
+## Učni cilji in predpogoji
+
+Poravnali boste Series po indeksu, filtrirali in združevali DataFrames, obravnavali časovno indeksirana štetja ter izluščili preproste sočasne pojavitve izrazov. Predpogoj sta osnovno znanje Pythona in datoteka requirements v korenski mapi. Beležnice zaženite iz imenika te lekcije; uporabite lokalne zgodovinske/sintetične vhode, preden poskusite uporabiti neobvezne zunanje podatke.
+
 ## Tabelarni podatki in podatkovni okviri (Dataframes)
 
 Tabelarne podatke ste že srečali, ko smo govorili o relacijskih bazah podatkov. Ko imate veliko podatkov, ki so vsebovani v mnogih različnih povezanih tabelah, ima zagotovo smisel uporabljati SQL za delo z njimi. Vendar pa je veliko primerov, ko imamo tabelo podatkov in želimo pridobiti nekaj **razumevanja** ali **vpogledov** v te podatke, kot so porazdelitev, korelacija med vrednostmi itd. V podatkovni znanosti je veliko primerov, ko moramo izvesti nekatere transformacije izvornih podatkov, ki ji sledita vizualizacija. Obe koraki lahko enostavno izvedemo z uporabo Pythona.
 
 Obstajata dve najbolj uporabni knjižnici v Pythonu, ki vam lahko pomagata pri delu s tabelarnimi podatki:
+
 * **[Pandas](https://pandas.pydata.org/)** omogoča manipulacijo s t.i. **Dataframes** (podatkovnimi okviri), ki so analogni relacijskim tabelam. Lahko imate imenovane stolpce in izvajate različne operacije na vrsticah, stolpcih in podatkovnih okvirih na splošno.
 * **[Numpy](https://numpy.org/)** je knjižnica za delo s **tenzorji**, tj. večdimenzionalnimi **tabelami** (array). Tabela ima vrednosti istega osnovnega tipa in je preprostejša od podatkovnega okvira, vendar ponuja več matematičnih operacij in ustvarja manj režijskih stroškov.
 
 Obstaja tudi še nekaj drugih knjižnic, ki jih je dobro poznati:
+
 * **[Matplotlib](https://matplotlib.org/)** je knjižnica za vizualizacijo podatkov in risanje grafov
 * **[SciPy](https://www.scipy.org/)** je knjižnica z dodatnimi znanstvenimi funkcijami. S to knjižnico smo se že srečali pri obravnavi verjetnosti in statistike
 
 Tukaj je kos kode, ki ga običajno uporabljate za uvoz teh knjižnic na začetku vašega Python programa:
+
 ```python
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy import ... # morate navesti natančne podpakete, ki jih potrebujete
+from scipy import stats
 ``` 
 
 Pandas temelji na nekaj osnovnih konceptih.
@@ -66,46 +73,58 @@ print(f"Length of index is {len(idx)}")
 items_sold = pd.Series(np.random.randint(25,50,size=len(idx)),index=idx)
 items_sold.plot()
 ```
+
 ![Graf časovne serije](../../../../translated_images/sl/timeseries-1.80de678ab1cf727e.webp)
 
 Recimo, da vsako soboto priredimo zabavo za prijatelje in vzamemo dodatnih 10 paketov sladoleda za zabavo. Lahko ustvarimo drugo serijo, indeksirano po tednih, da to pokažemo:
+
 ```python
 additional_items = pd.Series(10,index=pd.date_range(start_date,end_date,freq="W"))
 ```
+
 Ko seštejemo dve seriji, dobimo skupno število:
+
 ```python
 total_items = items_sold.add(additional_items,fill_value=0)
 total_items.plot()
 ```
+
 ![Graf časovne serije](../../../../translated_images/sl/timeseries-2.aae51d575c55181c.webp)
 
-> **Opomba**, da ne uporabljamo preproste sintakse `total_items+additional_items`. Če bi jo, bi dobili veliko vrednosti `NaN` (*Not a Number*) v nastali seriji. To je zato, ker manjkajo vrednosti za nekatere indeksne položaje v seriji `additional_items` in seštevanje `NaN` z čimkoli vrne `NaN`. Zato moramo med seštevanjem navesti parameter `fill_value`.
+> **Upoštevajte,** da `items_sold + additional_items` bi ustvaril `NaN` (*ni število*) za datume, ki manjkajo v `additional_items`. pandas poravna obe seriji glede na njune datumske oznake. Tukaj `fill_value=0` je ustrezno, ker tedenski zapis pomeni nič dodatnih paketov, ne pa neznanega števila prodaj.
 
 Pri časovnih serijah lahko tudi **ponovno vzorčimo** serijo z različnimi časovnimi intervali. Na primer, če želimo izračunati povprečni prodajni volumen mesečno, lahko uporabimo naslednjo kodo:
+
 ```python
-monthly = total_items.resample("1M").mean()
+monthly = total_items.resample("1ME").mean()
 ax = monthly.plot(kind='bar')
 ```
+
 ![Mesečna povprečja časovne serije](../../../../translated_images/sl/timeseries-3.f3147cbc8c624881.webp)
 
 ### Podatkovni okvir (DataFrame)
 
 Podatkovni okvir je v bistvu zbirka serij s istim indeksom. Lahko združimo več serij v en podatkovni okvir:
+
 ```python
 a = pd.Series(range(1,10))
-b = pd.Series(["I","like","to","play","games","and","will","not","change"],index=range(0,9))
+b = pd.Series(["I","like","to","use","Python","and","Pandas","very","much"],index=range(0,9))
 df = pd.DataFrame([a,b])
 ```
+
 To bo ustvarilo horizontalno tabelo, kot je ta:
+
 |     | 0   | 1    | 2   | 3   | 4      | 5   | 6      | 7    | 8    |
 | --- | --- | ---- | --- | --- | ------ | --- | ------ | ---- | ---- |
 | 0   | 1   | 2    | 3   | 4   | 5      | 6   | 7      | 8    | 9    |
 | 1   | I   | like | to  | use | Python | and | Pandas | very | much |
 
 Lahko uporabimo tudi Series kot stolpce in določimo imena stolpcev z uporabo slovarja:
+
 ```python
 df = pd.DataFrame({ 'A' : a, 'B' : b })
 ```
+
 To nam bo dalo tabelo, kot je ta:
 
 |     | A   | B      |
@@ -121,9 +140,11 @@ To nam bo dalo tabelo, kot je ta:
 | 8   | 9   | much   |
 
 **Opomba**, da lahko to postavitev tabele dobimo tudi z transponiranjem prejšnje tabele, npr. s pisanjem 
+
 ```python
 df = pd.DataFrame([a,b]).T.rename(columns={ 0 : 'A', 1 : 'B' })
 ```
+
 Tu `.T` pomeni operacijo transponiranja podatkovnega okvira, tj. menjavo vrstic in stolpcev, in operacija `rename` nam omogoča preimenovanje stolpcev, da se ujame prejšnji primer.
 
 Tukaj je nekaj najpomembnejših operacij, ki jih lahko izvajamo na podatkovnih okvirih:
@@ -135,17 +156,22 @@ Tukaj je nekaj najpomembnejših operacij, ki jih lahko izvajamo na podatkovnih o
 > **Opomba**: Filtriranje deluje tako. Izraz `df['A']<5` vrne logično serijo, ki kaže, ali je izraz `True` ali `False` za vsak element izvorne serije `df['A']`. Ko se logična serija uporabi kot indeks, vrne podmnožico vrstic v podatkovnem okviru. Zato ni mogoče uporabiti poljubnih Python logičnih izrazov, na primer `df[df['A']>5 and df['A']<7]` bi bilo napačno. Namesto tega morate uporabiti poseben operator `&` za logične serije, npr. `df[(df['A']>5) & (df['A']<7)]` (*oklepaji so tukaj pomembni*).
 
 **Ustvarjanje novih izračunljivih stolpcev**. Zlahka ustvarimo nove izračunljive stolpce za naš DataFrame z uporabo intuitivnih izrazov, kot je ta:
+
 ```python
 df['DivA'] = df['A']-df['A'].mean() 
 ``` 
+
 Ta primer izračuna odklon A od njegove povprečne vrednosti. Dejstvo je, da izračunamo serijo in jo nato dodelimo na levo stran, s čimer ustvarimo nov stolpec. Zato ne moremo uporabljati operacij, ki niso združljive s serijami, na primer spodnja koda je napačna:
+
 ```python
 # Napačna koda -> df['ADescr'] = "Nizka" če je df['A'] < 5 sicer "Visoka"
 df['LenB'] = len(df['B']) # <- Napačen rezultat
 ``` 
+
 Zadnji primer, čeprav sintaktično pravilen, da napačen rezultat, ker dodeli dolžino serije `B` vsem vrednostim stolpca in ne dolžine posameznih elementov, kot smo želeli.
 
 Če moramo izračunati kompleksne izraze, lahko uporabimo funkcijo `apply`. Zadnji primer lahko napišemo takole:
+
 ```python
 df['LenB'] = df['B'].apply(lambda x : len(x))
 # ali
@@ -167,20 +193,25 @@ Po zgornjih operacijah bomo dobili naslednji podatkovni okvir:
 | 8   | 9   | much   | 4.0  | 4    |
 
 **Izbira vrstic glede na številke** lahko poteka z uporabo konstrukta `iloc`. Na primer, da izberemo prvih 5 vrstic iz podatkovnega okvira:
+
 ```python
 df.iloc[:5]
 ```
 
 **Grupiranje** se pogosto uporablja za dosego rezultata, podobnega *vrtiljam* (pivot tables) v Excelu. Recimo, da želimo izračunati povprečno vrednost stolpca `A` za vsako dano število `LenB`. Potem lahko združimo naš DataFrame po `LenB` in pokličemo `mean`:
+
 ```python
 df.groupby(by='LenB')[['A','DivA']].mean()
 ```
+
 Če moramo izračunati tako povprečje kot število elementov v skupini, lahko uporabimo kompleksnejšo funkcijo `aggregate`:
+
 ```python
 df.groupby(by='LenB') \
  .aggregate({ 'DivA' : len, 'A' : lambda x: x.mean() }) \
  .rename(columns={ 'DivA' : 'Count', 'A' : 'Mean'})
 ```
+
 To nam daje naslednjo tabelo:
 
 | LenB | Count | Mean     |
@@ -193,11 +224,12 @@ To nam daje naslednjo tabelo:
 
 ### Pridobivanje podatkov
 
+Videli smo, kako ustvariti Series in DataFrames iz objektov Python. Podatki lahko izvirajo tudi iz datoteke CSV. V tem imeniku lekcije naložite priloženi nabor podatkov o medu z ukazom:
 
-Videli smo, kako enostavno je sestaviti Series in DataFrames iz Python objektov. Vendar pa podatki običajno prihajajo v obliki besedilne datoteke ali Excelove tabele. Na srečo nam Pandas ponuja enostaven način za nalaganje podatkov z diska. Na primer, branje CSV datoteke je tako preprosto:
 ```python
-df = pd.read_csv('file.csv')
+df = pd.read_csv('../../data/honey.csv')
 ```
+
 Videli bomo še več primerov nalaganja podatkov, vključno s pridobivanjem s spletnih strani, v razdelku "Izziv"
 
 
@@ -211,7 +243,7 @@ Ta pregled pokriva najpomembnejše koncepte PANDAS-a, vendar je knjižnica zelo 
 
 ## 🚀 Izziv 1: Analiza širjenja COVID-a
 
-Prva težava, na kateri se bomo osredotočili, je modeliranje širjenja epidemije COVID-19. Za to bomo uporabili podatke o številu okuženih oseb v različnih državah, ki jih zagotavlja [Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE) na [Johns Hopkins University](https://jhu.edu/). Podatkovni niz je na voljo v [tem GitHub repozitoriju](https://github.com/CSSEGISandData/COVID-19).
+Najprej raziščite **zgodovinsko prijavljene primere COVID-19**, z uporabo priloženega posnetka podatkov Johns Hopkins CSSE, ki zajema obdobje **22. januar–15. junij 2020**. Ta [izvorni repozitorij](https://github.com/CSSEGISandData/COVID-19) je 10. marca 2023 prenehal objavljati dnevne posodobitve. To so prijavljena števila, ne vsi primeri okužb ali podatki o trenutnem epidemiološkem spremljanju. Beležnica izpiše časovno obdobje in prebere lokalno preglednico prebivalstva, zato privzeta analiza deluje brez povezave.
 
 Ker želimo prikazati, kako ravnati s podatki, vas vabimo, da odprete [`notebook-covidspread.ipynb`](notebook-covidspread.ipynb) in ga preberete od začetka do konca. Lahko tudi izvedete celice in naredite nekaj izzivov, ki smo jih za vas pripravili na koncu.
 
@@ -223,17 +255,17 @@ Ker želimo prikazati, kako ravnati s podatki, vas vabimo, da odprete [`notebook
 
 Čeprav podatki zelo pogosto prihajajo v tabelarični obliki, v nekaterih primerih moramo delati z manj strukturiranimi podatki, na primer z besedilom ali slikami. V tem primeru, da bi uporabili tehnike obdelave podatkov, ki smo jih videli zgoraj, moramo nekako **izluščiti** strukturirane podatke. Tukaj je nekaj primerov:
 
-* Izluščevanje ključnih besed iz besedila in pregled, kako pogosto se te ključne besede pojavljajo
-* Uporaba nevronskih mrež za izluščevanje informacij o objektih na sliki
-* Pridobivanje podatkov o čustvih ljudi na video posnetku
+* Pridobivanje ključnih besed iz besedila in ugotavljanje, kako pogosto se pojavljajo
+* Uporaba nevronskih mrež za pridobivanje informacij o predmetih na sliki
+* Pridobivanje dimenzij slike ali oznak predmetov ob preverjanju dovoljenj in negotovosti
 
 ## 🚀 Izziv 2: Analiza COVID publikacij
 
-V tem izzivu bomo nadaljevali s temo pandemije COVID in se osredotočili na obdelavo znanstvenih člankov o tej temi. Obstaja [CORD-19 Dataset](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge) z več kot 7000 (ob času pisanja) članki o COVID-u, na voljo z metapodatki in povzetki (za približno polovico izmed njih je na voljo tudi celotno besedilo).
+Vadite obdelavo besedila z uporabo osmih **izmišljenih povzetkov** vdelanih v zvezek. Ta majhen testni nabor z licenco repozitorija omogoča ponovljivost privzete vaje brez velikega prenosa. Ne gre za pravi biomedicinski korpus in ne more biti podlaga za priporočila glede zdravljenja.
 
-Celovit primer analize tega podatkovnega nabora z uporabo kognitivne storitve [Text Analytics for Health](https://docs.microsoft.com/azure/cognitive-services/text-analytics/how-tos/text-analytics-for-health/?WT.mc_id=academic-77958-bethanycheum) je opisan [v tem blog zapisu](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). Obravnavali bomo poenostavljeno različico te analize.
+Izbirna pot z resničnimi podatki uporablja zgodovinski [nabor podatkov CORD-19](https://github.com/allenai/cord19). Njegova zadnja izdaja je bila **2. junija 2022**, z več kot milijonom indeksiranih člankov po navedbah njegovih vzdrževalcev. Prenesite `metadata.csv` po uradnih navodilih za izdajo ali prek Kaggle (morda je potrebna registracija), preglejte licence nabora podatkov in posameznih člankov ter nastavite `CORD19_METADATA` na lokalno pot do datoteke CSV. Zabeležite izvorni URL, datum izdaje, velikost v bajtih in zgoščeno vrednost SHA-256. Zadnji celotni arhiv je naveden kot **18,7 GB**; izogibajte se prenašanju celotnih besedil zgolj zaradi pridobivanja metapodatkov. Zunanji prenos se ne izvede samodejno.
 
-> **OPOMBA**: Kopije podatkovnega nabora ne zagotavljamo v tem repozitoriju. Najprej boste morali prenesti datoteko [`metadata.csv`](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv) iz [tega nabora podatkov na Kaggle](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge). Morda bo potrebna registracija pri Kaggle. Podatkovni niz lahko prenesete tudi brez registracije [tukaj](https://ai2-semanticscholar-cord-19.s3-us-west-2.amazonaws.com/historical_releases.html), vendar bo vseboval celotna besedila poleg datoteke z metapodatki.
+Obe poti zahtevata `abstract` in `publish_time` stolpce. Manjkajoči povzetki postanejo prazno besedilo; datumi, ki jih ni mogoče razčleniti, so navedeni in izpuščeni iz časovno omejenih analiz, ne pa tudi iz vseh štetij izrazov. Beležnica šteje omembe celih besed in ustvari **matriko sopojavljanja velikosti 11 × 7 z nenegativnimi vrednostmi**. Sočasna omemba ni dokaz, da zdravilo zdravi bolezen; pomembni so negacija, pristranskost pri objavljanju in spreminjanje obsega objav. Števila za januar se ne brišejo, da bi bili grafi bolj gladki.
 
 Odprite [`notebook-papers.ipynb`](notebook-papers.ipynb) in ga preberite od začetka do konca. Prav tako lahko izvedete celice in naredite nekaj izzivov, ki smo jih za vas pripravili na koncu.
 
@@ -243,15 +275,13 @@ Odprite [`notebook-papers.ipynb`](notebook-papers.ipynb) in ga preberite od zač
 
 Nedavno so bili razviti zelo zmogljivi modeli umetne inteligence, ki nam omogočajo razumevanje slik. Obstaja veliko nalog, ki jih lahko rešimo z uporabo predtreniranih nevronskih mrež ali oblačnih storitev. Nekaj primerov vključuje:
 
-* **Klasifikacija slik**, ki vam pomaga kategorizirati sliko v eno od vnaprej določenih kategorij. S storitvami, kot je [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum), lahko enostavno trenirate svoje lastne klasifikatorje slik
-* **Detekcija objektov** za zaznavanje različnih objektov na sliki. Storitev, kot je [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum), lahko zazna nekaj pogostih objektov, prav tako pa lahko s [Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77958-bethanycheum) modelom trenirate zaznavanje specifičnih zanimivih objektov.
-* **Zaznavanje obraza**, vključno z zaznavanjem starosti, spola in čustev. To je mogoče storiti preko [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum).
+* **Razvrščanje slik** sliko uvrsti v vnaprej določeno kategorijo.
+* **Zaznavanje predmetov** poišče predmete in napove njihove kategorije.
+* **Zaznavanje obrazov** poišče obraze; razlikuje se od prepoznavanja osebe in ne ugotavlja njenega čustvenega stanja, spolne identitete ali starosti.
 
-Vse te oblačne storitve je mogoče klicati s pomočjo [Python SDK-jev](https://docs.microsoft.com/samples/azure-samples/cognitive-services-python-sdk-samples/cognitive-services-python-sdk-samples/?WT.mc_id=academic-77958-bethanycheum), zato jih lahko enostavno vključite v vaš delovni tok raziskovanja podatkov.
+To so neobvezni koncepti, ne pa zahteva za vzpostavitev storitve v oblaku. Te [lekcije računalniškega vida za začetnike na področju umetne inteligence](https://github.com/microsoft/AI-For-Beginners/tree/main/lessons/4-ComputerVision) zagotavljajo dodatno konceptualno pot. Ta tečaj ohranja klasično podatkovno znanost in Azure Machine Learning za poznejše vaje v oblaku.
 
-Tukaj je nekaj primerov raziskovanja podatkov iz slikovnih virov:
-* V blog zapisu [Kako se naučiti data science brez kodiranja](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/) raziskujemo fotografije z Instagrama in poskušamo razumeti, kaj ljudem povzroči, da dajo več like-ov na fotografijo. Najprej izluščimo čim več informacij iz slik s pomočjo [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum), nato pa z uporabo [Azure Machine Learning AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum) sestavimo interpretabilni model.
-* V [Delavnici za študije obraza](https://github.com/CloudAdvocacy/FaceStudies) uporabljamo [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum) za izluščenje čustev ljudi na fotografijah z dogodkov, da bi poskušali razumeti, kaj ljudi osrečuje.
+**Servisno obvestilo (pregledano decembra 2026):** Face API-jeva [dokumentacija o atributih](https://learn.microsoft.com/en-us/azure/ai-services/face/concept-face-detection) navaja, da so zmogljivosti za prepoznavanje čustev in spola ukinjene, zmogljivosti, povezane s starostjo, pa so omejene. Ne zanašajte se na starejše delavnice, ki obljubljajo neomejeno sklepanje. Preden razmislite o uporabi biometrične storitve, preverite [trenutni pregled](https://learn.microsoft.com/en-us/azure/ai-services/face/overview-identity) in [politiko omejenega dostopa](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/limited-access-identity) . Funkcije prepoznavanja imajo zahteve glede upravičenosti in odobritve. Pridobite ustrezno privolitev, čim bolj omejite hrambo podatkov in se izogibajte sklepanju o notranjih stanjih ljudi na podlagi njihovega videza.
 
 ## Zaključek
 
@@ -262,13 +292,33 @@ Ne glede na to, ali že imate strukturirane ali nestrukturirane podatke, lahko z
 ## Pregled & Samostojno učenje
 
 **Knjige**
+
 * [Wes McKinney. Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython](https://www.amazon.com/gp/product/1491957662)
 
 **Spletni viri**
-* Uradni [10-minutni vodič za Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html)
-* [Dokumentacija o Pandas vizualizaciji](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+
+* Uradni [10 minut do Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html) vodič
+* [Dokumentacija o vizualizaciji v Pandas](https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html)
+* [Strojno učenje za začetnike: priprava podatkov za regresijo](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) povezuje te tabele in grafe s klasičnim napovedovanjem; je dopolnilo, ne nadomestilo za to lekcijo.
+
+### Nastavitev in referenčni rezultati
+
+Uporabite korenska [navodila za namestitev](../../INSTALLATION.md) in zahteve, nato zaženite Pythonove zvezke iz imenika te lekcije. Noben zvezek ne namešča paketov. Osnovni primer združevanja izbere številske `A` in `DivA` stolpce izrecno; število skupin skupaj znaša devet. `ME` je frekvenca ponovnega vzorčenja ob koncu meseca. Poti COVID in synthetic-papers ne zahtevajo omrežne povezave.
+
+Izbirni [zvezek R](R/notebook.ipynb) uporablja jedro R in `dplyr`, `ggplot2`, `lubridate`, `xts`, `stringr`, ter `repr` pakete. Zaženite ga iz `R`; uporablja ustvarjene podatke in ni preverjen z izvajanjem v Pythonu. Odvisnosti R namestite zunaj zvezka po navodilih za svoje okolje R.
+
+Ko imate `Rscript` in je teh šest paketov že na voljo, zaženite preverjanje brez namestitve iz korena repozitorija:
+
+```shell
+python 2-Working-With-Data/tests/validate_r.py
+```
+
+Zaganjalnik uporablja samo standardno knjižnico Pythona, da nespremenjeno izvleče vsako kodno celico R, nato pa zažene `Rscript --vanilla` z imenikom tega zvezka `R` kot delovnim imenikom. Preverja datume v prestopnih letih, 52 dodajanj nedelj, obravnavo manjkajočih vrednosti, mesečna povprečja, povprečja po skupinah/števila in pet grafov PDF, vsak na eni strani. Vidne izraze ggplot izrecno izpiše, s čimer posnema prikazovanje v zvezku. Nikoli ne rešuje vaj, namešča paketov ali ureja zvezka.
+
+Artefakti so shranjeni v enoličnem imeniku pod `2-Working-With-Data/tests/artifacts`; uporabite `--output-dir <directory>` za izbiro druge korenske mape za artefakte. Če R ali paketi manjkajo, se poroča o stanju **BLOKIRANO** z neničelnim statusom, kar ne pomeni uspeha. Časovna omejitev izvajanja je 180 sekund. Strukturne teste je mogoče zagnati brez R z uporabo `python -m unittest discover -s 2-Working-With-Data/tests -p test_r_runner.py -v`, vendar ti **ne** dokazujejo, da se primeri R izvajajo.
 
 **Učenje Pythona**
+
 * [Nauči se Python na zabaven način z nepremošljanjem želve in fraktali](https://github.com/shwars/pycourse)
 * [Naredi prve korake s Pythonom](https://docs.microsoft.com/learn/paths/python-first-steps/?WT.mc_id=academic-77958-bethanycheum) učno pot na [Microsoft Learn](http://learn.microsoft.com/?WT.mc_id=academic-77958-bethanycheum)
 

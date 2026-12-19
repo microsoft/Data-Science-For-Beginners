@@ -1,37 +1,53 @@
-## Za edukatore
+## Za nastavnike
 
-Želite li koristiti ovaj kurikulum u svojoj učionici? Slobodno ga iskoristite!
+Želite li koristiti ovaj kurikulum u svojoj učionici? Slobodno!
 
-Zapravo, možete ga koristiti direktno na GitHubu pomoću GitHub Classroom.
+dijelite poveznice na lekcije putem web-stranice kolegija i koristite GitHub repozitorije
+za distribuciju početnog koda i prikupljanje studentskih radova. Zadržite cijeli kurikulum
+zajedno ili pripremite manji predložak za jednu lekciju; zaseban repozitorij za
+svaku lekciju nije obavezan.
 
-Da biste to učinili, napravite fork ovog repozitorija. Trebat ćete kreirati repozitorij za svaku lekciju, pa ćete morati izdvojiti svaku mapu u zaseban repozitorij. Na taj način [GitHub Classroom](https://classroom.github.com/classrooms) može prepoznati svaku lekciju zasebno.
+GitHub Classroom prestao je s radom 28. kolovoza 2026. Postojeći repozitoriji i organizacije
+nisu pogođeni, ali novi kolegiji ne bi se trebali oslanjati na njegovu uslugu za zadatke. Pogledajte
+[GitHubovu obavijest o prestanku rada i podržane alternative](https://docs.github.com/education/manage-coursework-with-github-classroom)
+prije odabira alata za upravljanje zadacima.
 
-Ove [detaljne upute](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) dat će vam ideju kako postaviti svoju učionicu.
+## Korištenje repozitorija kakav jest
 
-## Korištenje repozitorija u trenutnom obliku
+Da biste izravno koristili ovaj repozitorij, recite studentima koju lekciju otvoriti i koji
+zadatak dovršiti. Mogu čitati lekciju online ili raditi s lokalnom kopijom.
 
-Ako želite koristiti ovaj repozitorij u trenutnom obliku, bez korištenja GitHub Classroom, i to je moguće. Trebat ćete komunicirati sa svojim učenicima o tome koju lekciju zajedno obraditi.
+Za nastavu na daljinu koristite sobe za odvojene rasprave kako biste razgovarali o pitanjima iz kvizova i zamolite studente
+da objasne svoje razmišljanje. Probleme možete koristiti za zajedničku raspravu, ali
+nemojte objavljivati ocjene ni privatne podatke studenata u javnom repozitoriju.
 
-U online formatu (Zoom, Teams ili drugi) možete organizirati breakout sobe za kvizove i mentorirati učenike kako bi se pripremili za učenje. Zatim ih pozovite da sudjeluju u kvizovima i predaju svoje odgovore kao 'issues' u određeno vrijeme. Isto možete učiniti s zadacima, ako želite da učenici surađuju javno.
+Ako vam više odgovara privatni format, zamolite studente da izrade privatne repozitorije koji sadrže njihov vlastiti rad i
+obavezni materijal kolegija, uz očuvanje njegove licence. Javni repozitorij ne može se jednostavno
+pretvoriti u privatni. Pozovite potrebne suradnike kako bi studenti mogli
+dijeliti zadatke bez objavljivanja svojih radova.
 
-Ako preferirate privatniji format, zamolite učenike da forkaju kurikulum, lekciju po lekciju, u svoje privatne GitHub repozitorije i da vam daju pristup. Tada mogu privatno završiti kvizove i zadatke te ih predati putem 'issues' na vašem repozitoriju za učionicu.
+Mnogo je načina da ovo funkcionira u nastavi na daljinu. Javite nam što vama najbolje odgovara!
 
-Postoji mnogo načina kako ovo može funkcionirati u online učionici. Javite nam što vam najbolje odgovara!
+## U ovaj je kurikulum uključeno:
 
-## Što je uključeno u ovaj kurikulum:
+20 lekcija, 40 kvizova i 20 zadataka. Uz lekcije su dostupne vizualne bilješke za učenike koji bolje uče vizualno. Mnoge su lekcije dostupne u Pythonu i R-u te ih je moguće izraditi pomoću Jupyter bilježnica u VS Codeu. Saznajte više o tome kako postaviti učionicu za korištenje ovog skupa tehnologija: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
 
-20 lekcija, 40 kvizova i 20 zadataka. Sketchnoteovi prate lekcije za vizualne učenike. Mnoge lekcije dostupne su u Pythonu i R-u te se mogu završiti pomoću Jupyter bilježnica u VS Code-u. Saznajte više o tome kako postaviti učionicu za korištenje ove tehnološke platforme: https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+Sve vizualne bilješke, uključujući poster velikog formata, nalaze se u [ovoj mapi](../../sketchnotes).
 
-Svi sketchnoteovi, uključujući poster velikog formata, nalaze se u [ovoj mapi](../../sketchnotes).
+Pisane lekcije možete i lokalno poslužiti pomoću [Docsifyja](https://docsify.js.org/#/).
+[Instalirajte Docsify](https://docsify.js.org/#/quickstart), a zatim pokrenite `docsify serve`
+iz korijena repozitorija.
 
-Ovaj kurikulum možete pokrenuti i kao samostalnu, offline-friendly web stranicu pomoću [Docsify](https://docsify.js.org/#/). [Instalirajte Docsify](https://docsify.js.org/#/quickstart) na svoj lokalni uređaj, zatim u root mapi lokalne kopije ovog repozitorija upišite `docsify serve`. Web stranica će se pokrenuti na portu 3000 na vašem localhostu: `localhost:3000`.
+Otvorite lokalno posluženi kurikulum na http://localhost:3000. Resursi s CDN-a, videozapisi i aktivnosti u oblaku i dalje zahtijevaju mrežnu vezu; sam lokalni poslužitelj ne omogućuje potpuno izvanmrežni rad stranice.
 
-Offline-friendly verzija kurikuluma otvorit će se kao samostalna web stranica: https://localhost:3000
+Prije nastave slijedite [upute za instalaciju](INSTALLATION.md) i [provjeru](VALIDATION.md) u čistom okruženju. Provjerite primjer ili zadatak koji namjeravate koristiti, uključujući njegov radni direktorij i očekivani izlaz. Studentske TODO zadatke držite odvojenima od referentnih rješenja za nastavnike. Analize otvorenog tipa ocjenjujte prema dokazima, pretpostavkama, ograničenjima i načinu izlaganja, a ne prema tome imaju li učenici identične grafikone ili zaključke.
+
+Za daljnje učenje, [Strojno učenje za početnike](https://github.com/microsoft/ML-For-Beginners) obrađuje klasično modeliranje i vrednovanje, dok [Web-razvoj za početnike](https://github.com/microsoft/Web-Dev-For-Beginners) pomaže učenicima koji žele nadograditi interaktivni projekt vizualizacije. To su dodatne mogućnosti, a ne zamjena za Azure Machine Learning dio ovog kolegija.
 
 Lekcije su grupirane u 6 dijelova:
 
 - 1: Uvod
-    - 1: Definiranje znanosti o podacima
+    - 1: Definiranje podatkovne znanosti
     - 2: Etika
     - 3: Definiranje podataka
     - 4: Pregled vjerojatnosti i statistike
@@ -43,25 +59,29 @@ Lekcije su grupirane u 6 dijelova:
 - 3: Vizualizacija podataka
     - 9: Vizualizacija količina
     - 10: Vizualizacija distribucija
-    - 11: Vizualizacija proporcija
+    - 11: Vizualizacija udjela
     - 12: Vizualizacija odnosa
     - 13: Smislene vizualizacije
-- 4: Životni ciklus znanosti o podacima
+- 4: Životni ciklus podatkovne znanosti
     - 14: Uvod
     - 15: Analiza
     - 16: Komunikacija
-- 5: Znanost o podacima u oblaku
+- 5: Podatkovna znanost u oblaku
     - 17: Uvod
-    - 18: Opcije s malo koda
+    - 18: Mogućnosti rada s malo koda
     - 19: Azure
-- 6: Znanost o podacima u praksi
+- 6: Podatkovna znanost u praksi
     - 20: Pregled
 
-## Podijelite svoje mišljenje!
+## Recite nam što mislite!!
 
-Želimo da ovaj kurikulum funkcionira za vas i vaše učenike. Molimo vas da nam ostavite povratne informacije na forumima za raspravu! Slobodno kreirajte prostor za učionicu na forumima za raspravu za svoje učenike.
+Želimo da ovaj kurikulum bude koristan vama i vašim studentima. Podijelite
+povratne informacije o kolegiju na [namjenskom Discord kanalu](https://aka.ms/foundry/discord).
+Čuvajte privatne studentske radove i ocjene u privatnom prostoru svoje učionice.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

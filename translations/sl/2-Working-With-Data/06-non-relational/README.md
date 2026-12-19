@@ -1,62 +1,70 @@
-# Delo z podatki: Nerelacijski podatki
+# Delo s podatki: nerelacijski podatki
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/06-NoSQL.42a91ea0cd5769fe.webp)|
+|![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../translated_images/sl/06-NoSQL.42a91ea0cd5769fe.webp)|
 |:---:|
-|Delo z NoSQL podatki - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Delo s podatki NoSQL – _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_ |
 
-## [Predhodni kviz](https://ff-quizzes.netlify.app/en/ds/quiz/10)
+## [Preizkus pred lekcijo](https://ff-quizzes.netlify.app/en/ds/quiz/10)
 
-Podatki niso omejeni le na relacijske baze podatkov. Ta lekcija se osredotoča na nerelacijske podatke in bo zajela osnove preglednic ter NoSQL.
+Podatki niso omejeni na relacijske zbirke podatkov. Ta lekcija se osredotoča na nerelacijske podatke in obravnava osnove preglednic ter NoSQL.
+
+## Učni cilji in predpogoji
+
+Nadgradite lekcijo 05 ter primerjajte tabelarične delovne zvezke z dokumenti JSON, izračunajte dobiček s sklici na celice in filtrirajte polja dokumentov. Za vajo s preglednico potrebujete Excel ali LibreOffice Calc. Izbirna vaja z lokalnim Cosmos DB ima spodaj navedene zahteve za posamezne platforme in ne zahteva naročnine Azure.
 
 ## Preglednice
 
-Preglednice so priljubljen način shranjevanja in raziskovanja podatkov, saj zahtevajo manj dela za nastavitev in začetek uporabe. V tej lekciji boste spoznali osnovne komponente preglednice, kot tudi formule in funkcije. Primeri bodo prikazani z Microsoft Excelom, vendar bodo večina delov in tem imeli podobna imena ter korake v primerjavi z drugo programsko opremo za preglednice.
+Preglednice so znan način shranjevanja in raziskovanja podatkov, ne da bi morali najprej nastaviti zbirko podatkov. V tej lekciji boste spoznali njihove osnovne sestavne dele, formule in funkcije. Primeri uporabljajo Microsoft Excel; druge aplikacije za preglednice pogosto ponujajo podobne funkcije pod drugačnimi imeni.
 
-![Prazna delovna knjiga Microsoft Excel z dvema delovnima listoma](../../../../2-Working-With-Data/06-non-relational/images/parts-of-spreadsheet.png)
+![Prazen delovni zvezek Microsoft Excel z dvema delovnima listoma](../../../../translated_images/sl/parts-of-spreadsheet.120711c82aa18a45.webp)
 
-Preglednica je datoteka, ki bo dostopna v datotečnem sistemu računalnika, naprave ali v datotečnem sistemu v oblaku. Sama programska oprema je lahko brskalniška ali aplikacija, ki jo je treba namestiti na računalnik ali prenesti kot aplikacijo. V Excelu so te datoteke opredeljene kot **delovne knjige**, in ta terminologija bo uporabljena v preostanku te lekcije.
+Preglednica je datoteka, ki je dostopna v datotečnem sistemu računalnika, naprave ali v oblačnem datotečnem sistemu. Programska oprema je lahko na voljo v brskalniku ali kot aplikacija, ki jo je treba namestiti v računalnik ali prenesti kot aplikacijo. V Excelu so te datoteke znane tudi kot **delovni zvezki** in ta izraz bomo uporabljali tudi v nadaljevanju te lekcije.
 
-Delovna knjiga vsebuje enega ali več **delovnih listov**, kjer so posamezni delovni listi označeni z zavihki. Znotraj delovnega lista so pravokotniki, imenovani **celice**, ki vsebujejo dejanske podatke. Celica je presečišče vrstice in stolpca, kjer so stolpci označeni z abecednimi znaki, vrstice pa številčno. Nekatere preglednice bodo imele glave v prvih nekaj vrsticah, ki opisujejo podatke v celici.
+Delovni zvezek vsebuje enega ali več **delovnih listov**, pri čemer je vsak označen z zavihkom. Delovni list vsebuje **celice**, v katerih so shranjene vrednosti ali formule. Celica je presečišče vrstice in stolpca: stolpci so označeni s črkami, vrstice pa s številkami. Na primer, `B3` je celica v stolpcu B in vrstici 3. Celice glave opisujejo pomen vrednosti v vrstici ali stolpcu.
 
-Z osnovnimi elementi Excelove delovne knjige bomo uporabili primer iz [Microsoft Templates](https://templates.office.com/), osredotočen na inventar, da preučimo dodatne dele preglednice.
+Za vajo bomo uporabili priloženi primer inventarja, ki je bil prvotno na voljo prek spletnega mesta [Microsoft Templates](https://templates.office.com/).
 
-### Upravljanje inventarja
+### Upravljanje inventarja 
 
-Datoteka preglednice z imenom "InventoryExample" je oblikovana preglednica predmetov v inventarju, ki vsebuje tri delovne liste, kjer so zavihki označeni kot "Inventory List", "Inventory Pick List" in "Bin Lookup". Vrstica 4 delovnega lista Inventory List je glava, ki opisuje vrednost vsake celice v stolpcu glave.
+Datoteka preglednice z imenom »InventoryExample« je oblikovana preglednica elementov inventarja in vsebuje tri delovne liste z zavihki »Inventory List«, »Inventory Pick List« in »Bin Lookup«. Vrstica 4 delovnega lista Inventory List je glava, ki opisuje vrednost posamezne celice v stolpcu glave.
 
-![Označena formula iz primernega inventarnega seznama v Microsoft Excelu](../../../../2-Working-With-Data/06-non-relational/images/formula-excel.png)
+Odprite kopijo datoteke `InventoryExample.xltm` v Excelu z **onemogočenimi makri**. Pri vaji branja formul VBA ni potreben. V LibreOffice Calc si oglejte formule, vendar pričakujte nekaj razlik v oblikovanju; niti nalaganje datoteke niti ogled predpomnjene vrednosti ne potrjujeta ponovnega izračuna.
 
-Obstajajo primeri, kjer je celica odvisna od vrednosti drugih celic za generiranje svoje vrednosti. Preglednica Inventory List spremlja stroške vsakega predmeta v inventarju, kaj pa, če potrebujemo vrednost celotnega inventarja? [**Formule**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) izvajajo dejanja na podatkih v celicah in se uporabljajo za izračun stroškov inventarja v tem primeru. Ta preglednica uporablja formulo v stolpcu Inventory Value za izračun vrednosti vsakega predmeta z množenjem količine pod glavo QTY in stroškov pod glavo COST. Dvoklik ali označitev celice bo prikazala formulo. Opazili boste, da formule začnejo z znakom enakosti, ki mu sledi izračun ali operacija.
+![Označena formula iz primera seznama inventarja v programu Microsoft Excel](../../../../translated_images/sl/formula-excel.ad1068c220892f5e.webp)
 
-![Označena funkcija iz primernega inventarnega seznama v Microsoft Excelu](../../../../2-Working-With-Data/06-non-relational/images/function-excel.png)
+Včasih je vrednost celice odvisna od vrednosti drugih celic. Preglednica Inventory List beleži stroške vseh elementov v inventarju, toda kaj, če želimo poznati vrednost celotnega inventarja? [**Formule**](https://support.microsoft.com/en-us/office/overview-of-formulas-34519a4e-1e8d-4f4b-84d4-d642c4f63263) izvajajo operacije nad podatki v celicah in se v tem primeru uporabljajo za izračun vrednosti inventarja. Ta preglednica je v stolpcu Inventory Value uporabila formulo za izračun vrednosti posameznega elementa tako, da je pomnožila količino pod glavo QTY in njegove stroške s celicami pod glavo COST. Če dvokliknete celico ali jo označite, se prikaže formula. Opazili boste, da se formule začnejo z enačajem, ki mu sledi izračun ali operacija. 
 
-Za izračun skupne vrednosti inventarja lahko uporabimo drugo formulo. To bi lahko izračunali z dodajanjem vsake celice, da dobimo vsoto, vendar je to lahko zamudno opravilo. Excel ima [**funkcije**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89), ali vnaprej določene formule za izvajanje izračunov na vrednostih celic. Funkcije zahtevajo argumente, ki so potrebne vrednosti za izvedbo teh izračunov. Ko funkcije zahtevajo več kot en argument, jih je treba navesti v določenem vrstnem redu, sicer funkcija morda ne bo izračunala pravilne vrednosti. Ta primer uporablja funkcijo SUM in uporablja vrednosti v stolpcu Inventory Value kot argument za generiranje skupne vrednosti, navedene pod vrstico 3, stolpec B (imenovan tudi B3).
+![Označena funkcija iz primera seznama inventarja v programu Microsoft Excel](../../../../translated_images/sl/function-excel.be2ae4feddc10ca0.webp)
+
+Za seštevek stolpca Inventory Value uporabite Excelovo funkcijo [**SUM**](https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89). Funkcija je poimenovan izračun; njeni **argumenti** so vrednosti ali obsegi celic, ki jih uporablja. Na primer, `=SUM(D5:D10)` sešteje vrednosti v celicah od D5 do D10. V primeru inventarja si oglejte formulo v celici `B3` in preverite, katere celice z vrednostmi inventarja so vključene v seštevek.
 
 ## NoSQL
 
-NoSQL je krovni izraz za različne načine shranjevanja nerelacijskih podatkov in ga je mogoče interpretirati kot "ne-SQL", "nerelacijski" ali "ne samo SQL". Te vrste podatkovnih sistemov lahko razvrstimo v 4 tipe.
+NoSQL je krovni izraz za različne načine shranjevanja nerelacijskih podatkov in ga lahko razumemo kot »ne-SQL«, »nerelacijski« ali »ne samo SQL«. Te vrste sistemov zbirk podatkov lahko razvrstimo v 4 vrste.
 
-![Grafični prikaz podatkovne shrambe ključ-vrednost, ki prikazuje 4 edinstvene numerične ključe, povezane s 4 različnimi vrednostmi](../../../../2-Working-With-Data/06-non-relational/images/kv-db.png)
+![Grafični prikaz shrambe ključ-vrednost s 4 različnimi številskimi ključi, povezanimi s 4 različnimi vrednostmi](../../../../translated_images/sl/kv-db.e8f2b75686bbdfcb.webp)
 > Vir: [Michał Białecki Blog](https://www.michalbialecki.com/2018/03/18/azure-cosmos-db-key-value-database-cloud/)
 
-[Ključ-vrednost](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) baze podatkov povezujejo unikatne ključe, ki so edinstveni identifikatorji, povezani z vrednostjo. Ti pari so shranjeni z uporabo [hash tabele](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) z ustrezno hash funkcijo.
+[Ključ-vrednostne](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#keyvalue-data-stores) zbirke podatkov povezujejo enolične ključe, ki so enolični identifikatorji, z vrednostmi. Ti pari so shranjeni z uporabo [razpršilne tabele](https://www.hackerearth.com/practice/data-structures/hash-tables/basics-of-hash-tables/tutorial/) z ustrezno razpršilno funkcijo.
 
-![Grafični prikaz grafične podatkovne shrambe, ki prikazuje odnose med ljudmi, njihovimi interesi in lokacijami](../../../../2-Working-With-Data/06-non-relational/images/graph-db.png)
+
+![Grafični prikaz shrambe grafov, ki prikazuje povezave med ljudmi, njihovimi zanimanji in lokacijami](../../../../translated_images/sl/graph-db.d13629152f79a9da.webp)
 > Vir: [Microsoft](https://docs.microsoft.com/en-us/azure/cosmos-db/graph/graph-introduction#graph-database-by-example)
 
-[Graf](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) baze podatkov opisujejo odnose v podatkih in so predstavljene kot zbirka vozlišč in povezav. Vozlišče predstavlja entiteto, nekaj, kar obstaja v resničnem svetu, kot je študent ali bančni izpisek. Povezave predstavljajo odnos med dvema entitetama. Vsako vozlišče in povezava imata lastnosti, ki zagotavljajo dodatne informacije o vozliščih in povezavah.
+[Grafne](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#graph-data-stores) zbirke podatkov opisujejo povezave v podatkih in so predstavljene kot zbirka vozlišč in povezav. Vozlišče predstavlja entiteto, torej nekaj, kar obstaja v resničnem svetu, na primer študenta ali bančni izpisek. Povezave predstavljajo razmerje med dvema entitetama. Vsako vozlišče in vsaka povezava imata lastnosti, ki zagotavljajo dodatne informacije o vozliščih in povezavah.
 
-![Grafični prikaz stolpčne podatkovne shrambe, ki prikazuje bazo podatkov strank z dvema družinama stolpcev, imenovanima Identity in Contact Info](../../../../2-Working-With-Data/06-non-relational/images/columnar-db.png)
+![Grafični prikaz stolpčne shrambe podatkov, ki prikazuje zbirko podatkov o strankah z dvema družinama stolpcev, imenovanima Identity in Contact Info](../../../../translated_images/sl/columnar-db.ffcfe73c3e9063a8.webp)
 
-[Stolpčne](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) podatkovne shrambe organizirajo podatke v stolpce in vrstice, podobno kot relacijska podatkovna struktura, vendar je vsak stolpec razdeljen v skupine, imenovane družina stolpcev, kjer so vsi podatki pod enim stolpcem povezani in jih je mogoče pridobiti ter spremeniti kot eno enoto.
+[Stolpčne](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#columnar-data-stores) shrambe podatke organizirajo v stolpce in vrstice, podobno kot relacijska podatkovna struktura, vendar je vsak stolpec razdeljen v skupine, imenovane družine stolpcev. Vsi podatki v enem stolpcu so povezani in jih je mogoče pridobiti ter spremeniti kot eno enoto. 
 
-### Dokumentne podatkovne shrambe z Azure Cosmos DB
 
-[Dokumentne](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) podatkovne shrambe temeljijo na konceptu shrambe ključ-vrednost in so sestavljene iz serije polj in objektov. Ta razdelek bo raziskal dokumentne baze podatkov z emulatorjem Cosmos DB.
+### Shrambe dokumentov z Azure Cosmos DB 
 
-Baza podatkov Cosmos DB ustreza definiciji "ne samo SQL", kjer dokumentna baza podatkov Cosmos DB uporablja SQL za poizvedovanje podatkov. [Prejšnja lekcija](../05-relational-databases/README.md) o SQL zajema osnove jezika, in nekatere poizvedbe bomo lahko uporabili tudi v dokumentni bazi podatkov tukaj. Uporabili bomo emulator Cosmos DB, ki nam omogoča ustvarjanje in raziskovanje dokumentne baze podatkov lokalno na računalniku. Več o emulatorju preberite [tukaj](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21).
+[Dokumentne](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data#document-data-stores) shrambe temeljijo na konceptu shrambe ključ-vrednost in so sestavljene iz niza polj in objektov. V tem razdelku bomo raziskali dokumentne zbirke podatkov z emulatorjem Cosmos DB. 
 
-Dokument je zbirka polj in objektnih vrednosti, kjer polja opisujejo, kaj objektna vrednost predstavlja. Spodaj je primer dokumenta.
+Azure Cosmos DB for NoSQL shranjuje dokumente JSON in podpira poizvedovalni jezik, podoben SQL-u. `SELECT` in `WHERE` bosta znana iz [prejšnje lekcije](../05-relational-databases/README.md), vendar ne gre za isti narečje SQL-a ali relacijski model. Na primer, združevanja v Cosmos DB potekajo znotraj elementa, ne med vsebniki, kot pri relacijskih združevanjih med tabelami. Z lokalnim emulatorjem Cosmos DB bomo vadili uvoz dokumentov in poizvedbe.
+
+Dokument je zbirka polj in vrednosti objektov, pri čemer polja opisujejo, kaj predstavlja vrednost objekta. Spodaj je primer dokumenta.
 
 ```json
 {
@@ -71,37 +79,39 @@ Dokument je zbirka polj in objektnih vrednosti, kjer polja opisujejo, kaj objekt
 }
 ```
 
-Polja, ki nas zanimajo v tem dokumentu, so: `firstname`, `id` in `age`. Ostala polja z podčrtaji so bila generirana s Cosmos DB.
+Polja, ki nas zanimajo v tem dokumentu, so: `firstname`, `id`, in `age`. Preostala polja s podčrtaji je ustvaril Cosmos DB.
 
 #### Raziskovanje podatkov z emulatorjem Cosmos DB
 
-Emulator lahko prenesete in namestite [za Windows tukaj](https://aka.ms/cosmosdb-emulator). Za možnosti, kako zagnati emulator na macOS in Linux, si oglejte to [dokumentacijo](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator?tabs=ssl-netstd21#run-on-linux-macos).
+Lokalno uporabite **Azure Cosmos DB for NoSQL** emulator, ne plačljivega računa Azure. V [uradnih navodilih za namestitev](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator) je na voljo namestitveni program za Windows (64-bitni Windows 10/11 ali Windows Server 2019, namestitev s skrbniškimi pravicami, vsaj 2 GB RAM-a in 10 GB prostora na disku). Upoštevajte ta navodila za zagon emulatorja in odprite njegov lokalni Raziskovalec podatkov. Namestite ga samo v računalnik, v katerem imate dovoljenje za spreminjanje potrdil in pravil požarnega zidu.
 
-Emulator odpre okno brskalnika, kjer pogled Explorer omogoča raziskovanje dokumentov.
+Linux/uporabniki macOS pa naj pregledajo [različice emulatorja in njihove omejitve](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator) ter [dokumentacijo emulatorja za Linux](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux), namesto da predpostavljajo, da navodila za Windows delujejo brez sprememb. Različice se razlikujejo po podprtih platformah in funkcijah. Upoštevajte navodila za uvoz potrdil; ne onemogočite preverjanja TLS. Ta izvorna navodila so bila pregledana decembra 2026; uporabniški vmesnik emulatorja med to osvežitvijo ni bil preizkušen.
 
-![Pogled Explorer v emulatorju Cosmos DB](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-explorer.png)
+Emulator odpre okno brskalnika, kjer lahko z raziskovalnim pogledom pregledujete dokumente.
 
-Če sledite navodilom, kliknite "Start with Sample", da ustvarite vzorčno bazo podatkov z imenom SampleDB. Če razširite SampleDB s klikom na puščico, boste našli vsebnik z imenom `Persons`. Vsebnik vsebuje zbirko predmetov, ki so dokumenti znotraj vsebnika. Raziskujete lahko štiri posamezne dokumente pod `Items`.
+![Raziskovalni pogled emulatorja Cosmos DB](../../../../translated_images/sl/cosmosdb-emulator-explorer.a1c80b1347206fe2.webp)
 
-![Raziskovanje vzorčnih podatkov v emulatorju Cosmos DB](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons.png)
+Ustvarite lokalno zbirko podatkov z imenom `SampleDB` in vsebnik z imenom `Persons` s ključem particije `/id`. Vsebnik hrani dokumente. Za ponovljive rezultate uporabite šest zapisov iz `PersonsData.json`, **ne** nabora podatkov, ki je odvisen od različice in je na voljo z možnostjo »Začni z vzorčnimi podatki«. Z možnostjo **Nov element**, prilepite po en objekt in dodajte enoličen niz `id` (`"person-1"` do `"person-6"`), nato pa ga shranite. Ne kopirajte zunanjega polja JSON kot enega samega elementa. Če uporabljate uporabniški vmesnik za množični prenos, preverite, ali uvozi šest ločenih dokumentov ter ustvari ali ohrani enolične nize ID-jev.
 
-#### Poizvedovanje dokumentnih podatkov z emulatorjem Cosmos DB
+![Raziskovanje vzorčnih podatkov v emulatorju Cosmos DB](../../../../translated_images/sl/cosmosdb-emulator-persons.bf640586a7077c89.webp)
 
-Vzorčne podatke lahko poizvedujemo tudi s klikom na gumb za novo SQL poizvedbo (drugi gumb z leve).
+#### Poizvedovanje po podatkih dokumentov z emulatorjem Cosmos DB
 
-`SELECT * FROM c` vrne vse dokumente v vsebniku. Dodajmo stavek where in poiščimo vse, ki so mlajši od 40 let.
+Po vzorčnih podatkih lahko poizvedujemo tudi tako, da kliknemo nov gumb SQL Query, (drugi gumb z leve).
+
+`SELECT * FROM c` ki vrne vse dokumente v vsebniku. Dodajmo še pogoj where in poiščimo vse, ki so mlajši od 40 let.
 
 `SELECT * FROM c where c.age < 40`
 
-![Izvajanje poizvedbe SELECT na vzorčnih podatkih v emulatorju Cosmos DB za iskanje dokumentov, ki imajo vrednost polja age manjšo od 40](../../../../2-Working-With-Data/06-non-relational/images/cosmosdb-emulator-persons-query.png)
+ ![Izvajanje poizvedbe SELECT nad vzorčnimi podatki v emulatorju Cosmos DB za iskanje dokumentov, katerih vrednost polja age je manjša od 40](../../../../translated_images/sl/cosmosdb-emulator-persons-query.6905ebb497e3cd04.webp)
 
-Poizvedba vrne dva dokumenta, opazite, da je vrednost age za vsak dokument manjša od 40.
+Pri šestih priloženih osebah poizvedba vrne **štiri** dokumente: Christophe, Prema, Arthur in Zoe. Starejši posnetek zaslona prikazuje drugačen vzorec; vaš rezultat mora ustrezati priloženim zapisom.
 
 #### JSON in dokumenti
 
-Če poznate JavaScript Object Notation (JSON), boste opazili, da dokumenti izgledajo podobno kot JSON. V tej mapi je datoteka `PersonsData.json` z več podatki, ki jih lahko naložite v vsebnik Persons v emulatorju prek gumba `Upload Item`.
+JSON predstavlja objekte, polja in primitivne vrednosti. Datoteka `PersonsData.json` vsebuje šest zgoraj uporabljenih objektov. Pred uvozom preverite enolične nize ID-jev in ključ particije; odgovor JSON ni samodejno veljaven element zbirke podatkov.
 
-V večini primerov lahko API-ji, ki vračajo JSON podatke, neposredno prenesejo in shranijo podatke v dokumentne baze podatkov. Spodaj je še en dokument, ki predstavlja tvite z Microsoftovega Twitter računa, pridobljene z uporabo Twitter API-ja, nato pa vstavljene v Cosmos DB.
+Odgovor API-ja v obliki JSON bo morda treba pripraviti, preden postane element zbirke podatkov: preverite njegovo strukturo, identifikator, ključ particije in rezervirana polja. Spodnji zgodovinski primer predstavlja en tvit, pridobljen iz Microsoftovega računa na Twitterju in shranjen kot dokument.
 
 ```json
 {
@@ -113,37 +123,72 @@ V večini primerov lahko API-ji, ki vračajo JSON podatke, neposredno prenesejo 
     "_etag": "\"00000000-0000-0000-9f84-a0958ad901d7\"",
     "_attachments": "attachments/",
     "_ts": 1630537000
+}
 ```
 
-Polja, ki nas zanimajo v tem dokumentu, so: `created_at`, `id` in `text`.
+Polja, ki nas zanimajo v tem dokumentu, so: `created_at`, `id`, in `text`.
+
+To je **zgodovinski posnetek Twitterja iz leta 2021**, in ne navodilo za klic današnjega/API-ja Twitter X. Račun API-ja ni potreben. Pri uvozu priloženih objektov tvitov ohranite njihove nize `id`, `text` in `created_at`; izpustite metapodatke, ki jih ustvari Cosmos, `_rid`, `_self`, `_etag`, `_attachments` ter `_ts` polja. Emulator ustvari lastne metapodatke.
 
 ## 🚀 Izziv
 
-Obstaja datoteka `TwitterData.json`, ki jo lahko naložite v bazo podatkov SampleDB. Priporočljivo je, da jo dodate v ločen vsebnik. To lahko storite tako:
 
-1. Kliknite gumb za nov vsebnik v zgornjem desnem kotu
-1. Izberite obstoječo bazo podatkov (SampleDB) in ustvarite ID za vsebnik
-1. Nastavite ključ particije na `/id`
-1. Kliknite OK (preostale informacije v tem pogledu lahko ignorirate, saj gre za majhen nabor podatkov, ki se izvaja lokalno na vašem računalniku)
-1. Odprite nov vsebnik in naložite datoteko Twitter Data prek gumba `Upload Item`
+Uporabite deset zgodovinskih zapisov v datoteki `TwitterData.json` v ločenem vsebniku:
 
-Poskusite izvesti nekaj poizvedb SELECT za iskanje dokumentov, ki imajo v polju text besedo Microsoft. Namig: poskusite uporabiti [ključno besedo LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character).
+1. Ustvarite ločeno delovno kopijo datoteke JSON. V vsakem objektu ohranite `id`, `text` in `created_at`; odstranite zgoraj navedena polja, ki jih ustvari Cosmos.
+1. Izberite **Nov vsebnik**, izberite obstoječo `SampleDB` zbirko podatkov in poimenujte vsebnik `Tweets`.
+1. Nastavite ključ particije na `/id`. Prepričajte se, da uporabljate **lokalni emulator**, in ne plačljivega računa Azure.
+1. Odprite `Tweets` in uporabite možnost **Naloži element** za uvoz očiščene kopije. Če vaša različica emulatorja ne omogoča množičnega prenosa, za vsak objekt uporabite možnost **Nov element** .
+1. Zaženite `SELECT * FROM c` in preverite **deset ločenih elementov**, z vsakim izvirnim enoličnim nizom `id`. Zunanjega polja ne shranite kot en sam element.
+
+Poskusite izvesti nekaj poizvedb select in poiskati dokumente, ki v besedilnem polju vsebujejo Microsoft. Namig: poskusite uporabiti ključno besedo [LIKE](https://docs.microsoft.com/en-us/azure/cosmos-db/sql/sql-query-keywords#using-like-with-the--wildcard-character)
+
+Referenčna poizvedba: `SELECT c.id, c.text FROM c WHERE c.text LIKE '%Microsoft%'`. Ujemajte velikost črk, kot je prikazana tukaj: šest od desetih priloženih objektov tvitov vsebuje `Microsoft`. Če emulator ni na voljo, lahko še vedno pregledate JSON in uporabite enakovredno filtriranje v Pythonu (`'Microsoft' in item['text']`) za razumevanje podatkov, vendar to **ne potrjuje** izvajanja poizvedbe Cosmos.
+
+### Izbirno preverjanje med izvajanjem
+
+Pomožni program vzdrževalca [`validate_cosmos.py`](../../../../2-Working-With-Data/tests/validate_cosmos.py) izvede te uvoze in poizvedbe v že zagnani končni točki **NoSQL** . V načinu emulatorja ustvari enolično poimenovano zbirko podatkov za preverjanje, preveri `/id` ključe particij in povratno branje dokumentov, nato pa izbriše samo to zbirko podatkov. Preveri tudi, ali je podvojen element zavrnjen z napako HTTP 409 in nepravilna poizvedba z napako HTTP 400. Ne namesti emulatorja, ne ustvari računa Azure in ne preveri uporabniškega vmesnika Raziskovalca podatkov.
+
+V korenu repozitorija namestite izbirne odvisnosti v izolirano okolje:
+
+```shell
+python -m pip install -r 2-Working-With-Data/tests/requirements-cosmos.txt
+python 2-Working-With-Data/tests/validate_cosmos.py --run
+```
+
+Pred zagonom posredujte `COSMOS_KEY` zasebno prek okolja in nastavite `COSMOS_ENDPOINT` na končno točko HTTPS svojega emulatorja (privzeta vrednost je `https://localhost:8081/`). Upoštevajte uradna navodila za uvoz potrdila; `COSMOS_CA_BUNDLE` lahko kaže na zaupanja vreden sveženj potrdil PEM. Nikoli ne onemogočite preverjanja TLS in ne objavite ključev. Pričakovano število je: **6 oseb, 4 mlajše od 40 let, 10 tvitov in 6 ujemanj za Microsoft, občutljivih na velikost črk**. Manjkajoče odvisnosti ali konfiguracija pomenijo, da je preverjanje blokirano, ne pa uspešno.
+
+Preizkušanje v oblaku je ločena, izrecno odobrena pot za vzdrževalce in uporablja **preverjanje pristnosti Microsoft Entra brez ključa**, ne `COSMOS_KEY`Pooblaščeni vzdrževalec mora najprej pripraviti namenski `dsbeg-validate-*` račun NoSQL, `dsbeg-validation-*` bazo in prazne `Persons`/`Tweets` vsebnike z razdelitvenim ključem `/id` prek Azurejevih API-jev za upravljanje. Dovoljenja Entra za podatkovno ravnino ne nadomeščajo dovoljenj za upravljanje, potrebnih za ustvarjanje baz podatkov in vsebnikov. Uporabite [uradna navodila za vloge podatkovne ravnine Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control), pri čemer vgrajeno vlogo Data Contributor omejite na to namensko bazo podatkov.
+
+Ko potrdite identiteto prijavljenega uporabnika v CLI-ju in naročnino, zasebno posredujte končno točko in zaženite:
+
+```shell
+python 2-Working-With-Data/tests/validate_cosmos.py --run --allow-cloud --entra --subscription "<verified-subscription>" --database "<dedicated-database>" --report "<report-path>"
+```
+
+V tem načinu pomočnik samo uvaža podatke in po njih poizveduje; pripravljene baze podatkov ne ustvari ali izbriše. Lastnik vira mora izbrisati namenski račun/skupino virov v `finally` postopku čiščenja in neodvisno preveriti, da vira ni več, tudi če preverjanje ne uspe. Uspešno poročilo API-ja ne potrjuje, da je bilo čiščenje izvedeno. Za to preverjanje nikoli ne dodeljujte dovoljenj za celotno naročnino.
+
+Preizkušanje v oblaku lahko povzroči stroške, njegov rezultat pa ne dokazuje, da lokalni emulator ali njegov uporabniški vmesnik deluje. Običajne zahteve za spajanje ne smejo ustvarjati virov v oblaku ali prejemati poverilnic Azure. Lahko izvajajo teste s standardno knjižnico in teste izolacije z uporabo `python -m unittest discover -s 2-Working-With-Data/tests -p test_cosmos.py -v`.
 
 ## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/11)
 
-## Pregled in samostojno učenje
 
-- Obstajajo dodatne oblike in funkcije, dodane tej preglednici, ki jih ta lekcija ne pokriva. Microsoft ima [veliko knjižnico dokumentacije in videoposnetkov](https://support.microsoft.com/excel) o Excelu, če vas zanima več.
+
+## Ponavljanje in samostojno učenje
+
+- Ta preglednica vključuje dodatno oblikovanje in funkcije, ki jih ta lekcija ne obravnava. Microsoft ima [obsežno zbirko dokumentacije in videoposnetkov](https://support.microsoft.com/excel) o Excelu, če vas zanima več.
 
 - Ta arhitekturna dokumentacija podrobno opisuje značilnosti različnih vrst nerelacijskih podatkov: [Nerelacijski podatki in NoSQL](https://docs.microsoft.com/en-us/azure/architecture/data-guide/big-data/non-relational-data)
 
-- Cosmos DB je podatkovna baza v oblaku, ki lahko shranjuje tudi različne tipe NoSQL, omenjene v tej lekciji. Več o teh tipih si preberite v tem [učnem modulu Cosmos DB Microsoft Learn](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/).
+- Cosmos DB je nerelacijska zbirka podatkov v oblaku, v kateri je mogoče shranjevati tudi različne vrste podatkov NoSQL, omenjene v tej lekciji. Več o teh vrstah lahko izveste v tem [učnem modulu Microsoft Learn o Cosmos DB](https://docs.microsoft.com/en-us/learn/paths/work-with-nosql-data-in-azure-cosmos-db/)
 
 ## Naloga
 
-[Soda Profits](assignment.md)
+[Dobiček od sode](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

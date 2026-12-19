@@ -1,46 +1,49 @@
 # Vizualizacija deležev
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sl/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
+|![ Sketchnote avtorja [(@sketchthedocs)](https://sketchthedocs.dev) ](../../../../../translated_images/sl/11-Visualizing-Proportions.3e82f24af94d206e.webp)|
 |:---:|
-|Vizualizacija deležev - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+|Vizualizacija deležev – _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_ |
 
-V tej lekciji boste uporabili naravoslovno usmerjen nabor podatkov za vizualizacijo deležev, na primer koliko različnih vrst gliv je prisotnih v določenem naboru podatkov o gobah. Raziskali bomo te fascinantne glive z naborom podatkov, pridobljenim iz Audubona, ki vsebuje podrobnosti o 23 vrstah gob z lističi iz družin Agaricus in Lepiota. Eksperimentirali boste z okusnimi vizualizacijami, kot so:
+V tej lekciji boste vizualizirali **deleže**: število pojavitev posamezne kategorije, deljeno s skupnim številom opazovanj. Nabor podatkov o gobah Agaricus/Lepiota vsebuje 8.124 hipotetičnih vzorcev z 23 stolpci. Število vrstic ne predstavlja števila različnih vrst ali ocene njihove pogostosti v naravi.
 
-- Torte 🥧
-- Krofi 🍩
-- Vaflji 🧇
+Ti vzorci so namenjeni učenju analize podatkov, ne odločanju o tem, ali je prava goba varna za uživanje. Primerjali boste tri načine prikaza delov celote:
 
-> 💡 Zelo zanimiv projekt, imenovan [Charticulator](https://charticulator.com) iz Microsoft Research, ponuja brezplačen vmesnik za vizualizacijo podatkov z metodo povleci in spusti. V enem od njihovih vaj uporabljajo tudi ta nabor podatkov o gobah! Tako lahko raziskujete podatke in hkrati spoznate knjižnico: [Charticulator tutorial](https://charticulator.com/tutorials/tutorial4.html).
+- Tortni diagrami 🥧
+- Kolutni diagrami 🍩
+- Vafelski diagrami 🧇
 
-## [Predlekcijski kviz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/20)
+> 💡 S primeri ggplot2 v tej lekciji raziščite nabor podatkov o gobah. Microsoftov [repozitorij Charticulator](https://github.com/microsoft/charticulator) je arhiviran; njegovi starejši učni vodiči niso obvezna ali vzdrževana učna pot.
+
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ds/quiz/20)
 
 ## Spoznajte svoje gobe 🍄
 
-Gobe so zelo zanimive. Uvozimo nabor podatkov, da jih preučimo:
+Zaženite R v imeniku te lekcije z `ggplot2` in `dplyr` že nameščenim; glejte [vodnik za nastavitev in preverjanje R](../README.md). Ti hipotetični vzorci gob so namenjeni učenju analize, ne varnemu prepoznavanju ali določanju užitnosti. Uvozimo jih:
 
 ```r
-mushrooms = read.csv('../../data/mushrooms.csv')
+mushrooms = read.csv('../../../data/mushrooms.csv')
 head(mushrooms)
 ```
+
 Izpiše se tabela z odličnimi podatki za analizo:
 
 
-| razred     | oblika klobuka | površina klobuka | barva klobuka | modrice | vonj    | pritrditev lističev | razmik lističev | velikost lističev | barva lističev | oblika bet | koren bet | površina nad obročem | površina pod obročem | barva nad obročem | barva pod obročem | tip zastiralca | barva zastiralca | število obročev | tip obroča | barva trosov | populacija | habitat |
+| class     | cap-shape | cap-surface | cap-color | bruises | odor    | gill-attachment | gill-spacing | gill-size | gill-color | stalk-shape | stalk-root | stalk-surface-above-ring | stalk-surface-below-ring | stalk-color-above-ring | stalk-color-below-ring | veil-type | veil-color | ring-number | ring-type | spore-print-color | population | habitat |
 | --------- | --------- | ----------- | --------- | ------- | ------- | --------------- | ------------ | --------- | ---------- | ----------- | ---------- | ------------------------ | ------------------------ | ---------------------- | ---------------------- | --------- | ---------- | ----------- | --------- | ----------------- | ---------- | ------- |
-| Strupena | Konveksna    | Gladka      | Rjava     | Modrice | Ostri vonj | Prosto            | Tesno        | Ozki    | Črna      | Širjenje   | Enak      | Gladka                   | Gladka                   | Bela                  | Bela                  | Delna   | Bela      | Ena         | Viseči   | Črna             | Razpršena  | Urbana   |
-| Užitna    | Konveksna    | Gladka      | Rumena    | Modrice | Mandelj  | Prosto            | Tesno        | Široki     | Črna      | Širjenje   | Klub       | Gladka                   | Gladka                   | Bela                  | Bela                  | Delna   | Bela      | Ena         | Viseči   | Rjava             | Številna   | Trave |
-| Užitna    | Zvonec      | Gladka      | Bela     | Modrice | Janež   | Prosto            | Tesno        | Široki     | Rjava      | Širjenje   | Klub       | Gladka                   | Gladka                   | Bela                  | Bela                  | Delna   | Bela      | Ena         | Viseči   | Rjava             | Številna   | Travniki |
-| Strupena | Konveksna    | Luskasta       | Bela     | Modrice | Ostri vonj | Prosto            | Tesno        | Ozki    | Rjava      | Širjenje   | Enak      | Gladka                   | Gladka                   | Bela                  | Bela                  | Delna   | Bela      | Ena         | Viseči   | Črna             | Razpršena  | Urbana 
-| Užitna | Konveksna       |Gladka       | Zelena     | Brez modric| Brez vonja   |Prosto            | Gosto       | Široki     | Črna      | Zoženje   | Enak      |  Gladka | Gladka                    | Bela                 | Bela                  | Delna    | Bela     | Ena         | Izginjajoči | Rjava             | Obilna | Trave
-|Užitna  |  Konveksna      | Luskasta   | Rumena         | Modrice  | Mandelj  | Prosto | Tesno  |   Široki   |   Rjava  | Širjenje   |   Klub                      | Gladka                  | Gladka    | Bela                 |  Bela                | Delna      | Bela    |  Ena  |  Viseči | Črna   | Številna | Trave
+| Poisonous | Convex    | Smooth      | Brown     | Bruises | Pungent | Free            | Close        | Narrow    | Black      | Enlarging   | Equal      | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Black             | Scattered  | Urban   |
+| Edible    | Convex    | Smooth      | Yellow    | Bruises | Almond  | Free            | Close        | Broad     | Black      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Grasses |
+| Edible    | Bell      | Smooth      | White     | Bruises | Anise   | Free            | Close        | Broad     | Brown      | Enlarging   | Club       | Smooth                   | Smooth                   | White                  | White                  | Partial   | White      | One         | Pendant   | Brown             | Numerous   | Meadows |
+| Poisonous | Convex | Scaly | White | Bruises | Pungent | Free | Close | Narrow | Brown | Enlarging | Equal | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Scattered | Urban |
+| Edible | Convex | Smooth | Green | No Bruises | None | Free | Crowded | Broad | Black | Tapering | Equal | Smooth | Smooth | White | White | Partial | White | One | Evanescent | Brown | Abundant | Grasses |
+| Edible | Convex | Scaly | Yellow | Bruises | Almond | Free | Close | Broad | Brown | Enlarging | Club | Smooth | Smooth | White | White | Partial | White | One | Pendant | Black | Numerous | Grasses |
       
-Takoj opazite, da so vsi podatki tekstovni. Te podatke boste morali pretvoriti, da jih boste lahko uporabili v grafu. Večina podatkov je dejansko predstavljena kot objekt:
+Stolpci z besedilom opisujejo kategorije. Za prikaz deležev preštejte vrstice v vsaki kategoriji; imenom kategorij ni treba pripisovati poljubnih števil. `names()` izpiše imena stolpcev, ne pa njihovih podatkovnih tipov. Privzeto `read.csv()` vezaje v imenih stolpcev zamenja s pikami, zato koda uporablja `cap.color` namesto `cap-color`:
 
 ```r
 names(mushrooms)
 ```
 
-Rezultat je:
+Izhod je:
 
 ```output
 [1] "class"                    "cap.shape"               
@@ -56,7 +59,8 @@ Rezultat je:
 [21] "spore.print.color"        "population"              
 [23] "habitat"            
 ```
-Vzemite te podatke in pretvorite stolpec 'razred' v kategorijo:
+
+Združite vrstice po stolpcu `class` in nato uporabite `n()` za štetje vzorcev v vsaki skupini:
 
 ```r
 library(dplyr)
@@ -66,112 +70,129 @@ grouped=mushrooms %>%
 ```
 
 
-Zdaj, če izpišete podatke o gobah, lahko vidite, da so razvrščeni v kategorije glede na razred strupenosti/užitnosti:
+Izpišite nov povzetek `grouped`; izvirne vrstice v `mushrooms` ostanejo na voljo:
+
 ```r
-View(grouped)
+print(grouped)
 ```
 
 
-| razred | število |
+| class | count |
 | --------- | --------- |
-| Užitna | 4208 |
-| Strupena| 3916 |
+| Edible | 4208 |
+| Poisonous| 3916 |
 
 
 
-Če sledite vrstnemu redu, predstavljenemu v tej tabeli, da ustvarite oznake kategorij razreda, lahko ustvarite tortni graf.
+Če pri ustvarjanju oznak kategorij razredov upoštevate vrstni red, prikazan v tej tabeli, lahko izdelate tortni diagram. 
 
-## Torta!
+## Tortni diagram!
+
+Tortni diagram **tortni diagram** razdeli krog na izseke, sorazmerne s številom pojavitev. Oba razreda skupaj predstavljata celoto z 8.124 vzorci: 51,8 % užitnih in 48,2 % strupenih. Tabelo postavite ob diagram, da bralcem ne bo treba ocenjevati vrednosti glede na kote izsekov.
 
 ```r
 pie(grouped$count,grouped$class, main="Edible?")
 ```
-Voila, tortni graf, ki prikazuje deleže teh podatkov glede na ti dve kategoriji gob. Zelo pomembno je, da je vrstni red oznak pravilen, še posebej tukaj, zato preverite vrstni red, s katerim je ustvarjen niz oznak!
 
-![tortni graf](../../../../../translated_images/sl/pie1-wb.685df063673751f4.webp)
+Tako, tortni diagram prikazuje deleže teh podatkov glede na ta dva razreda gob. Zelo pomembno je, da so oznake v pravilnem vrstnem redu, še posebej v tem primeru, zato preverite vrstni red, v katerem je sestavljeno polje z oznakami!!
 
-## Krofi!
+![tortni diagram](../../../../../translated_images/sl/pie1-wb.685df063673751f4.webp)
 
-Malce bolj vizualno zanimiv tortni graf je krofni graf, ki je tortni graf z luknjo v sredini. Poglejmo naše podatke s to metodo.
+## Kolutni diagrami!
 
-Oglejte si različna okolja, kjer rastejo gobe:
+Nekoliko vizualno zanimivejša različica tortnega diagrama je kolutni diagram, ki ima na sredini luknjo. Oglejmo si podatke s to metodo.
+
+Oglejte si različna življenjska okolja, v katerih rastejo gobe:
 
 ```r
 library(dplyr)
 habitat=mushrooms %>%
   group_by(habitat) %>%
   summarise(count=n())
-View(habitat)
+print(habitat)
 ```
-Rezultat je:
-| habitat| število |
+
+Izhod je:
+
+| habitat| count |
 | --------- | --------- |
-| Trave    | 2148 |
-| Listje| 832 |
-| Travniki    | 292 |
-| Poti| 1144 |
-| Urbana    | 368 |
-| Odpadki| 192 |
-| Les| 3148 |
+| Grasses    | 2148 |
+| Leaves| 832 |
+| Meadows    | 292 |
+| Paths| 1144 |
+| Urban    | 368 |
+| Waste| 192 |
+| Wood| 3148 |
 
 
-Tukaj razvrščate svoje podatke po habitatih. Naštetih je 7, zato jih uporabite kot oznake za krofni graf:
+Podatke združujete glede na življenjsko okolje. Naštetih je 7 okolij, zato jih uporabite kot oznake za kolutni diagram:
 
 ```r
 library(ggplot2)
-library(webr)
-PieDonut(habitat, aes(habitat, count=count))
+ggplot(habitat, aes(x=2, y=count, fill=habitat)) +
+  geom_col(width=1, color="white") +
+  coord_polar(theta="y") + xlim(0.5, 2.5) +
+  theme_void() + labs(title="Mushroom habitats", fill="Habitat")
 ```
 
-![krofni graf](../../../../../translated_images/sl/donut-wb.34e6fb275da9d834.webp)
+![kolutni diagram](../../../../../translated_images/sl/donut-wb.34e6fb275da9d834.webp)
 
-Ta koda uporablja dve knjižnici - ggplot2 in webr. Z uporabo funkcije PieDonut iz knjižnice webr lahko enostavno ustvarimo krofni graf!
+Ta koda uporablja samo ggplot2: stolpec, sestavljen iz naloženih segmentov, v polarnih koordinatah postane obroč. Oznake izvirajo iz istega stolpca z življenjskimi okolji kot števila pojavitev.
 
-Krofne grafe v R lahko ustvarimo tudi samo z uporabo knjižnice ggplot2. Več o tem lahko izveste [tukaj](https://www.r-graph-gallery.com/128-ring-or-donut-plot.html) in poskusite sami.
+Pri sedmih kategorijah je označeni vodoravni stolpčni diagram pogosto lažje primerjati kot izseke. Tabelo s številom pojavitev po življenjskih okoljih postavite ob kateri koli diagram, da bodo vrednosti dostopne tudi brez zanašanja na barve.
 
-Zdaj, ko veste, kako razvrstiti svoje podatke in jih nato prikazati kot torto ali krof, lahko raziščete druge vrste grafov. Poskusite vafeljni graf, ki je le drugačen način raziskovanja količine.
-## Vaflji!
+Zdaj znate združiti podatke in jih prikazati kot tortni ali kolutni diagram, zato lahko raziščete še druge vrste diagramov. Poskusite vafelski diagram, ki ponuja drugačen način raziskovanja količin.
 
-Graf tipa 'vafelj' je drugačen način vizualizacije količin kot 2D matrika kvadratov. Poskusite vizualizirati različne količine barv klobukov gob v tem naboru podatkov. Za to morate namestiti pomožno knjižnico, imenovano [waffle](https://cran.r-project.org/web/packages/waffle/waffle.pdf), in jo uporabiti za ustvarjanje svoje vizualizacije:
+## Vafelski diagrami!
 
-```r
-install.packages("waffle", repos = "https://cinc.rud.is")
-```
+Vafelski diagram prikazuje deleže kot mrežo kvadratkov. Izdelamo ga lahko z že naloženim ggplot2, ne da bi med analizo namestili še en paket.
 
-Izberite segment svojih podatkov za razvrščanje:
+Izberite segment podatkov za združevanje:
 
 ```r
 library(dplyr)
 cap_color=mushrooms %>%
   group_by(cap.color) %>%
   summarise(count=n())
-View(cap_color)
+print(cap_color)
 ```
 
-Ustvarite vafeljni graf z ustvarjanjem oznak in nato razvrščanjem svojih podatkov:
+Ustvarite vafelski diagram tako, da najprej ustvarite oznake, nato pa združite podatke:
 
 ```r
-library(waffle)
-names(cap_color$count) = paste0(cap_color$cap.color)
-waffle((cap_color$count/10), rows = 7, title = "Waffle Chart")+scale_fill_manual(values=c("brown", "#F0DC82", "#D2691E", "green", 
-                                                                                     "pink", "purple", "red", "grey", 
-                                                                                     "yellow","white"))
+quotas <- cap_color$count / sum(cap_color$count) * 1000
+tile_counts <- floor(quotas)
+remaining <- 1000 - sum(tile_counts)
+if (remaining > 0) {
+  largest <- order(quotas - tile_counts, decreasing=TRUE)[seq_len(remaining)]
+  tile_counts[largest] <- tile_counts[largest] + 1
+}
+tiles <- data.frame(
+  x=rep(seq_len(50), 20), y=rep(seq_len(20), each=50),
+  color=rep(cap_color$cap.color, tile_counts))
+palette <- c(Brown="brown", Buff="tan", Cinnamon="maroon", Green="green",
+             Pink="pink", Purple="purple", Red="red", White="whitesmoke", Yellow="yellow")
+ggplot(tiles, aes(x, y, fill=color)) +
+  geom_tile(color="white") + coord_equal() + theme_void() +
+  scale_fill_manual(values=palette) +
+  labs(title="Mushroom cap colors — each tile is approximately 0.1%", fill="Cap color")
 ```
 
-Z uporabo vafeljnega grafa lahko jasno vidite deleže barv klobukov v tem naboru podatkov o gobah. Zanimivo je, da je veliko gob z zelenimi klobuki!
+Metoda največjih ostankov najprej uporabi cele ploščice, nato pa preostale ploščice dodeli največjim ulomkom. Vseh 1.000 ploščic skupaj predstavlja 100 %; delež posamezne kategorije se od njenega natančnega deleža razlikuje za manj kot eno ploščico. Imena barv so povezana s kategorijami, ne z domnevnim vrstnim redom razvrščanja.
 
-![vafeljni graf](../../../../../translated_images/sl/waffle.aaa75c5337735a6e.webp)
+![vafelski diagram](../../../../../translated_images/sl/waffle.aaa75c5337735a6e.webp)
 
-V tej lekciji ste se naučili treh načinov vizualizacije deležev. Najprej morate razvrstiti svoje podatke v kategorije in nato odločiti, kateri je najboljši način za prikaz podatkov - torta, krof ali vafelj. Vsi so okusni in uporabniku takoj ponudijo vpogled v nabor podatkov.
+Spoznali ste tri načine prikaza delov celote. Preden izberete enega, preverite, ali se kategorije prekrivajo in ali njihova števila pojavitev skupaj ustrezajo navedenemu skupnemu številu. Poskrbite, da bodo natančna števila na voljo; kadar so pomembnejše natančne primerjave kot prikaz delov celote, uporabite stolpčni diagram.
 
 ## 🚀 Izziv
 
-Poskusite ponovno ustvariti te okusne grafe v [Charticulator](https://charticulator.com).
-## [Po-lekcijski kviz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/21)
+Z ggplot2 primerjajte števila pojavitev istih kategorij v tortnem in stolpčnem diagramu. Ohranite enake oznake kategorij in barve ter pojasnite, s katerim diagramom je lažje primerjati majhne razlike.
 
-## Pregled in samostojno učenje
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/21)
 
-Včasih ni očitno, kdaj uporabiti tortni, krofni ali vafeljni graf. Tukaj je nekaj člankov za branje na to temo:
+## Ponovitev in samostojno učenje
+
+Včasih ni jasno, kdaj uporabiti tortni, kolutni ali vafelski diagram. O tej temi si lahko preberete v naslednjih člankih:
 
 https://www.beautiful.ai/blog/battle-of-the-charts-pie-chart-vs-donut-chart
 
@@ -181,12 +202,15 @@ https://www.mit.edu/~mbarker/formula1/f1help/11-ch-c6.htm
 
 https://medium.datadriveninvestor.com/data-visualization-done-the-right-way-with-tableau-waffle-chart-fdf2a19be402
 
-Raziskujte, da bi našli več informacij o tej težki odločitvi.
+Raziščite še druge vire, da boste izvedeli več o tej zapleteni odločitvi.
+
 ## Naloga
 
-[Poskusite v Excelu](assignment.md)
+[Preizkusite v Excelu](../../11-visualization-proportions/assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,34 @@
-## Napišite študijo primera o etiki podatkov
+## Napišite študijo primera s področja etike podatkov
 
 ## Navodila
 
-Naučili ste se o različnih [izzivih etike podatkov](README.md#2-ethics-challenges) in si ogledali nekaj primerov [študij primerov](README.md#3-case-studies), ki odražajo izzive etike podatkov v resničnih situacijah.
+Spoznali ste različne [izzive na področju etike podatkov](README.md#2-ethics-challenges) in si ogledali nekaj primerov [študij primerov](README.md#3-case-studies) ki prikazujejo izzive na področju etike podatkov v resničnih okoliščinah.
 
-V tej nalogi boste napisali svojo študijo primera, ki odraža izziv etike podatkov iz vaše lastne izkušnje ali iz ustreznega resničnega konteksta, ki ga poznate. Sledite tem korakom:
+V tej nalogi boste napisali lastno študijo primera, ki prikazuje izziv na področju etike podatkov iz vaših izkušenj ali iz ustreznega resničnega okolja, ki ga poznate. Sledite tem korakom:
 
-1. `Izberite izziv etike podatkov`. Oglejte si [primere iz lekcije](README.md#2-ethics-challenges) ali raziščite spletne primere, kot je [Deon Checklist](https://deon.drivendata.org/examples/), za navdih.
+1. `Pick a Data Ethics Challenge`. Oglejte si [primere iz lekcije](README.md#2-ethics-challenges) ali poiščite spletne primere, kot je [Deon Checklist](https://deon.drivendata.org/examples/) za navdih.
 
-2. `Opišite primer iz resničnega sveta`. Razmislite o situaciji, za katero ste slišali (naslovi novic, raziskovalna študija itd.) ali jo doživeli (lokalna skupnost), kjer se je pojavil ta specifični izziv. Razmislite o vprašanjih etike podatkov, povezanih s tem izzivom, in razpravljajte o možnih škodah ali nenamernih posledicah, ki izhajajo iz tega problema. Bonus točke: razmislite o možnih rešitvah ali procesih, ki bi jih lahko uporabili za odpravo ali zmanjšanje negativnega vpliva tega izziva.
+2. `Describe a Real World Example`. Opredelite prizadete osebe, zbrane podatke, odločevalce in vsaj dve možni škodi. Ločite dokumentirana dejstva od svoje razlage. Za vsako škodo predlagajte ukrep za njeno ublažitev, navedite, kdo bi ga izvedel, in pojasnite, kako bi preverili, ali pomaga. Opišite eno preostalo tveganje.
 
-3. `Zagotovite seznam povezanih virov`. Delite enega ali več virov (povezave do članka, osebne objave na blogu ali slike, spletnega raziskovalnega članka itd.), da dokažete, da se je to res zgodilo. Bonus točke: delite vire, ki prav tako prikazujejo možne škode in posledice incidenta ali poudarjajo pozitivne korake, sprejete za preprečitev njegove ponovitve.
+3. `Provide a Related Resources list`. Delite enega ali več virov (povezave do članka, osebne objave na blogu ali slike, spletne raziskovalne naloge itd.) ki dokazujejo, da se je to zgodilo v resničnem svetu. Dodatne točke: delite vire, ki prikazujejo tudi morebitne škode in posledice dogodka ali poudarjajo pozitivne ukrepe za preprečitev ponovitve.
 
 
 
 ## Merila ocenjevanja
 
-Odlično | Zadostno | Potrebno izboljšanje
+Vključite datum in vsaj en primarni vir (na primer odločbo regulatorja ali objavljeno poročilo organizacije). Ne vključujte zasebnih osebnih podatkov iz lastnih izkušenj.
+
+Odlično | Zadostno | Potrebne so izboljšave
 --- | --- | -- |
-Eden ali več izzivov etike podatkov je identificiran. <br/> <br/> Študija primera jasno opisuje resnični incident, ki odraža ta izziv, in poudarja nezaželene posledice ali škodo, ki jo je povzročil. <br/><br/> Obstaja vsaj en povezan vir, ki dokazuje, da se je to zgodilo. | Eden izziv etike podatkov je identificiran. <br/><br/> Vsaj ena ustrezna škoda ali posledica je na kratko obravnavana. <br/><br/> Vendar je razprava omejena ali pa manjka dokaz o resničnem dogodku. | Izziv etike podatkov je identificiran. <br/><br/> Vendar opis ali viri ne ustrezno odražajo izziva ali ne dokazujejo njegovega resničnega dogodka. |
+Opredeli deležnike, dve škodi, datirane dokaze, dva izvedljiva ukrepa za ublažitev in preostalo tveganje; loči dejstva od razlage | Opredeli podprt incident, deležnike, vsaj eno škodo in izvedljiv ukrep za njeno ublažitev | Manjkajo podporni dokazi, prizadete osebe ali izvedljiv ukrep za ublažitev |
+
+## Primer načina navajanja virov
+
+Pri poravnavi FTC s Facebookom iz leta 2019 se sklicujte na odločbo FTC, ne pa je pripisovati poznejši kršitvi varnosti podatkov. Pojasnite tveganja nerazkritega deljenja podatkov in neučinkovitega soglasja; predlagajte omejitve zbiranja podatkov in neodvisno revidiran postopek pridobivanja soglasja. Z revizijo je mogoče preveriti skladnost, vendar sama po sebi ne dokazuje, da uporabniki razumejo vse posledice.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

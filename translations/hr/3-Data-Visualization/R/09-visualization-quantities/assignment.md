@@ -1,16 +1,20 @@
-# Linije, Raspršeni Grafovi i Stupčasti Grafovi
+# Linijski, raspršeni i stupčasti grafikoni
 
 ## Upute
 
-U ovoj lekciji radili ste s linijskim grafovima, raspršenim grafovima i stupčastim grafovima kako biste prikazali zanimljive činjenice o ovom skupu podataka. U ovom zadatku, dublje istražite skup podataka kako biste otkrili činjenicu o određenoj vrsti ptice. Na primjer, izradite skriptu koja vizualizira sve zanimljive podatke koje možete pronaći o snježnim guskama. Koristite tri gore spomenuta grafička prikaza kako biste ispričali priču u svom bilježniku.
+U ovoj ste lekciji istražili linijske grafikone, dijagrame raspršenosti i stupčaste grafikone. Sada odaberite skupinu vrsta, primjerice guske, i usporedite njihove zabilježene mjere u skripti za R. Svaki redak predstavlja jednu vrstu, pa jedna vrsta, poput snježne guske, ne pruža ponovljena opažanja za raspodjelu ili vremenski trend.
 
-## Rubrika
+Upotrijebite tri vrste grafikona kako biste ispričali priču, objašnjavajući što mjeri svaka os i navodeći mjerne jedinice. Za linijski grafikon sortirajte prema numeričkoj mjeri i objasnite zašto je korisno povezivati točke; nemojte sugerirati da je abecedni redoslijed vrsta vremenski slijed. Navedite jedno ograničenje skupa podataka i priložite kratak tekstualni sažetak svojih nalaza u obliku komentara ili popratnog dokumenta.
 
-Primjeran | Zadovoljavajući | Potrebno Poboljšanje
+## Kriteriji ocjenjivanja
+
+Izvrsno | Zadovoljavajuće | Potrebno je poboljšati
 --- | --- | -- |
-Skripta je predstavljena s dobrim bilješkama, čvrstom pričom i privlačnim grafovima | Skripta nedostaje jedan od ovih elemenata | Skripta nedostaje dva od ovih elemenata
+Skripta je prikazana uz dobre komentare, uvjerljivo pripovijedanje i privlačne grafikone | Skripti nedostaje jedan od tih elemenata | Skripti nedostaju dva od tih elemenata
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

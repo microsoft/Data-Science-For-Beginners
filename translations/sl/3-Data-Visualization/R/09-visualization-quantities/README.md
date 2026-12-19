@@ -1,69 +1,74 @@
 # Vizualizacija količin
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev) ](https://github.com/microsoft/Data-Science-For-Beginners/blob/main/sketchnotes/09-Visualizing-Quantities.png)|
-|:---:|
-| Vizualizacija količin - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
 
-V tej lekciji boste raziskali, kako uporabiti nekatere izmed številnih knjižnic paketov v R-ju za ustvarjanje zanimivih vizualizacij, ki se osredotočajo na koncept količine. Z uporabo očiščenega nabora podatkov o pticah iz Minnesote lahko odkrijete številna zanimiva dejstva o lokalni divjini.  
-## [Predlekcijski kviz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/16)
+|![Sketchnote s povzetkom načinov vizualizacije količin](../../../../../translated_images/sl/09-Visualizing-Quantities.5c846edd805a5238.webp)|
+|:---:|
+| Vizualizacija količin – _Sketchnote avtorja [@nitya](https://twitter.com/nitya)_ |
+
+V tej lekciji boste z R primerjali meritve in prešteli kategorije v naboru podatkov o vrstah ptic v Minnesoti. Vsaka od 443 vrstic opisuje vrsto, ne posamezne ptice ali popisa populacije. Raziskali boste tudi sumljive meritve, namesto da bi predpostavljali, da je pripravljen nabor podatkov brez napak.
+
+## [Kviz pred predavanjem](https://ff-quizzes.netlify.app/en/ds/quiz/16)
 
 ## Opazovanje razpona kril z ggplot2
-Odlična knjižnica za ustvarjanje tako preprostih kot sofisticiranih grafov in diagramov različnih vrst je [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Na splošno proces risanja podatkov s temi knjižnicami vključuje identifikacijo delov vašega podatkovnega okvira, ki jih želite obdelati, izvedbo potrebnih transformacij podatkov, dodelitev vrednosti za osi x in y, odločitev o vrsti grafa ter prikaz grafa.
 
-`ggplot2` je sistem za deklarativno ustvarjanje grafike, ki temelji na "The Grammar of Graphics". [Grammar of Graphics](https://en.wikipedia.org/wiki/Ggplot2) je splošna shema za vizualizacijo podatkov, ki razdeli grafe na semantične komponente, kot so lestvice in sloji. Z drugimi besedami, enostavnost ustvarjanja grafov za enovariatne ali večvariatne podatke z malo kode naredi `ggplot2` najbolj priljubljen paket za vizualizacije v R-ju. Uporabnik pove `ggplot2`, kako preslikati spremenljivke na estetiko, katere grafične primitivne elemente uporabiti, nato pa `ggplot2` poskrbi za ostalo.
+Odlična knjižnica za ustvarjanje tako preprostih kot izpopolnjenih prikazov in grafov različnih vrst je [ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html). Na splošno postopek prikazovanja podatkov s temi knjižnicami vključuje izbiro delov podatkovnega okvira, ki jih želite prikazati, izvedbo potrebnih pretvorb teh podatkov, določitev vrednosti osi x in y, izbiro vrste prikaza ter nato prikaz grafa.
 
-> ✅ Graf = Podatki + Estetika + Geometrija  
-> - Podatki se nanašajo na nabor podatkov  
-> - Estetika označuje spremenljivke, ki jih preučujemo (spremenljivki x in y)  
-> - Geometrija se nanaša na vrsto grafa (črtni graf, stolpični graf itd.)  
+`ggplot2` sledi [slovnici grafike](https://en.wikipedia.org/wiki/Ggplot2): načinu opisovanja grafikona kot podatkov, vizualnih preslikav in plasti. **estetska preslikava** poveže stolpec z vizualno lastnostjo, kot sta vodoravni položaj ali barva. **geometrija** določa oznake, ki jih je treba narisati, na primer točke, črte ali stolpce.
 
-Izberite najboljšo geometrijo (vrsto grafa) glede na vaše podatke in zgodbo, ki jo želite povedati skozi graf.  
+> ✅ Graf = podatki + estetika + geometrija
+>
+> - Podatki se nanašajo na nabor podatkov
+> - Estetika označuje spremenljivke, ki jih želimo preučiti (spremenljivki x in y)
+> - Geometrija se nanaša na vrsto grafa (črtni graf, stolpčni graf itd.)
 
-> - Za analizo trendov: črta, stolpec  
-> - Za primerjavo vrednosti: stolpec, tortni diagram, razsevni diagram  
-> - Za prikaz, kako deli sestavljajo celoto: tortni diagram  
-> - Za prikaz porazdelitve podatkov: razsevni diagram, stolpec  
-> - Za prikaz odnosov med vrednostmi: črta, razsevni diagram, mehurčasti diagram  
+Izberite najprimernejšo geometrijo (vrsto grafa) glede na svoje podatke in zgodbo, ki jo želite povedati z grafom. 
 
-✅ Oglejte si tudi ta opisni [priročnik](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) za ggplot2.
+> - Za analizo trendov skozi čas: črtni graf
+> - Za primerjavo vrednosti kategorij: stolpčni ali palični graf
+> - Za prikaz razmerij med deli in celoto: tortni graf
+> - Za prikaz porazdelitve številskih vrednosti: histogram ali škatlasti diagram
+> - Za prikaz povezav med dvema meritvama: razsevni diagram
 
-## Ustvarite črtni graf za vrednosti razpona kril ptic
+✅ Oglejte si tudi ta opisni [plonk listek](https://nyu-cdsc.github.io/learningr/assets/data-visualization-2.1.pdf) za ggplot2.
 
-Odprite konzolo R in uvozite nabor podatkov.  
-> Opomba: Nabor podatkov je shranjen v korenu tega repozitorija v mapi `/data`.
+## Ustvarite črtni graf vrednosti razpona kril ptic
 
-Uvozimo nabor podatkov in si ogledamo glavo (prvih 5 vrstic) podatkov.
+Odprite konzolo R, pri čemer naj bo imenik te lekcije delovni imenik, in uvozite nabor podatkov. Pred začetkom pripravite R z uporabo `ggplot2` in `dplyr` iz vira paketov, ki ga je odobrila vaša ustanova. Noben primer ne namešča paketov; oglejte si [navodila za preverjanje R](../README.md).
+> Opomba: nabor podatkov je shranjen v korenu tega repozitorija v imeniku `/data` .
+
+Uvozimo nabor podatkov in si oglejmo njegove prve vrstice. Funkcija R `head()` privzeto prikaže šest vrstic; spodnja tabela vsebuje izsek s petimi vrsticami.
 
 ```r
-birds <- read.csv("../../data/birds.csv",fileEncoding="UTF-8-BOM")
+birds <- read.csv("../../../data/birds.csv",fileEncoding="UTF-8-BOM")
 head(birds)
-```  
-Glava podatkov vsebuje mešanico besedila in številk:
+```
 
-|      | Ime                          | ZnanstvenoIme          | Kategorija            | Red          | Družina  | Rod         | StatusOhranjanja   | MinDolžina | MaxDolžina | MinTelesnaMasa | MaxTelesnaMasa | MinRazponKril | MaxRazponKril |
+Začetek podatkov vsebuje kombinacijo besedila in števil:
+
+|      | Name                         | ScientificName         | Category              | Order        | Family   | Genus       | ConservationStatus | MinLength | MaxLength | MinBodyMass | MaxBodyMass | MinWingspan | MaxWingspan |
 | ---: | :--------------------------- | :--------------------- | :-------------------- | :----------- | :------- | :---------- | :----------------- | --------: | --------: | ----------: | ----------: | ----------: | ----------: |
-|    0 | Črno-trebušna piščalka       | Dendrocygna autumnalis | Race/Gosi/Vodna ptica | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
-|    1 | Rjava piščalka               | Dendrocygna bicolor    | Race/Gosi/Vodna ptica | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
-|    2 | Snežna gos                   | Anser caerulescens     | Race/Gosi/Vodna ptica | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
-|    3 | Rossova gos                  | Anser rossii           | Race/Gosi/Vodna ptica | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
-|    4 | Velika bela-frontna gos      | Anser albifrons        | Race/Gosi/Vodna ptica | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
+|    0 | Black-bellied whistling-duck | Dendrocygna autumnalis | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        47 |        56 |         652 |        1020 |          76 |          94 |
+|    1 | Fulvous whistling-duck       | Dendrocygna bicolor    | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Dendrocygna | LC                 |        45 |        53 |         712 |        1050 |          85 |          93 |
+|    2 | Snow goose                   | Anser caerulescens     | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        79 |        2050 |        4050 |         135 |         165 |
+|    3 | Ross's goose                 | Anser rossii           | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |      57.3 |        64 |        1066 |        1567 |         113 |         116 |
+|    4 | Greater white-fronted goose  | Anser albifrons        | Ducks/Geese/Waterfowl | Anseriformes | Anatidae | Anser       | LC                 |        64 |        81 |        1930 |        3310 |         130 |         165 |
 
-Začnimo z risanjem nekaterih numeričnih podatkov z osnovnim črtnim grafom. Recimo, da želite pogled na največji razpon kril teh zanimivih ptic.
+Prikažimo največje vrednosti razpona kril. Dolžine in razponi kril so izraženi v centimetrih (cm), masa telesa pa v gramih (g), spodaj pa bomo raziskali sumljive vrednosti.
 
 ```r
-install.packages("ggplot2")
 library("ggplot2")
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_line() 
-```  
-Tukaj namestite paket `ggplot2` in ga nato uvozite v delovni prostor z ukazom `library("ggplot2")`. Za risanje grafa v ggplot se uporablja funkcija `ggplot()`, kjer določite nabor podatkov ter spremenljivki x in y kot atribute. V tem primeru uporabimo funkcijo `geom_line()`, saj želimo narisati črtni graf.
+```
 
-![MaxWingspan-lineplot](../../../../../translated_images/sl/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
+Tukaj naložite že nameščeni paket `ggplot2` z uporabo `library("ggplot2")`. `ggplot()` določi nabor podatkov ter spremenljivki osi; `geom_line()` doda črto. Imena ptic niso časovna vrsta, zato je ta prvi črtni graf raziskovanje vrednosti, ne pa dokaz trenda.
 
-Kaj takoj opazite? Zdi se, da obstaja vsaj en odstopajoč podatek - to je kar razpon kril! Razpon kril več kot 2000 centimetrov pomeni več kot 20 metrov - ali v Minnesoti živijo pterodaktili? Raziščimo.
+![Črtni-graf-največjega-razpona-kril](../../../../../translated_images/sl/MaxWingspan-lineplot.b12169f99d26fdd2.webp)
 
-Čeprav bi lahko hitro razvrstili podatke v Excelu, da bi našli te odstopajoče podatke, ki so verjetno tipkarske napake, nadaljujte proces vizualizacije z delom znotraj grafa.
+Kaj takoj opazite? Zdi se, da je prisotna vsaj ena osamelna vrednost – to je res velik razpon kril! Razpon kril, večji od 2000 centimetrov, presega 20 metrov – ali po Minnesoti letajo pterodaktili? Raziščimo.
 
-Dodajte oznake na os x, da pokažete, za katere ptice gre:
+Meritve bi lahko razvrstili v Excelu in poiskali te nenavadne vrednosti. Tukaj jih še naprej raziskujte neposredno v grafu; ne popravljajte jih, ne da bi preverili vir in merske enote.
+
+Dodajte oznake na os x, da prikažete, za katere ptice gre:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
@@ -72,30 +77,32 @@ ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   xlab("Birds") +
   ylab("Wingspan (CM)") +
   ggtitle("Max Wingspan in Centimeters")
-```  
-Kot oznak določimo v `theme` in določimo oznake osi x in y v `xlab()` in `ylab()`. Funkcija `ggtitle()` doda ime grafu.
+```
 
-![MaxWingspan-lineplot-improved](../../../../../translated_images/sl/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+Kot določimo v `theme` pa oznaki osi x in y v `xlab()` in `ylab()` krajši `ggtitle()` doda ime grafu/graf.
 
-Tudi z rotacijo oznak na 45 stopinj je preveč podatkov za branje. Poskusimo drugačno strategijo: označimo samo odstopajoče podatke in postavimo oznake znotraj grafa. Uporabite razsevni diagram, da ustvarite več prostora za označevanje:
+![Izboljšani-črtni-graf-največjega-razpona-kril](../../../../../translated_images/sl/MaxWingspan-lineplot-improved.04b73b4d5a59552a.webp)
+
+Tudi če oznake zavrtimo za 45 stopinj, jih je preveč, da bi jih lahko prebrali. Poskusimo drugače: označimo samo osamelne vrednosti in oznake umestimo znotraj grafikona. Za več prostora za oznake lahko uporabite razsevni graf:
 
 ```r
 ggplot(data=birds, aes(x=Name, y=MaxWingspan,group=1)) +
   geom_point() +
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) + 
-  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank())
+  theme(axis.title.x=element_blank(), axis.text.x=element_blank(), axis.ticks.x=element_blank()) +
   ylab("Wingspan (CM)") +
-  ggtitle("Max Wingspan in Centimeters") + 
-```  
-Kaj se tukaj dogaja? Uporabili ste funkcijo `geom_point()` za risanje razsevnih točk. S tem ste dodali oznake za ptice, katerih `MaxWingspan > 500`, in tudi skrili oznake na osi x, da zmanjšate natrpanost grafa.  
+  ggtitle("Max Wingspan in Centimeters")
+```
+
+Kaj se dogaja? Uporabili ste funkcijo `geom_point()` za prikaz razsevnih točk. Z njo ste dodali oznake pticam, katerih `MaxWingspan > 500` in skrili oznake na osi x, da je graf manj natrpan. 
 
 Kaj odkrijete?
 
-![MaxWingspan-scatterplot](../../../../../translated_images/sl/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
+![Razsevni-graf-največjega-razpona-kril](../../../../../translated_images/sl/MaxWingspan-scatterplot.60dc9e0e19d32700.webp)
 
-## Filtrirajte svoje podatke
+## Filtrirajte podatke
 
-Tako plešasti orel kot prerijski sokol, čeprav sta verjetno zelo veliki ptici, sta očitno napačno označena, z dodatno ničlo pri največjem razponu kril. Malo verjetno je, da boste srečali plešastega orla z razponom kril 25 metrov, vendar če ga, nam prosim sporočite! Ustvarimo nov podatkovni okvir brez teh dveh odstopajočih podatkov:
+Beloglavi orel in prerijski sokol imata zabeležen nenavadno velik razpon kril. **Osamelna vrednost** je vrednost, ki je daleč od večine drugih vrednosti; lahko gre za neusklajenost merskih enot, napako pri beleženju ali resnično opažanje. Sam graf nam ne more povedati, za kaj gre. Ustvarite ločen podatkovni okvir z razponi kril pod 500 cm, da boste lahko primerjali preostale vrednosti:
 
 ```r
 birds_filtered <- subset(birds, MaxWingspan < 500)
@@ -107,115 +114,105 @@ ggplot(data=birds_filtered, aes(x=Name, y=MaxWingspan,group=1)) +
   ggtitle("Max Wingspan in Centimeters") + 
   geom_text(aes(label=ifelse(MaxWingspan>500,as.character(Name),'')),hjust=0,vjust=0) +
   theme(axis.text.x=element_blank(), axis.ticks.x=element_blank())
-```  
-Ustvarili smo nov podatkovni okvir `birds_filtered` in nato narisali razsevni diagram. Z odstranitvijo odstopajočih podatkov so vaši podatki zdaj bolj skladni in razumljivi.
+```
 
-![MaxWingspan-scatterplot-improved](../../../../../translated_images/sl/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
+Ustvarili smo ločen podatkovni okvir `birds_filtered` za ta prikaz razpona kril. Za štetje in druge meritve ohranite izvirne `birds` podatke: sumljiv razpon kril ne pomeni, da so kategorija ali masa ptice neveljavni. Pred popravljanjem ali odstranjevanjem opažanja preverite merske enote glede na vir.
 
-Zdaj, ko imamo vsaj očiščen nabor podatkov glede razpona kril, odkrijmo več o teh pticah.
+![Izboljšani-razsevni-graf-največjega-razpona-kril](../../../../../translated_images/sl/MaxWingspan-scatterplot-improved.7d0af81658c65f3e.webp)
 
-Čeprav črtni in razsevni diagrami lahko prikazujejo informacije o vrednostih podatkov in njihovih porazdelitvah, želimo razmisliti o vrednostih, ki so inherentne v tem naboru podatkov. Lahko ustvarite vizualizacije za odgovore na naslednja vprašanja o količinah:
+Zdaj, ko je preostale razpone kril lažje primerjati, se vrnite k celotnemu naboru podatkov in raziščite druga vprašanja.
 
-> Koliko kategorij ptic obstaja in kakšno je njihovo število?  
-> Koliko ptic je izumrlih, ogroženih, redkih ali pogostih?  
-> Koliko jih je v različnih rodovih in redih po Linnaeusovi terminologiji?  
-## Raziskovanje stolpičnih grafov
+Črtni in razsevni grafi lahko prikažejo podatke in njihove porazdelitve, vendar želimo razmisliti o vrednostih, ki so značilne za ta nabor podatkov. Ustvarite lahko vizualizacije za odgovore na naslednja vprašanja o količinah:
 
-Stolpični grafi so praktični, ko morate prikazati skupine podatkov. Raziskujmo kategorije ptic, ki obstajajo v tem naboru podatkov, da vidimo, katera je najpogostejša po številu.  
-Ustvarimo stolpični graf na filtriranih podatkih.
+> - Koliko navedenih vrst spada v posamezno kategorijo ptic?
+> - Koliko navedenih vrst ima posamezen zabeležen status ohranjenosti?
+> - Koliko navedenih vrst spada v posamezen rod ali red (skupini biološke klasifikacije)?
+
+## Raziščite stolpčne grafe
+
+Stolpčni grafi so uporabni, kadar želite prikazati skupine podatkov. Raziščimo kategorije ptic v tem naboru podatkov in ugotovimo, katera je najpogostejša glede na število vrst.
+Preštejmo vrste v izvirnem naboru podatkov. Dolžin, mas in razponov kril ne seštevajte skupaj: zaradi različnih merskih enot tak seštevek nima pomena.
 
 ```r
-install.packages("dplyr")
-install.packages("tidyverse")
-
-library(lubridate)
-library(scales)
 library(dplyr)
-library(ggplot2)
-library(tidyverse)
+birds_count <- count(birds, Category, sort = TRUE)
+ggplot(birds_count, aes(Category, n)) +
+  geom_col() + labs(y = "Number of species", title = "Birds of Minnesota")
+```
 
-birds_filtered %>% group_by(Category) %>%
-  summarise(n=n(),
-  MinLength = mean(MinLength),
-  MaxLength = mean(MaxLength),
-  MinBodyMass = mean(MinBodyMass),
-  MaxBodyMass = mean(MaxBodyMass),
-  MinWingspan=mean(MinWingspan),
-  MaxWingspan=mean(MaxWingspan)) %>% 
-  gather("key", "value", - c(Category, n)) %>%
-  ggplot(aes(x = Category, y = value, group = key, fill = key)) +
-  geom_bar(stat = "identity") +
-  scale_fill_manual(values = c("#D62728", "#FF7F0E", "#8C564B","#2CA02C", "#1F77B4", "#9467BD")) +                   
-  xlab("Category")+ggtitle("Birds of Minnesota")
+Funkcija [dplyr `count()` funkcija](https://dplyr.tidyverse.org/reference/count.html) vrne eno vrstico za vsako kategorijo. `geom_col()` uporabi ta števila kot višine stolpcev. Njihova vsota je 443 vrst.
 
-```  
-V naslednjem odlomku namestimo paketa [dplyr](https://www.rdocumentation.org/packages/dplyr/versions/0.7.8) in [lubridate](https://www.rdocumentation.org/packages/lubridate/versions/1.8.0), da pomagata pri manipulaciji in grupiranju podatkov za risanje zloženega stolpičnega grafa. Najprej grupirate podatke po `Category` ptic in nato povzamete stolpce `MinLength`, `MaxLength`, `MinBodyMass`, `MaxBodyMass`, `MinWingspan`, `MaxWingspan`. Nato narišete stolpični graf z uporabo paketa `ggplot2` in določite barve za različne kategorije ter oznake.  
+Imena kategorij so na vodoravni osi natlačena. Berljivejša lahko postanejo, ne da bi spremenili števila.
 
-![Stacked bar chart](../../../../../translated_images/sl/stacked-bar-chart.0c92264e89da7b39.webp)
-
-Ta stolpični graf je neberljiv, ker je preveč nepovezanih podatkov. Izbrati morate samo podatke, ki jih želite prikazati, zato si oglejmo dolžino ptic glede na njihovo kategorijo.
-
-Filtrirajte svoje podatke, da vključite samo kategorijo ptic.
-
-Ker je kategorij veliko, lahko ta graf prikažete vertikalno in prilagodite njegovo višino, da upoštevate vse podatke:
+Ker je kategorij veliko, postavite njihove oznake na navpično os in uporabite vodoravne stolpce:
 
 ```r
-birds_count<-dplyr::count(birds_filtered, Category, sort = TRUE)
+birds_count<-dplyr::count(birds, Category, sort = TRUE)
 birds_count$Category <- factor(birds_count$Category, levels = birds_count$Category)
-ggplot(birds_count,aes(Category,n))+geom_bar(stat="identity")+coord_flip()
-```  
-Najprej preštejete unikatne vrednosti v stolpcu `Category` in jih nato razvrstite v nov podatkovni okvir `birds_count`. Te razvrščene podatke nato razvrstite na isti ravni, da so narisani v razvrščenem vrstnem redu. Z uporabo `ggplot2` nato narišete podatke v stolpičnem grafu. Funkcija `coord_flip()` nariše horizontalne stolpce.  
+ggplot(birds_count,aes(Category,n))+geom_col()+coord_flip()+ylab("Number of species")
+```
 
-![category-length](../../../../../translated_images/sl/category-length.7e34c296690e85d6.webp)
+`count()` prešteje vrstice za vsako kategorijo, funkcija `sort = TRUE` pa uredi števila od največjega do najmanjšega. Nastavitev ravni faktorja ohrani ta vrstni red kategorij v grafu. `coord_flip()` zamenja osi in ustvari vodoravne stolpce.
 
-Ta stolpični graf prikazuje dober pogled na število ptic v vsaki kategoriji. Na prvi pogled vidite, da je največ ptic v tej regiji v kategoriji Race/Gosi/Vodna ptica. Minnesota je 'dežela 10.000 jezer', zato to ni presenetljivo!
+![dolžina kategorij](../../../../../translated_images/sl/category-length.7e34c296690e85d6.webp)
 
-✅ Poskusite nekaj drugih štetij na tem naboru podatkov. Vas kaj preseneti?
+Račke/Gosi/kategorija vodnih ptic ima največ navedenih vrst: 45. To ne pomeni, da je v Minnesoti največ posameznih ptic iz te kategorije; nabor podatkov ne meri številčnosti. Poleg grafa vključite `birds_count` kot tabelo, da bodo bralci lahko razbrali točne vrednosti, ne da bi se zanašali na sliko.
+
+✅ Preizkusite še kakšno drugo štetje v tem naboru podatkov. Vas kaj preseneti?
 
 ## Primerjava podatkov
 
-Poskusite različne primerjave grupiranih podatkov z ustvarjanjem novih osi. Poskusite primerjavo največje dolžine ptice glede na njeno kategorijo:
+Ustvarite lahko nove osi in preizkusite različne primerjave skupin podatkov. Primerjajte MaxLength ptic glede na njihovo kategorijo:
 
 ```r
-birds_grouped <- birds_filtered %>%
+birds_grouped <- birds %>%
   group_by(Category) %>%
   summarise(
   MaxLength = max(MaxLength, na.rm = T),
-  MinLength = max(MinLength, na.rm = T)
+  MinLength = min(MinLength, na.rm = TRUE),
+  .groups = "drop"
            ) %>%
   arrange(Category)
   
 ggplot(birds_grouped,aes(Category,MaxLength))+geom_bar(stat="identity")+coord_flip()
-```  
-Grupiramo podatke `birds_filtered` po `Category` in nato narišemo stolpični graf.  
+```
 
-![comparing data](../../../../../translated_images/sl/comparingdata.f486a450d61c7ca5.webp)
+Izvirne podatke `birds` povzamemo glede na `Category`: največjo največjo dolžino in najmanjšo najmanjšo dolžino v vsaki kategoriji, v centimetrih. Ti skrajni vrednosti lahko pripadata različnima vrstama; ne predstavljata razpona dolžine ene same ptice.
 
-Tukaj ni nič presenetljivega: kolibriji imajo najmanjšo največjo dolžino v primerjavi s pelikani ali gosmi. Dobro je, ko podatki logično ustrezajo!
+![primerjava podatkov](../../../../../translated_images/sl/comparingdata.f486a450d61c7ca5.webp)
 
-Lahko ustvarite bolj zanimive vizualizacije stolpičnih grafov z nadgrajevanjem podatkov. Nadgradimo minimalno in maksimalno dolžino na določeno kategorijo ptic:
+Primerjajte vrednosti s svojimi pričakovanji o teh pticah, vendar pred sprejetjem rezultata preverite tabelo. Graf, ki je videti verjeten, ni dokaz, da so osnovne meritve pravilne.
+
+Z dodajanjem podatkov lahko ustvarite zanimivejše stolpčne grafe. V posamezni kategoriji ptic prikažimo skupaj najmanjšo in največjo dolžino:
 
 ```r
 ggplot(data=birds_grouped, aes(x=Category)) +
   geom_bar(aes(y=MaxLength), stat="identity", position ="identity",  fill='blue') +
   geom_bar(aes(y=MinLength), stat="identity", position="identity", fill='orange')+
   coord_flip()
-```  
-![super-imposed values](../../../../../translated_images/sl/superimposed-values.5363f0705a1da416.webp)
+```
+
+![prekrivne vrednosti](../../../../../translated_images/sl/superimposed-values.5363f0705a1da416.webp)
+
+Modri stolpec prikazuje največjo zabeleženo največjo dolžino v kategoriji, oranžni pa najmanjšo zabeleženo najmanjšo dolžino. Stolpca sta prekrita, ne sešteta. Te vrednosti navedite v tabeli in pojasnite barve, da bralcem ne bo treba ugibati, kaj pomenita stolpca.
 
 ## 🚀 Izziv
 
-Ta nabor podatkov o pticah ponuja bogastvo informacij o različnih vrstah ptic znotraj določenega ekosistema. Poiščite po internetu in preverite, ali lahko najdete druge nabore podatkov o pticah. Vadite risanje grafov in diagramov o teh pticah, da odkrijete dejstva, ki jih niste poznali.  
-## [Po-lekcijski kviz](https://purple-hill-04aebfb03.1.azurestaticapps.net/quiz/17)
+Ta nabor podatkov o pticah ponuja veliko informacij o različnih vrstah ptic v določenem ekosistemu. Poiščite na spletu še druge nabore podatkov o pticah. Vadite ustvarjanje grafov in diagramov o teh pticah ter odkrijte dejstva, ki jih še niste poznali.
 
-## Pregled in samostojno učenje
+## [Kviz po predavanju](https://ff-quizzes.netlify.app/en/ds/quiz/17)
 
-Ta prva lekcija vam je dala nekaj informacij o tem, kako uporabiti `ggplot2` za vizualizacijo količin. Raziskujte druge načine dela z nabori podatkov za vizualizacijo. Raziskujte in poiščite nabore podatkov, ki jih lahko vizualizirate z drugimi paketi, kot sta [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) in [Plotly](https://github.com/plotly/plotly.R#readme).
+## Ponovitev in samostojno učenje
 
-## Naloga  
-[Črte, razsevni diagrami in stolpci](assignment.md)
+Uporabili ste `ggplot2` za vizualizacijo količin. Za neobvezno vajo raziščite drugo knjižnico za vizualizacijo, na primer [Lattice](https://stat.ethz.ch/R-manual/R-devel/library/lattice/html/Lattice.html) ali [Plotly](https://github.com/plotly/plotly.R#readme), in primerjajte, kako prikaže iste podatke.
+
+## Naloga
+
+[Črtni, razsevni in stolpčni grafi](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,41 +1,103 @@
-# Raziskovanje podatkovne zbirke Planetary Computer
+# Raziščite nabor podatkov Planetary Computer
 
 ## Navodila
 
-V tej lekciji smo govorili o različnih področjih uporabe podatkovne znanosti – s poglobljenimi primeri, povezanimi z raziskovanjem, trajnostjo in digitalnimi humanističnimi vedami. V tej nalogi boste podrobneje raziskali enega od teh primerov in uporabili svoje znanje o vizualizaciji in analizi podatkov, da pridobite vpoglede v podatke o trajnosti.
+Uporabite javni [Katalog](https://planetarycomputer.microsoft.com/catalog) in
+[Raziskovalec](https://planetarycomputer.microsoft.com/explore) za raziskovanje enega
+majhnega, ponovljivega primera trajnostnega razvoja. Za to osnovno dejavnost ne potrebujete naročnine na Azure, računa
+aplikacije ali upravljanega središča Hub.
 
-Projekt [Planetary Computer](https://planetarycomputer.microsoft.com/) vsebuje podatkovne zbirke in API-je, do katerih lahko dostopate z računom – če želite preizkusiti dodatni korak naloge, zaprosite za dostop. Spletno mesto ponuja tudi funkcijo [Explorer](https://planetarycomputer.microsoft.com/explore), ki jo lahko uporabljate brez ustvarjanja računa.
+1. Preberite [vodnik za Raziskovalec](https://planetarycomputer.microsoft.com/docs/overview/explorer/)
+   ter opis zbirke, licenco, ponudnike, enote in ločljivost.
+2. Izberite [Landsat Collection 2 Level-2](https://planetarycomputer.microsoft.com/catalog/landsat-c2-l2)
+   ali drugo dokumentirano zbirko. Za omejen primer uporabite območje Seattla
+   območje (zemljepisna dolžina od -122.4 do -122.2; zemljepisna širina od 47.5 do 47.7) in julij 2023.
+3. Preden razširite poizvedbo, prikažite en sam prizor. Zabeležite zbirko/ID elementa,
+   omejitveni pravokotnik, datume, izbrane pasove/barvno lestvico in datum dostopa. Ne
+   prenesite celotne zbirke.
+4. Dodajte posnetek zaslona in besedilni opis istih vidnih dokazov.
+   Ločite svoja opažanja od hipotez, za katere potrebujete več podatkov.
 
-`Koraki:`
-Vmesnik Explorer (prikazan na spodnjem posnetku zaslona) vam omogoča izbiro podatkovne zbirke (iz ponujenih možnosti), prednastavljene poizvedbe (za filtriranje podatkov) in možnosti upodabljanja (za ustvarjanje ustrezne vizualizacije). Vaša naloga v tej nalogi je:
+### Alternativa z javnimi metapodatki
 
- 1. Preberite [dokumentacijo Explorerja](https://planetarycomputer.microsoft.com/docs/overview/explorer/) – razumite možnosti.
- 2. Raziščite [katalog podatkovnih zbirk](https://planetarycomputer.microsoft.com/catalog) – spoznajte namen vsake zbirke.
- 3. Uporabite Explorer – izberite podatkovno zbirko, ki vas zanima, izberite ustrezno poizvedbo in možnost upodabljanja.
+Naslednji primer v Pythonu, ki uporablja samo standardno knjižnico, prebere največ eno stran z enim
+elementom. Potrebuje internetno povezavo, ne pa prijave ali plačljivega računalniškega okolja. Ne prenese
+satelitskih rastrskih podatkov in ne dokazuje, da jih je Raziskovalec prikazal.
 
-![Explorer Planetary Computer](../../../../translated_images/sl/planetary-computer-explorer.c1e95a9b053167d6.webp)
+```python
+import json
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
-`Vaša naloga:`
-Zdaj preučite vizualizacijo, ki je prikazana v brskalniku, in odgovorite na naslednje:
- * Katere _lastnosti_ ima podatkovna zbirka?
- * Katere _vpoglede_ ali rezultate ponuja vizualizacija?
- * Kakšne so _posledice_ teh vpogledov za cilje trajnostnega projekta?
- * Katere so _omejitve_ vizualizacije (tj. kateri vpogledov niste dobili)?
- * Če bi imeli dostop do surovih podatkov, katere _alternativne vizualizacije_ bi ustvarili in zakaj?
+parameters = urlencode({
+    "collections": "landsat-c2-l2",
+    "bbox": "-122.4,47.5,-122.2,47.7",
+    "datetime": "2023-07-01T00:00:00Z/2023-07-31T23:59:59Z",
+    "limit": 1,
+})
+url = "https://planetarycomputer.microsoft.com/api/stac/v1/search?" + parameters
+with urlopen(url, timeout=30) as response:
+    items = json.load(response)["features"]
+for item in items:
+    print(item["id"], item["properties"]["datetime"], item["bbox"])
+    preview = item["assets"].get("rendered_preview")
+    if preview:
+        print(preview["href"])
+```
 
-`Dodatne točke:`
-Zaprosite za račun – in se prijavite, ko je odobren.
- * Uporabite možnost _Launch Hub_ za odpiranje surovih podatkov v beležnici (Notebook).
- * Interaktivno raziskujte podatke in izvedite alternativne vizualizacije, ki ste jih predlagali.
- * Zdaj analizirajte svoje prilagojene vizualizacije – ali ste lahko pridobili vpoglede, ki jih prej niste?
+Ta poizvedba je vrnila `LC08_L2SP_046027_20230731_02_T1` med pregledom 11. decembra 2026
+Vrstni red ali vsebina kataloga se lahko spremeni; zabeležite dejanski prejeti element
+namesto da vsilite ta ID. Odtis prizora lahko sega zunaj
+zahtevanega omejitvenega pravokotnika. Metapodatki opisujejo opazovanje, ne pa okoljskega
+sklepa.
+
+Odprite vrnjeno povezavo HTTPS za predogled in si oglejte ta prizor, ne da bi prenesli njegove
+rastrske pasove v polni ločljivosti. Primerna datoteka PNG velikosti 1,24 MB je bila med pregledom pridobljena in
+vizualno pregledana: prikazuje vodo, pozidana območja, rastlinje,
+gore in razpršene svetle oblake/sneg. Ta opažanja ne dokazujejo
+sprememb rabe zemljišč ali podnebnega trenda. Zabeležite izbrane rdeče/zelene/modre pasove in
+nastavitve barv v vrnjeni povezavi; delovanje Raziskovalca ostaja ločeno
+preverjanje.
+
+### Nadomestna možnost brez povezave
+
+Če storitev, brskalnik ali omrežje niso na voljo, uporabite to priloženo zgodovinsko
+ilustracijo Raziskovalca. Označite jo kot **zgodovinsko ilustracijo, ne kot rezultat nove poizvedbe**.
+Opišite le vidno; kot neznane označite podatke o zbirki/datumu/in podrobnostih o pasovih
+ter pojasnite, kaj bi morali preveriti. Odgovorite lahko na istih pet
+vprašanj, vendar ne smete trditi, da gre za novo okoljsko meritev ali za preverjanje
+trenutnega uporabniškega vmesnika.
+
+![Zgodovinski vmesnik Planetary Computer Explorer, uporabljen za kritično presojo brez povezave](../../../../translated_images/sl/planetary-computer-explorer.c1e95a9b053167d6.webp)
+
+## Vaša naloga
+
+Odgovorite na vseh pet vprašanj:
+
+1. Katere značilnosti, enote ter prostorsko in/časovno pokritost ima nabor podatkov?
+2. Katere ugotovitve podpira vizualizacija in kaj ostaja hipoteza?
+3. Kako bi lahko te ugotovitve prispevale k vprašanju trajnostnega razvoja?
+4. Katere omejitve izhajajo iz ločljivosti, oblakov, vzorčenja, časovnega obdobja ali upodabljanja?
+5. Katera alternativna vizualizacija bi bila uporabna in katere dodatne podatke bi potrebovala?
+
+## Izbirna nadgradnja
+
+Uporabite dokumentirani vzorčni zvezek zbirke v **svojem lokalnem računalniku** za
+raziskovanje majhnega podnabora in izdelavo alternativne vizualizacije. Najprej preberite zahteve glede
+odvisnosti, velikosti prenosa in licenciranja. Podpisani URL-ji sredstev lahko
+potečejo; namesto objave žetonov uporabite dokumentirani postopek podpisovanja Planetary Computer.
+Obdelava v oblaku ni potrebna in je ta
+naloga ne dovoljuje.
 
 ## Merila ocenjevanja
 
-Odlično | Zadostno | Potrebna izboljšava
---- | --- | -- |
-Na vseh pet osnovnih vprašanj je bilo odgovorjeno. Študent je jasno opredelil, kako lahko trenutne in alternativne vizualizacije prispevajo k vpogledom v cilje ali rezultate trajnosti. | Študent je podrobno odgovoril na vsaj prva tri vprašanja, kar kaže, da ima praktične izkušnje z Explorerjem. | Študent ni odgovoril na več vprašanj ali je podal premalo podrobnosti – kar kaže, da ni bil narejen smiseln poskus izvedbe projekta. |
+| Odlično | Ustrezno | Potrebno izboljšanje |
+| --- | --- | --- |
+| Odgovori na vseh pet vprašanj; zabeleži ponovljivo poizvedbo/in izbire upodabljanja ali jasno označi nadomestno možnost brez povezave; navede licenco/in ponudnika; loči opažanja, negotovost in hipoteze o trajnostnem razvoju; poda besedilno alternativo. | Odgovori na vseh pet vprašanj z navedbo vira in nekaterih omejitev, vendar je treba podrobneje opisati ponovljivost ali interpretacijo. | Izpusti vprašanja ali navedbo vira, zgodovinsko sliko predstavi kot svež dokaz ali iz vizualizacije izpelje neutemeljene sklepe. |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

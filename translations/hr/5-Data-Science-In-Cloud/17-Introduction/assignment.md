@@ -1,16 +1,18 @@
-# Istraživanje Tržišta
+# Istraživanje tržišta
 
 ## Upute
 
-U ovoj lekciji ste naučili da postoji nekoliko važnih pružatelja usluga u oblaku. Provedite istraživanje tržišta kako biste otkrili što svaki od njih može ponuditi Data Scientistima. Jesu li ponude usporedive? Napišite rad u kojem ćete opisati ponude tri ili više ovih pružatelja usluga u oblaku.
+U ovoj ste lekciji naučili da postoji nekoliko važnih pružatelja usluga u oblaku. Usporedite tri ili više pružatelja koristeći službene izvore o uslugama i cijenama s navedenim datumima. Usporedite isto radno opterećenje i pretpostavke o regiji, uključujući pohranu, treniranje, inferenciju, prijenos podataka, kontrole pristupa i čišćenje. Objasnite zajedničku odgovornost: koji su zadaci odgovornost pružatelja, a koji ostaju vaša? Istražujte samo; nije potrebno stvarati račune ni dodjeljivati plaćene resurse.
 
 ## Rubrika
 
-Primjeran | Zadovoljavajući | Potrebno Poboljšanje
+Izvrsno | Zadovoljavajuće | Potrebno poboljšati
 --- | --- | -- |
-Jednostrani rad opisuje ponude za data science tri pružatelja usluga u oblaku i razlikuje ih. | Predstavljen je kraći rad | Predstavljen je rad bez dovršene analize
+Usporedba na jednoj stranici obuhvaća najmanje tri pružatelja usluga, navodi službene izvore s datumima te opisuje radno opterećenje/i pretpostavke o regiji te objašnjava kompromise u pogledu troškova, privatnosti i operativnih aspekata. | Uspoređuje tri pružatelja usluga uz izvore, ali neke pretpostavke ili odgovornosti nisu jasne. | Izostavlja pružatelje usluga, izvore ili usporedbu istovjetnih uvjeta.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

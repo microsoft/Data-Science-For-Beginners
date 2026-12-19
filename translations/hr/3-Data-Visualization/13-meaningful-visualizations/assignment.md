@@ -1,16 +1,20 @@
-# Izradite vlastiti prilagođeni vizualizator
+# Izradite vlastitu prilagođenu vizualizaciju
 
 ## Upute
 
-Koristeći uzorak koda iz ovog projekta za stvaranje društvene mreže, osmislite vlastite podatke o društvenim interakcijama. Možete mapirati svoje korištenje društvenih mreža ili napraviti dijagram članova svoje obitelji. Izradite zanimljivu web aplikaciju koja prikazuje jedinstvenu vizualizaciju društvene mreže.
+Prilagodite kôd projekta kako bi prikazivao društvenu mrežu s izmišljenim likovima ili sintetičkim interakcijama. Možete modelirati poznatu vrstu mreže, primjerice studijsku grupu, bez objavljivanja pravih imena, privatnih poruka ili osobnih odnosa.
 
-## Rubrika
+Objasnite što predstavljaju čvor i veza, dodijelite svakom liku jedinstveni identitet i odbijajte veze prema nepoznatim likovima. Uz vizualizaciju uključite tekstualni sažetak i tablicu veza. Opišite raspored grafa kao vizualni prikaz, a ne kao izmjerenu razinu prijateljstva ili utjecaja.
+
+## Kriteriji ocjenjivanja
 
 Izvrsno | Zadovoljavajuće | Potrebno poboljšanje
---- | --- | --- |
-GitHub repozitorij je predstavljen s kodom koji ispravno radi (pokušajte ga objaviti kao statičku web aplikaciju) i ima komentirani README koji objašnjava projekt | Repozitorij ne radi ispravno ili nije dobro dokumentiran | Repozitorij ne radi ispravno i nije dobro dokumentiran
+--- | --- | -- |
+Predan je GitHub repozitorij s kodom koji se ispravno izvršava (pokušajte ga objaviti kao statičku web-aplikaciju) i s anotiranim README-jem koji objašnjava projekt | Repozitorij se ne izvršava ispravno ili nije dobro dokumentiran | Repozitorij se ne izvršava ispravno i nije dobro dokumentiran
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

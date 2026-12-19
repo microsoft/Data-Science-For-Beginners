@@ -1,213 +1,261 @@
-# Životni ciklus podatkovne znanosti: Komunikacija
+# Životni ciklus znanosti o podacima: komunikacija
 
-|![ Sketchnote by [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/hr/16-Communicating.f1d29cd7984442a4.webp)|
+|![ Sketchnote autorice [(@sketchthedocs)](https://sketchthedocs.dev)](../../../../translated_images/hr/16-Communicating.f1d29cd7984442a4.webp)|
 |:---:|
-| Životni ciklus podatkovne znanosti: Komunikacija - _Sketchnote by [@nitya](https://twitter.com/nitya)_ |
+| Životni ciklus znanosti o podacima: komunikacija – _Sketchnote autorice [@nitya](https://twitter.com/nitya)_ |
 
-## [Pre-Lekcijski Kviz](https://ff-quizzes.netlify.app/en/ds/quiz/30)
+## [Kviz prije predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/30)
 
-Provjerite svoje znanje o onome što slijedi pomoću kviza iznad!
+Provjerite svoje znanje o onome što slijedi u gornjem kvizu prije predavanja!
 
-# Uvod
+## Ishodi učenja i preduvjeti
+
+Nadovežite se na lekcije o vizualizaciji i analizu iz 15. lekcije. Naučit ćete
+odabrati publiku, potkrijepiti jasnu poruku dokazima, predstaviti pristupačno
+vizualno/tekstualno objašnjenje i prenijeti neizvjesnost bez preuveličavanja
+podataka. Za zadatak je dovoljan uređivač dokumenata ili Markdowna.
+
+## Uvod
+
+Primjeri s Emersonom u ovoj lekciji ilustrativni su komunikacijski scenariji,
+a ne dokazi o stvarnoj organizaciji. Upotrijebite ih za vježbu prilagođavanja poruke
+publici, a ne kao empirijski skup podataka za donošenje općih zaključaka.
+
+Neobavezna [radna bilježnica s grafičkim prikazima za prezentaciju](../../../../4-Data-Science-Lifecycle/16-communication/data-communication-emerson-presentation-graphic.xlsx)
+služi kao potpora tom primjeru. Otvorite je u Excelu ili drugom kompatibilnom pregledniku proračunskih tablica
+kako biste pregledali njezine radne listove i raspored grafikona; makronaredbe nisu potrebne. Opišite
+poruku i tekstualno i vizualno. U zadatku se koristi skup podataka koji odaberete
+i navedete kao izvor, a ne neprovjerene brojke iz ove ilustracije.
 
 ### Što je komunikacija?
-Započnimo ovu lekciju definiranjem što znači komunicirati. **Komunicirati znači prenijeti ili razmijeniti informacije.** Informacije mogu biti ideje, misli, osjećaji, poruke, skriveni signali, podaci – bilo što što **_pošiljatelj_** (osoba koja šalje informacije) želi da **_primatelj_** (osoba koja prima informacije) razumije. U ovoj lekciji, pošiljatelje ćemo nazivati komunikatorima, a primatelje publikom.
+
+Započnimo ovu lekciju definiranjem značenja komunikacije. **Komunicirati znači prenositi ili razmjenjivati informacije.** Informacije mogu biti ideje, misli, osjećaji, poruke, prikriveni signali, podaci – sve što **_pošiljatelj_** (osoba koja šalje informacije) želi da **_primatelj_** (osoba koja prima informacije) razumije. U ovoj ćemo lekciji pošiljatelje nazivati komunikatorima, a primatelje publikom. 
 
 ### Komunikacija podataka i pripovijedanje
-Razumijemo da je cilj komunikacije prenijeti ili razmijeniti informacije. No, kada komunicirate podatke, vaš cilj ne bi trebao biti samo prenošenje brojeva publici. Vaš cilj bi trebao biti ispričati priču koja je oblikovana vašim podacima – učinkovita komunikacija podataka i pripovijedanje idu ruku pod ruku. Vaša publika će se vjerojatnije sjetiti priče koju ispričate nego broja koji navedete. Kasnije u ovoj lekciji, proći ćemo kroz nekoliko načina kako možete koristiti pripovijedanje za učinkovitiju komunikaciju svojih podataka.
+
+Jasno nam je da je cilj komunikacije prenositi ili razmjenjivati informacije. No kada komunicirate podatke, cilj vam ne bi trebao biti samo prenijeti brojke publici. Cilj bi vam trebao biti ispričati priču utemeljenu na podacima – učinkovita komunikacija podataka i pripovijedanje idu ruku pod ruku. Publika će vjerojatnije zapamtiti priču koju ispričate nego broj koji navedete. Kasnije u ovoj lekciji proći ćemo nekoliko načina na koje se pripovijedanjem možete učinkovitije služiti za komunikaciju podataka. 
 
 ### Vrste komunikacije
-Tijekom ove lekcije raspravljat ćemo o dvije različite vrste komunikacije: Jednosmjernoj komunikaciji i Dvosmjernoj komunikaciji.
 
-**Jednosmjerna komunikacija** događa se kada pošiljatelj šalje informacije primatelju, bez povratnih informacija ili odgovora. Primjere jednosmjerne komunikacije vidimo svaki dan – u masovnim e-mailovima, kada vijesti prenose najnovije priče, ili čak kada se pojavi televizijska reklama i informira vas zašto je njihov proizvod odličan. U svakom od ovih slučajeva, pošiljatelj ne traži razmjenu informacija. Oni samo žele prenijeti ili dostaviti informacije.
+U ovoj ćemo lekciji govoriti o dvjema različitim vrstama komunikacije: jednosmjernoj i dvosmjernoj komunikaciji.
 
-**Dvosmjerna komunikacija** događa se kada sve uključene strane djeluju i kao pošiljatelji i kao primatelji. Pošiljatelj započinje komunikaciju s primateljem, a primatelj daje povratne informacije ili odgovor. Dvosmjernu komunikaciju obično zamišljamo kada govorimo o komunikaciji. Obično mislimo na ljude koji su uključeni u razgovor – bilo osobno, preko telefonskog poziva, društvenih mreža ili tekstualne poruke.
+**Jednosmjerna komunikacija** događa se kada pošiljatelj šalje informacije primatelju bez ikakve povratne informacije ili odgovora. Primjere jednosmjerne komunikacije susrećemo svakodnevno – u masovnim/e-porukama, kada se u vijestima prenose najnovije priče ili čak kada se prikazuje televizijska reklama koja vas obavještava o tome zašto je neki proizvod izvrstan. Ni u jednom od tih slučajeva pošiljatelj ne traži razmjenu informacija. Cilj mu je samo prenijeti informacije.
 
-Kada komunicirate podatke, postoje situacije u kojima ćete koristiti jednosmjernu komunikaciju (razmislite o prezentaciji na konferenciji ili pred velikom grupom gdje se pitanja neće postavljati odmah nakon) i situacije u kojima ćete koristiti dvosmjernu komunikaciju (razmislite o korištenju podataka za uvjeravanje nekoliko dionika da podrže ideju ili za uvjeravanje kolege da se vrijeme i trud trebaju uložiti u izgradnju nečeg novog).
+**Dvosmjerna komunikacija** događa se kada sve uključene strane djeluju i kao pošiljatelji i kao primatelji. Pošiljatelj započinje komunikaciju s primateljem, a primatelj daje povratnu informaciju ili odgovor. Na dvosmjernu komunikaciju obično mislimo kada govorimo o komunikaciji. Najčešće zamišljamo ljude koji sudjeluju u razgovoru – uživo, telefonom, na društvenim mrežama ili razmjenjujući tekstualne poruke.
 
-# Učinkovita komunikacija
+Pri komunikaciji podataka katkad ćete se služiti jednosmjernom komunikacijom (primjerice, pri izlaganju na konferenciji ili pred velikom grupom kojoj se neće izravno postavljati pitanja nakon izlaganja) a katkad ćete se služiti dvosmjernom komunikacijom (primjerice, kada se podacima pokušavate pridobiti nekoliko dionika ili uvjeriti člana tima da se isplati uložiti vrijeme i trud u razvoj nečeg novog).
+
+## Učinkovita komunikacija
 
 ### Vaše odgovornosti kao komunikatora
-Kada komunicirate, vaša je odgovornost osigurati da primatelji razumiju informacije koje želite prenijeti. Kada komunicirate podatke, ne želite da vaši primatelji samo zapamte brojeve, već želite da zapamte priču oblikovanu vašim podacima. Dobar komunikator podataka je dobar pripovjedač.
 
-Kako ispričati priču s podacima? Postoji beskonačno mnogo načina – ali u ovoj lekciji ćemo govoriti o šest.
-1. Razumjeti svoju publiku, kanal i način komunikacije
-2. Započeti s krajem na umu
-3. Pristupiti tome kao stvarnoj priči
-4. Koristiti značajne riječi i fraze
-5. Koristiti emocije
+Kada komunicirate, vaš je zadatak pobrinuti se da vaš primatelj(i) usvoje informacije koje želite da usvoje. Kada komunicirate podatke, ne želite da primatelji zapamte samo brojke; želite da usvoje priču utemeljenu na vašim podacima. Dobar komunikator podataka ujedno je i dobar pripovjedač.
 
-Svaka od ovih strategija objašnjena je detaljnije u nastavku.
+Kako ispričati priču pomoću podataka? Postoji mnogo pristupa; u nastavku je pet pristupa koje ćemo obraditi u ovoj lekciji.
 
-### 1. Razumjeti svoju publiku, kanal i način komunikacije
-Način na koji komunicirate s članovima obitelji vjerojatno se razlikuje od načina na koji komunicirate s prijateljima. Vjerojatno koristite različite riječi i fraze koje ljudi s kojima razgovarate lakše razumiju. Trebali biste primijeniti isti pristup kada komunicirate podatke. Razmislite o tome kome komunicirate. Razmislite o njihovim ciljevima i kontekstu koji imaju u vezi s situacijom koju im objašnjavate.
+1.	Upoznajte svoju publiku, kanal i način komunikacije
+2.	Počnite imajući na umu cilj
+3.	Pristupite tome kao pravoj priči
+4.	Služite se smislenim riječima i izrazima
+5.	Služite se emocijama
 
-Većinu svoje publike vjerojatno možete svrstati u jednu od kategorija. U članku _Harvard Business Review_, “[Kako ispričati priču s podacima](http://blogs.hbr.org/2013/04/how-to-tell-a-story-with-data/)”, Dellov izvršni strateg Jim Stikeleather identificira pet kategorija publike.
+Svaka od ovih strategija detaljnije je objašnjena u nastavku. 
 
-- **Početnik**: prvi susret s temom, ali ne želi previše pojednostavljenja
-- **Generalist**: upoznat s temom, ali traži pregled i glavne teme
-- **Menadžer**: detaljno, primjenjivo razumijevanje složenosti i međusobnih odnosa s pristupom detaljima
-- **Stručnjak**: više istraživanja i otkrivanja, manje pripovijedanja, s velikom količinom detalja
-- **Izvršni direktor**: ima vremena samo za razumijevanje značaja i zaključaka temeljenih na vjerojatnostima
+### 1. Upoznajte svoju publiku, kanal i način komunikacije
 
-Ove kategorije mogu oblikovati način na koji predstavljate podatke svojoj publici.
+Način na koji komunicirate s članovima obitelji vjerojatno se razlikuje od načina na koji komunicirate s prijateljima. Vjerojatno upotrebljavate drukčije riječi i izraze koje će ljudi s kojima razgovarate lakše razumjeti. Isti pristup trebali biste primijeniti i pri komunikaciji podataka. Razmislite o tome kome se obraćate. Uzmite u obzir njihove ciljeve i kontekst situacije koju im objašnjavate.
 
-Osim razmišljanja o kategoriji vaše publike, trebali biste razmotriti i kanal koji koristite za komunikaciju s publikom. Vaš pristup trebao bi biti malo drugačiji ako pišete dopis ili e-mail u usporedbi s održavanjem sastanka ili prezentacijom na konferenciji.
+Publiku često možete svrstati u široke kategorije. U jednom _članku časopisa Harvard Business Review_ pod naslovom „[Kako ispričati priču pomoću podataka](https://hbr.org/2013/04/how-to-tell-a-story-with-data)”, izvršni strateg tvrtke Dell Jim Stikeleather prepoznaje pet kategorija publike.
 
-Uz razumijevanje vaše publike, ključno je znati kako ćete komunicirati s njima (koristeći jednosmjernu ili dvosmjernu komunikaciju).
+ - **Početnik**: prvi se put susreće s temom, ali ne želi
+   pretjerano pojednostavljivanje
+ - **Opći poznavatelj**: upoznat je s temom, ali želi pregled
+   i razumijevanje glavnih tema
+ - **Rukovoditelj**: želi detaljno i primjenjivo razumijevanje složenosti i
+   međusobnih odnosa te pristup pojedinostima
+ - **Stručnjak**: želi više istraživanja i otkrivanja, a manje pripovijedanja s
+   mnogo pojedinosti
+ - **Izvršni rukovoditelj**: ima vremena samo dokučiti važnost i zaključke na temelju
+   ponderiranih vjerojatnosti
 
-Ako komunicirate s publikom koja je većinom početnici i koristite jednosmjernu komunikaciju, prvo morate educirati publiku i dati im odgovarajući kontekst. Zatim morate predstaviti svoje podatke i objasniti što oni znače i zašto su važni. U ovom slučaju, trebali biste se usredotočiti na jasnoću, jer vaša publika neće moći postavljati izravna pitanja.
+Te kategorije mogu utjecati na način na koji predstavljate podatke publici. 
 
-Ako komunicirate s publikom koja je većinom menadžerska i koristite dvosmjernu komunikaciju, vjerojatno nećete morati educirati publiku ili im pružiti puno konteksta. Možete odmah početi raspravljati o prikupljenim podacima i zašto su važni. U ovom scenariju, trebali biste se usredotočiti na upravljanje vremenom i kontrolu prezentacije. Kada koristite dvosmjernu komunikaciju (posebno s menadžerskom publikom koja traži "primjenjivo razumijevanje složenosti i međusobnih odnosa s pristupom detaljima"), pitanja se mogu pojaviti tijekom interakcije koja može odvesti raspravu u smjer koji nije povezan s pričom koju pokušavate ispričati. Kada se to dogodi, možete poduzeti korake i vratiti raspravu na pravi put s vašom pričom.
+Osim kategorije kojoj pripada vaša publika, trebali biste uzeti u obzir i kanal kojim ćete komunicirati s njom. Vaš bi pristup trebao biti donekle drukčiji ako pišete dopis ili e-poruku, a ne sudjelujete na sastanku ili izlažete na konferenciji. 
 
-### 2. Započeti s krajem na umu
-Započeti s krajem na umu znači razumjeti što želite da vaša publika ponese sa sobom prije nego što počnete komunicirati s njima. Promišljanje o tome što želite da vaša publika zapamti unaprijed može vam pomoći oblikovati priču koju vaša publika može pratiti. Započeti s krajem na umu prikladno je i za jednosmjernu i za dvosmjernu komunikaciju.
+Osim što trebate razumjeti publiku, važno je znati hoćete li s njom komunicirati (jednosmjerno ili dvosmjerno) jer je i to ključno.
 
-Kako započeti s krajem na umu? Prije nego što komunicirate svoje podatke, zapišite ključne zaključke. Zatim, na svakom koraku dok pripremate priču koju želite ispričati svojim podacima, zapitajte se: "Kako se ovo uklapa u priču koju pričam?"
+Ako se obraćate publici koju većinom čine početnici i pritom se služite jednosmjernom komunikacijom, najprije ih morate podučiti i pružiti im odgovarajući kontekst. Zatim im trebate predstaviti podatke te objasniti što oni znače i zašto su važni. U tom slučaju možda ćete se morati usredotočiti na jasnoću jer vam publika neće moći izravno postavljati pitanja.
 
-Budite svjesni – iako je idealno započeti s krajem na umu, ne želite komunicirati samo podatke koji podržavaju vaše zaključke. To se zove selektivno biranje podataka, što se događa kada komunikator prenosi samo podatke koji podržavaju njegovu tvrdnju, a ignorira sve ostale podatke.
+Ako se obraćate publici koju većinom čine rukovoditelji i služite se dvosmjernom komunikacijom, vjerojatno nećete morati podučavati publiku ni pružati joj mnogo konteksta. Možda ćete odmah moći početi raspravljati o prikupljenim podacima i njihovoj važnosti. No u tom biste se slučaju trebali usredotočiti na upravljanje vremenom i vođenje izlaganja. Pri dvosmjernoj komunikaciji (osobito s publikom koju čine rukovoditelji i koja želi „primjenjivo razumijevanje složenosti i međusobnih odnosa te pristup pojedinostima”) tijekom razgovora mogu se pojaviti pitanja koja će usmjeriti raspravu u smjeru koji nije povezan s pričom koju pokušavate ispričati. Kada se to dogodi, možete vratiti raspravu na pravi put i svoju priču.
 
-Ako svi podaci koje ste prikupili jasno podržavaju vaše zaključke, odlično. Ali ako postoje podaci koji ne podržavaju vaše zaključke ili čak podržavaju argument protiv vaših ključnih zaključaka, trebali biste komunicirati i te podatke. Ako se to dogodi, budite iskreni prema svojoj publici i objasnite zašto se odlučujete držati svoje priče, iako svi podaci ne podržavaju nužno vaše zaključke.
 
-### 3. Pristupiti tome kao stvarnoj priči
-Tradicionalna priča odvija se u 5 faza. Možda ste čuli da se te faze izražavaju kao Uvod, Uspon radnje, Vrhunac, Pad radnje i Rasplet. Ili lakše za pamćenje: Kontekst, Sukob, Vrhunac, Zatvaranje, Zaključak. Kada komunicirate svoje podatke i priču, možete primijeniti sličan pristup.
+### 2. Počnite imajući na umu cilj
 
-Možete započeti s kontekstom, postaviti pozornicu i osigurati da vaša publika bude na istoj stranici. Zatim predstavite sukob. Zašto ste trebali prikupiti ove podatke? Koje ste probleme pokušavali riješiti? Nakon toga dolazi vrhunac. Koji su podaci? Što podaci znače? Koja rješenja podaci sugeriraju? Zatim dolazite do zatvaranja, gdje možete ponoviti problem i predložena rješenja. Na kraju dolazimo do zaključka, gdje možete sažeti ključne zaključke i sljedeće korake koje preporučujete timu.
+Početi imajući na umu cilj znači razumjeti što želite da publika zapamti prije nego što počnete komunicirati s njom. Ako unaprijed dobro promislite o tome što želite da publika zapamti, lakše ćete oblikovati priču koju će moći pratiti. Početak s ciljem na umu prikladan je i za jednosmjernu i za dvosmjernu komunikaciju.
 
-### 4. Koristiti značajne riječi i fraze
-Ako bismo zajedno radili na proizvodu, i rekao bih vam "Naši korisnici dugo vremena trebaju za registraciju na našu platformu," koliko biste procijenili da je "dugo vremena"? Sat vremena? Tjedan dana? Teško je znati. Što ako bih to rekao cijeloj publici? Svaka osoba u publici mogla bi imati drugačiju ideju o tome koliko dugo korisnici trebaju za registraciju na našu platformu.
+Kako početi imajući na umu cilj? Prije nego što iznesete podatke, zapišite glavne poruke koje želite prenijeti. Zatim se tijekom svake faze pripreme priče koju želite ispričati pomoću podataka zapitajte: „Kako se ovo uklapa u priču koju pričam?”
 
-Umjesto toga, što ako kažem "Naši korisnici trebaju, u prosjeku, 3 minute za registraciju i prijavu na našu platformu."
+Imajte na umu – idealno je početi s ciljem na umu, ali ne biste smjeli iznositi samo podatke koji potkrepljuju ono što želite da publika zapamti. To se naziva selektivnim odabirom podataka, a događa se kada komunikator iznosi samo podatke koji podupiru njegovu tvrdnju, a zanemaruje sve ostale podatke.
 
-Ta poruka je jasnija. Kada komunicirate podatke, lako je pomisliti da svi u vašoj publici razmišljaju baš kao vi. No, to nije uvijek slučaj. Jasnoća oko vaših podataka i što oni znače jedna je od vaših odgovornosti kao komunikatora. Ako podaci ili vaša priča nisu jasni, vaša publika će imati poteškoća u praćenju, i manje je vjerojatno da će razumjeti vaše ključne zaključke.
+Iznesite i dokaze koji osporavaju ono što želite da publika zapamti i one koji to potkrepljuju. Kada to dokazi nalažu, izmijenite ili ograničite svoj zaključak te objasnite što je i dalje neizvjesno. Priča treba slijediti dokaze, a ne obratno.
 
-Možete jasnije komunicirati podatke kada koristite značajne riječi i fraze, umjesto nejasnih. Ispod su neki primjeri.
 
-- Imali smo *impresivnu* godinu!
-	- Jedna osoba bi mogla misliti da impresivna godina znači povećanje prihoda od 2% - 3%, a druga osoba bi mogla misliti da to znači povećanje od 50% - 60%.
-- Stope uspjeha naših korisnika povećale su se *dramatično*.
-	- Koliko je veliko povećanje dramatično povećanje?
-- Ovaj projekt zahtijevat će *značajan* trud.
-	- Koliko truda je značajan trud?
+### 3. Pristupite tome kao pravoj priči
 
-Korištenje nejasnih riječi moglo bi biti korisno kao uvod u više podataka koji dolaze ili kao sažetak priče koju ste upravo ispričali. No, razmislite o tome da osigurate da svaki dio vaše prezentacije bude jasan vašoj publici.
+Tradicionalna priča odvija se u pet faza. Možda ste čuli da se te faze nazivaju ekspozicija, rastuća radnja, vrhunac, opadajuća radnja i rasplet. Ili jednostavnije: kontekst, sukob, vrhunac, razrješenje i zaključak. Pri iznošenju podataka i pripovijedanju možete primijeniti sličan pristup. 
 
-### 5. Koristiti emocije
-Emocije su ključne u pripovijedanju. Još su važnije kada pričate priču s podacima. Kada komunicirate podatke, sve je usmjereno na zaključke koje želite da vaša publika ponese sa sobom. Kada izazovete emociju kod publike, to im pomaže da se poistovjete i povećava vjerojatnost da će poduzeti akciju. Emocije također povećavaju vjerojatnost da će publika zapamtiti vašu poruku.
+Možete započeti kontekstom, postaviti pozornicu i pobrinuti se da svi u publici budu upoznati s polazištem. Zatim uvedite sukob. Zašto ste morali prikupiti te podatke? Koje ste probleme pokušavali riješiti? Nakon toga slijedi vrhunac. O čemu govore podaci? Što znače? Na koja nam rješenja ukazuju? Zatim dolazite do razrješenja, gdje možete ponoviti problem i predložen(a). Naposljetku slijedi zaključak, u kojem možete sažeti glavne poruke koje želite prenijeti i sljedeće korake koje preporučujete timu.
 
-Možda ste to već doživjeli s TV reklamama. Neke reklame su vrlo ozbiljne i koriste tužnu emociju kako bi se povezale s publikom i učinile podatke koje predstavljaju zaista upečatljivima. Ili, neke reklame su vrlo optimistične i sretne, što vas može navesti da povežete njihove podatke s osjećajem sreće.
+### 4. Služite se smislenim riječima i izrazima
 
-Kako koristiti emocije kada komunicirate podatke? Ispod su neki načini.
+Kad bismo zajedno radili na nekom proizvodu i kad bih vam rekao: „Naši korisnici dugo se upoznaju s našom platformom”, koliko biste procijenili da traje to „dugo”? Sat vremena? Tjedan dana? Teško je znati. A što kad bih to rekao cijeloj publici? Svatko u publici mogao bi imati drukčiju predodžbu o tome koliko je korisnicima potrebno da se upoznaju s našom platformom. 
 
-- Koristite svjedočanstva i osobne priče
-	- Kada prikupljate podatke, pokušajte prikupiti i kvantitativne i kvalitativne podatke, i integrirajte obje vrste podataka kada komunicirate. Ako su vaši podaci uglavnom kvantitativni, potražite priče od pojedinaca kako biste saznali više o njihovom iskustvu s onim što vaši podaci govore.
-- Koristite slike
-	- Slike pomažu publici da se vidi u određenoj situaciji. Kada koristite slike, možete usmjeriti publiku prema emociji koju smatrate da bi trebali imati o vašim podacima.
-- Koristite boje
-	- Različite boje izazivaju različite emocije. Popularne boje i emocije koje izazivaju navedene su ispod. Budite svjesni da boje mogu imati različita značenja u različitim kulturama.
-		- Plava obično izaziva emocije mira i povjerenja
-		- Zelena se obično povezuje s prirodom i okolišem
-		- Crvena obično izaziva strast i uzbuđenje
-		- Žuta obično izaziva optimizam i sreću
+Umjesto toga, što kad bih rekao: „Našim korisnicima u prosjeku trebaju 3 minute da se registriraju i upoznaju s našom platformom.”
 
-# Studija slučaja komunikacije
-Emerson je voditelj proizvoda za mobilnu aplikaciju. Emerson je primijetio da korisnici podnose 42% više pritužbi i prijava grešaka tijekom vikenda. Emerson je također primijetio da su korisnici koji podnesu pritužbu koja ostane neodgovorena nakon 48 sati 32% skloniji dati aplikaciji ocjenu 1 ili 2 u trgovini aplikacija.
+Takva je poruka jasnija. Pri komunikaciji podataka lako je pomisliti da svi u publici razmišljaju jednako kao i vi. No to nije uvijek tako. Jedna je od vaših odgovornosti kao komunikatora jasno objasniti podatke i njihovo značenje. Ako podaci ili vaša priča nisu jasni, publika će ih teško pratiti i manje je vjerojatno da će razumjeti glavne poruke koje želite prenijeti. 
 
-Nakon istraživanja, Emerson ima nekoliko rješenja koja će riješiti problem. Emerson zakazuje 30-minutni sastanak s 3 vodeća člana tvrtke kako bi komunicirao podatke i predložena rješenja.
+Podatke možete jasnije prenijeti služeći se smislenim riječima i izrazima umjesto neodređenima. U nastavku je nekoliko primjera. 
 
-Tijekom ovog sastanka, Emersonov cilj je da vodeći članovi tvrtke razumiju da sljedeća 2 rješenja mogu poboljšati ocjenu aplikacije, što će vjerojatno rezultirati većim prihodima.
+ - Imali smo *impresivnu* godinu! 
+	 - Netko bi mogao pomisliti da impresivna godina znači povećanje prihoda od 2 % do 3 %, a netko drugi da znači povećanje od 50 % do 60 %. 
+ - Stopa uspješnosti naših korisnika povećala se *dramatično*.
+	 - Koliko je veliko dramatično povećanje?
+ - Za ovaj će pothvat biti potreban *znatan* trud.
+	 - Koliko truda znači „znatan”?
 
-**Rješenje 1.** Zaposliti predstavnike korisničke podrške koji će raditi vikendom
+Neodređene riječi mogu biti korisne kao uvod u dodatne podatke koji slijede ili kao sažetak upravo ispričane priče. Ipak, razmislite o tome kako osigurati da svaki dio izlaganja bude jasan publici. 
+ 
 
-**Rješenje 2.** Kupiti novi sustav za prijavu korisničkih pritužbi, gdje predstavnici korisničke podrške mogu lako identificirati koje pritužbe su najduže u redu čekanja – kako bi mogli odmah riješiti najvažnije.
+### 5. Služite se emocijama
 
-Na sastanku, Emerson provodi 5 minuta objašnjavajući zašto je loša ocjena u trgovini aplikacija štetna, 10 minuta objašnjavajući proces istraživanja i kako su identificirani trendovi, 10 minuta prolazeći kroz neke od nedavnih korisničkih pritužbi, i posljednjih 5 minuta površno prelazi preko 2 potencijalna rješenja.
-Je li ovo bio učinkovit način da Emerson komunicira tijekom sastanka?
+Emocije su ključne u pripovijedanju. Još su važnije kada pričate priču pomoću podataka. Pri komunikaciji podataka sve je usmjereno na poruke koje želite da publika ponese sa sobom. Kada u publici pobudite emociju, lakše će suosjećati i vjerojatnije će nešto poduzeti. Emocije također povećavaju vjerojatnost da će publika zapamtiti vašu poruku. 
 
-Tijekom sastanka, jedan voditelj tvrtke usredotočio se na 10 minuta pritužbi korisnika koje je Emerson iznio. Nakon sastanka, te pritužbe bile su jedino što je taj voditelj zapamtio. Drugi voditelj tvrtke prvenstveno se fokusirao na Emersonovo opisivanje istraživačkog procesa. Treći voditelj tvrtke zapamtio je predložena rješenja, ali nije bio siguran kako bi se ta rješenja mogla implementirati.
+Možda ste to već primijetili u televizijskim reklamama. Neke su reklame vrlo ozbiljne i služe se tugom kako bi se povezale s publikom i istaknule podatke koje prikazuju. Druge su reklame vrlo vedre i vesele pa mogu povezati podatke s osjećajem sreće. 
 
-U gore navedenoj situaciji, vidimo značajan jaz između onoga što je Emerson želio da voditelji timova zapamte i onoga što su oni zapravo ponijeli sa sastanka. U nastavku je predložen drugi pristup koji Emerson može razmotriti.
+Kako se služiti emocijama pri komunikaciji podataka? U nastavku je nekoliko načina. 
 
-Kako Emerson može poboljšati ovaj pristup?  
-Kontekst, Sukob, Vrhunac, Zatvaranje, Zaključak  
-**Kontekst** - Emerson bi mogao provesti prvih 5 minuta uvodeći cijelu situaciju i osiguravajući da voditelji timova razumiju kako problemi utječu na metrike koje su ključne za tvrtku, poput prihoda.
+ - Služite se izjavama korisnika i osobnim pričama 
+	- Pri prikupljanju podataka pokušajte prikupljati i kvantitativne i kvalitativne podatke te ih oboje uključite u komunikaciju. Ako se vaši podaci uglavnom sastoje od kvantitativnih podataka, potražite priče pojedinaca kako biste bolje doznali kakva su njihova iskustva s onim što vam podaci govore.
+ - Služite se slikama
+	 - Slike pomažu publici da se zamisli u određenoj situaciji. Kada upotrijebite
+	   slike, možete usmjeriti publiku prema emociji za koju smatrate
+	   da bi je trebala osjećati u vezi s vašim podacima.
+ - Služite se bojama
+	 - Različite boje pobuđuju različite emocije. U nastavku su navedene popularne boje i emocije koje pobuđuju. Imajte na umu da boje u različitim kulturama mogu imati različita značenja. 
+		 - Plava obično pobuđuje osjećaj mira i povjerenja
+		 - Zelena se obično povezuje s prirodom i okolišem
+		 - Crvena se obično povezuje sa strašću i uzbuđenjem
+		 - Žuta se obično povezuje s optimizmom i srećom
 
-To bi se moglo predstaviti ovako: "Trenutno je ocjena naše aplikacije u trgovini aplikacija 2.5. Ocjene u trgovini aplikacija ključne su za optimizaciju trgovine aplikacija, što utječe na to koliko korisnika vidi našu aplikaciju u pretraživanju i kako potencijalni korisnici gledaju na našu aplikaciju. Naravno, broj korisnika koje imamo izravno je povezan s prihodima."
+## Studija slučaja o komunikaciji
 
-**Sukob** Emerson bi zatim mogao provesti sljedećih 5 minuta govoreći o sukobu.
+Emerson je voditelj proizvoda za mobilnu aplikaciju koji želi istražiti jesu li kašnjenja u odgovaranju tijekom vikenda povezana s nižim ocjenama. Radi vježbe pripovijedanja, u ovom fiktivnom scenariju pretpostavlja se da će korisnici čije pritužbe ostanu bez odgovora dulje od 48 sati vjerojatnije, za 32 %, dati ocjenu 1 ili 2 nego korisnici čije pritužbe dobiju odgovor ranije. Riječ je o ilustrativnoj pretpostavci, a ne o rezultatu izračunatom na temelju radne bilježnice.
 
-To bi moglo izgledati ovako: "Korisnici podnose 42% više pritužbi i prijava grešaka vikendom. Korisnici koji podnesu pritužbu koja ostane neodgovorena nakon 48 sati imaju 32% manju vjerojatnost da će našoj aplikaciji dati ocjenu iznad 2 u trgovini aplikacija. Poboljšanje ocjene naše aplikacije u trgovini aplikacija na 4 povećalo bi našu vidljivost za 20-30%, što predviđam da bi povećalo prihode za 10%." Naravno, Emerson bi trebao biti spreman opravdati ove brojke.
+Prvi grafikon u radnoj bilježnici uspoređuje 142 pritužbe sa 100 pohvala, a ne vikende s radnim danima. Ne može potkrijepiti tvrdnju da je vikendom 42 % više pritužbi. Kako bi istražio to pitanje, Emersonu bi bili potrebni datumi pritužbi, vremena odgovora, ocjene i odgovarajuća osnova za usporedbu, primjerice broj pritužbi po danu ili po aktivnom korisniku.
 
-**Vrhunac** Nakon što postavi temelje, Emerson bi mogao prijeći na vrhunac i provesti oko 5 minuta na njemu.
+Nakon istraživanja, Emerson ima nekoliko rješenja kojima će se riješiti problem. Emerson zakazuje 30-minutni sastanak s troje voditelja tvrtke kako bi im predstavio podatke i predložena rješenja.
 
-Emerson bi mogao predstaviti predložena rješenja, objasniti kako će ta rješenja riješiti navedene probleme, kako bi se ta rješenja mogla implementirati u postojeće radne procese, koliko ta rješenja koštaju, koji bi bio povrat ulaganja (ROI) tih rješenja, a možda čak i pokazati neke snimke zaslona ili wireframeove kako bi ta rješenja izgledala ako se implementiraju. Emerson bi također mogao podijeliti izjave korisnika čije su pritužbe bile riješene nakon više od 48 sati, kao i izjavu trenutnog predstavnika korisničke službe unutar tvrtke koji ima komentare na trenutni sustav za prijavu problema.
+Tijekom sastanka Emersonov je cilj objasniti kako bi predložene promjene mogle poboljšati vrijeme odgovora i korisničko iskustvo. Njihov učinak na ocjene i prihod još bi trebalo ispitati.
 
-**Zatvaranje** Sada Emerson može provesti 5 minuta ponavljajući probleme s kojima se tvrtka suočava, ponovno pregledati predložena rješenja i objasniti zašto su ta rješenja prava.
+**Rješenje 1.** Zaposliti djelatnike korisničke podrške koji će raditi vikendom
 
-**Zaključak** Budući da je ovo sastanak s nekoliko dionika gdje će se koristiti dvosmjerna komunikacija, Emerson bi mogao planirati ostaviti 10 minuta za pitanja kako bi osigurao da se sve što je zbunjujuće za voditelje timova razjasni prije završetka sastanka.
+**Rješenje 2.** Kupiti novi sustav za upravljanje zahtjevima korisničke podrške u kojem djelatnici mogu jednostavno prepoznati koje su pritužbe najdulje u redu čekanja – kako bi znali na koje prvo odgovoriti.
 
-Ako Emerson primijeni pristup #2, mnogo je vjerojatnije da će voditelji timova sa sastanka ponijeti upravo ono što je Emerson namjeravao – da se način na koji se pritužbe i greške obrađuju može poboljšati i da postoje 2 rješenja koja se mogu implementirati kako bi se to poboljšanje ostvarilo. Ovaj pristup bio bi mnogo učinkovitiji način za komunikaciju podataka i priče koju Emerson želi prenijeti.
+Na sastanku Emerson provodi 5 minuta objašnjavajući zašto je loša ocjena u trgovini aplikacija problem, 10 minuta objašnjavajući istraživački postupak i način na koji su utvrđeni trendovi, 10 minuta prolazeći kroz neke od nedavnih pritužbi korisnika, a posljednjih 5 minuta tek ukratko predstavlja 2 moguća rješenja.
 
-# Zaključak  
-### Sažetak glavnih točaka  
-- Komunicirati znači prenijeti ili razmijeniti informacije.  
-- Kada komunicirate podatke, vaš cilj ne bi trebao biti samo prenošenje brojki vašoj publici. Vaš cilj bi trebao biti ispričati priču koja je informirana vašim podacima.  
-- Postoje 2 vrste komunikacije: Jednosmjerna komunikacija (informacije se prenose bez namjere za odgovor) i Dvosmjerna komunikacija (informacije se prenose u oba smjera).  
-- Postoji mnogo strategija koje možete koristiti za pričanje priče s vašim podacima, a 5 strategija koje smo obradili su:  
-  - Razumjeti svoju publiku, svoj medij i svoj način komunikacije  
-  - Početi s krajem na umu  
-  - Pristupiti tome kao stvarnoj priči  
-  - Koristiti značajne riječi i fraze  
-  - Koristiti emocije  
+Je li Emerson na ovom sastanku učinkovito komunicirao?
 
-### Preporučeni resursi za samostalno učenje  
-[The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)  
+Tijekom sastanka jedan se od voditelja tvrtke usredotočio na 10 minuta koje je Emerson posvetio pritužbama korisnika. Nakon sastanka, to je bilo jedino čega se taj voditelj sjećao. Drugi se voditelj uglavnom usredotočio na Emersonov opis istraživačkog postupka. Treći se voditelj sjećao rješenja koja je Emerson predložio, ali nije bio siguran kako bi se ona mogla provesti. 
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)  
+U gornjoj situaciji možete vidjeti da je postojao znatan jaz između onoga što je Emerson želio da voditelji ponesu sa sastanka i onoga što su na kraju ponijeli. U nastavku je još jedan pristup koji bi Emerson mogao razmotriti.
 
-[How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)  
+Kako bi Emerson mogao poboljšati ovaj pristup? 
+Kontekst, sukob, vrhunac, rasplet, zaključak
+**Kontekst** - Emerson bi prvih 5 minuta mogao posvetiti predstavljanju cijele situacije i provjeriti razumiju li voditelji kako problemi utječu na pokazatelje ključne za tvrtku, poput prihoda. 
 
-[Two-Way Communication: 4 Tips for a More Engaged Workplace (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)  
+To bi moglo izgledati ovako: "Trenutačno naša aplikacija u trgovini aplikacija ima ocjenu 2,5. Ocjene u trgovini aplikacija ključne su za optimizaciju za App Store, koja utječe na to koliko korisnika vidi našu aplikaciju u pretraživanju i kako je potencijalni korisnici doživljavaju. I, naravno, broj korisnika koje imamo izravno je povezan s prihodom."
 
-[6 succinct steps to great data storytelling - BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)  
+**Sukob** Zatim bi Emerson mogao sljedećih 5 minuta otprilike posvetiti razgovoru o sukobu.
 
-[How to Tell a Story With Data | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)  
+To bi moglo izgledati ovako: „Pretpostavljamo da kašnjenja u odgovaranju pridonose nižim ocjenama. Prema scenariju, vjerojatnost ocjene 1 ili 2 veća je za 32 % kada na pritužbu nije odgovoreno nakon 48 sati. Tu usporedbu trebamo provjeriti i istražiti vrijeme odgovora vikendom prije nego što preporučimo promjenu rasporeda zaposlenika.” Relativno povećanje od 32 % nije povećanje od 32 postotna boda. Za svaku bi procjenu vidljivosti ili prihoda također bili potrebni dokazi i jasno navedena neizvjesnost.
 
-[6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)  
+**Vrhunac** Nakon uvoda, Emerson bi mogao prijeći na vrhunac i tome posvetiti otprilike 5 minuta. 
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)  
+Emerson bi mogao predstaviti predložena rješenja i objasniti kako će riješiti navedene probleme, kako bi se mogla uvesti u postojeće radne procese, koliko koštaju i koliki bi bio njihov povrat ulaganja. Mogao bi čak prikazati snimke zaslona ili skice izgleda rješenja nakon uvođenja. Emerson bi mogao podijeliti i izjave korisnika na čije se pritužbe odgovor čekao dulje od 48 sati te izjavu sadašnjeg djelatnika korisničke podrške u tvrtki koji može komentirati postojeći sustav za upravljanje zahtjevima. 
 
-[Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)  
+**Rasplet** Emerson sada može posvetiti 5 minuta ponovnom iznošenju problema s kojima se tvrtka suočava, ponovnom predstavljanju predloženih rješenja i objašnjenju zašto su ona pravi izbor. 
 
-[Emotional Advertising: How Brands Use Feelings to Get People to Buy (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)  
+**Zaključak** Budući da je riječ o sastanku s nekoliko dionika na kojem će se odvijati dvosmjerna komunikacija, Emerson bi zatim mogao ostaviti 10 minuta za pitanja kako bi se razjasnilo sve što voditeljima nije bilo jasno prije završetka sastanka. 
 
-[Choosing Colors for Your Presentation Slides | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)  
+Kad bi Emerson primijenio pristup #2, bilo bi mnogo vjerojatnije da će voditelji sa sastanka ponijeti upravo ono što je Emerson namjeravao – da bi se način obrade pritužbi i programskih pogrešaka mogao poboljšati te da postoje 2 rješenja koja bi se mogla uvesti kako bi se to ostvarilo. Tim bi se pristupom mnogo učinkovitije prenijeli podaci i priča koju Emerson želi ispričati.  
 
-[How To Present Data [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)  
 
-[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)  
+## Zaključak
 
-[The Power of Story for Your Data (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)  
+### Sažetak glavnih točaka
 
-[Common Mistakes in Data Presentation (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)  
+ - Komunicirati znači prenositi ili razmjenjivati informacije.
+ - Kad komunicirate podatke, cilj vam ne bi trebao biti samo prenijeti brojke publici. Cilj bi vam trebao biti ispričati priču utemeljenu na podacima. 
+ - Postoje 2 vrste komunikacije: jednosmjerna komunikacija (informacije se prenose bez namjere da se dobije odgovor) i dvosmjerna komunikacija (informacije se razmjenjuju.)
+ - Postoje mnoge strategije kojima se možete poslužiti kako biste ispričali priču pomoću podataka. Evo 5 strategija koje smo obradili:
+	 - Upoznajte svoju publiku, medij i način komunikacije
+	 - Počnite s ciljem na umu
+	 - Pristupite tome kao pravoj priči
+	 - Koristite smislene riječi i izraze
+	 - Koristite emocije
 
-[Infographic: Here are 15 Common Data Fallacies to Avoid (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)  
+### Preporučeni izvori za samostalno učenje
 
-[Cherry Picking: When People Ignore Evidence that They Dislike – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)  
+[Pet C-ova pripovijedanja – Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[Tell Stories with Data: Communication in Data Science | by Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)  
+[1.4 Vaše odgovornosti kao komunikatora – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
 
-[1. Communicating Data - Communicating Data with Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)  
+[Kako ispričati priču pomoću podataka (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/31)  
+[Dvosmjerna komunikacija: 4 savjeta za angažiranije radno okruženje (yourthoughtpartner.com)](https://www.yourthoughtpartner.com/blog/bid/59576/4-steps-to-increase-employee-engagement-through-two-way-communication)
 
-Provjerite što ste upravo naučili pomoću kviza nakon predavanja iznad!  
+[6 sažetih koraka do izvrsnog pripovijedanja uz podatke – BarnRaisers, LLC (barnraisersllc.com)](https://barnraisersllc.com/2021/05/02/6-succinct-steps-to-great-data-storytelling/)
 
-## Zadatak  
+[Kako ispričati priču pomoću podataka | Lucidchart Blog](https://www.lucidchart.com/blog/how-to-tell-a-story-with-data)
 
-[Market Research](assignment.md)  
+[6 C-ova učinkovitog pripovijedanja na društvenim mrežama | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
+
+[Važnost emocija u prezentacijama | Ethos3 – agencija za obuku i izradu prezentacija](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
+
+[Pripovijedanje uz podatke: povezivanje emocija i racionalnih odluka (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
+
+[Emocionalno oglašavanje: kako se robne marke služe osjećajima da bi potaknule ljude na kupnju (hubspot.com)](https://blog.hubspot.com/marketing/emotions-in-advertising-examples)
+
+[Odabir boja za slajdove prezentacije | Think Outside The Slide](https://www.thinkoutsidetheslide.com/choosing-colors-for-your-presentation-slides/)
+
+[Kako prezentirati podatke [10 Expert Tips] | ObservePoint](https://resources.observepoint.com/blog/10-tips-for-presenting-data)
+
+[Microsoft Word - Persuasive Instructions.doc (tpsnva.org)](https://www.tpsnva.org/teach/lq/016/persinstr.pdf)
+
+[Moć priče za vaše podatke (thinkhdi.com)](https://www.thinkhdi.com/library/supportworld/2019/power-story-your-data.aspx)
+
+[Uobičajene pogreške pri prezentiranju podataka (perceptualedge.com)](https://www.perceptualedge.com/articles/ie/data_presentation.pdf)
+
+[Infografika: 15 čestih zabluda o podacima koje treba izbjegavati (visualcapitalist.com)](https://www.visualcapitalist.com/here-are-15-common-data-fallacies-to-avoid/)
+
+[Biranje dokaza: kad ljudi zanemaruju dokaze koji im se ne sviđaju – Effectiviology](https://effectiviology.com/cherry-picking/#How_to_avoid_cherry_picking)
+
+[Ispričajte priče pomoću podataka: komunikacija u znanosti o podacima | autorica Sonali Verghese | Towards Data Science](https://towardsdatascience.com/tell-stories-with-data-communication-in-data-science-5266f7671d7)
+
+[1. Komuniciranje podataka – Komuniciranje podataka uz Tableau [Book] (oreilly.com)](https://www.oreilly.com/library/view/communicating-data-with/9781449372019/ch01.html)
+
+## [Kviz nakon predavanja](https://ff-quizzes.netlify.app/en/ds/quiz/31)
+
+Ponovite upravo naučeno uz gornji kviz nakon predavanja!
+
+
+## Zadatak
+
+[Ispričajte priču](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

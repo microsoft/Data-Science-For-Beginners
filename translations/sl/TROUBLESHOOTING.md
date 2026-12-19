@@ -1,22 +1,22 @@
 # Vodnik za odpravljanje težav
 
-Ta vodnik ponuja rešitve za pogoste težave, s katerimi se lahko srečate med delom s kurikulumom "Data Science for Beginners".
+V tem vodniku so navedene rešitve za pogoste težave, na katere lahko naletite pri delu z učnim načrtom Data Science for Beginners.
 
-## Kazalo
+## Kazalo vsebine
 
-- [Težave s Pythonom in Jupyterjem](../..)
-- [Težave s paketi in odvisnostmi](../..)
-- [Težave z Jupyter Notebookom](../..)
-- [Težave z aplikacijo za kvize](../..)
-- [Težave z Gitom in GitHubom](../..)
-- [Težave z dokumentacijo Docsify](../..)
-- [Težave s podatki in datotekami](../..)
-- [Težave z zmogljivostjo](../..)
-- [Dodatna pomoč](../..)
+- [Težave s Pythonom in Jupyterjem](#python-and-jupyter-issues)
+- [Težave s paketi in odvisnostmi](#package-and-dependency-issues)
+- [Težave z zvezki Jupyter](#jupyter-notebook-issues)
+- [Težave z aplikacijo za kvize](#quiz-application-issues)
+- [Težave z Gitom in GitHubom](#git-and-github-issues)
+- [Težave z dokumentacijo Docsify](#docsify-documentation-issues)
+- [Težave s podatki in datotekami](#data-and-file-issues)
+- [Težave z zmogljivostjo](#performance-issues)
+- [Kje poiskati dodatno pomoč](#getting-additional-help)
 
 ## Težave s Pythonom in Jupyterjem
 
-### Python ni najden ali napačna različica
+### Python ni najden ali je nameščena napačna različica
 
 **Težava:** `python: command not found` ali napačna različica Pythona
 
@@ -37,44 +37,45 @@ python3 -m pip install jupyter
 ```
 
 **Rešitev za Windows:**
-1. Ponovno namestite Python s [python.org](https://www.python.org/)
-2. Med namestitvijo označite "Add Python to PATH"
+
+1. Znova namestite Python s spletnega mesta [python.org](https://www.python.org/)
+2. Med namestitvijo označite možnost »Add Python to PATH«
 3. Znova zaženite terminal/ukazno vrstico
 
-### Težave z aktivacijo virtualnega okolja
+### Težave z aktiviranjem navideznega okolja
 
-**Težava:** Virtualno okolje se ne aktivira
+**Težava:** Navideznega okolja ni mogoče aktivirati
 
 **Rešitev:**
 
 **Windows:**
-```bash
-# If you get execution policy error
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-# Then activate
-venv\Scripts\activate
+```powershell
+# Activate if your organization's policy permits it
+.\venv\Scripts\Activate.ps1
+
+# Otherwise invoke the environment directly; no policy change is needed
+.\venv\Scripts\python.exe -m pip check
 ```
 
 **macOS/Linux:**
-```bash
-# Ensure the activate script is executable
-chmod +x venv/bin/activate
 
-# Then activate
+```bash
+# Source the activation file; it does not need executable permission
 source venv/bin/activate
 ```
 
-**Preverite aktivacijo:**
+**Preverite, ali je aktivacija uspela:**
+
 ```bash
 # Your prompt should show (venv)
 # Check Python location
-which python  # Should point to venv
+python -c "import sys; print(sys.executable)"  # Should point to venv
 ```
 
-### Težave z jedrom Jupyterja
+### Težave z jedrom Jupyter
 
-**Težava:** "Jedro ni najdeno" ali "Jedro se nenehno ustavlja"
+**Težava:** »Jedro ni najdeno« ali »Jedro se nenehno sesuva«
 
 **Rešitev:**
 
@@ -86,16 +87,17 @@ python -m ipykernel install --user --name=datascience --display-name="Python (Da
 python -m ipykernel install --user
 
 # Restart Jupyter
-jupyter notebook
+jupyter lab
 ```
 
-**Težava:** Napačna različica Pythona v Jupyterju
+**Težava:** V Jupyterju je uporabljena napačna različica Pythona
 
 **Rešitev:**
+
 ```bash
 # Install Jupyter in your virtual environment
 source venv/bin/activate  # Activate first
-pip install jupyter ipykernel
+python -m pip install -r requirements.txt
 
 # Register the kernel
 python -m ipykernel install --user --name=venv --display-name="Python (venv)"
@@ -105,9 +107,9 @@ python -m ipykernel install --user --name=venv --display-name="Python (venv)"
 
 ## Težave s paketi in odvisnostmi
 
-### Napake pri uvozu
+### Napake pri uvažanju
 
-**Težava:** `ModuleNotFoundError: No module named 'pandas'` (ali drugi paketi)
+**Težava:** `ModuleNotFoundError: No module named 'pandas'` (ali drugih paketih)
 
 **Rešitev:**
 
@@ -120,15 +122,15 @@ venv\Scripts\activate     # Windows
 pip install pandas
 
 # Install all common packages
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+python -m pip install -r requirements.txt
 
 # Verify installation
 python -c "import pandas; print(pandas.__version__)"
 ```
 
-### Napake pri namestitvi s pip
+### Napake pri namestitvi s PIP-om
 
-**Težava:** `pip install` ne uspe zaradi težav z dovoljenji
+**Težava:** `pip install` namestitev se konča z napakami dovoljenj
 
 **Rešitev:**
 
@@ -142,21 +144,15 @@ source venv/bin/activate
 pip install package-name
 ```
 
-**Težava:** `pip install` ne uspe zaradi težav s SSL certifikatom
+**Težava:** `pip install` namestitev se konča z napakami potrdila SSL
 
 **Rešitev:**
 
-```bash
-# Update pip first
-python -m pip install --upgrade pip
+Preverite sistemsko uro, nastavitve posredniškega strežnika in verigo potrdil. Če ste v upravljanem omrežju, se pri skrbniku pozanimajte o odobreni konfiguraciji paketov in potrdilu CA. Preverjanje potrdil naj ostane omogočeno; ne uporabite `--trusted-host` za obid neuspešnega preverjanja zaupanja. Naslovov zasebnih virov ali poverilnic ne kopirajte v datoteke učnega gradiva.
 
-# Try installing with trusted host (temporary workaround)
-pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org package-name
-```
+### Nezdružljive različice paketov
 
-### Konflikti med različicami paketov
-
-**Težava:** Nepovezljive različice paketov
+**Težava:** Nezdružljive različice paketov
 
 **Rešitev:**
 
@@ -165,40 +161,35 @@ pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org packag
 python -m venv venv-new
 source venv-new/bin/activate  # or venv-new\Scripts\activate on Windows
 
-# Install packages with specific versions if needed
-pip install pandas==1.3.0
-pip install numpy==1.21.0
-
-# Or let pip resolve dependencies
-pip install jupyter pandas numpy matplotlib seaborn scikit-learn
+# Install the course's resolved profile from the repository root
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## Težave z Jupyter Notebookom
+## Težave z zvezki Jupyter
 
-### Jupyter se ne zažene
+### Jupyterja ni mogoče zagnati
 
-**Težava:** Ukaz `jupyter notebook` ni najden
+**Težava:** `jupyter lab` ukaz ni najden
 
 **Rešitev:**
 
 ```bash
-# Install Jupyter
-pip install jupyter
+# Install the course environment
+python -m pip install -r requirements.txt
 
 # Or use python -m
-python -m jupyter notebook
-
-# Add to PATH if needed (macOS/Linux)
-export PATH="$HOME/.local/bin:$PATH"
+python -m jupyter lab
 ```
 
-### Zvezek se ne naloži ali shrani
+### Zvezka ni mogoče naložiti ali shraniti
 
-**Težava:** "Zvezek ni uspel naložiti" ali napake pri shranjevanju
+**Težava:** »Zvezka ni bilo mogoče naložiti« ali napake pri shranjevanju
 
 **Rešitev:**
 
-1. Preverite dovoljenja za datoteke
+1. Preverite dovoljenja za datoteko
+
 ```bash
 # Make sure you have write permissions
 ls -l notebook.ipynb
@@ -206,30 +197,28 @@ chmod 644 notebook.ipynb  # If needed
 ```
 
 2. Preverite, ali je datoteka poškodovana
+
 ```bash
 # Try opening in text editor to check JSON structure
 # Copy content to new notebook if corrupted
 ```
 
-3. Počistite predpomnilnik Jupyterja
-```bash
-jupyter notebook --clear-cache
-```
+3. Shranite kopijo svojega dela, nato zaprite in znova odprite JupyterLab. Če datoteka sama ni veljaven JSON, brisanje predpomnilnika brskalnika ne bo odpravilo težave; primerjajte jo z izvirno različico v repozitoriju, ne da bi prepisali neshranjeno delo.
 
-### Celica se ne izvrši
+### Celice ni mogoče izvesti
 
-**Težava:** Celica ostane na "In [*]" ali traja predolgo
+**Težava:** Celica obstane pri »In [*]« ali se izvaja zelo dolgo
 
 **Rešitev:**
 
-1. **Prekinite jedro:** Kliknite gumb "Interrupt" ali pritisnite `I, I`
-2. **Znova zaženite jedro:** Meni Kernel → Restart
-3. **Preverite, ali je v kodi neskončna zanka**
-4. **Počistite izhod:** Cell → All Output → Clear
+1. **Prekinite izvajanje jedra**: Kliknite gumb »Interrupt« ali pritisnite `I, I`
+2. **Znova zaženite jedro**: Meni Kernel → Restart
+3. **Preverite, ali gre za neskončno zanko** v svoji kodi
+4. **Počistite izhod**: Cell → All Output → Clear
 
-### Grafi se ne prikazujejo
+### Grafi niso prikazani
 
-**Težava:** Grafi `matplotlib` se ne prikažejo v zvezku
+**Težava:** `matplotlib` grafi se v zvezku ne prikažejo
 
 **Rešitev:**
 
@@ -244,71 +233,57 @@ plt.plot([1, 2, 3, 4])
 plt.show()  # Make sure to call show()
 ```
 
-**Alternativa za interaktivne grafe:**
+**Izbirni interaktivni grafi:** namestite združljivo `ipympl` zaledno komponento v svojem okolju, preden uporabite naslednjo magično funkcijo, ki je na voljo samo v zvezku. Standardna preverjanja v učnem gradivu uporabljajo statične grafe in tega ne zahtevajo.
+
 ```python
-%matplotlib notebook
-# Or
 %matplotlib widget
 ```
 
 ## Težave z aplikacijo za kvize
 
-### Napake pri `npm install`
+### Ukaz npm ci ne deluje
 
-**Težava:** Napake med `npm install`
+**Težava:** napake med izvajanjem `npm ci`
 
 **Rešitev:**
 
 ```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall
-npm install
-
-# If still failing, try with legacy peer deps
-npm install --legacy-peer-deps
+# Check the supported Node/npm versions first
+node --version
+npm --version
+cd quiz-app
+npm ci
 ```
 
-### Aplikacija za kvize se ne zažene
+Ohranite datoteko zaklepa, vključeno v repozitorij. Ne izbrišite je in ne uporabite `--legacy-peer-deps` za prikrivanje spora med odvisnostmi. Če je napaka povezana s preverjanjem pristnosti ali omrežjem, uporabite nastavitev paketov, ki jo je odobrila vaša organizacija. V zahtevo za podporo vključite natančno napako in različice izvajalnega okolja, vendar odstranite žetone in podrobnosti zasebnih gostiteljev.
 
-**Težava:** `npm run serve` ne uspe
+### Aplikacije za kvize ni mogoče zagnati
+
+**Težava:** `npm run serve` se ne zažene
 
 **Rešitev:**
 
 ```bash
 # Check Node.js version
-node --version  # Should be 12.x or higher
+node --version  # Check quiz-app/package.json engines; Node 22.24 is a course baseline
 
 # Reinstall dependencies
 cd quiz-app
-rm -rf node_modules package-lock.json
-npm install
+npm ci
 
 # Try different port
-npm run serve -- --port 8081
+npm run serve -- --port 5174
 ```
 
 ### Vrata so že v uporabi
 
-**Težava:** "Port 8080 is already in use"
+**Težava:** Privzeta vrata aplikacije za kvize, 5173, so že v uporabi.
 
-**Rešitev:**
+**Rešitev:** Uporabite naslov, ki ga izpiše Vite; morda bo izbral druga vrata. Lahko pa izrecno izberete nezasedena vrata. Ne zaustavljajte nepovezane aplikacije zgolj zato, da sprostite vrata.
 
 ```bash
-# Find and kill process on port 8080
-# macOS/Linux:
-lsof -ti:8080 | xargs kill -9
-
-# Windows:
-netstat -ano | findstr :8080
-taskkill /PID <PID> /F
-
-# Or use a different port
-npm run serve -- --port 8081
+# From quiz-app
+npm run serve -- --port 5174
 ```
 
 ### Kviz se ne naloži ali prikaže prazno stran
@@ -317,11 +292,11 @@ npm run serve -- --port 8081
 
 **Rešitev:**
 
-1. Preverite napake v konzoli brskalnika (F12)
+1. V konzoli brskalnika preverite, ali so prikazane napake (F12)
 2. Počistite predpomnilnik in piškotke brskalnika
-3. Poskusite z drugim brskalnikom
-4. Prepričajte se, da je JavaScript omogočen
-5. Preverite, ali adblockerji motijo delovanje
+3. Poskusite uporabiti drug brskalnik
+4. Preverite, ali je JavaScript omogočen
+5. Preverite, ali prikaz motijo zaviralniki oglasov
 
 ```bash
 # Rebuild the app
@@ -338,12 +313,14 @@ npm run serve
 **Rešitev:**
 
 **Windows:**
-- Namestite Git s [git-scm.com](https://git-scm.com/)
+
+- Namestite Git s spletnega mesta [git-scm.com](https://git-scm.com/)
 - Po namestitvi znova zaženite terminal
 
 **macOS:**
 
-> **Opomba:** Če Homebrew ni nameščen, sledite navodilom na [https://brew.sh/](https://brew.sh/) za namestitev.
+> **Opomba:** Če Homebrew še nimate nameščenega, najprej upoštevajte navodila na [https://brew.sh/](https://brew.sh/) za njegovo namestitev.
+
 ```bash
 # Install via Homebrew
 brew install git
@@ -353,14 +330,15 @@ xcode-select --install
 ```
 
 **Linux:**
+
 ```bash
 sudo apt-get install git  # Debian/Ubuntu
 sudo dnf install git      # Fedora
 ```
 
-### Napake pri kloniranju
+### Kloniranje ne uspe
 
-**Težava:** `git clone` ne uspe zaradi težav z avtentikacijo
+**Težava:** `git clone` kloniranje se konča z napakami preverjanja pristnosti
 
 **Rešitev:**
 
@@ -373,9 +351,9 @@ git clone https://github.com/microsoft/Data-Science-For-Beginners.git
 # Use token as password when prompted
 ```
 
-### Dovoljenje zavrnjeno (publickey)
+### Dostop je zavrnjen (publickey)
 
-**Težava:** Avtentikacija z SSH ključem ne uspe
+**Težava:** Preverjanje pristnosti s ključem SSH ne uspe
 
 **Rešitev:**
 
@@ -420,7 +398,7 @@ export PATH="$PATH:/usr/local/bin"
 
 ### Dokumentacija se ne naloži
 
-**Težava:** Docsify se zažene, vendar vsebina ni naložena
+**Težava:** Docsify streže vsebino, vendar se ta ne naloži
 
 **Rešitev:**
 
@@ -437,20 +415,20 @@ docsify serve --port 3000
 # Check browser console for errors (F12)
 ```
 
-### Slike se ne prikazujejo
+### Slike niso prikazane
 
-**Težava:** Slike prikazujejo ikono zlomljene povezave
+**Težava:** Pri slikah je prikazana ikona nedelujoče povezave
 
 **Rešitev:**
 
 1. Preverite, ali so poti do slik relativne
-2. Prepričajte se, da slike obstajajo v repozitoriju
+2. Preverite, ali so slikovne datoteke v repozitoriju
 3. Počistite predpomnilnik brskalnika
-4. Preverite, ali se končnice datotek ujemajo (občutljivo na velike/male črke na nekaterih sistemih)
+4. Preverite, ali se končnice datotek ujemajo (v nekaterih sistemih je razlikovanje med velikimi in malimi črkami pomembno)
 
 ## Težave s podatki in datotekami
 
-### Napake "Datoteka ni najdena"
+### Napake zaradi manjkajoče datoteke
 
 **Težava:** `FileNotFoundError` pri nalaganju podatkov
 
@@ -473,9 +451,9 @@ df = pd.read_csv('../data/filename.csv')
 print(os.path.exists('data/filename.csv'))
 ```
 
-### Napake pri branju CSV datotek
+### Napake pri branju datotek CSV
 
-**Težava:** Napake pri branju CSV datotek
+**Težava:** Napake pri branju datotek CSV
 
 **Rešitev:**
 
@@ -496,20 +474,21 @@ df = pd.read_csv('file.csv', na_values=['NA', 'N/A', ''])
 df = pd.read_csv('file.csv', delimiter=';')
 ```
 
-### Napake pomnilnika pri velikih podatkovnih nizih
+### Napake zaradi pomanjkanja pomnilnika pri velikih naborih podatkov
 
 **Težava:** `MemoryError` pri nalaganju velikih datotek
 
 **Rešitev:**
 
 ```python
-# Read in chunks
+# Aggregate each chunk without keeping the whole file in memory
 chunk_size = 10000
-chunks = []
-for chunk in pd.read_csv('large_file.csv', chunksize=chunk_size):
-    # Process chunk
-    chunks.append(chunk)
-df = pd.concat(chunks)
+row_count = 0
+value_total = 0.0
+for chunk in pd.read_csv('large_file.csv', usecols=['value'], chunksize=chunk_size):
+    row_count += len(chunk)
+    value_total += chunk['value'].sum()
+print(f"Rows: {row_count}; total value: {value_total}")
 
 # Or read specific columns only
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
@@ -520,18 +499,19 @@ df = pd.read_csv('file.csv', dtype={'column_name': 'int32'})
 
 ## Težave z zmogljivostjo
 
-### Počasno delovanje zvezkov
+### Zvezek deluje počasi
 
-**Težava:** Zvezki delujejo zelo počasi
+**Težava:** Zvezki se izvajajo zelo počasi
 
 **Rešitev:**
 
 1. **Znova zaženite jedro in počistite izhod**
    - Kernel → Restart & Clear Output
 
-2. **Zaprite neuporabljene zvezke**
+2. **Zaprite zvezke, ki jih ne uporabljate**
 
 3. **Optimizirajte kodo:**
+
 ```python
 # Use vectorized operations instead of loops
 # Bad:
@@ -543,50 +523,53 @@ for x in data:
 result = data * 2  # NumPy/Pandas vectorization
 ```
 
-4. **Vzorec velikih podatkovnih nizov:**
+4. **Vzorčite velike nabore podatkov:**
+
 ```python
 # Work with sample during development
-df_sample = df.sample(n=1000)  # or df.head(1000)
+df_sample = df.sample(n=min(1000, len(df)), random_state=42)
 ```
 
-### Zrušitve brskalnika
+### Brskalnik se sesuje
 
-**Težava:** Brskalnik se zruši ali postane neodziven
+**Težava:** Brskalnik se sesuje ali se ne odziva
 
 **Rešitev:**
 
-1. Zaprite neuporabljene zavihke
+1. Zaprite zavihke, ki jih ne uporabljate
 2. Počistite predpomnilnik brskalnika
-3. Povečajte pomnilnik brskalnika (Chrome: `chrome://settings/system`)
-4. Uporabite JupyterLab namesto:
+3. Povečajte količino pomnilnika, ki je na voljo brskalniku (Chrome: `chrome://settings/system`)
+4. Namesto tega uporabite JupyterLab:
+
 ```bash
 pip install jupyterlab
 jupyter lab
 ```
 
-## Dodatna pomoč
+## Kje poiskati dodatno pomoč
 
 ### Preden zaprosite za pomoč
 
-1. Preverite ta vodnik za odpravljanje težav
-2. Poiščite [GitHub Issues](https://github.com/microsoft/Data-Science-For-Beginners/issues)
-3. Preglejte [INSTALLATION.md](INSTALLATION.md) in [USAGE.md](USAGE.md)
-4. Poskusite poiskati sporočilo o napaki na spletu
+1. Oglejte si ta vodnik za odpravljanje težav
+2. Preiščite [težave na GitHubu](https://github.com/microsoft/Data-Science-For-Beginners/issues)
+3. Oglejte si [INSTALLATION.md](INSTALLATION.md) in [USAGE.md](USAGE.md)
+4. Poskusite poiskati sporočilo o napaki v spletu
 
 ### Kako zaprositi za pomoč
 
-Ko ustvarjate težavo ali zaprosite za pomoč, vključite:
+Ko ustvarite prijavo ali zaprosite za pomoč, navedite:
 
 1. **Operacijski sistem**: Windows, macOS ali Linux (katero distribucijo)
-2. **Različica Pythona**: Zaženite `python --version`
+2. **Različico Pythona**: Zaženite `python --version`
 3. **Sporočilo o napaki**: Kopirajte celotno sporočilo o napaki
-4. **Koraki za reprodukcijo**: Kaj ste naredili pred pojavom napake
+4. **Korake za ponovitev težave**: Kaj ste naredili, preden je prišlo do napake
 5. **Kaj ste že poskusili**: Rešitve, ki ste jih že preizkusili
 
 **Primer:**
-```
-**Operating System:** macOS 12.0
-**Python Version:** 3.9.7
+
+```markdown
+**Operating System:** Paste your operating system name and version
+**Python Version:** Paste the output of `python --version`
 **Error Message:** ModuleNotFoundError: No module named 'pandas'
 **Steps to Reproduce:**
 1. Activated virtual environment
@@ -594,25 +577,26 @@ Ko ustvarjate težavo ali zaprosite za pomoč, vključite:
 3. Tried to import pandas
 
 **What I've Tried:**
-- Ran pip install pandas
+- Installed the course requirements in the active environment
 - Restarted Jupyter
 ```
 
 ### Viri skupnosti
 
-- **GitHub Issues**: [Ustvarite težavo](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
-- **Discord**: [Pridružite se naši skupnosti](https://aka.ms/ds4beginners/discord)
-- **Razprave**: [GitHub Discussions](https://github.com/microsoft/Data-Science-For-Beginners/discussions)
-- **Microsoft Learn**: [Forumi za vprašanja in odgovore](https://docs.microsoft.com/answers/)
+- **Težave na GitHubu**: [Prijavite napako v učni lekciji ali vzorčnem primeru, ki jo je mogoče ponoviti](https://github.com/microsoft/Data-Science-For-Beginners/issues/new)
+- **Discord**: [Vprašanja o tečaju ali nastavitvi zastavite v namenskem kanalu](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [forumi z vprašanji in odgovori](https://docs.microsoft.com/answers/)
 
 ### Povezana dokumentacija
 
-- [INSTALLATION.md](INSTALLATION.md) - Navodila za nastavitev
-- [USAGE.md](USAGE.md) - Kako uporabljati kurikulum
-- [CONTRIBUTING.md](CONTRIBUTING.md) - Kako prispevati
-- [README.md](README.md) - Pregled projekta
+- [INSTALLATION.md](INSTALLATION.md) – navodila za namestitev
+- [USAGE.md](USAGE.md) – kako uporabljati učni načrt
+- [CONTRIBUTING.md](CONTRIBUTING.md) – kako prispevati
+- [README.md](README.md) – pregled projekta
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
