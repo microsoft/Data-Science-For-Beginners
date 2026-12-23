@@ -22,9 +22,9 @@ Fill in the following table (substitute suggested problem domains for your own o
 
 | Problem Domain | Problem | Which data to collect | How to store the data | Which insights/decisions we can make | 
 |----------------|---------|-----------------------|-----------------------|--------------------------------------|
-| Education | | | | |
-| Vaccination | | | | |
-| Productivity | | | | |
+| Education |Improving students' academic performance and learning experience in schools. |Attendance records, examination marks, assignment performance, time spent on learning activities, student feedback and relevant medical information. |Google Sheets or Microsoft Excel. Separate spreadsheets can be maintained for different types of student records. Estimated size: approximately 60 MB annually for 1,000 students. |Identify students with low attendance or academic performance, understand learning difficulties, organise extra classes, improve teaching methods and provide individual academic support. |
+| Vaccination |Monitoring vaccination coverage and managing vaccine distribution during a pandemic. |Age, residential area or PIN code, vaccination status, dose records, vaccine type, vaccination date and reported side effects. |Centralised government database using MySQL or PostgreSQL, with secure cloud backup. Estimated size: approximately 300 MB for 10 lakh individuals. |Identify areas with low vaccination coverage, monitor vaccination progress, manage vaccine supplies, organise vaccination centres and investigate reported side effects. |
+| Productivity |Improving employee productivity and managing workload in an organisation. |Working hours, tasks completed, project deadlines, task completion time, work progress and employee feedback. |A centralised database or project management platforms with secure cloud storage. Estimated size: approximately 20 MB per 100 employees per month for basic structured records. |Identify workflow delays, understand workload distribution, improve time management, allocate tasks effectively and identify areas where employees need additional support. |
 
 ## Rubric
 
