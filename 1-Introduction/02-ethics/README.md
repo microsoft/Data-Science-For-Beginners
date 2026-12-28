@@ -79,7 +79,7 @@ In both cases, ethics challenges highlight areas where our actions may encounter
 
 #### 2.1 Data Ownership
 
-Data collection often involves personal data that can identify the data subjects. [Data ownership](https://permission.io/blog/data-ownership) is about _control_ and [_user rights_](https://permission.io/blog/data-ownership) related to the creation, processing ,and dissemination of data. 
+Data collection often involves personal data that can identify the data subjects. [Data ownership](https://web.archive.org/web/20230929031200/https://permission.io/blog/data-ownership/) is about _control_ and [_user rights_](https://web.archive.org/web/20230929031200/https://permission.io/blog/data-ownership/) related to the creation, processing ,and dissemination of data. 
 
 The moral questions we need to ask are: 
 
@@ -155,7 +155,7 @@ Questions to explore here are:
 
 #### 2.8 Algorithm Fairness
 
-[Algorithm Fairness](https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) checks to see if the algorithm design systematically discriminates against specific subgroups of data subjects leading to [potential harms](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) in _allocation_ (where resources are denied or withheld from that group) and _quality of service_ (where AI is not as accurate for some subgroups as it is for others). 
+[Algorithm Fairness](https://web.archive.org/web/20231204090839/https://towardsdatascience.com/what-is-algorithm-fairness-3182e161cf9f) checks to see if the algorithm design systematically discriminates against specific subgroups of data subjects leading to [potential harms](https://docs.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml) in _allocation_ (where resources are denied or withheld from that group) and _quality of service_ (where AI is not as accurate for some subgroups as it is for others). 
 
 Questions to explore here are:
 
@@ -221,7 +221,7 @@ Professional Codes offer one option for organizations to "incentivize" members t
 Examples include:
 
  * [Oxford Munich](http://www.code-of-ethics.org/code-of-conduct/) Code of Ethics
- * [Data Science Association](http://datascienceassn.org/code-of-conduct.html) Code of Conduct (created 2013)
+ * [Data Science Association](https://datascienceassn.org/code-conduct) Code of Conduct (created 2013)
  * [ACM Code of Ethics and Professional Conduct](https://www.acm.org/code-of-ethics) (since 1993)
 
 > 🚨 Do you belong to a professional engineering or data science organization? Explore their site to see if they define a professional code of ethics. What does this say about their ethical principles? How are they "incentivizing" members to follow the code?
