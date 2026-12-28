@@ -208,7 +208,7 @@ If Emerson took approach #2, it is much more likely that the team leads will tak
 
 [The Five C's of Storytelling - Articulate Persuasion](http://articulatepersuasion.com/the-five-cs-of-storytelling/)
 
-[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://open.lib.umn.edu/businesscommunication/chapter/1-4-your-responsibilities-as-a-communicator/)
+[1.4 Your Responsibilities as a Communicator – Business Communication for Success (umn.edu)](https://saylordotorg.github.io/text_business-communication-for-success/s05-04-your-responsibilities-as-a-com.html)
 
 [How to Tell a Story with Data (hbr.org)](https://hbr.org/2013/04/how-to-tell-a-story-with-data)
 
@@ -220,7 +220,7 @@ If Emerson took approach #2, it is much more likely that the team leads will tak
 
 [6 Cs of Effective Storytelling on Social Media | Cooler Insights](https://coolerinsights.com/2018/06/effective-storytelling-social-media/)
 
-[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
+[The Importance of Emotions In Presentations | Ethos3 - A Presentation Training and Design Agency](https://web.archive.org/web/20190820161040id_/https://www.ethos3.com/2015/02/the-importance-of-emotions-in-presentations/)
 
 [Data storytelling: linking emotions and rational decisions (toucantoco.com)](https://www.toucantoco.com/en/blog/data-storytelling-dataviz)
 
